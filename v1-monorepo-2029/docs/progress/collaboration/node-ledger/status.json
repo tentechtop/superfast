@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batch": "F3-ACCOUNT-LEDGER-CANDIDATE-20261013",
+  "ownerThreadId": "01a13353-fb8e-7d60-a28a-7c5aaa4a421c",
+  "ownerTitle": "维护协作计划任务",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "stage": "ready_for_review",
+  "writePaths": [
+    "superfas-node/internal/protocol/accountledger/",
+    "tests/vectors/transactions/account-ledger-v0.1.json",
+    "tests/vectors/transactions/account_ledger_reference.py",
+    "docs/protocol-freeze/account-ledger-candidate.md",
+    "docs/progress/collaboration/node-ledger/",
+    ".build/collaboration/node-ledger/"
+  ],
+  "scope": "Isolated in-memory development account store, owned prepare handles and atomic publication through existing accountplan.Plan. No trusted chain, signatures, persistence, RPC or production entry.",
+  "roleCorrection": "This conversation initially misidentified the coordinator role and completed the existing wallet lifecycle diagnostic. Results and exact metadata edits are preserved in role-correction.md; from this point only the node writePaths are modified. Global maintenance and wallet review belong to 01a12b45-3064-7fc1-a764-7ae0f0d32da1.",
+  "blockers": [],
+  "globalHandoffWriter": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "updatedAt": "2026-10-13T03:58:34.900Z",
+  "validation": "docs/progress/collaboration/node-ledger/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-ledger/source-manifest.json",
+  "delivery": "docs/progress/collaboration/node-ledger/handoff.md",
+  "result": {
+    "goTopLevel": 13,
+    "goPassIncludingSubtests": 46,
+    "linuxPassIncludingSubtests": 46,
+    "pythonScenarios": 13,
+    "stateFacts": 43,
+    "race": "not_run",
+    "coordinatorReview": "pending",
+    "durableStore": "not_implemented"
+  },
+  "sharedFileChangeRequests": []
+}

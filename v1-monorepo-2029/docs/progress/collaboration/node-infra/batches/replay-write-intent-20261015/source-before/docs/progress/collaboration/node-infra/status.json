@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-INIT-IDENTITY-20261015",
+  "previousBatch": "NODE-INFRA-KNOWN-HALT-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "updatedAt": "2026-10-15T13:18:49.758Z",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/internal/boot/",
+    "native/node-runtime/internal/recovery/recovery_linux_test.go",
+    "native/node-runtime/internal/recovery/halt_linux_test.go",
+    "native/node-runtime/recovery_host_linux_test.go",
+    "native/node-runtime/README.md",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/init-identity-20261015/"
+  ],
+  "scope": "Durable first-init intent/completion and fixed local network/storage identity, lifetime root directory lease; conservative resumption only. No legacy migration, global freshness, production funds or P2P.",
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "baselineSnapshot": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/source-before",
+  "delivery": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/handoff.md",
+  "validation": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/source-manifest.json",
+  "changes": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/changes.json",
+  "result": {
+    "boot": {
+      "topLevel": 20,
+      "includingSubtests": 83,
+      "failed": 0,
+      "skipped": 2
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualCLI": {
+      "startupAcks": 16,
+      "refusals": 7,
+      "actualSIGKILLs": 12,
+      "initializationCutPoints": 11,
+      "sameIdentityRecoveries": 7,
+      "uncertainCutRefusals": 4,
+      "haltAckThenSIGKILL": true
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-init-identity-20261015-9DiUI0",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "Integrator alone: after exact-version review, add current Linux init-identity lifecycle/cut-point/HALT and affected recovery/host checks; keep old batch scripts paired with archived source. No Windows delivery."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Integrator alone: record limited local identity candidate and actual evidence, preserve legacy migration, unknown-write/freshness/professional/full-freeze/stage gates."
+    }
+  ]
+}

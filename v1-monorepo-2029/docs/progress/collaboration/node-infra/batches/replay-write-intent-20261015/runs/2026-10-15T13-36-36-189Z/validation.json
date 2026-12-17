@@ -1,0 +1,236 @@
+{
+  "id": "2026-10-15T13-36-36-189Z",
+  "environment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly"
+  },
+  "commands": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\cmd\\superfast-node-infra\\main.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_identity_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\record.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\config.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\recovery_host_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "independent-operation-reference",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "python3",
+        "/mnt/f/workSpace2029/superfast/docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/operation_reference.py"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-boot",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\replay-write-intent-20261015\\2026-10-15T13-36-36-189Z\\boot.test",
+        "./internal/boot"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-recovery",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\replay-write-intent-20261015\\2026-10-15T13-36-36-189Z\\recovery.test",
+        "./internal/recovery"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-host",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\replay-write-intent-20261015\\2026-10-15T13-36-36-189Z\\host.test",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\replay-write-intent-20261015\\2026-10-15T13-36-36-189Z\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-metadata",
+      "command": "go",
+      "args": [
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\replay-write-intent-20261015\\2026-10-15T13-36-36-189Z\\superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-workspace",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "mktemp",
+        "-d",
+        "/tmp/superfast-replay-write-intent-20261015-XXXXXX"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-stage",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cp '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/replay-write-intent-20261015/2026-10-15T13-36-36-189Z/boot.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/replay-write-intent-20261015/2026-10-15T13-36-36-189Z/recovery.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/replay-write-intent-20261015/2026-10-15T13-36-36-189Z/host.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/replay-write-intent-20261015/2026-10-15T13-36-36-189Z/superfast-node-infra' '/tmp/superfast-replay-write-intent-20261015-UzRYgN/' && chmod 700 '/tmp/superfast-replay-write-intent-20261015-UzRYgN/boot.test' '/tmp/superfast-replay-write-intent-20261015-UzRYgN/recovery.test' '/tmp/superfast-replay-write-intent-20261015-UzRYgN/host.test' '/tmp/superfast-replay-write-intent-20261015-UzRYgN/superfast-node-infra'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-environment",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "id && uname -srm && stat -f -c '%T' '/tmp/superfast-replay-write-intent-20261015-UzRYgN'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-boot-new-and-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/boot' && '/tmp/superfast-replay-write-intent-20261015-UzRYgN/boot.test' -test.run '^Test(ReplayWrite|ReplayCAS|ReplayUnknown|ReplayCorruption|HaltDurable|InitializationCuts)' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-recovery-new-and-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/recovery' && '/tmp/superfast-replay-write-intent-20261015-UzRYgN/recovery.test' -test.run '^Test(Halt|RecoveryComplete|RecoveryCatches|RecoveryRefuses|RecoveryEnrollment)' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-host-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime' && '/tmp/superfast-replay-write-intent-20261015-UzRYgN/host.test' -test.run '^Test' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-process-replay-write",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "python3",
+        "/mnt/f/workSpace2029/superfast/docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/process_test.py",
+        "/tmp/superfast-replay-write-intent-20261015-UzRYgN/superfast-node-infra",
+        "/tmp/superfast-replay-write-intent-20261015-UzRYgN/boot.test",
+        "/tmp/superfast-replay-write-intent-20261015-UzRYgN",
+        "/mnt/f/workSpace2029/superfast/native/node-runtime/testdata/recovery-v1.json"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "MANAGER-NODE-010",
+  "preparedAt": "2026-10-16T01:43:00Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a14256-db68-7260-96e0-0d49f6025bbb",
+  "prompt": "MANAGER-NODE-010：复核 NODE-REVIEW-NATIVE-RECOVERY-CROSS-AUTHOR-20261016 已读；52项交付hash匹配，无可复现候选代码缺陷的结论只适用于报告锁定C范围，专业/侧信道/宿主和资金门槛不变。报告留原目录，勿重跑两段旧套件。\n\n现在接续具体节点实现：消费钱包已交付的只读身份helper，移除 enrollmentBinding 中本地 SFASJID1/SignatureSuite/hash 薄复制。先读 AGENTS、你自己的status/handoff及 docs/progress/evidence/node-enrollment-review-2026-10-16/shared-helper-handoff.json、identity-execution.json。当前签名包 API：DevelopmentIdentity(namespace [32]byte, given accountledger.DevelopmentState) (baseBootstrapID, journalID [32]byte, err error)。它直接复用 canonical DevelopmentBootstrapID 与原私有 signedJournalID，不打开日志；错误两ID均零，无信任/资金权利。\n\n精确写边界：native/node-runtime/internal/recovery/enrollment.go、同目录与此消费直接相关的 *_linux_test.go（必要时新 consumer 测试）、native/node-runtime 下此适配所需说明，以及 docs/progress/collaboration/node-infra/batches/development-identity-consumer-20261016/、你的 status.json/handoff.md；临时构建仅 .build/collaboration/node-infra/。不改共享签名包/crypto/账务、根CI配置/脚本/global/manifest/版本。目标只换生产adapter，保留 boot.EnrollmentBinding/error 分类、初始化/故障 latch/ACK语义。\n\n依赖与版本：60份 runtime 上批保持原始 manifest；共享 journal.go 原 e23aa07363a50eb68ed23de4055cb71e68d8b42e65be236ca1fa0be1769901b1 → 钱包明确授权新 9c82e098bc11d3adb56fa49e43c0782ffe3e83f0ed62b6f5a2710668294dedd1，仅新增纯helper。preimage、artifact0.2.0/候选0.62.1已关联；旧35保护摘要不得刷新掩盖这项变动。新identity_linux_test.go为9e65cfae565ab7cd8f87fdd0176860cda6ad852ff61bc990d2875fd456abc26b。保留旧manifest，另列明确before/after及本次消费者版本。\n\n验收：直接复用 helper，删除本地域/套件hash计算；在现有 Linux 场地只做受影响消费者验证，至少核公开fixture上的 enrollment binding 与实际signed journal StateView双方ID一致、输入排序等价、无效namespace/重复账户拒绝且不创建/推进 enrollment 状态。复用旧公开fixture和已通过断言，不另写crypto oracle、不为本微改重跑26 kill/38拒绝或全密码/恢复套件。适用 gofmt/vet/build + 精确相关行为检查；如Go race环境仍缺失写 not_run，不安装Windows工具链。\n\n交付到以上 batch：实现源hash/前后关联、命令与原raw/退出码、具体验证范围和未验项、handoff/status ready_for_review，交由管理者读取，不必跨对话回信。钱包负责最终全局登记。未改变 trust=unverified_development_state、finalized/production/funds=false，无新里程碑/正式链或资金许可。",
+  "confirmedAt": "2026-10-16T01:46:50Z",
+  "activeTurnId": "01a14261-2a09-7903-b9eb-2cf9c7f776f2",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:16"
+}

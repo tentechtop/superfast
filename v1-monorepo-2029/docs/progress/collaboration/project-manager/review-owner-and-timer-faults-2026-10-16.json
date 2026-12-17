@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T02:54:09Z",
+  "role": "project_manager",
+  "scope": "Limited source/evidence association; F001 repair not independently approved yet",
+  "wallet": {
+    "batch": "NATIVE-CUSTODY-OWNER-20261016",
+    "candidate": "0.64.0 / 525 draft",
+    "closure": "docs/progress/evidence/native-custody-owner-2026-10-16/closure.json",
+    "closureRawSha256": "8dfdabc0b0d2513bcb2775a39ac8d49e2d72d35b96953b313dd64904cf0b601c",
+    "hashChecked": {
+      "sources": 20,
+      "reused": 29,
+      "binaries": 16,
+      "javaClasses": 29,
+      "publicClasses": 6,
+      "controllerFixtureClasses": 24,
+      "mismatch": 0
+    },
+    "sourceReading": [
+      "NativeVaultHost fixed diff creationGate/register/start/stop and owned plan route",
+      "CustodyOwnerState and NativeCustodyOwner: epoch/purpose, native backup/import and original CryptoObject transitions",
+      "Native-custody-owner contract, Activity secure/lifecycle hooks and local unexported manifest",
+      "Author PublicationStopTest and original raw owner/native/controller results"
+    ],
+    "reportedEvidence": {
+      "nativeOwnerGroups": 18,
+      "assertions": 226,
+      "payloadClearObservations": 16,
+      "jdkOwnerChecks": 26,
+      "f001RegressionGroups": 4,
+      "f001Checks": 18,
+      "abiCompile": [
+        "API24 x86_64",
+        "API24 arm64-v8a"
+      ],
+      "actualAndroid": false
+    },
+    "F001": {
+      "status": "author_fix_delivered_independent_recheck_pending",
+      "oldController": "ff606d14ebf40a43d9c0f7dfedceaa7643aa7665f3c117aa1d2cabd93ff7a222",
+      "fixedController": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36",
+      "remainingReviewFocus": "Admission gate release to JNI and host stop flag to other-attempt cancellation windows need independent precise ordering review; no claim that original author fixtures prove every interleaving."
+    },
+    "decision": "Pin exact006 for independent F001 recheck/full bounded new owner review before product enablement; preserve old005 needs_changes."
+  },
+  "node": {
+    "batch": "NODE-REVIEW-CUSTODY-TIMER-FAULTS-20261016",
+    "path": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/",
+    "manifestRawSha256": "ed68f37b293d5d826ac3d5f6bd55cde036b8e5a841e2529587a8a50098a988bc",
+    "hashChecked": {
+      "locked005Sources": 37,
+      "linkedArchives": 6,
+      "consumerSource": 1,
+      "consumerElf": 1,
+      "delivery": 76,
+      "mismatch": 0
+    },
+    "codeRead": "timer_faults.c uses real wait/associated mutex, error-return wrapper after reacquisition, live-owner wipe/free observation and active worker control",
+    "actualNewFacts": 4,
+    "finalCommands": 13,
+    "reportedResults": [
+      "pthread_create failure refuses draft before payload",
+      "condition init failure refuses draft",
+      "idle wait error clears/frees idle payload without subsequent secret API",
+      "active worker wait error revokes without early free, return cleanup and no record in pre-IO window"
+    ],
+    "limitations": [
+      "Auxiliary secp archive is explicit producer-recipe association, not closure-listed artifact",
+      "Wrapper errno not physical disk/kernel fault",
+      "Bionic static WSL not Android/AppUID",
+      "Not006, not F001 repair closure, not all timer failures or C race audit"
+    ],
+    "decision": "Four finite fault facts associated only with locked005; no new finding and no old suites rerun."
+  },
+  "handoff": {
+    "status": "passed",
+    "sourceCount": 815,
+    "sourceDigest": "984d2778c57102bc1998dfe2cd93da9a908b9b3439c6a15d0956596020f2128e"
+  },
+  "managerBusinessTestsRerun": false,
+  "globalOrSourceWrittenByManager": false,
+  "professionalApproval": false,
+  "fullFreeze": false,
+  "fundsAuthorized": false,
+  "milestoneCompleted": false
+}

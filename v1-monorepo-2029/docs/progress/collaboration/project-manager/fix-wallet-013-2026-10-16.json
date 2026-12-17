@@ -1,0 +1,11 @@
+{
+  "id": "MANAGER-WALLET-FIX-013",
+  "preparedAt": "2026-10-16T03:17:59Z",
+  "status": "sent_to_active007",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "prompt": "MANAGER-WALLET-FIX-013（加入当前007的源码修正，不是重复“继续”）：节点015R1已完成纯只读0.64源码质量审阅。管理者已读原实现/报告，并核对49锁定源、75原产物、11交付hash全部匹配、当前源无漂移。报告 docs/progress/collaboration/node-infra/reviews/custody-owner-source-quality-20261016/review-result.json 与 review.md；manifest SHA256 91629fe48534f13602642cfe9489c4f4d6e611cba0f9d1832bc2f8c78f57be96。旧006 closure 8dfdabc0b0d2513bcb2775a39ac8d49e2d72d35b96953b313dd64904cf0b601c 保留，不覆盖其原始证据。\n\n请在007公共责任/观察模块交付后，以单独可识别的小修订处理下面源码意见，避免把新diff混入旧006“通过”：\n1. Q2是直接可见缺陷：ProtectedCustodyActivity.java:198/201/205/212忽略SecretBuffer.append=false，字符/空格和U+拒绝时无反馈。消费返回值，简短显示“输入过长/字符无效”，失败保留现有输入且不能显示接受成功；不放宽现有秘密profile预算，不把AI文本无限制需求套到恢复秘密。\n2. Q1是待核实顺序：NativeVaultHost.java:175–179、245–264只有准入与stop标志共gate，native入口及结果完成分开，终检未核shared stop。请明确线性化保证并从源码消除不准确保证，必要时用共享epoch/停止状态保证旧attempt不能再作为有效owner返回成功；已开始IO必须保留DURABLE_REVOKED/WRITE_UNKNOWN等事实，不因取消伪称未写、不把长IO塞进全局锁。不能仅依赖异步逐个cancel作为共享最终判定。未动态复现的新顺序不能写成已证明缺陷或通过。\n3. Q3同样是源码待核实顺序：NativeCustodyOwner.tick对WRITING也nativeCheck，C发布会消费handle而主线程完成回调尚未到达，可能把完成识别成EXPIRED。区分自己的worker已完成/消费与真实deadline、锁屏或owner失效；实际超时/后台撤销仍有效，迟到结果只保留公开磁盘事实，不恢复owner。\n4. review.md的JNI备注：present_words的CallBooleanMethod可能留pending exception后直接wipe_java；参照旧seal路径准确收集异常并执行可控副本清理，保持失败语义，不能用清理异常改成成功。\n\n写边界：现007 observation目录/适配器/新公开消费者和证据继续原分工；本修正限定NativeVaultHost.java、NativeCustodyOwner.java、ProtectedCustodyActivity.java、必要SecretBuffer.java及custody_host_jni.c。若确实需调整host C的完成/消费状态，先在本批交付说明准确最小范围及原因，保持既有发布事实契约和未启用产品入口。复用现有状态机/结果/清理路径，不另写一套保管实现。\n\n验收是精确源码修正、前后hash/原始证据和能做的常规静态/编译检查，不要求你重试被拦截的015执行性复核，不换环境或改绑定来执行它。原015平台拦截保持not_run，015R1没有新增运行验证，F001继续open；Q1/Q3和JNI异常实际运行/Android触摸、系统认证、专业验证仍分别未验收，不能用自测或007公共模块通过替代。交付新修订到独立evidence小目录及你自己的status/handoff，报告完整007结果和限制，由你统一维护全球交接/CI；不要仅刷新摘要掩盖未审源码。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T03:19:21Z",
+  "activeTurnId": "01a142a2-d1b7-72e1-a844-43e3bbf5f837",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:33"
+}
+

@@ -1,0 +1,243 @@
+{
+  "id": "2026-10-16T01-21-39-371Z",
+  "environment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly"
+  },
+  "commands": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\cmd\\superfast-node-infra\\main.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_identity_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\record.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_lifecycle.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\resource_fault_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\resource_fault_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\config.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\enrollment.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\enrollment_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\recovery_host_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-boot",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\initialization-fault-proof-20261016\\2026-10-16T01-21-39-371Z\\boot.test",
+        "./internal/boot"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-recovery",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\initialization-fault-proof-20261016\\2026-10-16T01-21-39-371Z\\recovery.test",
+        "./internal/recovery"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-host",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\initialization-fault-proof-20261016\\2026-10-16T01-21-39-371Z\\host.test",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\initialization-fault-proof-20261016\\2026-10-16T01-21-39-371Z\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-metadata",
+      "command": "go",
+      "args": [
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\initialization-fault-proof-20261016\\2026-10-16T01-21-39-371Z\\superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-workspace",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "mktemp",
+        "-d",
+        "/tmp/superfast-initialization-fault-proof-20261016-XXXXXX"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-stage",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cp '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/initialization-fault-proof-20261016/2026-10-16T01-21-39-371Z/boot.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/initialization-fault-proof-20261016/2026-10-16T01-21-39-371Z/recovery.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/initialization-fault-proof-20261016/2026-10-16T01-21-39-371Z/host.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/initialization-fault-proof-20261016/2026-10-16T01-21-39-371Z/superfast-node-infra' '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/' && chmod 700 '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/boot.test' '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/recovery.test' '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/host.test' '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/superfast-node-infra'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-environment",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "id && uname -srm && stat -f -c '%T' '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-boot-new-and-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/boot' && '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/boot.test' -test.run '^Test(InitFault|InitializationCuts|InitializationUnknown|InitializationLegacy|InitializationPending|UnknownWrite|HaltUnknownWrite|ResourceFaultStartupCleanup|ResourceFaultFinishClose)' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-recovery-new-and-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/recovery' && '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/recovery.test' -test.run '^TestRecoveryCompletePublicStatesAndRestart$' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-host-affected",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime' && '/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/host.test' -test.run '^Test' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-process-initialization-fault",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "python3",
+        "/mnt/f/workSpace2029/superfast/docs/progress/collaboration/node-infra/batches/initialization-fault-proof-20261016/process_test.py",
+        "/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/superfast-node-infra",
+        "/tmp/superfast-initialization-fault-proof-20261016-cJr0FN/boot.test",
+        "/tmp/superfast-initialization-fault-proof-20261016-cJr0FN"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "batch": "NODE-INFRA-INITIALIZATION-FAULT-PROOF-20261016",
+  "stage": "ready_for_review",
+  "at": "2026-10-16T01:23:22.197Z",
+  "run": {
+    "id": "2026-10-16T01-21-39-371Z",
+    "log": "docs/progress/collaboration/node-infra/batches/initialization-fault-proof-20261016/runs/2026-10-16T01-21-39-371Z",
+    "linux": "/tmp/superfast-initialization-fault-proof-20261016-cJr0FN",
+    "build": ".build/collaboration/node-infra/initialization-fault-proof-20261016/2026-10-16T01-21-39-371Z"
+  },
+  "commandsPassed": 14,
+  "counts": {
+    "boot": {
+      "topLevel": 13,
+      "includingSubtests": 78,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 1,
+      "includingSubtests": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 7,
+    "refusals": 38,
+    "actualSIGKILLs": 26,
+    "faultCases": 26,
+    "normalR03": true,
+    "latchedCases": 12,
+    "normalR03Cases": 5,
+    "uncoveredAbsentMarker": [
+      "marker_open_fail",
+      "premarker_kill"
+    ],
+    "physicalDeviceEIOTested": false
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss / disk-full / physical device EIO / all syscalls",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "marker cannot be saved / observed error then killed before marker / unsafe root cannot be marked",
+    "no complete immutable first / unsafe root or metadata / missing original inode proof / primitive-internal and all-syscall coverage",
+    "malicious deletion / same-inode consistent rollback / all-local rollback or clone / external freshness",
+    "initialization/enrollment/migration gaps / complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

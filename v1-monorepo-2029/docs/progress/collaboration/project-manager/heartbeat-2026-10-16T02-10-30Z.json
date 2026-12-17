@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T02:09:42.945Z",
+  "checkedAt": "2026-10-16T02:10:30Z",
+  "requiredInputsRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "globalState": {
+    "phase": "M0",
+    "workPackage": "M0.04",
+    "releaseReady": false,
+    "handoffCheck": "failed: generated MILESTONES stale during wallet005 active WIP; no manager sync",
+    "gitDirtyPaths": 424
+  },
+  "snapshots": [
+    {
+      "schemaVersion": 1,
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:22",
+      "revision": 22,
+      "changed": true,
+      "thread": {
+        "id": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14263-503c-7210-97c4-52c35a93852a",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792115167,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_05ebb620e35f1287016ad18729c5c481919758a7c629971bdf",
+      "latestAssistantMessage": {
+        "id": "msg_05ebb620e35f1287016ad18729c5c481919758a7c629971bdf",
+        "turnId": "01a14263-503c-7210-97c4-52c35a93852a",
+        "phase": "commentary",
+        "text": "本批已接通“原生草稿 → 实际认证适配 → 密文只创建发布”的前置代码，并区分耐久成功、已有记录冲突和写入结果未知，避免误报创建成功。正在保存版本差异和交接；新增验证没有重跑旧套件。"
+      },
+      "latestToolMarkerId": "exec-78063557-078e-4cfe-af95-ab4d262b2f18",
+      "latestToolMarker": {
+        "id": "exec-78063557-078e-4cfe-af95-ab4d262b2f18",
+        "turnId": "01a14263-503c-7210-97c4-52c35a93852a",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:21",
+      "revision": 21,
+      "changed": true,
+      "thread": {
+        "id": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14272-ed91-71c3-9442-56b05b88c8a4",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792116190,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_060a8f03d0b507ec016ad18711e0c881918d1a22e4126ba000",
+      "latestAssistantMessage": {
+        "id": "msg_060a8f03d0b507ec016ad18711e0c881918d1a22e4126ba000",
+        "turnId": "01a14272-ed91-71c3-9442-56b05b88c8a4",
+        "phase": "commentary",
+        "text": "Go 下载校验通过；Zig 的 Windows 下载超时，改用 WSL 从同一官方地址获取后也通过校验。首次启动还暴露了 WSL 参数转义问题，已保留失败输出并修正调用方式，继续实际 -race 构建。"
+      },
+      "latestToolMarkerId": "exec-36162e17-65bc-4cb5-9c38-5001f780d9e7",
+      "latestToolMarker": {
+        "id": "exec-36162e17-65bc-4cb5-9c38-5001f780d9e7",
+        "turnId": "01a14272-ed91-71c3-9442-56b05b88c8a4",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "failed"
+      }
+    }
+  ],
+  "newReadyDelivery": false,
+  "dispatches": [],
+  "duplicateContinueSent": false,
+  "observations": [
+    "Wallet005 reports new native/public checks and is saving evidence, still active; not treated as accepted final delivery.",
+    "Node012 official Linux Go/Zig acquisition verified per current worker update, first race build active; ordinary setup failures retained and worker continuing."
+  ],
+  "managerBusinessSuitesRerun": false,
+  "managerSourceOrGlobalWrites": false,
+  "deviceOrCredentialAccess": false,
+  "sourceDigestsRefreshed": false,
+  "gateOrMilestonePromotion": false,
+  "decision": "DONT_NOTIFY",
+  "reason": "Both previously assigned batches are still executing; no completion, actionable failure, or user action required."
+}

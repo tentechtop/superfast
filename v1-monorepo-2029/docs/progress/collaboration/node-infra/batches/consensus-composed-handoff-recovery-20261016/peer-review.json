@@ -1,0 +1,21 @@
+{
+  "dispatch": "MANAGER-NODE-029",
+  "reviewers": ["/root/composed_recovery_api_readonly","/root/composed_contract_readonly"],
+  "mode": "parallel read-only source/contract/evidence review;no reviewer execution/writes",
+  "findings": [
+    {"id":"029-R1","severity":"P2","issue":"time budget checked only before replays;last replay could overrun then return passed", "disposition":"addressed", "evidence":"duringprelude/prefix/host/late/drive+afterbaseline/replay/final deadline checks;8th group last-replay controlled monotonic overrun ->interrupted;attempt02/03 pass", "attempt01":"actual observed runtimes below budget;source defect retained and repaired despite no dynamic failure"}
+  ],
+  "preExecutionCorrections": [
+    "baseline carries seed violations",
+    "C09 independently verifies accepted callback current epoch/token/slot/kind/flushed pending",
+    "unbound B intent blocked and C08 observes signature mapping",
+    "C01 directly inspects proof/intent/head as well as full flags"
+  ],
+  "finalConclusions": [
+    "no remaining actionable defect identified within fixed finite schedule/source scope",
+    "budget fix and real old B-enabled/adapter-rejected and old Sign step rejection confirmed by read-only source review",
+    "final6hashes verified after scoped formatting;apparent whitespace/commas/parentheses changes only versusattempt02,not AST equivalence proof"
+  ],
+  "reviewLimits": "explicit alpha-renaming and typed proof premises;not actual wire/native signer/IO/all graph/professional approval",
+  "professionalApproved": false
+}

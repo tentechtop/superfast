@@ -1,0 +1,78 @@
+{
+  "result": "passed",
+  "events": [
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:46773",
+      "instanceId": "d7bd95564f60c18e1018dbc34513f7720a95953e3ae51b31cb4417bf0422ffb2",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "6fc65ef6f3dba559b2e4108400f7fb359986fe38ebb67686f6d975aeb99e9c68",
+        "runId": "c7ab4cbfdc8f6fbb79a627057ed94ee0458ef33f527b6c9787219e6e0f7b532f",
+        "bootSequence": "1",
+        "recovery": "new",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "0100000000000000000000000000000000000000000000000000000000000000",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:44559",
+      "instanceId": "889909d7fb3ea5dbd4e9f441f377fff64438c88eb7a6126f8a22431c84952406",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "6fc65ef6f3dba559b2e4108400f7fb359986fe38ebb67686f6d975aeb99e9c68",
+        "runId": "911b3e571268f94a56d36e6d0cd151b3b4c31017a0fa2b2d362753e4d40fb862",
+        "bootSequence": "2",
+        "recovery": "clean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "0100000000000000000000000000000000000000000000000000000000000000",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:35041",
+      "instanceId": "2d30b8b293251209ddc15dd0db23315ac18354a3050de7009c114a22b0ed1012",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "6fc65ef6f3dba559b2e4108400f7fb359986fe38ebb67686f6d975aeb99e9c68",
+        "runId": "adbacb4fca4573e49891e0a1c0adc4bf2c6cc80d65f12d3c813031cd8b9f1461",
+        "bootSequence": "3",
+        "recovery": "unclean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "0100000000000000000000000000000000000000000000000000000000000000",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:35535",
+      "instanceId": "fce1162ecb03eb7c7dbac5e368d5ac1700415f7024a4f4fbbd3c21f8108db18a",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "6fc65ef6f3dba559b2e4108400f7fb359986fe38ebb67686f6d975aeb99e9c68",
+        "runId": "30eb72dfe4bc69be46f4a60c4962cc317c01f28bf82ae7b919c15ddb2eb317ce",
+        "bootSequence": "4",
+        "recovery": "clean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "0100000000000000000000000000000000000000000000000000000000000000",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false
+    }
+  ],
+  "coverage": [
+    "real HTTP process identity and null chain",
+    "ready=503",
+    "exclusive owner rejection",
+    "SIGTERM drained clean restart",
+    "startup ACK then SIGKILL and unclean restart",
+    "wrong network refused without increment",
+    "stable storage identity"
+  ]
+}

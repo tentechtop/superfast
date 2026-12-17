@@ -1,0 +1,173 @@
+=== RUN   TestHaltDurableOneWayAndCopiesStop
+--- PASS: TestHaltDurableOneWayAndCopiesStop (0.24s)
+=== RUN   TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite
+--- PASS: TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite (0.07s)
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error
+--- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry (0.04s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written (0.02s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error (0.02s)
+=== RUN   TestHaltProcessHelper
+    halt_linux_test.go:161: process helper
+--- SKIP: TestHaltProcessHelper (0.00s)
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/root_created
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_opened
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_written
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_synced
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/kv_created
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/boot_before_write
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/boot_synced
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_opened
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_written
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_synced
+--- PASS: TestInitializationCutsPreserveIdentityOrRefuse (0.67s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/root_created (0.00s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_opened (0.01s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_written (0.06s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_synced (0.07s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/kv_created (0.07s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/boot_before_write (0.09s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/boot_synced (0.10s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_opened (0.06s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_written (0.11s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_synced (0.11s)
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_empty
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_kv
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_halt
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_kv
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/empty_completed_kv
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_intent
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_completion
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_completion_id
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_kv_id
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_boot_id
+=== RUN   TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_network
+--- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals (0.85s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_empty (0.01s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_kv (0.04s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/legacy_halt (0.04s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_kv (0.07s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/empty_completed_kv (0.07s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_intent (0.07s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/missing_completion (0.11s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_completion_id (0.08s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_kv_id (0.15s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_boot_id (0.15s)
+    --- PASS: TestInitializationLegacyMissingAndChangedIdentityRefusals/wrong_network (0.06s)
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/truncated
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/extra
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/checksum
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/permissions
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/symlink
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/hardlink
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/fifo
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/truncated
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/extra
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/checksum
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/permissions
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/symlink
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/hardlink
+=== RUN   TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/fifo
+--- PASS: TestInitializationIdentityFilesStrictAndGuarded (1.05s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/truncated (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/extra (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/checksum (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/permissions (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/symlink (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/hardlink (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-identity-v1/fifo (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/truncated (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/extra (0.08s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/checksum (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/permissions (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/symlink (0.07s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/hardlink (0.08s)
+    --- PASS: TestInitializationIdentityFilesStrictAndGuarded/infra-initialized-v1/fifo (0.07s)
+=== RUN   TestInitializationRootLeaseAndCompetingInitializers
+--- PASS: TestInitializationRootLeaseAndCompetingInitializers (0.13s)
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_false
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_true
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_false
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_true
+--- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed (0.29s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_false (0.02s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_true (0.02s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_false (0.11s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_true (0.13s)
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused/only_boot
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused/only_identity
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused/wrong_id
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused/checkpoint
+=== RUN   TestInitializationPendingPartialAndAdvancedImagesRefused/advanced_boot
+--- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused (0.08s)
+    --- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused/only_boot (0.02s)
+    --- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused/only_identity (0.02s)
+    --- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused/wrong_id (0.01s)
+    --- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused/checkpoint (0.01s)
+    --- PASS: TestInitializationPendingPartialAndAdvancedImagesRefused/advanced_boot (0.02s)
+=== RUN   TestInitializationProcessHelper
+    identity_linux_test.go:396: process helper
+--- SKIP: TestInitializationProcessHelper (0.00s)
+=== RUN   TestReplayIndependentCheckpointVector
+--- PASS: TestReplayIndependentCheckpointVector (0.00s)
+=== RUN   TestReplayCASAndNoRegression
+=== RUN   TestReplayCASAndNoRegression/revision
+=== RUN   TestReplayCASAndNoRegression/size
+=== RUN   TestReplayCASAndNoRegression/domain
+=== RUN   TestReplayCASAndNoRegression/same_revision_state
+=== RUN   TestReplayCASAndNoRegression/same_revision_hash
+=== RUN   TestReplayCASAndNoRegression/higher_without_bytes
+--- PASS: TestReplayCASAndNoRegression (0.12s)
+    --- PASS: TestReplayCASAndNoRegression/revision (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/size (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/domain (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_state (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_hash (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/higher_without_bytes (0.00s)
+=== RUN   TestReplayUnknownWriteStopsReadsAndCleanMarker
+--- PASS: TestReplayUnknownWriteStopsReadsAndCleanMarker (0.04s)
+=== RUN   TestReplayCorruptionPoisonsSession
+--- PASS: TestReplayCorruptionPoisonsSession (0.02s)
+=== RUN   TestDurableBootLifecycleAndExclusiveOwner
+--- PASS: TestDurableBootLifecycleAndExclusiveOwner (0.18s)
+=== RUN   TestWrongNetworkPreservesEntireRecord
+--- PASS: TestWrongNetworkPreservesEntireRecord (0.32s)
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset/missing
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset/truncated
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset/checksum
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset/unsupported
+=== RUN   TestMissingCorruptAndExhaustedRecordsAreNeverReset/exhausted
+--- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset (1.02s)
+    --- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset/missing (0.20s)
+    --- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset/truncated (0.20s)
+    --- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset/checksum (0.23s)
+    --- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset/unsupported (0.19s)
+    --- PASS: TestMissingCorruptAndExhaustedRecordsAreNeverReset/exhausted (0.20s)
+=== RUN   TestPrivatePathsAndPreinitializationInterruption
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/relative
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/root_symlink
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/kv_symlink
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/root_permissions
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/kv_permissions
+=== RUN   TestPrivatePathsAndPreinitializationInterruption/interrupted_before_record
+--- PASS: TestPrivatePathsAndPreinitializationInterruption (0.01s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/relative (0.00s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/root_symlink (0.00s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/kv_symlink (0.00s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/root_permissions (0.00s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/kv_permissions (0.00s)
+    --- PASS: TestPrivatePathsAndPreinitializationInterruption/interrupted_before_record (0.00s)
+=== RUN   TestSessionCopiesShareConcurrentCloseAndSnapshots
+--- PASS: TestSessionCopiesShareConcurrentCloseAndSnapshots (0.11s)
+=== RUN   TestUnknownWriteDoesNotPublishOrRetry
+--- PASS: TestUnknownWriteDoesNotPublishOrRetry (0.03s)
+=== RUN   TestDirectoryDriftRefusesCleanMarker
+--- PASS: TestDirectoryDriftRefusesCleanMarker (0.11s)
+PASS

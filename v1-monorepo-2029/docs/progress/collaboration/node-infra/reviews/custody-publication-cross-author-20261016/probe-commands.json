@@ -1,0 +1,66 @@
+[
+  {
+    "name": "probe-jdk-version",
+    "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+    "args": [
+      "-version"
+    ],
+    "exitCode": 0,
+    "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-jdk-version.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-jdk-version.stderr.raw.txt"
+  },
+  {
+    "name": "probe-compile",
+    "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+    "args": [
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "-d",
+      ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/pm/ApplicationInfo.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/Context.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Looper.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Process.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/hardware/biometrics/BiometricPrompt.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/VaultAeadOperation.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultAead.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/Boundary.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/PendingDraftProbe.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/TransformNativeBoundary.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java"
+    ],
+    "exitCode": 0,
+    "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-compile.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-compile.stderr.raw.txt"
+  },
+  {
+    "name": "probe-bind-native-fixture",
+    "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+    "args": [
+      "--add-exports",
+      "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "-cp",
+      ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+      "TransformNativeBoundary",
+      ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes/com/superfast/walletcustody/NativeVaultHost.class"
+    ],
+    "exitCode": 0,
+    "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-bind-native-fixture.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-bind-native-fixture.stderr.raw.txt"
+  },
+  {
+    "name": "probe-execute",
+    "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+    "args": [
+      "-cp",
+      ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+      "com.superfast.walletcustody.PendingDraftProbe",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\custody-publication-cross-author-20261016\\virtual-app-context"
+    ],
+    "exitCode": 0,
+    "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-execute.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-execute.stderr.raw.txt"
+  }
+]

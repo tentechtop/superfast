@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T01:31:25Z",
+  "batch": "NODE-INFRA-INITIALIZATION-FAULT-PROOF-20261016",
+  "scope": "Limited manager read-only source/evidence check; no business test rerun or independent/professional approval",
+  "sourceManifestSha256": "5aebc7f95ba97835db2777980eed39377ddb9acd20642974c8ad499b394f01b9",
+  "contractSha256": "971b5b2e2e7bea5bbfa8cf6aac954e7e0b5e60ce4d29820f7a35a95ac76f7f94",
+  "validationSha256": "7cf8cad2268a3ea34891af56d982a0fb19859cd291f636607a286f37fdef3854",
+  "currentSources": 60,
+  "currentMismatches": 0,
+  "archiveFiles": 59,
+  "archiveMismatches": 0,
+  "protectedSources": 35,
+  "protectedMismatches": 0,
+  "readPaths": [
+    "contract.md",
+    "handoff.md",
+    "validation.json",
+    "initialization_fault_linux.go",
+    "fault_latch_linux.go validator/write ordering",
+    "path_identity_linux.go exact diff",
+    "session.go exact diff"
+  ],
+  "observations": [
+    "Original creation FD metadata survives complete identity/completion IO failure",
+    "Fault-only stage validator checks lease/root/first/KV/seal; normal pending guard is not promoted or bypassed",
+    "Fault marker may save without creating a missing KV; later open checks marker before KV creation",
+    "Unknown unsafe/partial stages remain strict refusal; normal no-error complete R03 remains separate"
+  ],
+  "evidence": {
+    "formalCommands": 14,
+    "nonzeroExitCodes": 0,
+    "topLevelTests": 18,
+    "includingSubtests": 90,
+    "actualSIGKILLs": 26,
+    "refusals": 38,
+    "startupAcks": 7,
+    "processRawSha256": "166d52c1a14f4f5409ba7ef8b9fa8506a25f83e1b81d61910021d5522fe06de6",
+    "uncoveredAbsentMarker": [
+      "marker_open_fail",
+      "premarker_kill"
+    ]
+  },
+  "unresolved": [
+    "Unsafe root/no complete immutable first/missing original inode proof",
+    "Marker unavailable or pre-marker kill / primitive-internal IO / all-syscall coverage",
+    "Physical media failures/power loss / all-local rollback/clone/freshness",
+    "Independent/professional review / race / mobile node / full freeze and stages"
+  ],
+  "nextAllocation": "Reuse idle node chat for a separate-author engineering review of the stable native recovery implementation, with only risk-based supplemental public probes; professional/side-channel and funding gates stay pending",
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false
+}

@@ -1,0 +1,75 @@
+# Linux 节点启动与恢复宿主
+
+本模块补齐已有 Pebble 到实际进程生命周期的接线，属于阶段 1 的隔离前置。复用
+`native/node-storage` 的 Pebble 1.1.5、同步 WAL/原子批次和独占打开，复用节点
+`internal/runtime` 与 `internal/api` 的现有只读接口。生产 main、根依赖和账户模块
+保持原状；此入口没有 P2P、区块、共识、钱包或资金提交能力。
+
+运行入口 `cmd/superfast-node-infra`，接受 `-data-dir`、`-listen`、`-network-id`、
+`-chain-id-le`、`-genesis-hash`。网络三元组须由调用者明确提供，每项为非零、
+64 位小写 hex；chain-id-le 是已有协议使用的 32 字节小端容器。没有默认网络、
+创世、账户或自动导入参考链配置。这只是本地目录绑定，不认证给定网络或创世。
+
+数据根目录必须为绝对规范路径，父目录由调用者控制且已存在。宿主只创建最后
+一级根目录和固定子目录 `infra-kv-v1`，要求两者由当前 UID 拥有、0700、普通目录，
+拒绝 symlink、权限漂移和运行期间 inode 替换；不修复旧权限。创建后同步父目录。
+信任父路径及当前 UID，不能防恶意同 UID、路径祖先替换或整库克隆/回滚。
+
+启动顺序为参数检查 → 绑定 loopback 监听 → 独占打开 Pebble → 完整读取/校验本地
+记录 → 同步写入 running 记录 → 启动只读 HTTP → 输出 `infra_started` JSON。启动
+事件包含现有 instanceId、endpoint 及本地 storageId/runId/bootSequence/recovery。
+ID 是随机公开标识，没有签名或 P2P 身份用途；bootSequence 不是区块高度。
+
+固定网络不符、记录缺失/损坏/未知版本或序号耗尽均拒绝启动，不重建、不截断、
+不发布部分元数据。仅首次新建 KV 目录允许初始化；若进程在首次同步记录前终止，
+留下的无记录目录下一次拒绝，保留现场供人工核对，禁止自动清库或自动重置。
+
+收到 SIGINT/SIGTERM 后先 drain HTTP，再同步 clean 记录并关闭 DB。启动输出失败、
+非预期服务终止或 drain 失败只关闭资源，保持 running；任何同步写失败视为未知，
+不重试写入，不输出启动/退出成功。复制 Session 包装共用 mutex 和唯一关闭结果。
+重启识别 `new`、`clean_restart` 或 `unclean_restart`，后者只表示未观察到干净
+退出记录，并不声称修复损坏或通过完整 F7 恢复。记录 clean 表示 HTTP 已排空且
+标记已同步；若后续 DB Close 失败进程仍报错，重启可能读到 clean，不能将其理解
+为所有文件关闭/所有设备操作成功。
+
+`GET /v1/runtime`、`/health/live`、`/health/ready` 全部调用现有 API；chain 仍 null、
+ready 仍 503。启动事件的 `chainInitialized` 固定 false；没有新增共享 RPC schema、
+交易方法或能力开关。现有 API 的 Host、loopback、只读及 HTTP 资源限制全部保留。
+
+## 本地记录契约
+
+KV key 为 UTF-8 `superfast/infra/boot/v1`。value 精确 211 字节：ASCII8 `SFINFRA1`、
+u16LE 版本 1、networkId[32]、chainIdLE[32]、genesisHash[32]、storageId[32]、
+runId[32]、u64LE bootSequence、u8 clean（仅 0/1）、SHA256(前 179 字节)。ID 非零，
+bootSequence 大于零。无尾部、无未知版本兼容、无 JSON 或截断接受。此格式只用于
+本地进程元数据，不作为 P2P/共识协议。校验和不提供认证或防回滚能力。
+
+`internal/boot` 在真实同步成功后才返回 Session。打开出错会关闭底层；调用者可以
+重新打开核对未知结果，不从错误推断未写入。底层 Pebble 及 Go 运行时分配/OOM、
+物理掉电、磁盘异常、known HALT、防双签和可信新鲜性均未由本批解决。
+
+## 模块核对与复用依据
+
+| 现有模块 | 已核对的源码事实 | 本批处理 |
+| --- | --- | --- |
+| native/node-storage | Apply 完整预算检查后 `batch.Commit(pebble.Sync)`；未知写停用；Get 返回副本 | 直接依赖，不复制 KV 或引擎 |
+| accountledger | 自有 Prepare/Commit、重新 Plan、一次 state 指针发布、保留永久序列/代际 | 保留，未接生产服务 |
+| accountjournal | shadow-before-IO → durablelog.Append → 一次发布；重开完整重算 unsigned | 保留单日志权威，不另建账户余额库 |
+| account-execution-candidate | 完整 envelope 验签、opaque owned handle 与 ledger 提交 | 保留密码学与账务规则 |
+| account-signed-journal-candidate | 完整 envelope/候选 TxID 单日志、重放重新验签及开发账务 | 保留，不把它改成最终回执 |
+
+参考项目只读取 `cmd/posnode/main.go`、`internal/posnode/main.go` 中 Run/RunContext/
+runContext 的 context 取消与资源所有权模式；新宿主按该模式实现，复用已有
+Superfast API。没有逐字复制参考业务代码，不导入 slot、深度最终性、部署配置、
+密钥、创世或旧账户。参考及已有依赖原字节哈希在协作目录 source-manifest.json。
+
+## 适用验证与门槛
+
+从本模块执行 Linux 定向构建/静态检查和新消费者测试，具体命令见协作目录
+validation.json。`testdata/boot_reference.py` 按上述书面契约生成固定字节资料，Go
+消费者验证独立字节、非法格式/语义、重启、绑定、路径/锁和未知写行为。另以实际
+CLI 子进程验证启动事件、HTTP、SIGTERM、启动 ACK 后 SIGKILL 再启动。
+
+完整冻结/安全/专业未通过，不能将本入口替换生产 main 或开放资金。Linux 执行
+结果与其他平台分别记录；Windows 构建和打包取消，手机/ADB不在本角色范围内。
+本模块检查尚未接根检查与 CI，精确请求见本批 handoff；未接入不能算完整验收。

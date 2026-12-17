@@ -1,0 +1,40 @@
+{
+  "batch": "CONSENSUS-CORE-CANDIDATE-20261016",
+  "dispatch": "MANAGER-WALLET-020",
+  "kind": "internal_bounded_source_review_before_first_new_consumer",
+  "reviewers": ["root", "subagent review_q2_cleanup", "subagent summary_q1 (independent expectations and consumer)"],
+  "findings": [
+    {
+      "id": "CORE-Q1",
+      "finding": "External responsibility callback panic left the pending request writing=true while Mode stayed Development",
+      "change": "Contain only that callback; fixed RESPONSIBILITY_PANIC error triggers active request Unknown, retains pending, invalidates epoch; preexisting Stop remains terminal",
+      "execution": "pending_new_consumer"
+    },
+    {
+      "id": "CORE-Q2",
+      "finding": "Conflicting valid QC1 halted but incoming complete proof was not retained",
+      "change": "Retain old and incoming private immutable QC1 handles and return copied complete proof snapshots; memory-only HALT, no durable recovery claim",
+      "execution": "pending_new_consumer"
+    },
+    {
+      "id": "CORE-Q3",
+      "finding": "Safe1 or old-view/link rejection could hide a valid conflicting justify/QC before learn()",
+      "change": "Check known-view conflict immediately after complete QC context validation, shared by PlanQC1/PlanPrepare/PlanCommit; does not apply an ordinary new lock early",
+      "execution": "pending_new_consumer"
+    }
+  ],
+  "retainedPreimage": ".build/consensus-core-candidate-2026-10-16/runtime-format-source/",
+  "retainedPreimageMeaning": "Before root conflict-evidence/callback-panic/common-conflict-entry repairs; exact files and hashes in runtime-format-source-result.json",
+  "rootCertificateReview": "Read complete new adapter and reused quorumbitmap/certwire/verify interfaces: canonical member ordering matches bitmap indexing; all supplied PoPs and owned positive weights; exact strict >2/3 via old Tally; complete context and old ID binding; actual FastAggregateVerify; no signing key or production history claim. No additional determined defect in this bounded read.",
+  "sourceReviewLimitations": "Internal engineering assistance only; no independent professional approval, formal proof, full-protocol review, physical persistence or running network conclusion",
+  "handoffObservation": {
+    "command": "node scripts/handoff.mjs check",
+    "observedExitCode": 1,
+    "observedOutput": "交接检查失败: 生成视图过期: docs/progress/MILESTONES.md，先核对状态再 sync",
+    "recordType": "observation transcribed from tool result; not a separate raw capture or rerun",
+    "disposition": "expected stale pending view; no sync under dispatch020 while new source and node029 are unreviewed"
+  },
+  "credentialOperations": 0,
+  "F001": "open",
+  "original015Retried": false
+}

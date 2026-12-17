@@ -1,0 +1,17 @@
+{
+  "oldSourceRawSha256": "02d04979b0698d63341d8715d879c5dfd616874dc9bf0a0b6660addd2211f7a2",
+  "dynamicStatus": "confirmed by one bounded old-source execution;96 post-terminal calls returned nil error and failed required rejection assertions;fixed same consumer96/96 rejects",
+  "consumer": "host.go93 Open/102 Snapshot status startup ACK;normal151-156 child.Close before parent.Close;HTTP uses separate runtime service",
+  "documentation": "README95/108 child Snapshot/Close and owned journal;111 boot terminal rejects;172-175 HALT refuses;no express permission for stale child success and no cross-layer drain guarantee",
+  "minimumChange": "after child closed check,call existing parentSnapshot;on error return zero StateView/Status and the exact parentSnapshot error",
+  "parentErrorPriority": "boot Snapshot closed->ErrClosed,unknown->ErrUnknown,halted->ErrHalted;not original lower-level Report cause",
+  "locks": "child C->parent P;P releases before C->journal J;parent APIs do not call child;old childClose C->J then on error C->P",
+  "resourceBoundary": "do not set childclosed on parent refusal;Close must still call journalClose",
+  "parentCauseBoundary": "parent Report return and finish retain cause;Snapshot returns state error only;existing journalClose error after parentclosed cannot persist to closed parent",
+  "linearization": "a Snapshot completing its parent health check before an overlapping parent stop may still return success after parent stop returns;new call started after stop completion must reject;no IO interruption/drain/fencing guarantee",
+  "newParentConcurrencyExecution": "not planned;serial completed-stop barrier,plus affected existing childClose race selector",
+  "independentSourceReviewer": "contract/normal consumer/lock analysis only,no execution or professional approval",
+  "newTestRawSha256": "16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23",
+  "oldResult": "docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/old-source-result.json",
+  "fixedResult": "docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/fixed-source-result.json"
+}

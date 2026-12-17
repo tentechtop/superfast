@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T00:32:47Z",
+  "automationId": "superfast",
+  "review": "docs/progress/collaboration/project-manager/review-anchor-and-agent-2026-10-16.json",
+  "dispatches": [
+    {
+      "id": "MANAGER-NODE-005",
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "prompt": "管理者下一批 MANAGER-NODE-005。已有限只读核对本批anchor contract/codec/Linux loader/session/关闭及halt路径，39份runtime raw全部匹配，37份旧归档与35份受保护原文件均匹配；抽查15条exit0及9切点/6负映像原输出，未重跑业务。此为有限管理核查，不等于独立工程/专业批准；先保存本批39份精确版本再改，供钱包审阅/CI配版本。当前快照确认你idle且上一批完整交付。\n\n继续原恢复主线，优先实际修复已明确的“clean写返回错误却完整落盘，当前重开仍可能接受clean”及同类boot/HALT已知未知结果缺口。请先定义并实现受固定根身份/lease/guard约束的持久终止故障锁存（可用独立固定文件，具体格式你决定，复用既有身份/严格文件/Sync原语，不重写共享存储）：只有真正开始持久状态变更后的未知结果或已确认历史危险触发，首先停用共享handle，尽可能在释放资源前把故障责任持久保存；启动见锁存后，在任何新boot/checkpoint/clean写前一律拒绝，部分/坏锁存也不能当不存在。不提供清理、reset、自动补clean或宽松迁移。不因配置拼错、锁竞争或未开始的无副作用拒绝污染健康根。\n\n最小验收先覆盖clean DB未写报错/完整Sync后报错（确认磁盘clean=true仍两次重开拒绝）、boot写报错和HaltKnownHistory持久化报错但固定根仍可写时的故障保存；共享副本/并发停止、重复Close/Abort不清除责任。故障锁存写/Sync/目录Sync/Close自己失败须保留原错误及marker错误、无成功ACK，按实际完整/部分/不存在映像记录。不要宣称介质无法保存marker、错误后进程来不及锁存即被杀、恶意删除/全组回滚/克隆、外部freshness或全部底层IO已解决；正常崩溃R03接续与已观测故障责任要分清，未决intent/HALT/anchor规则继续优先，不借本批放宽成功checkpoint后非clean拒绝。若有根guard无法证明安全的故障现场，只能拒绝并保留该未覆盖边界，不向可能替换的根写标记。\n\n可写native/node-runtime/internal/boot/及确实受影响recovery/host测试与README、node-infra本批/.build；其他共享协议/存储/资金/签名包、钱包/设备、全局CI/manifest/版本不写。只跑新增/受影响验证；真实Linux进程故障后SIGKILL/重开与注入write-error消费者分别留证据，不重复刚过anchor全套或旧crypto/ledger。每个可审小实现及时保存本批status/handoff恢复点，最终交付精确hash/实际命令raw/失败未验/适用CI请求。钱包仍单写全局并做原生provider；完整冻结/专业/资金和Windows取消保持，不进入P2P/生产资金。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-WALLET-NOTICE-005",
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "prompt": "管理者新交付通知 MANAGER-WALLET-NOTICE-005（不要求中断你正在运行的provider）。NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015已ready_for_review，目录docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/。我有限读contract/codec/Linux anchor/replay/session/halt并核39份runtime raw/37旧归档/35受保护文件均匹配，抽查15exit0、9真实切点/6负映像；不是独立工程或专业批准，review记录在project-manager/review-anchor-and-agent-2026-10-16.json。source-manifest raw=e0b8ef1c1616448b9afeb15313584fc796ae929bb8d397cd3ff1d1fa156320a5。\n\n你收尾点请按精确版本审阅并登记适用CI（anchor独立610byte/11负例、boot受影响及真实激活/写入进程）。当前有锚缺log拒绝；无锚旧log连空header也拒绝，不自动迁移。完整未ACK锚+原空log+实际baseline吻合可重Sync，非全部初始化恢复；成功checkpoint ACK但该run非clean仍拒绝。测试为生产者27顶层/159含子，16SIGKILL/5startup ACK/22拒绝；remote CI/race/物理故障/完整链仍未验。源码变更后旧脚本配精确归档，不能套旧通过。\n\n节点已派MANAGER-NODE-005：归档39份后做已观测boot/clean/HALT未知结果的持久终止故障锁存，重点clean返回错误却完整落盘；marker自己失败、来不及锁存即kill、介质/全组回滚等仍须保留限制。新WIP不归你改，不用旧测试或单纯刷新摘要批准。\n\n你的Agent/API语音交付我核了30份raw、最终5db25b4f APK实际hash与closure匹配，抽查12guard/14multipart原输出；这只是关联与范围核对，未做工具/音频独立review，真机USB授权和实际API仍待用户/服务验证。不重复打包/已过检查，继续你正在实现的原生恢复内核即可；全局/manifest/CI仍你单写，资金/完整冻结/专业门槛保持。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a14215-e133-7911-9468-ff306afcd60b",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:4",
+      "latestComment": "原生最小段已通过 72 个“公开种子→固定索引地址”对照，以及 IL=0、越界/零子钥、取消和超时检查；两种 Android ABI 均编译成功。运行测试使用 WSL 上的静态公开测试程序，真机、App UID 和真实秘密路径仍未验。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a1421f-c04d-7fb1-a8f0-4a11c67a5985",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:4",
+      "latestComment": "我会先归档本批39份精确源码，再实现持久故障锁存，优先修复 clean 写入报错后磁盘仍显示 clean 的恢复缺口。只运行新增及受影响验证，保留原有 HALT、未决意图和启用锚的拒绝规则。"
+    }
+  ],
+  "handoffCheck": {
+    "exitCode": 1,
+    "reason": "Global handoff sync/check previously passed at 00:25; currently drift is active wallet native-recovery source work, not stale NEXT_TASK. Manager left globals unchanged.",
+    "changedPaths": [
+      "native/wallet-custody/recovery/CMakeLists.txt",
+      "native/wallet-custody/recovery/mbedtls_minimal.h",
+      "native/wallet-custody/recovery/provider-lock.json",
+      "native/wallet-custody/recovery/recovery_provider.c",
+      "native/wallet-custody/recovery/recovery_provider.h",
+      "tests/native/recovery-provider/provider_test.c",
+      "tests/native/recovery-provider/recovery_provider_test_seam.h",
+      "tests/native/recovery-provider/reference.py"
+    ]
+  },
+  "wallet": {
+    "agentApiVoice": "reviewable code/APK device pending",
+    "currentApkSha256": "5db25b4f1163639ab873acd8f1ce7eadd1985914ccdb3fe963c0688503058ac0",
+    "sourceAssociationsMatched": 30,
+    "actualAudioOrProviderAcceptance": false,
+    "alreadyActiveNext": "minimum constant-time native recovery provider; worker commentary reports 72 public comparisons and 2 ABI compilation; no final delivery reviewed",
+    "deviceAuthorizationPending": true
+  },
+  "node": {
+    "readyBatch": "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+    "sourceAssociationsMatched": 39,
+    "archiveAssociationsMatched": 37,
+    "nextAssignedScope": "Persist observed unknown boot/clean/HALT failure responsibility and reject future writes; preserve limits when fault latch cannot persist",
+    "independentEngineeringReview": "not_run",
+    "professionalReview": "not_run"
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "existingUserAction": "Prior wallet USB authorization request remains; manager did not repeat or answer for user",
+  "nextAction": "Review node terminal-fault latch and wallet minimum recovery-provider deliveries once ready; integrator reviews exact anchor and adds matching CI"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T05:45:27Z",
+  "id": "N026-L1",
+  "status": "source_addressed_independently_reviewed015_registered017;professional_not_claimed",
+  "file": "native/node-runtime/internal/recovery/recovery.go",
+  "method": "Session.Snapshot",
+  "observation": "Only checks child.closed, then journal.Snapshot and cached status; parent boot.Session status is not sampled here",
+  "parentMethodsRead": [
+    "boot.Session.Snapshot",
+    "boot.Session.HaltKnownHistory",
+    "boot.Session.ReportDevelopmentFailure"
+  ],
+  "existingTestScope": "node016 only child Snapshot/Close alias lifetime; parent closes after child",
+  "runtimeReproduced": true,
+  "financialImpactDemonstrated": false,
+  "assignment": "MANAGER-NODE-026",
+  "updatedAt": "2026-10-16T07:14:18Z",
+  "authorRuntimeEvidence": {
+    "oldExit": 1,
+    "fixedRefusals": 96,
+    "fixedExit": 0,
+    "oldRejectionFailures": 96,
+    "managerExecution": false,
+    "targetedRaceWarnings": 0
+  },
+  "review": "docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-2026-10-16.json",
+  "independentReviewCompleted": true,
+  "runtimeReproducedBy": "Node026 author bounded old-source consumer; manager checked recorded raw/source/artifact identity without execution",
+  "independentReview": "docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-integration-2026-10-16.json",
+  "registrationReview": "docs/progress/collaboration/project-manager/review-reviewed-candidate-integration-2026-10-16.json"
+}

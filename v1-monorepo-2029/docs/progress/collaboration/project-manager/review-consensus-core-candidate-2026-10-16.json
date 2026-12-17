@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T08:05:25Z",
+  "dispatch": "MANAGER-WALLET-020",
+  "disposition": "delivered_needs_changes_in_final_source",
+  "delivery": {
+    "closure": "docs/progress/evidence/consensus-core-candidate-2026-10-16/closure.json",
+    "sha256": "ced0b5a7bac33b8e74f4acd550a679b073ccb586d1d54349b40de3e73d3db07f",
+    "managerAssociation": {
+      "references": 33,
+      "matched": 33,
+      "scope": "closure, source manifest and execution associations read earlier in this heartbeat; metadata identity only"
+    }
+  },
+  "authorRuntime": {
+    "topLevelPasses": 14,
+    "subcasePasses": 28,
+    "scope": "new given-context single-height Go candidate; actual reused codecs/BLS/quorum; positive persistence is assumed structural ACK, actual legacy Linux store rejected before append",
+    "independentRuntime": false
+  },
+  "independentPreflight": {
+    "dispatch": "MANAGER-NODE-030",
+    "disposition": "preliminary_needs_changes_for_fixed_snapshot",
+    "manifest": "docs/progress/collaboration/node-infra/reviews/consensus-core-source-preflight-20261016/source-manifest.json",
+    "sha256": "b9fc3696937bf5a8668d3f2bbd572fe0e704c5a1fa597f5719a493df3b2203b3",
+    "managerReferences": 39,
+    "managerMatches": 39,
+    "projectExecutions": 0,
+    "finalSourceAccepted": false,
+    "changedFinalSources": [
+      "kernel.go",
+      "kernel_external_test.go"
+    ]
+  },
+  "managerFinalSourceObservation": {
+    "kernelSha256": "90c073281b2b7dff7912cb1003efc66158a40155002f118013dff780ab84ccfc",
+    "responsibilitySha256": "2bde10e17b508ab89fb2415a6a393385413f69f91ec5a3e9ad08349d23d8da5f",
+    "scope": "Direct source read of final020 relevant paths before021 mutation; both residual paths still apply; not a full final code or independent professional review",
+    "findings": [
+      "030-Q1",
+      "030-Q2"
+    ],
+    "dynamicallyReproducedByManager": false
+  },
+  "schemaIssue": {
+    "command": "node scripts/handoff.mjs check",
+    "exitCode": 1,
+    "message": "证据状态/范围缺失: E-CONSENSUS-CORE-CANDIDATE-20261016",
+    "invalidResult": "passed_selected_new_consumer_pending_external_review",
+    "assigned": "MANAGER-WALLET-021",
+    "sourceSnapshotRefreshed": false
+  },
+  "next": "021 targeted correction and meaningful changed-source regression; then fixed-final independent review; actual full-state durable store/recovery and trusted history/block integration remain necessary",
+  "actualConsensusAvailable": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false
+}

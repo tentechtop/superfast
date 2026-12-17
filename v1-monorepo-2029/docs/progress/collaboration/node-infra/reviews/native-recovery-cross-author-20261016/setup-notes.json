@@ -1,0 +1,9 @@
+{
+  "observedFailures": [
+    {"command":"py -3.10 -c import Crypto/cryptography probes","result":"ModuleNotFoundError; neither optional package installed","resolution":"No install; independent public-fact reference uses only stdlib and newly written SEC2 affine / Keccak-f formulas."},
+    {"command":"py -3.10 facts.py (initial version)","exitCode":1,"error":"UnicodeDecodeError: 'gbk' codec can't decode byte 0x84 in position 11740: illegal multibyte sequence","resolution":"Set explicit UTF-8 when reading public multilingual Trezor JSON; unrelated to reviewed native code."},
+    {"command":"web open Unicode15 normalization URLs","result":"Web reader internal error","resolution":"Use existing official NormalizationTest file only after checking its fixed official raw SHA256; selected U+1E030 line is saved. Unicode UAX15 primary search page was also read."}
+  ],
+  "candidateCodeModified":false,
+  "oldSuitesRepeated":false
+}

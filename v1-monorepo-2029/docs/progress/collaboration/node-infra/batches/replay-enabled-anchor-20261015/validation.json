@@ -1,0 +1,57 @@
+{
+  "batch": "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+  "stage": "ready_for_review",
+  "at": "2026-10-16T00:27:44.044Z",
+  "run": {
+    "id": "2026-10-16T00-24-45-541Z",
+    "log": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/runs/2026-10-16T00-24-45-541Z",
+    "linux": "/tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q",
+    "build": ".build/collaboration/node-infra/replay-enabled-anchor-20261015/2026-10-16T00-24-45-541Z"
+  },
+  "commandsPassed": 15,
+  "counts": {
+    "boot": {
+      "topLevel": 17,
+      "includingSubtests": 119,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 5,
+    "refusals": 22,
+    "actualSIGKILLs": 16,
+    "enableAndWriteCutPoints": 9,
+    "anchoredNegativeImages": 6
+  },
+  "executedCodeTestsAndScriptsUnchanged": true,
+  "documentationOnlyDrift": 1,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss / disk-full / syscall device faults",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "intent/boot/clean-close/HALT unknown IO including clean persisted despite error",
+    "anchor+log deletion / same-inode internally consistent rollback / all-local rollback or clone / external freshness",
+    "initialization/enrollment/migration gaps",
+    "complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

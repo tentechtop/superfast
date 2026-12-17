@@ -1,0 +1,13 @@
+{
+  "id": "MANAGER-NODE-029",
+  "preparedAt": "2026-10-16T07:22:03Z",
+  "status": "delivered_finite_offline_scope_pending_independent_review",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a14377-45c9-7ca0-88cb-ebcd90196280",
+  "prompt": "MANAGER-NODE-029：028已完成，018标准handoff已真实通过，现从钱包UI复审回到**节点共识的必要冻结前置实现**。当前节点仍无真实P2P/HotStuff-2/同步/完整块管线，不能跳过F1–F8门直接声称测试网。具体缺项有直接源码/契约依据：tests/models/consensus/handoff/core.mjs首行明确独立且不导入SafetyCore/Recovery；docs/protocol-freeze/handoff-contract.md:3说明已有两者分项不证明组合安全；recovery-contract.md保留组合未完成。\n\n本批实现一个小而真实的新离线组合消费者，重点**Recovery与Handoff跨高度边界**，按必要性复用SafetyCore公开动作/观察。精确写边界仅新tests/models/consensus/composed-handoff-recovery/（模块、固定有限配置、测试/运行入口、README），本方docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/及status/handoff，必要.build同名。旧tests/models/consensus/{core.mjs,recovery/,handoff/,pacemaker/}全部只读，不修改原配置/实现/版本/原输出；不写native/runtime、钱包、rootCI/全局current/manifest/版本/提交/tag。钱包019同时写其原生责任接线，文件互不重叠；不得对其WIP刷新摘要。根接线只提精确请求，管理者后续安排独立审阅。\n\n先读当前AGENTS、consensus-state-machine/model-spec/recovery-contract/handoff-contract与旧模块公开导出和实际见证/未验边界。不要发明新的共识规则或把旧六字段模型当当前七字段的真实wire。组合状态/适配应保留network/chain/genesis/height/rules/set/parent完整上下文；旧组件只支持抽象六字段或单key/单高度时，必须显式命名映射/假设和未证明项，不静默补chainID或把它当真实编码验证。若复用公开导出需要adapter，在新目录中做薄适配；不复制整套旧状态机，也不写一套让自己只检查自己bool的假组合。确有不可避免的旧接口/未定规则阻断时保存已实施部分与最小精确请求，不擅改旧规范或认领完整组合通过。\n\n第一批有界范围：已给定可信H0、H1/H2、一个诚实签名责任主体（可在集合中变权/退出）、有限候选块/view与明确磁盘动作/Crash/Restart/迟到回调。由实际旧Recovery动作推进耐久映像/入口/锁/EXIT/签名与apply观察，由实际Handoff动作推进旧最终证明、完整应用映像、转换记录、规则支持/新context admission；组合适配器约束双方入口，不能绕过各自transition伪造最终状态。若真正调用SafetyCore，则记录真实动作关联；若仍仅依赖其证书/安全投票有效性作为假设，明说未完成三组件全组合，不拼凑通过标签。\n\n新增验证必须有非空正向见证：H1合法完成/完整应用/转换耐久/核验后H2可进入（主体退出则不签H2）；并覆盖在最终意图/应用发布/transition保存/entry启用前后的crash-restart，旧高度迟到签票/回调不能在H2准入后新取得旧高度共识签票许可，部分映像/unsupported rules/knownHALT或unknown不能被另一组件“已就绪”冲掉，观察者apply/sign历史跨崩溃保留且无重复应用。不要把重发原已耐久字节当新签名，也别禁止协议允许的行为。至少保留能命中跨组件缺少admission gate或丢失耐久完成条件等具体错误变体的反例；变体只放新目录，不改原模块。是否覆盖所有这些项按实际可达图逐条说，不用假计数。\n\n只运行新消费者/新有界配置、必要负变体和适用静态检查；用现成Node标准库，不下载工具/安装Windows、不运行旧全套/旧六race/crypto/钱包/C/JNI/原015。探索设明确可记录状态/时间界限，完成空间才passed，预算耗尽写interrupted。先保证一个指定小配置可穷尽或一组真实跨模块见证可完整重放，范围不足如实交付，不为堆状态数重复原已过矩阵。这里不是生产共识实现、归纳证明、真实签票/IO/P2P/finality/专业批准，fullProtocolFrozen/funds/milestone保持false。\n\n交付新源码/旧复用源固定hash、确切命令/runtime/raw/非空见证/反例、状态数深度与预算、动作到契约映射、独立/专业/真实节点未验情况和最小下一实现依赖。执行者只写自己交付，无需跨对话回信。",
+  "confirmedAt": "2026-10-16T07:23:50Z",
+  "turnId": "01a14397-2068-7b21-b4c0-eb931a6990a7",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:66",
+  "deliveredObservedAt": "2026-10-16T07:52:43Z",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-consensus-composed-handoff-recovery-2026-10-16.json"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T06:12:26Z",
+  "dispatchId": "MANAGER-NODE-026",
+  "batch": "docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/",
+  "result": "delivered_identity_and_bounded_contract_read_complete_independent_wallet_review_pending",
+  "scope": "Manager read-only source/contract/raw/hash association; no test or binary execution and not independent/professional acceptance",
+  "sourceManifestSha256": "f912f934d2a5597f384d6cd04fd71880884b724319b56bf94d28cbb5c169f107",
+  "associations": [
+    {
+      "group": "current_runtime",
+      "checked": 63,
+      "matched": 63,
+      "mismatches": 0
+    },
+    {
+      "group": "repository_execution_inputs",
+      "checked": 159,
+      "matched": 159,
+      "mismatches": 0
+    },
+    {
+      "group": "delivery",
+      "checked": 103,
+      "matched": 103,
+      "mismatches": 0
+    },
+    {
+      "group": "production_preimage",
+      "checked": 1,
+      "matched": 1,
+      "mismatches": 0
+    }
+  ],
+  "associationLimit": "Local repository and delivery hashes verified; Linux staging association is author-recorded and was not independently re-executed",
+  "production": {
+    "path": "native/node-runtime/internal/recovery/recovery.go",
+    "after": "b06882bc7ba4877a9d57ccf9bc0635350f2f012c3c4083dd705c573b5ebdee33",
+    "delta": "2 comment lines and 3 existing parent Snapshot guard lines; child Close unchanged",
+    "before": "02d04979b0698d63341d8715d879c5dfd616874dc9bf0a0b6660addd2211f7a2"
+  },
+  "newConsumer": {
+    "sha256": "16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23",
+    "path": "native/node-runtime/internal/recovery/parent_lifetime_linux_test.go"
+  },
+  "boundedRead": {
+    "resource": "Parent refusal does not mark child closed; explicit Close still releases journal",
+    "overlap": "Read passing parent health check before overlapping stop may finish successfully; completed-stop new reads must reject",
+    "result": "No additional issue observed in guard/error/Close resource boundary",
+    "fundsOrFreshnessAuthorityAdded": false,
+    "parentErrors": "ErrClosed/ErrUnknown/ErrHalted, exact returned error and zero child view/status"
+  },
+  "authorValidation": {
+    "fixed": {
+      "passedEntries": 14,
+      "dataRaceWarnings": 0,
+      "newParentLeafCases": 8,
+      "exitCode": 0,
+      "postTerminalRefusals": 96,
+      "selector": "^(TestRecoveryParentLifetime|TestRecoverySessionCopiesSnapshotAndClose)$",
+      "sha256": "e6d03f789cf596d04663fa2dad182a6dc9a060de208011bcec9030a93609da37",
+      "runs": 1
+    },
+    "old": {
+      "postTerminalRejectionAssertionFailures": 96,
+      "exitCode": 1,
+      "runs": 1,
+      "sha256": "148c96edff0e24aded0c7280742e03fdaa0ac23fa67ba59f3ab643d6e53f293e"
+    },
+    "limits": [
+      "Synthetic public failure propagation is not real IO failure injection",
+      "Parent/read overlap not dynamically exercised or exhausted",
+      "Fixed logical journal/identity/checkpoint bytes compared; physical Pebble WAL/SST/MANIFEST excluded",
+      "Author test is not independent or professional approval"
+    ],
+    "platform": "Cached Linux Go1.24.6/Zig0.14.1 CGO1 race; not Windows/Android or blocked wallet015"
+  },
+  "independentReview": "pending wallet availability after current014 fixed delivery",
+  "next": "Wallet independently reviews exact five-line Go delta/new consumer, then root script owner adds RecoveryParentLifetime$ selector and registers exact sources; no repeat of passed same-version business checks",
+  "globalSyncPerformed": false,
+  "managerBusinessSuitesRerun": false,
+  "managerDeviceCalls": 0,
+  "F001Closed": false,
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false
+}

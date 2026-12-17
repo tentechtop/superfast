@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-15T13:50:50Z",
+  "batch": "NODE-INFRA-REPLAY-WRITE-INTENT-20261015",
+  "type": "Limited manager static and evidence inspection",
+  "artifactBindings": [
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/source-manifest.json",
+      "rawSha256": "024e036f7e13dbe379b6ca88967d6a8ed8dbca64fd54ea4ae27cf9b1e8606a4b"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/changes.json",
+      "rawSha256": "9ef4bed1a9fa8361704f47a4572a0ca2858395b6d9ca147524d874db303527da"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/contract.md",
+      "rawSha256": "2bbe1a28e53d95a0cb008fc6f7f013646733b5c8fc12cb52dc8024ab2012c99f"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/validation.json",
+      "rawSha256": "843d0b388b77f901e03af783b1c608ae835ed30041c827cc97bf2d0894be87de"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/runs/2026-10-15T13-36-36-189Z/linux-process-replay-write.stdout.raw",
+      "rawSha256": "dcc7b46349c8f36f8e2d27a8741bd6bb49d83d5b399caa807f9267dbdc90eacb"
+    }
+  ],
+  "sourceBinding": {
+    "count": 35,
+    "mismatches": [],
+    "observedBeforeNextBatch": true
+  },
+  "sourcesRead": [
+    "replay_write_codec.go",
+    "replay_write_linux.go",
+    "replay.go",
+    "session.go close path",
+    "contract.md",
+    "handoff.md",
+    "selected actual process output and test case inventory"
+  ],
+  "findings": [
+    "Complete 626-byte operation binds actual before/after checkpoint and fixed network/storage/run/boot; owned CAS precedes durable intent append.",
+    "Receipt sequence and full payload are checked before any checkpoint DB mutation; errors stop shared handles and prevent clean close.",
+    "Reopen rechecks the full operation chain and exact final checkpoint, requiring matching same-run clean completion for the newest run.",
+    "This deliberately refuses checkpoint ACK followed by unclean termination; it is a conservative development candidate and does not prove production recovery or liveness.",
+    "No independent activation anchor currently distinguishes deleted intent logs from never-enabled roots; next node task addresses this declared gap.",
+    "Intent/clean/boot/HALT IO, external freshness, race, power loss and required professional/independent approval remain incomplete."
+  ],
+  "disposition": "No blocker identified within limited reviewed scope; integrator must review exact version and update consumers/CI without reusing old ACK-then-kill acceptance.",
+  "testsRepeated": false,
+  "professionalApproval": false,
+  "globalStateChanged": false
+}

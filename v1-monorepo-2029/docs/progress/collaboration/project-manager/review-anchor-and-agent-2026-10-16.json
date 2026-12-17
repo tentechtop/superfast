@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T00:31:52Z",
+  "role": "project_manager",
+  "scope": "Limited read-only implementation/evidence checks; no repeated business test execution; not independent engineering or professional approval",
+  "node": {
+    "batch": "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+    "delivery": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/",
+    "sourceManifestSha256": "e0b8ef1c1616448b9afeb15313584fc796ae929bb8d397cd3ff1d1fa156320a5",
+    "contractSha256": "bad96e732b1b47df9fb1407fdf5d2b811d99008e1f8b6ace113270eafc2e0c05",
+    "validationSha256": "4422ccf49afb850ae75242fe5efa818439d2cb0dbe8ee7ec5ae54593825932f9",
+    "changesSha256": "605abcfbe23eef05a76e63de43d1d8d2bfabee80539432dcfb83f717df030b2f",
+    "sourceCount": 39,
+    "sourceHashMismatches": 0,
+    "archivedBaselineFiles": 37,
+    "archiveHashMismatches": 0,
+    "protectedOriginalSourceCount": 35,
+    "protectedCurrentHashMismatches": 0,
+    "readFiles": [
+      "contract.md",
+      "handoff.md",
+      "validation.json",
+      "changes.json",
+      "replay_anchor_codec.go",
+      "replay_anchor_linux.go",
+      "replay_write_linux.go",
+      "session.go",
+      "halt.go",
+      "identity.go"
+    ],
+    "observedBehavior": [
+      "610-byte anchor binds first identity, root/log dev+inode, exact header and actual baseline",
+      "Log and anchor synchronized before first append/checkpoint; no eager enable for noop",
+      "Missing or unanchored logs reject before next application boot/checkpoint/clean write",
+      "Full intent chain/last DB target and same-run clean boundary retained",
+      "No automatic migration; complete unacknowledged empty-log anchor may resynchronize only with exact identity/baseline"
+    ],
+    "evidenceInspected": {
+      "commands": 15,
+      "nonzeroExitCodes": 0,
+      "topLevelTests": 27,
+      "testsIncludingSubtests": 159,
+      "processCutPoints": 9,
+      "negativeImages": 6,
+      "actualSIGKILLs": 16,
+      "startupAcks": 5,
+      "refusals": 22,
+      "processRawSha256": "05be7da5e54cbebe93f3188fbe13ba3a53d02ed1b59219742748926c10a6f051",
+      "pythonAnchorBytes": 610,
+      "pythonInvalidVariants": 11
+    },
+    "findings": "No blocker to the next isolated fault-persistence candidate found in this limited review. Existing unknown clean-write persistence remains explicitly unresolved.",
+    "unresolved": [
+      "clean/boot/HALT/intent IO and failure to persist a fault marker",
+      "same-inode consistent rollback, anchor+log deletion and all-local rollback/clone/freshness",
+      "full initialization/enrollment/migration",
+      "race, physical faults/power loss, mobile node host, independent/professional review and CI approval"
+    ]
+  },
+  "wallet": {
+    "batch": "AGENT-API-VOICE-20261015",
+    "handoff": "docs/progress/evidence/agent-api-voice-2026-10-15/handoff.json",
+    "sourceCount": 30,
+    "sourceHashMismatches": 0,
+    "apkSha256": "5db25b4f1163639ab873acd8f1ce7eadd1985914ccdb3fe963c0688503058ac0",
+    "apkActualHashMatches": true,
+    "rawEvidenceSampled": [
+      "agent-tests-guard.raw.txt: 12 pass / 0 fail",
+      "multipart-public.raw.txt: 14 public byte checks / 4,900,024 bytes"
+    ],
+    "scope": "Evidence association and stated coverage checked; wallet tool/persistence/audio implementation not independently reviewed by manager in this record",
+    "deviceAcceptance": "not_run; USB authorization pending in wallet chat",
+    "independentReview": "not_run",
+    "professionalReview": "not_run",
+    "nextAlreadyActive": "Minimum native recovery provider; no duplicate continue sent"
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false
+}

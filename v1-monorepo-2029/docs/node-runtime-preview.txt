@@ -1,0 +1,25 @@
+Superfast Blockchain Node - internal runtime preview
+
+Windows x64. Extract both files together, then run in a terminal:
+
+  .\superfast-node.exe
+
+Default endpoint: http://127.0.0.1:19100
+  GET /v1/runtime     actual process status
+  GET /health/live    200 while the process is running
+  GET /health/ready   503 because no blockchain is initialized
+
+Press Ctrl+C in the owning terminal to stop the process.
+Use --version to inspect the embedded software version.
+Port conflicts fail explicitly. Only loopback IP listening is supported.
+
+This preview has no database, P2P, consensus, account funds, transaction
+submission, wallet signing, AI service or administration login.
+It is a portable runtime component. The Windows desktop installer, tray,
+startup setting and bundled administration client remain under development.
+
+For Android USB testing of this runtime only:
+  adb reverse tcp:19100 tcp:19100
+Then enter http://127.0.0.1:19100 in the preview app's connection panel.
+The USB forwarding lasts only while configured on that connected device.
+Normal LAN access still requires the future authenticated TLS transport.

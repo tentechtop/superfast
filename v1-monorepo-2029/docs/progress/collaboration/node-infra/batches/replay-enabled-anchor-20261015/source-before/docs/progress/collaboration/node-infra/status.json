@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-REPLAY-WRITE-INTENT-20261015",
+  "previousBatch": "NODE-INFRA-INIT-IDENTITY-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "updatedAt": "2026-10-15T13:41:10.863Z",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/internal/boot/",
+    "native/node-runtime/README.md",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/replay-write-intent-20261015/"
+  ],
+  "scope": "Durable append-only full checkpoint operation intents. After intent ACK, checkpoint IO/guard failure or unclean stop refuses reopen. Successful operations resolve only through exact-state verification and the existing clean-close boundary.",
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "baselineSnapshot": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/source-before",
+  "delivery": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/handoff.md",
+  "validation": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/source-manifest.json",
+  "changes": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/changes.json",
+  "result": {
+    "boot": {
+      "topLevel": 12,
+      "includingSubtests": 59,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualCLI": {
+      "startupAcks": 3,
+      "refusals": 8,
+      "actualSIGKILLs": 7,
+      "checkpointCutPoints": 6
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-replay-write-intent-20261015-UzRYgN",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "Integrator alone: review exact version and add protected checkpoint intent/new process checks. Old checkpoint ACK->SIGKILL unconditional recovery no longer applies. No Windows delivery."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Integrator alone: record bounded after-intent protection and remaining clean/intent/boot/HALT IO, freshness/professional/full-freeze/stage gates."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+=== RUN   TestHaltDurableOneWayAndCopiesStop
+--- PASS: TestHaltDurableOneWayAndCopiesStop (0.24s)
+=== RUN   TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite
+--- PASS: TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite (0.05s)
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error
+--- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry (0.02s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written (0.01s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error (0.01s)
+=== RUN   TestHaltProcessHelper
+    halt_linux_test.go:161: process helper
+--- SKIP: TestHaltProcessHelper (0.00s)
+=== RUN   TestReplayIndependentCheckpointVector
+--- PASS: TestReplayIndependentCheckpointVector (0.00s)
+=== RUN   TestReplayCASAndNoRegression
+=== RUN   TestReplayCASAndNoRegression/revision
+=== RUN   TestReplayCASAndNoRegression/size
+=== RUN   TestReplayCASAndNoRegression/domain
+=== RUN   TestReplayCASAndNoRegression/same_revision_state
+=== RUN   TestReplayCASAndNoRegression/same_revision_hash
+=== RUN   TestReplayCASAndNoRegression/higher_without_bytes
+--- PASS: TestReplayCASAndNoRegression (0.11s)
+    --- PASS: TestReplayCASAndNoRegression/revision (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/size (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/domain (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_state (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_hash (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/higher_without_bytes (0.00s)
+=== RUN   TestReplayUnknownWriteStopsReadsAndCleanMarker
+--- PASS: TestReplayUnknownWriteStopsReadsAndCleanMarker (0.02s)
+=== RUN   TestReplayCorruptionPoisonsSession
+--- PASS: TestReplayCorruptionPoisonsSession (0.01s)
+=== RUN   TestDurableBootLifecycleAndExclusiveOwner
+--- PASS: TestDurableBootLifecycleAndExclusiveOwner (0.15s)
+=== RUN   TestSessionCopiesShareConcurrentCloseAndSnapshots
+--- PASS: TestSessionCopiesShareConcurrentCloseAndSnapshots (0.10s)
+=== RUN   TestUnknownWriteDoesNotPublishOrRetry
+--- PASS: TestUnknownWriteDoesNotPublishOrRetry (0.02s)
+PASS

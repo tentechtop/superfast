@@ -1,0 +1,12 @@
+{
+  "id": "MANAGER-WALLET-FIX-017",
+  "preparedAt": "2026-10-16T04:24:08Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a142ea-a331-7782-bd24-3d406dfe2f0d",
+  "prompt": "MANAGER-WALLET-FIX-017：FIX016已交，管理者核4新源/4前像/25class/8raw/1java-execution一致，读Summary新一致性、Request.Delivery及Panel收尾代码/原stdout。closure7256a2801c363c3f4467f66aa542091ba035f6e75cb40eab98af38cfea428886；16/232中原10/153、新6/79只为纯公开Java，Android Handler/实际shutdown/unregister/OOM仍not_run。节点将只读核对本修订，3源和test保持稳定。\n\n021固定009 runner/CI只读审阅已交，另有一项P2源码工程缺口 **021-Q1**：check.cjs sha278441ebe19a829ffa62ab9980d108af54cab6757fc54c39be779794c2366066，93–100行child env漏过滤JDK_JAVAC_OPTIONS。node从已安装JDK21的lib/src.zip Main.java/CommandLine.java原文核实javac先解析它再加显式argv，旧Windows运行受影响并未证明，不标攻击/资金事故。报告 docs/progress/collaboration/node-infra/reviews/custody-observation-summary-ci-quality-20261016/review.md；manifest1d713443de2ba9470a98a1508b07eda4d85f79162eab9c097712b56628c9ccb5，4源/前像快照+42产物raw+2JDK主源文本+2SDK+10metadata+21delivery全部hash匹配。\n\n请做一个准确小修正：仅 tests/native/custody-observation-summary/check.cjs 的子进程环境过滤，加入JDK_JAVAC_OPTIONS，并在Windows按环境名不区分大小写排除全部已知注入选项（CLASSPATH/JAVA_TOOL_OPTIONS/_JAVA_OPTIONS/JDK_JAVA_OPTIONS/JDK_JAVAC_OPTIONS）。不改process.env或用户持久配置，不输出任意环境值；只构造本runner的child env。保留runner原像和009原材料，不回退FIX016源/test；不修改package/workflow/编译来源或扩大执行main。\n\n写边界仅该runner、新evidence小目录及你拥有的全局登记。适用新入口验证只需一次：在本次子进程测试环境设一个公开无害但会使未过滤javac失败的JDK_JAVAC_OPTIONS值（及适用Windows名字变体），确认修后正常干净编译/原公开main、已知选项确实不传入；可用纯env过滤断言补大小写，但不复制另一套runner或伪造JDK/SDK。只测这个新失败边界，不执行原旧runner作对照，不重跑已有缺JDK/原生C/kill/race/原015。原16/232仅复用，不加成新业务/独立安全通过。原始退出码/stderr/来源和清理键名可核，不记真实凭据/环境值；Linux/remote未跑保持，没工具不安装。\n\n将021-Q1源码修正和未验证限制独立交付，旧009 needs_changes工程记录保留；FIX016未被本runner修订提升为Android/专业接受。F001/原015平台拦截/真实写入口/资金/全冻结保持。不是只刷新摘要或把旧通过套新源。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T04:24:27Z",
+  "activeTurnId": "01a142f3-fd8f-70f0-9535-6ade6e862a00",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:46"
+}
+

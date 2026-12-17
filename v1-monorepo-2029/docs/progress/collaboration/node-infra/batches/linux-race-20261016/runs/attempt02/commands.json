@@ -1,0 +1,100 @@
+[
+  {
+    "name": "host-facts",
+    "program": "wsl.exe",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "sh",
+      "-c",
+      "id; uname -srm; getconf GNU_LIBC_VERSION; stat -f -c %T \"$1\"; file \"$2\" \"$3\"; sha256sum \"$4\" \"$5\"; cat \"$4\"",
+      "sh",
+      "/tmp/superfast-linux-race-20261016-sKvcqK",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/bin/go",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/zig-x86_64-linux-0.14.1/zig",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/LICENSE",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/zig-x86_64-linux-0.14.1/LICENSE"
+    ],
+    "startedAt": "2026-10-16T02:08:29.827Z",
+    "stdout": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/host-facts.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/host-facts.stderr.raw.txt",
+    "exitCode": 0,
+    "endedAt": "2026-10-16T02:08:30.292Z",
+    "stdoutRawSha256": "5a53c00d680826ebf6a3c7c77e6a0ab00f2c8dcafe92c4b38f3ae1539804579b",
+    "stderrRawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+  },
+  {
+    "name": "go-version",
+    "program": "wsl.exe",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/bin/go",
+      "version"
+    ],
+    "startedAt": "2026-10-16T02:08:30.304Z",
+    "stdout": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/go-version.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/go-version.stderr.raw.txt",
+    "exitCode": 0,
+    "endedAt": "2026-10-16T02:08:30.678Z",
+    "stdoutRawSha256": "ce575656fa0538d35923b17eb197236b5cd910ac15bea52752186d10b1936fe6",
+    "stderrRawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+  },
+  {
+    "name": "zig-version",
+    "program": "wsl.exe",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/tools/zig-x86_64-linux-0.14.1/zig",
+      "version"
+    ],
+    "startedAt": "2026-10-16T02:08:30.689Z",
+    "stdout": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/zig-version.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/zig-version.stderr.raw.txt",
+    "exitCode": 0,
+    "endedAt": "2026-10-16T02:08:30.859Z",
+    "stdoutRawSha256": "c6fb87657a4ee72e2b549cdd39c12854fdbecbdfef033c04f523d4bfcb02aa4c",
+    "stderrRawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+  },
+  {
+    "name": "cc-version",
+    "program": "wsl.exe",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOWORK=off",
+      "GOPROXY=off",
+      "GOSUMDB=off",
+      "GOFLAGS=-mod=readonly -buildvcs=false",
+      "GOOS=linux",
+      "GOARCH=amd64",
+      "CGO_ENABLED=1",
+      "GOMAXPROCS=4",
+      "GOMODCACHE=/tmp/superfast-linux-race-20261016-sKvcqK/module-cache",
+      "GOCACHE=/tmp/superfast-linux-race-20261016-sKvcqK/go-cache",
+      "GOPATH=/tmp/superfast-linux-race-20261016-sKvcqK/gopath",
+      "GOTMPDIR=/tmp/superfast-linux-race-20261016-sKvcqK/tmp",
+      "TMPDIR=/tmp/superfast-linux-race-20261016-sKvcqK/tmp",
+      "CC=/tmp/superfast-linux-race-20261016-sKvcqK/cc",
+      "ZIG_GLOBAL_CACHE_DIR=/tmp/superfast-linux-race-20261016-sKvcqK/zig-global-cache",
+      "ZIG_LOCAL_CACHE_DIR=/tmp/superfast-linux-race-20261016-sKvcqK/zig-local-cache",
+      "GORACE=exitcode=66 halt_on_error=1 history_size=2",
+      "/tmp/superfast-linux-race-20261016-sKvcqK/cc",
+      "--version"
+    ],
+    "startedAt": "2026-10-16T02:08:30.867Z",
+    "stdout": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/cc-version.stdout.raw.txt",
+    "stderr": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/runs/attempt02/cc-version.stderr.raw.txt",
+    "exitCode": 1,
+    "endedAt": "2026-10-16T02:08:31.021Z",
+    "stdoutRawSha256": "2d8decfaab1b376c219753c16e26a2db7cecc0e833b3a5c07d6dcdc6d5e321bb",
+    "stderrRawSha256": "0127ca2f96d3ac3ff09197f96faa5678e29c9f043296ab2446350f56be938ca3"
+  }
+]

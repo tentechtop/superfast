@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-16T03:02:27.633Z",
+  "mode": "source-quality-only",
+  "original015Execution": "not_run_platform_interruption",
+  "finding": "F001",
+  "status": "open_pending_appropriate_independent_validation",
+  "oldCandidate": "0.63.0",
+  "oldDisposition": "needs_changes preserved",
+  "reviewedCandidate": "0.64.0",
+  "controller": {
+    "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+    "rawSha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36"
+  },
+  "observedChanges": [
+    "creationGate registration guard",
+    "creationGate publication-admission stop guard",
+    "shared stop then per-attempt cancel outside gate"
+  ],
+  "remainingSourceConcern": {
+    "id": "Q1",
+    "kind": "ordering_requires_validation",
+    "relatedFinding": "F001",
+    "file": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+    "rawSha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36",
+    "lines": [
+      175,
+      178,
+      179,
+      245,
+      251,
+      255,
+      260,
+      264
+    ],
+    "summary": "Gate admission/stop flag, per-attempt cancellation, native entry and result finalization are separate points; result finalization does not recheck shared stop state.",
+    "recommendation": "Clarify linearization and use shared stop/epoch in final result check; retain started-IO disk facts and keep long IO outside the short lock.",
+    "runtimeValidation": "not_run",
+    "closureClaim": false
+  },
+  "authorExistingEvidence": "4groups18checks reported/read only; not independent validation",
+  "newProgramsOrTests": 0,
+  "newDynamicValidation": false,
+  "recommendClose": false
+}

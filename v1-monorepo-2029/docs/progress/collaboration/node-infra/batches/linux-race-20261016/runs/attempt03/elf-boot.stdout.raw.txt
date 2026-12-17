@@ -1,0 +1,78 @@
+/tmp/superfast-linux-race-20261016-sKvcqK/bin/boot.test: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, Go BuildID=Nso2oL7h5sSyz5DpkcCW/95c4cJNQA2VU5T8QB0dY/0nT8S1-Mjb51LAAz6wAn/OUNtFfeb0LyUTglsH3U_, BuildID[sha1]=5ed979924d9511e335eacb22e7c4d6884a56ef08, with debug_info, not stripped
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x1742220
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          26117984 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         12
+  Size of section headers:           64 (bytes)
+  Number of section headers:         48
+  Section header string table index: 46
+
+Elf file type is EXEC (Executable file)
+Entry point 0x1742220
+There are 12 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000001000040 0x0000000001000040
+                 0x00000000000002a0 0x00000000000002a0  R      0x8
+  INTERP         0x00000000000002e0 0x00000000010002e0 0x00000000010002e0
+                 0x000000000000001c 0x000000000000001c  R      0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x0000000000000000 0x0000000001000000 0x0000000001000000
+                 0x0000000000741214 0x0000000000741214  R      0x1000
+  LOAD           0x0000000000741220 0x0000000001742220 0x0000000001742220
+                 0x0000000000a14700 0x0000000000a14700  R E    0x1000
+  LOAD           0x0000000001155920 0x0000000002157920 0x0000000002157920
+                 0x0000000000000798 0x00000000000016e0  RW     0x1000
+  LOAD           0x00000000011560c0 0x00000000021590c0 0x00000000021590c0
+                 0x00000000000813e1 0x0000000000fedf90  RW     0x1000
+  TLS            0x0000000001155920 0x0000000002156920 0x0000000002156920
+                 0x0000000000000000 0x0000000000000008  R      0x8
+  DYNAMIC        0x0000000001155d08 0x0000000002157d08 0x0000000002157d08
+                 0x0000000000000170 0x0000000000000170  RW     0x8
+  GNU_RELRO      0x0000000001155920 0x0000000002157920 0x0000000002157920
+                 0x0000000000000798 0x00000000000016e0  R      0x1
+  GNU_EH_FRAME   0x0000000000728388 0x0000000001728388 0x0000000001728388
+                 0x0000000000003fdc 0x0000000000003fdc  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000001000000  RW     0x0
+  NOTE           0x00000000000002fc 0x00000000010002fc 0x00000000010002fc
+                 0x00000000000000a8 0x00000000000000a8  R      0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .note.ABI-tag .note.go.buildid .note.gnu.build-id .dynsym .gnu.version .gnu.version_r .gnu.hash .hash .dynstr .rela.dyn .rela.plt .rodata .typelink .itablink .gopclntab .eh_frame_hdr .eh_frame 
+   03     .text .plt 
+   04     .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   05     .data .go.buildinfo .go.fipsinfo .noptrdata .bss .noptrbss 
+   06     .tbss 
+   07     .dynamic 
+   08     .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   09     .eh_frame_hdr 
+   10     
+   11     .note.ABI-tag .note.go.buildid .note.gnu.build-id 
+ 212ebf0 T __tsan_init
+ 1794fc0 t runtime.raceinit
+ 17c44e0 t runtime.raceread
+ 17c5cc0 t runtime.raceread.abi0
+ 17c4520 t runtime.racereadpc.abi0
+ 17c45a0 t runtime.racereadrange
+ 17c5d40 t runtime.racereadrange.abi0
+ 1795360 t runtime.racereadrangepc
+ 17c45e0 t runtime.racereadrangepc1.abi0

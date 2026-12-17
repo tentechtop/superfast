@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'../../../../../..'),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p)));
+const minimumPath='docs/progress/evidence/native-recovery-provider-2026-10-15/closure.json',fullPath='docs/progress/evidence/native-recovery-full-2026-10-16/closure.json',minimum=read(minimumPath),full=read(fullPath);
+const snapshot='docs/progress/evidence/native-recovery-full-2026-10-16/';
+const oldSnapshots={'native/wallet-custody/recovery/CMakeLists.txt':'CMakeLists.before.snapshot','native/wallet-custody/recovery/provider-lock.json':'provider-lock.before.snapshot','native/wallet-custody/recovery/mbedtls_minimal.h':'mbedtls_minimal.before.snapshot','.github/workflows/android-recovery-provider.yml':'workflow.before.snapshot','tests/native/recovery-provider/acquire.py':'acquire.before.lf.snapshot'};
+const manifests=[];
+for(const [version,rows]of [['minimum',minimum.association],['full',[...full.source,...full.reused]]]){
+  for(const f of rows){const expected=f.rawSha256||f.sha256,current=path.join(root,f.path),actual=fs.existsSync(current)?hash(fs.readFileSync(current)):null;let source=f.path,state=actual===expected?'current_exact':'drift';
+    if(state==='drift'&&version==='minimum'&&oldSnapshots[f.path]){const candidate=snapshot+oldSnapshots[f.path];if(fs.existsSync(path.join(root,candidate))&&hash(fs.readFileSync(path.join(root,candidate)))===expected){source=candidate;state='historical_snapshot_exact'}}
+    const row={version,path:f.path,expectedRawSha256:expected,currentRawSha256:actual,state,selectedSource:state==='drift'?null:source};
+    if(state!=='drift'){const b=fs.readFileSync(path.join(root,source)),dst=path.join(__dirname,'locked-source',version,f.path);if(fs.existsSync(dst))throw Error('preserve existing review');fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,b);row.reviewCopy=path.relative(root,dst).replaceAll('\\','/')}
+    manifests.push(row);
+  }
+}
+for(const p of [minimumPath,fullPath]){const out=path.join(__dirname,path.basename(path.dirname(p))+'-closure.json');fs.writeFileSync(out,fs.readFileSync(path.join(root,p)))}
+const runtime=read('docs/progress/collaboration/node-infra/batches/initialization-fault-proof-20261016/source-manifest.json').current;
+for(const f of runtime)if(hash(fs.readFileSync(path.join(root,f.path)))!==f.rawSha256)throw Error('node runtime drift '+f.path);
+fs.writeFileSync(path.join(__dirname,'node-runtime-baseline.json'),JSON.stringify(runtime,null,2)+'\n');
+fs.writeFileSync(path.join(__dirname,'source-lock-check.json'),JSON.stringify({at:new Date().toISOString(),minimumClosure:minimumPath,fullClosure:fullPath,scope:'Cross-author bounded engineering review; no host WIP, no professional/side-channel approval',reviewerIsImplementationAuthor:false,manifests},null,2)+'\n');
+fs.writeFileSync(path.join(root,'docs/progress/collaboration/node-infra/status.json'),JSON.stringify({schemaVersion:1,batch:'NODE-REVIEW-NATIVE-RECOVERY-CROSS-AUTHOR-20261016',previousBatch:'NODE-INFRA-INITIALIZATION-FAULT-PROOF-20261016',ownerRole:'node_infrastructure_cross_author_reviewer',coordinator:false,stage:'in_progress',updatedAt:new Date().toISOString(),writePaths:['docs/progress/collaboration/node-infra/reviews/native-recovery-cross-author-20261016/','docs/progress/collaboration/node-infra/status.json','docs/progress/collaboration/node-infra/handoff.md','.build/collaboration/node-infra/native-recovery-cross-author-20261016/'],globalFilesWritable:false,runtimeWritable:false,reviewerIsImplementationAuthor:false,independentSourceReading:true,professionalReview:false,fullProtocolFrozen:false,milestoneCompleted:false,productionFundingEnabled:false,delivery:'docs/progress/collaboration/node-infra/reviews/native-recovery-cross-author-20261016/handoff.md'},null,2)+'\n');
+console.log(JSON.stringify({entries:manifests.length,currentExact:manifests.filter(x=>x.state==='current_exact').length,historicalExact:manifests.filter(x=>x.state==='historical_snapshot_exact').length,unresolvedDrift:manifests.filter(x=>x.state==='drift').map(x=>x.path),runtimeUnchanged:runtime.length}));

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T01:14:23Z",
+  "scope": "Limited manager read-only implementation/evidence checks; no business tests rerun; no independent engineering/professional/side-channel acceptance",
+  "node": {
+    "batch": "NODE-INFRA-ENROLLMENT-RESUME-20261016",
+    "sourceManifestSha256": "22521746777ec651396a73a0bd47046a5a41db743f1e1ad1aee0aa45e8052ff3",
+    "contractSha256": "5e7e54b3020cfd7e63feed8ca023604629378476c32d6923a9a4015ffb708c7e",
+    "validationSha256": "710e7b9dc06567e9ebbadb1254d5a7379b227364d01f0d2b79cd0a591fced00e",
+    "sources": 57,
+    "sourceMismatch": 0,
+    "archiveFiles": 51,
+    "archiveMismatch": 0,
+    "protectedFiles": 35,
+    "protectedMismatch": 0,
+    "readPaths": [
+      "contract/handoff/validation",
+      "boot/enrollment.go",
+      "boot/enrollment_linux.go",
+      "recovery/enrollment.go",
+      "recovery/recovery.go",
+      "boot/path_identity_linux.go completion/guard"
+    ],
+    "checkedBehavior": [
+      "Only original identity/config-bound complete 422-byte intent plus 496-byte image may resume",
+      "Owned handle rechecks ReplayPoint validity, actual CAS and exact journal image before first commit",
+      "Early unsealed windows, missing/replaced/rewritten history refuse, no silent recreation",
+      "Wrong bootstrap rejects before permanent history HALT; existing fault/HALT/unclean first point stay terminal",
+      "Pending enrollment without bootstrap refuses startup"
+    ],
+    "evidence": {
+      "commands": 15,
+      "nonzero": 0,
+      "topLevelTests": 19,
+      "includingSubtests": 94,
+      "actualSIGKILLs": 27,
+      "startupAcks": 7,
+      "refusals": 44,
+      "processRawSha256": "eb9395057b855c595fa8d19c64125b64415a0a93e8fe45f67f2a7a2d21476219"
+    },
+    "sharedOwnerRequest": "Pure DevelopmentIdentity helper in account-signed-journal candidate to replace local SFASJID1 thin adapter without changing existing domain or bytes",
+    "nextNecessaryScope": "Observed initial identity/completion IO errors where complete bytes survive but the current pending guard prevents saving terminal fault responsibility; do not add recovery for already strictly refused partial images"
+  },
+  "wallet": {
+    "batch": "NATIVE-RECOVERY-FULL-20261016",
+    "closureSha256": "b06ed7c83d807996badbedfc601a56c14d69a54a1fe2b2fa1ad80d07a1e5e7b9",
+    "newSources": 13,
+    "reusedSources": 8,
+    "binaries": 10,
+    "hashMismatches": 0,
+    "readPaths": [
+      "recovery_full.h",
+      "recovery_full.c owned buffers/normalization preflight/BIP39/KDF/final publication",
+      "closure/handoff/runtime raw"
+    ],
+    "observedBoundary": [
+      "Unicode15 pure NFKD and exact original passphrase remain native",
+      "Fixed profile resource budgets are separate from unrestricted AI response reception",
+      "Per-scalar bounded preflight before full decomposition; no CGJ insertion/removal",
+      "KDF/identity may finish after deadline; final check rejects and clears entire output",
+      "No real-secret custody, randomness, product import/create or signer authority"
+    ],
+    "evidence": {
+      "unicodeRows": 19074,
+      "NfkdComparisons": 95370,
+      "fixedCases": 101,
+      "officialEntropySeedAddress": 24,
+      "assertionsIncludingByteChecks": 572653,
+      "lateResultRawSha256": "ac114f0c8bcde45e4ae5b746762b9f12f41ea97510213f592c3ea779f52db238",
+      "runtime": "WSL Linux static NDK Bionic public consumer, not Android/AppUID",
+      "arm64": "compile only"
+    },
+    "independentEngineering": "not_run",
+    "professional": "not_run",
+    "sideChannel": "not_run"
+  },
+  "voiceProvenance": {
+    "separateBugFound": true,
+    "notNewUserDecision": true,
+    "sourceCorrection": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction.json",
+    "oldSystemChoiceUserMessage": "01a13f6f-d284-7923-bb35-895e4fcc6bae",
+    "oldSystemChoiceActualUtc": "2026-10-15T12:00:55.428Z",
+    "laterApiUserMessage": "01a13fbd-8f44-7173-a9f3-24df32e4d001",
+    "laterApiActualUtc": "2026-10-15T13:25:50.020Z",
+    "currentModeAuthority": "Later verified API request; root correction observed; no fresh human override found",
+    "incorrectSystemPackageInstalled": false
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false
+}

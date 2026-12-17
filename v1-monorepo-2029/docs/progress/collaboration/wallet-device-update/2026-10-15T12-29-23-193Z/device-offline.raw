@@ -1,0 +1,11 @@
+adb -s 11785d69 shell input tap 540 671
+exit=1
+adb.exe: device offline
+
+adb devices -l
+11785d69 offline transport_id:7
+emulator-5554 device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:3
+
+adb -s 11785d69 get-state
+exit=1
+error: device offline

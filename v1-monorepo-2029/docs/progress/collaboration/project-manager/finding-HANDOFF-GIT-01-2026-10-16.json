@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T07:14:18Z",
+  "id": "HANDOFF-GIT-01",
+  "status": "runtime_confirmed_repair018_active",
+  "priority": 2,
+  "file": "scripts/handoff.mjs",
+  "line": 48,
+  "beforeSha256": "906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f",
+  "trigger": "Current repo unfiltered Git inventory exceeds default child_process.spawnSync maxBuffer before source filtering",
+  "observed": {
+    "command": "git ls-files --cached --others --exclude-standard -z via default spawnSync",
+    "status": null,
+    "at": "2026-10-16T07:10:37Z",
+    "signal": "SIGTERM",
+    "errorCode": "ENOBUFS",
+    "stderrBytes": 0,
+    "stdoutBytes": 1052672
+  },
+  "reproduction": "Actual manager read-only metadata command;no project business code executed",
+  "expected": "Standard node/npm handoff must collect complete list or fail;preserve filtering/sorting/hash/path guards,never accept truncated prefix",
+  "assignment": "MANAGER-WALLET-018",
+  "userActionRequired": false,
+  "automaticApprovalRejection": false,
+  "relatedBlocked015": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "MANAGER-WALLET-FIX-016",
+  "preparedAt": "2026-10-16T04:12:23Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a142e2-597b-7bc0-afb0-77df7e5d7eb9",
+  "prompt": "MANAGER-WALLET-FIX-016：020对固定008/0.66.0只读审阅已交，建议needs_owner_fixes_before_product_wiring。管理者已读报告和原3实现，核5源/observer现源前像2/43旧class-raw-execution/4metadata/14delivery全部hash匹配；manifest3341bac74285eed77b7c21afc05ee192ad8b5337eb69b35c010deb43f94840a8。两项是源码确定的缺口，未复现真实Android事故或资金影响；报告 docs/progress/collaboration/node-infra/reviews/custody-observation-summary-quality-20261016/review.md。\n\n请继续实际修复这两项，独立保存008三源及原公开test前像，不覆盖008/009原结果：\n020-Q1/P2，Summary.java sha2be705f4061866064da07afd6eae76ff333e4861fbb6ce05642a84d62c38ace2，28–31行empty漏guardSynchronized/revision。Snapshot只验单字段范围，没有组合保证；无目录/记录却guard=true或revision>0会显示无记录、needsReview=false。至少补严格空状态条件，显然矛盾仅转未知/核查，不解释opaque177。不引入新的协议字段/业务规则或把真实key已存在而cipher尚无等合法中间状态当异常。49–53行在错误/局部观察时false须标“未确认/未取得”，不能用“未发现”冒充已完整确认缺失；已经观察到的true事实保留，不一律清零。\n\n020-Q2/P2，Panel.java sha829e3e125bbc9d6ce743349d552bff42c6ca0c5dd9714cc8860f996d9a993b75，78–94及120–123，Request.java sha249e253c2bab01ca54a76ad046f46d3e220a548a620663e7f18879cc2578d51b。main.post=false只requests.close而running保留等待一个根本未投递的callback，未worker.shutdown/可靠注销lifecycle；failure(RESOURCE)二次分配或post抛出也无最终收尾。补**非UI失败收尾**：明确终止/排空本次running预约、停止worker队列并释放生命周期持有关系，即使不能向主线程投递也不永久依赖该回调。主线程可用时统一UI关闭；不能worker直接调requireMain的close()/操作View，不谎称中断已开始IO；错误对象构造/投递抛出也走finally保护。重复关闭/回调/资源异常不能恢复active或旧结果，不持有co_claim裸指针。源级允许做最小独立的纯Java收尾协作者，复用现Request而非重写整套观察器。\n\n写边界：008 Summary/Panel/Request三源，必要同目录一个纯Java失败收尾小类；tests/native/custody-observation-summary/ObservationSummaryPublicTest.java只加与修复相关公开测试（原期待保留）；新evidence独立目录。本批不动C/JNI、observer、host/owner/keys/认证、177/232协议、产品/RN/Activity注册或009 runner/CI/package实现。新纯Java类若为干净编译必需，009 check.cjs只允许显式来源列表的最小增加并保存原像，不改执行范围/命令安全约束。由你单一更新全局登记，008旧候选保留needs_changes历史。\n\n复用009新可移植入口，在当前JDK/API36下验证这次变更和少量新公开场景：矛盾空、局部未知事实、undeliverable完成预约释放/终态、重复/迟到关闭等；只运行纯公开Java逻辑，原10/153不当新独立信用、不重跑旧23/279/8kill或原015。不得用Android替代/绑定变换执行被拦截认证验证。真实Panel/Handler/Activity/JNI/AppUID/OOM行为和原F001仍not_run，专业/全冻结/资金门槛保持，修源码不冒称真机通过。缺真实可跑路径则明确限制，不用假成功。\n009已交的新runner/CI会由节点下一项只读核查，原009 closure fdc22975ef40e983ba48b9c6f70954430406660600fb7e8b831f6c70eb897a88 保留，下一版改动精确区分。交付修正源码/前像/原raw/hash/实际覆盖，不仅改文档或摘要。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T04:15:00Z",
+  "activeTurnId": "01a142ea-a331-7782-bd24-3d406dfe2f0d",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:44"
+}
+

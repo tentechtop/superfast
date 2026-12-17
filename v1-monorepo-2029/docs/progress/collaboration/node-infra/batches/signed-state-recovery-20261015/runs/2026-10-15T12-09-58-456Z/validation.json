@@ -1,0 +1,232 @@
+{
+  "id": "2026-10-15T12-09-58-456Z",
+  "environment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly"
+  },
+  "commands": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\cmd\\superfast-node-infra\\main.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\record.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\config.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\recovery_host_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "cached-dependency-integrity",
+      "command": "go",
+      "args": [
+        "mod",
+        "verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "selected-dependencies",
+      "command": "go",
+      "args": [
+        "list",
+        "-deps",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-boot",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\signed-state-recovery-20261015\\2026-10-15T12-09-58-456Z\\boot.test",
+        "./internal/boot"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-recovery",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\signed-state-recovery-20261015\\2026-10-15T12-09-58-456Z\\recovery.test",
+        "./internal/recovery"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-host",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\signed-state-recovery-20261015\\2026-10-15T12-09-58-456Z\\host.test",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\signed-state-recovery-20261015\\2026-10-15T12-09-58-456Z\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-metadata",
+      "command": "go",
+      "args": [
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\signed-state-recovery-20261015\\2026-10-15T12-09-58-456Z\\superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-workspace",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "mktemp",
+        "-d",
+        "/tmp/superfast-state-recovery-20261015-XXXXXX"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-stage",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cp '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/signed-state-recovery-20261015/2026-10-15T12-09-58-456Z/boot.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/signed-state-recovery-20261015/2026-10-15T12-09-58-456Z/recovery.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/signed-state-recovery-20261015/2026-10-15T12-09-58-456Z/host.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/signed-state-recovery-20261015/2026-10-15T12-09-58-456Z/superfast-node-infra' '/tmp/superfast-state-recovery-20261015-sK6LEJ/' && chmod 700 '/tmp/superfast-state-recovery-20261015-sK6LEJ/boot.test' '/tmp/superfast-state-recovery-20261015-sK6LEJ/recovery.test' '/tmp/superfast-state-recovery-20261015-sK6LEJ/host.test' '/tmp/superfast-state-recovery-20261015-sK6LEJ/superfast-node-infra'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-environment",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "id && uname -srm && stat -f -c '%T' '/tmp/superfast-state-recovery-20261015-sK6LEJ'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-boot-new-checkpoints",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/boot' && '/tmp/superfast-state-recovery-20261015-sK6LEJ/boot.test' -test.run '^TestReplay' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-recovery-new-consumer",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/recovery' && '/tmp/superfast-state-recovery-20261015-sK6LEJ/recovery.test' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-host-affected-consumer",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime' && '/tmp/superfast-state-recovery-20261015-sK6LEJ/host.test' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-actual-cli-recovery",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "python3",
+        "/mnt/f/workSpace2029/superfast/docs/progress/collaboration/node-infra/batches/signed-state-recovery-20261015/process_test.py",
+        "/tmp/superfast-state-recovery-20261015-sK6LEJ/superfast-node-infra",
+        "/tmp/superfast-state-recovery-20261015-sK6LEJ",
+        "/mnt/f/workSpace2029/superfast/native/node-runtime/testdata/recovery-v1.json"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0
+    }
+  ]
+}

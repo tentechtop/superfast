@@ -1,0 +1,51 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x38C990
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          4120856 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         10
+  Size of section headers:           64 (bytes)
+  Number of section headers:         29
+  Section header string table index: 27
+
+Elf file type is EXEC (Executable file)
+Entry point 0x38c990
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000200040 0x0000000000200040 0x000230 0x000230 R   0x8
+  LOAD           0x000000 0x0000000000200000 0x0000000000200000 0x188988 0x188988 R   0x4000
+  LOAD           0x188990 0x000000000038c990 0x000000000038c990 0x08456c 0x08456c R E 0x4000
+  LOAD           0x20cf00 0x0000000000414f00 0x0000000000414f00 0x004ef0 0x005100 RW  0x4000
+  LOAD           0x211e00 0x000000000041de00 0x000000000041de00 0x000c40 0x01bc90 RW  0x4000
+  TLS            0x20cf00 0x0000000000414f00 0x0000000000414f00 0x000008 0x000008 R   0x8
+  GNU_RELRO      0x20cf00 0x0000000000414f00 0x0000000000414f00 0x004ef0 0x005100 R   0x1
+  GNU_EH_FRAME   0x173c98 0x0000000000373c98 0x0000000000373c98 0x003c54 0x003c54 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+  NOTE           0x000270 0x0000000000200270 0x0000000000200270 0x000098 0x000098 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .note.android.ident .rodata .eh_frame_hdr .eh_frame 
+   02     .text 
+   03     .tdata .data.rel.ro .init_array .got .relro_padding 
+   04     .data .bss 
+   05     .tdata 
+   06     .tdata .data.rel.ro .init_array .got .relro_padding 
+   07     .eh_frame_hdr 
+   08     
+   09     .note.android.ident 
+   None   .comment .debug_loc .debug_abbrev .debug_info .debug_ranges .debug_str .debug_line .debug_loclists .debug_rnglists .debug_str_offsets .debug_addr .debug_line_str .debug_aranges .symtab .shstrtab .strtab 

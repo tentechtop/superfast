@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T07:08:47.500Z",
+  "completedAt": "2026-10-16T07:14:18Z",
+  "decision": "DONT_NOTIFY",
+  "orientationRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "review017": "docs/progress/collaboration/project-manager/review-reviewed-candidate-integration-2026-10-16.json",
+  "newFinding": "docs/progress/collaboration/project-manager/finding-HANDOFF-GIT-01-2026-10-16.json",
+  "newDispatches": [
+    "docs/progress/collaboration/project-manager/dispatch-wallet-018-2026-10-16.json"
+  ],
+  "workers": [
+    {
+      "state": "active",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:71",
+      "turnId": "01a1438e-1365-77a2-a91e-c3807c5e1e38",
+      "dispatchId": "MANAGER-WALLET-018"
+    },
+    {
+      "state": "idle_completed_source_review",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:65",
+      "dispatchId": "MANAGER-NODE-028"
+    }
+  ],
+  "handoffCheck": {
+    "checkedAt": "2026-10-16T07:09:04Z",
+    "status": "failed_default_git_inventory_ENOBUFS",
+    "command": "node scripts/handoff.mjs check",
+    "exitCode": 1,
+    "sourceDriftCheckReached": false,
+    "diagnosticAt": "2026-10-16T07:10:37Z",
+    "diagnostic": "spawnSync git ls-files default:ENOBUFS,statusnull,SIGTERM,stdout1052672bytes",
+    "repair": "MANAGER-WALLET-018",
+    "businessStatusPromoted": false
+  },
+  "gitStatusEntriesAtOrientation": 465,
+  "managerBusinessSuitesRerun": false,
+  "managerMetadataDiagnosticRuns": 1,
+  "managerDeviceCalls": 0,
+  "managerGlobalSyncPerformed": false,
+  "managerWroteOnly": "docs/progress/collaboration/project-manager/",
+  "F001Closed": false,
+  "actualWalletExecutionComplete": false,
+  "nodeConsensusSyncBlockPipelineComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "fundsEnabled": false,
+  "userActionRequired": false,
+  "nextAction": "Wallet018 active fixes confirmed default handoff Git ENOBUFS collector without source-filter/guard changes;017registered0.69.0/556 and845snapshot through temporary evidenceadapter,119refs matched,not standardCLI acceptance. Hold new node source mutations while standard baseline collector is repaired;then return to actual core prerequisites rather than repeated UI/test packaging. No consensus/network sync/fullblock/finality/real-wallet/funds/full-freeze promotion."
+}

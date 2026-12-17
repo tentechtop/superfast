@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-KNOWN-HALT-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "updatedAt": "2026-10-15T12:54:26.350Z",
+  "previousBatch": "NODE-INFRA-SIGNED-STATE-RECOVERY-20261015",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/internal/boot/",
+    "native/node-runtime/internal/recovery/",
+    "native/node-runtime/recovery_host_linux_test.go",
+    "native/node-runtime/README.md",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/known-halt-20261015/"
+  ],
+  "scope": "Persist successfully acknowledged known development-journal history hazards in the owned Pebble; refuse all later opens before boot writes. Preserve unknown-write and first-init gaps explicitly.",
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "baselineSnapshot": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/source-before",
+  "delivery": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/handoff.md",
+  "validation": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/source-manifest.json",
+  "changes": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/changes.json",
+  "result": {
+    "boot": {
+      "topLevel": 10,
+      "includingSubtests": 18,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 1,
+      "includingSubtests": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualCLI": {
+      "startupAcks": 2,
+      "refusals": 5,
+      "haltAckThenSIGKILL": true,
+      "normalUncleanRestart": true
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-known-halt-20261015-0A9lUh",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "Integrator alone: after exact-version review, run new HALT and changed history-refusal/host consumers plus process ACK-to-SIGKILL case on Linux. Do not reuse old permissive repair-then-start expectation or reopen Windows delivery."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Integrator alone: record limited acknowledged known-history HALT candidate and exact evidence. Preserve first-init/unknown-write/freshness/full-freeze/professional and stage gates."
+    }
+  ]
+}

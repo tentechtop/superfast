@@ -1,0 +1,16 @@
+{
+  "id": "MANAGER-NODE-027",
+  "preparedAt": "2026-10-16T06:19:12Z",
+  "status": "delivered_needs_changes_027_Q1",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a1433e-6f30-79b3-b5c6-121dfc143de2",
+  "prompt": "MANAGER-NODE-027：独立审阅刚完成的钱包014公开 Agent 工具/动作/任务集成。026已完成，管理者已核其63runtime/159仓库输入/103delivery/前像全部匹配；本批不要复跑026或旧Go/C/JNI/原015/F001操作。原015执行性复核的平台拦截仍有效，不通过这次新JS源码审阅换环境或换说法重试。\n\n最新直接人类目标：使用体验像小布一样顺畅，并指出现在只能对话、不是可操作钱包的Agent。014实现的是公开未验证意图与工具/任务/页面衔接，真实身份/可信账户/模拟/逐笔核对签名/提交最终回执仍缺，不把blocked卡片、聊天completed或静态bundle算完整钱包。\n\n固定交付 docs/progress/evidence/agent-wallet-actions-2026-10-16/closure.json，原始SHA256 b5afcf3d91b5381ac26e3b3df3bed516bfe3c61c3d34957ff1cbe26166ea1f41。管理者已核9源/5前像/5diff/21raw/6最终RN artifacts/4compiled模块/7单项引用无差异。先核固定源再读源码，不修改/刷新014原闭包或前像。当前peer-review.json只是作者子审的有限CAS路径，不替代本次独立审阅。\n\n精确只读代码：packages/wallet-ui/src/agentWalletActions.ts、AgentWalletActionCards.tsx、agentWork.ts、AiChatPanel.tsx、AgentWalletApp.tsx、AgentWorkPanel.tsx、index.ts；tests/agent-wallet-actions.test.cjs、agent-wallet-actions-integration.test.cjs。必要仅追到这些实际调用的既有 aiClient/AgentData persist公开接口类型、AppState/现有屏幕导航和secretGuard，既有accountIntent/authorization/transactionDelivery只核“未被赋权/修改”边界，不研究认证/JNI宿主。不得读取应用数据、配置值或真实凭据；无ADB/网络/API、运行模型、测试/bundle/编译或任何原015操作。\n\n审阅目标：\n1. 模型tool只是未信任输入，五个wallet工具真实经公开协调器、严格参数/ID/任务匹配，不能伪造余额/费用/来源、confirm/sign/submit；缺字段needs_input和缺真实服务blocked准确，公开精确十进制/完整地址不静默补值，秘密不进入上下文/任务。\n2. 工具多次/多笔/异常/迟到结果及任务迁移/restore不能将旧操作变成已执行或资金授权；取消/后台/切页/网络配置失效后不复活。重查只重查必要准备，不签名/重发交易。\n3. runWork的模型响应、action记录、CAS及wallet_open导航顺序：实际结果保存后才导航；失败/未知ACK/取消要失效缓存并在下一任务前真实重读，单写预约无竞态、旧owner不能清新cache。审源码说明覆盖，不把可脚本控制的fixture等于真实模型/原生CAS行为。\n4. UI入口/动作卡/任务卡/取消和重查实际接线，standalone与admin边界如实；无导航host不能报成功。界面状态要区分“打开请求/意图保留/执行未完成”，减少把本地任务完成当转账成功的误导。\n5. 固定最终source/map/compiled/raw元数据关联，首次测试断言失败与被覆盖早期bundle限制保留；原12domain、最终10integration、先前12affected旧测试覆盖边界，不重复跑。真实Android/模型工具能力/耗时/资金未测保持。\n\n仅写 docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/ 和本方status.json/handoff.md；不写钱包源/测试/root/current/manifest/版本/旧026。以report/findings.json、源码与交付hash关联、明确文件行号/具体触发与影响、边界和未执行项交付。发现具体问题只报告，不替钱包偷偷改；无确定新问题也写清有限源码结论，独立工程源码审阅不等同专业安全/真机/资金批准。保存自己handoff，无需跨对话回信。",
+  "managerWriteBoundary": "docs/progress/collaboration/project-manager/",
+  "sentOutcome": "send_message returned target thread;fresh snapshot confirmed new active turn",
+  "confirmedAt": "2026-10-16T06:20:54Z",
+  "startedAt": "2026-10-16T06:19:18Z",
+  "turnId": "01a1435d-6bc4-7753-9db3-d402f6030b7c",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:60",
+  "deliveredObservedAt": "2026-10-16T06:31:14Z",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-agent-wallet-actions-quality-2026-10-16.json"
+}

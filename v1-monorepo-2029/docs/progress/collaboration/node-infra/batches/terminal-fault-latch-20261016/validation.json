@@ -1,0 +1,81 @@
+{
+  "batch": "NODE-INFRA-TERMINAL-FAULT-LATCH-20261016",
+  "stage": "ready_for_review",
+  "at": "2026-10-16T00:38:20.763Z",
+  "run": {
+    "id": "2026-10-16T00-36-33-259Z",
+    "log": "docs/progress/collaboration/node-infra/batches/terminal-fault-latch-20261016/runs/2026-10-16T00-36-33-259Z",
+    "linux": "/tmp/superfast-terminal-fault-latch-20261016-jc64Hl",
+    "build": ".build/collaboration/node-infra/terminal-fault-latch-20261016/2026-10-16T00-36-33-259Z"
+  },
+  "commandsPassed": 15,
+  "counts": {
+    "boot": {
+      "topLevel": 18,
+      "includingSubtests": 72,
+      "failed": 0,
+      "skipped": 2
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 3,
+    "refusals": 40,
+    "actualSIGKILLs": 23,
+    "faultCases": 22,
+    "normalR03": true,
+    "cleanWrittenErrorObserved": {
+      "label": "clean-written-error",
+      "event": {
+        "diskClean": true,
+        "event": "terminal_fault_cut",
+        "kind": "clean",
+        "markerMode": "",
+        "observedStateError": true,
+        "stage": "fault_returned",
+        "written": true
+      },
+      "marker": {
+        "exists": true,
+        "bytes": 481,
+        "dev": 2096,
+        "ino": 30307,
+        "sha256": "1f65bc171edca2af200e2c1906291ae8e502c93a688c0348e457e4e7924770e7"
+      },
+      "result": "refuse"
+    },
+    "uncoveredAbsentMarker": [
+      "marker-open",
+      "error-before-marker-kill"
+    ],
+    "physicalDeviceEIOTested": false
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss / disk-full / physical device EIO / all syscalls",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "marker cannot be saved / observed error then killed before marker / unsafe root cannot be marked",
+    "initial identity / completion unsafe guard / intent and anchor own IO / underlying resource Close coverage",
+    "malicious deletion / same-inode consistent rollback / all-local rollback or clone / external freshness",
+    "initialization/enrollment/migration gaps / complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

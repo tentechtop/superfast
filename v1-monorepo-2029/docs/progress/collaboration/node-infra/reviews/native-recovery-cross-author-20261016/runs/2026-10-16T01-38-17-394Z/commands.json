@@ -1,0 +1,139 @@
+[
+  {
+    "name": "compiler-version",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe",
+    "args": [
+      "--version"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "production-symbols-minimum-x86",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+    "args": [
+      "--defined-only",
+      "F:\\workSpace2029\\superfast\\.build\\native-recovery-provider-2026-10-15\\x86_64-static\\libsuperfast_recovery_provider.a"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "production-symbols-minimum-arm",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+    "args": [
+      "--defined-only",
+      "F:\\workSpace2029\\superfast\\.build\\native-recovery-provider-2026-10-15\\arm64\\libsuperfast_recovery_provider.a"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "production-symbols-full-x86",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+    "args": [
+      "--defined-only",
+      "F:\\workSpace2029\\superfast\\.build\\native-recovery-full-2026-10-16\\x86-static\\libsuperfast_recovery_provider.a"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "production-symbols-full-arm",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+    "args": [
+      "--defined-only",
+      "F:\\workSpace2029\\superfast\\.build\\native-recovery-full-2026-10-16\\arm64\\libsuperfast_recovery_provider.a"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "compile-public-probe",
+    "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe",
+    "args": [
+      "--target=x86_64-none-linux-android24",
+      "--sysroot=F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-protector-strong",
+      "-D_FORTIFY_SOURCE=2",
+      "-static",
+      "-IF:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\reviews\\native-recovery-cross-author-20261016\\locked-source\\full\\native\\wallet-custody\\recovery",
+      "-IF:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\reviews\\native-recovery-cross-author-20261016\\locked-source\\full\\native\\wallet-custody\\payload",
+      "-IF:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\native-recovery-cross-author-20261016\\2026-10-16T01-38-17-394Z\\include",
+      "-IF:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\reviews\\native-recovery-cross-author-20261016",
+      "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\reviews\\native-recovery-cross-author-20261016\\probe.c",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\native-recovery-cross-author-20261016\\2026-10-16T01-38-17-394Z\\locked-0.a",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\native-recovery-cross-author-20261016\\2026-10-16T01-38-17-394Z\\locked-1.a",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\native-recovery-cross-author-20261016\\2026-10-16T01-38-17-394Z\\locked-2.a",
+      "-latomic",
+      "-lm",
+      "-Wl,-z,max-page-size=16384",
+      "-o",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\native-recovery-cross-author-20261016\\2026-10-16T01-38-17-394Z\\review-probe"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "linux-workspace",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "mktemp",
+      "-d",
+      "/tmp/superfast-recovery-cross-review-XXXXXX"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "stage-probe",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "cp",
+      "/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/native-recovery-cross-author-20261016/2026-10-16T01-38-17-394Z/review-probe",
+      "/tmp/superfast-recovery-cross-review-Tjng7U/probe"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "chmod-probe",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "chmod",
+      "700",
+      "/tmp/superfast-recovery-cross-review-Tjng7U/probe"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "linux-environment",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "sh",
+      "-c",
+      "id && uname -srm && stat -f -c '%T' '/tmp/superfast-recovery-cross-review-Tjng7U'"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "public-risk-probe",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "/tmp/superfast-recovery-cross-review-Tjng7U/probe"
+    ],
+    "exitCode": 0
+  }
+]

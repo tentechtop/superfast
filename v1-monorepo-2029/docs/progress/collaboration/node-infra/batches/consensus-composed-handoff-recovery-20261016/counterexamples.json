@@ -1,0 +1,2318 @@
+[
+  {
+    "name": "missing-admission-gate",
+    "result": "counterexample",
+    "configuration": {
+      "role": "retained",
+      "supportedR2": true,
+      "dataProfile": "complete",
+      "mutation": "missing-admission-gate",
+      "recovery": {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      },
+      "handoff": {
+        "fixture": "OVERLAP",
+        "role": "retained",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "a0"
+      }
+    },
+    "steps": 6,
+    "observedStates": 7,
+    "violations": [
+      {
+        "id": "C01",
+        "detail": "actual H2 Sign without confirmed historical application/transition/support"
+      },
+      {
+        "id": "C02",
+        "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+      }
+    ],
+    "signatures": 1,
+    "newHeightSignatures": 1,
+    "applicationProjections": [],
+    "callbacks": [
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 1,
+          "slot": "r2",
+          "kind": "intent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          }
+        },
+        "accepted": true
+      }
+    ],
+    "trace": [
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "VerifyHistory"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "VerifyHistory"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Enable"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "Enable"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "intent",
+            "phase": "PREPARE",
+            "view": 0,
+            "block": 1,
+            "justify": -1,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "intent",
+              "phase": "PREPARE",
+              "view": 0,
+              "block": 1,
+              "justify": -1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 0,
+                "intent": 0,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "intent"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "intent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "intent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 1,
+            "slot": "r2",
+            "kind": "intent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "intent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Sign",
+            "atom": 0
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "Sign",
+              "atom": 0
+            }
+          }
+        ]
+      }
+    ],
+    "finalState": {
+      "r1": {
+        "mode": "recovering",
+        "disk": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "local": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "pending": null,
+        "required": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "cache": 0,
+        "signed": 0,
+        "sent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effects": 0,
+        "published": 0,
+        "crashes": 0,
+        "knownHazard": null,
+        "rollbackUsed": false,
+        "cloneUsed": false
+      },
+      "r2": {
+        "mode": "ready",
+        "disk": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "local": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "pending": null,
+        "required": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "cache": 1,
+        "signed": 1,
+        "sent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effects": 0,
+        "published": 0,
+        "crashes": 0,
+        "knownHazard": null,
+        "rollbackUsed": false,
+        "cloneUsed": false
+      },
+      "h": {
+        "mode": "running",
+        "disk": {
+          "proof": null,
+          "intent": false,
+          "applied": false,
+          "receipt": false,
+          "complete": false,
+          "historyR1": false,
+          "transition": null,
+          "head": 0
+        },
+        "caller": {
+          "proof": null,
+          "intent": false,
+          "applied": false,
+          "receipt": false,
+          "complete": false,
+          "historyR1": false,
+          "transition": null,
+          "head": 0
+        },
+        "pending": null,
+        "required": {
+          "proof": null,
+          "intent": false,
+          "applied": false,
+          "receipt": false,
+          "complete": false,
+          "historyR1": false,
+          "transition": null,
+          "head": 0
+        },
+        "proofVerified": null,
+        "executionVerified": false,
+        "transitionVerified": null,
+        "enabledH2": false,
+        "recoveredConfirmed": false,
+        "data": {
+          "history": true,
+          "block": true,
+          "execution": true
+        },
+        "supportedR2": true,
+        "accepted": [],
+        "outputs": [],
+        "effects": 0,
+        "published": false,
+        "crashes": 0
+      },
+      "bindings": {
+        "trustedH0": {
+          "networkID": "test-network",
+          "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+          "genesisHash": "G0",
+          "height": 0,
+          "hash": "B0"
+        },
+        "subject": "a0",
+        "recoveryKey": "consensus-key-1",
+        "recoveryLegacyContext": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+        "slots": [
+          {
+            "slot": "r1",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            },
+            "legacyWorldA": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+            "legacyWorldB": "unbound-rejected",
+            "assumption": "separate per-height alpha-renaming;legacy context/key unchanged,not seven-field authentication"
+          },
+          {
+            "slot": "r2",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            },
+            "legacyWorldA": "H2-candidate",
+            "legacyWorldB": "unbound-rejected",
+            "assumption": "separate per-height alpha-renaming;legacy context/key unchanged,not seven-field authentication"
+          }
+        ],
+        "finalInput": {
+          "handoffCatalog": "valid-v1",
+          "recoveryCertificate": "verified-FinalProof-A",
+          "assumption": "typed valid H1 proof supplied externally;Recovery does not form QC;SafetyCore not called"
+        }
+      },
+      "epoch": 0,
+      "serial": 1,
+      "pendingTokens": {
+        "r1": null,
+        "r2": null,
+        "h": null
+      },
+      "captured": [
+        {
+          "epoch": 0,
+          "serial": 1,
+          "slot": "r2",
+          "kind": "intent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          }
+        }
+      ],
+      "signHistory": [
+        {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "subject": "a0",
+          "legacyAtom": {
+            "keyId": "consensus-key-1",
+            "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+            "phase": "PREPARE",
+            "view": 0,
+            "block": "A"
+          },
+          "weight": "1",
+          "epoch": 0
+        }
+      ],
+      "applyHistory": [],
+      "sendHistory": [],
+      "callbackHistory": [
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 1,
+            "slot": "r2",
+            "kind": "intent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "admissions": []
+    },
+    "correctConsumerRejectedAt": {
+      "step": 1,
+      "slot": "r2",
+      "action": {
+        "type": "VerifyHistory"
+      }
+    }
+  },
+  {
+    "name": "missing-recovery-completion",
+    "result": "counterexample",
+    "configuration": {
+      "role": "retained",
+      "supportedR2": true,
+      "dataProfile": "complete",
+      "mutation": "missing-recovery-completion",
+      "recovery": {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      },
+      "handoff": {
+        "fixture": "OVERLAP",
+        "role": "retained",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "a0"
+      }
+    },
+    "steps": 25,
+    "observedStates": 26,
+    "violations": [
+      {
+        "id": "C02",
+        "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+      }
+    ],
+    "signatures": 1,
+    "newHeightSignatures": 1,
+    "applicationProjections": [
+      {
+        "projection": "h",
+        "height": 1,
+        "block": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+        "epoch": 0
+      }
+    ],
+    "callbacks": [
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 1,
+          "slot": "r1",
+          "kind": "finalIntent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        "accepted": true
+      },
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 2,
+          "slot": "h",
+          "kind": "commitIntent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        "accepted": true
+      },
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 3,
+          "slot": "h",
+          "kind": "apply",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        "accepted": true
+      },
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 4,
+          "slot": "h",
+          "kind": "transition",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        "accepted": true
+      },
+      {
+        "token": {
+          "epoch": 0,
+          "serial": 5,
+          "slot": "r2",
+          "kind": "intent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          }
+        },
+        "accepted": true
+      }
+    ],
+    "trace": [
+      {
+        "envelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyHistory"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r1",
+            "edge": {
+              "type": "VerifyHistory"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "Enable"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r1",
+            "edge": {
+              "type": "Enable"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyExecution"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "VerifyExecution"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyFinal",
+            "proof": "valid-v1"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "VerifyFinal",
+              "proof": "valid-v1"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "finalIntent",
+            "block": 1,
+            "certificate": "verified-FinalProof-A",
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 1,
+              "intent": 1,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r1",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "finalIntent",
+              "block": 1,
+              "certificate": "verified-FinalProof-A",
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 1,
+                "intent": 1,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "finalIntent"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r1",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "finalIntent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "finalIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 1,
+            "slot": "r1",
+            "kind": "finalIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r1",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "finalIntent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "commitIntent",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "commitIntent"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "commitIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 2,
+            "slot": "h",
+            "kind": "commitIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "apply"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "apply"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "apply"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 3,
+            "slot": "h",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyTransition",
+            "source": "authenticated-end-state"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "transition",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "transition"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "transition"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "transition"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 4,
+            "slot": "h",
+            "kind": "transition",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "EnableH2"
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "EnableH2"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "VerifyHistory"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "VerifyHistory"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Enable"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "Enable"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "EmitVoteEligibility",
+            "key": "a0",
+            "height": 2,
+            "view": 0,
+            "weight": "1",
+            "domain": {
+              "network": "test-network",
+              "genesis": "G0",
+              "height": 2,
+              "rules": "R2",
+              "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+              "view": 0,
+              "phase": "PREPARE",
+              "blockHash": "H2-candidate"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "h",
+            "edge": {
+              "type": "EmitVoteEligibility",
+              "key": "a0",
+              "height": 2,
+              "view": 0,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "intent",
+            "phase": "PREPARE",
+            "view": 0,
+            "block": 1,
+            "justify": -1,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "BeginWrite",
+              "kind": "intent",
+              "phase": "PREPARE",
+              "view": 0,
+              "block": 1,
+              "justify": -1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 0,
+                "intent": 0,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "intent"
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "FlushCommit",
+              "kind": "intent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "intent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 5,
+            "slot": "r2",
+            "kind": "intent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "ReceiveAck",
+              "kind": "intent"
+            }
+          }
+        ]
+      },
+      {
+        "envelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Sign",
+            "atom": 0
+          }
+        },
+        "edges": [
+          {
+            "slot": "r2",
+            "edge": {
+              "type": "Sign",
+              "atom": 0
+            }
+          }
+        ]
+      }
+    ],
+    "finalState": {
+      "r1": {
+        "mode": "ready",
+        "disk": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 1,
+          "intent": 1,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "local": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 1,
+          "intent": 1,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "pending": null,
+        "required": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 1,
+          "intent": 1,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "cache": 0,
+        "signed": 0,
+        "sent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effects": 0,
+        "published": 0,
+        "crashes": 0,
+        "knownHazard": null,
+        "rollbackUsed": false,
+        "cloneUsed": false
+      },
+      "r2": {
+        "mode": "ready",
+        "disk": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "local": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "pending": null,
+        "required": {
+          "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+          "entry": 0,
+          "floor": 0,
+          "exit": 0,
+          "lock": 0,
+          "journal": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "justify": [
+            -1,
+            -1
+          ],
+          "exitJournal": 0,
+          "outbox": 0,
+          "final": 0,
+          "intent": 0,
+          "state": 0,
+          "receipt": 0,
+          "complete": 0,
+          "applied": 0
+        },
+        "cache": 1,
+        "signed": 1,
+        "sent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effects": 0,
+        "published": 0,
+        "crashes": 0,
+        "knownHazard": null,
+        "rollbackUsed": false,
+        "cloneUsed": false
+      },
+      "h": {
+        "mode": "running",
+        "disk": {
+          "proof": "valid-v1",
+          "intent": true,
+          "applied": true,
+          "receipt": true,
+          "complete": true,
+          "historyR1": true,
+          "transition": "expected",
+          "head": 1
+        },
+        "caller": {
+          "proof": "valid-v1",
+          "intent": true,
+          "applied": true,
+          "receipt": true,
+          "complete": true,
+          "historyR1": true,
+          "transition": "expected",
+          "head": 1
+        },
+        "pending": null,
+        "required": {
+          "proof": "valid-v1",
+          "intent": true,
+          "applied": true,
+          "receipt": true,
+          "complete": true,
+          "historyR1": true,
+          "transition": "expected",
+          "head": 1
+        },
+        "proofVerified": "valid-v1",
+        "executionVerified": true,
+        "transitionVerified": "expected",
+        "enabledH2": true,
+        "recoveredConfirmed": false,
+        "data": {
+          "history": true,
+          "block": true,
+          "execution": true
+        },
+        "supportedR2": true,
+        "accepted": [
+          "valid-v1"
+        ],
+        "outputs": [
+          {
+            "type": "EmitVoteEligibility",
+            "key": "a0",
+            "height": 2,
+            "view": 0,
+            "weight": "1",
+            "domain": {
+              "network": "test-network",
+              "genesis": "G0",
+              "height": 2,
+              "rules": "R2",
+              "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+              "view": 0,
+              "phase": "PREPARE",
+              "blockHash": "H2-candidate"
+            }
+          }
+        ],
+        "effects": 1,
+        "published": false,
+        "crashes": 0
+      },
+      "bindings": {
+        "trustedH0": {
+          "networkID": "test-network",
+          "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+          "genesisHash": "G0",
+          "height": 0,
+          "hash": "B0"
+        },
+        "subject": "a0",
+        "recoveryKey": "consensus-key-1",
+        "recoveryLegacyContext": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+        "slots": [
+          {
+            "slot": "r1",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            },
+            "legacyWorldA": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+            "legacyWorldB": "unbound-rejected",
+            "assumption": "separate per-height alpha-renaming;legacy context/key unchanged,not seven-field authentication"
+          },
+          {
+            "slot": "r2",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            },
+            "legacyWorldA": "H2-candidate",
+            "legacyWorldB": "unbound-rejected",
+            "assumption": "separate per-height alpha-renaming;legacy context/key unchanged,not seven-field authentication"
+          }
+        ],
+        "finalInput": {
+          "handoffCatalog": "valid-v1",
+          "recoveryCertificate": "verified-FinalProof-A",
+          "assumption": "typed valid H1 proof supplied externally;Recovery does not form QC;SafetyCore not called"
+        }
+      },
+      "epoch": 0,
+      "serial": 5,
+      "pendingTokens": {
+        "r1": null,
+        "r2": null,
+        "h": null
+      },
+      "captured": [
+        {
+          "epoch": 0,
+          "serial": 1,
+          "slot": "r1",
+          "kind": "finalIntent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        {
+          "epoch": 0,
+          "serial": 2,
+          "slot": "h",
+          "kind": "commitIntent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        {
+          "epoch": 0,
+          "serial": 3,
+          "slot": "h",
+          "kind": "apply",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        {
+          "epoch": 0,
+          "serial": 4,
+          "slot": "h",
+          "kind": "transition",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          }
+        },
+        {
+          "epoch": 0,
+          "serial": 5,
+          "slot": "r2",
+          "kind": "intent",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          }
+        }
+      ],
+      "signHistory": [
+        {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "subject": "a0",
+          "legacyAtom": {
+            "keyId": "consensus-key-1",
+            "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+            "phase": "PREPARE",
+            "view": 0,
+            "block": "A"
+          },
+          "weight": "1",
+          "epoch": 0
+        }
+      ],
+      "applyHistory": [
+        {
+          "projection": "h",
+          "height": 1,
+          "block": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+          "epoch": 0
+        }
+      ],
+      "sendHistory": [],
+      "callbackHistory": [
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 1,
+            "slot": "r1",
+            "kind": "finalIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          },
+          "accepted": true
+        },
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 2,
+            "slot": "h",
+            "kind": "commitIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          },
+          "accepted": true
+        },
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 3,
+            "slot": "h",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          },
+          "accepted": true
+        },
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 4,
+            "slot": "h",
+            "kind": "transition",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          },
+          "accepted": true
+        },
+        {
+          "token": {
+            "epoch": 0,
+            "serial": 5,
+            "slot": "r2",
+            "kind": "intent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "admissions": [
+        {
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "epoch": 0
+        }
+      ]
+    },
+    "correctConsumerRejectedAt": {
+      "step": 11,
+      "slot": "h",
+      "action": {
+        "type": "BeginWrite",
+        "kind": "apply",
+        "image": {
+          "proof": "valid-v1",
+          "intent": true,
+          "applied": true,
+          "receipt": true,
+          "complete": true,
+          "historyR1": true,
+          "transition": null,
+          "head": 1
+        }
+      }
+    }
+  }
+]

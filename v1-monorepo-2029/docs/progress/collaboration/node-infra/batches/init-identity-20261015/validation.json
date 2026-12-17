@@ -1,0 +1,61 @@
+{
+  "batch": "NODE-INFRA-INIT-IDENTITY-20261015",
+  "stage": "ready_for_review",
+  "at": "2026-10-15T13:18:49.758Z",
+  "run": {
+    "id": "2026-10-15T13-15-46-256Z",
+    "log": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/runs/2026-10-15T13-15-46-256Z",
+    "linux": "/tmp/superfast-init-identity-20261015-9DiUI0",
+    "build": ".build/collaboration/node-infra/init-identity-20261015/2026-10-15T13-15-46-256Z"
+  },
+  "commandsPassed": 14,
+  "counts": {
+    "boot": {
+      "topLevel": 20,
+      "includingSubtests": 83,
+      "failed": 0,
+      "skipped": 2
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 16,
+    "refusals": 7,
+    "actualSIGKILLs": 12,
+    "initializationCutPoints": 11,
+    "sameIdentityRecoveries": 7,
+    "uncertainCutRefusals": 4,
+    "haltAckThenSIGKILL": true
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "scope": "Local initialization identity and conservative process recovery only; no production chain or complete recovery",
+  "notRun": [
+    "legacy format migration",
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss",
+    "disk-full/device faults",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review"
+  ],
+  "unresolved": [
+    "pre-intent/partial/engine-without-first-record images remain refused",
+    "first development enrollment interrupted after completed boot",
+    "durable memory of failed/unknown I/O",
+    "all-local-anchor rollback/deletion/clone and external freshness",
+    "complete F1-F8/security/stage dependencies/P2P"
+  ]
+}

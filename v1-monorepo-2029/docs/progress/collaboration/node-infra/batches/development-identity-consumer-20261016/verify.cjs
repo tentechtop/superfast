@@ -1,0 +1,26 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../../../../../..'),moduleDir=path.join(root,'native/node-runtime'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const id=new Date().toISOString().replace(/[:.]/g,'-'),log=path.join(__dirname,'runs',id),build=path.join(root,'.build/collaboration/node-infra/development-identity-consumer-20261016',id);fs.mkdirSync(log,{recursive:true});fs.mkdirSync(build,{recursive:true});
+function files(p){return fs.statSync(p).isDirectory()?fs.readdirSync(p).sort().flatMap(n=>files(path.join(p,n))):[p]}
+const source=[...files(moduleDir),__filename,path.join(__dirname,'shared-dependency-association.json')].map(p=>{const b=fs.readFileSync(p);return{path:path.relative(root,p).replaceAll('\\','/'),bytes:b.length,rawSha256:hash(b)}});
+const association=JSON.parse(fs.readFileSync(path.join(__dirname,'shared-dependency-association.json')));
+for(const f of association.files)if(hash(fs.readFileSync(path.resolve(root,f.path)))!==f.expectedRawSha256)throw Error('authorized shared source drift');
+fs.writeFileSync(path.join(log,'execution-source-manifest.json'),JSON.stringify({source,sharedDependency:association.files},null,2)+'\n');
+const env={...process.env,GOOS:'linux',GOARCH:'amd64',CGO_ENABLED:'0',GOWORK:'off',GOPROXY:'off',GOFLAGS:'-mod=readonly'};const commands=[];
+function run(name,command,args){const r=cp.spawnSync(command,args,{cwd:moduleDir,env,encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024});for(const k of ['stdout','stderr'])fs.writeFileSync(path.join(log,name+'.'+k+'.raw'),r[k]||'');commands.push({name,command,args,cwd:moduleDir,exitCode:r.status,error:r.error?.message});fs.writeFileSync(path.join(log,'commands.json'),JSON.stringify(commands,null,2)+'\n');console.log(name+': exit '+r.status);if(r.status!==0){process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');throw Error(name)}return r.stdout}
+const exact=['internal/recovery/enrollment.go','internal/recovery/development_identity_consumer_linux_test.go'];if(run('format','gofmt',['-l',...exact]).trim())throw Error('format required');
+const adapter=fs.readFileSync(path.join(moduleDir,exact[0]),'utf8');if(/SFASJID1|SignatureSuite|sha256|encoding\/binary/.test(adapter)||!adapter.includes('signedjournal.DevelopmentIdentity'))throw Error('local identity derivation remains');
+run('linux-vet-consumer','go',['vet','./internal/recovery']);
+run('linux-build-consumer','go',['test','-c','-o',path.join(build,'recovery.test'),'./internal/recovery']);
+run('linux-build-cli','go',['build','-trimpath','-o',path.join(build,'superfast-node-infra'),'./cmd/superfast-node-infra']);
+run('linux-build-metadata','go',['version','-m',path.join(build,'superfast-node-infra')]);
+const linux=run('linux-workspace','wsl',['-d','Ubuntu-22.04','--','mktemp','-d','/tmp/superfast-development-identity-consumer-XXXXXX']).trim();if(!/^\/tmp\/superfast-development-identity-consumer-[A-Za-z0-9]+$/.test(linux))throw Error('unexpected workspace');
+const mount=p=>'/mnt/'+p[0].toLowerCase()+p.slice(2).replaceAll('\\','/');
+run('linux-stage','wsl',['-d','Ubuntu-22.04','--','cp',mount(path.join(build,'recovery.test')),linux+'/recovery.test']);run('linux-chmod','wsl',['-d','Ubuntu-22.04','--','chmod','700',linux+'/recovery.test']);
+run('linux-environment','wsl',['-d','Ubuntu-22.04','--','sh','-c',`id && uname -srm && stat -f -c '%T' '${linux}'`]);
+const out=run('linux-identity-consumer','wsl',['-d','Ubuntu-22.04','--','sh','-c',`cd '${mount(moduleDir)}/internal/recovery' && '${linux}/recovery.test' -test.run '^Test(DevelopmentIdentityConsumerMatchesSignedState|DevelopmentIdentityConsumerInvalidInputHasNoEnrollmentWrites|EnrollmentRecoveryCompletesPriorSealedSignedState|EnrollmentRecoveryWrongBootstrapDoesNotHalt)$' -test.v -test.timeout=60s`]);
+for(const f of source)if(hash(fs.readFileSync(path.join(root,f.path)))!==f.rawSha256)throw Error('executed source drift '+f.path);
+for(const f of association.files)if(hash(fs.readFileSync(path.resolve(root,f.path)))!==f.expectedRawSha256)throw Error('shared source drift after execution');
+const counts={topLevel:(out.match(/^--- PASS:/gm)||[]).length,includingSubtests:(out.match(/^\s*--- PASS:/gm)||[]).length,failed:(out.match(/^\s*--- FAIL:/gm)||[]).length};if(counts.topLevel!==4||counts.failed)throw Error('unexpected consumer counts');
+fs.writeFileSync(path.join(log,'validation.json'),JSON.stringify({at:new Date().toISOString(),result:'passed',commands:commands.length,counts,sourceUnchanged:true,scope:'only DevelopmentIdentity adapter and directly affected enrollment consumers; no crypto/recovery full suite or crash processes',environment:{GOOS:'linux',GOARCH:'amd64',CGO_ENABLED:'0',GOPROXY:'off',GOFLAGS:'-mod=readonly'},linux,binaries:['recovery.test','superfast-node-infra'].map(n=>({path:path.relative(root,path.join(build,n)).replaceAll('\\','/'),rawSha256:hash(fs.readFileSync(path.join(build,n)))})),race:'not_run: existing Linux host lacks Go/C toolchain',windowsBuild:'not_run_cancelled'},null,2)+'\n');
+fs.writeFileSync(path.join(__dirname,'latest-validation.json'),JSON.stringify({id,run:path.relative(root,log).replaceAll('\\','/'),linux,build:path.relative(root,build).replaceAll('\\','/')},null,2)+'\n');

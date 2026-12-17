@@ -1,0 +1,21 @@
+{
+  "id": "MANAGER-WALLET-010",
+  "preparedAt": "2026-10-16T04:35:13Z",
+  "status": "delivered_source_peer_pending",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a142f3-fd8f-70f0-9535-6ade6e862a00",
+  "prompt": "MANAGER-WALLET-010：022已完成FIX016定向只读核对，020-Q1/Q2源级修订已补齐、无明确新增可操作问题；管理者读报告并核52输入关联/18delivery无差异。Android Handler/Activity/实际资源释放仍not_run，旧020 needs_changes历史保留。FIX017也已交，管理者读新过滤循环并核1源/1前像/1diff/1verification/1invocation/1java-execution/8raw/25class一致；closure ec621a56b06d9b6c291e9e76d1741fa5d95080fd5fb88d34d5792a274f7601e7，runner sha26f4b7abd4e05fdf2fae4f5e2d222c1951f416ce6b23bd29206bcf6f8206b283。节点下一小批只读核对此env补丁。\n\n接续**独立钱包Android的“只读本地钱包状态”产品接线**，把已实现的真实观察Panel放入设置入口。它只调用现有公开alias/磁盘观察，不接任何创建/导入/备份/认证/签名/发布写入口；原F001/平台015、全局重启fencing及资金专业门槛继续阻断那些路径。此项不能标创建/导入或完整钱包完成。\n\n精确写边界：\n- 新 native/wallet-observation/android/：最小Android library build.gradle、空manifest、ReactPackage/ViewManager，只包装现有CustodyObservationPanel；必要CMake桥接只引用既有observation正常目标/同一锁定依赖，不复制任何C/Java算法或存储实现。\n- superfast-wallet/android/settings.gradle、app/build.gradle、app/src/main/java/com/superfastwallet/MainApplication.kt：按现有wallet-delivery/ai-access的工程方式登记新只读package和依赖。\n- 新 packages/wallet-ui/src/CustodyObservationScreen.tsx（或准确同义组件）、AgentWalletApp.tsx设置路由和必要index.ts导出。只加“本地钱包状态”入口，不改首页/语音/API配置或资金UI。\n- 新 docs/progress/evidence/wallet-observation-integration-2026-10-16/ 和你拥有的全局状态/必要候选登记。\n既有CustodyObservation/Panel/Summary/Request、C/JNI/host/owner/AndroidVaultKeys、wallet-custody原manifest均保持；包装若发现必须改旧源的真实问题，先保存前像和准确原因，不能偷偷放宽。admin/iOS未接明确not_integrated/not_run，现Studio/Windows工作不动，共享封装可复用而不复制保管逻辑。\n\n接线约束：ViewManager从框架current Activity取得Context，绝不接受JS传来的路径/walletID/secret/授权布尔；仅注册该只读View，无其他NativeVaultHost/owner模块或React方法。library显式列入Panel及观察器所需声明，不能把ProtectedCustodyActivity/原创建导入manifest或其他写入口合并进产品。NDK只编译/打包既有正常 superfast_custody_observation JNI及必要原依赖，公开测试seam/fixture不进入产品。旧编译archive只作来源，不硬编码本机F/D路径或用未绑定陈旧so兜底。\n\nRN页面复用实际native Panel，仅显示现有“刷新/详情”；不把snapshot发给AI/记忆，不加创建、清除、认领、重试写或资金按钮。新架构/挂载尺寸、React卸载/onDropViewInstance→UI close、后台/失焦与终态语义正确接起来；不另写JS计时/取消来绕过原Request。Android不可用/iOS未接必须有简短真实未支持状态，不伪造观察成功。保持黑底荧光绿、操作少解释和现有图标。\n\n验证：你先只读核一次11785d69实际ADB状态，不从旧记录推在线。不在线则不反复问USB/不打新APK，完成可独立做的工程接线与既有缓存下的适用Java/Gradle/RN编译及artifact/打包配置核对，真实设备保持not_run；无缓存不安装工具/下载一堆依赖。若已在线且权限正常，可为这次新功能做一次正常ARM64产品构建/同签名同UID覆盖安装、设置→只读页→手动刷新/详情/退出和前后台验证；原UID/config数据保留，不读key值/钱包secret、不清数据、不设PIN、不调用认证/资金/原015验证，不安装test-only替代物或绕过设备许可。新权限/设备拒绝则保留一次真实失败并停止相关动作，不循环安装。\n不重跑原16/232、27过滤或23/279/8kill/race套件，除非本批确实修改其源并说明影响。你只验证新工程桥接路径；构建/源码接线不能冒称实际Android操作。交付新源/依赖/normal JNI/APK若实际生成的精确关联、失败/未验和全局交接。真机离线不再包装/截图凑进度。F001/安全/全冻结/可信账户/签名/最终回执/资金均未完成，无tag/push/发布。无需跨对话回信。",
+  "sentAt": "2026-10-16T04:35:13Z",
+  "confirmedAt": "2026-10-16T04:38:04Z",
+  "turnId": "01a142fe-227a-7912-aeca-e1dd95c72bdb",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:50",
+  "completedTurnId": "01a142fe-227a-7912-aeca-e1dd95c72bdb",
+  "observedAt": "2026-10-16T04:53:32Z",
+  "closureRawSha256": "404990d7911c00302fff95c751171fe88ef3d2c1d6b277ddb197334ab4af2d9d",
+  "candidate": "0.67.0",
+  "review": "docs/progress/collaboration/project-manager/review-wallet-observation-integration-2026-10-16.json",
+  "independentSourceAssignment": "MANAGER-NODE-024",
+  "actualAndroid": "not_run",
+  "apkBuilt": false
+}
+

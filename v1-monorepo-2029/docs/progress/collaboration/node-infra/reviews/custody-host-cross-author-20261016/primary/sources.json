@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-16T01:58:06.301Z",
+  "references": [
+    {
+      "url": "https://developer.android.com/reference/android/content/Context#getNoBackupFilesDir()",
+      "claim": "Framework noBackup semantics only; fixed child additionally validated in code."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/os/SystemClock#elapsedRealtime()",
+      "claim": "elapsedRealtime includes sleep; do not identify it with native CLOCK_MONOTONIC."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt.AuthenticationResult#getCryptoObject()",
+      "claim": "Result carries the crypto object associated with authentication."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/refs/tags/android-16.0.0_r1/core/java/android/hardware/biometrics/BiometricPrompt.java",
+      "claim": "authenticateInternal stores crypto; success constructs AuthenticationResult from it; accessor returns associated crypto.",
+      "sections": [
+        "authenticateInternal",
+        "onAuthenticationSucceeded",
+        "AuthenticationResult.getCryptoObject"
+      ],
+      "status": "read_through_web_tool; not device-version proof"
+    }
+  ],
+  "retrievalLimitations": [
+    "Initial AOSP Gitiles browser opens inaccessible; alternate official AOSP mirror raw source readable.",
+    "Direct local Node fetch ECONNRESET; no external source byte archive claimed. Metadata contains paraphrase and URLs only."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "result": "passed",
+  "runtime": {
+    "execPath": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "version": "v24.16.0",
+    "platform": "win32",
+    "arch": "x64",
+    "argv": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\composed-handoff-recovery\\run.mjs",
+      ".build/consensus-composed-handoff-recovery-20261016/attempt-01"
+    ]
+  },
+  "matrices": [
+    {
+      "name": "retained",
+      "result": "passed",
+      "replays": 33,
+      "cuts": 32,
+      "maxDepth": 74,
+      "totalSteps": 2313,
+      "elapsedMs": 615.1982
+    },
+    {
+      "name": "exiting",
+      "result": "passed",
+      "replays": 22,
+      "cuts": 21,
+      "maxDepth": 60,
+      "totalSteps": 1278,
+      "elapsedMs": 277.39650000000006
+    }
+  ],
+  "cases": [
+    {
+      "name": "complete canonical crash-cut matrices and nonempty changed-weight/exiting witnesses",
+      "result": "passed"
+    },
+    {
+      "name": "unknown recovery and known HALT cannot be overridden by ready Handoff or second slot",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported rules retain applied H1;install still requires actual recheck before H2",
+      "result": "passed"
+    },
+    {
+      "name": "missing local data and one flushed-but-unconfirmed projection cannot enable H2",
+      "result": "passed"
+    },
+    {
+      "name": "complete-context envelope rejects all seven mismatches and unbound candidate",
+      "result": "passed"
+    },
+    {
+      "name": "stale H1 ACK cannot settle H2 write;current ACK requires flush;old Sign rejected but old bytes may resend",
+      "result": "passed"
+    },
+    {
+      "name": "two cross-component mutations produce actual bad Sign traces;correct consumer rejects same prefixes",
+      "result": "passed"
+    }
+  ],
+  "counterexamples": [
+    {
+      "name": "missing-admission-gate",
+      "steps": 6,
+      "violations": [
+        {
+          "id": "C01",
+          "detail": "actual H2 Sign without confirmed historical application/transition/support"
+        },
+        {
+          "id": "C02",
+          "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+        }
+      ],
+      "correctConsumerRejectedAt": {
+        "step": 1,
+        "slot": "r2",
+        "action": {
+          "type": "VerifyHistory"
+        }
+      }
+    },
+    {
+      "name": "missing-recovery-completion",
+      "steps": 25,
+      "violations": [
+        {
+          "id": "C02",
+          "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+        }
+      ],
+      "correctConsumerRejectedAt": {
+        "step": 11,
+        "slot": "h",
+        "action": {
+          "type": "BeginWrite",
+          "kind": "apply",
+          "image": {
+            "proof": "valid-v1",
+            "intent": true,
+            "applied": true,
+            "receipt": true,
+            "complete": true,
+            "historyR1": true,
+            "transition": null,
+            "head": 1
+          }
+        }
+      }
+    }
+  ],
+  "elapsedMs": 1002.3850999999999
+}

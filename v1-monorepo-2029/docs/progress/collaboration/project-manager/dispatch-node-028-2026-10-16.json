@@ -1,0 +1,13 @@
+{
+  "id": "MANAGER-NODE-028",
+  "preparedAt": "2026-10-16T06:47:32Z",
+  "status": "delivered_source_correction_addressed",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a1435d-6bc4-7753-9db3-d402f6030b7c",
+  "prompt": "MANAGER-NODE-028：027已完成，016修复已固定交付，请只对027-Q1的后继补丁做必要独立源码复审，不重复原014全审或任何测试/编译/模型/网络/设备/Go/C/JNI/原015。用户刚询问共识、同步、分叉修复、交易和区块验证；管理者已核当前运行入口仅本地只读，真实P2P/HotStuff-2/同步/完整区块验证仍未接入，不能把本次UI审阅算节点能力完成。\n\n固定closure docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/closure.json SHA f7e4a096a141dda64a9727a701ac26358b3222824d14243d2159d41924e6093f，管理者核110嵌套source/raw/artifact等引用无差异。精确源：AiChatPanel.tsx cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251；agentWork.ts 9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e；tests/agent-wallet-actions-cancel-busy.test.cjs 4a4402fda1f26123ca2da1c9f14c11a6a2233c5ab6687d2bc2417861bcf609b5。保留你原027needs_changes、014固定snapshot和旧失败，不刷新它们。\n\n核最小diff及实际调用：opaque UIbusy owner的五个storage入口、公开cancel/stop、finally、setup/cleanup/后台切页；取消只释放本次UI等待，不提前释放native CAS fence/workWriteBusy，未知ACK必须失效cache并在同页真正重读，旧owner不能清新owner状态/导航。第一修复同ref effect cleanup/setup失败是否确实修正；路径是否真正连到UI，而非仅helper自证。记录原4个stuck witness是exit0复现旧缺陷，不是修后通过；first repair6项5pass1fail、固定8pass以及后来只扩第一项通过1（其余7未重复）不混算。AST提取生产handler+受控refs/setState不是React renderer、原生CAS、真实AppState/设备。原生产CAS helper之外不得研究被拦截015认证/JNI执行或换环境重试。\n\n只写 docs/progress/collaboration/node-infra/reviews/agent-wallet-cancel-busy-fix-quality-20261016/ 和本方status/handoff；只读上述3源、旧014/027必要前像、最小既有调用接口及固定016证据，不改业务源/root/current/manifest/版本。交付report/findings/精确源码和raw关联及未验范围，结论限source correction addressed或具体新问题。专业/真机/金融批准保持未完成，F001open，源审通过后由钱包统一登记而非你sync。执行者仅保存本方交付，不要求跨对话回信。",
+  "confirmedAt": "2026-10-16T06:48:15Z",
+  "turnId": "01a14377-45c9-7ca0-88cb-ebcd90196280",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:63",
+  "deliveredObservedAt": "2026-10-16T07:02:11Z",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-agent-wallet-cancel-busy-fix-quality-2026-10-16.json"
+}

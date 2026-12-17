@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../../../../../..'),latest=JSON.parse(fs.readFileSync(path.join(__dirname,'latest-validation.json'))),run=path.join(root,latest.log);
+const manifest=JSON.parse(fs.readFileSync(path.join(run,'execution-source-manifest.json'))),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+for(const f of manifest)if(hash(fs.readFileSync(path.join(root,f.path)))!==f.rawSha256)throw Error('source drift');
+const command='wsl',args=['-d','Ubuntu-22.04','--',latest.linux+'/superfast-node-infra','-data-dir',latest.linux+'/enrollment_intent_synced','-listen','127.0.0.1:0','-network-id','11'.repeat(32),'-chain-id-le','22'.repeat(32),'-genesis-hash','33'.repeat(32)];
+const r=cp.spawnSync(command,args,{cwd:root,encoding:'utf8',timeout:30000});
+for(const k of ['stdout','stderr'])fs.writeFileSync(path.join(run,'no-bootstrap.'+k+'.raw'),r[k]||'');
+if(r.status===0||r.stdout||!(r.stderr||'').includes('development bootstrap is required for pending enrollment'))throw Error('pending enrollment bypassed');
+fs.writeFileSync(path.join(__dirname,'no-bootstrap-validation.json'),JSON.stringify({at:new Date().toISOString(),command,args,actualExitCode:r.status,expectation:'nonzero refusal, no startup ACK, pending enrollment requires bootstrap',result:'passed',executedSourceManifest:latest.log+'/execution-source-manifest.json',scriptRawSha256:hash(fs.readFileSync(__filename))},null,2)+'\n');
+console.log('Pending enrollment without bootstrap correctly refused; actual exit '+r.status);

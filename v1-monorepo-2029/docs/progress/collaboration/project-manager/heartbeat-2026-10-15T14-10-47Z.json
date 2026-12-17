@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-15T14:10:47Z",
+  "automationId": "superfast",
+  "coveredTriggers": [
+    "2026-10-15T13:59:42.773Z",
+    "2026-10-15T14:09:39.839Z"
+  ],
+  "observation": {
+    "bothPreviousTurns": "interrupted",
+    "bothPreviousThreadStates": "notLoaded",
+    "freshDeliveredBatch": false,
+    "nodeFileStatus": "REPLAY-WRITE-INTENT ready_for_review unchanged since 13:41; enablement anchor not delivered",
+    "walletEvidence": "ARM64 build successful and source-check passed raw files exist; Agent/API speech final delivery not yet present",
+    "cancellationEvidence": "Latest interrupted work turns contained no new human stop/cancel messages"
+  },
+  "recovery": {
+    "walletFirstAttempt": {
+      "outcome": "tool_error",
+      "reason": "Codex app tool request failed; fresh snapshot before retry confirmed old interrupted turn",
+      "actualSendSucceeded": false
+    },
+    "retry": "Explicit local-host dispatches accepted; compact snapshots confirm both new turns active",
+    "notADuplicateBatch": true
+  },
+  "dispatches": [
+    {
+      "id": "MANAGER-NODE-RESUME-005",
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "prompt": "管理者中断恢复 MANAGER-NODE-RESUME-005：快照确认你当前notLoaded，MANAGER-NODE-004上一轮01a13fd4-1962-7d82-95dd-0cf440aad810已interrupted，原任务尚无新交付；继续原批次而非重复创建。先读当前AGENTS/AI_HANDOFF/NEXT_TASK、node-infra/status/handoff和MANAGER-NODE-004交接，保存已有源码差异与上版35文件精确归档，再实现意图日志持久启用锚。目标仍为锚确认后日志缺失/替换/错header/domain/baseline在任何新boot/checkpoint/clean写前拒绝，初次启用完整切点有明确恢复或拒绝边界，无锚非空旧日志不自动认领。复用现有Pebble/durablelog/身份lease/guard，保持未决意图及HALT优先；不做宽松修复、删除/重置历史，不声称全root回滚或外部新鲜性已解决。可写native/node-runtime/internal/boot、受影响host测试/README、node-infra专属批次及.build，其他共享包/全局CI/manifest/版本/手机不写。增加锚激活和缺失替换、错误身份/基线、未知IO无假ACK、同句柄并发/复制和旧HALT/未决不可绕过的实际验证，真实Linux进程与注入故障分开，不重复同版旧全套。交付在你status/handoff记录精确源码hash、实际命令原输出、失败/未覆盖及集成请求供管理者读取。刚才handoff check仍是NEXT_TASK生成视图过期，钱包负责收尾，不能因此刷新全局摘要或把旧测试算新验收。完整冻结/专业/资金门槛和Windows取消保持。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-WALLET-RESUME-005",
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "prompt": "管理者中断恢复 MANAGER-WALLET-RESUME-005：快照确认你当前notLoaded，上一轮01a13fb8-bd2a-7de0-b8b6-9edf9cc6d248为interrupted，无最终交付。继续原MANAGER-WALLET-002及最新Agent/API语音批次，从现有dirty和docs/progress/evidence/agent-api-voice-2026-10-15/核对真实收尾点；不另开工作包，不重复同版已过10项Agent/编译/已成功arm64 build检查。目标为可运行本地持久记忆、工作/任务续接、带来源搜索，以及按住录音→松开API转写→可编辑草稿，不自动发送。保留确认式记忆保存/查看删除、取消后台/真实错误/供应商音频能力核实与秘密不入模型记忆日志。当前USB授权仍由人处理，不代答或反复催；等待时继续无设备依赖实现。可写既有钱包共享/Android/native保管路径及你单一维护的全局交接/manifest/CI，节点WIP由节点拥有。收尾证据须绑定精确源码及真实命令，保存失败/未验范围，未审源码不得刷新摘要伪装通过。节点NOTICE-004的REPLAY-WRITE-INTENT精确归档审阅及适用CI还在队列；节点锚实现MANAGER-NODE-004刚恢复，不以旧测试批准其新源码。Agent/API语音收尾后继续复用payload/libsecp/MbedTLS/AEAD/vault_store的恒定时间原生恢复主线。完整冻结/专业/逐笔资金授权保持，Windows取消，不宣称完整资金闭环。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a13fe6-9ad0-7201-ac9e-5d2ffd4dd402",
+      "cursor": "a6532961-d29a-4402-b2ee-9ad69adfb049:2",
+      "latestComment": null
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a13fe6-36b4-76d1-bf45-654ac445cd3d",
+      "cursor": "f5eef09f-f6c2-4667-bece-539461c27612:2",
+      "latestComment": "我会接续原启用锚批次，先核对中断后有没有留下代码改动，再归档上版精确源码。全局交接视图仍由钱包对话维护，本批继续在节点专属范围内实现和验证。"
+    }
+  ],
+  "handoffCheck": {
+    "exitCode": 1,
+    "reason": "Generated NEXT_TASK stale; wallet remains sole global writer; manager did not sync"
+  },
+  "existingUserAction": {
+    "request": "Wallet already asked the human to authorize USB debugging; manager did not repeat request or answer for human",
+    "independentWorkContinues": true
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "nextAction": "Review intent-log enablement anchor and Agent/API-transcription final deliveries when ready; retain native recovery and trusted funds-loop dependencies"
+}

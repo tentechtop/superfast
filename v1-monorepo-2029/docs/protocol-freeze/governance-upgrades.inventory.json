@@ -1,0 +1,674 @@
+{
+  "format": "superfast.protocol.ledger-rule-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F5",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/governance-upgrades-v1.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/development-plan.md",
+    "docs/protocol-freeze/unique-stake-snapshot-candidate.md",
+    "docs/protocol-freeze/consensus-state-machine.md",
+    "docs/protocol-freeze/handoff-contract.md",
+    "docs/protocol-freeze/recovery-contract.md"
+  ],
+  "states": [
+    {
+      "id": "F5-S-NO-PROPOSAL",
+      "meaning": "No accepted proposal object; invalid or rejected creation must not allocate an ID or escrow."
+    },
+    {
+      "id": "F5-S-SNAPSHOT-PENDING",
+      "meaning": "Creation accepted in P, with escrow; final P execution-end snapshot is not yet fixed and same-height votes are not accepted."
+    },
+    {
+      "id": "F5-S-VOTING",
+      "meaning": "Proposal vote axis: finalized P-end owner weights and complete G fixed; P+1 through P+L may accept one valid vote per owner."
+    },
+    {
+      "id": "F5-S-APPROVED",
+      "meaning": "Immutable vote result: strict threshold reached at H; voting ended. This alone is neither software safety approval nor a resolved execution-conflict policy."
+    },
+    {
+      "id": "F5-S-REJECTED",
+      "meaning": "Immutable vote result: deadline reached after deadline-height transactions without strict threshold; voting ended."
+    },
+    {
+      "id": "F5-S-PLAN-UNDEFINED",
+      "meaning": "Freeze blocker marker for unresolved conflicting approved plans; not a production fallback or authority to skip execution."
+    },
+    {
+      "id": "F5-S-SCHEDULED",
+      "meaning": "Execution-plan axis: a validated immutable E and complete rule or parameter plan recorded; unresolved conflicts cannot enter this state."
+    },
+    {
+      "id": "F5-S-APPLIED",
+      "meaning": "Execution-plan axis: complete E block execution, complete finalProof verification and one atomic durable rule/state/receipt/transition/appliedHead commit completed; historical vote result unchanged."
+    },
+    {
+      "id": "F5-S-REFUND-RIGHT",
+      "meaning": "Refund axis: unique proposalID-bound owner nonlocked RefundCredit for full original D; included once in total supply, not ordinary balance or vote weight."
+    },
+    {
+      "id": "F5-S-REFUND-CREDITED",
+      "meaning": "Refund axis: existing owner credit safely transferred once to ordinary wallet by protocol settlement; no new fee, user callback, authorization debit or duplicated supply."
+    },
+    {
+      "id": "F5-S-REFUND-CLAIMED",
+      "meaning": "Refund axis: owner-authorized F3 claim consumed the right once; no additional issuance or proposal vote authority."
+    },
+    {
+      "id": "F5-S-LOCAL-SUPPORTED",
+      "meaning": "Local capability axis: software can validate currently applicable rules; capability alone does not grant consensus or funds-signing permission."
+    },
+    {
+      "id": "F5-S-LOCAL-STOPPED",
+      "meaning": "Local capability axis: target rules or migration unsupported; preserve committed E-1 history, do not execute or sign E with old rules."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F5-T-CREATE",
+      "from": ["F5-S-NO-PROPOSAL"],
+      "to": ["F5-S-SNAPSHOT-PENDING"],
+      "requirements": [
+        "Owner-signed F2/F3 creation; proposer has qualifying already-staked principal in pre-transaction state",
+        "Parameter or rule content, positive L, exact D and complete resource checks valid",
+        "Fees, escrow debit and F3 minimum-balance checks succeed; successful creations receive consecutive u64 candidate IDs in block transaction order"
+      ],
+      "effects": [
+        "Create immutable content, P, start=P+1, deadline=P+L and D",
+        "Move D to proposal-specific escrow atomically; do not grant vote authority before finalized P-end snapshot"
+      ],
+      "failures": [
+        "Unstaked or unqualified owner; invalid signature or nonce; unsupported content or unknown type",
+        "Illegal deadline, deposit or resource value; arithmetic or ID overflow; partial escrow writes forbidden"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-FIX-SNAPSHOT",
+      "from": ["F5-S-SNAPSHOT-PENDING"],
+      "to": ["F5-S-VOTING"],
+      "requirements": [
+        "Complete execution-end state of finalized creation block P under its old rules",
+        "All governance-eligible unique lot ownership and amounts authenticated under F4; complete owner view and G",
+        "Governance eligibility is independent of consensus eligibility and delegation does not transfer owner votes"
+      ],
+      "effects": [
+        "Fix every owner weight, unique lot relation, full G and snapshot commitment for proposal lifetime",
+        "P+1 begins voting; no lock for merely being in snapshot; no same-P vote"
+      ],
+      "failures": [
+        "Only transaction-local creation state or unauthenticated stakeview used",
+        "Duplicate principal, online-only denominator, validator-owned delegation weight or missing P finality",
+        "Malformed snapshot cannot silently become G=0"
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F5-T-CAST-VOTE",
+      "from": ["F5-S-VOTING"],
+      "to": ["F5-S-VOTING", "F5-S-APPROVED"],
+      "requirements": [
+        "One owner-signed yes/no/abstain, start <= H <= deadline, no earlier valid owner vote",
+        "Read positive weight and principal relation from this fixed snapshot, not current balance or client weight",
+        "Corresponding actual-participation lock mapping must obey resolved F4/F5 principal lifecycle; released-principal policy remains blocking"
+      ],
+      "effects": [
+        "Atomically record unique vote and its own proposal lock, then increment exact Y/N/A",
+        "Keep all no/abstain/unvoted weight in G; default 3Y>2G ends voting immediately and records H",
+        "No new stake, identity split, exit or slash rewrites this fixed snapshot"
+      ],
+      "failures": [
+        "Duplicate, overwrite, withdrawal, early, late or post-ending vote; altered signature content",
+        "Floating-point threshold, quorum participant denominator, delegated-validator duplicate or incomplete lock update",
+        "Unresolved released-principal lock policy is not permission to silently remove fixed votes or force-lock unrelated balance"
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F5-T-DEADLINE",
+      "from": ["F5-S-VOTING"],
+      "to": ["F5-S-REJECTED"],
+      "requirements": [
+        "H equals immutable P+L",
+        "All valid deadline-height transactions already processed and default 3Y>2G still false"
+      ],
+      "effects": [
+        "Record actual end H and rejected result at End(H)",
+        "End only this proposal's participation-lock relation; refund full D and leave other locks unchanged"
+      ],
+      "failures": [
+        "Local-clock expiry; ending before valid final-height vote; proposer cancellation or deadline extension",
+        "Exactly 2/3 treated as approval or G=0 treated as empty approval"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-REFUND-RIGHT",
+      "from": ["F5-S-APPROVED", "F5-S-REJECTED"],
+      "to": ["F5-S-REFUND-RIGHT"],
+      "requirements": [
+        "Actual vote end recorded in H; original D and proposer owner retained",
+        "End(H) system settlement creates one conserved proposalID-bound right"
+      ],
+      "effects": [
+        "Release exactly D from proposal escrow to owner nonlocked RefundCredit in End(H); retain immutable vote result",
+        "The credit is counted once in total supply and does not create stake/governance weight or ordinary wallet activation",
+        "Release only ended proposal lock; fees separate, no dependency on wallet minimum balance, software support or future E"
+      ],
+      "failures": [
+        "Deposit confiscation for rejected vote or schedule conflict; recalculation under later parameters",
+        "Double refund, closed wallet loses credit, value sent to public pool or claim conditions block end settlement"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-REFUND-CREDIT",
+      "from": ["F5-S-REFUND-RIGHT"],
+      "to": ["F5-S-REFUND-CREDITED"],
+      "requirements": [
+        "The same deterministic refund settlement validates F3 owner ordinary account category, M and overflow",
+        "Unique full credit is not consumed; complete safe credit and right debit share one commit"
+      ],
+      "effects": [
+        "Move full D from owner credit to ordinary wallet and consume the original credit once",
+        "No extra refund fee, user callback or newly authorized debit; when direct credit is unsafe leave full owner credit unchanged"
+      ],
+      "failures": [
+        "Sub-M or unsupported direct credit, rights duplication, extra automatic fee or supply change",
+        "Claim and automatic credit both consume the same original right"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-REFUND-CLAIM",
+      "from": ["F5-S-REFUND-RIGHT"],
+      "to": ["F5-S-REFUND-CLAIMED"],
+      "requirements": [
+        "Owner separately confirms and signs exact F2/F3 system claim transaction",
+        "Legal destination, M-safe credit, fee and nonce/generation rules fixed by F3; actual rates and wire remain unresolved",
+        "Unique owner credit not consumed; debit credit and add ordinary balance in one authoritative commit"
+      ],
+      "effects": [
+        "Consume the credit once and move exact refundable principal to ordinary balance under F3 rules",
+        "Retain unique original credit when claim preconditions fail; unknown result queries authoritative submission before retry"
+      ],
+      "failures": [
+        "Claim by validator, Agent or management-login signer without owner transaction authorization",
+        "Replayed claim, unknown write result treated as success or second debit"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-SCHEDULE",
+      "from": ["F5-S-APPROVED"],
+      "to": ["F5-S-SCHEDULED"],
+      "requirements": [
+        "E=H+1+recorded extraWaitBlocks calculated without overflow; no arbitrary later height",
+        "Whole future plan replay under (E,proposalID) is legal at every intermediate parameter group and rule prerequisite",
+        "Conflict resolver not selected by this inventory; unresolved conflicting plans cannot obtain scheduling authority"
+      ],
+      "effects": [
+        "Record immutable H, E, wait value, complete patch or preRule/targetRule/migration digests",
+        "Parameter plans at same E apply in ascending ID with later valid same-key values overriding earlier values",
+        "Do not change concluded vote, refund amount, old proposal deadline or fixed weights"
+      ],
+      "failures": [
+        "Invalid multi-parameter combination, unknown rule or wrong preRule",
+        "Future plan invalidated by earlier insertion; local arrival ordering; silent postponement or cancellation",
+        "Conflict marker is not an accepted approved-but-skipped production fallback"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-PLAN-CONFLICT-BLOCKER",
+      "from": ["F5-S-APPROVED"],
+      "to": ["F5-S-PLAN-UNDEFINED"],
+      "requirements": [
+        "Contradictory or unsafe full future plan detected in draft analysis",
+        "Final conflict handling location and deterministic status have not been frozen"
+      ],
+      "effects": [
+        "Retain blocker and counterexamples for creation/schedule preflight and explicit conflict alternatives",
+        "No production transition or upgrade-execution authority; never rewrite legal threshold-reaching vote as invalid"
+      ],
+      "failures": [
+        "Treating analysis marker as permission to skip an approved rule arbitrarily",
+        "Choosing local fallback, extending vote duration or confiscating escrow to resolve conflict"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-APPLY",
+      "from": ["F5-S-SCHEDULED"],
+      "to": ["F5-S-APPLIED"],
+      "requirements": [
+        "Authenticated parent E-1 plan selects exact E rules; matching prerequisites and supported implementation",
+        "Start(E) prepares complete parameter group and deterministic bounded migration candidate while appliedHead remains E-1",
+        "Complete E block execution and finalProof verification plus one F7 atomic durable commit; no unresolved conflict or unknown completion"
+      ],
+      "effects": [
+        "Only after full E execution/finalProof/durable commit record appliedE and publish E as applied",
+        "H passed block remains old rules; E candidate transactions validate under authenticated E standard before E is finally applied",
+        "Retain per-height rule history, owner principal rights, nonce/generation, escrow/claims and vote snapshots"
+      ],
+      "failures": [
+        "Using new rules retroactively for H; partially applied patch or migration",
+        "Unknown output treated as committed; wrong target artifact or migration digest; old snapshot or responsibility deleted",
+        "New QC denominator chosen from locally active peers",
+        "Publishing appliedHead E during Start(E) migration preparation or requiring E already finalized merely to select its validation rules"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F5-T-UNSUPPORTED-STOP",
+      "from": ["F5-S-LOCAL-SUPPORTED"],
+      "to": ["F5-S-LOCAL-STOPPED"],
+      "requirements": [
+        "Next applicable E rule or migration lacks locally validated implementation",
+        "E-1 remains final authenticated state"
+      ],
+      "effects": [
+        "Stop participation before E; expose required digests and unsupported status with historical query",
+        "Do not execute E under old rules, roll chain back, change E or reduce quorum denominator"
+      ],
+      "failures": [
+        "Old-rule vote, fallback execution, fake successful upgrade, hot code downloaded from proposal URI"
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F5-T-UPGRADE-RECOVER",
+      "from": ["F5-S-LOCAL-STOPPED"],
+      "to": ["F5-S-LOCAL-SUPPORTED"],
+      "requirements": [
+        "Independently validated software supports exact target rules and migration",
+        "Authenticated historical E-1->E plan replay and complete F1/F7 signer recovery prerequisites"
+      ],
+      "effects": [
+        "Resume validation by recorded historical heights after safe committed migration",
+        "Local software capability does not itself grant signing, ownership or governance approval"
+      ],
+      "failures": [
+        "Software version string mistaken for rulesDigest; Receipt or Halted=false mistaken for vote authority",
+        "Rollback or clone not authenticated; missing committed migration or key fencing"
+      ],
+      "authority": "candidate"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F5-P-MIN-DURATION",
+      "type": "positive bounded integer block count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "1 <= minimum <= maximum",
+        "Creation records L; changes affect new proposals only"
+      ]
+    },
+    {
+      "id": "F5-P-MAX-DURATION",
+      "type": "positive bounded integer block count",
+      "requiredAtGenesis": true,
+      "default": "604800 baseline only; not a selected loadable network value",
+      "status": "candidate",
+      "constraints": [
+        "maximum >= minimum",
+        "P+L must not overflow",
+        "Deadline is height-based, not local-clock based"
+      ]
+    },
+    {
+      "id": "F5-P-DEPOSIT-D0",
+      "type": "nonnegative native integer smallest-unit amount",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": ["D0 >= 0", "D0+ceil(K*L*L/(B*B)) must fit the F3 amount type"]
+    },
+    {
+      "id": "F5-P-DEPOSIT-K",
+      "type": "positive native integer smallest-unit amount",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "K > 0",
+        "Use exact wide multiplication and quotient/remainder ceiling; no floating-point"
+      ]
+    },
+    {
+      "id": "F5-P-DEPOSIT-B",
+      "type": "positive bounded integer block count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": ["B > 0", "B*B exact; division by zero rejected"]
+    },
+    {
+      "id": "F5-P-THRESHOLD",
+      "type": "strict integer numerator/denominator",
+      "requiredAtGenesis": true,
+      "default": "2/3 strictly exceeded",
+      "status": "required",
+      "constraints": [
+        "Default acceptance is 3Y>2G with complete fixed G",
+        "Counterproducts exact and no rounding",
+        "Allowed changes require selected algorithm and authorized governance safety constraints; no permissive range implied"
+      ]
+    },
+    {
+      "id": "F5-P-EXTRA-WAIT",
+      "type": "nonnegative bounded integer block count",
+      "requiredAtGenesis": true,
+      "default": "0",
+      "status": "required",
+      "constraints": [
+        "E=H+1+value recorded at approval without overflow",
+        "No local override, arbitrary later E or shifting already scheduled height",
+        "Allowed maximum remains unresolved"
+      ]
+    },
+    {
+      "id": "F5-P-PROPOSAL-ID",
+      "type": "candidate u64 identifier starting at 1",
+      "requiredAtGenesis": true,
+      "default": "1 initial next ID",
+      "status": "candidate",
+      "constraints": [
+        "Successful creations ordered by block transaction order",
+        "No ID reuse or wrap; reject new creation on exhausted ID space"
+      ]
+    },
+    {
+      "id": "F5-P-RESOURCES",
+      "type": "bounded positive protocol limits with explicit units",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Content bytes, patch entries, per-block creates/votes, active snapshots, lock relations, refund and migration work defined together",
+        "Preserve accepted full snapshots, votes and refund rights; no truncation",
+        "Local node memory limits cannot change block validity or impose a fixed validator cap"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F5-I-FIXED-OWNER-WEIGHTS",
+      "rule": "Finalized P-end unique principal defines immutable owner weights and full governance G; delegation never transfers governance ownership.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Using validator consensus weight or online count as G",
+        "Duplicate lot or identity split adds weight",
+        "Current balance, slash or later stake changes overwrite snapshot"
+      ]
+    },
+    {
+      "id": "F5-I-ONE-VOTE",
+      "rule": "One effective yes/no/abstain per proposal and owner; no edit, revoke, overwrite or phase-local repeat counting.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Same raw transaction counted twice",
+        "Changing yes to no or using delegated validator to vote again",
+        "Treating abstention as no participation for lock purposes"
+      ]
+    },
+    {
+      "id": "F5-I-STRICT-THRESHOLD",
+      "rule": "Only exact default 3Y>2G approves; no/abstain/unvoted remain in G; G=0 does not empty-approve.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Exactly 2/3 passes",
+        "Removing missing voters",
+        "Floating-point approximation or wide-product overflow"
+      ]
+    },
+    {
+      "id": "F5-I-PARTICIPATION-LOCK",
+      "rule": "Actual voters' unique principal locks remain until all their participated proposals actually end and ordinary unbond/responsibility conditions pass; merely snapshotted nonvoters get no extra governance lock.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "One early approval releases locks belonging to another active proposal",
+        "All snapshot principal automatically locked to deadline",
+        "Slash immunity or silently forcing unrelated replacement funds after release"
+      ]
+    },
+    {
+      "id": "F5-I-ESCROW-CONSERVATION",
+      "rule": "Each proposal separately escrows exact D and refunds all D on actual vote ending; fees remain separate and right creation/consumption are unique.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Rejected proposal loses deposit",
+        "Later parameters increase already paid D",
+        "Closed wallet refund is burned, pooled or duplicated",
+        "Schedule or migration failure withholds full refund right"
+      ]
+    },
+    {
+      "id": "F5-I-FIXED-TIMING",
+      "rule": "P+1 start, immutable P+L deadline candidate includes legal deadline-block votes; recorded E defaults to H+1 and H remains old rules.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Same-P vote or local UTC ending",
+        "New threshold or duration rewrites active proposal",
+        "Wait change moves recorded E or applies new gas to later transactions in H"
+      ]
+    },
+    {
+      "id": "F5-I-ORDERED-ATOMIC-PATCH",
+      "rule": "Parameter plans are complete atomic patches; all future plans replay by height then ID, and each intermediate complete parameter group must be valid.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Partial patch committed",
+        "Receive time selects winner",
+        "Two individually legal patches form an illegal combination",
+        "Earlier insertion silently cancels later approved plan"
+      ]
+    },
+    {
+      "id": "F5-I-HISTORICAL-RULES",
+      "rule": "Each height validates under its authenticated rules and set; unsupported local software stops before the new height without rollback or old-rule voting.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Current rules validate old H",
+        "Software version substitutes rules digest",
+        "Unready peers removed from QC denominator",
+        "Proposal URL downloaded and executed by consensus"
+      ]
+    },
+    {
+      "id": "F5-I-NO-FALLBACK-AUTHORITY",
+      "rule": "Unresolved approved-plan conflicts and incomplete principal lock rules are blockers; analysis markers, unsafe receipts and client booleans grant no execution or vote permission.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Locally choose approved-but-skipped fallback",
+        "Reject a legal threshold-reaching yes vote to avoid conflict",
+        "Halted=false or caller-supplied stakeview treated as authenticated signing eligibility"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F5-A-SNAPSHOT",
+      "requiredEvidence": [
+        "Independent fixed owner/lot commitments and complete denominator vectors",
+        "P-end finality and P+1 voting with reordered P stake transactions",
+        "Delegation, consensus/governance denominator separation, identity-split and duplicate-principal rejection"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-VOTES",
+      "requiredEvidence": [
+        "G=0, exact 2/3, just-above, no/abstain/unvoted denominator boundaries",
+        "Duplicate, edited, withdrawn, same-P, after-end and cutoff-height votes",
+        "Model state transitions with fixed snapshot and normal/invalid deterministic traces"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-LOCKS",
+      "requiredEvidence": [
+        "Resolved snapshot-after-unbond and partial-slash policy with principal conservation",
+        "Multi-proposal independent snapshots, early end only releases its own relation",
+        "No extra governance lock for nonvoters; ordinary unbond and responsibility later boundary"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-REFUNDS",
+      "requiredEvidence": [
+        "Exact B/2, B, 2B, 3B deposits and large-integer/zero/overflow rejection",
+        "Full refund on approval/rejection and batch end within legal system budgets",
+        "Closed/subminimum wallet claim rights, owner authorization, repeat/unknown-write/restart no double debit or refund",
+        "Complete native balance, escrow, claims and fee conservation"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-PLANS",
+      "requiredEvidence": [
+        "Final conflict resolver and same-key parallel same-E ascending ID vectors",
+        "Multi-parameter atomic legality and illegal intermediate groups",
+        "Earlier schedule insertion, incompatible preRule and rule/parameter cross-effect counterexamples",
+        "Immutable E and active proposal snapshot/deadline across parameter changes"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-UPGRADE",
+      "requiredEvidence": [
+        "H old, E new, fixed wait and authenticated old-set/new-set handoff",
+        "Old node unsupported stop and validated software historical resume",
+        "Target artifact and migration digest binding, deterministic resource-bounded migrations",
+        "Crash/unknown-write/power-loss recovery and funds/nonce/history preservation under F7"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-CLIENTS",
+      "requiredEvidence": [
+        "Real node/wallet/admin proposal, fees, snapshot, locks, refund and rule history",
+        "Device-owned exact per-transaction signing, simulation and final receipt",
+        "Android/iOS native secure storage and actual workflow; login/Agent authorization bypass rejected"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F5-A-PROFESSIONAL",
+      "requiredEvidence": [
+        "Named qualified consensus/upgrade review bound to complete F1/F4/F5/F7 versions",
+        "Named qualified funds review of snapshots, lifecycle locks, refund conservation and approved conflicts",
+        "No model, native runtime or production completion inferred from inventory/format/AI engineering review"
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F5-O-SNAPSHOT-LOCK",
+      "blocking": true,
+      "detail": "Snapshot after ordinary release, partial slash or changed ownership has no frozen actual-voter principal lock policy. Fixed weight cannot be silently recalculated and nonvoters cannot all be automatically locked.",
+      "closeWhen": "F4/F5 specify complete owner/lot responsibility and released-principal vote/lock rules without changing confirmed rights, then independent funds review and actual vectors."
+    },
+    {
+      "id": "F5-O-CONFLICT-RESULT",
+      "blocking": true,
+      "detail": "Resolver for incompatible approved future plans is not_defined/decision_required. Creation/schedule preflight and explicit conflict alternatives are analysis choices, with no approved-but-skipped runtime fallback selected.",
+      "closeWhen": "Choose authorized deterministic plan-conflict policy consistent with legal strict-threshold approval, full refund, parallel proposal rights and default next-height activation; validate all crossing schedules."
+    },
+    {
+      "id": "F5-O-F3-SETTLEMENT",
+      "blocking": true,
+      "detail": "Direct credit, claim ownership/destination/fee, minimum-balance and failed creation/vote nonce/fee behavior need the same F3 authority and atomic ledger paths.",
+      "closeWhen": "F3/F5 agree final exact settlement schema and sequence, full rights conservation and real failure/recovery results."
+    },
+    {
+      "id": "F5-O-PARAMETERS",
+      "blocking": true,
+      "detail": "Actual per-network deposit/duration/resource values, allowed threshold/wait changes and cross-parameter constraints are not loaded or validated; no asset amount type or real allocation selected here.",
+      "closeWhen": "Required genesis parameters and authorized governance ranges pass shared exact-integer validators and workload/safety checks."
+    },
+    {
+      "id": "F5-O-SCHEMA",
+      "blocking": true,
+      "detail": "This inventory is not canonical proposal, vote, snapshot, refund or upgrade bytes/signature schema.",
+      "closeWhen": "F2/F3 freeze every signed/domain-bound field and commitment, Go/device decoders and independent legal/illegal fixed-byte vectors."
+    },
+    {
+      "id": "F5-O-HISTORY-RECOVERY",
+      "blocking": true,
+      "detail": "Whole authenticated history, old/new set transition, atomic rule/migration commit, monotonic freshness/key fencing and full signer recovery are not implemented by these documents.",
+      "closeWhen": "F1/F4/F7 integration actual models/native fault tests and independent consensus review close all historical and unknown-write paths."
+    },
+    {
+      "id": "F5-O-EVIDENCE",
+      "blocking": true,
+      "detail": "All governance models, native/real funds workflows, Android/iOS and named professional reviews in this inventory remain not_run.",
+      "closeWhen": "Same-version authoritative reports for each required acceptance item and remaining complete F1-F8 freeze gates."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Only finalized P-end state fixes governance facts",
+        "Final old-set proof certifies E-1 transition and unique H rule/set",
+        "Approved or local software-ready cannot replace full consensus commit/signing predicate"
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Canonical content and state commitments, domain-bound signed creation/vote/claim and complete historical owner identity",
+        "No JSON, unverified caller flags, software version or URI can grant voting or execution authority"
+      ]
+    },
+    {
+      "domain": "F3",
+      "requirements": [
+        "One account nonce/signature/fee/minimum-balance and simulation authority",
+        "Escrow, refund right, legal credit/claim and exact supply-conserving atomic commit",
+        "Wallet close does not erase principal, governance locks or refundable rights"
+      ]
+    },
+    {
+      "domain": "F4",
+      "requirements": [
+        "Unique eligible lot governance ownership and denominator distinct from validator consensus view",
+        "H-end system lifecycle must precede fixed P=H snapshot and H+1 set commitments",
+        "Resolved snapshot-after-release vote lock; no automatic lock for all nonvoters; ordinary unbond/responsibility later boundary"
+      ]
+    },
+    {
+      "domain": "F6",
+      "requirements": [
+        "Parameter IDs and complete supported rule/migration content for EVM, spot, perpetual and risk inputs",
+        "No governance numeric patch bypasses actual execution semantics, price expiry or asset rights"
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "Atomic finality-conditioned execution and idempotent escrow/refund/plan/migration recovery",
+        "Preserve old rules/snapshots/nonce/claims; unknown completion stops safe participation",
+        "Storage Receipt, PrefixConstraint or Halted=false does not establish freshness or governance permission"
+      ]
+    },
+    {
+      "domain": "F8",
+      "requirements": [
+        "Real node/wallet/admin queries of finalized proposal/snapshot/fees/locks/refunds/history",
+        "Each write is exact separately confirmed device signing; AI task or management login is not authorization",
+        "Android/iOS secure storage and native workflows before claiming governance delivery; Windows current delivery remains cancelled"
+      ]
+    }
+  ]
+}

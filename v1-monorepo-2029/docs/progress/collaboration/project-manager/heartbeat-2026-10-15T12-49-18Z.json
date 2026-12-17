@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-15T12:49:18Z",
+  "automationId": "superfast",
+  "workers": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a13f92-6942-7a23-9f7d-fd57ecdaa597",
+      "cursor": "7d0ce92c-879b-4ba8-97f5-b6dd3c3ad4f5:5",
+      "latestComment": "按你最新要求，取消模型数量、HTTP 响应字节和聊天回复的固定拒收上限。我改为分段接收并增量呈现，保留完整结果。手机 ADB 目前仍离线，先完成代码和公开资料验证。",
+      "dispatchDecision": "No message: existing assigned turn is active"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a13f92-a9e3-7450-8ada-9981ed7f403f",
+      "cursor": "2d138bfc-c912-488c-bdc9-05b9b71ff8e3:13",
+      "latestComment": "节点已确认一个缺口：检测到日志回退或分叉后，换回原文件仍能再次启动。本批会保存这类已知故障，重启时继续拒绝启动；首次初始化中断和未知写入的完整恢复仍单独保留。",
+      "dispatchDecision": "No message: existing assigned turn is active"
+    }
+  ],
+  "nodeBatchObserved": {
+    "id": "NODE-INFRA-KNOWN-HALT-20261015",
+    "stage": "in_progress",
+    "delivery": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/handoff.md"
+  },
+  "handoffObservation": {
+    "commands": [
+      "node scripts/handoff.mjs status",
+      "node scripts/handoff.mjs check"
+    ],
+    "commandGroupExitCode": 1,
+    "result": "Generated NEXT_TASK view is stale while the wallet integrator is editing current progress; no sync or global write performed by manager",
+    "failureLine": "交接检查失败: 生成视图过期: docs/progress/NEXT_TASK.md，先核对状态再 sync"
+  },
+  "globalIdentityRegistrationObserved": true,
+  "newDispatches": [],
+  "userActionRequired": false,
+  "businessValidationRun": false,
+  "businessStatusPromoted": false,
+  "nextAction": "Read completed delivery on next heartbeat; do not duplicate ongoing work"
+}

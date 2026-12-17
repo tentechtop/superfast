@@ -1,0 +1,13 @@
+{
+  "id": "MANAGER-NODE-016",
+  "preparedAt": "2026-10-16T03:17:59Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a142a4-2ff5-7bb2-962f-39bd8dc7d0be",
+  "dependency": "New ordinary Go recovery Session lifetime coverage, separate from blocked wallet015; reuse existing public fixture and offline Linux toolchain",
+  "prompt": "MANAGER-NODE-016：015R1交付已读取，49锁定源/75旧产物/11交付hash均匹配、无源漂移。Q2直接源码问题以及Q1/Q3待核实顺序、JNI异常清理意见已交钱包当前007的独立修订处理；F001仍open。原015受平台拦截的运行复核保持not_run，本批不执行任何钱包/认证/native/JDK材料或替换其验证，不重试该范围。\n\n现在回到节点已有只读开发状态恢复，补一个实际未覆盖的组合生命周期边界。已有012的6个race消费者覆盖storage、boot、signedjournal，没有覆盖internal/recovery.Session本身的copies与Snapshot/Close组合。请先核源码确认缺口；目标是确保恢复后同一个只读Session被HTTP/运行宿主并发读取及停止时，外部只见完整既有快照或明确ErrClosed，停止后可按既有root启动/恢复流程重新读取原状态。recovery.Session没有Submit/签名接口，本批不新增它们。\n\n精确写边界：新增 native/node-runtime/internal/recovery/session_concurrency_linux_test.go（或同目录准确命名的新测试文件）；仅当新消费者发现真实实现缺陷，才对同目录recovery.go最小修复，保留前像并报告原因。证据写 docs/progress/collaboration/node-infra/recovery-session-lifetime-20261016/、你自己的status.json/handoff.md、.build/collaboration/node-infra/及本批私有临时目录。node61原基线/旧保护35及授权shared helper差异继续保存，不改tests/protocol、storage/boot源、rootCI/schema/全局版本/manifest；必要CI入口只作为精确请求交管理者/钱包。\n\n复用现有recovery-v1公开signed fixture、facts/seed/bootOpen/recoverOpen等真实助手、原boot/enrollment/实际signedjournal和已有Linux Go1.24.6+Zig0.14.1私有工具与离线cache。不要复制实现/伪造Recovery接口/新下载安装工具或重新跑旧6race、全强杀矩阵。使用真实公共开发状态，不接产品/设备/真实密钥或网络。\n\n少量新验收：\n- 已打开同一真实已恢复Session及其值拷贝，Snapshot读者与多份Close在明确barrier下重叠；成功快照必须与公开完整预期state/status完全一致（revision、record count、file hash和未认证/非最终/非资金标志一起），失败只能是ErrClosed且零view/零status；先有确实成功取样、关闭后确实失败，不能把全失败空跑当通过。\n- 并发Close共享稳定结果，结束后所有副本拒绝快照；正确按既有boot/session关闭顺序释放后，原根重开/恢复仍读回同一公开状态，无额外提交或凭空HALT，不弱化锁/故障门槛。\n- 保留并核对调用方修改已返回可变快照不污染另一个读取者（若旧消费者已精确覆盖则引用不重复）；只针对组合新边界。无Submit能力，不添加链上提交模拟。\n- 用既有Linux -race运行本批新选择器并保留真实ELF -race/CGO build信息与raw结果；发现异常先保留原失败，按归属最小修正。不要为了堆次数扩大调度/故障穷举，正常有限新事实完成即可停止。本批只是普通Go工程生命周期检查，不能替代F001或Android/专业验证。\n\n交付具体实现/新消费者、源码及ELF/运行raw/fixture hash关联、新旧差异、not_run与最小CI请求。始终保持unverified_development_state、finalized/production/funds=false，不声称可信账户/共识/最终回执或完整冻结。本次不需回信，管理者从交付读取。",
+  "confirmedAt": "2026-10-16T03:19:21Z",
+  "activeTurnId": "01a142b8-7fc1-72b3-b4cb-bb4967d16b38",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:33"
+}
+

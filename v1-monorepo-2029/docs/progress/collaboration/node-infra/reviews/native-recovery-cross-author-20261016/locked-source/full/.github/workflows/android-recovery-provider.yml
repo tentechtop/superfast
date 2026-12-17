@@ -1,0 +1,60 @@
+name: Native recovery minimum public consumer
+on:
+  push:
+    paths:
+      - 'native/wallet-custody/recovery/**'
+      - 'native/wallet-custody/payload/**'
+      - 'tests/native/recovery-provider/**'
+      - 'tests/native/recovery-full/**'
+      - 'tests/vectors/wallet/wallet-recovery-v0.1.json'
+      - 'tests/protocol/wallet-recovery-candidate/english.txt'
+      - 'tests/native/secp256k1-provider/provider.*'
+      - '.github/workflows/android-recovery-provider.yml'
+  pull_request:
+    paths:
+      - 'native/wallet-custody/recovery/**'
+      - 'native/wallet-custody/payload/**'
+      - 'tests/native/recovery-provider/**'
+      - 'tests/native/recovery-full/**'
+      - 'tests/vectors/wallet/wallet-recovery-v0.1.json'
+      - 'tests/protocol/wallet-recovery-candidate/english.txt'
+      - 'tests/native/secp256k1-provider/provider.*'
+      - '.github/workflows/android-recovery-provider.yml'
+permissions:
+  contents: read
+jobs:
+  public-seed-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - run: python3 tests/native/recovery-provider/acquire.py
+      - run: python3 tests/native/recovery-full/prepare.py
+      - name: Build only the new minimum segment and public consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          deps="$GITHUB_WORKSPACE/.build/recovery-provider-ci/deps"
+          for abi in arm64-v8a x86_64; do
+            static=OFF
+            if [ "$abi" = x86_64 ]; then static=ON; fi
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" -S native/wallet-custody/recovery -B ".build/recovery-provider-ci/$abi" -G Ninja \
+              -DCMAKE_MAKE_PROGRAM="$ANDROID_HOME/cmake/3.22.1/bin/ninja" \
+              -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.1.12297006/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI="$abi" -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release \
+              -DSECP256K1_SOURCE_DIR="$deps/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d" \
+              -DMBEDTLS_SOURCE_DIR="$deps/mbedtls-3.6.7" \
+              -DETHASH_SOURCE_DIR="$deps/ethash-83bd5ad51acf7d7fdba215347cc805d51a194d2b" \
+              -DUTF8PROC_SOURCE_DIR="$deps/utf8proc-1cb28a66ca79a0845e99433fd1056257456cef8b" \
+              -DNRF_VECTORS="$GITHUB_WORKSPACE/.build/native-recovery-full-2026-10-16/vectors" \
+              -DNR_STATIC_PUBLIC_TEST="$static"
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --build ".build/recovery-provider-ci/$abi" --target superfast_recovery_provider recovery_full_test recovery_full_lifecycle_test --parallel 2
+            "$ANDROID_HOME/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm" --defined-only \
+              ".build/recovery-provider-ci/$abi/libsuperfast_recovery_provider.a" > ".build/recovery-provider-ci/$abi/production-symbols.txt"
+            if grep -Eq 'nr_test_|nrf_test_' ".build/recovery-provider-ci/$abi/production-symbols.txt"; then exit 1; fi
+          done
+      - name: Run static public consumer on Linux kernel; no Android/App UID claim
+        run: |
+          .build/recovery-provider-ci/x86_64/recovery_full_test .build/native-recovery-full-2026-10-16/vectors/normalization.bin
+          .build/recovery-provider-ci/x86_64/recovery_full_lifecycle_test

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T01:17:16Z",
+  "automationId": "superfast",
+  "review": "docs/progress/collaboration/project-manager/review-enrollment-and-native-full-2026-10-16.json",
+  "dispatches": [
+    {
+      "id": "MANAGER-VOICE-PROVENANCE-008",
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "prompt": "管理者事实核对 MANAGER-VOICE-PROVENANCE-008：根AGENTS刚新增2026-10-16“本对话用户最新直接回复：只用于聊天，语音仍仅用系统识别”，你已据此产新3da包。请在现有证据目录先保存这次实际新的人类userMessage或异步答案事件的原始message ID、实际到达时间及对应question ID/原文来源，供管理者读取。管理者用read_thread最新轮01a14229...看到completed且userMessage为空；已知同文历史回答是01a13f6f-d284-7923-bb35-895e4fcc6bae（10月15旧轮），之后节点01a13fbd-8f44-7173-a9f3-24df32e4d001明确要API，不能只凭当前AI复述或压缩上下文把旧答案当新授权。\n\n目前先不因本条再改动语音或重复打包，也不读凭据/清用户配置。若确是刚到的直接人类新答案，其决定优先；若实际是重读旧question回复/压缩重复，应追加纠错并恢复已核实较新的API方向，保留所有旧包/源码/失败历史，不抹记录。你可通过自己的handoff/provenance JSON交付，管理者主动读，无需跨对话回信。本条只要求定位授权事实，不要求问用户重复确认。原生full recovery下一实现与节点已交付审阅我正在核对，随后给具体后续任务；资金/完整冻结/专业和Windows取消保持。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-NODE-008",
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "prompt": "管理者下一批 MANAGER-NODE-008。已有限读enrollment contract/codec/Linux intent-image、opaque句柄Commit、recovery配置/历史错误分流及当前初始化guard；核57份源码、51份旧归档和35受保护源无hash差异，抽查15exit0/27kill/7ACK/44拒绝及missing-bootstrap消费者。不是独立/专业批准，无业务重跑；管理记录project-manager/review-enrollment-and-native-full-2026-10-16.json。先归档这57份供钱包精确review/CI，再作最小必要修复。\n\n下一批聚焦剩余首次身份/初始化完成的“完整落盘却已报告IO错误”责任缺口，重点是path_identity_linux.go complete：writeIdentity(completion)已留下完整seal但返回error时，g仍pending，而g.check把seal存在当不安全，导致现有saveTerminalFault无法记录故障。请用明确的初始化阶段/原根lease与immutable first身份校验来处理这个实际窗口，使能够证明仍为同一owned安全根的已观测初始化写/Sync/Close错误在释放资源前保存既有terminal责任；重开见marker严格拒绝，不把已报告错误的完整映像当正常R03。复用既有fault latch/guard/身份格式，不另造重复恢复日志，不向被替换根写文件。\n\n先给具体状态表：初始root/identity/kv/complete每阶段哪些已有约束已保证严格拒绝、哪些完整映像目前可能重开，需要改动只限真实必要窗口。不能为了标记而放松路径/UID/单链接/元数据/lease/完整first身份检查；无法证明原根安全或marker无法保存/记录前kill依旧诚实未覆盖。正常无error SIGKILL完整映像R03仍按原规则，不能一律terminal；早期本来就严格拒绝的部分映像无需扩新接续。保持enrollment只同绑定且完整image接续、first point未clean拒绝、HALT/marker/intent/anchor优先；无清除、宽松迁移、reset或全局安全完成宣称。\n\n验收只为真实新路径新增定向测试：identity/complete文件实际完整Write/Sync/Close后返回error，root/kv/目录Sync错误，guard阶段变化时marker尝试仍在lease内，unsafe-root绝不写、共享停止及双次真实重开无ACK；普通进程切点与注入返回错误分开记录。既有partial拒绝/normalR03作必要受影响对照，不重复刚过enrollment/crypto/ledger全套。可写native/node-runtime/internal/boot及必要recovery/host测试/README、node-infra新批次/.build，根CI/manifest/全局、共享协议存储资金签名包和钱包设备不写。独立原语DevelopmentIdentity请求我将交共享集成者，你不改共享journal.go。每个小交付及时保存status/handoff/hash/真实raw/失败未覆盖；完整冻结/专业/资金阶段及Windows取消保持，不提前P2P。另：语音所谓10月16system-only已查明是旧async答案误判，钱包正在纠正恢复较新API决定，无新用户覆盖。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-WALLET-004",
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "prompt": "管理者下一批 MANAGER-WALLET-004。来源纠错已核：旧system-only答案实际2026-10-15T12:00:55.428Z，后API要求13:25:50.020Z仍有效；你已恢复三份API实现至原hash、5db25b4f可复用包，3da错误回退包未安装。管理README/自动提示也已补原始message/question/到达时间核对。不要将读取/压缩时间当新授权，不重复问用户或打同版包。\n\n本轮native full交付我有限读C/h的owned暂存、pure NFKD15容量预检、checksum/KDF与迟到发布清理；核13新源/8复用/10二进制均匹配，抽查95,370官方对照/101固定/24官方和KDF后过期清零raw。不是独立工程/专业/侧信道批准；归一化/词表阶段不宣称恒定时间。review见project-manager/review-enrollment-and-native-full-2026-10-16.json；同版旧suite/编译不重复。\n\n下一主线做可信原生秘密生命周期与密文宿主的最小实际贯通：复用既有native recovery/payload/libsecp/AEAD/vault_store和Java/JNI noBackup经验，host自己提供CSPRNG熵及新鲜blind、owned可取消会话/同native时钟deadline/全退出清理，JS/模型不能传随机性证明或控制秘密buffer/路径。由可信Android Context固定noBackup私有根/UID身份及JNI owned密文字节，AEAD验证成功后在native解码固定profile并重派生身份，对照已认证容器绑定的profile/index/公钥地址，任何身份/tag/profile/metadata不符或取消/超时均不发布对象和成功。明文payload结构匹配不是AEAD授权；不要将秘密助记词、seed、私钥或凭据回到JS/日志/证据/模型。创建/导入原生安全输入、真实Keystore/AppUID认证和逐笔签名在所需前置通过前仍不开放，手机离线/无锁不降低要求。具体最小stage可分步实现，但每个可审小实现保存恢复点，不能停在设计计划。\n\n可写既有wallet-custody/相关Android可信Java/JNI、原生公开测试/依赖锁/专属证据及你单写全局CI/manifest；节点boot/recovery当前WIP只读。新增验证只覆盖这次host/CSPRNG失败短读/取消销毁/重复句柄/AEAD篡改与身份错配/路径和owner边界，公开fixture端到端；Linux/双ABI编译与实际Android/AppUID分清，不新建不必要独立诊断APP/反复截图打包，不读真实秘密或操作手机配置。既有恢复/AEAD/store通过不反复跑，受影响组合才重验。独立/专业、真实设备及完整资金闭环未通过照实。\n\n集成队列：node enrollment-resume57已ready_for_review，source-manifest22521746777ec651396a73a0bd47046a5a41db743f1e1ad1aee0aa45e8052ff3，19top94含子/27kill/44拒绝/7ACK，早期缺完整image仍拒绝，firstpoint非clean仍拒绝。你的合适收尾点精确归档审阅并接matching CI/no-bootstrap gate。其共享请求是tests/protocol/account-signed-journal-candidate/journal.go加纯只读DevelopmentIdentity(namespace,given)复用原canonical BootstrapID/private signedJournalID，返回二者，去除节点薄SFASJID1重复适配；域/签名/账务字节不变。此shared变更只由你操作，先等节点本批初始化IO验证交付后再落，防止并行保护源hash核对被打断；保留明确前后版本给节点后续消费，不能悄悄改expected摘要。节点MANAGER-NODE-008先归档57后补initial identity/complete已报告IO错误但完整落盘的责任，WIP不提前批准。完整冻结/专业/资金/Windows取消和里程碑规范保持。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a14248-a5c5-7020-89a0-333d2d9efbbf",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:12",
+      "latestComment": "继续做原生秘密生命周期与密文宿主的最小贯通。我先核对现有恢复、AEAD、密文存储和 JNI 接口，再接入宿主提供的随机数、可取消会话及认证后身份复核；已有同版检查不重复。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a14247-1407-7b81-8840-cd90f79f31e2",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:11",
+      "latestComment": "已核对到两个可复活窗口：完整 identity 已写但尚无 KV 时返回错误，以及完整 completion 已写但内存仍是 pending 时返回错误。两者都可能被旧流程当作普通 R03 接续。我会为故障写入增加独立阶段证明，保留正常 guard 的严格语义，避免用创建 KV 或晋升完成态来保存 marker。"
+    }
+  ],
+  "voiceCorrection": {
+    "record": "docs/progress/collaboration/project-manager/user-steering-correction-2026-10-16.json",
+    "executorProof": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction.json",
+    "restoration": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction-restoration.json",
+    "finding": "Historical Oct15 system-only async reply was incorrectly treated as a fresh Oct16 human choice; latest verified API request remains effective",
+    "notNewHumanAuthorization": true,
+    "correctedApiSources": 3,
+    "existingApiApk": "5db25b4f1163639ab873acd8f1ce7eadd1985914ccdb3fe963c0688503058ac0",
+    "wrongSystemApkInstalled": false,
+    "credentialsOrUserConfigChanged": false,
+    "packagingRepeatedForCorrection": false
+  },
+  "automationUpdate": {
+    "id": "superfast",
+    "purpose": "Prevent historical asynchronous answers or compacted context being treated as new authorization",
+    "cadencePreserved": "RRULE:FREQ=MINUTELY;INTERVAL=10",
+    "targetPreserved": "01a13f8f-704f-7042-b108-d9c5f898ed79",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Updated automation in the app."
+        },
+        {
+          "type": "text",
+          "text": "{\"automationId\":\"superfast\",\"mode\":\"update\",\"status\":\"ACTIVE\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "automationReadback": {
+    "provenanceClause": true,
+    "status": "ACTIVE",
+    "intervalMinutes": 10,
+    "target": "01a13f8f-704f-7042-b108-d9c5f898ed79"
+  },
+  "handoffCheckAtOpening": {
+    "exitCode": 0,
+    "sourceCount": 779,
+    "sourceDigest": "5a883d45ae1499b5631d9a79a8534b7d161ed4ff2673d4de78fc64a1700c4c8a",
+    "businessStatusPromoted": false
+  },
+  "newDeliveriesReviewed": {
+    "enrollment": {
+      "sources": 57,
+      "archive": 51,
+      "protected": 35,
+      "mismatches": 0,
+      "scope": "limited manager review"
+    },
+    "nativeFull": {
+      "newSources": 13,
+      "reused": 8,
+      "binaries": 10,
+      "mismatches": 0,
+      "scope": "limited manager review; public static consumer not real secrets/Android runtime"
+    }
+  },
+  "nextScopes": {
+    "node": "Guarded terminal fault recording for observed complete identity/completion IO errors; normal guard stays strict",
+    "wallet": "Trusted native secret lifetime/CSPRNG/AEAD identity/JNI-noBackup host; exact enrollment review/CI; shared identity helper only after node current validation"
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "nextAction": "Review initialization-metadata fault and trusted-secret-host deliveries; retain restored API voice and wait for human device authorization without duplicate prompts"
+}

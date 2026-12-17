@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T02:39:43.402Z",
+  "checkedAt": "2026-10-16T02:40:31Z",
+  "requiredInputsRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "handoff": {
+    "checkedAt": "2026-10-16T02:40:31Z",
+    "status": "failed",
+    "reason": "NEXT_TASK stale during wallet006 active WIP; sole writer will synchronize; manager did not sync",
+    "businessStatusPromoted": false
+  },
+  "gitDirtyPaths": 427,
+  "snapshots": [
+    {
+      "schemaVersion": 1,
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:27",
+      "revision": 27,
+      "changed": true,
+      "thread": {
+        "id": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792117513,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_05ebb620e35f1287016ad18e2d23e08191bc3f86359519bd5e",
+      "latestAssistantMessage": {
+        "id": "msg_05ebb620e35f1287016ad18e2d23e08191bc3f86359519bd5e",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "phase": "commentary",
+        "text": "原生页面和控制逻辑已接上：助记词备份编号、三词核对、原生导入键盘、精确索引，以及实际 CryptoObject 认证入口。两种 ABI 和 Java 编译通过；产品入口保持关闭，真机正向认证和专业审查仍待完成。"
+      },
+      "latestToolMarkerId": "exec-2f812d18-cc8e-42ff-bf9c-ce309e81a842",
+      "latestToolMarker": {
+        "id": "exec-2f812d18-cc8e-42ff-bf9c-ce309e81a842",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:27",
+      "revision": 27,
+      "changed": true,
+      "thread": {
+        "id": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792118047,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_060a8f03d0b507ec016ad18e4878fc8191ad4e3b8d8b142e53",
+      "latestAssistantMessage": {
+        "id": "msg_060a8f03d0b507ec016ad18e4878fc8191ad4e3b8d8b142e53",
+        "turnId": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "phase": "commentary",
+        "text": "四项定向事实均通过：创建线程失败、条件变量初始化失败、空闲草稿故障清理，以及运行中 worker 的撤销后清理。未发现新的实现缺陷。正在保存原始输出和归档关联；F001 仍保持 open，结论仅适用于 005。"
+      },
+      "latestToolMarkerId": "exec-37e38a95-cb46-45b8-9118-7e9274c6194a",
+      "latestToolMarker": {
+        "id": "exec-37e38a95-cb46-45b8-9118-7e9274c6194a",
+        "turnId": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "type": "fileChange",
+        "name": "fileChange",
+        "status": "completed"
+      }
+    }
+  ],
+  "newCompletedTurns": false,
+  "dispatches": [],
+  "duplicateContinueSent": false,
+  "observations": [
+    "Wallet006 reports new native owner/backup/import code and compile, still active; not accepted delivery or F001 closure.",
+    "Node014 reports four directed timer facts passed and is preserving evidence, still active; old005 only and F001 remains open."
+  ],
+  "openFinding": "F001 owner fix/review pending",
+  "managerSourceOrGlobalWrites": false,
+  "managerBusinessSuitesRerun": false,
+  "deviceOrCredentialAccess": false,
+  "gateOrMilestonePromotion": false,
+  "decision": "DONT_NOTIFY",
+  "reason": "Assigned fix/implementation and directed probes are ongoing; no new user action or actionable delivery."
+}

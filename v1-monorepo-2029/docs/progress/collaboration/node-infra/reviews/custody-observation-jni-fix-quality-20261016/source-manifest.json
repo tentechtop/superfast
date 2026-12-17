@@ -1,0 +1,361 @@
+{
+  "at": "2026-10-16T03:57:48.2931693Z",
+  "dispatch": "MANAGER-NODE-019",
+  "scope": "One local source patch only; file read/hash and existing compilation records, no new execution",
+  "closureRawSha256": "3841ad3b685b7e7b7cb4cc5100c74cbc855fff0e2bada8d340fe907f07da9e1e",
+  "sourceAndPreimage": [
+    {
+      "kind": "new_local_fix",
+      "path": "native/wallet-custody/observation/observation_jni.c",
+      "expectedRawSha256": "de1c0a8f0cc453e7331e82ff1a5a18918818c3cb0131b495fff2e047fc7eb7ba",
+      "actualRawSha256": "de1c0a8f0cc453e7331e82ff1a5a18918818c3cb0131b495fff2e047fc7eb7ba",
+      "matches": true
+    },
+    {
+      "kind": "exact_preimage",
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/observation_jni.c.before",
+      "expectedRawSha256": "60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a",
+      "actualRawSha256": "60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a",
+      "matches": true
+    }
+  ],
+  "minimalDependencies": [
+    {
+      "path": "native/wallet-custody/observation/creation_observation.h",
+      "expectedRawSha256": "5fd08edf4a43e0336c3316b618a80df98124ac2c5bdbe06e931609db12c34910",
+      "actualRawSha256": "5fd08edf4a43e0336c3316b618a80df98124ac2c5bdbe06e931609db12c34910",
+      "matches": true,
+      "scope": "minimal unchanged public callback/header interface only"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+      "expectedRawSha256": "5f33b14c55f24e7122775496e241c2457d3fd9d4f6a823302be9257f3de6eb65",
+      "actualRawSha256": "5f33b14c55f24e7122775496e241c2457d3fd9d4f6a823302be9257f3de6eb65",
+      "matches": true,
+      "scope": "minimal unchanged public callback/header interface only"
+    }
+  ],
+  "existingBinariesAndArchives": [
+    {
+      "path": ".build/native-custody-observation-jni-fix-2026-10-16/arm64-v8a/libsuperfast_custody_observation.so",
+      "expectedRawSha256": "52c1b17ea921d1b98278613b886bae73192ca400e6f5e9a423f51c409d604104",
+      "actualRawSha256": "52c1b17ea921d1b98278613b886bae73192ca400e6f5e9a423f51c409d604104",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-jni-fix-2026-10-16/x86_64/libsuperfast_custody_observation.so",
+      "expectedRawSha256": "cf08ec8ab5f4f71685a3d08fe6516a68307208d9917e1fbbd746e960b7e40e0d",
+      "actualRawSha256": "cf08ec8ab5f4f71685a3d08fe6516a68307208d9917e1fbbd746e960b7e40e0d",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/libcustody_observation.a",
+      "expectedRawSha256": "0b2a84acb7729fda7535e9aee6f14e8dc0d0bb9be4131d55f36a8eb8e69b2ef9",
+      "actualRawSha256": "0b2a84acb7729fda7535e9aee6f14e8dc0d0bb9be4131d55f36a8eb8e69b2ef9",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/libcustody_storage.a",
+      "expectedRawSha256": "a30983c8c58e5b238f230f46dc837a8b91e6153edf212e4740cb8699634ab537",
+      "actualRawSha256": "a30983c8c58e5b238f230f46dc837a8b91e6153edf212e4740cb8699634ab537",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/recovery/libsuperfast_recovery_provider.a",
+      "expectedRawSha256": "7a43ac4d7b043d646ce47fe5ae456cc8989a2d6fa9fabfe5769418abb71a48a5",
+      "actualRawSha256": "7a43ac4d7b043d646ce47fe5ae456cc8989a2d6fa9fabfe5769418abb71a48a5",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/recovery/libnr_primitives.a",
+      "expectedRawSha256": "acae2ca1ac2d94809d69eaf773c1f858b710bfd9ef3076b8fbf48ddcc21f6053",
+      "actualRawSha256": "acae2ca1ac2d94809d69eaf773c1f858b710bfd9ef3076b8fbf48ddcc21f6053",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/recovery/secp-build/lib/libsecp256k1.a",
+      "expectedRawSha256": "7de012042b2bdf98dd2057c5fb73835524ea73c32b59861fd5690c1982aadddc",
+      "actualRawSha256": "7de012042b2bdf98dd2057c5fb73835524ea73c32b59861fd5690c1982aadddc",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/libcustody_observation.a",
+      "expectedRawSha256": "c8220745e773b92e27c1bf9115a51d056549598112c1599b263e863b57dbff7a",
+      "actualRawSha256": "c8220745e773b92e27c1bf9115a51d056549598112c1599b263e863b57dbff7a",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/libcustody_storage.a",
+      "expectedRawSha256": "2bdcda48e50762c448cb7e88b324ffaa6c783e389f02cde34a9785ec4b9e9572",
+      "actualRawSha256": "2bdcda48e50762c448cb7e88b324ffaa6c783e389f02cde34a9785ec4b9e9572",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/recovery/libsuperfast_recovery_provider.a",
+      "expectedRawSha256": "73f079cbae6216978646adc8a63f8e922036e5bb9e67493fd4664d79c3c31b43",
+      "actualRawSha256": "73f079cbae6216978646adc8a63f8e922036e5bb9e67493fd4664d79c3c31b43",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/recovery/libnr_primitives.a",
+      "expectedRawSha256": "e4aef3af58c68326800226aff8d5c990162a54e5231e1f4ca707423b1f732a77",
+      "actualRawSha256": "e4aef3af58c68326800226aff8d5c990162a54e5231e1f4ca707423b1f732a77",
+      "matches": true,
+      "executedByThisReview": false
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/recovery/secp-build/lib/libsecp256k1.a",
+      "expectedRawSha256": "2d1d5c160b6ba106ff80d2238d29af965e71d681f5fadde97bdec707daa6ad3f",
+      "actualRawSha256": "2d1d5c160b6ba106ff80d2238d29af965e71d681f5fadde97bdec707daa6ad3f",
+      "matches": true,
+      "executedByThisReview": false
+    }
+  ],
+  "compileRawMetadata": [
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/closure.json",
+      "rawSha256": "3841ad3b685b7e7b7cb4cc5100c74cbc855fff0e2bada8d340fe907f07da9e1e",
+      "bytes": 5632,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/observation_jni.c.diff",
+      "rawSha256": "3c52f76a5d43c3e733ad3b1932b47d564390b0d55d135d5a7ea98425099929cb",
+      "bytes": 2190,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-compile.json",
+      "rawSha256": "5a368cdc05c1e53afab13e3e6017d7e267432d68bbd297795e00d9f7ed6049ae",
+      "bytes": 2016,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-compile.json",
+      "rawSha256": "955757e6ec0bb45c2603b2d4e0ac59c392d3e8e9be0022f25d294c25a82102d7",
+      "bytes": 1998,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-inputs.json",
+      "rawSha256": "60a0f12a2952276a60c075345ea7b8c31c57093127a1fe3c8ecbd15222baffcc",
+      "bytes": 1651,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-inputs.json",
+      "rawSha256": "61b62a8b2b71505d7fd3d23b6c6f48b9fc37a047da735d6f8f91834e40a1b524",
+      "bytes": 1636,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-output.json",
+      "rawSha256": "33d34eac4ff862a51f0ece0343872c07177d5fb3cdb4832048ea6cd41eeb19ca",
+      "bytes": 300,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-output.json",
+      "rawSha256": "d3ddaaff4539b528c6d62a8a87941330c86a8d2305be1b9a51253590742a3d3a",
+      "bytes": 297,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/CMakeLists.txt",
+      "rawSha256": "1991cb5f87af573a5503d08ad83a9b21505d4b8ad2b3fe9af415ecbf4e35bc51",
+      "bytes": 1551,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-source-repair-quality-20261016/source-manifest.json",
+      "rawSha256": "42f77a9e70b431ab531cf0e6b4510ca38ef2f96d5f72710a9d077026438503eb",
+      "bytes": 62061,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-owner-source-quality-20261016/platform-interruption.json",
+      "rawSha256": "4afbbdfb753c36221b02a4c6c36db74775d8c3721792cd031de2089b50b867a7",
+      "bytes": 749,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-configure.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-configure.stdout.raw",
+      "rawSha256": "8a8c4dace0b18f74bedcf4193a9661e9f8c709e549a9aeab3d0706fff2eb5f96",
+      "bytes": 506,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-elf.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-elf.stdout.raw",
+      "rawSha256": "8ba09fb9d0a3cb8249ae61e05cf2dc1a97bbd4b585773e36fc78c822d1397809",
+      "bytes": 2464,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-jni.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-jni.stdout.raw",
+      "rawSha256": "61f74500cf40355efe583b9e3b83f59f1902ff7c1733f223ca01df2e43308bf9",
+      "bytes": 219,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-symbols.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/arm64-v8a-symbols.stdout.raw",
+      "rawSha256": "9dedcd501085f562177ac82931f07eebfbb9163f45529925f4535fedd0c9af57",
+      "bytes": 1020,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-configure.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-configure.stdout.raw",
+      "rawSha256": "889841329a7a3bd71d36ac23d50f17747ec760646aa02fc1015a6221ea161d25",
+      "bytes": 503,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-elf.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-elf.stdout.raw",
+      "rawSha256": "3587e333eda90955a69fa295a8cb2464f3a805f5d481e1ba217aaac12efffdc4",
+      "bytes": 2486,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-jni.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-jni.stdout.raw",
+      "rawSha256": "61f74500cf40355efe583b9e3b83f59f1902ff7c1733f223ca01df2e43308bf9",
+      "bytes": 219,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-symbols.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    },
+    {
+      "path": "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/x86_64-symbols.stdout.raw",
+      "rawSha256": "c14820dec9f94bfbb6c8e3acec4de64db89ce9f660950b2ffb4d65652fb80cda",
+      "bytes": 1020,
+      "scope": "existing compilation/source-diff metadata; read/hash only"
+    }
+  ],
+  "delivery": [
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/artifact-hashes.json",
+      "bytes": 4325,
+      "rawSha256": "e75d883d7924163051cb7008ce207e66c4bbda82df298f22f9b9fb25a854f0a4"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/closing-hashes.json",
+      "bytes": 16282,
+      "rawSha256": "d1f4d13300b0183c5127f5e3bfdae5caf4b06c2c5f79b6d820b62b1f7e5c9662"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/compile-raw-association.json",
+      "bytes": 8100,
+      "rawSha256": "3896c806a7acdb2b8450e038046e1ac548f1d44af5152b6f67ca6dc5eb1fa66f"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/dependency-hashes.json",
+      "bytes": 772,
+      "rawSha256": "ad150532dcb096cd829f2ed16afcf7d87584283b9417a0fe742fa58f159af9ff"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/handoff.md",
+      "bytes": 937,
+      "rawSha256": "ea3808cb92e9e1fa7d0c57d8a2cb9f0e53d68cffe6b0063426f38187c3dfa409"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/previous-handoff.md",
+      "bytes": 1265,
+      "rawSha256": "e6507613cc0fa29cab9e9106ccaab39a71e8465562237b289491dab67d3ec403"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/previous-status.json",
+      "bytes": 1598,
+      "rawSha256": "c96f6bbde611ff8228be9d9937f516f3cbed8060807354e235a2f3eb63a47477"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/review-result.json",
+      "bytes": 2566,
+      "rawSha256": "975b4e40f80151e76fbc3c4ce0cb53b684113c904592df9e54a8edf434ca5f25"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/review.md",
+      "bytes": 2415,
+      "rawSha256": "60b39c34072559dc803752e19b42448ba529b109e4ff8f33b7e0938f14d63901"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/scope.json",
+      "bytes": 1255,
+      "rawSha256": "c09359dbd16628be82b395bd5f79cda2261554e715819e56d2d6a3039d4729b8"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-observation-jni-fix-quality-20261016/source-hashes.json",
+      "bytes": 680,
+      "rawSha256": "2b031d34ff85dc6d1e50695f212c40cdbf86cd7a82a2cd6d2b31fc18767a3fd9"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/status.json",
+      "bytes": 1459,
+      "rawSha256": "d8e96924ea5c91ba3fdba8352fe344a08a353975ef3e44d0d20decad3fe76512"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/handoff.md",
+      "bytes": 1167,
+      "rawSha256": "7788639216644640fdab2f3da6b2ec2b6486fb16b68180d6e37d734ebc1c89fa"
+    }
+  ],
+  "closingHashRecords": 43,
+  "openingAndClosingMatch": true,
+  "node62Preservation": "No node source writes, reference018 association without full rehash",
+  "oldSnapshotsRefreshed": false,
+  "newExecution": "not_run",
+  "selfHashOmitted": true
+}

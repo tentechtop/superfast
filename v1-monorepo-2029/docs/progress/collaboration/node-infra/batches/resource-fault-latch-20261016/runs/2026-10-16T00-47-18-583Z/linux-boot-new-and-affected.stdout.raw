@@ -1,0 +1,154 @@
+=== RUN   TestTerminalFaultIndependentCodec
+=== RUN   TestTerminalFaultIndependentCodec/version
+=== RUN   TestTerminalFaultIndependentCodec/kind_zero
+=== RUN   TestTerminalFaultIndependentCodec/kind_unknown
+=== RUN   TestTerminalFaultIndependentCodec/root_inode_zero
+=== RUN   TestTerminalFaultIndependentCodec/identity_checksum
+=== RUN   TestTerminalFaultIndependentCodec/attempt_checksum
+=== RUN   TestTerminalFaultIndependentCodec/different_storage
+=== RUN   TestTerminalFaultIndependentCodec/short
+=== RUN   TestTerminalFaultIndependentCodec/long
+=== RUN   TestTerminalFaultIndependentCodec/checksum
+--- PASS: TestTerminalFaultIndependentCodec (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/version (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/kind_zero (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/kind_unknown (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/root_inode_zero (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/identity_checksum (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/attempt_checksum (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/different_storage (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/short (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/long (0.00s)
+    --- PASS: TestTerminalFaultIndependentCodec/checksum (0.00s)
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written
+=== RUN   TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error
+--- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry (0.05s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/not_written (0.02s)
+    --- PASS: TestHaltUnknownWriteNoAcknowledgementNoRetry/written_but_error (0.02s)
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_false
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_true
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_false
+=== RUN   TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_true
+--- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed (0.27s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_false (0.02s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/unknown_written_true (0.03s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_false (0.11s)
+    --- PASS: TestInitializationUnknownAtomicWriteAndHaltNotBypassed/halt_missing_seal_true (0.11s)
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck/replay_before_enable
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck/replay_log_header
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_opened
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_written
+=== RUN   TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_synced
+--- PASS: TestReplayAnchorEnableFailureNoFalseAck (0.82s)
+    --- PASS: TestReplayAnchorEnableFailureNoFalseAck/replay_before_enable (0.16s)
+    --- PASS: TestReplayAnchorEnableFailureNoFalseAck/replay_log_header (0.16s)
+    --- PASS: TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_opened (0.16s)
+    --- PASS: TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_written (0.17s)
+    --- PASS: TestReplayAnchorEnableFailureNoFalseAck/replay_anchor_synced (0.17s)
+=== RUN   TestReplayUnknownWriteStopsReadsAndCleanMarker
+--- PASS: TestReplayUnknownWriteStopsReadsAndCleanMarker (0.08s)
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/error
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/empty_receipt
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/wrong_receipt
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/close_error
+--- PASS: TestReplayWriteIntentAckAndCloseAreRequired (0.34s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/error (0.07s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/empty_receipt (0.07s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/wrong_receipt (0.08s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/close_error (0.12s)
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/before_intent
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/after_intent
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/not_written
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/written_error
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/guard_before_db
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/guard_after_db
+--- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean (1.43s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/before_intent (0.15s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/after_intent (0.24s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/not_written (0.27s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/written_error (0.25s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/guard_before_db (0.25s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/guard_after_db (0.27s)
+=== RUN   TestReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins
+--- PASS: TestReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins (0.24s)
+=== RUN   TestResourceFaultIndependentV2Codec
+=== RUN   TestResourceFaultIndependentV2Codec/v1_new_kind
+=== RUN   TestResourceFaultIndependentV2Codec/v2_old_kind
+=== RUN   TestResourceFaultIndependentV2Codec/v2_unknown_kind
+=== RUN   TestResourceFaultIndependentV2Codec/future_version
+--- PASS: TestResourceFaultIndependentV2Codec (0.00s)
+    --- PASS: TestResourceFaultIndependentV2Codec/v1_new_kind (0.00s)
+    --- PASS: TestResourceFaultIndependentV2Codec/v2_old_kind (0.00s)
+    --- PASS: TestResourceFaultIndependentV2Codec/v2_unknown_kind (0.00s)
+    --- PASS: TestResourceFaultIndependentV2Codec/future_version (0.00s)
+=== RUN   TestResourceFaultIntentAppendAndReceipt
+=== RUN   TestResourceFaultIntentAppendAndReceipt/not_written
+=== RUN   TestResourceFaultIntentAppendAndReceipt/written_error
+=== RUN   TestResourceFaultIntentAppendAndReceipt/empty_receipt
+=== RUN   TestResourceFaultIntentAppendAndReceipt/wrong_receipt
+--- PASS: TestResourceFaultIntentAppendAndReceipt (0.87s)
+    --- PASS: TestResourceFaultIntentAppendAndReceipt/not_written (0.22s)
+    --- PASS: TestResourceFaultIntentAppendAndReceipt/written_error (0.22s)
+    --- PASS: TestResourceFaultIntentAppendAndReceipt/empty_receipt (0.21s)
+    --- PASS: TestResourceFaultIntentAppendAndReceipt/wrong_receipt (0.21s)
+=== RUN   TestResourceFaultAnchorActualIOImages
+=== RUN   TestResourceFaultAnchorActualIOImages/open
+=== RUN   TestResourceFaultAnchorActualIOImages/zero
+=== RUN   TestResourceFaultAnchorActualIOImages/partial
+=== RUN   TestResourceFaultAnchorActualIOImages/short_nil
+=== RUN   TestResourceFaultAnchorActualIOImages/full_error
+=== RUN   TestResourceFaultAnchorActualIOImages/sync_before
+=== RUN   TestResourceFaultAnchorActualIOImages/sync_after
+=== RUN   TestResourceFaultAnchorActualIOImages/directory_sync
+=== RUN   TestResourceFaultAnchorActualIOImages/close
+--- PASS: TestResourceFaultAnchorActualIOImages (1.93s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/open (0.22s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/zero (0.21s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/partial (0.21s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/short_nil (0.21s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/full_error (0.22s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/sync_before (0.22s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/sync_after (0.21s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/directory_sync (0.21s)
+    --- PASS: TestResourceFaultAnchorActualIOImages/close (0.22s)
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt/intent_close
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt/db_close_clean
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt/db_close_abort
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt/both
+=== RUN   TestResourceFaultFinishCloseAndSingleLatchAttempt/append_and_both
+--- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt (1.24s)
+    --- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt/intent_close (0.24s)
+    --- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt/db_close_clean (0.26s)
+    --- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt/db_close_abort (0.24s)
+    --- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt/both (0.25s)
+    --- PASS: TestResourceFaultFinishCloseAndSingleLatchAttempt/append_and_both (0.25s)
+=== RUN   TestResourceFaultStartupCleanupBeforeLeaseRelease
+=== RUN   TestResourceFaultStartupCleanupBeforeLeaseRelease/intent
+=== RUN   TestResourceFaultStartupCleanupBeforeLeaseRelease/db
+=== RUN   TestResourceFaultStartupCleanupBeforeLeaseRelease/constructor
+=== RUN   TestResourceFaultStartupCleanupBeforeLeaseRelease/boot_and_db
+--- PASS: TestResourceFaultStartupCleanupBeforeLeaseRelease (1.10s)
+    --- PASS: TestResourceFaultStartupCleanupBeforeLeaseRelease/intent (0.26s)
+    --- PASS: TestResourceFaultStartupCleanupBeforeLeaseRelease/db (0.28s)
+    --- PASS: TestResourceFaultStartupCleanupBeforeLeaseRelease/constructor (0.28s)
+    --- PASS: TestResourceFaultStartupCleanupBeforeLeaseRelease/boot_and_db (0.28s)
+=== RUN   TestResourceFaultNoSideEffectOrUnsafeRootBoundary
+=== RUN   TestResourceFaultNoSideEffectOrUnsafeRootBoundary/before_intent
+=== RUN   TestResourceFaultNoSideEffectOrUnsafeRootBoundary/before_enable
+=== RUN   TestResourceFaultNoSideEffectOrUnsafeRootBoundary/unsafe_after_append
+--- PASS: TestResourceFaultNoSideEffectOrUnsafeRootBoundary (0.32s)
+    --- PASS: TestResourceFaultNoSideEffectOrUnsafeRootBoundary/before_intent (0.10s)
+    --- PASS: TestResourceFaultNoSideEffectOrUnsafeRootBoundary/before_enable (0.10s)
+    --- PASS: TestResourceFaultNoSideEffectOrUnsafeRootBoundary/unsafe_after_append (0.11s)
+=== RUN   TestResourceFaultProcessHelper
+    resource_fault_process_linux_test.go:18: process helper
+--- SKIP: TestResourceFaultProcessHelper (0.00s)
+=== RUN   TestUnknownWriteDoesNotPublishOrRetry
+--- PASS: TestUnknownWriteDoesNotPublishOrRetry (0.08s)
+PASS

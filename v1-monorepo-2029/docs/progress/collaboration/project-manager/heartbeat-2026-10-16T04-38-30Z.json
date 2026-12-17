@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T04:31:45.121Z",
+  "completedAt": "2026-10-16T04:38:30Z",
+  "decision": "DONT_NOTIFY",
+  "orientationRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "handoff": {
+    "checkedAt": "2026-10-16T04:35:13Z",
+    "status": "passed",
+    "sourceCount": 833,
+    "sourceDigest": "1fffd8292f2faa9f81e616530afcfedf01ce6c457d84335012adc4f8f1d7493b",
+    "note": "Read-only status/check observed before wallet010/node023 dispatch; manager did not sync. Later worker changes are not covered by this observation.",
+    "businessStatusPromoted": false
+  },
+  "dirtyPathsObservedBeforeDispatch": 445,
+  "completedDeliveries": [
+    {
+      "id": "MANAGER-NODE-022",
+      "record": "docs/progress/collaboration/project-manager/review-observation-summary-fix-quality-2026-10-16.json",
+      "inputs": 52,
+      "delivery": 18,
+      "mismatch": 0
+    },
+    {
+      "id": "MANAGER-WALLET-FIX-017",
+      "candidate": "0.66.3",
+      "closureRawSha256": "ec621a56b06d9b6c291e9e76d1741fa5d95080fd5fb88d34d5792a274f7601e7",
+      "hashChecks": {
+        "source": 1,
+        "preimage": 1,
+        "diff": 1,
+        "verification": 1,
+        "invocation": 1,
+        "javaExecution": 1,
+        "raw": 8,
+        "classes": 25,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "MANAGER-NODE-023",
+      "record": "docs/progress/collaboration/project-manager/review-observation-summary-env-fix-quality-2026-10-16.json",
+      "inputs": 44,
+      "delivery": 15,
+      "mismatch": 0
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "MANAGER-WALLET-010",
+      "record": "docs/progress/collaboration/project-manager/dispatch-wallet-010-2026-10-16.json",
+      "state": "sent_and_active",
+      "turnId": "01a142fe-227a-7912-aeca-e1dd95c72bdb"
+    },
+    {
+      "id": "MANAGER-NODE-023",
+      "record": "docs/progress/collaboration/project-manager/dispatch-node-023-2026-10-16.json",
+      "state": "delivered_and_source_reviewed",
+      "turnId": "01a142fe-2426-7371-94c6-b0dee8e3b8db"
+    }
+  ],
+  "walletDeviceObservation": "Worker010 read-only check:11785d69 offline; no new APK or installation; real device not_run",
+  "nextAction": "Wallet010 is active wiring only the Android settings read-only local custody observation view; device11785d69 checked offline and no APK/install. Node023 source-only env-filter comparison completed with no new actionable finding; node idle awaiting the next fixed delivery dependency. F001/actual Android/auth/funds/full freeze remain open; no duplicate continue.",
+  "managerWroteOnly": "docs/progress/collaboration/project-manager/",
+  "managerBusinessSuitesRerun": false,
+  "globalSyncPerformed": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "F001Closed": false,
+  "financialImpactDemonstrated": false,
+  "userActionRequired": false
+}

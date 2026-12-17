@@ -1,0 +1,51 @@
+{
+  "at": "2026-10-16T01:41:23.097Z",
+  "batch": "NODE-REVIEW-NATIVE-RECOVERY-CROSS-AUTHOR-20261016",
+  "reviewerIsImplementationAuthor": false,
+  "independentSourceReading": "completed for report scope",
+  "independentNewPublicFacts": "passed; generated before native execution, no C output backfill",
+  "actionableCodeFindings": [],
+  "boundedConclusion": "No reproducible contract-level code defect found in the examined locked C candidate scope. This is not whole-wallet/security/side-channel or named professional approval.",
+  "observations": [
+    {
+      "kind": "excluded_source_drift",
+      "path": "scripts/check-node-infra.mjs",
+      "description": "Global CI integration file differs from full closure; current WIP excluded, historical hash not refreshed."
+    },
+    {
+      "kind": "explicit_contract_boundary",
+      "description": "Plain payload accepts structurally matching profile/index with false claimed address; independently observed expected contract behavior. Host authentication/derived identity comparison remains required and was not reviewed."
+    }
+  ],
+  "validation": {
+    "at": "2026-10-16T01:38:21.134Z",
+    "result": "passed",
+    "commands": 11,
+    "run": "2026-10-16T01-38-17-394Z",
+    "linux": "/tmp/superfast-recovery-cross-review-Tjng7U",
+    "build": ".build/collaboration/node-infra/native-recovery-cross-author-20261016/2026-10-16T01-38-17-394Z",
+    "stdout": "REVIEW_PROBE cases=30 failures=0 public_only=1 production_archive=1",
+    "independentPublicFactCases": 7,
+    "productionArchiveHash": "c7ca6596626609117704b8033e293e9047c136bdf49697013f4f1616b98639c8",
+    "probeRawSha256": "98167bd727acec37a0b428502513ee76d2f3219940c2abd9ec46b8559eb5bc3c",
+    "dependencyFilesVerified": 435,
+    "binaryHashesVerified": 18,
+    "androidRuntime": false,
+    "appUid": false,
+    "realSecrets": false,
+    "professionalReview": false,
+    "sideChannelAudit": false
+  },
+  "reviewedAssociationEntries": 37,
+  "exactCurrentAtStart": 31,
+  "exactHistoricalSnapshots": 5,
+  "excludedDrift": [
+    "scripts/check-node-infra.mjs"
+  ],
+  "nodeRuntimeUnchanged": 60,
+  "professional": false,
+  "sideChannelAudit": false,
+  "androidRuntime": false,
+  "realSecrets": false,
+  "oldSuitesRepeated": false
+}

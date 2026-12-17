@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-TERMINAL-FAULT-LATCH-20261016",
+  "previousBatch": "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "updatedAt": "2026-10-16T00:38:20.763Z",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/internal/boot/",
+    "native/node-runtime/README.md",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/terminal-fault-latch-20261016/"
+  ],
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "delivery": "docs/progress/collaboration/node-infra/batches/terminal-fault-latch-20261016/handoff.md",
+  "scope": "Best-effort immutable terminal fault latch for observed boot/clean/HALT unknown persistence failures; guarded root only; any present latch refuses future logical writes.",
+  "validation": "docs/progress/collaboration/node-infra/batches/terminal-fault-latch-20261016/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/terminal-fault-latch-20261016/source-manifest.json",
+  "changes": "docs/progress/collaboration/node-infra/batches/terminal-fault-latch-20261016/changes.json",
+  "result": {
+    "boot": {
+      "topLevel": 18,
+      "includingSubtests": 72,
+      "failed": 0,
+      "skipped": 2
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualCLI": {
+      "startupAcks": 3,
+      "refusals": 40,
+      "actualSIGKILLs": 23,
+      "faultCases": 22,
+      "normalR03": true,
+      "cleanWrittenErrorObserved": {
+        "label": "clean-written-error",
+        "event": {
+          "diskClean": true,
+          "event": "terminal_fault_cut",
+          "kind": "clean",
+          "markerMode": "",
+          "observedStateError": true,
+          "stage": "fault_returned",
+          "written": true
+        },
+        "marker": {
+          "exists": true,
+          "bytes": 481,
+          "dev": 2096,
+          "ino": 30307,
+          "sha256": "1f65bc171edca2af200e2c1906291ae8e502c93a688c0348e457e4e7924770e7"
+        },
+        "result": "refuse"
+      },
+      "uncoveredAbsentMarker": [
+        "marker-open",
+        "error-before-marker-kill"
+      ],
+      "physicalDeviceEIOTested": false
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-terminal-fault-latch-20261016-jc64Hl",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "Integrator alone: review exact runtime and register independent fault vector, affected boot consumers and actual Linux fault processes. Old observed boot error restart expectations no longer apply when latch saved; normal R03 is preserved."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Integrator alone: record bounded observed boot/clean/HALT fault latch, absent-marker and unsafe-root gaps plus remaining IO, freshness/professional/full-freeze/stage requirements."
+    }
+  ],
+  "nextStep": "Review exact fault-latch version, then address remaining initialization/intent/anchor/resource-Close recovery requirements before P2P."
+}

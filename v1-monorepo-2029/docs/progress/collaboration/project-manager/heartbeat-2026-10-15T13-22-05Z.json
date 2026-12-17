@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-15T13:22:05Z",
+  "automationId": "superfast",
+  "observedCompletedDeliveries": [
+    "Wallet NATIVE-RECOVERY-AI-CONTENT-INTEGRATION-20261015",
+    "Node NODE-INFRA-INIT-IDENTITY-20261015"
+  ],
+  "managerReview": "docs/progress/collaboration/project-manager/review-init-and-payload-2026-10-15.json",
+  "handoffCheck": {
+    "exitCode": 0,
+    "sourceCount": 720,
+    "sourceDigest": "f64768f5c51dd115542cb668219678ee6b0d21b36cb4bc9ab3f4e9455c7395c3",
+    "businessStatusPromoted": false
+  },
+  "dispatches": [
+    {
+      "id": "MANAGER-WALLET-002",
+      "prompt": "管理者接续 MANAGER-WALLET-002。已读你的最新日志、native-recovery-payload/AI-model-list证据、payload接口/实现和全局恢复点：手机已更新并真实读取141模型，恢复材料仍只是公开codec/绑定前置，资金闭环未完成。handoff本轮720源一致。请从当前恢复点继续核心原生代码，不重复上一批已过AI/语音/codec或再次打包。\n\n本批优先实现可审的原生秘密恢复provider或其最小必要实现段：直接消费现有固定profile与recovery_payload，按ADR0006重建英文BIP39/pure NFKD/PBKDF2/BIP32及精确m/44'/60'/0'/0/index地址身份。复用既有词表、公开恢复向量、libsecp256k1及来源固定的原生密码实现；不使用Go NonConst、JS/BigInt或自写秘密椭圆曲线替代。原始附加口令不可trim或静默换规范，纯NFKD不可插入CGJ，精确index无跳号回退。秘密生命周期、错误全零输出、原生受控内存和清理、派生身份完整对照、取消/认证边界按现有契约；未闭合时不接真实秘密/产品资金。具体原生依赖和实现分段由你核实既有源码后自主确定，保存来源/许可证与锁定版本，不能只写计划或再造已过codec。验证只用公开资料，独立事实覆盖全部支持熵、Unicode/leading-zero/invalid-child等实际受影响边界；真机先核ADB，只续新代码必要路径，不重复旧套件。环境阻断时继续不依赖它的实现，不降低安全锁或代设PIN。\n\n节点INIT-IDENTITY现已ready_for_review：docs/progress/collaboration/node-infra/batches/init-identity-20261015/。我核对28份当前raw源码均匹配，并有限阅读新contract/identity/path_identity/session；完整独立与专业未批准。你继续单一维护根CI/manifest/进度/版本，穿插按精确归档审阅本批并核对当前Linux gate。重点新原子boot+KV身份、不可改写意图/完成、root锁到DB关闭后、已完成根KV丢失与空库拒绝、HALT不能绕过；旧进程脚本必须配归档版本。节点下一批将处理未知写入持久边界，审查新旧版本分开，不用旧验证扩大批准。发现具体问题请写本批证据请求，管理者会读取。\n\n只写既有钱包/原生/集成所有权范围，不改节点负责源码；保留用户API配置、模型选择和数据，不为公开验证读取/输入真实凭据、助记词或私钥。语音仅系统，AI合法内容无固定拒收上限的最新要求保持。完整冻结/逐笔授权/专业与阶段依赖、Windows取消保持。每个可审批次保存真实实现、适用验证/未完成、源码关联和恢复点，按既有流程收尾；真正完成里程碑才本地版本/提交/tag。管理者主动读交接，无需跨对话回信。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-NODE-003",
+      "prompt": "管理者接续 MANAGER-NODE-003。INIT-IDENTITY已交付，我已只读核对28份源码raw与清单一致，并有限阅读contract、identity/path_identity/session及实际11切点资料，确认该版本区分完整同身份接续与不确定映像拒绝；这是管理者有限静态/证据核对，完整独立/专业及CI新版本审批仍未通过。请先归档此精确版本，保留两次失败/中间版/最终版，不用旧通过证明新代码。钱包已收到本批审阅/适用CI任务，仍独占全局文件。\n\n下一批聚焦一个可实际闭合的未知写入路径：已初始化根内 CommitReplayPoint 的写结果不确定后，当前只停用本handle，重开可能遗忘这次未决写。按既有R02/R03/R10/R11和新root身份/lease，集中定义并实现写前可持久意图与完整操作上下文/结果关联的最小保护，使“已成功确认持久意图之后的实际checkpoint写失败/写后guard失败/进程中断”在重开时保持未决或严格停止，而不是看到完整DB就无条件成功。复用现有同步存储/严格编码/固定network-storage身份/目录guard，不能复制KV或新增资金权限。格式、序列、完整性、并发和完成判定细节自行核实后确定；先在专属契约写清接受/拒绝/确认边界，同批落实代码，不只写方案。\n\n请明确区分本批能够覆盖的“意图已确认后”的故障与意图自身部分写/同步失败、故障介质完全无法保存标记等仍不能保证的范围，不承诺解决全部未知IO、物理掉电或外部回滚。未知结果不当未写、错误不返回成功ACK、不自动重试/清标记/重置身份；旧HALT不可绕过。若要接受任何恢复映像，必须完整绑定实际前/后checkpoint与原请求并有契约依据，不能仅以bool或调用方快照授权。遇到已知失败不得靠关闭重开抹掉停止状态。首初始化/boot/clean-close/HALT自身未覆盖的IO仍如实列缺项。\n\n可写既有native/node-runtime/internal/boot/（本批必要新文件和replay/session适配）、确实受影响host/测试/README、node-infra专属新批次/.build。其他账户/存储/签名共享包、钱包、根配置/CI/global manifest/current/SESSION/版本与ADB不写。验证只跑新增及实际受影响检查，重点：写前意图未确认不得调用DB写；意图确认后的未写报错/已写报错/写后guard故障；成功精确完整绑定；复制handle/并发；实际Linux进程切点重开保留未决；新身份和已有HALT不被绕过。保留真实命令/源码hash/原输出及未验范围，Linux进程SIGKILL不当物理掉电，不重复旧crypto/ledger/journal全套。\n\n完整冻结/专业/阶段与Windows取消不变，不激活P2P或生产扣款。交付status/handoff给出本批精确集成差异及下一依赖，管理者主动读取，无需自动跨对话回信。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a13fb8-bd2a-7de0-b8b6-9edf9cc6d248",
+      "cursor": "7d0ce92c-879b-4ba8-97f5-b6dd3c3ad4f5:11",
+      "latestComment": "我继续推进原生恢复 provider：先核对已锁定的库、词表和恢复向量，再实现不依赖安全锁的派生代码。公开验证不会读取真实秘密或改动手机配置；节点初始化交付按独立版本审阅。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a13fb9-d468-7dd2-9cdd-bffe1cd44a39",
+      "cursor": "2d138bfc-c912-488c-bdc9-05b9b71ff8e3:19",
+      "latestComment": "我会先归档初始化身份版本，再补检查点的写前持久意图。重点保证意图确认后发生的 DB 写失败、写后校验失败或进程中断，在重启时仍保留未决状态；只验证新增和受影响路径。"
+    }
+  ],
+  "userActionRequired": false,
+  "nextAction": "Review new provider and checkpoint pending-intent deliveries when complete; no duplicate work"
+}

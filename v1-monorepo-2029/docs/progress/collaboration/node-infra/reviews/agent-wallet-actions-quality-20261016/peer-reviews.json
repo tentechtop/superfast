@@ -1,0 +1,29 @@
+{
+  "sourceOnly": true,
+  "newExecutions": 0,
+  "writes": 0,
+  "domain": {
+    "findings": [],
+    "hash": "151da866bae1485cf45c6330f36a0c7cbd5b633c76a4e1f490b9206239cfb257",
+    "lines": "115-175 exact keys/accessors/secrets/address/decimal;186-199,254-274 needs_input/blocked;300-303 only navigate;350-397 invalidation/restore",
+    "taskBinding": "agentWork155-157/328-330 task match,371-381 exact tool args,498-528 current-task actions plus host task/step IDs,608-616 multi-tool/duplicate IDs rejected",
+    "secrets": "known explicit key/pattern/continuous BIP39 guard only;not arbitrary unlabelled secret recognition"
+  },
+  "runWorkCAS": {
+    "findings": [
+      "027-Q1"
+    ],
+    "rootCrossChecked": true,
+    "causalChain": "AiChatPanel680 busytrue->688CASpending->1091cancel->209epoch/cache invalidation->705-707stale finally skipsbusy release;composer cancel reachable;UI reload/send/settings disabled",
+    "otherScope": "runWork saves model call/action/tool result before wallet_open return;host queued navigation only after saved/current;fence reserves before first await,owner identity prevents late old cache erasure",
+    "fixtureLimits": "scripted model/memory save/controlled promise;no component storageBusy or real nativeCAS proof"
+  },
+  "UI": {
+    "findingsFromOwnSubscope": [],
+    "sourceBoundary": "completed label 回复已结束;blocked intent/execution distinction;standalone setTab host;admin WalletHome no host->UI_UNAVAILABLE->blocked",
+    "restore": "ready_to_open/opened->paused;no automatic navigation",
+    "callOrder": "AiChatPanel198-202queue;agentWork559-565save;AiChatPanel599-625/688-697saved current navigation",
+    "ack": "agentWorkNative27-29 validates then returns original saved value;not restore-normalized ACK",
+    "rootConsolidation": "cross-cutting027-Q1 from CAS reviewer accepted;UI-only no-finding is not override"
+  }
+}

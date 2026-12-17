@@ -1,0 +1,57 @@
+{
+  "batch": "NODE-INFRA-KNOWN-HALT-20261015",
+  "stage": "ready_for_review",
+  "at": "2026-10-15T12:54:26.350Z",
+  "run": {
+    "id": "2026-10-15T12-51-22-649Z",
+    "log": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/runs/2026-10-15T12-51-22-649Z",
+    "linux": "/tmp/superfast-known-halt-20261015-0A9lUh",
+    "build": ".build/collaboration/node-infra/known-halt-20261015/2026-10-15T12-51-22-649Z"
+  },
+  "commandsPassed": 14,
+  "counts": {
+    "boot": {
+      "topLevel": 10,
+      "includingSubtests": 18,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 1,
+      "includingSubtests": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 2,
+    "refusals": 5,
+    "haltAckThenSIGKILL": true,
+    "normalUncleanRestart": true
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "scope": "Acknowledged local known-history HALT only; not complete recovery or production funds",
+  "notRun": [
+    "race (Linux host has no Go/C toolchain)",
+    "physical power loss",
+    "disk-full/device fault",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review"
+  ],
+  "unresolved": [
+    "first initialization before boot metadata",
+    "unknown writes/failing HALT without a surviving marker",
+    "whole-directory rollback/clone/external freshness",
+    "other known I/O/internal/resource failures",
+    "complete F1-F8 and P2P prerequisites"
+  ]
+}

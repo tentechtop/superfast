@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-15T13:22:05Z",
+  "type": "limited manager static and evidence inspection",
+  "nodeBatch": "NODE-INFRA-INIT-IDENTITY-20261015",
+  "nodeArtifactBindings": [
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/source-manifest.json",
+      "rawSha256": "59444ef41d32e307f87b1554f3d9e8d37bdf5a6cee54b4bf746310f25cbed1e1"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/changes.json",
+      "rawSha256": "b901fd529dd13b30599b7ccf8d7eaa663e1de690deef3f250ab5c818fde37688"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/contract.md",
+      "rawSha256": "c5cad27ec5b2282d694afc5d41ec2550683b6a0141e57f0ae2051028ac94abb6"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/validation.json",
+      "rawSha256": "bd3a9fb40d20099110964bd7c0a012bfe293b4b08f4777b2aee284ac195d4404"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/init-identity-20261015/runs/2026-10-15T13-15-46-256Z/linux-process-init-recovery.stdout.raw",
+      "rawSha256": "4c4304804210fccdee922d5696ebda7e1f0cb00d30bdcea12d6e90819dffe7fc"
+    }
+  ],
+  "nodeSourcesChecked": {
+    "count": 28,
+    "mismatches": [],
+    "observedBeforeNextBatch": true
+  },
+  "nodeReadScope": [
+    "contract.md",
+    "identity.go",
+    "path_identity_linux.go",
+    "session.go",
+    "selected identity_linux_test.go cases and raw process cut-point output"
+  ],
+  "findings": [
+    "Root lease is held until DB close; initialization intent and completion bind the same network and first storage/run identity.",
+    "Existing root without identity, malformed/partial identity, completed root with missing/empty KV, wrong binding and existing HALT refuse rather than reset.",
+    "Unfinished initialization accepts only the contract's complete first-state images; actual process cases distinguish seven same-identity recoveries from four refusals.",
+    "Runtime currently lacks durable memory for all unknown-I/O outcomes; next task is scoped to the successfully acknowledged write-ahead intent for checkpoint mutations."
+  ],
+  "payloadSourcesChecked": {
+    "count": 9,
+    "mismatches": []
+  },
+  "walletEvidenceRead": [
+    "docs/progress/evidence/native-recovery-payload-2026-10-15.md",
+    "docs/protocol-freeze/native-recovery-payload-candidate.md",
+    "docs/progress/evidence/ai-model-list-2026-10-15.md",
+    "native/wallet-custody/payload/recovery_payload.h",
+    "native/wallet-custody/payload/recovery_payload.c"
+  ],
+  "walletBoundary": "Payload is native codec/profile and raw passphrase preservation only; no native derivation, AEAD identity authentication, AppUID custody or funds approval follows.",
+  "disposition": "No blocking issue identified in limited read scope; exact-version integrator review and required independent/professional approval remain separate.",
+  "businessTestsRepeated": false,
+  "professionalApproval": false,
+  "globalStateChanged": false
+}

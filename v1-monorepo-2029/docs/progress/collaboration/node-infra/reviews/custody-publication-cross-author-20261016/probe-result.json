@@ -1,0 +1,158 @@
+{
+  "at": "2026-10-16T02:26:23.289Z",
+  "result": "reproduced_policy_counterexample",
+  "counterexamples": 1,
+  "positiveControls": 1,
+  "commands": [
+    {
+      "name": "probe-jdk-version",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-jdk-version.stdout.raw.txt",
+      "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-jdk-version.stderr.raw.txt"
+    },
+    {
+      "name": "probe-compile",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+      "args": [
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "-d",
+        ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/pm/ApplicationInfo.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/Context.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Looper.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Process.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/hardware/biometrics/BiometricPrompt.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/VaultAeadOperation.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultAead.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultKeys.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/Boundary.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/PendingDraftProbe.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/TransformNativeBoundary.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java"
+      ],
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-compile.stdout.raw.txt",
+      "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-compile.stderr.raw.txt"
+    },
+    {
+      "name": "probe-bind-native-fixture",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "-cp",
+        ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+        "TransformNativeBoundary",
+        ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes/com/superfast/walletcustody/NativeVaultHost.class"
+      ],
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-bind-native-fixture.stdout.raw.txt",
+      "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-bind-native-fixture.stderr.raw.txt"
+    },
+    {
+      "name": "probe-execute",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "-cp",
+        ".build/collaboration/node-infra/custody-publication-cross-author-20261016/classes",
+        "com.superfast.walletcustody.PendingDraftProbe",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\custody-publication-cross-author-20261016\\virtual-app-context"
+      ],
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-execute.stdout.raw.txt",
+      "stderr": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-execute.stderr.raw.txt"
+    }
+  ],
+  "productionSources": [
+    "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+    "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java"
+  ],
+  "source": [
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "bytes": 11873,
+      "rawSha256": "ff606d14ebf40a43d9c0f7dfedceaa7643aa7665f3c117aa1d2cabd93ff7a222"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/locked-source/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+      "bytes": 2589,
+      "rawSha256": "fe713d885217766d8fee1f06bee3fe1bbfed296fb2dcd354882d9bcdfa6922a7"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/pm/ApplicationInfo.java",
+      "bytes": 89,
+      "rawSha256": "d66dc126e22e11cc3f76eb117a33066a4d10b40842241e4c2449c9e86832f442"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/Context.java",
+      "bytes": 483,
+      "rawSha256": "d1cc2cd87c04c578b3b9c680276eabfe36608185d7f9b48bef7bef7aa13e8989"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Looper.java",
+      "bytes": 194,
+      "rawSha256": "9a897c63cf8504653a850ee04e6bb94bfcb12933035c15a87ffe783e88a9a262"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Process.java",
+      "bytes": 92,
+      "rawSha256": "f60a98345cd05101caa1f9d975d7737094746da103057acaf05bbea5b28b3208"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/hardware/biometrics/BiometricPrompt.java",
+      "bytes": 166,
+      "rawSha256": "ffe43b3e1b1649158b51e2607142f15321660c7c95af6cd8bbc72a37c10bd236"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/VaultAeadOperation.java",
+      "bytes": 119,
+      "rawSha256": "388202fb8c6d298e0c6047f9777b900e4fa04615bf6fdb4663bfedd49c0e2e6e"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultAead.java",
+      "bytes": 226,
+      "rawSha256": "29a4fdb940dc9a7aa093d6f20271abfa6303db98ac07a64e1ca92a243d5d2501"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "bytes": 869,
+      "rawSha256": "4bd9d78b2207de27745adff0c270bf73678f038072a9f669a52799ffc862206d"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/Boundary.java",
+      "bytes": 1087,
+      "rawSha256": "49a9cf9635958344e94bb1461c9e0aee488c2db715281c0ad9b145161cfb0fb4"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/PendingDraftProbe.java",
+      "bytes": 1717,
+      "rawSha256": "53f8412a646a6b2fb89a6067a28ca8c7eba9a8db7807b8fb703e481b102d8347"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/TransformNativeBoundary.java",
+      "bytes": 1696,
+      "rawSha256": "fecbb6f2fad5d61e1fdf03312af0d9b9584bfcb6af7f851cc70a81cf679f086a"
+    }
+  ],
+  "originalClassSha256": "548294aaca8e33946d8d5815b2292cb26dbc578c537b193b8ff8f85e8993a2bc",
+  "fixtureClassSha256": "a93eff5e93f4b81da0e8dfb2c82b5b71d4591c6053f3d4cb2946879ad959bb9a",
+  "onlyTransformedMethods": [
+    "nativeBegin",
+    "nativeCancel",
+    "nativePrepareDraft",
+    "nativeBindDraft",
+    "nativePublishDraft"
+  ],
+  "controllerMethodsModified": false,
+  "libraryReadySimulated": true,
+  "realAndroidAuth": false,
+  "realNativeIO": false,
+  "secretsUsed": false,
+  "scope": "Exact production controller/result source; five JNI native declarations replaced with public deterministic boundary fixture. Context/key classes are test doubles. No controller stop/attempt/result field manipulation."
+}

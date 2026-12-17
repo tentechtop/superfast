@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "017-Q1",
+  "priority": 3,
+  "identifiedAt": "2026-10-16T03:43:24Z",
+  "status": "source_correction_reviewed_runtime_unverified",
+  "file": "native/wallet-custody/observation/observation_jni.c",
+  "rawSha256": "60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a",
+  "lines": [
+    8,
+    9,
+    10,
+    28
+  ],
+  "trigger": "GetObjectClass failure/pending exception is checked after conditional JNI byte array allocation/fill",
+  "impact": "JNI failure-path ordering quality; no actual Android failure, permission or financial impact demonstrated",
+  "ownerThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "review": "docs/progress/collaboration/node-infra/reviews/custody-observation-source-quality-20261016/review-result.json",
+  "fixAssignment": "MANAGER-WALLET-FIX-015",
+  "requiredClosure": [
+    "Immediate failure checks before later JNI work and preserve cleanup/failure",
+    "Exact preimage and patch/source/compile association",
+    "Android failure-path runtime remains not_run until actually verified"
+  ],
+  "updatedAt": "2026-10-16T04:05:05Z",
+  "fixDelivery": {
+    "candidate": "0.65.3",
+    "closureRawSha256": "3841ad3b685b7e7b7cb4cc5100c74cbc855fff0e2bada8d340fe907f07da9e1e",
+    "sourceRawSha256": "de1c0a8f0cc453e7331e82ff1a5a18918818c3cb0131b495fff2e047fc7eb7ba",
+    "managerHashChecks": {
+      "source": 1,
+      "preimage": 1,
+      "binaries": 2,
+      "archives": 10,
+      "mismatch": 0
+    },
+    "independentSourceReview": "MANAGER-NODE-019 completed limited source comparison with no definite new issue",
+    "runtime": "not_run"
+  },
+  "sourceReview": "docs/progress/collaboration/project-manager/review-observation-jni-fix-quality-2026-10-16.json",
+  "runtime": "not_run"
+}
+

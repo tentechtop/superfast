@@ -1,0 +1,8 @@
+import java.nio.file.*;import java.util.*;import jdk.internal.org.objectweb.asm.*;
+public final class TransformNativeBoundary {
+ public static void main(String[]args)throws Exception{Path file=Paths.get(args[0]);byte[] original=Files.readAllBytes(file);ClassReader reader=new ClassReader(original);ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);Set<String> targets=Set.of("nativeBegin","nativeCancel","nativePrepareDraft","nativeBindDraft","nativePublishDraft");List<String> changed=new ArrayList<>();
+ reader.accept(new ClassVisitor(Opcodes.ASM8,writer){@Override public MethodVisitor visitMethod(int access,String name,String descriptor,String signature,String[] exceptions){if((access&Opcodes.ACC_NATIVE)==0||!targets.contains(name))return super.visitMethod(access,name,descriptor,signature,exceptions);changed.add(name+descriptor);MethodVisitor mv=super.visitMethod(access&~Opcodes.ACC_NATIVE,name,descriptor,signature,exceptions);mv.visitCode();int slot=0;for(Type t:Type.getArgumentTypes(descriptor)){mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD),slot);slot+=t.getSize();}String called=name.equals("nativePrepareDraft")?"(J)Ljava/lang/Object;":descriptor;mv.visitMethodInsn(Opcodes.INVOKESTATIC,"com/superfast/walletcustody/Boundary",name,called,false);Type ret=Type.getReturnType(descriptor);if(name.equals("nativePrepareDraft"))mv.visitTypeInsn(Opcodes.CHECKCAST,ret.getInternalName());mv.visitInsn(ret.getOpcode(Opcodes.IRETURN));mv.visitMaxs(0,0);mv.visitEnd();return null;}},0);
+ if(changed.size()!=5)throw new AssertionError("native boundary target count");Files.write(file,writer.toByteArray());for(String m:changed)System.out.println("fixture-native-boundary "+m);
+ }
+}
+

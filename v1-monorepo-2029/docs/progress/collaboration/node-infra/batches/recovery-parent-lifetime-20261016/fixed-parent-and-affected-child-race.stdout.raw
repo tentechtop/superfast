@@ -1,0 +1,49 @@
+=== RUN   TestRecoveryParentLifetime
+=== RUN   TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce
+=== RUN   TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/Close
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=2 revision=2; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=Close complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/Abort
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=2 revision=2; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=Abort complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/HaltKnownHistory
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=2 revision=2; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=HaltKnownHistory complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/ReportDevelopmentFailure
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=2 revision=2; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=ReportDevelopmentFailure complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=8 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation
+=== RUN   TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/Close
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=3 revision=3; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=Close complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/Abort
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=3 revision=3; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=Abort complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/HaltKnownHistory
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=3 revision=3; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=HaltKnownHistory complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== RUN   TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/ReportDevelopmentFailure
+    parent_lifetime_linux_test.go:124: public fixture enrolled/reopened: live-samples=4 aliases=4 records=3 revision=3; trust=unverified_development_state finality/production/funds=false
+    parent_lifetime_linux_test.go:275: parent=ReportDevelopmentFailure complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=8 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim
+=== NAME  TestRecoveryParentLifetime
+    parent_lifetime_linux_test.go:283: public parent-lifetime subcases=8 (2 existing scenarios x 4 public terminal transitions)
+--- PASS: TestRecoveryParentLifetime (3.82s)
+    --- PASS: TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce (1.95s)
+        --- PASS: TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/Close (0.62s)
+        --- PASS: TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/Abort (0.46s)
+        --- PASS: TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/HaltKnownHistory (0.44s)
+        --- PASS: TestRecoveryParentLifetime/signed-transfer-repeat-next-nonce/ReportDevelopmentFailure (0.43s)
+    --- PASS: TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation (1.87s)
+        --- PASS: TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/Close (0.47s)
+        --- PASS: TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/Abort (0.47s)
+        --- PASS: TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/HaltKnownHistory (0.46s)
+        --- PASS: TestRecoveryParentLifetime/close-reopen-permanent-nonce-generation/ReportDevelopmentFailure (0.46s)
+=== RUN   TestRecoverySessionCopiesSnapshotAndClose
+=== RUN   TestRecoverySessionCopiesSnapshotAndClose/signed-transfer-repeat-next-nonce
+    session_concurrency_linux_test.go:213: public lifecycle: pre-success=8 contending-success=3 contending-closed=5 post-closed=8 closers=5 records=2 revision=2; unverified, finalized/production/funds=false
+=== RUN   TestRecoverySessionCopiesSnapshotAndClose/close-reopen-permanent-nonce-generation
+    session_concurrency_linux_test.go:213: public lifecycle: pre-success=8 contending-success=7 contending-closed=1 post-closed=8 closers=5 records=3 revision=3; unverified, finalized/production/funds=false
+--- PASS: TestRecoverySessionCopiesSnapshotAndClose (0.66s)
+    --- PASS: TestRecoverySessionCopiesSnapshotAndClose/signed-transfer-repeat-next-nonce (0.31s)
+    --- PASS: TestRecoverySessionCopiesSnapshotAndClose/close-reopen-permanent-nonce-generation (0.35s)
+PASS

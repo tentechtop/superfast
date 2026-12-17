@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-15T13:01:31Z",
+  "batch": "NODE-INFRA-KNOWN-HALT-20261015",
+  "reviewerRole": "project_manager",
+  "type": "limited static code and evidence inspection",
+  "artifactBindings": [
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/source-manifest.json",
+      "rawSha256": "ed01e6861f50a9e7652bb7c3c2b54a9a816ee48362f63fb2bc307d1872251754"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/changes.json",
+      "rawSha256": "a42ea89a1b9c38faf9660256308124ada5c82c957a8cfb15cfb072fb844d97ae"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/validation.json",
+      "rawSha256": "afd79bfede7811cd134bf5ad38263cb0763601614ee1b7ff3d4a24d257317f52"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/runs/2026-10-15T12-51-22-649Z/validation.json",
+      "rawSha256": "fdaba82400f06fba486922c15bacddff5f733558da110bb2afa3a4dd17443619"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/known-halt-20261015/runs/2026-10-15T12-51-22-649Z/linux-process-halt-recovery.stdout.raw",
+      "rawSha256": "e5d7e4cc3c88dd22102399a20efc1d6233686aea784468387b41468cd23d200e"
+    }
+  ],
+  "observedSourceBinding": {
+    "currentFiles": 26,
+    "mismatches": [],
+    "basis": "Compared current raw SHA256 to delivered manifest before the next node batch began"
+  },
+  "sourcesRead": [
+    "native/node-runtime/internal/boot/halt.go",
+    "native/node-runtime/internal/boot/session.go",
+    "native/node-runtime/internal/boot/replay.go",
+    "native/node-runtime/internal/boot/path_linux.go",
+    "native/node-runtime/internal/boot/record.go",
+    "native/node-runtime/internal/recovery/recovery.go",
+    "native/node-runtime/internal/recovery/halt_linux_test.go",
+    "native/node-runtime/internal/boot/halt_linux_test.go (first 125 lines)"
+  ],
+  "observations": [
+    "Presence of the HALT key rejects startup before any new boot record write, including malformed values.",
+    "HALT disables copies under the shared mutex before Apply; errors prevent successful acknowledgement and clean Close.",
+    "Remembered bootstrap is checked before classifying history faults; configuration and lock errors remain refusals without permanent HALT.",
+    "Replay reads and commits reject stopped handles; unknown outcomes are not represented as successful durable HALT.",
+    "Sampled raw Linux output contains PASS results and an observed halt_durable_ack followed by SIGKILL; delivered CLI result remains process-crash coverage.",
+    "Known gaps remain first-init identity/durable intent, incomplete unknown-write persistence, full-directory rollback, race, physical power loss and professional review."
+  ],
+  "disposition": "No blocking issue identified within this limited scope; integrator must review exact version and CI integration. Not a complete independent engineering or professional approval.",
+  "repeatedTests": false,
+  "globalStateChanged": false
+}

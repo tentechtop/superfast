@@ -1,0 +1,12 @@
+{
+  "id": "MANAGER-WALLET-008",
+  "preparedAt": "2026-10-16T03:55:05Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a142cf-a454-7102-b434-ac6ddb2d7a0c",
+  "prompt": "MANAGER-WALLET-008：FIX015交付已读取，管理者核1新源/1前像/2JNI so/10精确复用archive一致，closure3841ad3b685b7e7b7cb4cc5100c74cbc855fff0e2bada8d340fe907f07da9e1e，源码de1c0a8f0cc453e7331e82ff1a5a18918818c3cb0131b495fff2e047fc7eb7ba。017-Q1从源码看已处理，Android失败路径仍not_run；节点将单独只读核对该小补丁。018四源对照也已交，无新增明确源问题，Q2源级反馈补齐；其9源/前像+9历史依赖+65旧产物/raw+node62+17metadata+14delivery全部hash匹配。018不关闭F001、不替代运行验证，不接真实创建/导入/发布入口。\n\n现在实现不依赖认证的下一必要部分：**真实公开观察结果的只读原生面板及展示状态**，让未知创建责任、孤儿key/密文、pending、错误等已有事实能被准确显示，为以后人工核查提供实现。继续复用现CustodyObservation.observe()和Snapshot，真正由worker调用既有观察器，不以固定成功/软件key或示例记录冒充读取。\n\n精确写边界：新增 native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationSummary.java 与 CustodyObservationPanel.java（必要时同目录一个小的纯Java请求生命周期类）；tests/native/custody-observation-summary/ 新公开消费者；docs/progress/evidence/native-custody-observation-summary-2026-10-16/。可最小调整既有CustodyObservation.java只为只读展示封装，不改177/232协议或权限语义；其原像保存。既有C责任状态机、JNI/host/owner/SecretBuffer/keys/资金和根manifest入口均不改。此面板不注册到RN、产品导航、Activity或exported入口，未经过的F001/认证/重启fencing门槛继续挡住真实写入口；它是可复用的实际读取组件，不宣称已在手机上线。\n\n要求：\n1) Summary只解释已有232外框的code/责任状态/密文状态、key存在与未归属数量、guard/pending及needsObservation。177内区继续opaque，不自行当作地址/阶段decoder，不把alias存在、CRC匹配、DURABLE报告或无记录解释成认证/备份/创建成功、可重试或新权限。所有authority flags仍false。空结果简短“未发现本地创建记录”，未知/错误不包装为空。\n2) 原生panel黑底荧光绿、复用既有文字和线性控件风格，只含实际状态、简短错误、手动刷新及必要的只读详情展开；没有创建、导入、继续、清除、重试写、认领孤儿或资金按钮。说明“未认证”及结果需要核查仅在必要状态显示，不堆实现术语。\n3) 框架Context从现观察器验证，不接外部路径/ID；alias元数据和磁盘只通过原观察器取。单任务worker不在UI线程IO；重复刷新、detach/后台/失焦、关闭和迟到结果用明确epoch/terminal处理，不能让旧结果覆盖新状态。关闭不谎称打断已开始的本地IO；观察器本次返回会自己关闭FD，组件不拥有co_claim或销毁未退出worker的裸指针。后台后旧结果标为上次观察，必须用户刷新才更新，不自动恢复写owner。\n4) 用已有JDK/API36编译环境做少量新公开packet/summary与请求生命周期消费者，检验空/责任/未知/pending/未归属/错外框/迟到和重复刷新语义；只测试本批纯公开非特权Java逻辑，不运行或改写原015认证/controller/native fixture。不重跑旧23/279/8kill、旧源修补或新APK构建/设备/服务配置。Android/JNI真实运行仍not_run，不能用JDK结果代替真实面板操作。\n\n交付真实组件源码、公开消费者与原始命令/结果/closure/前像/hash、实际接线边界及未验项。正常适用静态/编译/新纯Java消费者可运行，原平台拦截015不重试，F001/专业/全冻结/可信账户/签名/最终回执/资金全部保持未完成。由你统一记录全局进度，不只写计划或反复刷新摘要；未完成里程碑不升级发行/tag。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T03:55:18Z",
+  "activeTurnId": "01a142d9-635d-7673-aaab-6a2e97b657f4",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:40"
+}
+

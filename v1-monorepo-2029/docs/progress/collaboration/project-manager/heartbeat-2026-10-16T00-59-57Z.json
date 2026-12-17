@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T00:59:57Z",
+  "automationId": "superfast",
+  "decision": "DONT_NOTIFY",
+  "workers": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a14229-010a-7bb2-b06a-d69178d60d12",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:9",
+      "latestComment": "容量检查和期限检查都通过了：超大分解会在调用整串归一化前拒绝；种子或地址已算出但超时，输出仍会被清空。两种 Android ABI 已完成编译。节点资源故障批次也已按 49 份归档续审，CI 接线仍仅为计划与语法通过。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a14231-9a80-74f0-bc0d-4f2a68991cd4",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:9",
+      "latestComment": "第一轮定向和进程验证已通过。自审发现登记句柄还需显式复用原 ReplayPoint 合法性检查；我已补上拒绝非法 point 且不写状态的回归，保留第一轮完整源码后验证修订版。此前的通过不会用于证明新代码。"
+    }
+  ],
+  "nodeObservedBatch": "NODE-INFRA-ENROLLMENT-RESUME-20261016",
+  "nodeObservedStage": "in_progress",
+  "walletObservedScope": "Native full recovery/late-result lifecycle verification and exact archived resource-latch integration; final delivery not complete",
+  "handoffCheck": {
+    "exitCode": 1,
+    "reason": "Active owned node enrollment and wallet recovery/CI sources differ from last global snapshot; no manager sync"
+  },
+  "dispatches": [],
+  "noDuplicateContinue": true,
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "nextAction": "Wait for final exact enrollment-resume and native-full-recovery handoffs; do not review WIP as delivered or interrupt active validation"
+}

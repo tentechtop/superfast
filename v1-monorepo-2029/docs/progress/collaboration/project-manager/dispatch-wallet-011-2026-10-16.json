@@ -1,0 +1,22 @@
+{
+  "id": "MANAGER-WALLET-011",
+  "preparedAt": "2026-10-16T05:03:55Z",
+  "status": "delivered_source_peer_pending",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a142fe-227a-7912-aeca-e1dd95c72bdb",
+  "dependsOn": "MANAGER-NODE-024 bounded source comparison complete;010 reusable module fixed",
+  "prompt": "MANAGER-WALLET-011：024源码核对已交，管理者读review/result并核110输入+28交付哈希全部匹配，manifest870d65b158393add0ee5b95b71d0d3f02d5695c5d56a07d8f2340473d2634165。固定010 closure404990d7911c00302fff95c751171fe88ef3d2c1d6b277ddb197334ab4af2d9d，0.67.0桥接无明确新增源问题；只接受源码/既有静态证据，实际Fabric/Android/生命周期、F001/015/专业/资金均仍未完成。原tsc只有组合工具历史无独立raw，记录实际边界，不为补证重复全套。\n\n下一必要同功能：**Android管理端“我的钱包”复用同一只读本地状态页和原生模块**。管理端AGENTS要求三个产品按同一功能接入，独立wallet010现已源审。源接线和适用缓存编译即可，不虚称设备验证或完整钱包完成。\n\n精确写边界：\n- superfast-admin/App.tsx：在“我的钱包”中新增一个紧凑“本地钱包状态”入口。复用已有@superfast/wallet-ui的CustodyObservationScreen/原生Panel，优先有明确屏幕边界的Modal或等价局部路由，避免把flex:1 native View直接塞进AppFrame无界ScrollView。正确处理Modal.onRequestClose、返回、退出卸载、切工作区/失焦，显示该页时钱包AI/节点查询的active状态正确失活，重入新实例；别用display:none保留已关闭Panel。只有状态页重用共享面板，管理端原Studio主界面/顶栏/节点默认工作区不改设计。\n- superfast-admin/android/settings.gradle、android/app/build.gradle、android/app/src/main/java/com/superfastadmin/MainApplication.kt：登记现有:superfast-wallet-observation依赖和同一CustodyObservationPackage，按wallet010方式复用，不复制模块、Java/C/JNI或密码学。\n- 新 docs/progress/evidence/admin-observation-integration-2026-10-16/ 和你拥有的全局current/日志/manifest登记。\n现有native/wallet-observation、wallet-custody全部源/manifest、独立wallet工程/AgentWalletApp、共享Screen/Panel/Request、AI/语音/配置均保持。若真有必须改共享封装的接线缺陷，先保存精确前像/原因并最小修改，不开写入口。不要为了颜色另复制业务Panel或引入任意JS native props。iOS/Windows不注册假能力，非Android入口按已有共享页真实未支持或不显示，Windows交付继续取消。\n\n功能边界：新adminAppUID只观察自己的私有alias/目录，不拿独立钱包目录或snapshot，不共享UID、不读写真实凭据/秘密/配置。Package仍仅只读View、无NativeModule/路径/id/secret/授权布尔/commands/events和AI记忆通路，原观察guard同步边界保持，不承诺绝对零磁盘写。创建/导入/备份/认证/发布/签名/真实账户资金入口一律不登记。\n\n验证只做本批新接线适用检查：admin TS/changed lint、admin入口Metro/Hermes静态编译、既有缓存offline下admin MainApplication Kotlin/合并manifest/同一正常JNI依赖来源与未新增写组件。相同原library/29class/JNI已过部分复用并注明缓存，不重跑16/232、27过滤、C279/kill/race/原015或重复双ABI算法验证；保留真实失败，只有本批更改/新失败说明必要时才增跑。\n本批不需要设备操作，不循环ADB/USB问题、不构建新APK/安装/截图；010那次11785d69 offline只作当时历史，不冒充当前实时查询。Android真正运行/Fabric/读取/布局/生命周期、admin与wallet互相数据隔离的运行证明明确not_run。无缓存就保存具体缺项，不安装新工具或大下载来凑过。\n交付精确新源/前像/diff、实际admin编译/manifest/依赖产物对应、原共享库是否改动、admin与wallet平台未验边界并纳入全局。可登记024仅源码审查的准确结论，不能据此关闭F001/专业/全冻结/资金或打里程碑完成tag；不push/发布/改用户数据。无需跨对话回信，管理者读你的交付。",
+  "sentAt": "2026-10-16T05:03:55Z",
+  "confirmedAt": "2026-10-16T05:04:07Z",
+  "turnId": "01a14318-668a-7743-b52f-668690c54ab8",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:53",
+  "observedAt": "2026-10-16T05:13:31Z",
+  "completedTurnId": "01a14318-668a-7743-b52f-668690c54ab8",
+  "candidate": "0.68.0",
+  "closureRawSha256": "665b7774c4eaa55f4c8e954ba0aaf625855c35c0579afda44727245c11e39999",
+  "review": "docs/progress/collaboration/project-manager/review-admin-observation-integration-2026-10-16.json",
+  "independentSourceAssignment": "MANAGER-NODE-025",
+  "actualAndroid": "not_run",
+  "deviceOperations": false,
+  "apkBuilt": false
+}

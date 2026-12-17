@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16 01:46:07 UTC",
+  "role": "project_manager",
+  "authority": "limited read-only source and evidence review; not named professional or side-channel approval",
+  "deliveries": [
+    {
+      "batch": "NATIVE-CUSTODY-HOST-20261016",
+      "closure": "docs/progress/evidence/native-custody-host-2026-10-16/closure.json",
+      "closureRawSha256": "336913b311144b053a81a50988b38a0698ae926346a49d05e8bcf8b1f569845c",
+      "hashChecks": {
+        "sources": 15,
+        "reused": 15,
+        "binaries": 12,
+        "javaClasses": 15,
+        "publicJavaClasses": 5,
+        "mismatch": 0
+      },
+      "reading": [
+        "custody_host.c/h: owned handles, kernel entropy, cancellation/publication lock, full authenticated identity match and clearing",
+        "custody_directory.c: fixed pinned noBackup path, mode/owner checks and FD cleanup",
+        "NativeVaultHost.java and custody_host_jni.c: actual framework Context/UID, owned ciphertext, real AuthenticationResult/CryptoObject, exact native snapshot; public identity only",
+        "VaultAeadOperation.java/AndroidVaultAead.java: consume once, exact AAD/ciphertext binding, expiry and clear",
+        "CMakeLists and public host tests: separated public software GCM and test seams, observed groups distinct from assertions"
+      ],
+      "evidence": {
+        "nativeGroups": 30,
+        "nativeAssertions": 205,
+        "zeroizedCallObservations": 911,
+        "jdkGroups": 9,
+        "jdkChecks": 16,
+        "rawNativeSha256": "beb2b05cee769520f67d03e9dff510e2a3d60c00371835a00f0141e932b380c5",
+        "rawJdkSha256": "93ba4a2851cb8c8784e6329bb8388f0f3779ca9ca05a1c44486894e9f0d147f1",
+        "execution": "NDK Bionic static x86 consumer on WSL Linux, not Android/AppUID; both ABIs and JNI/Java compile only"
+      },
+      "decision": "Limited precursor implementation/evidence associated; no reproducible issue identified in this manager reading. Native creation/import/backup, owner UI lifecycle, real authentication and publication still absent; continue gated implementation.",
+      "notAccepted": [
+        "Android Context/JNI/AppUID runtime",
+        "real Keystore per-use authentication",
+        "protected create/import/backup",
+        "durable new-wallet publication",
+        "transaction signing/funds",
+        "professional and side-channel audit",
+        "full protocol freeze"
+      ]
+    },
+    {
+      "batch": "NODE-REVIEW-NATIVE-RECOVERY-CROSS-AUTHOR-20261016",
+      "report": "docs/progress/collaboration/node-infra/reviews/native-recovery-cross-author-20261016/report.md",
+      "reportRawSha256": "11474ec10e3508f89cf50fcaff78d98c500511c0d9a409d84d0273f37b91f3dc",
+      "manifestRawSha256": "77009e06b5ae6e2bd26f20e0d8ab25ad5d9b8add402c30ca0991503eb85ae17b",
+      "deliveryFilesHashChecked": 52,
+      "mismatch": 0,
+      "scope": "Separate-author engineering review of fixed minimum/full native recovery; not new host or professional approval",
+      "lockedAssociation": {
+        "currentExact": 31,
+        "historicalSnapshotExact": 5,
+        "excludedDrift": [
+          "scripts/check-node-infra.mjs"
+        ]
+      },
+      "reading": [
+        "report/result and fixed version association",
+        "independent facts.py generation and production-archive probe.c consumer"
+      ],
+      "reportedNewEvidence": {
+        "independentPublicFacts": 7,
+        "namedProbeChecks": 30,
+        "failures": 0,
+        "commands": 11
+      },
+      "findings": [],
+      "limits": [
+        "deps hash verification is not third-party line audit",
+        "KDF returns before cancellation cleanup, not immediate preemption",
+        "payload is structure, host must authenticate and compare identity",
+        "no Android/AppUID/ARM execution, host/professional/side-channel/funds approval"
+      ],
+      "decision": "Forward exact bounded report to wallet sole integrator; retain excluded script drift and all gates."
+    },
+    {
+      "batch": "DevelopmentIdentity shared helper",
+      "path": "tests/protocol/account-signed-journal-candidate/journal.go",
+      "before": "e23aa07363a50eb68ed23de4055cb71e68d8b42e65be236ca1fa0be1769901b1",
+      "after": "9c82e098bc11d3adb56fa49e43c0782ffe3e83f0ed62b6f5a2710668294dedd1",
+      "diff": "11 added lines only: pure wrapper around existing canonical bootstrap/private signed journal ID; two zero IDs on error",
+      "evidence": "docs/progress/evidence/node-enrollment-review-2026-10-16/identity-execution.json",
+      "sourceChecks": 3,
+      "binaryChecks": 1,
+      "mismatch": 0,
+      "newBehaviorChecks": "1 top / 2 fixture subtests, exact canonical IDs/read-only/order equivalence/namespace/duplicate refusal",
+      "decision": "MANAGER-NODE-010 dispatched to consume helper, retain old 35-protected manifest unchanged and explicit authorized shared delta."
+    }
+  ],
+  "businessSuitesRerunByManager": false,
+  "sourceMutatedByManager": false,
+  "globalFilesWrittenByManager": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "fundsAuthorized": false
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "format",
+    "command": "gofmt",
+    "args": [
+      "-l",
+      "internal/recovery/enrollment.go",
+      "internal/recovery/development_identity_consumer_linux_test.go"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-vet-consumer",
+    "command": "go",
+    "args": [
+      "vet",
+      "./internal/recovery"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-build-consumer",
+    "command": "go",
+    "args": [
+      "test",
+      "-c",
+      "-o",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\development-identity-consumer-20261016\\2026-10-16T01-45-33-931Z\\recovery.test",
+      "./internal/recovery"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-build-cli",
+    "command": "go",
+    "args": [
+      "build",
+      "-trimpath",
+      "-o",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\development-identity-consumer-20261016\\2026-10-16T01-45-33-931Z\\superfast-node-infra",
+      "./cmd/superfast-node-infra"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-build-metadata",
+    "command": "go",
+    "args": [
+      "version",
+      "-m",
+      "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\development-identity-consumer-20261016\\2026-10-16T01-45-33-931Z\\superfast-node-infra"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-workspace",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "mktemp",
+      "-d",
+      "/tmp/superfast-development-identity-consumer-XXXXXX"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-stage",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "cp",
+      "/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/development-identity-consumer-20261016/2026-10-16T01-45-33-931Z/recovery.test",
+      "/tmp/superfast-development-identity-consumer-gb19Ge/recovery.test"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-chmod",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "chmod",
+      "700",
+      "/tmp/superfast-development-identity-consumer-gb19Ge/recovery.test"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-environment",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "sh",
+      "-c",
+      "id && uname -srm && stat -f -c '%T' '/tmp/superfast-development-identity-consumer-gb19Ge'"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  },
+  {
+    "name": "linux-identity-consumer",
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "sh",
+      "-c",
+      "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/recovery' && '/tmp/superfast-development-identity-consumer-gb19Ge/recovery.test' -test.run '^Test(DevelopmentIdentityConsumerMatchesSignedState|DevelopmentIdentityConsumerInvalidInputHasNoEnrollmentWrites|EnrollmentRecoveryCompletesPriorSealedSignedState|EnrollmentRecoveryWrongBootstrapDoesNotHalt)$' -test.v -test.timeout=60s"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+    "exitCode": 0
+  }
+]

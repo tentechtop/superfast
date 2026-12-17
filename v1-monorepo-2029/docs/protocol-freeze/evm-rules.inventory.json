@@ -1,0 +1,530 @@
+{
+  "format": "superfast.protocol.execution-client-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F6",
+  "group": "evm",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/superevm-compatibility-rules.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/execution-baseline.md",
+    "docs/protocol-freeze/accounts-transactions-v1.md",
+    "docs/protocol-freeze/ledger-domain-integration.md"
+  ],
+  "states": [
+    {
+      "id": "F6-EV-S-INPUT",
+      "meaning": "Canonical transaction candidate; no on-chain acceptance, nonce, funds change or authorization from preparation alone."
+    },
+    {
+      "id": "F6-EV-S-REJECTED",
+      "meaning": "Invalid or unsupported before valid inclusion; no chain fee, nonce consumption or business state change."
+    },
+    {
+      "id": "F6-EV-S-INCLUDED",
+      "meaning": "Valid inclusion context selected by block order; finality and applied state are not yet established by an ACK."
+    },
+    {
+      "id": "F6-EV-S-SUCCESS",
+      "meaning": "Prescribed execution success result, actual fees, one replay-sequence consumption and events await authoritative commit and complete final proof."
+    },
+    {
+      "id": "F6-EV-S-FAILURE",
+      "meaning": "Enumerated valid business failure: specified business effects/logs rolled back; prescribed fees, nonce and failure receipt remain subject to commit/finality."
+    },
+    {
+      "id": "F6-EV-S-APPLIED",
+      "meaning": "Exact execution result and receipt associated with complete HotStuff-2 finality and durable authoritative applied head; not supplied by this document."
+    },
+    {
+      "id": "F6-EV-S-UNKNOWN",
+      "meaning": "Executor/storage/communication outcome is not sufficient to classify final business result; no automatic new signing, nonce or fee outcome."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F6-EV-T-VALIDATE",
+      "from": ["F6-EV-S-INPUT"],
+      "to": ["F6-EV-S-REJECTED", "F6-EV-S-INCLUDED"],
+      "requirements": [
+        "Fixed provider/fork/type and exact canonical transaction/signature; current inclusion-height rules and predecessor state.",
+        "Valid network, nonce, arithmetic, intrinsic Gas, balance/fee reserve and resource bounds; native M failure settlement constraints."
+      ],
+      "effects": [
+        "Reject invalid transactions before chain charging.",
+        "Only valid inclusion enters the deterministic executor at the unique block position."
+      ],
+      "failures": [
+        "Unknown type never falls back to legacy.",
+        "RPC decoration cannot authenticate unsigned raw EVM context; missing frozen replay/lifecycle rules block this path."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-EV-T-EXECUTE",
+      "from": ["F6-EV-S-INCLUDED"],
+      "to": ["F6-EV-S-SUCCESS", "F6-EV-S-FAILURE", "F6-EV-S-UNKNOWN"],
+      "requirements": [
+        "All opcode/Gas/precompile/context/native-adapter semantics and failure classifications are frozen.",
+        "No local clock, random source, HTTP price or host file affects ledger execution."
+      ],
+      "effects": [
+        "Apply exact fork semantics including nested-call snapshots, code/storage changes, actual fee settlement and transaction result.",
+        "Validate post-settlement ordinary account invariants; unknown implementation errors are not fabricated contract failures."
+      ],
+      "failures": [
+        "Revert/OOG retain only prescribed charges/nonce and rollback prescribed effects/logs.",
+        "Panic, uncertain storage completion and unexplained engine errors stop corresponding application/validation; no counterfeit receipt."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-EV-T-CROSS-LAYER",
+      "from": ["F6-EV-S-INCLUDED"],
+      "to": ["F6-EV-S-SUCCESS", "F6-EV-S-FAILURE", "F6-EV-S-UNKNOWN"],
+      "requirements": [
+        "The exact operation has frozen asset/control mapping, signed authority, read/write scope, order, work limit and explicit synchronous atomic or asynchronous lifecycle.",
+        "No implicit permission from management login, ABI label or shared chain."
+      ],
+      "effects": [
+        "Move each value once among EVM/Core available, order, margin and other ledgers.",
+        "Associate results, fees, nonce and events with the declared atomic or asynchronous scope."
+      ],
+      "failures": [
+        "Reentrancy, replay, precision overflow and unauthorized access cannot duplicate value.",
+        "Partial/asynchronous completion requires exact remaining locks/refund/recovery state, not a fake fully atomic success."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-EV-T-COMMIT",
+      "from": ["F6-EV-S-SUCCESS", "F6-EV-S-FAILURE"],
+      "to": ["F6-EV-S-APPLIED", "F6-EV-S-UNKNOWN"],
+      "requirements": [
+        "Complete trusted F1 final proof and fixed F7 authoritative commit/recovery across all ledger/meta/receipt/root/applied-head state.",
+        "Successful or failed result association is exact; block/rule/transaction identities agree."
+      ],
+      "effects": [
+        "Publish applied result only once and retain exact gas, fees, nonce, business effects and receipt commitment."
+      ],
+      "failures": [
+        "Single QC, durable safety-log receipt, separate database batches or broadcast ACK cannot establish applied business state.",
+        "Crash/uncertainty is recovered by exact original identifiers, not a new nonce or repeated fee."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-EV-T-REPLAY-UPGRADE",
+      "from": ["F6-EV-S-APPLIED"],
+      "to": ["F6-EV-S-APPLIED", "F6-EV-S-UNKNOWN"],
+      "requirements": [
+        "Trusted history gives the exact activation plan and corresponding provider/rules available in the software.",
+        "Historical state, permanent nonce/tombstone and canonical inputs are available."
+      ],
+      "effects": [
+        "Replay produces the same native/EVM/Core roots, receipts, events and charges under the historical rule set.",
+        "H uses old rules; default H+1 uses activated upgrade after full permitted transition."
+      ],
+      "failures": [
+        "Unsupported new execution rule stops corresponding validation/application.",
+        "Pruned/unavailable history is reported, not interpreted as zero nonce or empty state."
+      ],
+      "authority": "candidate"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F6-EV-P-ENGINE-FORK",
+      "type": "exact engine source/version/license plus complete fork/EIP activation list",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No provider or dependency is selected by this inventory.",
+        "Library-supported features are not automatically protocol-enabled.",
+        "Historical activation and missing-rule stop behavior fixed with F5."
+      ]
+    },
+    {
+      "id": "F6-EV-P-TRANSACTION-TYPES",
+      "type": "explicit canonical envelope/type/signature/hash/fee/receipt support matrix",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Only enumerated protected chainID legacy and selected typed paths may be enabled.",
+        "Unprotected legacy, unknown types and unclaimed blob/delegated/account-abstraction paths are rejected before fees.",
+        "Raw EVM envelopes do not implicitly sign native generation, rulesHash or height interval."
+      ]
+    },
+    {
+      "id": "F6-EV-P-FEE-TABLE",
+      "type": "height-versioned Gas, intrinsic, refunds, effective fee prices and native-adapter costs",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Nonnegative bounded integer fees within exact authorized caps.",
+        "Maximum fee-only failure settlement and post-refund M checks are explicit.",
+        "Native fee distribution/burn/reward rights require F4; EIP-1559 economics are not silently inherited."
+      ]
+    },
+    {
+      "id": "F6-EV-P-TX-BLOCK-BOUNDS",
+      "type": "positive EVM transaction/block Gas and byte counts",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Transaction bounds no greater than corresponding block bounds.",
+        "Include intrinsic, validation, failure and system work; no P2P frame/person-count conflation.",
+        "Refund accounting does not conceal worst-case execution work."
+      ]
+    },
+    {
+      "id": "F6-EV-P-CODE-STATE-BOUNDS",
+      "type": "fork-bound initcode/runtime-code/depth/memory/storage work limits",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Exact historical rules or explicit compatibility deviations.",
+        "Bounds checked before unbounded allocation or traversal.",
+        "Native ordinary account closure does not erase independent contract code/storage."
+      ]
+    },
+    {
+      "id": "F6-EV-P-RESULT-BOUNDS",
+      "type": "consensus logs/topics/return-data counts and cumulative lengths",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Formal execution results are never silently truncated by local RPC budgets.",
+        "Reverted frame logs do not appear as committed contract events.",
+        "Diagnostics/trace limits do not alter consensus validity."
+      ]
+    },
+    {
+      "id": "F6-EV-P-SYSTEM-ABI",
+      "type": "reserved addresses, versions, permission/call-mode table and deterministic costs",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Ordinary CREATE/CREATE2 cannot occupy reserved space.",
+        "Static/delegate/callcode/reentrancy boundaries are explicit.",
+        "No direct write to Core/PoS/governance ledgers outside authorized protocol operations."
+      ]
+    },
+    {
+      "id": "F6-EV-P-MIXED-BUDGET",
+      "type": "Core/EVM/system operation work accounting and deterministic ordering",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "One authoritative order and shared state commitment.",
+        "Per-operation synchronous/async scope and settlement位置 are fixed before execution.",
+        "One-second block goal is not a throughput or native-device acceptance result."
+      ]
+    },
+    {
+      "id": "F6-EV-P-RPC-SIMULATION-BOUNDS",
+      "type": "local RPC batch/range/page/bytes and simulation work/cancellation budgets",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "candidate",
+      "constraints": [
+        "Strict quantity/DATA distinction and integer-safe parsing.",
+        "Tag semantics map provable chain states; unavailable tags or history are explicit.",
+        "Local timeout/rate limiting does not determine chain validity or final transaction failure."
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F6-EV-I-ADAPTER",
+      "rule": "Mature Go EVM adapter remains a candidate; complete rules, version/license and native deltas are fixed before actual business execution.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Solidity compilation falsely represented as Ethereum compatibility.",
+        "Latest library fork silently activated by software deployment."
+      ]
+    },
+    {
+      "id": "F6-EV-I-IDENTITY",
+      "rule": "Existing developer 20-byte/secp256k1/chainID details do not complete native control/signing context or authorize funds.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Unsigned JSON generation/rules treated as authenticated raw signature fields.",
+        "Management/P2P/BLS key used as funds signer."
+      ]
+    },
+    {
+      "id": "F6-EV-I-REPLAY",
+      "rule": "Ordinary close/reactivation retains permanent nonce/replay history and independently owned rights.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Close resets nonce to zero.",
+        "Missing/pruned history recreates blank account sequence.",
+        "Old high-nonce pre-signature revived in a later native generation."
+      ]
+    },
+    {
+      "id": "F6-EV-I-M",
+      "rule": "Ordinary native balance is zero or at least applicable M; M upgrade never confiscates or deletes existing rights.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Gas-only failure leaves newly created ordinary dust.",
+        "SELFDESTRUCT/value transfer bypasses final recipient checks.",
+        "Stake/margin/token value counts toward ordinary native M."
+      ]
+    },
+    {
+      "id": "F6-EV-I-SETTLEMENT",
+      "rule": "Invalid, valid success/failure and unknown engine/storage outcomes have distinct fee/nonce/state semantics.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Invalid nonce charged as execution failure.",
+        "Disk uncertainty fabricated as OOG and charged.",
+        "Revert logs committed as successful contract events."
+      ]
+    },
+    {
+      "id": "F6-EV-I-CREATE",
+      "rule": "CREATE/CREATE2 collision/lifecycle and SELFDESTRUCT behavior must match selected fork plus explicit native deltas.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Ordinary closed wallet tombstone overwritten as empty creation target.",
+        "EIP-6780 described as always-delete or never-delete.",
+        "Ordinary SELFDESTRUCT treated as system CloseAccount authorization."
+      ]
+    },
+    {
+      "id": "F6-EV-I-SYSTEM",
+      "rule": "Reserved system space and ABI cannot confer direct ledger authority on arbitrary contracts or admin sessions.",
+      "authority": "candidate",
+      "negativeCases": [
+        "CREATE2 deploys at reserved address.",
+        "DELEGATECALL expands caller authority to spend Core or staking value.",
+        "System cost omitted from gas/work budget."
+      ]
+    },
+    {
+      "id": "F6-EV-I-ASSET",
+      "rule": "One asset value is counted once across EVM/Core available balances, orders, margin and settlement ledgers.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Same symbol/ABI implicitly maps unrelated asset.",
+        "Two-layer debit/credit duplicates spendable value.",
+        "Local price or UI amount used as authoritative state."
+      ]
+    },
+    {
+      "id": "F6-EV-I-DETERMINISM",
+      "rule": "Fixed canonical inputs, historical rules, order and complete authoritative state produce the same result on all supported platforms.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Local wall clock or HTTP changes EVM context/settlement.",
+        "Parallel execution changes nonce/gas/log indices.",
+        "Separate module batches falsely prove atomic applied state."
+      ]
+    },
+    {
+      "id": "F6-EV-I-RPC",
+      "rule": "Preparation/simulation/ACK and untrusted RPC labels do not grant signing, finality or outcome certainty.",
+      "authority": "candidate",
+      "negativeCases": [
+        "latest or one QC advertised as finalized.",
+        "Gas estimate success bypasses per-transaction confirmation.",
+        "Receipt-not-found triggers automatic new nonce or signature."
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F6-EV-A-ENGINE-OFFICIAL",
+      "requiredEvidence": [
+        "Pinned engine/fork/fixture source and license evidence; exact enabled EIP closure.",
+        "Applicable official opcode/Gas/precompile/state/transaction/create/delete/receipt vectors and explicit native-delta vectors; no suite executed in this document batch."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-SIGNATURE-REPLAY",
+      "requiredEvidence": [
+        "Independent canonical signature/address/type/wrong-chain/low-s/recovery/overflow vectors.",
+        "Core/EVM sequence, old lifecycle signatures, permanent tombstone and snapshot/pruning/restart evidence."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-M-FUNDS",
+      "requiredEvidence": [
+        "M-1/M/M+1, touched sender/receiver/contract/system categories, forced receipt and fee-only failure outcomes.",
+        "Conservation, fee allocation, refund/OOG/revert/nested rollback, self-beneficiary/delete and rights-preserving close under fixed rules."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-SYSTEM-PRECOMPILE",
+      "requiredEvidence": [
+        "Exact reserved addresses/ABI/permission/call-mode/cost table and precompile fork list.",
+        "Deployment collision, malicious lengths, reentrancy/static/delegate misuse and independent negative vectors."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-CROSS-LAYER",
+      "requiredEvidence": [
+        "Asset identity/control/precision and every enumerated sync/async operation lifecycle, signed scope, work bound and replay key.",
+        "Partial result, rollback, unauthorized calls, duplicate/retry and conservation under authoritative commit failures."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-RPC-TOOLS",
+      "requiredEvidence": [
+        "Actual solc target/version, ABI/library/deploy/call tool behavior with exact compatibility deviations.",
+        "Every claimed RPC method and tag, strict encoding, errors/bounds/history availability and malicious data; no fabricated head/receipt."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-SIMULATION-WALLET",
+      "requiredEvidence": [
+        "Exact read-only observation/rules/raw-call simulation output, bounded estimates/revert data and unknown ABI display.",
+        "Real per-transaction native device-sign/broadcast/query/final loop; changes/background/network/restart invalidate pending confirmation."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-RESOURCES-NATIVE",
+      "requiredEvidence": [
+        "Adversarial EVM/Core/system mixed-load Gas/bytes/state/result-work budgets and determinism.",
+        "Actual Android/iOS supported node and wallet/admin behavior, lifecycle, secure keys and device resource measurements; no Windows reinstatement."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-RECOVERY-UPGRADE",
+      "requiredEvidence": [
+        "Complete authoritative state/nonce/fee/log/receipt/root/applied-head atomic crash and unknown-completion recovery.",
+        "Historical fork replay, H old/H+1 new activation and missing implementation stop, trusted full finality and history."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-EV-A-MODEL-PROFESSIONAL",
+      "requiredEvidence": [
+        "Independent complete F1-F8 model/determinism/funds/key evidence bound to selected implementation and schema.",
+        "Named applicable professional review findings/closure and approval; AI material review is not substitute."
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F6-EV-O-ENGINE-FORK",
+      "blocking": true,
+      "detail": "No provider/version/license/dependency, fork/EIP closure, EVM context value or activation table selected.",
+      "closeWhen": "Fix exact engine and historical compatibility matrix, source/license evidence and applicable official/native vectors."
+    },
+    {
+      "id": "F6-EV-O-REPLAY",
+      "blocking": true,
+      "detail": "Core/EVM control/sequence/generation and raw signatures with unsigned native context remain unresolved.",
+      "closeWhen": "One F2/F3/F6/F8 replay/signature rule with exact bytes and old-lifecycle, canonical and tooling vectors."
+    },
+    {
+      "id": "F6-EV-O-LIFECYCLE",
+      "blocking": true,
+      "detail": "Ordinary/contract/system M, forced receipts, CREATE/SELFDESTRUCT and system close/tombstone interactions not fixed.",
+      "closeWhen": "One account-category/value/fee/close rule, explicit Ethereum deltas and independent funds/replay vectors."
+    },
+    {
+      "id": "F6-EV-O-FEES",
+      "blocking": true,
+      "detail": "Exact caps/effective prices/refund/OOG/adapter failures, worst-case M, widths and economic fee distribution/burn not fixed.",
+      "closeWhen": "F3/F4/F6 integer fee/failure table, conservation and all settlement vectors."
+    },
+    {
+      "id": "F6-EV-O-SYSTEM",
+      "blocking": true,
+      "detail": "Reserved address/ABI/deployment conflict/permission/delegate/static semantics and metering incomplete.",
+      "closeWhen": "Fixed versioned system/precompile interface and exact positive/negative resources/authority vectors."
+    },
+    {
+      "id": "F6-EV-O-CROSS-LAYER",
+      "blocking": true,
+      "detail": "Asset authority/mapping/precision, per-operation sync/async scope, settlement order and unified atomic/recovery boundary incomplete.",
+      "closeWhen": "Complete jointly reviewed Core/EVM market/asset/execution and F7 commit schema, funds/replay/failure vectors."
+    },
+    {
+      "id": "F6-EV-O-SCHEMA-BOUNDS",
+      "blocking": true,
+      "detail": "Transaction/error/receipt/RPC bytes, trustworthy tags, genesis parameters and mixed budgets not fixed.",
+      "closeWhen": "Complete F2/F3/F6/F8 canonical schema and bounded network parameter files with deterministic activation/resources vectors."
+    },
+    {
+      "id": "F6-EV-O-VALIDATION",
+      "blocking": true,
+      "detail": "Full models, official/native independent vectors, real chain/device funds workflow, Android/iOS and named professional evidence are not run.",
+      "closeWhen": "Applicable complete F1-F8 freeze and source-bound model/runtime/native/funds/professional approvals before business implementation."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Complete trusted HotStuff-2 commit establishes finality; EVM receipt or one QC is insufficient.",
+        "One deterministic block order binds Core/EVM/system results and state/receipt commitments."
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Fix canonical transaction/signature/hash/address/domain encodings and exact raw-versus-native envelope.",
+        "Unclaimed fields are never treated as signed; independent malformed/canonical vectors and crypto integration."
+      ]
+    },
+    {
+      "domain": "F3",
+      "requirements": [
+        "Ordinary M/close/rights/permanent sequence and generation agree with EVM lifecycle and all touched-account settlement.",
+        "Invalid/valid failure/unknown outcomes, exact max-fee authorization and replay after reactivation fixed together."
+      ]
+    },
+    {
+      "domain": "F4",
+      "requirements": [
+        "Native coin fees, stake/deposits/vesting/rights, supply and economic distribution have unique ownership/accounting.",
+        "No Ethereum burn/reward default or Core/EVM double-counting imported without selected rules."
+      ]
+    },
+    {
+      "domain": "F5",
+      "requirements": [
+        "Height-indexed fork/ABI/parameter upgrades and missing execution implementation stop are explicit.",
+        "H old/default H+1 new plus historical replay and unique plan ordering remain consistent."
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "Authoritative business ledger/meta/receipt/root/applied-head recover together under complete trusted history.",
+        "Local durable Intent/Halt receipts are neither EVM settlement nor full rollback/fencing proof."
+      ]
+    },
+    {
+      "domain": "F8",
+      "requirements": [
+        "Shared exact per-transaction preparation/display/current-state/secure device signing; management session and model memory never grant funds authority.",
+        "Unknown ABI/simulation results and unsigned raw context must be shown; original signed hash/query or identical-byte resend does not authorize changed nonce/fees/call."
+      ]
+    }
+  ]
+}

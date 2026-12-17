@@ -1,0 +1,169 @@
+{
+  "result": "passed",
+  "cuts": [
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_before_intent",
+      "result": "no_intent_no_checkpoint_write"
+    },
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_intent_ack",
+      "result": "pending_refused_even_if_target_complete"
+    },
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_db_ack",
+      "result": "pending_refused_even_if_target_complete"
+    },
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_checked",
+      "result": "pending_refused_even_if_target_complete"
+    },
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_success_ack",
+      "result": "pending_refused_even_if_target_complete"
+    },
+    {
+      "event": "replay_write_cut",
+      "revision": 2,
+      "stage": "replay_clean_closed",
+      "result": "exact_clean_completion_then_read_only_unclean_restart"
+    }
+  ],
+  "actualSIGKILLs": 7,
+  "actualStartupAcks": 3,
+  "actualRefusals": 8,
+  "events": [
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:45525",
+      "instanceId": "34237c54405911a35730413dd0077f25c9a87be220785882f12a732da73d99b7",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "a06065955cd778df3a0550742b347542b1e23fe4eb7d31c80b7a0397bf06b274",
+        "runId": "58501a39ef7f8942eea7a0e14dce890a7e5473b66a7e58a5787ff6195cab8340",
+        "bootSequence": "2",
+        "recovery": "unclean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:45089",
+      "instanceId": "79d6d240622fd93488d1948dfb6146c79465c570a86d1f5e9b5447b60110c10e",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "e0b8529871dd3ff23c09c56013383654687acc680b2a49a5f0122cd9b3ffebe8",
+        "runId": "422c0bd7ef3c68f16efd3fe09f19a9d8321e9d4c841d0e2e6ec454bf164d6720",
+        "bootSequence": "2",
+        "recovery": "clean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false,
+      "developmentRecovery": {
+        "meaning": "development_signed_state_recovery",
+        "trust": "unverified_development_state",
+        "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+        "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+        "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+        "revision": "2",
+        "accountCount": 2,
+        "fileBytes": "1222",
+        "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+        "recovery": "replayed_same_prefix",
+        "localDurable": true,
+        "finalized": false,
+        "productionAccepted": false,
+        "fundsAuthorized": false
+      }
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:38361",
+      "instanceId": "aff1801298efccc91acab705dcd65555b444a8797dcc9295f0a8b5498a7d5fb5",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "e0b8529871dd3ff23c09c56013383654687acc680b2a49a5f0122cd9b3ffebe8",
+        "runId": "d1bdfb7dc14f3d5b1de9030c1cb56f96ca19d9788e75756b046810f0f319c47b",
+        "bootSequence": "3",
+        "recovery": "unclean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false,
+      "developmentRecovery": {
+        "meaning": "development_signed_state_recovery",
+        "trust": "unverified_development_state",
+        "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+        "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+        "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+        "revision": "2",
+        "accountCount": 2,
+        "fileBytes": "1222",
+        "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+        "recovery": "replayed_same_prefix",
+        "localDurable": true,
+        "finalized": false,
+        "productionAccepted": false,
+        "fundsAuthorized": false
+      }
+    }
+  ],
+  "refusals": [
+    {
+      "reason": "replay_intent_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_intent_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\nkey not found\n"
+    },
+    {
+      "reason": "repeat replay_intent_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_intent_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\nkey not found\n"
+    },
+    {
+      "reason": "replay_db_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_db_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 753; replayed 3 keys in 2 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    },
+    {
+      "reason": "repeat replay_db_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_db_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    },
+    {
+      "reason": "replay_checked",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_checked/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 753; replayed 3 keys in 2 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    },
+    {
+      "reason": "repeat replay_checked",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_checked/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    },
+    {
+      "reason": "replay_success_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_success_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 753; replayed 3 keys in 2 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    },
+    {
+      "reason": "repeat replay_success_ack",
+      "exitCode": 1,
+      "stderr": "2026/10/15 21:37:02 [JOB 1] WAL file /tmp/superfast-replay-write-intent-20261015-UzRYgN/replay_success_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+    }
+  ],
+  "physicalPowerLossTested": false
+}

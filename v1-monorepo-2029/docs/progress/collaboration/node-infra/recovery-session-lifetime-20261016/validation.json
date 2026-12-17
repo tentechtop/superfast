@@ -1,0 +1,96 @@
+{
+  "at": "2026-10-16T03:31:11.796Z",
+  "dispatch": "MANAGER-NODE-016",
+  "result": "passed_bounded_consumer",
+  "selector": "^TestRecoverySessionCopiesSnapshotAndClose$",
+  "topLevelTests": 1,
+  "publicFixtureSubcases": 2,
+  "skipped": 0,
+  "failed": 0,
+  "race": {
+    "enabled": true,
+    "compiler": "Linux Go 1.24.6",
+    "cc": "existing Zig 0.14.1 x86_64-linux-gnu",
+    "cgoEnabled": 1,
+    "reports": 0,
+    "count": 1,
+    "timeout": "60s",
+    "evidence": "consumer-build-info.stdout.raw; consumer-race-symbols.stdout.raw; new-lifecycle-race.stdout.raw"
+  },
+  "vet": {
+    "command": "go vet ./internal/recovery",
+    "exitCode": 0
+  },
+  "scenarios": [
+    {
+      "id": "signed-transfer-repeat-next-nonce",
+      "preSuccess": 8,
+      "isolatedReturnedCopySuccess": 1,
+      "contendingSuccess": 0,
+      "contendingClosedZero": 8,
+      "postClosedZero": 8,
+      "concurrentClosers": 5,
+      "records": 2,
+      "revision": "2"
+    },
+    {
+      "id": "close-reopen-permanent-nonce-generation",
+      "preSuccess": 8,
+      "isolatedReturnedCopySuccess": 1,
+      "contendingSuccess": 0,
+      "contendingClosedZero": 8,
+      "postClosedZero": 8,
+      "concurrentClosers": 5,
+      "records": 3,
+      "revision": "3"
+    }
+  ],
+  "assertions": [
+    "complete expected StateView and Status, including false authority flags",
+    "original Session and four value copies share stable Close result",
+    "mutated returned account slice does not pollute another copy reader",
+    "all snapshots after Close return ErrClosed and zero view/status",
+    "actual durablelog.Records count and journal bytes unchanged",
+    "recovery Close precedes boot Close; same root clean_restart and replay point unchanged; full state restored"
+  ],
+  "schedulingLimit": "One bounded barrier schedule. All contending reads observed Close first in this run. Pre-close successes and cross-copy isolation are separately guaranteed. Not exhaustive scheduling or power-loss coverage.",
+  "inputs": {
+    "executionSourceFiles": 158,
+    "instrumentedGraphPackageEntries": 367,
+    "instrumentedGraphModuleRecords": 34,
+    "instrumentedGraphSelectedFiles": 3433,
+    "note": "Graph includes compiled existing tests; only the exact new selector executed."
+  },
+  "sourceAndExecutableAssociated": true,
+  "original61Unchanged": true,
+  "protected35AssociationPreserved": true,
+  "implementationChanged": false,
+  "oldSuitesRepeated": false,
+  "newDownloads": 0,
+  "backgroundProcessesAtExecutionEnd": 0,
+  "sharedCi": {
+    "request": "docs/progress/collaboration/node-infra/recovery-session-lifetime-20261016/ci-request.md",
+    "rootScriptChanged": false,
+    "remoteExecution": "not_run"
+  },
+  "globalHandoffCheck": {
+    "exitCode": 1,
+    "raw": "docs/progress/collaboration/node-infra/recovery-session-lifetime-20261016/final-handoff-check.stdout.raw",
+    "note": "Read-only current shared state; owned by wallet integrator.",
+    "reason": "",
+    "changedPathsReportedBySharedSnapshot": [],
+    "interpretation": "Generated global source snapshot is stale after this new test and concurrent wallet changes. Node batch records the failure and does not sync or write global files; integrator must reconcile."
+  },
+  "walletF001": {
+    "newExecution": "not_run",
+    "closure": "not_addressed",
+    "priorPlatformInterruption": "retained; ordinary Go task is a separate authorized scope"
+  },
+  "trust": "unverified_development_state",
+  "finalized": false,
+  "production": false,
+  "funds": false,
+  "fullFreeze": false,
+  "professionalReview": "not_completed",
+  "milestoneCompleted": false
+}

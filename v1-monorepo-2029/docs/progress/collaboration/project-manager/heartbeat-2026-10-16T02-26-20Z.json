@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T02:19:43.097Z",
+  "checkedAt": "2026-10-16T02:26:20Z",
+  "requiredInputsRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "review": "docs/progress/collaboration/project-manager/review-publication-and-linux-race-2026-10-16.json",
+  "handoff": {
+    "checkedAt": "2026-10-16T02:26:20Z",
+    "status": "passed",
+    "sourceCount": 804,
+    "sourceDigest": "a3c84fbcecb9748f87d88347cc829306106fc5005cc7b292dc4c4473edf84c31",
+    "businessStatusPromoted": false
+  },
+  "gitDirtyPaths": 424,
+  "additionalEvidenceChecks": {
+    "raceDeliveryHashChecked": 360,
+    "mismatch": 0,
+    "actualThreeElfBuildInfo": [
+      "-race=true",
+      "CGO_ENABLED=1",
+      "GOOS=linux",
+      "GOARCH=amd64"
+    ],
+    "managerReranBusinessChecks": false
+  },
+  "dispatches": [
+    {
+      "id": "MANAGER-NODE-013",
+      "receipt": "docs/progress/collaboration/project-manager/dispatch-node-013-2026-10-16.json",
+      "status": "sent_and_active"
+    },
+    {
+      "id": "MANAGER-WALLET-006",
+      "receipt": "docs/progress/collaboration/project-manager/dispatch-wallet-006-2026-10-16.json",
+      "status": "sent_and_active"
+    }
+  ],
+  "snapshots": [
+    {
+      "schemaVersion": 1,
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:24",
+      "revision": 24,
+      "changed": true,
+      "thread": {
+        "id": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792117513,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_05ebb620e35f1287016ad18b14bb008191be7ade6a0fa497a8",
+      "latestAssistantMessage": {
+        "id": "msg_05ebb620e35f1287016ad18b14bb008191be7ade6a0fa497a8",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "phase": "commentary",
+        "text": "继续实现受保护的原生创建、备份核对和导入流程，复用现有恢复与加密发布模块。先保存 005 精确版本，避免影响节点正在做的交叉复核；真机操作前仍先核 ADB。"
+      },
+      "latestToolMarkerId": "exec-cfd24852-b01a-4dd3-9e16-255488bacd68",
+      "latestToolMarker": {
+        "id": "exec-cfd24852-b01a-4dd3-9e16-255488bacd68",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:23",
+      "revision": 23,
+      "changed": true,
+      "thread": {
+        "id": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14285-9577-7892-b1e1-85f012050ec1",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792117413,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_060a8f03d0b507ec016ad18b0afd648191a1c8278fd6a3b24c",
+      "latestAssistantMessage": {
+        "id": "msg_060a8f03d0b507ec016ad18b0afd648191a1c8278fd6a3b24c",
+        "turnId": "01a14285-9577-7892-b1e1-85f012050ec1",
+        "phase": "commentary",
+        "text": "发现一个需要验证的停用边界：creationStopped 只在开始创建时检查，之前已准备好的另一份草稿可能仍能继续发布。我会用隔离测试替身验证这条控制器路径，不调用真实密钥或设备认证。"
+      },
+      "latestToolMarkerId": "exec-fc3d6e90-52f8-4fca-8837-0829de810be2",
+      "latestToolMarker": {
+        "id": "exec-fc3d6e90-52f8-4fca-8837-0829de810be2",
+        "turnId": "01a14285-9577-7892-b1e1-85f012050ec1",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    }
+  ],
+  "pendingReviewConcern": {
+    "source": "node013 latest commentary",
+    "description": "Whether pre-prepared draft can publish after another attempt requires observation",
+    "status": "under isolated probe, not yet reproduced/confirmed; no gate elevated"
+  },
+  "constraints": {
+    "managerSourceOrGlobalWrites": false,
+    "credentialOrDeviceAccess": false,
+    "oldSuitesRerun": false,
+    "milestoneComplete": false,
+    "fullFreezeComplete": false,
+    "fundsAuthorized": false
+  },
+  "decision": "NOTIFY",
+  "reason": "New async native creation/publication precursor delivered and first real Linux race gap closed for six selected consumers; next native backup/import implementation and current-version review underway."
+}

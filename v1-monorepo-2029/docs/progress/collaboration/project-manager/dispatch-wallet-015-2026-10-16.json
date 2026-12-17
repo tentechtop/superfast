@@ -1,0 +1,16 @@
+{
+  "id": "MANAGER-WALLET-015",
+  "preparedAt": "2026-10-16T06:19:12Z",
+  "status": "delivered_source_review_and_selector_static_passed_registration_pending",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "previousTurnCompleted": "01a14347-7f54-70c1-8264-709e3507d22b",
+  "prompt": "MANAGER-WALLET-015：014已完成，接续节点026必要独立源码审阅、最小CI接线与协调登记。不要重复014已过JS/两端bundle或旧Go/C/015诊断。014独立源码质量审已另派既有节点对话MANAGER-NODE-027，双方读写边界分开。\n\n026固定交付 docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/，source-manifest.json原始SHA256 f912f934d2a5597f384d6cd04fd71880884b724319b56bf94d28cbb5c169f107。管理者已核63runtime、159当前仓库构建输入、103delivery与原recovery.go前像全匹配，记录 docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-2026-10-16.json。这只是管理者关联，不能替代你的独立代码判断。作者旧源公开消费者一次exit1，96次终止后拒绝断言失败；固定Linux CGO-race新+受影响原child消费者一次exit0，8新增parent子例、96/96拒绝、14PASS条目/race0。别重跑同版已过消费者。\n\n先审精确生产5行delta：native/node-runtime/internal/recovery/recovery.go 原02d04979b0698d63341d8715d879c5dfd616874dc9bf0a0b6660addd2211f7a2 → 当前b06882bc7ba4877a9d57ccf9bc0635350f2f012c3c4083dd705c573b5ebdee33；新parent_lifetime_linux_test.go SHA16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23。读作者contract-review/report/changes/ci-request、原前像及最小父boot Snapshot/Close/Abort/Halt/Report实现和正常host调用。核父终止完成后新child Snapshot返回父原错误/零view/status、child Close仍能释放journal、不提前closed/不吞故障；锁序/重入无新增死锁；与父停止重叠的读取只可按父健康检查线性化，不宣称排空IO或跨设备fencing。新测试真实公开fixture、资源锁/固定逻辑字节/restart边界与synthetic failure限制要对齐。此处不修改Go/节点交付/父接口。\n\n有具体问题先保存独立发现，不sync掩盖；交管理者安排节点修复。若这个小Go改动无确定问题，在你拥有的 scripts/check-node-infra.mjs recovery-affected-tests已有选择器加唯一 RecoveryParentLifetime$ 分支，保持其他分支flags不变。只做适用脚本语法/精确选择器静态核对，不运行原整个根套件；远程CI仍not_run。\n\n写边界：新 docs/progress/evidence/recovery-parent-lifetime-integration-2026-10-16/，上述root选择器，以及你本来单一拥有的全局current/SESSION_LOG/生成视图/候选manifest/软件记录；不改钱包014业务源/测试或node027交付，不读真实凭据/设备，不创建APK、不安装/清数据/PIN/转账/push/发布。不修改原014固定证据；其closure原SHA b5afcf3d91b5381ac26e3b3df3bed516bfe3c61c3d34957ff1cbe26166ea1f41。\n\n统一登记有明确依赖：只有你完成026独立源审，且节点027的014独立源码审阅已交付、对应014精确源没有新问题，才可按原候选规则登记026这2源、最小root选择器、014这9源与各自适用证据，再统一handoff:sync/check。先核实际差异与来源，不能摘要刷新掩盖未经审阅源码。若027仍在进行，只落本批独立审阅/CI最小delta与pending记录后交付，不轮询等待、不复跑、不先sync；管理者后续接续。若027发现问题，保留未登记状态并转交具体修复需求。允许current记录真实工作进行和未验情况，但未审不刷新source snapshot/manifest。\n\n014仅公开钱包工具/动作卡/保存导航阶段，可信身份/账户/规则资产/模拟/真实逐笔签名提交回执仍未实现；026仍unverified_development_state、无Submit且production/finality/funds=false。所有旧F001平台执行拦截、设备认证/完整冻结/专业前置保持；原015不能换环境/话术重试。本批不是完整里程碑，不打完成tag、不扩大候选为发行。交付精确审阅结论、Go固定源/raw身份、根selector delta及静态检查、登记或pending/未运行边界，不要求跨对话回信。",
+  "managerWriteBoundary": "docs/progress/collaboration/project-manager/",
+  "sentOutcome": "send_message returned target thread;fresh snapshot confirmed new active turn",
+  "confirmedAt": "2026-10-16T06:20:54Z",
+  "startedAt": "2026-10-16T06:19:22Z",
+  "turnId": "01a1435d-7a29-7293-ba6a-cd4c240930f4",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:62",
+  "deliveredObservedAt": "2026-10-16T06:31:14Z",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-integration-2026-10-16.json"
+}

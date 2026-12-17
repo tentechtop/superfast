@@ -1,0 +1,89 @@
+{
+  "batch": "NODE-INFRA-RESOURCE-FAULT-LATCH-20261016",
+  "stage": "ready_for_review",
+  "at": "2026-10-16T00:48:41.699Z",
+  "run": {
+    "id": "2026-10-16T00-47-18-583Z",
+    "log": "docs/progress/collaboration/node-infra/batches/resource-fault-latch-20261016/runs/2026-10-16T00-47-18-583Z",
+    "linux": "/tmp/superfast-resource-fault-latch-20261016-1L1xWW",
+    "build": ".build/collaboration/node-infra/resource-fault-latch-20261016/2026-10-16T00-47-18-583Z"
+  },
+  "commandsPassed": 15,
+  "counts": {
+    "boot": {
+      "topLevel": 15,
+      "includingSubtests": 75,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 2,
+    "refusals": 44,
+    "actualSIGKILLs": 24,
+    "faultCases": 24,
+    "normalR03": true,
+    "cleanThenDBCloseErrorObserved": {
+      "mode": "close-clean",
+      "event": {
+        "diskClean": true,
+        "event": "resource_fault_returned",
+        "mode": "close-clean"
+      },
+      "marker": {
+        "exists": true,
+        "bytes": 481,
+        "ino": 30783,
+        "sha256": "6366c47ec072ec3a0b6229d7f711d2976db6e193195860ff382a868d7e0f5a89"
+      },
+      "anchor": {
+        "exists": true,
+        "bytes": 610,
+        "ino": 30782,
+        "sha256": "ac4c51de860543990810a041bbe641d4d343be1145d6ddc78fa4f95012520828"
+      },
+      "log": {
+        "exists": true,
+        "bytes": 138,
+        "ino": 30781,
+        "sha256": "5a046b03d6cd7e15390e1db57a36574f11f66bd10f63ba5c3a286f6707de490b"
+      },
+      "result": "twice_refused"
+    },
+    "normalControls": [
+      "before-intent",
+      "r03-anchor"
+    ],
+    "physicalDeviceEIOTested": false
+  },
+  "executedCodeTestsVectorsScriptsUnchanged": true,
+  "documentationOnlyDrift": 1,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss / disk-full / physical device EIO / all syscalls",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "marker cannot be saved / observed error then killed before marker / unsafe root cannot be marked",
+    "initial identity / completion unsafe guard / primitive internal IO and all read-only resource Close coverage",
+    "malicious deletion / same-inode consistent rollback / all-local rollback or clone / external freshness",
+    "initialization/enrollment/migration gaps / complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

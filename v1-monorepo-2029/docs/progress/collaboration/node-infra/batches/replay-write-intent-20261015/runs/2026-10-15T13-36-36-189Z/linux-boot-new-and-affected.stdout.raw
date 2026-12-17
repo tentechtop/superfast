@@ -1,0 +1,122 @@
+=== RUN   TestHaltDurableOneWayAndCopiesStop
+--- PASS: TestHaltDurableOneWayAndCopiesStop (0.32s)
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/root_created
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_opened
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_written
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/intent_synced
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/kv_created
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/boot_before_write
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/boot_synced
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_opened
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_written
+=== RUN   TestInitializationCutsPreserveIdentityOrRefuse/completion_synced
+--- PASS: TestInitializationCutsPreserveIdentityOrRefuse (0.89s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/root_created (0.01s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_opened (0.01s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_written (0.08s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/intent_synced (0.09s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/kv_created (0.08s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/boot_before_write (0.12s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/boot_synced (0.13s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_opened (0.08s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_written (0.14s)
+    --- PASS: TestInitializationCutsPreserveIdentityOrRefuse/completion_synced (0.14s)
+=== RUN   TestReplayCASAndNoRegression
+=== RUN   TestReplayCASAndNoRegression/revision
+=== RUN   TestReplayCASAndNoRegression/size
+=== RUN   TestReplayCASAndNoRegression/domain
+=== RUN   TestReplayCASAndNoRegression/same_revision_state
+=== RUN   TestReplayCASAndNoRegression/same_revision_hash
+=== RUN   TestReplayCASAndNoRegression/higher_without_bytes
+--- PASS: TestReplayCASAndNoRegression (0.44s)
+    --- PASS: TestReplayCASAndNoRegression/revision (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/size (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/domain (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_state (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/same_revision_hash (0.00s)
+    --- PASS: TestReplayCASAndNoRegression/higher_without_bytes (0.00s)
+=== RUN   TestReplayUnknownWriteStopsReadsAndCleanMarker
+--- PASS: TestReplayUnknownWriteStopsReadsAndCleanMarker (0.14s)
+=== RUN   TestReplayCorruptionPoisonsSession
+--- PASS: TestReplayCorruptionPoisonsSession (0.02s)
+=== RUN   TestReplayWriteIndependentOperationBytes
+=== RUN   TestReplayWriteIndependentOperationBytes/version
+=== RUN   TestReplayWriteIndependentOperationBytes/existence
+=== RUN   TestReplayWriteIndependentOperationBytes/nonzero_absent_before
+=== RUN   TestReplayWriteIndependentOperationBytes/clean_run
+=== RUN   TestReplayWriteIndependentOperationBytes/noop
+=== RUN   TestReplayWriteIndependentOperationBytes/regressed_revision
+=== RUN   TestReplayWriteIndependentOperationBytes/same_revision_changed_state
+=== RUN   TestReplayWriteIndependentOperationBytes/higher_without_bytes
+=== RUN   TestReplayWriteIndependentOperationBytes/truncated
+=== RUN   TestReplayWriteIndependentOperationBytes/extra
+=== RUN   TestReplayWriteIndependentOperationBytes/checksum
+--- PASS: TestReplayWriteIndependentOperationBytes (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/version (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/existence (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/nonzero_absent_before (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/clean_run (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/noop (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/regressed_revision (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/same_revision_changed_state (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/higher_without_bytes (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/truncated (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/extra (0.00s)
+    --- PASS: TestReplayWriteIndependentOperationBytes/checksum (0.00s)
+=== RUN   TestReplayWriteExactChainCopiesAndCleanCompletion
+--- PASS: TestReplayWriteExactChainCopiesAndCleanCompletion (0.21s)
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/error
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/empty_receipt
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/wrong_receipt
+=== RUN   TestReplayWriteIntentAckAndCloseAreRequired/close_error
+--- PASS: TestReplayWriteIntentAckAndCloseAreRequired (0.31s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/error (0.06s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/empty_receipt (0.06s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/wrong_receipt (0.07s)
+    --- PASS: TestReplayWriteIntentAckAndCloseAreRequired/close_error (0.12s)
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked/storage
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked/network
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked/future_boot
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked/same_boot_other_run
+=== RUN   TestReplayWriteFullDomainRunAndHistoryAreRechecked/broken_before
+--- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked (1.02s)
+    --- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked/storage (0.21s)
+    --- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked/network (0.22s)
+    --- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked/future_boot (0.19s)
+    --- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked/same_boot_other_run (0.20s)
+    --- PASS: TestReplayWriteFullDomainRunAndHistoryAreRechecked/broken_before (0.20s)
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/before_intent
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/after_intent
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/not_written
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/written_error
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/guard_before_db
+=== RUN   TestReplayWriteFaultsPersistPendingAndNeverClean/guard_after_db
+--- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean (1.45s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/before_intent (0.16s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/after_intent (0.26s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/not_written (0.26s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/written_error (0.27s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/guard_before_db (0.24s)
+    --- PASS: TestReplayWriteFaultsPersistPendingAndNeverClean/guard_after_db (0.26s)
+=== RUN   TestReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins
+--- PASS: TestReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins (0.25s)
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/truncated
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/bad_payload
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/wrong_target
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/permissions
+=== RUN   TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/missing_identity_binding
+--- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses (0.73s)
+    --- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/truncated (0.13s)
+    --- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/bad_payload (0.13s)
+    --- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/wrong_target (0.18s)
+    --- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/permissions (0.12s)
+    --- PASS: TestReplayWriteCorruptIntentOrMismatchedTargetRefuses/missing_identity_binding (0.17s)
+=== RUN   TestReplayWriteProcessHelper
+    replay_write_process_linux_test.go:21: process helper
+--- SKIP: TestReplayWriteProcessHelper (0.00s)
+PASS

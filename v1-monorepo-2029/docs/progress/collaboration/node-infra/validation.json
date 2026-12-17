@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-BOOT-RECOVERY-20261015",
+  "result": "passed_scoped_linux_execution",
+  "execution": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/validation.json",
+  "artifacts": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/artifacts.json",
+  "commands": 13,
+  "allCommandExitsZero": true,
+  "boot": {
+    "topLevel": 9,
+    "includingSubtests": 29,
+    "failed": 0
+  },
+  "host": {
+    "topLevel": 3,
+    "includingSubtests": 8,
+    "failed": 0
+  },
+  "cli": {
+    "result": "passed",
+    "actualProcesses": 4,
+    "bootSequences": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "recovery": [
+      "new",
+      "clean_restart",
+      "unclean_restart",
+      "clean_restart"
+    ],
+    "coverage": [
+      "real HTTP process identity and null chain",
+      "ready=503",
+      "exclusive owner rejection",
+      "SIGTERM drained clean restart",
+      "startup ACK then SIGKILL and unclean restart",
+      "wrong network refused without increment",
+      "stable storage identity"
+    ]
+  },
+  "environment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly"
+  },
+  "linux": "uid=0(root) gid=0(root) groups=0(root)\nLinux 6.18.33.2-microsoft-standard-WSL2 x86_64\next2/ext3",
+  "oldSameVersionSuites": "not_repeated",
+  "race": "not_run; host CGO_ENABLED=0 and WSL has no Go/C compiler, no toolchain installed",
+  "android": "not_run_by_node_role",
+  "windows": "cancelled_by_user; no Windows executable built or packaged",
+  "physicalPowerLoss": "not_run",
+  "diskFaults": "not_run; write-result error handling tested by private injected IO only",
+  "independentEngineeringReview": "pending",
+  "professionalReview": "not_run",
+  "rootCheckAndCI": "pending_coordinator_integration",
+  "preliminarySetup": "One preliminary Copy-Item and Python invocation incorrectly used root-relative paths from the module directory; both failed before touching files. go mod tidy completed in the intended module. Corrected python invocation generated the vector, formatting and vet completed. Preliminary host-target vet is not counted as Linux behavior evidence.",
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "closingHandoff": {
+    "exitCode": 1,
+    "firstError": "Generated NEXT_TASK.md view is stale; source drift check not reached",
+    "globalSyncPerformed": false
+  },
+  "postValidationChange": "session.go comment only; no executable or test statement changed. Original execution hashes: execution-source-manifest.json; current hashes: source-manifest.json.",
+  "protectedSourceCheck": "docs/progress/collaboration/node-infra/protected-source-check-final.json"
+}

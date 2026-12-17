@@ -1,0 +1,53 @@
+name: Public custody observation summary Java
+on:
+  push:
+    paths:
+      - 'tests/native/custody-observation-summary/check.cjs'
+      - 'tests/native/custody-observation-summary/ObservationSummaryPublicTest.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationSummary.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationRequest.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationPanel.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java'
+      - 'package.json'
+      - '.github/workflows/android-custody-observation-summary.yml'
+  pull_request:
+    paths:
+      - 'tests/native/custody-observation-summary/check.cjs'
+      - 'tests/native/custody-observation-summary/ObservationSummaryPublicTest.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationSummary.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationRequest.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationPanel.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java'
+      - 'package.json'
+      - '.github/workflows/android-custody-observation-summary.yml'
+permissions:
+  contents: read
+jobs:
+  public-java-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36'
+      # No dependency install, NDK/crypto download, JNI/panel/auth or other suites.
+      - name: Clean current Java declarations and existing public consumer
+        run: npm run test:custody:observation-summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: custody-observation-summary-public-java
+          path: .build/check-custody-observation-summary/
+          if-no-files-found: warn

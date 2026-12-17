@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+  "previousBatch": "NODE-INFRA-REPLAY-WRITE-INTENT-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "updatedAt": "2026-10-16T00:27:44.044Z",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/internal/boot/",
+    "native/node-runtime/README.md",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/replay-enabled-anchor-20261015/"
+  ],
+  "scope": "Immutable local replay-log enable anchor binding root/network/storage, original log inode/header and actual baseline. Missing/replaced anchored logs refuse before boot/checkpoint/clean writes; no legacy log adoption.",
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "baselineSnapshot": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/source-before",
+  "delivery": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/handoff.md",
+  "validation": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/validation.json",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/source-manifest.json",
+  "changes": "docs/progress/collaboration/node-infra/batches/replay-enabled-anchor-20261015/changes.json",
+  "result": {
+    "boot": {
+      "topLevel": 17,
+      "includingSubtests": 119,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualCLI": {
+      "startupAcks": 5,
+      "refusals": 22,
+      "actualSIGKILLs": 16,
+      "enableAndWriteCutPoints": 9,
+      "anchoredNegativeImages": 6
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "Integrator alone: review exact runtime and register independent anchor vector, affected boot tests and Linux enable/write cut process. Existing unanchored logs refuse; no automatic migration."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Integrator alone: record bounded anchor protection and remaining intent/clean/boot/HALT IO, initialization/migration, freshness/professional/full-freeze/stage gates."
+    }
+  ],
+  "nextStep": "Review this bounded anchor implementation; close clean/boot/HALT IO and initialization/enrollment recovery prerequisites before P2P."
+}

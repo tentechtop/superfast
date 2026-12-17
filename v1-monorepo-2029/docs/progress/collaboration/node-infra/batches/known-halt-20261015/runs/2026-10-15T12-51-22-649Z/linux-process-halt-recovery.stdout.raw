@@ -1,0 +1,119 @@
+{
+  "result": "passed",
+  "events": [
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:42823",
+      "instanceId": "bab32f365b500b88b4a097285d8198f94421706476075b3cfca86f92be9ff4e5",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "2d8403f45a68e680a09ab98b9e9ea9454749e72f1a7ef374ba392d9f31d66901",
+        "runId": "b69f799e8ca8fee298d26d161f13eeaa8a83601b9389e0f6831a119527545e7e",
+        "bootSequence": "1",
+        "recovery": "new",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false,
+      "developmentRecovery": {
+        "meaning": "development_signed_state_recovery",
+        "trust": "unverified_development_state",
+        "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+        "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+        "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+        "revision": "2",
+        "accountCount": 2,
+        "fileBytes": "1222",
+        "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+        "recovery": "enrolled",
+        "localDurable": true,
+        "finalized": false,
+        "productionAccepted": false,
+        "fundsAuthorized": false
+      }
+    },
+    {
+      "event": "infra_started",
+      "endpoint": "http://127.0.0.1:40133",
+      "instanceId": "40659ef441a57498b88407e6748c8c79105bb99d13aefdf4d13cdb0085c16c42",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "2d8403f45a68e680a09ab98b9e9ea9454749e72f1a7ef374ba392d9f31d66901",
+        "runId": "2cb264a45aec60b040bf33066f1e56a95ab5c6cbcd9da82d80cba3afe96212cc",
+        "bootSequence": "2",
+        "recovery": "unclean_restart",
+        "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+        "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+        "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "chainInitialized": false,
+      "developmentRecovery": {
+        "meaning": "development_signed_state_recovery",
+        "trust": "unverified_development_state",
+        "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+        "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+        "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+        "revision": "2",
+        "accountCount": 2,
+        "fileBytes": "1222",
+        "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+        "recovery": "replayed_same_prefix",
+        "localDurable": true,
+        "finalized": false,
+        "productionAccepted": false,
+        "fundsAuthorized": false
+      }
+    }
+  ],
+  "actualStartupAcks": 2,
+  "refusals": [
+    {
+      "reason": "actual remembered journal regression detects and syncs HALT",
+      "exitCode": 1,
+      "stderr": "2026/10/15 20:51:42 [JOB 1] WAL file /tmp/superfast-known-halt-20261015-0A9lUh/history-node/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 522; replayed 2 keys in 2 batches\nrecovery: missing, regressed or rewritten journal history\ninfra: halted recovery history; no automatic reset\n"
+    },
+    {
+      "reason": "restored complete valid journal cannot clear known HALT",
+      "exitCode": 1,
+      "stderr": "2026/10/15 20:51:42 [JOB 1] WAL file /tmp/superfast-known-halt-20261015-0A9lUh/history-node/infra-kv-v1/000009.log with log number 000009 stopped reading at offset: 536; replayed 2 keys in 2 batches\ninfra: halted recovery history; no automatic reset\n"
+    },
+    {
+      "reason": "omitting recovery cannot bypass known HALT",
+      "exitCode": 1,
+      "stderr": "2026/10/15 20:51:43 [JOB 1] WAL file /tmp/superfast-known-halt-20261015-0A9lUh/history-node/infra-kv-v1/000014.log with log number 000014 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: halted recovery history; no automatic reset\n"
+    },
+    {
+      "reason": "repeated open cannot clear HALT",
+      "exitCode": 1,
+      "stderr": "2026/10/15 20:51:43 [JOB 1] WAL file /tmp/superfast-known-halt-20261015-0A9lUh/history-node/infra-kv-v1/000017.log with log number 000017 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: halted recovery history; no automatic reset\n"
+    },
+    {
+      "reason": "real Pebble HALT acknowledgement then SIGKILL remains halted",
+      "exitCode": 1,
+      "stderr": "2026/10/15 20:51:43 [JOB 1] WAL file /tmp/superfast-known-halt-20261015-0A9lUh/halt-ack-cut/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 536; replayed 2 keys in 2 batches\ninfra: halted recovery history; no automatic reset\n"
+    }
+  ],
+  "actualRefusals": 5,
+  "haltAckCut": {
+    "event": {
+      "event": "halt_durable_ack",
+      "storage": {
+        "schemaVersion": "superfast.infra.storage.v1",
+        "storageId": "567362f73325e9aaea42b1c9f9425b967ac0833e78972a0914aa5473a45148a5",
+        "runId": "dd980ab194fba613755eb3339afdbf2020d93d77cca083246364da763509b388",
+        "bootSequence": "1",
+        "recovery": "new",
+        "configuredNetworkId": "0100000000000000000000000000000000000000000000000000000000000000",
+        "configuredChainIdLE": "0200000000000000000000000000000000000000000000000000000000000000",
+        "configuredGenesisHash": "0300000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "signal": "SIGKILL",
+    "stdout": [
+      "=== RUN   TestHaltProcessHelper\n",
+      "{\"event\":\"halt_durable_ack\",\"storage\":{\"schemaVersion\":\"superfast.infra.storage.v1\",\"storageId\":\"567362f73325e9aaea42b1c9f9425b967ac0833e78972a0914aa5473a45148a5\",\"runId\":\"dd980ab194fba613755eb3339afdbf2020d93d77cca083246364da763509b388\",\"bootSequence\":\"1\",\"recovery\":\"new\",\"configuredNetworkId\":\"0100000000000000000000000000000000000000000000000000000000000000\",\"configuredChainIdLE\":\"0200000000000000000000000000000000000000000000000000000000000000\",\"configuredGenesisHash\":\"0300000000000000000000000000000000000000000000000000000000000000\"}}\n"
+    ]
+  },
+  "physicalPowerLossTested": false
+}

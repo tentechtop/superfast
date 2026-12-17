@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-SIGNED-STATE-RECOVERY-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "stage": "ready_for_review",
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "writePaths": [
+    "native/node-runtime/",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/signed-state-recovery-20261015/"
+  ],
+  "scope": "Explicit development-only signed account journal replay at node startup, same Pebble local remembered-prefix checkpoint, fail-closed missing/regressed/forked history. No production funds or P2P activation.",
+  "globalFilesWritable": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "previousBatch": "NODE-INFRA-BOOT-RECOVERY-20261015",
+  "baselineSnapshot": "docs/progress/collaboration/node-infra/batches/signed-state-recovery-20261015/source-before",
+  "updatedAt": "2026-10-15T12:13:41.182Z",
+  "validation": "docs/progress/collaboration/node-infra/batches/signed-state-recovery-20261015/validation.json",
+  "delivery": "docs/progress/collaboration/node-infra/handoff.md",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/signed-state-recovery-20261015/source-manifest.json",
+  "protectedSources": "docs/progress/collaboration/node-infra/batches/signed-state-recovery-20261015/protected-source-check.json",
+  "result": {
+    "checkpoint": {
+      "topLevel": 4,
+      "includingSubtests": 10,
+      "failed": 0
+    },
+    "recovery": {
+      "topLevel": 5,
+      "includingSubtests": 32,
+      "failed": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0
+    },
+    "actualCLI": {
+      "startupAcks": 4,
+      "refusals": 4,
+      "stateRevisions": [
+        "1",
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    "originalModulesUnchanged": true
+  },
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-state-recovery-20261015-sK6LEJ",
+    "backgroundProcesses": "none"
+  },
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "After review, add Linux-only native/node-runtime check. New checkpoint + recovery consumers, affected host tests and actual CLI process recovery must be included; do not reopen Windows delivery."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Record limited explicit development signed-state replay candidate and actual evidence, retain full-freeze/security/professional/M1-M2 dependencies; coordinator alone sync/check."
+    }
+  ],
+  "walletSteering": {
+    "authorizedByUser": true,
+    "forwardedToThread": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+    "title": "继续实现钱包资金闭环",
+    "requests": [
+      "API speech-to-text from chat microphone",
+      "Unify wallet settings style and operations with Agent home"
+    ],
+    "walletFilesChangedByNodeRole": false
+  }
+}

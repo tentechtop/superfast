@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "batch": "NODE-INFRA-BOOT-RECOVERY-20261015",
+  "ownerRole": "node_infrastructure",
+  "coordinator": false,
+  "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "stage": "ready_for_review",
+  "writePaths": [
+    "native/node-runtime/",
+    "docs/progress/collaboration/node-infra/",
+    ".build/collaboration/node-infra/"
+  ],
+  "scope": "Isolated Linux startup/recovery host using existing Pebble storage and read-only runtime API. Durable local network binding, storage identity and boot/shutdown records. No production entry, account submission, P2P or consensus activation.",
+  "globalFilesWritable": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "productionFundingEnabled": false,
+  "validation": "docs/progress/collaboration/node-infra/validation.json",
+  "sharedFileChangeRequests": [
+    {
+      "paths": [
+        "package.json",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml"
+      ],
+      "request": "After source review, add a named Linux-only node-infra check/CI job for native/node-runtime: go vet ./..., go test ./..., go build ./cmd/superfast-node-infra, and the isolated process recovery script. Linux CI supplies actual compiler/race support; do not turn Windows delivery back on."
+    },
+    {
+      "paths": [
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/source-snapshot.json",
+        "docs/progress/NEXT_TASK.md",
+        "docs/progress/MILESTONES.md"
+      ],
+      "request": "Record this limited startup/recovery candidate and actual Linux evidence, then perform coordinator-owned handoff sync/check. Keep M0.04/full freeze and stage dependencies unresolved."
+    }
+  ],
+  "updatedAt": "2026-10-15T11:59:21.316Z",
+  "sourceManifest": "docs/progress/collaboration/node-infra/source-manifest.json",
+  "delivery": "docs/progress/collaboration/node-infra/handoff.md",
+  "result": {
+    "boot": {
+      "topLevel": 9,
+      "includingSubtests": 29,
+      "failed": 0
+    },
+    "host": {
+      "topLevel": 3,
+      "includingSubtests": 8,
+      "failed": 0
+    },
+    "actualCLIProcesses": 4,
+    "productionEntryChanged": false,
+    "readiness503": true
+  },
+  "protectedSources": "docs/progress/collaboration/node-infra/protected-source-check-final.json",
+  "closingHandoff": "generated NEXT_TASK view stale; coordinator sync required; no global writes",
+  "platformRuntimePaths": {
+    "linuxRetained": "/tmp/superfast-node-infra-20261015-EA9VHx",
+    "goTestTemporaryDirectories": "Linux testing.T.TempDir-owned temporary paths; removed by completed tests",
+    "backgroundProcesses": "none"
+  }
+}

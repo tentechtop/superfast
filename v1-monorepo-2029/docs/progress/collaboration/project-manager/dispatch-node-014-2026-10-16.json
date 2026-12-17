@@ -1,0 +1,12 @@
+{
+  "id": "MANAGER-NODE-014",
+  "preparedAt": "2026-10-16T02:34:07Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a14285-9577-7892-b1e1-85f012050ec1",
+  "dependency": "F001 fix is assigned to wallet006; independent old005 C timer failure probes can proceed now",
+  "prompt": "MANAGER-NODE-014：013已交付，管理者已读F001原controller/probe/Boundary/ASM转换与原stdout，37锁定源/42旧产物/13probe源/40delivery hash匹配。F001已用 MANAGER-WALLET-FIX-011 交当前钱包006优先修，保留005 needs_changes；不用你改钱包或回信，也不重复原A/B反例。修复精确版本届时由管理者另行给出，未取得修复证据前F001保持open。\n\n等待修复版本期间，做013明确仍not_run、与秘密长期驻留直接相关的 **005 C timer失败定向事实**，补实际实现验证缺口。对象只用已锁定005 custody_host.c/h（你的013 locked-source）及closure281c957d7562403004621cc9187a254325c2a7a412318fd24dad07245a0b6b7a；未来006不在本批范围。node61继续冻结，不碰任何生产源。\n\n写边界只 docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/、你的status.json/handoff.md、.build/collaboration/node-infra/与本批新WSL临时目录。复用既有NDK/固定005生产archive及public fixture库/WSL；不安装下载新工具、不运行产品/设备/真实秘密。链接wrapping或你自有测试seam只能在新public consumer，正常生产archive保持原hash；不修改原tests或复制一套C custody/recovery实现。已有lib依赖/ABI/源码二进制/链接命令精确关联，Bionic/WSL不算Android AppUID。\n\n风险验收只补少量此前没跑的原生失败路径，建议三种合同事实：\n1) 实际pthread_create或condition初始化的确定失败使draft准备拒绝、返回输出清零/本次handle无效，不能偷偷降级为无到期清理的secret draft；每种once-init场景隔离新进程。\n2) 已有 idle secret draft、无需后续secret调用时，condition等待返回非ETIMEDOUT错误，使idle材料按原可控clear路径销毁，后续draft拒绝；清零观测是可控buffer证据，不证明OS/物理擦除。\n3) worker处于你可控公开seal等待时发生同类timer failure，只原子撤销、不提前释放其owned缓冲；worker返回后拒绝并清理/不发布。若已开始真实store IO则事实保留，不造假“不写”。\n先读实际代码/旧23组覆盖，判断哪些能用现有archive/包装安全做到；不为凑数添加镜像测试/重复已有普通取消/到期/race/recovery/AEAD/store组。仅在稳定live/disjoint合法缓冲下检验；不要人为造成C未定义行为。wrapped系统边界是注入，不称物理故障或真实手机故障。测试期材料只公开固定或不落日志的瞬时材料，不能记录恢复entropy/mnemonic/seed等。\n\n如确有可复现新缺陷，准确区分合同保证、推理与动态事实，给版本/行号/原raw/最小修复建议，管理者交wallet修；未发现问题只说明新增有限失败路径通过。固定少量新事实即可停止，不扩展全syscall/全部调度穷举或重跑原套件。对不可实际触发的明确not_run，禁止以同版旧通过顶替。\n\n交付该目录handoff/report/closure或source-manifest/注入消费者与原命令raw，node61/旧35保护差异维持，末尾保留无后台进程的公开现场。timer失败验证不关闭F001，也不覆盖006/professional/side-channel/Android或资金验收。006修后F001仍需独立复核。",
+  "confirmedAt": "2026-10-16T02:35:25Z",
+  "activeTurnId": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:26"
+}

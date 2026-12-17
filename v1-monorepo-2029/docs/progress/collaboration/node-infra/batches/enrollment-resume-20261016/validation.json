@@ -1,0 +1,85 @@
+{
+  "batch": "NODE-INFRA-ENROLLMENT-RESUME-20261016",
+  "stage": "ready_for_review",
+  "at": "2026-10-16T01:01:03.510Z",
+  "run": {
+    "id": "2026-10-16T00-59-09-227Z",
+    "log": "docs/progress/collaboration/node-infra/batches/enrollment-resume-20261016/runs/2026-10-16T00-59-09-227Z",
+    "linux": "/tmp/superfast-enrollment-resume-20261016-vbh0Kf",
+    "build": ".build/collaboration/node-infra/enrollment-resume-20261016/2026-10-16T00-59-09-227Z"
+  },
+  "commandsPassed": 15,
+  "counts": {
+    "boot": {
+      "topLevel": 7,
+      "includingSubtests": 50,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 8,
+      "includingSubtests": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 7,
+    "refusals": 44,
+    "actualSIGKILLs": 27,
+    "faultCases": 27,
+    "normalR03": true,
+    "enrollmentCases": 27,
+    "earlyWindowsStrictlyRefused": true,
+    "bootstrapOmissionCheck": {
+      "at": "2026-10-16T01:00:10.752Z",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "/tmp/superfast-enrollment-resume-20261016-vbh0Kf/superfast-node-infra",
+        "-data-dir",
+        "/tmp/superfast-enrollment-resume-20261016-vbh0Kf/enrollment_intent_synced",
+        "-listen",
+        "127.0.0.1:0",
+        "-network-id",
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "-chain-id-le",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "-genesis-hash",
+        "3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "actualExitCode": 1,
+      "expectation": "nonzero refusal, no startup ACK, pending enrollment requires bootstrap",
+      "result": "passed",
+      "executedSourceManifest": "docs/progress/collaboration/node-infra/batches/enrollment-resume-20261016/runs/2026-10-16T00-59-09-227Z/execution-source-manifest.json",
+      "scriptRawSha256": "c288b54e96b6654160f4a8370f7e6c8ed84859e72fc80e08139e7a1145817bf2"
+    },
+    "firstPointUncleanStillRefused": true,
+    "physicalDeviceEIOTested": false
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss / disk-full / physical device EIO / all syscalls",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "marker cannot be saved / observed error then killed before marker / unsafe root cannot be marked",
+    "early enrollment intent/directory/header without complete image is refused; internal IO and initialization coverage remain bounded",
+    "malicious deletion / same-inode consistent rollback / all-local rollback or clone / external freshness",
+    "initialization/enrollment/migration gaps / complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "MANAGER-WALLET-FIX-015",
+  "preparedAt": "2026-10-16T03:43:24Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "prompt": "MANAGER-WALLET-FIX-015：017对原007公开观察模块的只读审阅已完成。管理者已读review.md/result、实际observation_jni.c、原C/Java公共接口，核58源（9新+49历史快照）、98旧产物/raw、node62、12metadata和13delivery全hash匹配；manifest caafe1181c2ad1eb76fae7cd7c06b6539c61c87da3980a6fa65db1a55b544720。原007 closure e62868129e81364f9cb08baadc48e36049a0f472040f0f50b931c4ca710e35c1 保留。没有新的权限缺陷或运行复现；只有017-Q1/P3源码失败路径问题。\n\n请在当前013/014收尾后继续一个明确小修正：仅 native/wallet-custody/observation/observation_jni.c 的 keys()。原sha60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a，8行GetObjectClass之后到10行才查!type，而9行先NewByteArray/SetByteArrayRegion。类查找或pending exception应立即进入既有cleanup出口，之后数组分配/填充、method lookup/调用也先核失败再继续JNI；保留异常/真实失败，不能清除后包装CO_OK或新权限。报告位置 docs/progress/collaboration/node-infra/reviews/custody-observation-source-quality-20261016/review.md。\n保留该源前像，交付单独新patch/evidence小目录和hash。复用原007构建/链接依赖，只做受影响JNI的常规静态/编译核对，不重跑23/279/8kill或原015、无新增运行程序/绑定/设备/环境重试。原007通过不回填为新JNI运行通过。除本源与该小修订证据/候选、你拥有的全局登记外不顺带改C责任状态机、Java字段、认证或产品入口。\n\n另记录017接口限制供以后接线：Java232外框严格，内177仅opaque clone，不能当独立decoder/认证；local try-lock BUSY与current/CAS BUSY停票副作用不同；观察会同步既有guard而非绝对零写；co_report取消后可保留DURABLE记录+ACK_REVOKED公开事实，不能只看outcome显示完成；destroy须worker全部join，未来入口自己落实。017没有执行验证/新测试/专业或Android验收，F001仍open。修正独立记录即可，避免仅刷新摘要掩盖漂移。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T03:44:47Z",
+  "activeTurnId": "01a142cf-a454-7102-b434-ac6ddb2d7a0c",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:38"
+}
+

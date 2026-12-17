@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T06:06:46.588Z",
+  "completedAt": "2026-10-16T06:12:26Z",
+  "decision": "DONT_NOTIFY",
+  "orientationRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "latestDirectHumanSteering": "docs/progress/collaboration/project-manager/user-steering-wallet-agent-2026-10-16.json",
+  "handoffCheck": {
+    "checkedAt": "2026-10-16T06:07:01Z",
+    "status": "failed_authorized_node_and_wallet_WIP_source_drift",
+    "exitCode": 1,
+    "changedPaths": [
+      "native/node-runtime/internal/recovery/parent_lifetime_linux_test.go",
+      "native/node-runtime/internal/recovery/recovery.go",
+      "packages/wallet-ui/src/AgentWalletActionCards.tsx",
+      "packages/wallet-ui/src/AgentWalletApp.tsx",
+      "packages/wallet-ui/src/AgentWorkPanel.tsx",
+      "packages/wallet-ui/src/AiChatPanel.tsx",
+      "packages/wallet-ui/src/agentWalletActions.ts",
+      "packages/wallet-ui/src/agentWork.ts",
+      "packages/wallet-ui/src/index.ts",
+      "tests/agent-wallet-actions-integration.test.cjs",
+      "tests/agent-wallet-actions.test.cjs"
+    ],
+    "note": "Node026 delivered but peer review pending; wallet014 remains active. No manager global digest sync.",
+    "businessStatusPromoted": false
+  },
+  "dirtyPaths": 459,
+  "workers": [
+    {
+      "turnId": "01a14347-7f54-70c1-8264-709e3507d22b",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:60",
+      "state": "active",
+      "dispatchId": "MANAGER-WALLET-014"
+    },
+    {
+      "turnId": "01a1433e-6f30-79b3-b5c6-121dfc143de2",
+      "review": "docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-2026-10-16.json",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:59",
+      "state": "idle_completed",
+      "dispatchId": "MANAGER-NODE-026"
+    }
+  ],
+  "newDispatches": [],
+  "noDuplicateContinues": true,
+  "managerBusinessSuitesRerun": false,
+  "managerDeviceCalls": 0,
+  "globalSyncPerformed": false,
+  "managerWroteOnly": "docs/progress/collaboration/project-manager/",
+  "F001Closed": false,
+  "N026Closed": false,
+  "actualWalletExecutionComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "fundsEnabled": false,
+  "userActionRequired": false,
+  "nextAction": "Wallet014 remains active implementing actual wallet-domain Agent actions and persistence outcome handling. Node026 fixed delivery identities checked; keep node idle until wallet014 has a fixed delivery, then arrange independent source review and wallet-owned root selector/global registration. Do not interrupt active014 or sync unreviewed sources. Real node/native authentication/finality/funds/full-freeze gates remain unaccepted."
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T01:52:32Z",
+  "batch": "NODE-INFRA-DEVELOPMENT-IDENTITY-CONSUMER-20261016",
+  "sourceManifest": "docs/progress/collaboration/node-infra/batches/development-identity-consumer-20261016/source-manifest.json",
+  "manifestRawSha256": "a3fc0d5ea9f9588231473bea398106e99e59b3b3287d76560e5598cc1fd671cc",
+  "hashChecked": {
+    "runtime": 61,
+    "delivery": 7,
+    "binaries": 2,
+    "mismatch": 0
+  },
+  "sourceReview": {
+    "changedProduction": "native/node-runtime/internal/recovery/enrollment.go",
+    "newProductionSha256": "6e06f26dd34987b44c554b9a35ed35c5196f006f6573e2845fe13ba13ed746d4",
+    "before": "1f77968f00dfadd5ff64e7b7f7cc9f04b935dc38ea2c4429bb501256dd392218",
+    "change": "Local SHA/domain/suite encoding removed; same error classification and copied EnrollmentBinding, no enrollment/HALT/fault/ACK edit.",
+    "newTest": "native/node-runtime/internal/recovery/development_identity_consumer_linux_test.go",
+    "testSha256": "6316140aa8a99771b068578a69c67b481069fcee11dbac7e4b9082d0acad7d41",
+    "behavior": "Consumer IDs checked against actual signed journal StateView; canonical reorder/no input mutation; invalid namespace/duplicate accounts reject without enrollment files/point/boot progress/HALT."
+  },
+  "sharedDependency": {
+    "before": "e23aa07363a50eb68ed23de4055cb71e68d8b42e65be236ca1fa0be1769901b1",
+    "after": "9c82e098bc11d3adb56fa49e43c0782ffe3e83f0ed62b6f5a2710668294dedd1",
+    "artifact": "0.2.0",
+    "candidate": "0.62.1",
+    "protectedUnchanged": 34,
+    "authorizedDelta": 1,
+    "oldProtectedManifestRefreshed": false
+  },
+  "verification": {
+    "topLevel": 4,
+    "includingSubtests": 10,
+    "commands": 10,
+    "allExitZero": true,
+    "newTests": 2,
+    "affectedExistingTests": 2,
+    "raw": "docs/progress/collaboration/node-infra/batches/development-identity-consumer-20261016/runs/2026-10-16T01-45-33-931Z/linux-identity-consumer.stdout.raw",
+    "execution": "Linux amd64/CGO0 WSL; gofmt/vet and CLI/consumer builds; no old full/crash suites rerun",
+    "race": "not_run"
+  },
+  "decision": "Limited consumer implementation/source/evidence review complete; forward exact association to wallet sole global writer. No reproducible issue identified.",
+  "notAccepted": [
+    "professional approval",
+    "remote CI execution",
+    "race",
+    "Android/iOS runtime",
+    "full protocol freeze",
+    "trusted chain/funds",
+    "milestone completion"
+  ],
+  "managerBusinessTestsRerun": false,
+  "globalStateObservation": {
+    "handoffCheck": "generated MILESTONES view stale while wallet005 current.json is active WIP; no manager sync",
+    "readOnlyStatus": "wallet005 native async creation/publication implementation active",
+    "gitDirtyPaths": 421
+  }
+}

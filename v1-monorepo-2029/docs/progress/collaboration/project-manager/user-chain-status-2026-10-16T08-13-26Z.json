@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-16T08:13:26Z",
+  "humanQuestion": "现在链是什么个情况",
+  "scope": "Read-only current source/progress and compact worker observation",
+  "current": {
+    "phase": "M0.04 in_progress",
+    "p2p": "M1.03 planned",
+    "consensus": "M2.01 planned",
+    "sync": "M2.02 planned",
+    "actualChainInitialized": false
+  },
+  "sourceEvidence": [
+    {
+      "path": "superfas-node/internal/runtime/service.go",
+      "line": 40,
+      "observation": "Chain:nil and empty capabilities"
+    },
+    {
+      "path": "superfas-node/internal/api/server.go",
+      "line": 56,
+      "observation": "ready returns HTTP503 chain_not_initialized"
+    }
+  ],
+  "wallet021": {
+    "state": "active",
+    "turnId": "01a143be-5ad6-7f52-b82e-3a0db10e05d3",
+    "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:80",
+    "authorReported": "Both030 paths reproduced once on old fixed source; Is panic and pending conflict allowing old candidate recheck; now fixing",
+    "managerRuntimeReproduced": false,
+    "closurePresent": false
+  },
+  "node030": {
+    "state": "idle",
+    "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:72",
+    "next": "Independent fixed-final review after021"
+  },
+  "actualConsensusAvailable": false,
+  "actualSyncAvailable": false,
+  "actualForkRepairAvailable": false,
+  "fullBlockValidationAvailable": false,
+  "realFundsAvailable": false,
+  "newDispatch": false
+}

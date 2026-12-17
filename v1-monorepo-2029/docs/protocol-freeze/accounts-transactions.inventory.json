@@ -1,0 +1,673 @@
+{
+  "format": "superfast.protocol.ledger-rule-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F3",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/accounts-transactions-v1.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/development-plan.md",
+    "docs/execution-baseline.md"
+  ],
+  "states": [
+    {
+      "id": "F3-S-NONEXISTENT",
+      "meaning": "No ordinary active account or close tombstone; ordinary native balance is zero; independent owned rights are queried separately."
+    },
+    {
+      "id": "F3-S-ACTIVE",
+      "meaning": "Ordinary native balance is at least the positive M applicable at the observation height, including equality."
+    },
+    {
+      "id": "F3-S-CLOSED",
+      "meaning": "Ordinary active state safely released with zero ordinary native balance; persistent replay metadata and all independent rights remain."
+    },
+    {
+      "id": "F3-S-INSUFFICIENT",
+      "meaning": "Existing positive ordinary balance became lower than M because of a rule upgrade; query, receive, top-up and safe authorized close remain available."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F3-T-CREATE",
+      "from": ["F3-S-NONEXISTENT", "F3-S-CLOSED"],
+      "to": ["F3-S-ACTIVE"],
+      "requirements": [
+        "Final ordinary recipient balance reaches current M.",
+        "Recipient account category and arithmetic are valid at inclusion height."
+      ],
+      "effects": [
+        "Create or restore ordinary active state.",
+        "Existing close replay metadata never resets; device wallet creation is not this transition."
+      ],
+      "failures": [
+        "Dust that would create an ordinary insufficient account is rejected atomically.",
+        "No partial account creation or confiscation."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F3-T-RECEIVE",
+      "from": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "requirements": [
+        "Authorized valid transfer or protocol-owned credit.",
+        "Use final post-fee balance and current M; check amount overflow."
+      ],
+      "effects": [
+        "Add value only once to the authoritative ordinary balance.",
+        "Insufficient balance can remain insufficient after partial top-up, or become active when reaching M."
+      ],
+      "failures": [
+        "Unknown recipient category, arithmetic overflow or invalid transfer rejects without partial credit."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F3-T-DEBIT",
+      "from": ["F3-S-ACTIVE"],
+      "to": ["F3-S-ACTIVE", "F3-S-CLOSED"],
+      "requirements": [
+        "Complete per-transaction authorization and valid nonce, network, rules, validity interval and budget.",
+        "A failure-capable ordinary operation must preserve M even under fee-only worst-case failure settlement.",
+        "Final positive ordinary balance reaches M; zero requires the frozen safe close path."
+      ],
+      "effects": [
+        "Consume nonce once on valid inclusion.",
+        "Commit actual fee, prescribed business state and receipt together.",
+        "Do not spend stake, deposit, margin or other independently locked funds as ordinary balance."
+      ],
+      "failures": [
+        "Invalid validation consumes no nonce or fee.",
+        "Enumerated business failure rolls back business changes and retains only prescribed nonce, fee and failure receipt.",
+        "No automatic residual sweep to a public pool."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F3-T-M-INCREASE",
+      "from": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "requirements": [
+        "Governance-selected M is valid and has reached the unique protocol activation height."
+      ],
+      "effects": [
+        "Reclassify existing ordinary balances using new M.",
+        "Preserve all funds, replay metadata, query/receive/close rights and independently owned positions."
+      ],
+      "failures": [
+        "A local override cannot change classification.",
+        "A threshold upgrade never deletes or confiscates accounts."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F3-T-M-DECREASE",
+      "from": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "requirements": ["New positive M has reached its protocol activation height."],
+      "effects": [
+        "A previously insufficient balance reaching new M becomes active.",
+        "No fictitious independent storage deposit is refunded."
+      ],
+      "failures": ["Unactivated proposal or node-local M cannot change state."],
+      "authority": "candidate"
+    },
+    {
+      "id": "F3-T-CLOSE",
+      "from": ["F3-S-ACTIVE", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-CLOSED"],
+      "requirements": [
+        "User signs exact target recipient and complete transaction.",
+        "Fixed bounded system close cost is known and affordable within maxFee.",
+        "Recipient is distinct, has a supported account category, and its final balance is valid.",
+        "Full deterministic prevalidation and atomic ledger commit; no user-code callback or automatic claim/unlock."
+      ],
+      "effects": [
+        "Deduct actual close fee, transfer all remaining releasable ordinary native funds to the designated recipient, and leave source ordinary balance zero.",
+        "Advance persistent nextNonce and generation once and retain the close tombstone.",
+        "Preserve tokens, stake, governance locks, vesting, rewards, contract state and historical liability separately."
+      ],
+      "failures": [
+        "Unaffordable fee, target dust, self-recipient, unsupported category or overflow rejects with zero fee and zero nonce change.",
+        "An upgraded-insufficient account is not barred merely by b < M; it still needs affordable close cost.",
+        "Disk or uncertain completion never fabricates a completed chain fee or receipt."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F3-T-RIGHTS-CREDIT",
+      "from": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "requirements": [
+        "The fixed protocol schedule makes the full refund, exit release or reward the owner's right.",
+        "Do not require an active ordinary account to preserve or refund ownership.",
+        "F4/F5 must fix the owner-preserving refund carrier and any authorized subsequent ordinary-balance credit."
+      ],
+      "effects": [
+        "Keep all owned value and rights in the unique state commitment.",
+        "Close or M upgrade never redirects owned refunds to a public pool and never blocks normal proposal completion."
+      ],
+      "failures": [
+        "Insufficient M, closed wallet, invalid ordinary credit or arithmetic limits never confiscate or silently erase the full owned refund.",
+        "No fee may be taken from an unrelated person or pool without protocol authorization."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F3-T-REFUND-CREDIT",
+      "from": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "requirements": [
+        "A governance proposal has normally finished and full deposit refund is due at the fixed settlement height.",
+        "Use the same owner, with no new third-party spending authority."
+      ],
+      "effects": [
+        "Move the entire proposal deposit once to the owner's nonlocked RefundCredit ledger; normal full refund completes at this height.",
+        "Include owned credit in total supply and rights queries, never simultaneously in ordinary wallet balance or locked deposit.",
+        "Closed/nonexistent/insufficient ordinary account never delays proposal completion or refund ownership.",
+        "The same deterministic system settlement may automatically move credit into the same owner's ordinary wallet if category, M, overflow and all F3 receive conditions are safe, with no extra refund fee, no funds nonce and no new debit authorization.",
+        "If automatic credit is unsafe, preserve the complete nonlocked owned credit; later voluntary claim or designated transfer requires the frozen claim transaction, nonce, target-M checks and per-transaction authorization, with claim fee rules still unresolved."
+      ],
+      "failures": [
+        "An invalid claim preserves the complete owned credit.",
+        "Do not treat pending exit principal or unearned rewards as already returned credit.",
+        "No public-pool confiscation or unauthorized fee debit."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F3-T-INVALID-REJECT",
+      "from": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "to": ["F3-S-NONEXISTENT", "F3-S-ACTIVE", "F3-S-CLOSED", "F3-S-INSUFFICIENT"],
+      "requirements": [
+        "A format, signature, network, nonce, expiry, rules, balance or resource condition is invalid."
+      ],
+      "effects": [
+        "No authoritative business state, nonce or fee change.",
+        "Return local rejection reason without inventing a chain failure receipt."
+      ],
+      "failures": ["Invalid transactions must not be inserted as fee-charged business failures."],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F3-T-BUSINESS-FAILURE",
+      "from": ["F3-S-ACTIVE"],
+      "to": ["F3-S-ACTIVE"],
+      "requirements": [
+        "Transaction is valid at inclusion state and height.",
+        "Execution produces a specifically frozen revert, OOG or other supported business failure.",
+        "Worst-case fee-only settlement and actual refund satisfy the ordinary balance constraint."
+      ],
+      "effects": [
+        "Rollback all prescribed business changes and user logs.",
+        "Persist only one nonce consumption, actual prescribed fee, fee events and a failure receipt in one authoritative commit."
+      ],
+      "failures": [
+        "Unknown execution or protocol implementation error cannot be improvised as a valid charged failure.",
+        "No positive sub-M balance, wraparound, double charge or automatic close."
+      ],
+      "authority": "candidate"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F3-P-M",
+      "type": "positive native minimal-unit integer; final amount width unresolved",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "M > 0.",
+        "Protocol-governed and height-versioned; no node override.",
+        "No separate fixed storage deposit and no USD conversion."
+      ]
+    },
+    {
+      "id": "F3-P-AMOUNT-WIDTH",
+      "type": "bounded unsigned ledger and wider intermediate integer widths",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No floating-point consensus arithmetic.",
+        "Overflow rejection and final rounding explicitly fixed.",
+        "Test uint256 carriers do not select final coin amount rules."
+      ]
+    },
+    {
+      "id": "F3-P-NONCE-WIDTH",
+      "type": "bounded unsigned replay integer",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Never wraps or resets after close/reactivation.",
+        "Exhausted sequence rejects new writes at a safe boundary."
+      ]
+    },
+    {
+      "id": "F3-P-GENERATION-WIDTH",
+      "type": "bounded unsigned lifecycle integer",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "candidate",
+      "constraints": [
+        "Final width and EVM relationship unresolved.",
+        "Candidate lifecycle value starts at 0 and successful close increments once; this does not select an integer width.",
+        "Generation never resets nextNonce and must not wrap.",
+        "Native signature binds the generation; raw EVM envelope adaptation remains a blocker."
+      ]
+    },
+    {
+      "id": "F3-P-MAX-TX-BYTES",
+      "type": "positive byte count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "No greater than block byte budget.",
+        "Canonical payload limits and worst-case validation are bounded."
+      ]
+    },
+    {
+      "id": "F3-P-MAX-BLOCK-BYTES",
+      "type": "positive byte count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Distinct from P2P frame resource limits.",
+        "Historical protocol validation uses the corresponding height limit."
+      ]
+    },
+    {
+      "id": "F3-P-MAX-TX-UNITS",
+      "type": "positive Gas or frozen unified work-unit count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Includes typed operation, state-access and intrinsic work.",
+        "No greater than applicable block budget."
+      ]
+    },
+    {
+      "id": "F3-P-MAX-BLOCK-UNITS",
+      "type": "positive Gas or frozen unified work-unit count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Includes system settlement and mixed Core/EVM work.",
+        "Budget is not proof of one-second block performance."
+      ]
+    },
+    {
+      "id": "F3-P-MAX-VALID-SPAN",
+      "type": "positive block-height span",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Candidate inclusion interval is inclusive at both ends.",
+        "Check from <= until and subtraction without overflow.",
+        "Cannot use local wall clock as chain expiry."
+      ]
+    },
+    {
+      "id": "F3-P-FEE-SCHEDULE",
+      "type": "height-versioned fee prices and deterministic work-unit rules",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Native coin only, nonnegative bounded actual fee <= signed maxFee.",
+        "F4 fixes economic allocation; F6 fixes Gas/units and refund/failure rules.",
+        "Unused per-transaction reserve is returned, not minted or permanently locked."
+      ]
+    },
+    {
+      "id": "F3-P-CLOSE-UNITS",
+      "type": "bounded deterministic system close work count",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "candidate",
+      "constraints": [
+        "Includes recipient creation, replay metadata and complete commit.",
+        "Prevalidate fixed cost and all resulting balances before commit.",
+        "Does not borrow a fee from owner rights, other accounts or pools automatically."
+      ]
+    },
+    {
+      "id": "F3-P-RPC-PAGE",
+      "type": "bounded query page items and bytes",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "candidate",
+      "constraints": [
+        "Cursor, cancellation, unavailable ranges and errors explicit.",
+        "Local API budget never changes chain validity."
+      ]
+    },
+    {
+      "id": "F3-P-SIMULATION-LIMIT",
+      "type": "bounded steps, bytes and observation revision",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "candidate",
+      "constraints": [
+        "Read-only simulation consumes no chain nonce or funds.",
+        "Observation, rules and exact bytes are returned; no execution guarantee."
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F3-I-LEDGER",
+      "rule": "One authoritative commitment and unique ownership of every unit across ordinary, stake, deposit, vesting, reward, Core available, order and margin ledgers.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Spend stake or deposit as ordinary wallet liquidity.",
+        "Duplicate mapped native units in both Core and EVM.",
+        "Close destroys an owned non-wallet ledger."
+      ]
+    },
+    {
+      "id": "F3-I-CLASSIFY",
+      "rule": "Classify ordinary accounts at one height from category, metadata, balance and that height's M; distinguish nonexistent and closed.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Treat wallet import as on-chain activation.",
+        "Use node wall clock or local M.",
+        "Delete an upgraded-insufficient existing account."
+      ]
+    },
+    {
+      "id": "F3-I-M",
+      "rule": "Ordinary new-account and debit final positive balances reach M; M stays inside the native balance with no separate storage deposit.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Create a new dust account.",
+        "Charge a fee leaving positive sub-M balance.",
+        "Use USD price or stake to satisfy M."
+      ]
+    },
+    {
+      "id": "F3-I-REPLAY",
+      "rule": "Close/reactivation preserves nonce or equivalent replay history and liability under the same address control.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Reset nonce to zero on reactivation.",
+        "Erase replay history in a snapshot or prune.",
+        "Close escapes historical slashing liability."
+      ]
+    },
+    {
+      "id": "F3-I-NONCE",
+      "rule": "Valid success or enumerated business failure consumes a sequence exactly once; invalid rejection, simulation, local ACK and pool reservation never consume it.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Nonce consumed by malformed input.",
+        "Duplicate bytes cause a second fee.",
+        "Counter wraps to zero.",
+        "Native generation pretended to be signed in a raw EVM transaction."
+      ]
+    },
+    {
+      "id": "F3-I-FEE-FAILURE",
+      "rule": "Failure-capable ordinary operations must preserve M under maximum fee-only settlement; business failure changes only frozen fee/nonce/receipt facts.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Revert plus fee produces dust then confiscation.",
+        "Unknown engine error improvised as a charged failure.",
+        "Unused fee reserve counted as minted funds."
+      ]
+    },
+    {
+      "id": "F3-I-CLOSE-OWNER",
+      "rule": "Authorized close transfers all safely releasable ordinary native funds after affordable fees to the signed recipient and retains independent rights.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Automatic pool sweep.",
+        "Unstaked or governance-locked funds released by close.",
+        "Management login authorizes close.",
+        "Fee taken from another account without its authority."
+      ]
+    },
+    {
+      "id": "F3-I-SIGNED-CONTENT",
+      "rule": "Every balance, permission, fee, target, expiry, network, nonce, generation and execution-layer relevant field is covered by final canonical signing bytes.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Mutable unsigned maxFee or close recipient.",
+        "JSON or UI summary used as a substitute for wire bytes.",
+        "Wrong network triple accepted because URL is unchanged."
+      ]
+    },
+    {
+      "id": "F3-I-CONFIRMATION",
+      "rule": "Each new write transaction requires its own device confirmation bound to exact bytes and current displayed preparation; changed fields or invalidated lifecycle require new confirmation.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Agent text or management session signs funds.",
+        "Restored chat task silently signs.",
+        "Increase fee, leverage or allowance under an old permit."
+      ]
+    },
+    {
+      "id": "F3-I-FINALITY",
+      "rule": "Execution result and finality are separate; only the complete trusted HotStuff-2 commit justifies finalized success or failure.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Broadcast ACK or one prepare QC reported as final success.",
+        "Timeout reported as definitely not executed.",
+        "Two matching RPC responses reported as cryptographic proof."
+      ]
+    },
+    {
+      "id": "F3-I-ATOMIC",
+      "rule": "Frozen operation business state, nonce, fee, receipt, events and total state root commit and recover as one authoritative result; listed cross-layer scope only.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Separate database WriteBatch calls called cross-ledger atomic.",
+        "Fee persisted but close transfer lost.",
+        "Any cross-layer API automatically assumed atomic."
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F3-A-LIFECYCLE",
+      "requiredEvidence": [
+        "Four-state account vectors including M-1/M/M+1, threshold increase/decrease, partial top-up, close/reactivation and retained rights.",
+        "Actual node, shared wallet and admin query behavior with source and platform binding."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-CONSERVATION",
+      "requiredEvidence": [
+        "Independent full ledger conservation and bounded integer/rounding vectors.",
+        "Actual fee/refund/close and inter-ledger authoritative state commitment."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-REPLAY",
+      "requiredEvidence": [
+        "Invalid versus valid failure nonce vectors, duplicate/conflict, exhaustion, old lifecycle signatures and permanent tombstone recovery.",
+        "Real snapshot/pruning/restart and Core/EVM sequence integration."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-CLOSE",
+      "requiredEvidence": [
+        "Exact recipient authorization, M boundary, self/unsupported destination, affordable fee and upgraded-insufficient close vectors.",
+        "Atomic authoritative close at every commit failure boundary; unrelated locks and liability retained."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-FEE-FAILURE",
+      "requiredEvidence": [
+        "Reject/no-fee, success/failure fee, reserve release, revert/OOG, refunds and post-fee M boundaries.",
+        "Unknown executor error and overflow classification tied to fixed F4/F6 fee rules."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-TRANSACTION-BYTES",
+      "requiredEvidence": [
+        "Independent canonical legal/illegal bytes and funds-signature recovery vectors.",
+        "Every signed field mutation, wrong triple/rules/interval/nonce/resource and unknown type tested on actual path."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-RESOURCES",
+      "requiredEvidence": [
+        "Frozen tx/block bytes/Gas/work, state growth and system settlement limits with malicious input bounds.",
+        "Actual mixed execution and supported mobile resource/performance observations."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-RPC-WALLET",
+      "requiredEvidence": [
+        "Real schema-bound account/preparation/simulation/device-sign/broadcast/query/final result loop.",
+        "Malicious RPC, unknown result/retry, changes/reconfirmation, background/restart and shared wallet integration on native platforms."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-CROSS-LAYER",
+      "requiredEvidence": [
+        "Fixed EVM executor/fork official vectors and actual tool compatibility differences.",
+        "Core/EVM sequence/asset mapping, enumerated atomic or async operations, rollback and crash recovery."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-UPGRADE",
+      "requiredEvidence": [
+        "H old/H+1 new threshold/fees/types, unique same-height ordering, old-rule replay and unavailable new-rule stop.",
+        "Stale simulations and exact expectedRulesHash rejection preserve all rights."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F3-A-PROFESSIONAL",
+      "requiredEvidence": [
+        "Named consensus/funds/key reviews on the complete fixed F1-F8 candidate.",
+        "Findings and close records; no AI engineering review substituted as approval."
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F3-O-ACCOUNT-IDENTITY",
+      "blocking": true,
+      "detail": "Existing developer candidate EVM 20-byte/secp256k1 remains unfrozen; native identity, derivation, canonical/recoverable signature and network-triple envelope plus funds/management separation are incomplete.",
+      "closeWhen": "Fixed F2/F3/F8 account/signature mapping, independent vectors and applicable reviews."
+    },
+    {
+      "id": "F3-O-INTEGER-LAYOUT",
+      "blocking": true,
+      "detail": "Final amount/nonce/generation widths, intermediate arithmetic, metadata/tombstone/transaction layout, txID and hash domains are incomplete.",
+      "closeWhen": "Fixed canonical types/bytes and independent arithmetic/replay/invalid input vectors."
+    },
+    {
+      "id": "F3-O-EVM-SEQUENCE",
+      "blocking": true,
+      "detail": "Core/EVM sequence merge or isolation, generation with raw EVM signatures, old lifecycle signatures, Gas/M and full-drain rules are not frozen.",
+      "closeWhen": "Fixed EVM executor/fork/type compatibility matrix and sequence/lifecycle/replay vectors."
+    },
+    {
+      "id": "F3-O-FAILURE-FEES",
+      "blocking": true,
+      "detail": "Enumerated business failures, fee metering/allocation, refunds/OOG, worst-case fee M check and executor-error handling are not frozen or validated.",
+      "closeWhen": "F4/F6 fee/failure table, independent conservation/error vectors and actual execution verification."
+    },
+    {
+      "id": "F3-O-CLOSE-ATOMIC",
+      "blocking": true,
+      "detail": "Fixed system close work, recipient category/creation, complete prevalidation, atomic ledger commit/recovery and upgraded-insufficient fee path are candidate only.",
+      "closeWhen": "Fixed close schema and costs, independent state/failure vectors, actual atomic recovery and funds review."
+    },
+    {
+      "id": "F3-O-REFUND-CARRIER",
+      "blocking": true,
+      "detail": "Explicit draft RefundCredit completes the governance owner's full return at normal proposal settlement even when ordinary wallet is closed or insufficient; final ledger bytes/widths, claim tx/nonce/fee/target-M rules and F4/F5/F8 integration remain unfrozen.",
+      "closeWhen": "One shared F3/F4/F5/F8 owned refund/claim ledger rule with full-return timing, no duplicate accounting and authorized M-safe credit vectors; pending exit and unearned rewards remain distinct."
+    },
+    {
+      "id": "F3-O-PARAMETERS",
+      "blocking": true,
+      "detail": "Loadable genesis bounds, governance scope, historical activation and mixed-layer/system work limits are not frozen; mainnet actual genesis rights remain mandatory project inputs.",
+      "closeWhen": "Complete valid/invalid network parameter files and deterministic activation/resource vectors."
+    },
+    {
+      "id": "F3-O-RUNTIME-AND-REVIEW",
+      "blocking": true,
+      "detail": "No full account/fee independent model, real ledger/RPC/funds signer/native wallet integration or named professional approval is provided by this document batch.",
+      "closeWhen": "Complete applicable F1-F8 freeze and source-bound model, runtime, native, failure and professional evidence; subsequent milestone implementation remains separate."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Full trusted HotStuff-2 commit, not one threshold QC, establishes finality.",
+        "Deterministic inclusion order and full ledger result bind the block; no fake business block before freeze."
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Fix account identity, canonical full transaction/signature/hash/nonce/generation bytes and independent vectors.",
+        "Network triple and expected rules are covered; raw EVM adaptation cannot pretend unsigned fields are authenticated."
+      ]
+    },
+    {
+      "domain": "F4",
+      "requirements": [
+        "Unique separate stake/deposit/vesting/reward/fee ledgers and amounts; closed accounts retain ownership and historical responsibility.",
+        "Full owned refund carrier, fee allocation and parameter bounds agree with F3 and F5."
+      ]
+    },
+    {
+      "domain": "F5",
+      "requirements": [
+        "H old/H+1 new and unique proposal ordering determine M/fees at actual inclusion height.",
+        "Full refunds to the owner finish on schedule even when the ordinary wallet is closed or upgraded-insufficient."
+      ]
+    },
+    {
+      "domain": "F6",
+      "requirements": [
+        "Fix executor/fork/EVM type/nonce/Gas/refund/close differences and compatible RPC methods.",
+        "Define unified assets, Core/EVM execution order, exact atomic/async scopes and complete system/mixed work budgets."
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "Authoritative state/nonce/fee/receipt/root commits and replay tombstones recover together.",
+        "Trusted sync/proofs/history and ledger storage remain separate from bounded safety Intent/Halt logs."
+      ]
+    },
+    {
+      "domain": "F8",
+      "requirements": [
+        "Shared per-transaction raw-byte preparation, decoded display, current observation, secure device signing and native lifecycle evidence.",
+        "Agent, management session, memory and restored task metadata never confer funds-signing authority.",
+        "Unknown broadcast state is resolved by original hash; no blind new nonce or automatic signing."
+      ]
+    }
+  ]
+}

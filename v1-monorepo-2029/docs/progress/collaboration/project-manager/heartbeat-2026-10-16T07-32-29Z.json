@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T07:28:47.794Z",
+  "completedAt": "2026-10-16T07:32:29Z",
+  "decision": "DONT_NOTIFY",
+  "orientationRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "latestDirectHumanContext": "docs/progress/collaboration/project-manager/user-core-urgency-2026-10-16T07-23-50Z.json",
+  "newDispatches": [
+    "docs/progress/collaboration/project-manager/dispatch-wallet-020-2026-10-16.json"
+  ],
+  "workers": [
+    {
+      "state": "active",
+      "dispatchId": "MANAGER-WALLET-020",
+      "turnId": "01a1439f-815c-7143-a297-d9fb311d23f8",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:74"
+    },
+    {
+      "state": "active",
+      "dispatchId": "MANAGER-NODE-029",
+      "turnId": "01a14397-2068-7b21-b4c0-eb931a6990a7",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:67"
+    }
+  ],
+  "coreWorkStreams": [
+    {
+      "writeBoundary": "tests/protocol/consensus-core-candidate/",
+      "dispatch": "MANAGER-WALLET-020",
+      "realConsensusDelivered": false,
+      "role": "Go consensus state kernel candidate implementation"
+    },
+    {
+      "writeBoundary": "tests/models/consensus/composed-handoff-recovery/",
+      "dispatch": "MANAGER-NODE-029",
+      "realConsensusDelivered": false,
+      "role": "Offline Recovery/Handoff cross-height combination"
+    }
+  ],
+  "handoffCheck": {
+    "checkedAt": "2026-10-16T07:29:51Z",
+    "status": "failed_authorized_node029_WIP_source_drift",
+    "exitCode": 1,
+    "changedPaths": [
+      "tests/models/consensus/composed-handoff-recovery/configs.json",
+      "tests/models/consensus/composed-handoff-recovery/core.mjs",
+      "tests/models/consensus/composed-handoff-recovery/scenarios.mjs"
+    ],
+    "note": "Observed before020source work;no manager sync and baseline845/37c3068 retained",
+    "businessStatusPromoted": false
+  },
+  "gitStatusEntriesAtOrientation": 466,
+  "noDuplicateContinues": true,
+  "wallet019": "prepared_not_sent_deferred",
+  "managerBusinessSuitesRerun": false,
+  "managerDeviceCalls": 0,
+  "managerGlobalSyncPerformed": false,
+  "managerWroteOnly": "docs/progress/collaboration/project-manager/",
+  "F001Closed": false,
+  "actualWalletExecutionComplete": false,
+  "nodeConsensusSyncBlockPipelineComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "fundsEnabled": false,
+  "userActionRequired": false,
+  "nextAction": "Both existing workers now on consensus mainline prerequisites: wallet020 implements actual isolated Go safety-state kernel candidate in tests/protocol/consensus-core-candidate;node029 implements offline Recovery/Handoff composition in separate new model dir. Neither is running consensus;no real P2P/validator voting/block/finality yet. Keep019walletcustody unsent/deferred;do not sync either unreviewed WIP. After exact deliveries,independent review and actual engine/node integration are required;full freeze/professional/trusted-history/funds gates remain."
+}

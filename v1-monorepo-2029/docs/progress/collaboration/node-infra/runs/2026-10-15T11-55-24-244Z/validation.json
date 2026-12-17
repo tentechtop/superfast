@@ -1,0 +1,211 @@
+{
+  "runId": "2026-10-15T11-55-24-244Z",
+  "env": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly"
+  },
+  "results": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "host.go",
+        "host_linux_test.go",
+        "cmd/superfast-node-infra/main.go",
+        "internal/boot/path_linux.go",
+        "internal/boot/path_unsupported.go",
+        "internal/boot/record.go",
+        "internal/boot/session.go",
+        "internal/boot/session_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/format.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/format.stderr.raw"
+    },
+    {
+      "name": "linux-vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-vet.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-vet.stderr.raw"
+    },
+    {
+      "name": "verify-cached-dependencies",
+      "command": "go",
+      "args": [
+        "mod",
+        "verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/verify-cached-dependencies.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/verify-cached-dependencies.stderr.raw"
+    },
+    {
+      "name": "linux-build-boot-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\boot.test",
+        "./internal/boot"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-boot-tests.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-boot-tests.stderr.raw"
+    },
+    {
+      "name": "linux-build-host-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\host.test",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-host-tests.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-host-tests.stderr.raw"
+    },
+    {
+      "name": "linux-build-cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-cli.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-cli.stderr.raw"
+    },
+    {
+      "name": "linux-build-metadata",
+      "command": "go",
+      "args": [
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-infra\\superfast-node-infra"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-metadata.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-build-metadata.stderr.raw"
+    },
+    {
+      "name": "linux-workspace",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "mktemp",
+        "-d",
+        "/tmp/superfast-node-infra-20261015-XXXXXX"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-workspace.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-workspace.stderr.raw"
+    },
+    {
+      "name": "linux-stage",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cp '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/boot.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/host.test' '/mnt/f/workSpace2029/superfast/.build/collaboration/node-infra/superfast-node-infra' '/tmp/superfast-node-infra-20261015-EA9VHx/' && chmod 700 '/tmp/superfast-node-infra-20261015-EA9VHx/boot.test' '/tmp/superfast-node-infra-20261015-EA9VHx/host.test' '/tmp/superfast-node-infra-20261015-EA9VHx/superfast-node-infra'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-stage.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-stage.stderr.raw"
+    },
+    {
+      "name": "linux-environment",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "id && uname -srm && stat -f -c '%T' '/tmp/superfast-node-infra-20261015-EA9VHx'"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-environment.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-environment.stderr.raw"
+    },
+    {
+      "name": "linux-boot-consumer",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "sh",
+        "-c",
+        "cd '/mnt/f/workSpace2029/superfast/native/node-runtime/internal/boot' && '/tmp/superfast-node-infra-20261015-EA9VHx/boot.test' -test.v -test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-boot-consumer.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-boot-consumer.stderr.raw"
+    },
+    {
+      "name": "linux-host-consumer",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "/tmp/superfast-node-infra-20261015-EA9VHx/host.test",
+        "-test.v",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-host-consumer.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-host-consumer.stderr.raw"
+    },
+    {
+      "name": "linux-cli-process-recovery",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "python3",
+        "/mnt/f/workSpace2029/superfast/docs/progress/collaboration/node-infra/process_test.py",
+        "/tmp/superfast-node-infra-20261015-EA9VHx/superfast-node-infra",
+        "/tmp/superfast-node-infra-20261015-EA9VHx"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\native\\node-runtime",
+      "exitCode": 0,
+      "stdout": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-cli-process-recovery.stdout.raw",
+      "stderr": "docs/progress/collaboration/node-infra/runs/2026-10-15T11-55-24-244Z/linux-cli-process-recovery.stderr.raw"
+    }
+  ]
+}

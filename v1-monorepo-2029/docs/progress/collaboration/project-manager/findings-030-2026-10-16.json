@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T08:05:25Z",
+  "source": "030 independent intermediate-snapshot preflight plus manager direct final020 relevant-path read",
+  "runtimeReproduced": false,
+  "findings": [
+    {
+      "id": "030-Q1",
+      "priority": 2,
+      "status": "open_assigned_021",
+      "file": "tests/protocol/consensus-core-candidate/responsibility.go",
+      "sha256": "2bde10e17b508ab89fb2415a6a393385413f69f91ec5a3e9ad08349d23d8da5f",
+      "trigger": "PersistCandidate returns external error; failRequest holds kernel mutex and invokes errors.Is after callback recover boundary ends",
+      "impact": "Is/Unwrap can reenter Stop/Snapshot and deadlock, or panic outside recover leaving Development pending/writing; no production funds authority",
+      "required": "Contain classification outside lock; fixed internal outcome under lock; preserve stop/epoch/request ownership; public bounded regressions"
+    },
+    {
+      "id": "030-Q2",
+      "priority": 2,
+      "status": "open_assigned_021",
+      "file": "tests/protocol/consensus-core-candidate/kernel.go",
+      "sha256": "90c073281b2b7dff7912cb1003efc66158a40155002f118013dff780ab84ccfc",
+      "trigger": "ACK QC1(0,A); PlanPrepare creates pending; valid QC1(0,B) reaches ready and returns WRITE_PENDING before conflict observation; old pending can still complete",
+      "impact": "No conflict retention/HALT/epoch revoke on busy path, leaving old development candidate recheck available",
+      "required": "Observe valid terminal conflict independently of ordinary busy backpressure; retain both proofs and invalidate pending/receipt; reject invalid/cross-context without false HALT"
+    }
+  ],
+  "repairDispatch": "MANAGER-WALLET-021",
+  "independentProfessionalApproval": false,
+  "actualConsensusAvailable": false
+}

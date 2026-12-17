@@ -1,0 +1,25 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto');
+const base='docs/progress/collaboration/node-infra/batches/linux-race-20261016',build='.build/collaboration/node-infra/linux-race-20261016',log=base+'/runs/evidence';
+if(fs.existsSync(log))throw Error('evidence exists');fs.mkdirSync(log,{recursive:true});
+const wd=JSON.parse(fs.readFileSync(base+'/workspace.json')).linux,env=JSON.parse(fs.readFileSync(base+'/environment.json')).environment,mount='/mnt/f/workSpace2029/superfast',go=wd+'/tools/go/bin/go',sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const commands=[],prefix=['env',...Object.entries(env).map(([k,v])=>k+'='+v)];
+async function run(name,args,allow=false){const row={name,program:'wsl.exe',args:['-d','Ubuntu-22.04','--exec',...args],startedAt:new Date().toISOString(),stdout:log+'/'+name+'.stdout.raw.txt',stderr:log+'/'+name+'.stderr.raw.txt'};
+ const o=fs.openSync(row.stdout,'w'),e=fs.openSync(row.stderr,'w');row.exitCode=await new Promise((res,rej)=>{const p=cp.spawn('wsl.exe',row.args,{windowsHide:true,stdio:['ignore',o,e]});p.on('exit',res);p.on('error',rej);});fs.closeSync(o);fs.closeSync(e);row.endedAt=new Date().toISOString();row.stdoutSha256=sha(row.stdout);row.stderrSha256=sha(row.stderr);commands.push(row);fs.writeFileSync(log+'/commands.json',JSON.stringify(commands,null,2)+'\n');console.log(name+': '+row.exitCode);if(row.exitCode!==0&&!allow)throw Error(name);return row;}
+(async()=>{
+ // Supplement only already cached metadata; do not change any module version or go.mod/sum.
+ const cache='F:/DependencyLibrary/golang/workspace/pkg/mod/cache/download',rows=[];
+ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=dir+'/'+e.name;if(e.isDirectory()){if(e.name!=='sumdb')walk(f);}else if(/\.(mod|info)$/.test(e.name)){const rel=path.relative(cache,f).replaceAll('\\','/'),dest=build+'/metadata-supplement/cache/download/'+rel;fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(f,dest);rows.push({path:f,relative:rel,bytes:fs.statSync(f).size,rawSha256:sha(f)});}}}walk(cache);
+ fs.writeFileSync(base+'/module-metadata-supplement.json',JSON.stringify({reason:'go mod verify explores older lazy dependency graph metadata beyond selected build; offline cached metadata only',files:rows},null,2)+'\n');
+ await run('supplement-metadata',['cp','-r',mount+'/'+build+'/metadata-supplement/cache/download/.',wd+'/module-cache/cache/download/']);
+ for(const [id,dir,pkg]of [['storage','native/node-storage','.'],['boot','native/node-runtime','./internal/boot'],['signedjournal','tests/protocol/account-signed-journal-candidate','.']]){
+  await run('dependencies-race-'+id,[...prefix,'env','-C',wd+'/source/'+dir,go,'list','-deps','-test','-race','-json',pkg]);
+  await run('module-verify-'+id,[...prefix,'env','-C',wd+'/source/'+dir,go,'mod','verify']);
+ }
+ await run('audit-dependency-bytes',['python3',mount+'/'+base+'/audit-deps.py',mount+'/'+log,wd]);
+ await run('staged-source-sha256',['sh','-c','find "$1" -type f -exec sha256sum {} +','sh',wd+'/source']);
+ await run('owned-process-check',['sh','-c','ps -eo pid,ppid,args | grep -F "$1" | grep -v grep || true','sh',wd]);
+ const earlier=JSON.parse(fs.readFileSync(base+'/runs/attempt03/commands.json'));
+ const binaries=['storage','boot','signedjournal'].map(id=>{const out=fs.readFileSync(base+'/runs/attempt03/race-execution-'+id+'.stdout.raw.txt','utf8'),err=fs.readFileSync(base+'/runs/attempt03/race-execution-'+id+'.stderr.raw.txt','utf8'),info=fs.readFileSync(base+'/runs/attempt03/build-info-'+id+'.stdout.raw.txt','utf8');const run=earlier.find(r=>r.name==='race-execution-'+id);if(run.exitCode!==0||/WARNING: DATA RACE|--- FAIL:|--- SKIP:/.test(out+err)||!info.includes('-race=true')||!info.includes('CGO_ENABLED=1'))throw Error('instrumentation/execution');return {id,path:build+'/'+id+'.test',linuxPath:wd+'/bin/'+id+'.test',bytes:fs.statSync(build+'/'+id+'.test').size,rawSha256:sha(build+'/'+id+'.test'),passed:(out.match(/^--- PASS:/gm)||[]).length,execution:run};});
+ if(binaries.reduce((n,b)=>n+b.passed,0)!==6)throw Error('pass count');
+ fs.writeFileSync(base+'/execution-result.json',JSON.stringify({at:new Date().toISOString(),status:'passed',instrumented:true,topLevelPassed:6,raceReports:0,binaries,linux:wd,environment:env,executionCommandLog:base+'/runs/attempt03/commands.json',evidenceCommandLog:log+'/commands.json',priorFailuresRetained:[base+'/execution-failure.json',base+'/runs/attempt02/execution-failure.json',base+'/runs/attempt03/execution-failure.json',base+'/acquisition.json'],moduleVerification:'passed_after_offline_metadata_supplement',oldSuitesRepeated:false},null,2)+'\n');
+})().catch(e=>{fs.writeFileSync(log+'/failure.json',JSON.stringify({at:new Date().toISOString(),error:String(e),lastCommand:commands.at(-1)},null,2)+'\n');console.error(String(e));process.exitCode=1;});

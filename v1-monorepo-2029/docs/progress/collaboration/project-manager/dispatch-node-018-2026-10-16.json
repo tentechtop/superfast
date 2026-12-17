@@ -1,0 +1,13 @@
+{
+  "id": "MANAGER-NODE-018",
+  "preparedAt": "2026-10-16T03:43:24Z",
+  "status": "sent_and_active",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a142c7-0821-7082-b823-1d2a8c002e10",
+  "dependency": "Delivered0.65.1 four-source patch; source-only quality comparison, no execution retry or F001 closure",
+  "prompt": "MANAGER-NODE-018：017交付已读，58源/98旧产物raw/node62/12metadata/13delivery无hash差异；P3 017-Q1已交钱包当前小修正，其他接口限制已准确转交，原007仍独立未接入口。不要复测原007或另开执行任务。\n\n下一依赖是FIX013已保存的四源修订 **仅只读源码质量核对**，同先前允许的文件阅读/哈希/书面审阅范围，不写或运行新程序/测试/编译/绑定、不访问设备/服务/网络、不重试原015，也不以本审关闭F001。若这项只读范围受平台拒绝，保留并停止，不换表述/环境/权限重试。\n精确对象 docs/progress/evidence/native-custody-source-repair-2026-10-16/closure.json raw SHA256 bc3e25a72962563efe8f05af8218cf2634cea77a77c8759ec41611786aebf4f9（candidate0.65.1）；管理者已核5sources（4代码+1文档）、4preimages、2JNI so、31Java class、10复用archive一致，并读diff。后续node016 CI-only0.65.2不扩大这4源覆盖，钱包即将改的007 observation_jni.c/P3不在本审。\n写边界只 docs/progress/collaboration/node-infra/reviews/custody-source-repair-quality-20261016/ 及本方status/handoff。node62/旧35/钱包全局不写，精确原始preimages和新源分别锁定。全部原始006/007证据保留，发生漂移只能明确报告，不刷新旧摘要或把新源套旧运行通过。\n\n读NativeVaultHost.java、NativeCustodyOwner.java、ProtectedCustodyActivity.java、custody_host_jni.c及其最小必要原依赖/结果/状态机，核对：\n- 017之前015R1的Q2拒绝提示是否所有普通字符/空格/U+分支消费append结果且失败不改变秘密、profile预算未放宽。只判源码，Android操作未跑。\n- 新creationGate把shared stop置位和最终owner结果放同短锁；逐个cancel仅cleanup，IO不在gate，close/stop/attempt锁顺序是否一致。精确区分“预约入口”“实际IO”“结果完成”，注释不再承诺无法证明的物理IO停止；保持已开始IO的UNKNOWN/DURABLE_REVOKED，不把已完成磁盘事实反改未写。仅做源级意见，原F001执行验证not_run。\n- WRITING中HANDLE是等待本worker结果，不直接当EXPIRED；新增elapsedRealtime固定120s从nativeBegin之前起且不刷新，与C MONOTONIC不同源这一限制应明确。真实deadline、clock失败、锁屏/后台和迟到completion仍不复活owner；两个时钟不能被描述为同一计时证明。\n- present_words先收callback异常后wipe_java，清理异常仍失败、受控副本清理与NH结果映射是否一致，不能恢复成功；不声称执行JNI/OOM证明。\n对源码确定问题给file/hash/行号与最小建议，需运行核实则清楚标待验证，没问题只接受这一次有界源码修改对照。编译结果仅身份关联、不是运行或独立行为通过；不设计或运行新的反例/类替换。node016 CI脚本由集成者另处处理，无需本审覆盖。\n\n交付review/result、锁定源/产物/原始编译日志manifest、scope/not_run。产品入口/全局重启fencing、专业/侧信道/Android真实认证、F001独立运行/完整冻结/资金仍未通过。不要从静态修正得出整个钱包安全或已完成。无需跨对话回信。",
+  "confirmedAt": "2026-10-16T03:44:47Z",
+  "activeTurnId": "01a142cf-a6cb-7760-8812-40d011af2edf",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:39"
+}
+

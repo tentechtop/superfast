@@ -1,0 +1,4 @@
+const fs=require('node:fs'),path=require('node:path');
+let s=fs.readFileSync(path.join(__dirname,'../terminal-fault-latch-20261016/verify.cjs'),'utf8').replaceAll('terminal-fault-latch-20261016','resource-fault-latch-20261016').replaceAll('fault_reference.py','resource_reference.py').replaceAll('independent-fault-reference','independent-resource-reference').replaceAll('linux-process-terminal-fault','linux-process-resource-fault');
+s=s.replace('^Test(TerminalFault|UnknownWrite|DurableBootLifecycle|SessionCopies|DirectoryDrift|Halt|InitializationCuts|InitializationUnknown|ReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins|ReplayAnchorBaselineChainCloseAndHalt)','^Test(ResourceFault|TerminalFaultIndependentCodec|ReplayWriteIntentAck|ReplayWriteFaults|ReplayUnknown|ReplayAnchorEnableFailure|ReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins|HaltUnknownWrite|UnknownWrite|InitializationUnknown)');
+fs.writeFileSync(path.join(__dirname,'verify.cjs'),s);

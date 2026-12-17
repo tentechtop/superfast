@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T05:56:46.437Z",
+  "completedAt": "2026-10-16T05:57:09Z",
+  "decision": "DONT_NOTIFY",
+  "orientationRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "latestDirectHumanSteering": "docs/progress/collaboration/project-manager/user-steering-wallet-agent-2026-10-16.json",
+  "handoffCheck": {
+    "checkedAt": "2026-10-16T05:57:09Z",
+    "status": "failed_authorized_node_WIP_source_drift",
+    "exitCode": 1,
+    "changedPaths": [
+      "native/node-runtime/internal/recovery/parent_lifetime_linux_test.go",
+      "native/node-runtime/internal/recovery/recovery.go"
+    ],
+    "note": "Node026 still running and not delivered/reviewed; wallet014 also active. No global digest sync by manager.",
+    "businessStatusPromoted": false
+  },
+  "dirtyPaths": 454,
+  "workers": [
+    {
+      "dispatchId": "MANAGER-WALLET-014",
+      "turnId": "01a14347-7f54-70c1-8264-709e3507d22b",
+      "state": "active",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:59"
+    },
+    {
+      "dispatchId": "MANAGER-NODE-026",
+      "turnId": "01a1433e-6f30-79b3-b5c6-121dfc143de2",
+      "state": "active",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:58",
+      "validationObservation": "Author commentary only; fixed report/evidence not yet accepted"
+    }
+  ],
+  "newDispatches": [],
+  "noDuplicateContinues": true,
+  "managerBusinessSuitesRerun": false,
+  "managerDeviceCalls": 0,
+  "globalSyncPerformed": false,
+  "managerWroteOnly": "docs/progress/collaboration/project-manager/",
+  "F001Closed": false,
+  "N026Closed": false,
+  "actualWalletExecutionComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "fundsEnabled": false,
+  "userActionRequired": false,
+  "nextAction": "Both existing batches continue without duplicate messages: wallet014 implements actual wallet-domain tool/action/task integration under latest direct human steering; node026 finalizes parent-lifetime repair evidence after author-reported targeted race pass. Wait for fixed deliveries before independent review/global source synchronization. All real-node/native auth/finality/funds/full-freeze gates remain unaccepted."
+}

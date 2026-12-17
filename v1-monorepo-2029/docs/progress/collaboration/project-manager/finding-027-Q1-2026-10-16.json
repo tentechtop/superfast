@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T06:31:14Z",
+  "id": "027-Q1",
+  "priority": 2,
+  "status": "016source_correction_independently_reviewed028;realReact_device_validation_not_run",
+  "originalReviewer": "MANAGER-NODE-027",
+  "review": "docs/progress/collaboration/project-manager/review-agent-wallet-actions-quality-2026-10-16.json",
+  "file": "packages/wallet-ui/src/AiChatPanel.tsx",
+  "line": 705,
+  "beforeSha256": "110a37ce853b28ef2b100f1efda3d0b681a4bac3ab49817a72357c5d3762fc1a",
+  "trigger": "Foreground action cancel/resume sets storageBusy then awaits persist;composer cancel invalidates epoch;settled old finally skips setStorageBusy(false)",
+  "effect": "Current page remains busy,send/settings/action/reload unavailable until lifecycle reentry",
+  "managerControlFlowChecked": true,
+  "runtimeReproduced": false,
+  "financialAuthorizationBypassDemonstrated": false,
+  "repairBoundary": "UI busy ownership release without releasing pending CAS or reusing uncertain cache;old finalizer must not clear new owner;targeted same-production ownership/cancel wiring tests",
+  "assignment": "MANAGER-WALLET-016",
+  "turnId": "01a14367-1095-7d53-b688-f2d85fe70a9b",
+  "updatedAt": "2026-10-16T07:02:11Z",
+  "fixedSourceReview": "docs/progress/collaboration/project-manager/review-agent-wallet-cancel-busy-fix-quality-2026-10-16.json",
+  "authorDynamicEvidence": "AST-extracted actual production handler controlled-state old4witnesses;firstrepair5pass1fail;fixed8pass+expandedfirst1pass;not React renderer or nativeCAS"
+}

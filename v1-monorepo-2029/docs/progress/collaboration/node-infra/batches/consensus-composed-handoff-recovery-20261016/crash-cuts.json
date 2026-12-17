@@ -1,0 +1,1593 @@
+[
+  {
+    "name": "retained",
+    "cuts": [
+      {
+        "cut": 32,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "Send",
+            "atom": 0,
+            "bytes": "{\"keyId\":\"consensus-key-1\",\"context\":\"network:test/genesis:G/H:1/rules:R/set:S/parent:P\",\"phase\":\"PREPARE\",\"view\":0,\"block\":\"A\",\"signature\":\"abstract-sig-0\"}",
+            "resend": true
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 33,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyFinal",
+            "proof": "valid-v1"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 34,
+        "beforeCrash": "r1:finalIntent/begin-before-flush|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "finalIntent",
+            "block": 1,
+            "certificate": "verified-FinalProof-A",
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 1,
+              "floor": 1,
+              "exit": 1,
+              "lock": 1,
+              "journal": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 1,
+              "outbox": 261,
+              "final": 1,
+              "intent": 1,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 35,
+        "beforeCrash": "r1:finalIntent/flush-before-ack|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "finalIntent"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 36,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "finalIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 8,
+            "slot": "r1",
+            "kind": "finalIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 37,
+        "beforeCrash": "r1:ready|h:commitIntent/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "commitIntent",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 38,
+        "beforeCrash": "r1:ready|h:commitIntent/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "commitIntent"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 39,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "commitIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 9,
+            "slot": "h",
+            "kind": "commitIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 40,
+        "beforeCrash": "r1:apply/begin-before-flush|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "block": 1,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 1,
+              "floor": 1,
+              "exit": 1,
+              "lock": 1,
+              "journal": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 1,
+              "outbox": 261,
+              "final": 1,
+              "intent": 1,
+              "state": 1,
+              "receipt": 1,
+              "complete": 1,
+              "applied": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 41,
+        "beforeCrash": "r1:apply/flush-before-ack|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "apply"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 42,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "apply"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 10,
+            "slot": "r1",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 43,
+        "beforeCrash": "r1:ready|h:apply/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 44,
+        "beforeCrash": "r1:ready|h:apply/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "apply"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 45,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "apply"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 11,
+            "slot": "h",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 46,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "PublishApplied",
+            "block": 1
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 47,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "PublishApplied"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 48,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyTransition",
+            "source": "authenticated-end-state"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 49,
+        "beforeCrash": "r1:ready|h:transition/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "transition",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 50,
+        "beforeCrash": "r1:ready|h:transition/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "transition"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 51,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "transition"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 12,
+            "slot": "h",
+            "kind": "transition",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 52,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "EnableH2"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 53,
+        "beforeCrash": "r1:ready|h:running|r2:verified",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "VerifyHistory"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 54,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Enable"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 55,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "EmitVoteEligibility",
+            "key": "a0",
+            "height": 2,
+            "view": 0,
+            "weight": "1",
+            "domain": {
+              "network": "test-network",
+              "genesis": "G0",
+              "height": 2,
+              "rules": "R2",
+              "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+              "view": 0,
+              "phase": "PREPARE",
+              "blockHash": "H2-candidate"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 56,
+        "beforeCrash": "r1:ready|h:running|r2:intent/begin-before-flush",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "intent",
+            "phase": "PREPARE",
+            "view": 0,
+            "block": 1,
+            "justify": -1,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 57,
+        "beforeCrash": "r1:ready|h:running|r2:intent/flush-before-ack",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "intent"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 58,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "intent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 13,
+            "slot": "r2",
+            "kind": "intent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 59,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Sign",
+            "atom": 0
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 60,
+        "beforeCrash": "r1:ready|h:running|r2:outbox/begin-before-flush",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "outbox",
+            "atom": 0,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 1,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 61,
+        "beforeCrash": "r1:ready|h:running|r2:outbox/flush-before-ack",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "outbox"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 62,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "outbox"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 14,
+            "slot": "r2",
+            "kind": "outbox",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 2,
+              "rulesDigest": "R2",
+              "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+              "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 63,
+        "beforeCrash": "r1:ready|h:running|r2:ready",
+        "precedingEnvelope": {
+          "slot": "r2",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "Send",
+            "atom": 0,
+            "bytes": "{\"keyId\":\"consensus-key-1\",\"context\":\"network:test/genesis:G/H:1/rules:R/set:S/parent:P\",\"phase\":\"PREPARE\",\"view\":0,\"block\":\"A\",\"signature\":\"abstract-sig-0\"}",
+            "resend": false
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      }
+    ]
+  },
+  {
+    "name": "exiting",
+    "cuts": [
+      {
+        "cut": 32,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "Send",
+            "atom": 0,
+            "bytes": "{\"keyId\":\"consensus-key-1\",\"context\":\"network:test/genesis:G/H:1/rules:R/set:S/parent:P\",\"phase\":\"PREPARE\",\"view\":0,\"block\":\"A\",\"signature\":\"abstract-sig-0\"}",
+            "resend": true
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 33,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyFinal",
+            "proof": "valid-v1"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 34,
+        "beforeCrash": "r1:finalIntent/begin-before-flush|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "finalIntent",
+            "block": 1,
+            "certificate": "verified-FinalProof-A",
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 1,
+              "floor": 1,
+              "exit": 1,
+              "lock": 1,
+              "journal": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 1,
+              "outbox": 261,
+              "final": 1,
+              "intent": 1,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 35,
+        "beforeCrash": "r1:finalIntent/flush-before-ack|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "finalIntent"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 36,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "finalIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 8,
+            "slot": "r1",
+            "kind": "finalIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 37,
+        "beforeCrash": "r1:ready|h:commitIntent/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "commitIntent",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 38,
+        "beforeCrash": "r1:ready|h:commitIntent/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "commitIntent"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 39,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "commitIntent"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 9,
+            "slot": "h",
+            "kind": "commitIntent",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 40,
+        "beforeCrash": "r1:apply/begin-before-flush|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "block": 1,
+            "image": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 1,
+              "floor": 1,
+              "exit": 1,
+              "lock": 1,
+              "journal": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 1,
+              "outbox": 261,
+              "final": 1,
+              "intent": 1,
+              "state": 1,
+              "receipt": 1,
+              "complete": 1,
+              "applied": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 41,
+        "beforeCrash": "r1:apply/flush-before-ack|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "apply"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 42,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "apply"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 10,
+            "slot": "r1",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 43,
+        "beforeCrash": "r1:ready|h:apply/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 44,
+        "beforeCrash": "r1:ready|h:apply/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "apply"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 45,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "apply"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 11,
+            "slot": "h",
+            "kind": "apply",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 46,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "r1",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "PublishApplied",
+            "block": 1
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 47,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "PublishApplied"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 48,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "VerifyTransition",
+            "source": "authenticated-end-state"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 49,
+        "beforeCrash": "r1:ready|h:transition/begin-before-flush|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "BeginWrite",
+            "kind": "transition",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 50,
+        "beforeCrash": "r1:ready|h:transition/flush-before-ack|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "FlushCommit",
+            "kind": "transition"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 51,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 1,
+            "rulesDigest": "R1",
+            "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+            "parentHash": "B0"
+          },
+          "action": {
+            "type": "ReceiveAck",
+            "kind": "transition"
+          },
+          "token": {
+            "epoch": 0,
+            "serial": 12,
+            "slot": "h",
+            "kind": "transition",
+            "context": {
+              "networkID": "test-network",
+              "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+              "genesisHash": "G0",
+              "height": 1,
+              "rulesDigest": "R1",
+              "setDigest": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+              "parentHash": "B0"
+            }
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      },
+      {
+        "cut": 52,
+        "beforeCrash": "r1:ready|h:running|r2:recovering",
+        "precedingEnvelope": {
+          "slot": "h",
+          "context": {
+            "networkID": "test-network",
+            "chainID": "8000000000000000000000000000000000000000000000000000000000000029",
+            "genesisHash": "G0",
+            "height": 2,
+            "rulesDigest": "R2",
+            "setDigest": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+            "parentHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+          },
+          "action": {
+            "type": "EnableH2"
+          }
+        },
+        "staleCallbackRejected": true,
+        "H2AdmittedAfterRecovery": true
+      }
+    ]
+  }
+]

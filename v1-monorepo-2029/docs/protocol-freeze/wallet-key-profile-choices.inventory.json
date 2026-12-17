@@ -1,0 +1,89 @@
+{
+  "format": "superfast.f8.wallet-key-profile-direction.v1",
+  "version": "0.1.1",
+  "status": "confirmed_direction",
+  "decisionID": "D-WALLET-KEY-PROFILE",
+  "authority": "Human user selects restoration/control-address direction; engineering and professional approval remain separate",
+  "material": "docs/protocol-freeze/wallet-key-profile-choices.md",
+  "adr": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+  "recommendedOption": "A",
+  "selectedOption": "A",
+  "humanAnswer": "A：兼容 Ethereum 常见恢复路径（推荐）。使用同一助记词、附加口令和索引恢复常见路径的地址；本链交易仍需单独签名确认。",
+  "options": [
+    {
+      "id": "A",
+      "title": "Ethereum-compatible recovery path",
+      "curve": "secp256k1",
+      "mnemonic": "BIP39-English",
+      "derivation": "BIP32",
+      "pathTemplate": "m/44'/60'/0'/0/index",
+      "address": "last20(legacyKeccak256(uncompressedPublicKey[1..65]))",
+      "indexRange": "0 <= index < 2^31",
+      "controlAddressImpact": "Same mnemonic, passphrase and exact index recover the common Ethereum-path control address",
+      "superfastCoinTypeRegistration": false,
+      "existingPublicFactsReusable": true
+    },
+    {
+      "id": "B",
+      "title": "Superfast-specific recovery path",
+      "curve": "secp256k1",
+      "mnemonic": "BIP39-English",
+      "derivation": "BIP32",
+      "pathTemplate": "m/44'/C'/0'/0/index",
+      "coinType": null,
+      "coinTypeSelectionAndRegistrationPending": true,
+      "address": "last20(legacyKeccak256(uncompressedPublicKey[1..65]))",
+      "indexRange": "0 <= index < 2^31",
+      "controlAddressImpact": "A different exact path creates a different account from the same recovery material",
+      "existing60PathFactsProveThisPath": false
+    }
+  ],
+  "sharedConstraints": {
+    "nativeSecretsOnly": true,
+    "newWalletEntropyBytes": 32,
+    "newWalletWords": 24,
+    "acceptedImportedWordCounts": [
+      12,
+      15,
+      18,
+      21,
+      24
+    ],
+    "normalization": "pure Unicode15 NFKD; no inserted stream-safe CGJ",
+    "pbkdf2": "HMAC-SHA512/2048/64byte",
+    "account": 0,
+    "change": 0,
+    "invalidExactChild": "reject, never silently skip or change declared path",
+    "passphraseIsDeviceUnlockCredential": false,
+    "networkAndGenerationAuthority": "Previously confirmed account sequence A; exact own-chain envelope remains required",
+    "rawEthereumFundsPermission": false,
+    "administrationLoginFundsPermission": false,
+    "automaticSecretCloudBackup": false
+  },
+  "independentWorkAllowed": [
+    "public local ciphertext container codec",
+    "native custody and per-transaction interface contract",
+    "trusted account/simulation and durable-chain prerequisites"
+  ],
+  "completeProtocolFrozen": false,
+  "productionNativeSecretsImplemented": false,
+  "professionalApproved": false,
+  "productionFundingEnabled": false,
+  "humanAnswerEvidence": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13/user-decision.json",
+  "recordedAtUtc": "2026-10-13T11:23:01.093Z",
+  "timestampMeaning": "Recorder observation time,not user click timestamp",
+  "directionAnswerRequirementSatisfied": true,
+  "directionDependentWork": [
+    "production mnemonic-to-control-address profile selection",
+    "product creation/import path and profile registry"
+  ],
+  "remainingImplementationGates": [
+    "native secret generation/import and recovery",
+    "exact versioned native payload/profile registry",
+    "system secure wrapping and device authentication",
+    "full per-transaction native decode and explicit confirmation",
+    "production signature suite and full F1-F8 freeze",
+    "trusted accounts/simulation and durable finalized chain receipts",
+    "applicable native security and named professional review"
+  ]
+}

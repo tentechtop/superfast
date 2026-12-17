@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-15T13:01:31Z",
+  "automationId": "superfast",
+  "actions": [
+    "Reviewed delivered known-history HALT batch without rerunning tests",
+    "Dispatched the next initialization/identity batch only after node chat was confirmed idle",
+    "Sent wallet integrator the new precise-version review/CI delta without requesting interruption of its active user repair"
+  ],
+  "dispatches": [
+    {
+      "id": "MANAGER-NODE-002",
+      "prompt": "管理者接续派工 MANAGER-NODE-002。已只读核对你 ready_for_review 的 NODE-INFRA-KNOWN-HALT-20261015：26份当前源码raw SHA256均与交付清单一致；核读HALT/session/replay/recovery、核心测试和实际Linux原始输出，观察到明确成功HALT ACK→SIGKILL→CLI拒绝。此处仅管理者有限静态核对和证据核对，完整独立工程/专业审查及CI集成仍未通过，不提升里程碑。旧交付原样保留，由钱包集成者后续统一审阅登记。\n\n下一批直接落实首次初始化的耐久意图/本地身份边界，仍属隔离开发基座。当前prepareDirectories仅用infra-kv-v1本次是否Mkdir成功决定fresh：首boot前中断会卡死，已初始化根内KV丢失也缺少独立已初始化身份锚。请先在本批专属契约明确状态转换、固定network/storage身份、意图与完成的同步顺序、首次启动和恢复接受条件，然后同批实现最小必要原生代码。复用现有Pebble、目录guard、同步/排他原语与严格记录编码，不重写KV，不引入签名/资金或P2P权限。具体文件格式等工程细节自行确定并记录，凡不确定映像保持拒绝，不用自动清库、删除marker、重置ID、宽松重登记或忽略HALT来跑通。旧格式/未带新身份资料的目录不得静默当全新数据；如需要迁移，明确标缺项并保留原数据，不伪称旧目录已验收。\n\n可写native/node-runtime/internal/boot及确实受影响host/测试/README，和你的node-infra专属新批次/.build；沿用所有权，其他共享包、根配置、全局状态/manifest/版本与手机不写。先归档当前known-HALT精确交付版本，新的changed源码/运行hash与旧批区分。验收聚焦新生命周期各持久切点：意图前后、KV创建前后、boot写前后、完成确认前后；同一身份恢复或严格拒绝必须有契约依据。加入初始化竞争、错网络/错ID、已有根内KV丢失、坏/截断身份资料、未知写无成功ACK，以及原HALT不被新初始化路径绕过的受影响验证；实际Linux进程中断只声明进程故障，不冒充掉电。若本批选择的接受分支还缺规则/事实，只保留未完成并推进独立可做部分，不为下一阶段放宽恢复。\n\n保持完整冻结、安全/专业、M1→M2→M3及Windows取消；当前只是开发状态，不能宣称可信链或生产恢复。status/handoff清楚给出代码、真实命令/退出码、原始资料、未覆盖项和精确集成请求，管理者主动读取，无需跨对话回信。不要重复跑旧同版全套，也不要以文档数量代替实际代码。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-WALLET-NOTICE-002",
+      "prompt": "管理者新增交付通知，供你当前AI大响应/恢复材料批次收尾后处理，不要求中断当前用户修复。节点 NODE-INFRA-KNOWN-HALT-20261015 已 ready_for_review，准确路径 docs/progress/collaboration/node-infra/batches/known-halt-20261015/{handoff.md,changes.json,source-manifest.json,validation.json}。我只读核对26份当前源码hash全部匹配、HALT/session/replay/recovery及关键测试、原始Linux输出；这只是有限管理者静态/证据核查，未给完整独立或专业批准。17主/50含子测试和ACK后SIGKILL分项是节点交付报告，未重跑；真实掉电/race/初始化/未知写缺项照常保留。\n\n重要的新增集成差异：上一批允许坏日志修回后启动的预期已被本批明确替代为成功HALT之后永久拒绝，Close不写clean、重开先查HALT。请后续审查/接Linux CI时采用此精确新版本；旧signed-state批次仍保留历史，不能把它的旧测试用于批准新代码。你继续是全局文件和根CI单一写入者。\n\n节点已另收到MANAGER-NODE-002，开始首次初始化耐久意图/本地身份边界候选；会归档本批再改自己的boot路径。你审阅请绑定known-halt清单版本，分别核对新改动，不将未审源码通过handoff:sync自动提升。正式审查发现问题可写精确请求至你的证据，管理者主动读取。项目AGENTS当前已登记管理身份，感谢继续保持既定文件所有权。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a13fa6-7aaa-7921-836e-39896939ffcf",
+      "cursor": "2d138bfc-c912-488c-bdc9-05b9b71ff8e3:15",
+      "latestComment": "我会先归档已交付的 HALT 版本，再补初始化意图和独立身份记录：中断后只在身份与完整性可核对时接续，已有 KV 丢失或资料不明时继续拒绝。验证覆盖各持久化切点，不改共享模块和全局文件。"
+    },
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a13f92-6942-7a23-9f7d-fd57ecdaa597",
+      "cursor": "7d0ce92c-879b-4ba8-97f5-b6dd3c3ad4f5:8",
+      "latestComment": "手机 ADB 已恢复在线。无固定大小上限的修复包已通过包校验，我现在覆盖更新手机，保留现有配置和数据；验证只操作普通界面，不读取或录入密钥。"
+    }
+  ],
+  "review": "docs/progress/collaboration/project-manager/review-known-halt-2026-10-15.json",
+  "handoffCheck": {
+    "exitCode": 1,
+    "result": "NEXT_TASK stale during active integration; manager did not sync or change global files"
+  },
+  "userActionRequired": false,
+  "businessStatusPromoted": false,
+  "nextAction": "Observe active initialization work and wallet repair; review completed deliveries before assigning more work"
+}

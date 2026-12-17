@@ -1,0 +1,200 @@
+{
+  "dispatch": "MANAGER-NODE-029",
+  "result": "passed",
+  "runtime": {
+    "execPath": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "version": "v24.16.0",
+    "platform": "win32",
+    "arch": "x64",
+    "argv": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\composed-handoff-recovery\\run.mjs",
+      ".build/consensus-composed-handoff-recovery-20261016/attempt-03"
+    ]
+  },
+  "primaryMatrices": [
+    {
+      "name": "retained",
+      "result": "passed",
+      "configuration": {
+        "role": "retained",
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "mutation": null,
+        "recovery": {
+          "world": "A",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "maxSends": 2,
+          "slice": "recovery",
+          "mutation": null,
+          "assumption": null
+        },
+        "handoff": {
+          "fixture": "OVERLAP",
+          "role": "retained",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "a0"
+        }
+      },
+      "replays": 33,
+      "crashCuts": 32,
+      "observedDistinctStates": 692,
+      "distinctTerminalStates": 27,
+      "maxTraceDepth": 74,
+      "traceEntries": 2313,
+      "actualComponentTransitions": 2409,
+      "elapsedMs": 612.6412,
+      "budget": {
+        "maxStepsPerReplay": 256,
+        "maxReplays": 256,
+        "maxMs": 15000
+      },
+      "graphExhausted": false,
+      "scope": "one canonical delivery/write ordering;one global crash at each cross-height boundary,not all component interleavings"
+    },
+    {
+      "name": "exiting",
+      "result": "passed",
+      "configuration": {
+        "role": "exiting",
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "mutation": null,
+        "recovery": {
+          "world": "A",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "maxSends": 2,
+          "slice": "recovery",
+          "mutation": null,
+          "assumption": null
+        },
+        "handoff": {
+          "fixture": "OVERLAP",
+          "role": "exiting",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "a3"
+        }
+      },
+      "replays": 22,
+      "crashCuts": 21,
+      "observedDistinctStates": 373,
+      "distinctTerminalStates": 19,
+      "maxTraceDepth": 60,
+      "traceEntries": 1278,
+      "actualComponentTransitions": 1341,
+      "elapsedMs": 305.77819999999997,
+      "budget": {
+        "maxStepsPerReplay": 256,
+        "maxReplays": 256,
+        "maxMs": 15000
+      },
+      "graphExhausted": false,
+      "scope": "one canonical delivery/write ordering;one global crash at each cross-height boundary,not all component interleavings"
+    }
+  ],
+  "primaryReplays": 55.0,
+  "primaryCrashCuts": 53.0,
+  "primaryTraceEntries": 3591.0,
+  "assertionGroups": [
+    {
+      "name": "complete canonical crash-cut matrices and nonempty changed-weight/exiting witnesses",
+      "result": "passed"
+    },
+    {
+      "name": "unknown recovery and known HALT cannot be overridden by ready Handoff or second slot",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported rules retain applied H1;install still requires actual recheck before H2",
+      "result": "passed"
+    },
+    {
+      "name": "missing local data and one flushed-but-unconfirmed projection cannot enable H2",
+      "result": "passed"
+    },
+    {
+      "name": "complete-context envelope rejects all seven mismatches and unbound candidate",
+      "result": "passed"
+    },
+    {
+      "name": "stale H1 ACK cannot settle H2 write;current ACK requires flush;old Sign rejected but old bytes may resend",
+      "result": "passed"
+    },
+    {
+      "name": "two cross-component mutations produce actual bad Sign traces;correct consumer rejects same prefixes",
+      "result": "passed"
+    },
+    {
+      "name": "step/replay/time budgets preserve interrupted traces including a final-replay deadline overrun",
+      "result": "passed"
+    }
+  ],
+  "counterexamples": [
+    {
+      "name": "missing-admission-gate",
+      "steps": 6,
+      "violations": [
+        {
+          "id": "C01",
+          "detail": "actual H2 Sign without confirmed historical application/transition/support"
+        },
+        {
+          "id": "C02",
+          "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+        }
+      ],
+      "correctConsumerRejectedAt": {
+        "step": 1,
+        "slot": "r2",
+        "action": {
+          "type": "VerifyHistory"
+        }
+      }
+    },
+    {
+      "name": "missing-recovery-completion",
+      "steps": 25,
+      "violations": [
+        {
+          "id": "C02",
+          "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+        }
+      ],
+      "correctConsumerRejectedAt": {
+        "step": 11,
+        "slot": "h",
+        "action": {
+          "type": "BeginWrite",
+          "kind": "apply",
+          "image": {
+            "proof": "valid-v1",
+            "intent": true,
+            "applied": true,
+            "receipt": true,
+            "complete": true,
+            "historyR1": true,
+            "transition": null,
+            "head": 1
+          }
+        }
+      }
+    }
+  ],
+  "extraBudgetReplays": "separate controlled monotonic deadline/step/replay fixtures;not included in primary55/53;not timing/performance evidence",
+  "allReachableGraphExhausted": false,
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false
+}

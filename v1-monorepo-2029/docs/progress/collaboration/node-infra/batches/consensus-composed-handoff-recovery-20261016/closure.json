@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "dispatch": "MANAGER-NODE-029",
+  "stage": "ready_for_independent_integration_review",
+  "status": "bounded_finite_replay_passed",
+  "sources": [
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/configs.json",
+      "sha256": "650d72146e457b39680e9cc94fbaec5a1b92d95ec4ebd196fa4f0dde4143d53b",
+      "lfSha256": "650d72146e457b39680e9cc94fbaec5a1b92d95ec4ebd196fa4f0dde4143d53b"
+    },
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/core.mjs",
+      "sha256": "f8d52522771eae59d86dd10417183065d14c42242d258acdcf209107387b7bfc",
+      "lfSha256": "f8d52522771eae59d86dd10417183065d14c42242d258acdcf209107387b7bfc"
+    },
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/model.test.mjs",
+      "sha256": "946a3912202c409b9f953090157f7b948bdc71b9d3c9f98b32889047cd8328b6",
+      "lfSha256": "946a3912202c409b9f953090157f7b948bdc71b9d3c9f98b32889047cd8328b6"
+    },
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/README.md",
+      "sha256": "17b5f74b7de111cb2b8c3cfc0dc303538c42b8047b9641f977579bf60a26855f",
+      "lfSha256": "17b5f74b7de111cb2b8c3cfc0dc303538c42b8047b9641f977579bf60a26855f"
+    },
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/run.mjs",
+      "sha256": "de1c1b49054637fd8435895f08ff2d2551c333d64f1a31920dec9f677c6f98a5",
+      "lfSha256": "de1c1b49054637fd8435895f08ff2d2551c333d64f1a31920dec9f677c6f98a5"
+    },
+    {
+      "path": "tests/models/consensus/composed-handoff-recovery/scenarios.mjs",
+      "sha256": "096d3ba35ae1d378b8028be2ffeb3e422e0c0342c5abe37e51c7f3c2f0c000ec",
+      "lfSha256": "096d3ba35ae1d378b8028be2ffeb3e422e0c0342c5abe37e51c7f3c2f0c000ec"
+    }
+  ],
+  "reusedInputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "557ccc5dc1def71faf27586774b65471b001a2b6fb9c07d0250f0506fe78e77d",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "AI_HANDOFF.md",
+      "sha256": "a4a698725dbbf692383f94e99d477518d024cc2ae46c27c47c4ab93c81dc597f",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "docs/collaboration-plan.md",
+      "sha256": "c2940eaa98ca976f832525b8105f3c594ac0a972c125212bd922bac864ec7b38",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "sha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "sha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "sha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "sha256": "b4f80a134052a1019dcf5523c6e9334b7af32d6cc7be6f36aa0b0d6478d416d9",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "sha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "sha256": "4edf9f13d0ea08b7e157c757ee5f43a22a7d5d21ca54e72cbb39570c9bf7a43e",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "sha256": "e001029116f0a57d9759602585e739e63b8e3876086eaab99496e5d60fdfdefb",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/recovery/configs.json",
+      "sha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/recovery/README.md",
+      "sha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "sha256": "a7669d656b26dc8297971c2949ef5c6ceb23f657842b9169e77d200da1522ab9",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "sha256": "5452849bcd83bec5d013e064fa27758a524d3f48cfbff15234e2f895773c5c64",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "sha256": "db63d8a675eb10b1cfe395b28c799e096cca238426eed8f00a8ec844b65ce497",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/handoff/configs.json",
+      "sha256": "5a0aa69a10dc2d5f222fd98a1a56461c8c6170bd3ebe48e105df21f958bef0f8",
+      "scope": "old read-only contract/module input;not production approval"
+    },
+    {
+      "path": "tests/models/consensus/handoff/README.md",
+      "sha256": "5cd702981d522eabb61917f944051c7dbeae8887903650a94faa92881922f8db",
+      "scope": "old read-only contract/module input;not production approval"
+    }
+  ],
+  "resultArtifacts": [
+    {
+      "path": ".build/consensus-composed-handoff-recovery-20261016/attempt-01/results.json",
+      "sha256": "0d18e884eedf62a5e9741729d7103143f88a3b84fe1acd3b613242ae877fff30",
+      "bytes": 7688975
+    },
+    {
+      "path": ".build/consensus-composed-handoff-recovery-20261016/attempt-02/results.json",
+      "sha256": "52ece05a16af73a6cde88b6f71ff2883d4da2a9b45dc15b4f683b0209e6d0c99",
+      "bytes": 7989955
+    },
+    {
+      "path": ".build/consensus-composed-handoff-recovery-20261016/attempt-03/results.json",
+      "sha256": "ec5f6a3a1cd5f107623a9b837f602ad880173a7dbdf97dd8759e5c2c1855a7ca",
+      "bytes": 7989955
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/assertions.json",
+      "sha256": "f33a8cdb63875e87305fc9340b19c6b4f4cb1b31986056f1fa45280ca7dc7a12",
+      "bytes": 3855
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/core.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/core.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/model.test.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/model.test.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/run.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/run.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/run.metadata.json",
+      "sha256": "b11ee3b2ea8620670497d255937b59a8712c07af61a82f8696b3da10ec7b2e93",
+      "bytes": 2372
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/run.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/run.stdout.raw.txt",
+      "sha256": "bdf72008ffabd32aa79b0e7c9dedad9cd439568c205b3370e929a1c05322b221",
+      "bytes": 3054
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/scenarios.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/scenarios.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources-before.json",
+      "sha256": "ecef521182e254d2856cbb8736d3cd76a038457dab17749cfb0328c6003fb122",
+      "bytes": 1550
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/configs.json.read.snapshot",
+      "sha256": "f3c36657e1d094750e957c8bbe96d97b48e4efeca74a57307e7588d308346eb6",
+      "bytes": 409
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/core.mjs.read.snapshot",
+      "sha256": "911d106dc92f665bbc7fdb4a73169832e96d477fcafef9e84769e0fcde0876c0",
+      "bytes": 12839
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/model.test.mjs.read.snapshot",
+      "sha256": "58432f2e5d2ef33b73eabe1ec5ab0812d84ac033da91620ff850c1011a89d32f",
+      "bytes": 9193
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/README.md.read.snapshot",
+      "sha256": "bcd2fbb2975233769216c80e424562d9e86473d70bf49d19aa6492e572363093",
+      "bytes": 6431
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/run.mjs.read.snapshot",
+      "sha256": "dc87f2032d52be9537882ba9a39ebca20dfb60e0704a890290c4fce2fb2ff8b1",
+      "bytes": 1689
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/sources/scenarios.mjs.read.snapshot",
+      "sha256": "a99c568e862e91d5811db76b1af961644383e29dca2009fbf81857b4ed023c28",
+      "bytes": 9580
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-01/static-checks.metadata.json",
+      "sha256": "371a07004f0caab727e76f3b362b12045ecfd33eb29e77f6a46b03371589a3a0",
+      "bytes": 2695
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/model.test.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/model.test.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/run.metadata.json",
+      "sha256": "4c1c5337116c533d339eeae6c30c47a796a87022b7c35a7b4194f4295504a881",
+      "bytes": 2566
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/run.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/run.stdout.raw.txt",
+      "sha256": "524ec25b8c50c5407c4a9d9c4c36093b1ecb7b4d61a89a62461452ae3e1546ba",
+      "bytes": 3195
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/scenarios.check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/scenarios.check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources-before.json",
+      "sha256": "69202abc2a60b31fe83afe966d26ed0799fb0cb599dc59b8cd3fd77496858b3f",
+      "bytes": 1550
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/configs.json.read.snapshot",
+      "sha256": "f3c36657e1d094750e957c8bbe96d97b48e4efeca74a57307e7588d308346eb6",
+      "bytes": 409
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/core.mjs.read.snapshot",
+      "sha256": "911d106dc92f665bbc7fdb4a73169832e96d477fcafef9e84769e0fcde0876c0",
+      "bytes": 12839
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/model.test.mjs.read.snapshot",
+      "sha256": "25ca162aad6d514798780e5a01d4df500c43adf18b1b426a67ec5b7f089bc1da",
+      "bytes": 11314
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/README.md.read.snapshot",
+      "sha256": "17b5f74b7de111cb2b8c3cfc0dc303538c42b8047b9641f977579bf60a26855f",
+      "bytes": 6698
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/run.mjs.read.snapshot",
+      "sha256": "dc87f2032d52be9537882ba9a39ebca20dfb60e0704a890290c4fce2fb2ff8b1",
+      "bytes": 1689
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/sources/scenarios.mjs.read.snapshot",
+      "sha256": "afc5619a9c3e49b32fd0fcdfb7f1578fb788bea6cbd9f72e7018da14b4e4ed2e",
+      "bytes": 11626
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-02/static-checks.metadata.json",
+      "sha256": "2863ad5f79af9e2e2b682cd73857b5155d4db9904b2a9d4616d8c707e8b82b55",
+      "bytes": 1368
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/run.metadata.json",
+      "sha256": "a6188f7dbec26d0807452a011282e2195508c7e34cf80234a28fdce865c52dc5",
+      "bytes": 4367
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/run.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/run.stdout.raw.txt",
+      "sha256": "4a24411f4b9c1acd9a4bee04b1f8fe0048e9738eda5a1f807cb06cdc65a050e8",
+      "bytes": 3195
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources-before.json",
+      "sha256": "28bcafd1561066d56f00caa250d472b742e4c09b56316e49d5ad31d36d7e0b9c",
+      "bytes": 1550
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/configs.json.read.snapshot",
+      "sha256": "650d72146e457b39680e9cc94fbaec5a1b92d95ec4ebd196fa4f0dde4143d53b",
+      "bytes": 458
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/core.mjs.read.snapshot",
+      "sha256": "f8d52522771eae59d86dd10417183065d14c42242d258acdcf209107387b7bfc",
+      "bytes": 14195
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/model.test.mjs.read.snapshot",
+      "sha256": "946a3912202c409b9f953090157f7b948bdc71b9d3c9f98b32889047cd8328b6",
+      "bytes": 13809
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/README.md.read.snapshot",
+      "sha256": "17b5f74b7de111cb2b8c3cfc0dc303538c42b8047b9641f977579bf60a26855f",
+      "bytes": 6698
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/run.mjs.read.snapshot",
+      "sha256": "de1c1b49054637fd8435895f08ff2d2551c333d64f1a31920dec9f677c6f98a5",
+      "bytes": 2087
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/attempt-03/sources/scenarios.mjs.read.snapshot",
+      "sha256": "096d3ba35ae1d378b8028be2ffeb3e422e0c0342c5abe37e51c7f3c2f0c000ec",
+      "bytes": 13223
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/budget-fixtures.json",
+      "sha256": "9b3d94c98b6e87a0462686e496bf762b166d4c0eab2ee770af420c61880b07d6",
+      "bytes": 259706
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/closing-hashes.json",
+      "sha256": "f52d79d39b572c8fd917823e129387da760e5714d0128200a31f4d849879b900",
+      "bytes": 6973
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/contract-map.json",
+      "sha256": "0c50452fd0983344efcf0f5c9dddffb99fb965d742b7b5997d9048a96dd8af4b",
+      "bytes": 2524
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/counterexamples.json",
+      "sha256": "3e4cac6a2d4810a8deddcc5c14d2ab400b55360d0e4e522801e8cb97e81892bd",
+      "bytes": 68195
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/crash-cuts.json",
+      "sha256": "26eda32a8feebddd0e38a77871fc9d895c4b4c90f88be4e328a11792d556988a",
+      "bytes": 54769
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/execution-association.json",
+      "sha256": "e48e33c93f11cd3bf7ed8527275a0fe61875604ab6c5706bb10f2474e4bdb8e6",
+      "bytes": 3767
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/format-check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/format-check.stdout.raw.txt",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/format-write.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/format-write.stdout.raw.txt",
+      "sha256": "390775d36bb6c9d6b6f9e1114908fdfa173e611c10da7bc1c22c779cebe64ab4",
+      "bytes": 328
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/format.metadata.json",
+      "sha256": "d073d1a6d085b97e134810f32defe5ac86db73351ed5f9476928fac36ec1422b",
+      "bytes": 2479
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/formatter.json",
+      "sha256": "24dc5a10fee126c41b85cd2037ed8dc6978f9dd65a56cdf44646d0729fe3de87",
+      "bytes": 374
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/handoff.md",
+      "sha256": "7290b2aaf6487488a9c398c6af5a7216c337b946f1c267d2a3c4d5fe56dc1c7b",
+      "bytes": 2746
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/inputs-after.json",
+      "sha256": "75014dfb0f479631bdef523148aca47186c787324fe99219f78169280227a713",
+      "bytes": 4907
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/inputs-before.json",
+      "sha256": "70831b6946724eb1a1717629e3c8be6956af49af32b7f9e6b7b3b8816e7b67d4",
+      "bytes": 3082
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/not-run.json",
+      "sha256": "2117887a62a0c474f28a858eaabcae50abd044ffb62d9253c1b56d0e88f2c4e1",
+      "bytes": 1145
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/owned-git-status.metadata.json",
+      "sha256": "e3fc53093954dbfb9d002302e4267e2e49a3916590f4bb62668c15170aadf0ee",
+      "bytes": 590
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/owned-git-status.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/owned-git-status.stdout.raw.txt",
+      "sha256": "6aa988335676effbff144b79fcbe9cdba7136a11f80ce544e3ed7af00f117ba1",
+      "bytes": 256
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/peer-review.json",
+      "sha256": "6340207cf0a57865d74f038b74cdfcb3b4366851c759fe41bb15a42f4f5c2325",
+      "bytes": 1560
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/previous-handoff.md",
+      "sha256": "a48235043f4aee36b00aebb861ffaf4f2482e759f6f3c93e904466b4d3b5681e",
+      "bytes": 2977
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/previous-status.json",
+      "sha256": "dee63d3ed2893e615fbb093b69ba33e03677f37c17d6068a84e199f401c72cb8",
+      "bytes": 1809
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/report.md",
+      "sha256": "8ef49bfa56966de56fc7f905e234dec8ad289bcb2e3dbb940769d29470691b93",
+      "bytes": 7105
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/results-summary.json",
+      "sha256": "da4519ac78e4ee525024147a0f3f8cca5132f889e825c89253873e7212a93a53",
+      "bytes": 5921
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/reused-inputs-final.json",
+      "sha256": "20c10968c92c9d772aa71c40fd6b97173b288a58ea6eb66bf35cf0472df7c0b3",
+      "bytes": 4673
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/root-ci-request.json",
+      "sha256": "3148378e5253824f86765f57b57fb59fdd2ae736294170e7e10116300b48d704",
+      "bytes": 508
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/scope.json",
+      "sha256": "43e76e292909f8b5792c9f7e155210b3d24202867c7556d45239eadc5cd957e7",
+      "bytes": 1211
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/sources-final.json",
+      "sha256": "931fd9be436e0f64ec8422400294779b566fca2f87ae92c46aa65b8f10684c79",
+      "bytes": 1736
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/batches/consensus-composed-handoff-recovery-20261016/witnesses.json",
+      "sha256": "bb4a8e79c4d6f634cbdaa8c26e3c53d33434259bfca9161fd902931a94d54131",
+      "bytes": 236869
+    }
+  ],
+  "finalAttempt": "03",
+  "runtime": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "primaryMatrices": {
+    "retained": {
+      "observedStates": 692,
+      "cuts": 32,
+      "traceEntries": 2313,
+      "componentTransitions": 2409,
+      "maxTraceDepth": 74,
+      "replays": 33
+    },
+    "exiting": {
+      "observedStates": 373,
+      "cuts": 21,
+      "traceEntries": 1278,
+      "componentTransitions": 1341,
+      "maxTraceDepth": 60,
+      "replays": 22
+    }
+  },
+  "assertionGroups": 8,
+  "actualBadSignCounterexamples": 2,
+  "graphExhausted": false,
+  "SafetyCoreCalled": false,
+  "assumptions": "trustedH0,typed externally supplied validH1 proof,perheight alpha-renaming of unchanged sixfield singleheight/keyRecovery,deterministic execution,atomic image,exclusive signer",
+  "review": "two parallel read-only AI reviews;029-R1 timebudget fixed;professional not_run",
+  "executionHistory": "attempt01 passes7groups but source review found last-replay budget gap;attempt02 repairs+8groups;attempt03 final scoped formatted bytes+8groups;earlier outputs retained",
+  "nodeProcesses": 11,
+  "nodeProcessExitCodes": "all0;expected mutants and controlled interrupted budget fixtures asserted within consumer",
+  "rootCi": "requested_not_applied",
+  "standardHandoff018": "manager passed,not repeated or synced over019WIP",
+  "globalFilesWritten": false,
+  "oldModulesWritten": false,
+  "original015Retried": false,
+  "F001": "open",
+  "professionalApproved": false,
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false,
+  "softwareVersionChanged": false,
+  "commitOrTagCreated": false
+}

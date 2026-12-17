@@ -1,0 +1,150 @@
+[
+  {
+    "name": "complete canonical crash-cut matrices and nonempty changed-weight/exiting witnesses",
+    "result": "passed",
+    "evidence": [
+      {
+        "name": "retained",
+        "replays": 33,
+        "cuts": 32,
+        "maxDepth": 74,
+        "totalSteps": 2313
+      },
+      {
+        "name": "exiting",
+        "replays": 22,
+        "cuts": 21,
+        "maxDepth": 60,
+        "totalSteps": 1278
+      }
+    ]
+  },
+  {
+    "name": "unknown recovery and known HALT cannot be overridden by ready Handoff or second slot",
+    "result": "passed",
+    "evidence": {
+      "unknownBlocksEnable": true,
+      "knownRollback": true,
+      "cloneSignal": true,
+      "otherSlotReallyOfferedSign": true
+    }
+  },
+  {
+    "name": "unsupported rules retain applied H1;install still requires actual recheck before H2",
+    "result": "passed",
+    "evidence": {
+      "effects": [
+        1,
+        1
+      ],
+      "upgradedAfterRecheck": true,
+      "steps": 66
+    }
+  },
+  {
+    "name": "missing local data and one flushed-but-unconfirmed projection cannot enable H2",
+    "result": "passed",
+    "evidence": {
+      "missingProfiles": [
+        "missing-history",
+        "missing-block",
+        "missing-execution"
+      ],
+      "unacknowledgedApplyCuts": [
+        {
+          "slot": "r1",
+          "cut": 41
+        },
+        {
+          "slot": "h",
+          "cut": 44
+        }
+      ],
+      "tornPhysicalImage": "not modeled;old atomic image assumption retained"
+    }
+  },
+  {
+    "name": "complete-context envelope rejects all seven mismatches and unbound candidate",
+    "result": "passed",
+    "evidence": {
+      "fields": [
+        "networkID",
+        "chainID",
+        "genesisHash",
+        "height",
+        "rulesDigest",
+        "setDigest",
+        "parentHash"
+      ],
+      "chainHighBitChecked": true,
+      "sixFieldRejected": true,
+      "unboundBRejected": true,
+      "wireValidation": false
+    }
+  },
+  {
+    "name": "stale H1 ACK cannot settle H2 write;current ACK requires flush;old Sign rejected but old bytes may resend",
+    "result": "passed",
+    "evidence": {
+      "oldHeightAckRejected": true,
+      "currentAckAfterFlush": true,
+      "oldVoteSignRejected": true,
+      "oldBytesResendWithoutNewSign": true
+    }
+  },
+  {
+    "name": "two cross-component mutations produce actual bad Sign traces;correct consumer rejects same prefixes",
+    "result": "passed",
+    "evidence": [
+      {
+        "mutation": "missing-admission-gate",
+        "steps": 6,
+        "violations": [
+          {
+            "id": "C01",
+            "detail": "actual H2 Sign without confirmed historical application/transition/support"
+          },
+          {
+            "id": "C02",
+            "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+          }
+        ],
+        "rejectedAt": {
+          "step": 1,
+          "slot": "r2",
+          "action": {
+            "type": "VerifyHistory"
+          }
+        }
+      },
+      {
+        "mutation": "missing-recovery-completion",
+        "steps": 25,
+        "violations": [
+          {
+            "id": "C02",
+            "detail": "actual H2 Sign before Recovery H1 completion/recheck"
+          }
+        ],
+        "rejectedAt": {
+          "step": 11,
+          "slot": "h",
+          "action": {
+            "type": "BeginWrite",
+            "kind": "apply",
+            "image": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+]

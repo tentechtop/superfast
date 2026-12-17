@@ -1,0 +1,13 @@
+{
+  "id": "MANAGER-WALLET-018",
+  "preparedAt": "2026-10-16T07:11:18Z",
+  "status": "delivered_standard_cli_passed",
+  "targetThreadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+  "scope": "Default handoff Git ENOBUFS collector,not business or blocked015",
+  "prompt": "MANAGER-WALLET-018：017候选登记后，修复**标准handoff命令的Git清单采集超限**。这是新确认的本地工具缺陷，不涉及原015/F001/网络元数据拒绝，也不以切环境重试受拒操作。\n\n管理者2026-10-16T07:09:04Z实际 node scripts/handoff.mjs check exit1：“Git 状态读取失败，不能生成可信源码清单”。07:10:37Z只读定向Git采集确认：spawnSync git ls-files --cached --others --exclude-standard -z 的status=null、signal=SIGTERM、error.code=ENOBUFS，stdoutBytes=1052672、stderrBytes=0。scripts/handoff.mjs:48默认spawnSync未给maxBuffer；当前原源SHA906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f。017证据wrapper用64MiB对同模块采集通过是当次metadata结果，保留它但不能表述默认node/npm入口已通过。保留017开始前失败/临时wrapper/metadata历史，不覆盖。\n\n目标：让标准node/npm handoff入口在当前仓库完整读取Git清单、保留原过滤/排序/LF哈希/路径边界和错误拒绝，不能截断stdout后当完整结果、排除更多dirty路径或改source过滤来绕过。例行修复优先最小明确maxBuffer（沿017已实证64MiB可选），所有spawn error/signal/非零仍拒绝并给简短可诊断错误，不输出整份文件列表/凭据。无需为一次低影响选项改动重写为新工具框架，不新增无必要镜像测试。\n\n精确可写：scripts/handoff.mjs 的git采集选项/最小错误信息；新 docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/；你单一拥有的current/SESSION_LOG/生成视图/source snapshot和若现规则要求的该脚本精确候选登记。只保存这个新delta，不改业务/Node/JNI/钱包源、协议/门槛、Gitignore/源选择规则/旧017闭包，不清理任何dirty或构建目录、改Git配置/全局环境。父目录AGENTS照常遵守，不改用户配置。\n\n验收：保存原源/精确diff和管理者失败关联，修后先标准 node scripts/handoff.mjs check 应真实完成Git采集并只报告本次脚本的预期source漂移；若有其他差异必须核对来源而非直接sync。对这个小工具修订完成必要源码/选项核查后，单一集成者保存真实进度并按原规则sync/check；最终应由无wrapper/无环境替换的标准node入口通过，必要npm入口只查原alias后复用同实现，不重复跑业务。记录原失败与修后实际退出/错误及sourcecount/digest，只说明metadata检查，不当业务或全冻结/资金通过。无需重跑freeze矩阵、TS/Go/C/JS/Hermes、包/设备/API或旧015；若工具出现新的实际拒绝照原样保存后停该动作，不换环境/说法。\n\n本批没有真实节点共识/同步/区块或钱包资金实现，不提升F001/专业/认证/资金/完整冻结/里程碑，不打完成tag或push发布。交付自己的精确closure/handoff，管理者会读，无需跨对话回信。",
+  "confirmedAt": "2026-10-16T07:14:18Z",
+  "dependencyResolved": "017completed;119local references matched;standarddefault collector failure confirmed",
+  "turnId": "01a1438e-1365-77a2-a91e-c3807c5e1e38",
+  "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:71",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-handoff-git-inventory-fix-2026-10-16.json"
+}

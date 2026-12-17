@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T00:21:59Z",
+  "automationId": "superfast",
+  "coveredTriggers": [
+    "2026-10-15T23:59:45.648Z",
+    "2026-10-16T00:09:45.895Z",
+    "2026-10-16T00:19:41.074Z"
+  ],
+  "observation": {
+    "walletPreviousTurn": "01a14008-35c5-7c92-9c3b-7d687cc0c84c",
+    "nodePreviousTurn": "01a14008-693f-7e00-a4bc-660e841eb474",
+    "bothStates": "notLoaded/interrupted",
+    "repeatInterruption": true,
+    "rootCause": "unverified",
+    "latestWorkTurnsHumanStopMessages": 0,
+    "wallet": "Final ARM64 build raw completed successfully at 14:49; current APK/source association and final handoff still missing. Prior 14:11 association explicitly stale after later guards. WIP saved.",
+    "node": "Enablement-anchor batch still in_progress; 14:12 baseline/contract/source-before present; last interrupted turn contains no code/tool actions.",
+    "freshReadyDelivery": false
+  },
+  "dispatches": [
+    {
+      "id": "MANAGER-WALLET-RESUME-007",
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "prompt": "管理者恢复 MANAGER-WALLET-RESUME-007：已核实原轮01a14008-35c5-7c92-9c3b-7d687cc0c84c为interrupted/notLoaded，未见新用户停止消息。仅接续原批次当前收尾点：agent-api-voice的14:49 build-arm64-final.raw显示成功；旧apk-verification是14:11，尚不能关联后来的guard/删除修复。请先完成当前APK的必要源码新鲜度核对、精确源码关联与有范围的交付说明，保存该目录handoff及实际未验项。已通过12项Agent guard/9项hold/14multipart和新包编译不重跑，源码无变化不重打包。实际麦克风/API/联网工具/APPUID持久化及USB授权仍未验；不代答用户、不读凭据。你最近已生成ci-replay-intent-race-plan，继续将节点精确归档review与适用CI差异明确登记，计划/语法不算远程CI通过。写范围沿用钱包packages/wallet-ui、native/ai-access/wallet-custody、Android、专属证据与由你单写的全局交接/manifest；节点WIP只读，先审漂移不能刷新摘要掩盖未审部分。完成可审收尾后直接继续既定恒定时间原生恢复provider最小实现，复用payload/libsecp/MbedTLS/AEAD/vault_store，不等待设备才能做的步骤。每个实际小交付及时保存恢复点，避免再中断丢失状态；完整冻结/专业/逐笔资金权限和Windows取消保持。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f4c-176f-7152-b95d-2e78c43219cb\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "id": "MANAGER-NODE-RESUME-007",
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "prompt": "管理者恢复 MANAGER-NODE-RESUME-007：核实01a14008-693f-7e00-a4bc-660e841eb474已interrupted/notLoaded且该轮无新用户停止消息，也没有开始后的源码/验证交付。接续原NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015；已有14:12的begin/contract/baseline-manifest与source-before保存，不再重复begin/旧归档或旧套件。请直接按contract先落实际anchor codec/严格绑定及必要拒绝校验代码与受影响验证，把最小可审实现及时写本批handoff/status，再继续Linux持久激活顺序与真实切点，避免整批结束前没有恢复点。完整验收保持原MANAGER-NODE-004：锚ACK后log缺失/替换/domain/header/baseline不匹配在boot/checkpoint/clean写前拒绝；首次激活切点明确恢复或拒绝，无锚非空旧log不认领，未知IO无假ACK及旧HALT/未决不能绕过。复用Pebble/durablelog/identity lease/guard。可写native/node-runtime/internal/boot、受影响host测试/README、本node-infra批次与.build；共享协议/存储/资金模块及全局CI/manifest/设备不写。真实Linux进程和注入分开留原输出、精确hash、失败/未覆盖与集成请求；已过旧crypto/ledger等不重跑。当前全局NEXT_TASK仍过期由钱包维护，不影响你独立编码；不得以旧通过认定新代码或声称外部freshness/整组回滚已解决。完整冻结/专业/资金门槛及Windows取消保持，无需给其他对话回信。",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a13f65-045e-7c52-8b21-c46469c0deb6\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a14215-e133-7911-9468-ff306afcd60b",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:2",
+      "latestComment": null
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a14216-10e5-7aa0-ab9d-826adc1dff0a",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:2",
+      "latestComment": "我会从已有归档接续启用锚实现，先落代码和恢复点，再验证日志缺失、替换及中断后的恢复行为。语音 API 需求已交给钱包对话，本批继续只改节点专属路径。"
+    }
+  ],
+  "handoffCheck": {
+    "exitCode": 1,
+    "reason": "NEXT_TASK generated view remains stale; global files left to integrator"
+  },
+  "managementChange": "Smaller reviewable checkpoints requested inside existing batches; no duplicate begin/archive, tests or new work chats",
+  "userAction": "No additional authorization request; pending USB question belongs to wallet/human",
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false,
+  "notification": {
+    "decision": "NOTIFY",
+    "reason": "Repeated interruptions materially delayed final delivery overnight; cause is not established; both chats now confirmed active"
+  },
+  "nextAction": "Review wallet source-bound Agent/API-voice final delivery and node enablement-anchor implementation; preserve native-recovery and trusted funds-loop goals"
+}

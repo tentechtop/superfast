@@ -1,0 +1,95 @@
+{
+  "at": "2026-10-16T02:38:22.405Z",
+  "result": "passed",
+  "facts": [
+    {
+      "mode": 1,
+      "name": "create-init-error",
+      "passed": true,
+      "raw": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/create-init-error.stdout.raw"
+    },
+    {
+      "mode": 2,
+      "name": "condition-init-error",
+      "passed": true,
+      "raw": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/condition-init-error.stdout.raw"
+    },
+    {
+      "mode": 3,
+      "name": "idle-wait-error",
+      "passed": true,
+      "raw": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/idle-wait-error.stdout.raw"
+    },
+    {
+      "mode": 4,
+      "name": "worker-wait-error",
+      "passed": true,
+      "raw": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/worker-wait-error.stdout.raw"
+    }
+  ],
+  "commands": 13,
+  "commandLog": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/commands.json",
+  "linux": "/tmp/superfast-custody-timer-20261016-3r8Ooa",
+  "consumer": {
+    "path": ".build/collaboration/node-infra/custody-timer-faults-20261016/timer-faults",
+    "bytes": 4122712,
+    "rawSha256": "52a5310fa3ea4aeb77febe2f8235c32af41b375bffe00617c9057326d5350caa"
+  },
+  "source": {
+    "path": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/timer_faults.c",
+    "rawSha256": "641fa28215ba62b6519d2ae1a3b53263d1ba7114aca34b186552dc8b905979dd"
+  },
+  "linkedLibraries": [
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libcustody_host.a",
+      "bytes": 58164,
+      "rawSha256": "7cd8398e8a77a6700bf26f59477177fcfd0517cf1d3317d38fc2618667d7f359",
+      "in005Closure": true,
+      "role": "005 production archive"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libnh_public_gcm.a",
+      "bytes": 186392,
+      "rawSha256": "0cf498095b5672eb9e290ee2f247386e87ae00a9bb17cf3c157aff3fe0b3f519",
+      "in005Closure": true,
+      "role": "public fixture AEAD, never production"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/libsuperfast_recovery_provider.a",
+      "bytes": 231584,
+      "rawSha256": "f753e8834b2a91a7c6100903bbe70a363e38780674741753c23a533258006c65",
+      "in005Closure": true,
+      "role": "005 production archive"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/libnr_primitives.a",
+      "bytes": 581792,
+      "rawSha256": "ab5a08686c810fc2b2699fd9c8f393265e52862748cf41041a6d7f48d75341ef",
+      "in005Closure": true,
+      "role": "005 production archive"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/secp-build/lib/libsecp256k1.a",
+      "bytes": 1487802,
+      "rawSha256": "b06f709ea2ea9e5c77e227c1c2370dee72e01bb9ddb88921533b73e80d0d2744",
+      "in005Closure": false,
+      "role": "producer-linked auxiliary secp256k1 pinned source 6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libcustody_storage.a",
+      "bytes": 113472,
+      "rawSha256": "acb6788135fc7a3becddd5a85a30ae419e0978dcc15ee5e4cfb357e3d9910cc6",
+      "in005Closure": true,
+      "role": "005 production archive"
+    }
+  ],
+  "normalHostArchiveUnchanged": true,
+  "normalArchiveTestSeams": false,
+  "newProcesses": 4,
+  "wrapperInjection": "pthread creation/cond initialization failures; real cond wait then EINVAL while mutex re-acquired",
+  "materials": "ephemeral native RNG/recovery payload only; no secret values logged",
+  "oldSuitesRepeated": false,
+  "androidAppUidAuth": "not_run",
+  "physicalFaults": "not_run",
+  "F001": "open; no fix evidence evaluated"
+}

@@ -1,0 +1,23 @@
+diff --git a/docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/recovery.go.before.snapshot b/native/node-runtime/internal/recovery/recovery.go
+index 6d60229..ba17d94 100644
+--- a/docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/recovery.go.before.snapshot
++++ b/native/node-runtime/internal/recovery/recovery.go
+@@ -198,6 +198,8 @@ func knownJournalHistoryFault(err error) bool {
+ 	return strings.HasPrefix(e.Code, "REPLAY_") && e.Code != "REPLAY_INTERNAL"
+ }
+ 
++// Snapshot refuses a stopped parent without closing the owned journal. A read
++// overlapping parent termination may linearize at the parent's health check.
+ func (s *Session) Snapshot() (signedjournal.StateView, Status, error) {
+ 	if s == nil || s.core == nil {
+ 		return signedjournal.StateView{}, Status{}, ErrClosed
+@@ -208,6 +210,9 @@ func (s *Session) Snapshot() (signedjournal.StateView, Status, error) {
+ 	if c.closed {
+ 		return signedjournal.StateView{}, Status{}, ErrClosed
+ 	}
++	if _, err := c.storage.Snapshot(); err != nil {
++		return signedjournal.StateView{}, Status{}, err
++	}
+ 	v, err := c.journal.Snapshot()
+ 	if err != nil {
+ 		return signedjournal.StateView{}, Status{}, err

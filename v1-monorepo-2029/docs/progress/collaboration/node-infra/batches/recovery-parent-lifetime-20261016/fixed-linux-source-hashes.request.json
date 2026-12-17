@@ -1,0 +1,17 @@
+{
+  "name": "fixed-linux-source-hashes",
+  "program": "wsl.exe",
+  "args": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "find",
+    "/tmp/superfast-recovery-parent-20261016-CVMfc1/source",
+    "-type",
+    "f",
+    "-exec",
+    "sha256sum",
+    "{}",
+    "+"
+  ]
+}

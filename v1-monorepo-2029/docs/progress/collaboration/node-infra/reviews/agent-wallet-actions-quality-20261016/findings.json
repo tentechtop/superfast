@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "dispatch": "MANAGER-NODE-027",
+  "closureRawSha256": "b5afcf3d91b5381ac26e3b3df3bed516bfe3c61c3d34957ff1cbe26166ea1f41",
+  "disposition": "needs_changes",
+  "findings": [
+    {
+      "id": "027-Q1",
+      "priority": 2,
+      "severity": "P2",
+      "status": "source_confirmed_not_runtime_reproduced",
+      "title": "取消动作保存后，storageBusy无法在当前页释放",
+      "file": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "line": 705,
+      "endLine": 707,
+      "fixedRawSha256": "110a37ce853b28ef2b100f1efda3d0b681a4bac3ab49817a72357c5d3762fc1a",
+      "fixedSnapshot": "docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/FIX014-2-AiChatPanel.tsx.read.snapshot",
+      "trigger": [
+        "前台文字模式，已有可取消/重查的钱包动作",
+        "changeWalletAction在680设storageBusy=true并在688等待真实持久化promise",
+        "promise尚未settle时点击composer取消请求（AgentWalletApp325-329）",
+        "cancel调用stopOperation209-226递增epoch并清空pending缓存，未清storageBusy",
+        "promise resolve/reject后，705-707的isCurrent旧token为false，跳过setStorageBusy(false)"
+      ],
+      "impact": "当前页chat.busy持续为true，发送/设置/动作卡及唯一重新读取入口被禁用；必须经切页/后台返回等deactivate/reload流程恢复。没有资金授权绕过或真实模型/设备复现结论。",
+      "relatedLocations": [
+        {
+          "file": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "lines": "1076,1091-1098",
+          "reason": "busy包含storageBusy，公开cancel失效epoch"
+        },
+        {
+          "file": "packages/wallet-ui/src/AgentWalletApp.tsx",
+          "lines": "325-329",
+          "rawSha256": "81763daa6e98fb59fad589fba1da415b16033d1988323f74d35bdad69f7ad241",
+          "reason": "busy期间取消仍可触达"
+        },
+        {
+          "file": "packages/wallet-ui/src/AgentWorkPanel.tsx",
+          "lines": "57,102-110",
+          "rawSha256": "edacefbb301012f98a10a885c618b09dd56c348a87f2aff02e9b318306335807",
+          "reason": "重新读取也被chat.busy禁用"
+        },
+        {
+          "file": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "lines": "399-400,659-661",
+          "reason": "设置入口禁用；changeWork同类清理模式需一并定向核对"
+        }
+      ],
+      "requestedChange": "由钱包所有者释放被取消操作的UI busy所有权，同时保留pending写栅栏和未知ACK缓存失效；迟到旧owner不得清新操作busy/cache。pending结束后同页可真正重新读取AgentData，不能只把旧cache当新。",
+      "targetedValidationRequest": "覆盖前台动作resume/cancel保存pending→用户取消→promise resolve及reject；不导航，不复用旧cache，pending写栅栏保留至完成，同页重读可用；旧finally不得清切页后新owner状态。当前纯fence/脚本模型测试没有组件storageBusy覆盖。",
+      "reviewExecution": "none;source reasoning only",
+      "authorSourceChanged": false
+    }
+  ],
+  "newExecutions": 0,
+  "sourceWrites": 0
+}

@@ -1,0 +1,16 @@
+{
+  "helper": "ci_wiring_readonly",
+  "scope": "Fixed009 workflow/package and narrow installed JDK primary-source text audit",
+  "fileWritesByHelper": 0,
+  "programCompilerVmOrTestExecution": false,
+  "networkDeviceServiceAccess": false,
+  "wiringResult": "No fixed009 workflow/package wiring issue found; exact eight compile inputs covered, one Java job and only one package script delta",
+  "jdkArchive": "D:/SoftwareSpace/JAVA/java21/jdk21/lib/src.zip",
+  "archiveRawSha256": "9785b139f7d7fcd42818a6118ecb6023d92cc2d6b8629ca3442e63d85ec3e67d",
+  "sourceReferences": [
+    {"entry": "jdk.compiler/com/sun/tools/javac/main/Main.java", "lines": [97, 221, 222, 223, 224], "fact": "JDK_JAVAC_OPTIONS named and passed to CommandLine.parse before compilation"},
+    {"entry": "jdk.internal.opt/jdk/internal/opt/CommandLine.java", "lines": [108, 109, 110, 111, 112, 113, 114, 115, 116, 248, 249, 250, 251, 252, 253, 254, 255, 256], "fact": "Read env options first, append argv and expand argument files"},
+    {"entry": "java.base/java/lang/System.java", "lines": [1131, 1132, 1133, 1134, 1135], "fact": "Windows environment lookup documented as case-insensitive; current filter case handling not run"}
+  ],
+  "professionalOrIndependentRuntimeCredit": false
+}

@@ -1,0 +1,31 @@
+{
+  "executions": 1,
+  "exitCode": 0,
+  "selector": "^(TestRecoveryParentLifetime|TestRecoverySessionCopiesSnapshotAndClose)$",
+  "fixedProductionRawSha256": "b06882bc7ba4877a9d57ccf9bc0635350f2f012c3c4083dd705c573b5ebdee33",
+  "testRawSha256": "16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23",
+  "consumer": {
+    "path": ".build/collaboration/node-infra/recovery-parent-lifetime-20261016/recovery-parent-fixed.test",
+    "bytes": 25681896,
+    "rawSha256": "fab35c08dd0f88a6f1d6a4a1e3a4cb1635e5a3caa92b919ccb98c44fb739a0af"
+  },
+  "passedTests": 14,
+  "failedTests": 0,
+  "dataRaceWarnings": 0,
+  "parentCases": [
+    "    parent_lifetime_linux_test.go:275: parent=Close complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=Abort complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=HaltKnownHistory complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=ReportDevelopmentFailure complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=2 revision=2 fixed-files=8 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=Close complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=Abort complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=HaltKnownHistory complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=7 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim",
+    "    parent_lifetime_linux_test.go:275: parent=ReportDevelopmentFailure complete: live=4 post-terminal=12 rejected=12 child-closed=8 close-calls=9 released-records=3 revision=3 fixed-files=8 checkpoint-bytes=186; public synthetic report only, no IO injection or overlap claim"
+  ],
+  "parentCaseCount": 8,
+  "affectedChildCases": [
+    "    session_concurrency_linux_test.go:213: public lifecycle: pre-success=8 contending-success=3 contending-closed=5 post-closed=8 closers=5 records=2 revision=2; unverified, finalized/production/funds=false",
+    "    session_concurrency_linux_test.go:213: public lifecycle: pre-success=8 contending-success=7 contending-closed=1 post-closed=8 closers=5 records=3 revision=3; unverified, finalized/production/funds=false"
+  ],
+  "scope": "author targeted LinuxCGO -race,not independent/professional or real IO fault injection"
+}

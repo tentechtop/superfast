@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "dispatch": "MANAGER-NODE-026",
+  "result": "passed_targeted_author_validation_ready_for_independent_source_review",
+  "old": {
+    "sourceSha256": "02d04979b0698d63341d8715d879c5dfd616874dc9bf0a0b6660addd2211f7a2",
+    "consumerTestSha256": "16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23",
+    "executions": 1,
+    "exitCode": 1,
+    "expectedRejectionAssertionFailures": 96,
+    "failedIncludingGroups": 11,
+    "leafCases": 8,
+    "ELF": {
+      "path": ".build/collaboration/node-infra/recovery-parent-lifetime-20261016/recovery-parent-old.test",
+      "bytes": 25681856,
+      "rawSha256": "bf8671b7e420283feee086cd946501e348447740159c798f8ae029dba99c8dcd"
+    },
+    "raw": "docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/old-source-parent-lifetime-once.stdout.raw"
+  },
+  "fixed": {
+    "sourceSha256": "b06882bc7ba4877a9d57ccf9bc0635350f2f012c3c4083dd705c573b5ebdee33",
+    "consumerTestSha256": "16ab30acf265fbfa7e2dc41f97b657459ac1edf0328347d5b20242e48a6c5a23",
+    "executions": 1,
+    "exitCode": 0,
+    "topLevelTests": 2,
+    "passedIncludingGroups": 14,
+    "newParentLeafCases": 8,
+    "affectedExistingChildCases": 2,
+    "failed": 0,
+    "dataRaceWarnings": 0,
+    "parentAliveSamples": 32,
+    "postTerminalRefusals": 96,
+    "explicitChildClosedSamples": 64,
+    "childCloseCalls": 72,
+    "ELF": {
+      "path": ".build/collaboration/node-infra/recovery-parent-lifetime-20261016/recovery-parent-fixed.test",
+      "bytes": 25681896,
+      "rawSha256": "fab35c08dd0f88a6f1d6a4a1e3a4cb1635e5a3caa92b919ccb98c44fb739a0af"
+    },
+    "raw": "docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/fixed-parent-and-affected-child-race.stdout.raw"
+  },
+  "testCoverage": {
+    "parents": [
+      "clean Close",
+      "Abort",
+      "acknowledged HaltKnownHistory",
+      "ReportDevelopmentFailure with public synthetic cause"
+    ],
+    "sessionAliases": 4,
+    "refusalRounds": 3,
+    "eachLiveState": "complete StateView/Status exact public fixture fields;unverified_development_state;finalized/production/funds false",
+    "eachRefusal": "zero StateView/Status;errors.Is parent ErrClosed/ErrHalted/ErrUnknown",
+    "resource": "real durablelog ErrLocked before childClose,then released reader;record count/sequence/revision2 or3",
+    "disk": "fixed journal/anchor/intent/enrollment/terminal file content stable after parent termination across reads/cleanup;replay186-byte key and existing identity raw unchanged",
+    "physicalPebble": "WAL/SST/MANIFEST excluded;existing adapter Get/reopen may rearrange files",
+    "restartProbes": "explicit normal boot running/Abort outside immutable read interval;clean/unclean classification or HALT/latch refusal preserved",
+    "failureCause": "Report API return and parentAbort preserve public cause;Snapshot exposes parentstate error only;not real IO fault injection"
+  },
+  "affectedOldTestReason": "Snapshot production source changed,so existing TestRecoverySessionCopiesSnapshotAndClose is rerun once with actual8reader/5closer contention;no broad old suite repeats",
+  "concurrency": {
+    "existingChildContendingSamples": [
+      "revision2:success3/closed5",
+      "revision3:success7/closed1"
+    ],
+    "existingPostClosed": "8 each fixture",
+    "parentStopOverlap": "not dynamically exercised/exhaustive;read may linearize at parent health check before overlapping stop",
+    "ioInterrupted": false,
+    "crossDeviceFencing": false
+  },
+  "environment": {
+    "Go": "1.24.6",
+    "Zig": "0.14.1 cached",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "1",
+    "race": true,
+    "downloadedTools": 0,
+    "globalCachesWritten": false,
+    "privateRoot": "/tmp/superfast-recovery-parent-20261016-CVMfc1"
+  },
+  "commandCount": 24,
+  "nonzeroCommands": [
+    {
+      "name": "old-source-parent-lifetime-once",
+      "exitCode": 1,
+      "classification": "expected regression failure"
+    },
+    {
+      "name": "production-diff",
+      "exitCode": 1,
+      "classification": "expected difference present"
+    },
+    {
+      "name": "new-consumer-diff",
+      "exitCode": 1,
+      "classification": "expected difference present"
+    },
+    {
+      "name": "closing-handoff-check",
+      "exitCode": 1,
+      "classification": "expected global source snapshot drift:exact2owned Go paths;integration owner must sync"
+    }
+  ],
+  "repositoryExecutionInputs": 159,
+  "executionInputMismatches": 0,
+  "runtimeFilesNow": 63,
+  "oldRuntimeFiles": 62,
+  "oldRuntimeFilesChanged": 1,
+  "newRuntimeFiles": 1,
+  "originalSessionConcurrencyTestUnchanged": true,
+  "fixtureUnchanged": true,
+  "parentAndSharedInterfacesChanged": false,
+  "openingHandoffCheck": "passed",
+  "closingHandoffCheck": "failed expected exact two owned Go source paths;global files not rewritten",
+  "independentSourceReview": "pending manager-arranged wallet review",
+  "professionalValidation": "not_run",
+  "notRun": [
+    "other boot/account/crypto suites",
+    "23kill or previous sixrace sets",
+    "original015/F001/wallet C/JNI/permission/auth/device/network",
+    "new real IO fault injection",
+    "parentSnapshot-versus-stop interleavings exhaustiveness",
+    "physical power loss/disk faults/mobile platforms",
+    "P2P/consensus/finality/RPC/funds or protocol milestone completion"
+  ],
+  "F001": "open unchanged",
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false
+}

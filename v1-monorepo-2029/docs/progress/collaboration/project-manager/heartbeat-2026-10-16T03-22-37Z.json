@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T03:22:37Z",
+  "trigger": "2026-10-16T03:21:44.154Z",
+  "automationId": "superfast",
+  "orientation": [
+    "AGENTS.md latest replacement and on-disk rules",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "readOnlyChecks": {
+    "handoffStatusExitCode": 0,
+    "handoffCheckExitCode": 1,
+    "handoffCheckOutput": "交接检查失败: 生成视图过期: docs/progress/NEXT_TASK.md，先核对状态再 sync",
+    "dirtyPaths": 431,
+    "sourceDigestRefreshed": false
+  },
+  "workerSnapshot": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "hostId": "local",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:34",
+      "state": "active",
+      "turnId": "01a142a2-d1b7-72e1-a844-43e3bbf5f837",
+      "turnStatus": "inProgress",
+      "error": null,
+      "latestCommentary": "007 独立模块已保存。刚收到的 006 源码意见会另做一个小修订：补输入拒绝提示，核对共享停止状态的终检，区分写入完成与过期，并修正 JNI 异常清理。本次只做源码、静态和编译检查，不重试被拦截的执行性复核。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "hostId": "local",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:34",
+      "state": "active",
+      "turnId": "01a142b8-7fc1-72b3-b4cb-bb4967d16b38",
+      "turnStatus": "inProgress",
+      "error": null,
+      "latestCommentary": "源码确认：旧检查覆盖了串行恢复和关闭别名，尚未覆盖 recovery.Session 自身的并发读取与关闭。现有 API 没有 RecordCount 字段；我会用原 durablelog.Records() 核对记录数，并检查完整快照、文件和重开状态，不新增接口。"
+    }
+  ],
+  "actions": [],
+  "whyNoDispatch": "Both assigned batches active. Existing007 source correction acknowledged; node016 actual new consumer work proceeding. No new completed final delivery requires another batch.",
+  "F001": "open; original015 runtime not_run; source review and author fixes do not replace independent validation",
+  "globalWrites": false,
+  "managerBusinessSuitesRerun": false,
+  "deviceActions": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "userActionNeeded": false,
+  "notificationDecision": "DONT_NOTIFY"
+}
+

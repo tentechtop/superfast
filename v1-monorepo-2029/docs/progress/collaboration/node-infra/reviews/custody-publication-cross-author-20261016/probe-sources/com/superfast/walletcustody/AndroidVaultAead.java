@@ -1,0 +1,1 @@
+package com.superfast.walletcustody; import android.hardware.biometrics.BiometricPrompt; final class AndroidVaultAead { void cancel(){} BiometricPrompt.CryptoObject cryptoObject(){return new BiometricPrompt.CryptoObject();} }

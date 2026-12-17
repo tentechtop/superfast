@@ -1,0 +1,53 @@
+{
+  "commands": [
+    {
+      "name": "identity-stage",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-host-2026-10-16/development-identity.test",
+        "/tmp/superfast-custody-host-L2TSXy/identity.test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "identity-chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-custody-host-L2TSXy/identity.test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "identity-runtime",
+      "args": [
+        "env",
+        "SUPERFAST_SIGNED_JOURNAL_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/transactions/signed-journal-v0.1.json",
+        "/tmp/superfast-custody-host-L2TSXy/identity.test",
+        "-test.run=^TestDevelopmentIdentityReadOnly$",
+        "-test.v"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-custody-host-L2TSXy",
+  "binary": {
+    "path": ".build/native-custody-host-2026-10-16/development-identity.test",
+    "sha256": "e9b06f95df7526aececfd8547d27d2288a17e84e9c1c053fc41a2edffc4684cb"
+  },
+  "sources": [
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/journal.go",
+      "sha256": "9c82e098bc11d3adb56fa49e43c0782ffe3e83f0ed62b6f5a2710668294dedd1"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/identity_linux_test.go",
+      "sha256": "9e65cfae565ab7cd8f87fdd0176860cda6ad852ff61bc990d2875fd456abc26b"
+    },
+    {
+      "path": "tests/vectors/transactions/signed-journal-v0.1.json",
+      "sha256": "fcbffbdb8c7808fb67645ca22f7c0bb31d231775c4e60ebf7a7aed8376631170"
+    }
+  ],
+  "scope": "new read-only identity wrapper only; old signed journal/crypto/ledger suites not run; Linux amd64 CGO0, race not_run"
+}

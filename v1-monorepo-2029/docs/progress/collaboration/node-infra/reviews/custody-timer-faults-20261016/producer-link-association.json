@@ -1,0 +1,138 @@
+{
+  "at": "2026-10-16T02:40:25.327Z",
+  "closureRawSha256": "281c957d7562403004621cc9187a254325c2a7a412318fd24dad07245a0b6b7a",
+  "libraries": [
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libcustody_host.a",
+      "bytes": 58164,
+      "rawSha256": "7cd8398e8a77a6700bf26f59477177fcfd0517cf1d3317d38fc2618667d7f359",
+      "in005Closure": true,
+      "role": "005 production archive",
+      "closingRawSha256": "7cd8398e8a77a6700bf26f59477177fcfd0517cf1d3317d38fc2618667d7f359"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libnh_public_gcm.a",
+      "bytes": 186392,
+      "rawSha256": "0cf498095b5672eb9e290ee2f247386e87ae00a9bb17cf3c157aff3fe0b3f519",
+      "in005Closure": true,
+      "role": "public fixture AEAD, never production",
+      "closingRawSha256": "0cf498095b5672eb9e290ee2f247386e87ae00a9bb17cf3c157aff3fe0b3f519"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/libsuperfast_recovery_provider.a",
+      "bytes": 231584,
+      "rawSha256": "f753e8834b2a91a7c6100903bbe70a363e38780674741753c23a533258006c65",
+      "in005Closure": true,
+      "role": "005 production archive",
+      "closingRawSha256": "f753e8834b2a91a7c6100903bbe70a363e38780674741753c23a533258006c65"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/libnr_primitives.a",
+      "bytes": 581792,
+      "rawSha256": "ab5a08686c810fc2b2699fd9c8f393265e52862748cf41041a6d7f48d75341ef",
+      "in005Closure": true,
+      "role": "005 production archive",
+      "closingRawSha256": "ab5a08686c810fc2b2699fd9c8f393265e52862748cf41041a6d7f48d75341ef"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/recovery/secp-build/lib/libsecp256k1.a",
+      "bytes": 1487802,
+      "rawSha256": "b06f709ea2ea9e5c77e227c1c2370dee72e01bb9ddb88921533b73e80d0d2744",
+      "in005Closure": false,
+      "role": "producer-linked auxiliary secp256k1 pinned source 6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+      "closingRawSha256": "b06f709ea2ea9e5c77e227c1c2370dee72e01bb9ddb88921533b73e80d0d2744"
+    },
+    {
+      "path": ".build/native-custody-publication-2026-10-16/x86_64/libcustody_storage.a",
+      "bytes": 113472,
+      "rawSha256": "acb6788135fc7a3becddd5a85a30ae419e0978dcc15ee5e4cfb357e3d9910cc6",
+      "in005Closure": true,
+      "role": "005 production archive",
+      "closingRawSha256": "acb6788135fc7a3becddd5a85a30ae419e0978dcc15ee5e4cfb357e3d9910cc6"
+    }
+  ],
+  "producerRecipe": {
+    "path": ".build/native-custody-publication-2026-10-16/x86_64/build.ninja",
+    "rawSha256": "3341624a49750991c35ea5495b4635ccb8382818dfdb20f5b3e54c074be2aa56",
+    "lines": [
+      "build custody_publication_compatibility: C_EXECUTABLE_LINKER__custody_publication_compatibility_ CMakeFiles/custody_publication_compatibility.dir/F_/workSpace2029/superfast/tests/native/custody-publication/compatibility_test.c.o | libcustody_host.a libnh_public_gcm.a recovery/libsuperfast_recovery_provider.a recovery/libnr_primitives.a recovery/secp-build/lib/libsecp256k1.a libcustody_storage.a || libcustody_host.a libcustody_storage.a libnh_public_gcm.a recovery/libnr_primitives.a recovery/libsuperfast_recovery_provider.a recovery/secp-build/lib/libsecp256k1.a",
+      "  FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security",
+      "  LINK_FLAGS = -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments     -Wl,-z,max-page-size=16384 -static",
+      "  LINK_LIBRARIES = libcustody_host.a  libnh_public_gcm.a  recovery/libsuperfast_recovery_provider.a  recovery/libnr_primitives.a  recovery/secp-build/lib/libsecp256k1.a  libcustody_storage.a  -latomic -lm",
+      "  OBJECT_DIR = CMakeFiles\\custody_publication_compatibility.dir"
+    ]
+  },
+  "producerCmake": {
+    "path": ".build/native-custody-publication-2026-10-16/x86_64/CMakeCache.txt",
+    "rawSha256": "4741db6b2ce61fc85485d76b012035662226ea69a362e552b3499bd90b3f995c",
+    "pinnedSelections": [
+      "ANDROID_ABI:UNINITIALIZED=x86_64",
+      "ANDROID_PLATFORM:UNINITIALIZED=android-24",
+      "ETHASH_SOURCE_DIR:PATH=F:/workSpace2029/superfast/.build/native-recovery-provider-2026-10-15/deps/source/ethash-83bd5ad51acf7d7fdba215347cc805d51a194d2b",
+      "MBEDTLS_SOURCE_DIR:PATH=F:/workSpace2029/superfast/.build/native-recovery-provider-2026-10-15/deps/source/mbedtls-3.6.7",
+      "SECP256K1_SOURCE_DIR:PATH=F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+      "UTF8PROC_SOURCE_DIR:PATH=F:/workSpace2029/superfast/.build/native-recovery-full-2026-10-16/deps/source/utf8proc-1cb28a66ca79a0845e99433fd1056257456cef8b"
+    ]
+  },
+  "auxiliaryArchiveNotInClosure": [
+    ".build/native-custody-publication-2026-10-16/x86_64/recovery/secp-build/lib/libsecp256k1.a"
+  ],
+  "compiler": {
+    "version": "27.1.12297006",
+    "compiler": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe",
+    "compilerRawSha256": "047dfde05acc6fcce5af669e25cd8d40b4f509b8842d151d6d8a43a1c6a35fd6"
+  },
+  "consumerCompileCommand": {
+    "name": "compile-link",
+    "program": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe",
+    "args": [
+      "--target=x86_64-none-linux-android24",
+      "--sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot",
+      "-std=c11",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-protector-strong",
+      "-D_FORTIFY_SOURCE=2",
+      "-static",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/native/wallet-custody/host",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/native/wallet-custody/recovery",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/native/wallet-custody/payload",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/native/wallet-custody/store",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/native/wallet-task-journal",
+      "-Idocs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/locked-source/tests/native/vault-envelope",
+      "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/timer_faults.c",
+      "-Wl,--start-group",
+      ".build/native-custody-publication-2026-10-16/x86_64/libcustody_host.a",
+      ".build/native-custody-publication-2026-10-16/x86_64/libnh_public_gcm.a",
+      ".build/native-custody-publication-2026-10-16/x86_64/recovery/libsuperfast_recovery_provider.a",
+      ".build/native-custody-publication-2026-10-16/x86_64/recovery/libnr_primitives.a",
+      ".build/native-custody-publication-2026-10-16/x86_64/recovery/secp-build/lib/libsecp256k1.a",
+      ".build/native-custody-publication-2026-10-16/x86_64/libcustody_storage.a",
+      "-Wl,--end-group",
+      "-latomic",
+      "-lm",
+      "-Wl,--wrap=pthread_create",
+      "-Wl,--wrap=pthread_cond_init",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=pthread_cond_timedwait",
+      "-Wl,--wrap=calloc",
+      "-Wl,--wrap=free",
+      "-Wl,--wrap=vr_clear",
+      "-Wl,-z,max-page-size=16384",
+      "-o",
+      ".build/collaboration/node-infra/custody-timer-faults-20261016/timer-faults"
+    ],
+    "startedAt": "2026-10-16T02:38:19.777Z",
+    "exitCode": 0,
+    "endedAt": "2026-10-16T02:38:20.373Z",
+    "error": null,
+    "stdout": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/compile-link.stdout.raw",
+    "stderr": "docs/progress/collaboration/node-infra/reviews/custody-timer-faults-20261016/runs/attempt02/compile-link.stderr.raw",
+    "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ABI": "x86_64 Android API24 static Bionic running on WSL Linux"
+}

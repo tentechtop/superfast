@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T00:41:24Z",
+  "reviewerRole": "project_manager",
+  "scope": "Limited source/evidence review; no business tests rerun; not independent engineering, professional, side-channel or product acceptance",
+  "node": {
+    "batch": "NODE-INFRA-TERMINAL-FAULT-LATCH-20261016",
+    "sourceManifestSha256": "e7fbf72e1dde86271c281895004d50b51b9120d5205bb5dc33870fb4578a9819",
+    "contractSha256": "20b4aa1c34f28840cfef0f436a17a64f11194d8d2b5d3793ecfad84f2eb4c166",
+    "validationSha256": "6c9e7c1f204dbd45fd516fd29ba0329e35ba38c46295be5daa28d5b8446f01ad",
+    "currentSources": 45,
+    "sourceMismatch": 0,
+    "archivedBaseline": 41,
+    "archiveMismatch": 0,
+    "protectedOriginalSources": 35,
+    "protectedMismatch": 0,
+    "readPaths": [
+      "contract.md",
+      "handoff.md",
+      "validation.json",
+      "changes.json",
+      "fault_latch.go",
+      "fault_latch_linux.go",
+      "session.go startup/finish",
+      "halt.go"
+    ],
+    "checkedBehavior": [
+      "Any present/unreadable fault-latch image refuses startup before new logical writes",
+      "Observed boot/clean/HALT errors stop shared handle and attempt guarded immutable 481-byte latch",
+      "Original errors and marker failures joined; repeated Close/Abort retain terminal error",
+      "Normal R03 without observed error stays separate; unsafe root is not written"
+    ],
+    "rawEvidence": {
+      "formalCommands": 15,
+      "nonzeroExitCodes": 0,
+      "topLevelTests": 28,
+      "includingSubtests": 112,
+      "processSIGKILLs": 23,
+      "startupAcks": 3,
+      "refusals": 40,
+      "processRawSha256": "8a13104965b29267dbebfd35dbb6e01bef1ea8f6914bdcbb48eec9ddf5760c8b",
+      "sampledCleanWrittenError": {
+        "diskClean": true,
+        "markerBytes": 481,
+        "result": "refuse"
+      },
+      "sampledUncovered": [
+        "marker-open: absent marker may recover",
+        "error-before-marker-kill: absent marker may recover"
+      ],
+      "independentVector": {
+        "bytes": 481,
+        "invalid": 10
+      }
+    },
+    "nextNecessaryGap": "Observed intent/anchor/underlying resource Close failures are not fully connected to persistent fault latch",
+    "independentReview": "not_run",
+    "professionalReview": "not_run"
+  },
+  "wallet": {
+    "batch": "NATIVE-RECOVERY-PROVIDER-MINIMUM-20261016",
+    "closureSha256": "07b46e2aae0c492c99d7fc29cbb0a4c032751486d1d7edede99d6b84e0ca58e0",
+    "sourceAssociations": 16,
+    "sourceMismatch": 0,
+    "binaryAssociations": 8,
+    "binaryMismatch": 0,
+    "publicFactsSha256": "40086c026ccec51b6506bb291d2f4ad64b9a25100a8135df3cf89d28e42efe41",
+    "readPaths": [
+      "recovery_provider.h",
+      "recovery_provider.c",
+      "provider-lock.json selected dependency context",
+      "native-recovery-provider-minimum-candidate.md",
+      "closure.json",
+      "handoff.json",
+      "runtime-observation.json"
+    ],
+    "checkedBehavior": [
+      "Fixed exact m/44'/60'/0'/0/index; no automatic skip on invalid child",
+      "Reuse native HMAC/secp secret scalar operations, public-only identity output",
+      "Owned copies/wipe and per-step same-clock cancel/deadline checks",
+      "Private test seam behind separate compilation; production symbol sample has no injection export"
+    ],
+    "evidenceScope": {
+      "publicSeedIdentities": 72,
+      "rareValidSeams": 2,
+      "assertionsIncludingZeroBytes": 4391,
+      "runtime": "WSL Linux kernel with static NDK Bionic public test; not Android runtime",
+      "arm64": "compile_only",
+      "appUid": false,
+      "realSecrets": false
+    },
+    "nextNecessaryGap": "Pure Unicode15 NFKD/BIP39 checksum/PBKDF2 native segment, then trusted host/AEAD identity and protected product flows",
+    "independentReview": "not_run",
+    "professionalReview": "not_run",
+    "sideChannelReview": "not_run"
+  },
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false
+}

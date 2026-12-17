@@ -1,0 +1,58 @@
+{
+  "batch": "NODE-INFRA-REPLAY-WRITE-INTENT-20261015",
+  "stage": "ready_for_review",
+  "at": "2026-10-15T13:41:10.863Z",
+  "run": {
+    "id": "2026-10-15T13-36-36-189Z",
+    "log": "docs/progress/collaboration/node-infra/batches/replay-write-intent-20261015/runs/2026-10-15T13-36-36-189Z",
+    "linux": "/tmp/superfast-replay-write-intent-20261015-UzRYgN",
+    "build": ".build/collaboration/node-infra/replay-write-intent-20261015/2026-10-15T13-36-36-189Z"
+  },
+  "commandsPassed": 15,
+  "counts": {
+    "boot": {
+      "topLevel": 12,
+      "includingSubtests": 59,
+      "failed": 0,
+      "skipped": 1
+    },
+    "recovery": {
+      "topLevel": 6,
+      "includingSubtests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "topLevel": 4,
+      "includingSubtests": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "actualCLI": {
+    "startupAcks": 3,
+    "refusals": 8,
+    "actualSIGKILLs": 7,
+    "checkpointCutPoints": 6
+  },
+  "executedSourcesUnchanged": true,
+  "previousDeliveredRuntimeArchivedExactly": true,
+  "protectedOriginalFilesUnchanged": 35,
+  "scope": "Only after durable intent ACK: checkpoint DB/guard failures and unclean stops persist pending. Exact clean-close completion required. Not complete IO/recovery/finality.",
+  "notRun": [
+    "race (existing Linux host lacks Go/C toolchain)",
+    "physical power loss",
+    "disk-full/device faults",
+    "Android/iOS node host",
+    "independent engineering review",
+    "named professional review",
+    "new CI approval"
+  ],
+  "unresolved": [
+    "intent itself/boot/clean-close/HALT IO failures",
+    "operation log deletion/legacy-enabled distinction",
+    "all-local-anchor rollback/clone/external freshness",
+    "initialization/enrollment/migration gaps",
+    "complete F1-F8/security/stage/P2P prerequisites"
+  ]
+}

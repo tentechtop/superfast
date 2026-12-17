@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T02:29:43.234Z",
+  "checkedAt": "2026-10-16T02:35:25Z",
+  "requiredInputsRead": [
+    "AGENTS.md",
+    "AI_HANDOFF.md",
+    "docs/progress/NEXT_TASK.md",
+    "docs/progress/collaboration/project-manager/README.md",
+    "docs/progress/collaboration/project-manager/status.json"
+  ],
+  "handoff": {
+    "checkedAt": "2026-10-16T02:35:25Z",
+    "status": "failed",
+    "reason": "NEXT_TASK generated view stale during active wallet006 WIP; no manager sync",
+    "businessStatusPromoted": false
+  },
+  "gitDirtyPaths": 425,
+  "finding": "docs/progress/collaboration/project-manager/finding-F001-2026-10-16.json",
+  "dispatches": [
+    {
+      "id": "MANAGER-WALLET-FIX-011",
+      "receipt": "docs/progress/collaboration/project-manager/fix-wallet-011-2026-10-16.json",
+      "status": "sent_and_acknowledged;006continues"
+    },
+    {
+      "id": "MANAGER-NODE-014",
+      "receipt": "docs/progress/collaboration/project-manager/dispatch-node-014-2026-10-16.json",
+      "status": "sent_and_active"
+    }
+  ],
+  "snapshots": [
+    {
+      "schemaVersion": 1,
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:26",
+      "revision": 26,
+      "changed": true,
+      "thread": {
+        "id": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792117513,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_05ebb620e35f1287016ad18ce85d1c8191846530d7abac2246",
+      "latestAssistantMessage": {
+        "id": "msg_05ebb620e35f1287016ad18ce85d1c8191846530d7abac2246",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "phase": "commentary",
+        "text": "交叉复核发现 005 的一个停用缺口：一项创建返回“结果未知”后，同一宿主里另一项已准备的草稿仍可能进入发布。我会先修复这个并发边界，保留已开始写入的真实结果，再继续原生页面验证。"
+      },
+      "latestToolMarkerId": "exec-6cee7cbc-e144-4137-86a8-ba211a798301",
+      "latestToolMarker": {
+        "id": "exec-6cee7cbc-e144-4137-86a8-ba211a798301",
+        "turnId": "01a14287-1d15-7282-a731-5e0bd839db73",
+        "type": "fileChange",
+        "name": "fileChange",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:26",
+      "revision": 26,
+      "changed": true,
+      "thread": {
+        "id": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1792118047,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_060a8f03d0b507ec016ad18d21dd608191ac0c3468e27c24ff",
+      "latestAssistantMessage": {
+        "id": "msg_060a8f03d0b507ec016ad18d21dd608191ac0c3468e27c24ff",
+        "turnId": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "phase": "commentary",
+        "text": "我会只补 005 原生计时器失败路径：初始化失败、空闲草稿清理和运行中 worker 撤销。复用锁定源码及生产库，用独立进程注入边界错误；F001 保持未关闭，不重复旧测试。"
+      },
+      "latestToolMarkerId": "exec-808462a2-3da5-4390-8f15-6463616c78df",
+      "latestToolMarker": {
+        "id": "exec-808462a2-3da5-4390-8f15-6463616c78df",
+        "turnId": "01a1428f-437c-71e1-ad6f-dc2992dc65b2",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    }
+  ],
+  "decision": "NOTIFY",
+  "reason": "Bounded cross-author reproduction found actual candidate controller stop defect; wallet author has acknowledged and prioritizes fix.",
+  "managerBusinessSuitesRerun": false,
+  "managerSourceOrGlobalWrites": false,
+  "deviceOrCredentialAccess": false,
+  "gateOrMilestonePromotion": false
+}

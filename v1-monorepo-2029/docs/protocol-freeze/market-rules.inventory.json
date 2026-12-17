@@ -1,0 +1,694 @@
+{
+  "format": "superfast.protocol.execution-client-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F6",
+  "group": "market",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/supercore-market-rules.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/development-plan.md",
+    "docs/execution-baseline.md",
+    "docs/architecture-decisions/0004-market-price-sources.md",
+    "docs/protocol-freeze/ledger-domain-integration.md"
+  ],
+  "states": [
+    {
+      "id": "F6-MC-S-MARKET-REGISTERED",
+      "meaning": "Candidate registered market identity and height-versioned configuration; registration does not activate trading."
+    },
+    {
+      "id": "F6-MC-S-MARKET-ACTIVE",
+      "meaning": "Candidate market can accept only operations allowed by its frozen permissions, resource limits and risk conditions."
+    },
+    {
+      "id": "F6-MC-S-MARKET-RESTRICTED",
+      "meaning": "Candidate per-operation restrictions preserve existing orders, positions, obligations and owned rights; policy is unresolved."
+    },
+    {
+      "id": "F6-MC-S-MARKET-RETIRED",
+      "meaning": "Candidate no new trading; existing obligations and safe exit treatment must be explicitly settled without deleting ownership."
+    },
+    {
+      "id": "F6-MC-S-ORDER-ABSENT",
+      "meaning": "No accepted order and no order-specific reserve."
+    },
+    {
+      "id": "F6-MC-S-ORDER-OPEN",
+      "meaning": "Accepted order has positive remaining quantity, canonical priority and sufficient unique reserve."
+    },
+    {
+      "id": "F6-MC-S-ORDER-PARTIAL",
+      "meaning": "Order has cumulative fills and positive remaining quantity with correspondingly retained reserve."
+    },
+    {
+      "id": "F6-MC-S-ORDER-FILLED",
+      "meaning": "Terminal full fill with no remaining order reserve; fees, receipts and cumulative execution remain."
+    },
+    {
+      "id": "F6-MC-S-ORDER-CANCELLED",
+      "meaning": "Terminal authorized cancel, releasing only the previously unfilled reserve once."
+    },
+    {
+      "id": "F6-MC-S-ORDER-EXPIRED",
+      "meaning": "Terminal expiry under protocol time or height, releasing only the previously unfilled reserve once."
+    },
+    {
+      "id": "F6-MC-S-PRICE-MISSING",
+      "meaning": "No price accepted and applied under the complete market oracle rules."
+    },
+    {
+      "id": "F6-MC-S-PRICE-VALID",
+      "meaning": "Applied price remains usable only within the frozen market eligibility, coverage, source and validity rules."
+    },
+    {
+      "id": "F6-MC-S-PRICE-STALE",
+      "meaning": "An applied price no longer meets validity conditions; permitted operations require an explicit frozen policy."
+    },
+    {
+      "id": "F6-MC-S-PRICE-RECOVERY",
+      "meaning": "Candidate price source recovery or epoch change requires its own qualified proof and activation boundary."
+    },
+    {
+      "id": "F6-MC-S-POSITION-EMPTY",
+      "meaning": "No open position; any independently owned credit or debt remains separately represented."
+    },
+    {
+      "id": "F6-MC-S-POSITION-OPEN",
+      "meaning": "Position quantity, collateral, cost, funding index and risk context are committed; precise risk model is unresolved."
+    },
+    {
+      "id": "F6-MC-S-POSITION-LIQUIDATING",
+      "meaning": "Candidate deterministic liquidation work is pending under a frozen trigger and resource/termination rule."
+    },
+    {
+      "id": "F6-MC-S-POSITION-DEBT",
+      "meaning": "Residual debt or insolvency rights are recorded explicitly; no arbitrary clamp-to-zero or unapproved loss transfer."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F6-MC-T-MARKET-ACTIVATE",
+      "from": ["F6-MC-S-MARKET-REGISTERED"],
+      "to": ["F6-MC-S-MARKET-ACTIVE"],
+      "requirements": [
+        "Frozen registration and activation authority, unique asset/source mapping and applicable parameter epoch.",
+        "Complete account, oracle, risk and execution dependencies are ready."
+      ],
+      "effects": [
+        "Activate the exact height-versioned market policy without creating balances or external liquidity."
+      ],
+      "failures": [
+        "Local operator configuration or an unapproved collateral/asset mapping cannot activate a market."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-MARKET-LIFECYCLE",
+      "from": ["F6-MC-S-MARKET-ACTIVE", "F6-MC-S-MARKET-RESTRICTED"],
+      "to": ["F6-MC-S-MARKET-RESTRICTED", "F6-MC-S-MARKET-RETIRED"],
+      "requirements": [
+        "A qualified chain rule or governance transition has reached its unique activation height.",
+        "Existing-order, position, withdrawal and debt treatment is frozen before this transition."
+      ],
+      "effects": [
+        "Apply only the prescribed per-operation restrictions and retain all owned rights and historical rules."
+      ],
+      "failures": [
+        "Do not silently erase orders, positions, collateral or liabilities on pause, upgrade or retirement."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-ORDER-ACCEPT",
+      "from": ["F6-MC-S-ORDER-ABSENT"],
+      "to": ["F6-MC-S-ORDER-OPEN", "F6-MC-S-ORDER-PARTIAL", "F6-MC-S-ORDER-FILLED"],
+      "requirements": [
+        "Exact per-transaction funds authorization, valid account replay sequence, network, market, limits, expiry and resource budget.",
+        "Only selected order types are supported; source funds satisfy worst-case settlement/fee reserve and F3 account constraints."
+      ],
+      "effects": [
+        "Create one order identity and canonical accepted priority, reserve authoritative owned funds and record any immediate legal fills atomically."
+      ],
+      "failures": [
+        "Invalid format, unsupported type, owner, funds, precision or budget rejects without partial reserve or a fabricated chain receipt."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-ORDER-MATCH",
+      "from": ["F6-MC-S-ORDER-OPEN", "F6-MC-S-ORDER-PARTIAL"],
+      "to": ["F6-MC-S-ORDER-PARTIAL", "F6-MC-S-ORDER-FILLED"],
+      "requirements": [
+        "Canonical price/accepted-time priority, frozen execution price, self-trade and partial-lot rules.",
+        "Frozen deterministic matching budget and sufficient remaining reserve on both sides."
+      ],
+      "effects": [
+        "Atomically settle base/quote value, fees and rounding residue, update cumulative/remaining quantity and release only consumed reserve."
+      ],
+      "failures": [
+        "No local receipt-time priority, partial debit on failure, duplicate settlement or fictional fill from an external oracle."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-ORDER-CANCEL",
+      "from": ["F6-MC-S-ORDER-OPEN", "F6-MC-S-ORDER-PARTIAL"],
+      "to": ["F6-MC-S-ORDER-CANCELLED"],
+      "requirements": [
+        "A fresh signed cancel names the exact order and owner; block-order and fee/failure semantics are frozen."
+      ],
+      "effects": [
+        "Release only unfilled authoritative reserve exactly once and preserve all previous fills."
+      ],
+      "failures": [
+        "Duplicate cancel cannot repeat a refund; fills occurring earlier in block order cannot be undone."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-ORDER-EXPIRE",
+      "from": ["F6-MC-S-ORDER-OPEN", "F6-MC-S-ORDER-PARTIAL"],
+      "to": ["F6-MC-S-ORDER-EXPIRED"],
+      "requirements": [
+        "Frozen protocol validity boundary and deterministic system queue; no local wall-clock expiry."
+      ],
+      "effects": [
+        "Release remaining reserve once and preserve fills, fees, owner rights and terminal history."
+      ],
+      "failures": [
+        "An inactive order cannot be matched after expiry in the unique execution ordering."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-PRICE-UPDATE",
+      "from": [
+        "F6-MC-S-PRICE-MISSING",
+        "F6-MC-S-PRICE-VALID",
+        "F6-MC-S-PRICE-STALE",
+        "F6-MC-S-PRICE-RECOVERY"
+      ],
+      "to": ["F6-MC-S-PRICE-VALID"],
+      "requirements": [
+        "Canonical market/source/round report bytes, valid authorized signatures/proofs, effective stake snapshot, one accepted report per validator and unique principal positions.",
+        "Frozen complete coverage denominator/threshold, half-weight rule, source/chain time validity, epoch recovery and activation order."
+      ],
+      "effects": [
+        "Deterministically derive one price and apply its replayable context only with complete chain confirmation and atomic authoritative state."
+      ],
+      "failures": [
+        "An unverified arithmetic interval, HTTP success, parsed Pyth JSON, stale snapshot or insufficient coverage never changes effective price."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F6-MC-T-PRICE-CARRY",
+      "from": ["F6-MC-S-PRICE-VALID"],
+      "to": ["F6-MC-S-PRICE-VALID", "F6-MC-S-PRICE-STALE"],
+      "requirements": [
+        "No new accepted price update; evaluate exactly the existing record against frozen chain/source validity."
+      ],
+      "effects": [
+        "Keep the still-valid applied price or expose stale status at the unique boundary without inventing a new update."
+      ],
+      "failures": ["Do not re-fetch HTTP while executing or preserve old price indefinitely."],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F6-MC-T-PRICE-RECOVER",
+      "from": ["F6-MC-S-PRICE-STALE", "F6-MC-S-PRICE-MISSING", "F6-MC-S-PRICE-RECOVERY"],
+      "to": ["F6-MC-S-PRICE-RECOVERY", "F6-MC-S-PRICE-VALID"],
+      "requirements": [
+        "Frozen source/epoch change authorization, fresh qualifying input, coverage and restoration boundary."
+      ],
+      "effects": ["Resume only operations allowed by the previously frozen recovery policy."],
+      "failures": [
+        "An operator cannot unfreeze withdrawals, new risk or liquidation using a local price override."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-POSITION-EXECUTE",
+      "from": ["F6-MC-S-POSITION-EMPTY", "F6-MC-S-POSITION-OPEN"],
+      "to": ["F6-MC-S-POSITION-EMPTY", "F6-MC-S-POSITION-OPEN"],
+      "requirements": [
+        "Exact signed order/position change and frozen collateral, margin, leverage, mark price and PnL rules.",
+        "Deterministic applied price context, account constraints and same-block settlement queue."
+      ],
+      "effects": [
+        "Update signed quantity, cost, realized PnL, collateral and reserved risk without spending independent stake/deposit/minimum balance."
+      ],
+      "failures": [
+        "The Agent cannot add leverage or authorization; missing/stale price treatment cannot be improvised."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-FUNDING",
+      "from": ["F6-MC-S-POSITION-OPEN"],
+      "to": ["F6-MC-S-POSITION-OPEN", "F6-MC-S-POSITION-LIQUIDATING", "F6-MC-S-POSITION-DEBT"],
+      "requirements": [
+        "Frozen sampling/index/cycle/rate/rounding and risk sequence; previously accepted position terms authorize this protocol settlement."
+      ],
+      "effects": [
+        "Settle the exact position funding obligation once with matching credits/debits/residue and recorded index."
+      ],
+      "failures": [
+        "External API funding, wall-clock tick or restart cannot repeat funding or silently forgive debt."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F6-MC-T-LIQUIDATE",
+      "from": ["F6-MC-S-POSITION-OPEN", "F6-MC-S-POSITION-LIQUIDATING"],
+      "to": [
+        "F6-MC-S-POSITION-EMPTY",
+        "F6-MC-S-POSITION-OPEN",
+        "F6-MC-S-POSITION-LIQUIDATING",
+        "F6-MC-S-POSITION-DEBT"
+      ],
+      "requirements": [
+        "Frozen trigger including equality, qualified execution, ordering, partial amount, fees/rewards, price/impact limits and resource termination.",
+        "Explicit prior loss-bearing and solvency rules cover no liquidity, price gaps and negative equity."
+      ],
+      "effects": [
+        "Apply only authorized deterministic liquidation effects and explicitly retain remaining obligations or debt."
+      ],
+      "failures": [
+        "No fictional oracle-price fill, loss confiscation, implicit insurance capitalization or clamp-to-zero debt."
+      ],
+      "authority": "candidate"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F6-MC-P-MARKET-REGISTRY",
+      "type": "canonical market/asset identifiers, issuance origin, quote units, permissions and epochs",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Distinct symbols, external DEX/feed IDs and wrapped/native mappings are explicit.",
+        "Registration, collateral and retirement authorities remain unresolved."
+      ]
+    },
+    {
+      "id": "F6-MC-P-INTEGER-UNITS",
+      "type": "bounded price, quantity, amount, signed PnL and wider intermediate integer types",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "No consensus floating point.",
+        "Each operation fixes tick/lot, range, signed rounding and residue ownership."
+      ]
+    },
+    {
+      "id": "F6-MC-P-ORDERS",
+      "type": "enumerated types, price/priority, validity, self-trade and amend semantics",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Candidate accepted-height/transaction/action/order priority is not a fairness guarantee.",
+        "Unknown order types reject rather than become market orders."
+      ]
+    },
+    {
+      "id": "F6-MC-P-FEES",
+      "type": "height-versioned integer fees, rebates, caps, recipients and failed-operation settlement",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "No unapproved value recipient or infinite rebate minting.",
+        "Preserve F3 nonce, invalid rejection, account-M and fee-only failure rules."
+      ]
+    },
+    {
+      "id": "F6-MC-P-ORACLE-AUTH",
+      "type": "market report qualification, signature/source proof suite, epochs and snapshot reference",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Collection service has zero independent stake weight.",
+        "Pyth source proof and local validator effective weight are independently verified.",
+        "A report is not a HotStuff-2 commit certificate."
+      ]
+    },
+    {
+      "id": "F6-MC-P-COVERAGE-HALF",
+      "type": "coverage denominator/threshold, round closure/backfill, half-weight selection and tie order",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Complete qualified denominator is not a local online/reporter denominator.",
+        "Exact half-weight arithmetic exposes an interval until the unique protocol selection is frozen."
+      ]
+    },
+    {
+      "id": "F6-MC-P-ORACLE-VALIDITY",
+      "type": "source publish-time and chain time/height validity, outlier/outage/epoch recovery policy",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Missing source time is not replaced by receive time.",
+        "Freeze each permitted operation during stale or insufficient coverage state."
+      ]
+    },
+    {
+      "id": "F6-MC-P-PERP-RISK",
+      "type": "collateral/haircut, position mode, leverage/tier, initial/maintenance margin, mark/PnL/funding rules",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "No default cross/isolated or unselected collateral policy.",
+        "Every signed settlement and rate has explicit range/rounding/index/cycle."
+      ]
+    },
+    {
+      "id": "F6-MC-P-SOLVENCY",
+      "type": "liquidation trigger/ordering/budget/fees/termination and residual loss-bearing scheme",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Freeze exact rights before accepting real positions.",
+        "Insurance, ADL or socialized loss is not selected by this inventory."
+      ]
+    },
+    {
+      "id": "F6-MC-P-RESOURCE-QUEUE",
+      "type": "Core/EVM/system operation budgets and complete block stage sequence",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "required",
+      "constraints": [
+        "Meter deterministic work, not local elapsed time.",
+        "Price/funding/liquidation, governance and economic settlement share one atomic authoritative commit."
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F6-MC-I-SAME-CHAIN",
+      "rule": "SuperCore spot and perpetual and SuperEVM share one height, state commitment and full HotStuff-2 finality.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Replace with HyperBFT or a second independent settlement chain.",
+        "Treat a local store receipt or threshold preparation QC as finalized funds."
+      ]
+    },
+    {
+      "id": "F6-MC-I-IDENTITY-UNITS",
+      "rule": "Market and asset identity, quote/base units and parameter epoch are explicit and height-versioned.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Ticker-only mapping.",
+        "Use Hyperliquid array index or Pyth feed with another quote currency.",
+        "Locally switch collateral or decimal precision."
+      ]
+    },
+    {
+      "id": "F6-MC-I-FUNDS",
+      "rule": "Every asset unit has one authoritative location and owner across available, reserve, margin, settlement, debt and Core/EVM mappings.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Reserve also remains spendable.",
+        "Cancel/refund repeats after a partial fill.",
+        "Wallet close erases margin or derivatives rights.",
+        "Spend delegated stake as collateral."
+      ]
+    },
+    {
+      "id": "F6-MC-I-DETERMINISM",
+      "rule": "The same accepted block and history produce the same ordering, arithmetic, resource outcome and state.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Local arrival time changes priority.",
+        "Floating point or process wall clock changes expiry.",
+        "Budget stops from local execution duration."
+      ]
+    },
+    {
+      "id": "F6-MC-I-PER-TRANSACTION",
+      "rule": "Fresh orders, cancellation and position/risk changes require exact user authorization; accepted protocol conditions govern later legal fills or settlements.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Management login signs a funds order.",
+        "A previous task confirmation authorizes added leverage.",
+        "An existing order fill invents a fresh user signature."
+      ]
+    },
+    {
+      "id": "F6-MC-I-UNIQUE-WEIGHT",
+      "rule": "Each effective stake position including qualified delegation contributes at most once per market/round; validator/node/report count adds no weight.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Duplicate accepted report.",
+        "Same position assigned to two validators.",
+        "Split identity increases aggregate sample weight.",
+        "Delegation transfers governance ownership."
+      ]
+    },
+    {
+      "id": "F6-MC-I-THREE-GATES",
+      "rule": "External source proof, market report qualification/coverage and full chain finality are distinct conditions.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "A Pyth valid proof obtains local validator weight.",
+        "Reporter total is automatically sufficient coverage.",
+        "Consensus proves a price objectively correct.",
+        "Offline or merely different price automatically slashes principal."
+      ]
+    },
+    {
+      "id": "F6-MC-I-CHAIN-PRICE",
+      "rule": "Price changes use replayable accepted inputs and unique activation order; no update carries only a still-valid price.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Execute live HTTP or source files.",
+        "Replace missing publish time with collection time.",
+        "Candidate execution leaks as applied state.",
+        "Old price stays valid forever."
+      ]
+    },
+    {
+      "id": "F6-MC-I-SOLVENCY-EXPLICIT",
+      "rule": "Position liabilities, funding and liquidation losses are explicit under preaccepted frozen rules.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Clamp debt to zero.",
+        "Create liquidity at oracle price.",
+        "Unapproved insurance/ADL loss transfer.",
+        "Use stale price with a node-local liquidation rule."
+      ]
+    },
+    {
+      "id": "F6-MC-I-ATOMIC-RECOVERY",
+      "rule": "One durable authoritative commit binds all market/price/funds/receipt and cross-layer state with appliedHead.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Independent module commits falsely report a full applied block.",
+        "Restart applies a fill or funding twice.",
+        "Disk uncertainty fabricates a chain failure fee."
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F6-MC-A-MARKET-ORDERS",
+      "requiredEvidence": [
+        "Complete market/permission/lifecycle and order-type/sort/self-trade/expiry/match/cancel state machine.",
+        "Independent same-block ordering, partial fill, duplicate cancel, priority and budget vectors."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-LEDGER-ARITHMETIC",
+      "requiredEvidence": [
+        "Per-asset available/reserve/settlement and Core/EVM conservation model.",
+        "Independent signed integer, rounding, overflow, fee/rebate and F3 M/failure vectors."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-SOURCE-ADAPTERS",
+      "requiredEvidence": [
+        "Actual Hyperliquid oraclePx collection with identity/unit/source-time/outage display and replayable provenance.",
+        "Selected Pyth receiver/proof version, signer rotation, feed/time/confidence and access/cost assessment before formal reliance."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-REPORT-COVERAGE",
+      "requiredEvidence": [
+        "Canonical full report/signature/proof and trusted effective stake qualification/history.",
+        "Duplicate position/report, delegation/split identity, old snapshot/handoff, low coverage, half weight and outlier rejection/selection vectors."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-PRICE-TIMING",
+      "requiredEvidence": [
+        "Multi-node deterministic update/no-update/stale/recovery boundary replay.",
+        "Unique price/order/funding/liquidation/system order and applied-versus-candidate state evidence."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-PERP-RISK",
+      "requiredEvidence": [
+        "Complete position/collateral/margin/mark/PnL/funding model and independent two-sided accounting vectors.",
+        "Partial close, reduce-only, leverage, stale input, funding cycle/rate/index and signed rounding extremes."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-LIQUIDATION-SOLVENCY",
+      "requiredEvidence": [
+        "Complete gap/no-liquidity/partial liquidation/debt/loss-bearing model and resource-bounded termination evidence.",
+        "Named independent financial-risk and implementation-security reviews."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-WIRE-MODEL",
+      "requiredEvidence": [
+        "Full canonical transaction/system/market/oracle schema, independent valid/invalid wire and whole execution model.",
+        "These docs, inventory and unverified median arithmetic do not count as passed protocol implementation."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F6-MC-A-NATIVE-CLIENT-RECOVERY",
+      "requiredEvidence": [
+        "Actual Linux/Android/iOS relevant business and shared wallet/admin data, confirmation and failure behavior.",
+        "Atomic commit/crash/uncertain completion/replay/race evidence bound to final source and platform.",
+        "Windows product packaging remains cancelled."
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F6-MC-O-MARKET-AUTH",
+      "blocking": true,
+      "detail": "Registration/activation/restriction/retirement authority, collateral eligibility and existing-right migration are not selected.",
+      "closeWhen": "Fix permissions, assets, migration and state/ownership vectors before market activation."
+    },
+    {
+      "id": "F6-MC-O-ORDER-SEMANTICS",
+      "blocking": true,
+      "detail": "Order types, execution price, exact priority, amendment/self-trade, expiry/cancel failure and budget continuation remain incomplete.",
+      "closeWhen": "Freeze one complete deterministic order state machine and independent matching/termination vectors."
+    },
+    {
+      "id": "F6-MC-O-ARITHMETIC-FEES",
+      "blocking": true,
+      "detail": "Final widths, signed rounding, residue, fees/rebates/recipients and account-M/replay sequence boundaries are unresolved.",
+      "closeWhen": "Freeze integer and fee rules with independent conservation and F3 valid-failure vectors."
+    },
+    {
+      "id": "F6-MC-O-REPORT-AUTH",
+      "blocking": true,
+      "detail": "Full report/proof bytes, market eligibility/source epoch, replayable data availability and authenticated snapshot transition are incomplete.",
+      "closeWhen": "Freeze F2/F4/F6 qualification/history/signature/proof and availability rules with rejection vectors."
+    },
+    {
+      "id": "F6-MC-O-COVERAGE-TIE",
+      "blocking": true,
+      "detail": "Complete coverage denominator/threshold/round closure/backfill and exact-half unique selection are not selected.",
+      "closeWhen": "Fix qualified denominator and unique sample weight rules with half/duplicate/delegation/handoff vectors; no automatic interval endpoint."
+    },
+    {
+      "id": "F6-MC-O-STALE-RECOVERY",
+      "blocking": true,
+      "detail": "Source/chain validity and permitted operations during stale, insufficient coverage, outage and recovery remain incomplete.",
+      "closeWhen": "Freeze every operation gate and verified recovery boundary with update/no-update and adverse cases."
+    },
+    {
+      "id": "F6-MC-O-PERP-RISK",
+      "blocking": true,
+      "detail": "Position mode, collateral, margin/leverage, mark/PnL/funding and user-accepted risk conditions are not selected.",
+      "closeWhen": "Freeze full margin/funding state and two-sided accounting, risk vectors and independent review."
+    },
+    {
+      "id": "F6-MC-O-LIQUIDATION-SOLVENCY",
+      "blocking": true,
+      "detail": "Trigger, equality/ordering/termination, liquidation fees and residual loss ownership/solvency are not selected.",
+      "closeWhen": "Fix liquidation and debt/loss rights with extreme scenarios and named financial-risk/security review."
+    },
+    {
+      "id": "F6-MC-O-EXECUTION-RECOVERY",
+      "blocking": true,
+      "detail": "Complete Core/EVM/system queue, asset mapping, resource and atomic failure/historical/durable application remain incomplete.",
+      "closeWhen": "Freeze one full block execution/recovery contract and mixed-layer crash/duplicate/replay evidence."
+    },
+    {
+      "id": "F6-MC-O-ASSURANCE",
+      "blocking": true,
+      "detail": "Full model/wire/native/client and professional validation have not been run; source docs are not implementation.",
+      "closeWhen": "Close the complete F1-F8 and milestone dependency gates with actual scoped evidence and approvals."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Full trusted HotStuff-2 commit and historical rules/set context define chain finality.",
+        "Candidate execution is deterministic verification input, never applied price/funds before final confirmation."
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Canonical full market/order/report/proof and signature/hash bytes preserve network and expected rules.",
+        "Codec or public arithmetic inputs never authenticate reporter qualification or accepted history."
+      ]
+    },
+    {
+      "domain": "F3",
+      "requirements": [
+        "Unique funds location, persistent replay sequence, M/account closure and invalid/valid-failure semantics apply to market operations.",
+        "Core/EVM order/margin/debt rights survive ordinary wallet closure."
+      ]
+    },
+    {
+      "domain": "F4",
+      "requirements": [
+        "Trusted effective stake snapshot includes eligible delegation exactly once; ownership and responsibility are not inferred from node count.",
+        "Price difference or ordinary offline behavior does not automatically authorize principal slashing."
+      ]
+    },
+    {
+      "domain": "F5",
+      "requirements": [
+        "Market/risk/source parameters and epochs use only qualified chain governance at the fixed activation height.",
+        "Existing orders/positions and future plans need explicit migration; no operator override or retroactive loss."
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "One authoritative durable commit binds market, oracle, all funds, receipts and appliedHead.",
+        "Full known-fault/freshness/fencing and restart recovery are required, not local journal receipt alone."
+      ]
+    },
+    {
+      "domain": "F8",
+      "requirements": [
+        "Wallet and admin share exact per-transaction confirmation/signing logic; management authorization is separate.",
+        "Agent prepares bounded known schemas, never increases leverage or transfers funds from memories or prior permits.",
+        "Actual observation height/finality/source/time/risk/funds location are exposed in queries."
+      ]
+    }
+  ]
+}

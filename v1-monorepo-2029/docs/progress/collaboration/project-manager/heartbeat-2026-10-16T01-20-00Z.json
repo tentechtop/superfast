@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T01:20:00Z",
+  "automationId": "superfast",
+  "decision": "DONT_NOTIFY",
+  "workers": [
+    {
+      "threadId": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "state": "active",
+      "turnId": "01a14248-a5c5-7020-89a0-333d2d9efbbf",
+      "cursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:13",
+      "latestComment": "这批先贯通一条明确路径：从固定私有目录读取密文，经原生认证解密后重新派生身份，核对通过才返回公开信息。同时补上宿主自己取熵和 blind、取消、过期与清理；创建/导入界面仍保持关闭。"
+    },
+    {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "state": "active",
+      "turnId": "01a14247-1407-7b81-8840-cd90f79f31e2",
+      "cursor": "cbb72400-7498-4140-869e-629983d4ad4d:12",
+      "latestComment": "已核对到两个可复活窗口：完整 identity 已写但尚无 KV 时返回错误，以及完整 completion 已写但内存仍是 pending 时返回错误。两者都可能被旧流程当作普通 R03 接续。我会为故障写入增加独立阶段证明，保留正常 guard 的严格语义，避免用创建 KV 或晋升完成态来保存 marker。"
+    }
+  ],
+  "nodeBatchObserved": "NODE-INFRA-INITIALIZATION-FAULT-PROOF-20261016",
+  "nodeStageObserved": "in_progress",
+  "walletScopeObserved": "Trusted fixed-path ciphertext load/authenticate/native rederive/public identity host; random entropy/blind/cancel/expiry/cleanup; create/import closed",
+  "handoffCheck": {
+    "exitCode": 1,
+    "reason": "Owned active initialization proof source changes after latest snapshot; no manager global sync"
+  },
+  "dispatches": [],
+  "duplicateContinueSent": false,
+  "voicePolicy": "Previously verified later API requirement retained; provenance correction unchanged",
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false,
+  "nextAction": "Await bounded initialization-fault proof and native-secret-host final handoffs; preserve pending human USB authorization and independent/professional gates"
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T02:23:32Z",
+  "role": "project_manager",
+  "reviewAuthority": "Limited source/evidence and exact-version association; no professional/side-channel/full-stage approval",
+  "wallet": {
+    "batch": "NATIVE-CUSTODY-PUBLICATION-20261016",
+    "closure": "docs/progress/evidence/native-custody-publication-2026-10-16/closure.json",
+    "closureRawSha256": "281c957d7562403004621cc9187a254325c2a7a412318fd24dad07245a0b6b7a",
+    "sourceHashChecked": 13,
+    "reusedHashChecked": 24,
+    "binaries": 18,
+    "javaClasses": 18,
+    "publicJavaClasses": 6,
+    "mismatch": 0,
+    "codeRead": [
+      "custody_host.c/h diff: monotonic idle reaper, atomic stop reason, running-worker ownership, create_payload reuse, draft nonce/AAD bind once, publication outcome facts",
+      "custody_host_jni.c diff: only own draft passed to trusted real provider; private Java payload wipe; preallocated packed publication status and cleanup-revoked facts",
+      "NativeVaultHost.java diff: register owner before generation, actual CryptoObject, cancel/complete CAS, no external blob/path/secret, preallocated result and observation-required stop",
+      "AndroidVaultKeys.completeEncryptBound and VaultPublicationResult: exact original CryptoObject and delayed secret copy; unknown/durable-revoked kept distinct"
+    ],
+    "evidence": {
+      "nativeGroups": 23,
+      "nativeAssertions": 268,
+      "clearCallObservations": 1658,
+      "newJdkChecks": 14,
+      "affectedSynchronousNewCompatibilityCompositions": 1,
+      "abiCompile": [
+        "API24 x86_64",
+        "API24 arm64-v8a"
+      ],
+      "actualRuntime": "Public Bionic static executable on WSL Linux, JDK; not Android/JNI/AppUID/Keystore",
+      "oldSuitesRepeated": false
+    },
+    "finding": "No reproducible defect identified in this limited manager read; new separate-author review still needed for this version.",
+    "next": "Protected native owner lifecycle, backup confirmation/import prerequisite implementation with product/funds gates retained."
+  },
+  "node": {
+    "batch": "NODE-INFRA-LINUX-RACE-20261016",
+    "manifest": "docs/progress/collaboration/node-infra/batches/linux-race-20261016/source-manifest.json",
+    "manifestRawSha256": "8a112450f64f362de6eb2e97fe5c14e102dd109d827ac562f02d46744384a028",
+    "reportRawSha256": "6ac23b7be3b8e3e77abacb8fe7e0414ebd814d6b2c9892068bd410efa2490566",
+    "managerHashChecked": {
+      "localSource": 158,
+      "stagedSource": 158,
+      "binaries": 3,
+      "executionRaw": 6,
+      "mismatch": 0
+    },
+    "reportedDependencyAssociation": {
+      "compiledInputs": 3442,
+      "externalModules": 29,
+      "localReplaces": 5,
+      "licenses": 65
+    },
+    "actualEvidence": {
+      "linux": "WSL Ubuntu22.04",
+      "go": "1.24.6",
+      "cc": "portable Linux Zig0.14.1, x86_64-linux-gnu",
+      "cgo": 1,
+      "race": true,
+      "existingTopLevelPassed": 6,
+      "detectorReports": 0,
+      "newBusinessTests": 0,
+      "productionCodeChanges": 0,
+      "guardPoisonCheck": "serial instrumented control, not new concurrency coverage"
+    },
+    "reviewReading": [
+      "report, selected tests and raw PASS outputs",
+      "exact source/staged/ELF/raw association",
+      "toolchain lock/acquisition and retained initial setup failures",
+      "instrumentation settings and smallest CI request"
+    ],
+    "scope": "Observed six selected tests/current versions and scheduling only; not all paths/C internals/Android/whole-chain no-race proof.",
+    "ciRequest": "Only add selected signedjournal -race call in foundation.yml via wallet sole writer; existing storage/runtime race CI not duplicated.",
+    "next": "Wallet owns precise evidence/CI/global association; node separate-author review of completed wallet005."
+  },
+  "global": {
+    "handoffCheck": "passed",
+    "sourceCount": 804,
+    "sourceDigest": "a3c84fbcecb9748f87d88347cc829306106fc5005cc7b292dc4c4473edf84c31",
+    "software": "0.0.1",
+    "candidate": "0.63.0 / 514 draft",
+    "milestoneCompleted": false,
+    "fullProtocolFrozen": false,
+    "productionFundingEnabled": false
+  },
+  "managerBusinessSuitesRerun": false,
+  "sourceOrGlobalWrittenByManager": false,
+  "notAccepted": [
+    "Current-version independent host-publication review yet",
+    "Android Context/JNI/AppUID/real authentication",
+    "Protected backup/import and owner product lifecycle",
+    "Trusted accounts/simulation/sign/submit/real receipts",
+    "Named professional/side-channel audit",
+    "Remote CI and full protocol freeze"
+  ]
+}

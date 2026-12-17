@@ -1,0 +1,16 @@
+{
+  "id": "MANAGER-NODE-026",
+  "preparedAt": "2026-10-16T05:45:27Z",
+  "status": "delivered_ready_for_independent_source_review",
+  "targetThreadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+  "previousTurnCompleted": "01a14321-06b6-76c1-b0cf-1bb82e9a1349",
+  "scope": "New ordinary Go recovery-parent lifecycle propagation; not wallet auth/F001 or blocked015",
+  "prompt": "MANAGER-NODE-026：回到已授权节点恢复主线，处理一个新的**父/子Session生命周期传播缺口**，与原钱包015/F001/JNI/认证无关，不研究或重试那些操作。025已完成，B-SEC013当前没有可验证兼容补丁，不需要你重做audit或任何网络查询。\n\n管理者本次只读发现：native/node-runtime/internal/recovery/recovery.go 的Snapshot（当前约201行）只查c.closed再调用c.journal.Snapshot，返回缓存c.status；c.storage指向创建它的boot.Session，但这里没核父状态。父boot Snapshot在session.go243+对closed/unknown/halted拒绝；HaltKnownHistory在halt.go中先置halted，ReportDevelopmentFailure停止父共享handle。原node016测试只覆盖子recovery.Session copies的Close，并在子关闭后才关闭父，未覆盖“父已终止而子未Close”。这是源级待证实的生命周期缺口，尚无动态复现/资金影响；先核准确契约与实际正常消费者，再用公开开发fixture验证，不凭管理者观察当成已证实bug。\n\n目标：若父boot.Close/Abort、已确认HALT或已报告终止故障已经完成，之后子恢复Snapshot不得返回旧的可用状态；拒绝应返回空StateView/Status，保留适用错误可识别性。原Trust=unverified_development_state、全部production/finality/funds=false、无Submit/签名/RPC/新鲜性权能保持。重叠操作只按实际线性化点描述；不声称中断已开始IO、跨设备fencing或专业/资金通过。\n先在独立temp根、原真实boot/enrollment/signed-journal公开fixture下，加一个有界新消费者复现准确旧源；若现契约明确允许这种查询，请给出直接契约/调用证据并如实交付，不为假设硬改规则。若确认应拒绝则直接最小修复，只复用父现有Snapshot/状态检查与mutex语义，不新造bool/权限token/复制账本。不要把子closed提前置true导致Close跳过journal资源释放；重复拒绝后仍能正确Close并释放原log，无额外clean/HALT/reset/写意图，父故障责任不被掩盖。保留原前像、第一失败和修后精确源。\n\n精确写边界：native/node-runtime/internal/recovery/recovery.go，以及新internal/recovery/parent_lifetime_linux_test.go（准确同义名可）；必要README仅描述这个子会话边界。boot/*、storage、原accountjournal/signedjournal/crypto/Plan、旧session_concurrency源码与fixture保持。如真正需要父接口改动，先在handoff列精确原因/接口，别偷偷拓展。写本方docs/progress/collaboration/node-infra/batches/recovery-parent-lifetime-20261016/与status/handoff，以及.build/collaboration/node-infra/recovery-parent-lifetime-20261016/。不写root/shared/global/manifest/版本/标签，不操作设备或全局进程/缓存，不改其他dirty。\n\n验收只覆盖这次新/受影响语义：父仍alive时真实合法状态/字段保留；分别父已cleanClose、Abort、HaltKnownHistory成功、ReportDevelopmentFailure报告后，新Snapshot零结果拒绝，原子Session copies同样拒绝；错误识别/子Close不泄漏或复活；日志/检查点字节不因只读拒绝而变动。ReportFailure的公开合成cause仅证明API终止状态传播，不冒充真实IO故障注入；普通Halt测试调用只在全新公开开发fixture，不调用任何真实节点根/资金。父终止之后的拒绝与并发重叠可线性化读取区分，不能通过调度零成功宣称所有交错已覆盖。测试不写真实密钥/凭据，原公开签名资料即可，不新增交易或信任权限。\n\n复用现成私有Linux Go1.24.6+Zig0.14.1环境/缓存，正常Go源/消费者的定向执行和适用-race可做；这不是钱包原015或换环境重试其拦截。旧源新消费者只跑有界一次后保存失败，修后只跑新selector及Snapshot确实受影响的原TestRecoverySessionCopiesSnapshotAndClose（旧source现在变化，说明复跑理由），不重跑原全部crypto/账户/23kill/六race/钱包C/015/JNI。若任何本批正常工具/平台动作被拒绝，保存后停止受拒动作，不换环境/权限/说法重试。工具链已缓存才用，不新装Windows/SDK或下载新工具。\n\n交付精确source/preimage/diff、失败与修后各命令/ELF/raw/hash/用例非空结果、父停止错误和资源/磁盘边界、并发/未验情况及最小集成请求。作者自测不是独立或专业审查，后续管理者安排钱包对新Go小补丁进行必要独立源码审阅；不把本批算全链/F1-F8/可信新鲜性/资金或里程碑完成。执行者仅落自己的交付，不要求跨对话回信。",
+  "sentAt": "2026-10-16T05:45:27Z",
+  "confirmedAt": "2026-10-16T05:45:54Z",
+  "turnId": "01a1433e-6f30-79b3-b5c6-121dfc143de2",
+  "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:54",
+  "deliveredObservedAt": "2026-10-16T06:12:26Z",
+  "deliveryReview": "docs/progress/collaboration/project-manager/review-recovery-parent-lifetime-2026-10-16.json",
+  "completedTurnId": "01a1433e-6f30-79b3-b5c6-121dfc143de2"
+}

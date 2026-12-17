@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "automationId": "superfast",
+  "triggerAt": "2026-10-16T08:08:48.369Z",
+  "recordedAt": "2026-10-16T08:09:01Z",
+  "decision": "DONT_NOTIFY",
+  "orientation": {
+    "read": [
+      "AGENTS.md",
+      "AI_HANDOFF.md",
+      "docs/progress/NEXT_TASK.md",
+      "docs/progress/collaboration/project-manager/README.md",
+      "docs/progress/collaboration/project-manager/status.json"
+    ],
+    "instructionHashesUnchanged": true,
+    "currentUpdatedAt": "2026-10-16T08:07:19.345Z"
+  },
+  "workers": {
+    "wallet": {
+      "dispatch": "MANAGER-WALLET-021",
+      "state": "active",
+      "turnId": "01a143be-5ad6-7f52-b82e-3a0db10e05d3",
+      "afterCursor": "d59a3d71-6ba3-4f92-9e04-9bcf475673e6:79",
+      "observation": "Preimages saved; evidence result/schema references corrected; actual core fixes still in progress; no new closure"
+    },
+    "node": {
+      "dispatch": "MANAGER-NODE-030",
+      "state": "idle",
+      "afterCursor": "cbb72400-7498-4140-869e-629983d4ad4d:72",
+      "observation": "No new delivery; awaiting fixed021 closure for independent final review rather than reviewing moving source"
+    }
+  },
+  "handoffCheck": {
+    "command": "node scripts/handoff.mjs check",
+    "exitCode": 1,
+    "status": "failed_generated_view_stale_before_source_drift_check",
+    "view": "docs/progress/MILESTONES.md",
+    "priorResultEnumIssue": "corrected in current.json",
+    "evidenceScope": "020 author selected14top/28sub;030preliminary needs_changes;021pending;no production consensus/funds",
+    "noSync": true
+  },
+  "newMessagesSent": 0,
+  "duplicateContinueSent": false,
+  "managerBusinessTests": 0,
+  "actualConsensusAvailable": false,
+  "fundsEnabled": false,
+  "fullProtocolFrozen": false,
+  "milestoneCompleted": false
+}

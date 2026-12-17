@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-16T00:51:11Z",
+  "batch": "NODE-INFRA-RESOURCE-FAULT-LATCH-20261016",
+  "reviewScope": "Limited manager source/evidence check; no business test rerun, independent engineering or professional approval",
+  "sourceManifestSha256": "ade1b523860237b9eeae75882e59e28508db3ac54f30c836e0b70c90ab2a4821",
+  "contractSha256": "7b3bc600661909484658da9b700bce724d0d085ec1b2e6fe81e3f2b2dc43abcb",
+  "validationSha256": "e58410e3e79c379b8eb9f4105ae8b290edb85b0da60291f73fc8fb5d11b9eae8",
+  "currentSources": 49,
+  "currentMismatch": 0,
+  "archivedBaselineFiles": 47,
+  "archiveMismatch": 0,
+  "protectedSources": 35,
+  "protectedMismatch": 0,
+  "readPaths": [
+    "contract.md",
+    "handoff.md",
+    "validation.json",
+    "changes.json",
+    "fault_latch.go exact version diff",
+    "replay_anchor_linux.go exact version diff",
+    "replay_write_linux.go exact version diff",
+    "session.go exact version diff",
+    "replay_lifecycle.go",
+    "internal/recovery/recovery.go",
+    "internal/recovery/config.go"
+  ],
+  "observations": [
+    "V1 fault kinds1..3 retain old bytes; v2 only4..7, startup rejects any present latch",
+    "Single owned fault responsibility covers started enable/Append errors and closes; errors aggregate before lease release",
+    "Actual clean=true plus DB Close error retains 481-byte latch and twice refuses",
+    "Before-intent and normal empty-anchor R03 controls retain no latch and may resume"
+  ],
+  "evidence": {
+    "formalCommands": 15,
+    "nonzeroExitCodes": 0,
+    "topLevelTests": 25,
+    "includingSubtests": 115,
+    "SIGKILLs": 24,
+    "refusals": 44,
+    "startupAcks": 2,
+    "processRawSha256": "47f7488374a7616b30cc899c1da928f8040001966950c518145de3909d416b68",
+    "independentV2Kinds": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "independentInvalidVariants": 4
+  },
+  "unresolved": [
+    "No marker saved / pre-marker kill / unsafe root / media failure",
+    "Initial identity/completion/internal primitive IO and read-only Close coverage",
+    "All-local rollback/clone/deletion/external freshness",
+    "Physical faults/race/mobile/independent-professional-full-freeze-stage"
+  ],
+  "nextImplementationBasis": "Existing recovery.Open requires bootSequence1 when replay point absent. Resume only a prior explicit, durably identity/config-bound initial development enrollment; unrecorded legacy roots must still refuse.",
+  "businessTestsRerun": false,
+  "businessStatusPromoted": false,
+  "milestoneCompleted": false,
+  "fullProtocolFrozen": false
+}
