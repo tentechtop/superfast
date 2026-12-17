@@ -1,0 +1,5 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const dir='docs/progress/evidence/wallet-native-custody-2026-10-13',args=['node_modules/prettier/bin/prettier.cjs','--write','tests/native/vault-envelope/fixtures.cjs'],r={startedAt:new Date().toISOString(),command:[process.execPath,...args],result:'failed'},hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const p=spawnSync(process.execPath,args,{encoding:null,windowsHide:true});r.actualExitCode=p.status;r.finishedAt=new Date().toISOString();for(const k of ['stdout','stderr']){const b=p[k]??Buffer.alloc(0),target=dir+'/fixtures-format.'+k+'.raw';fs.writeFileSync(target,b,{flag:'wx'});r[k]={path:target,bytes:b.length,rawSha256:hash(b)};}
+try{assert.equal(p.status,0);r.result='passed';}catch(e){r.error=e.stack;}
+fs.writeFileSync(dir+'/fixtures-format.json',JSON.stringify(r,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({result:r.result}));process.exitCode=r.result==='passed'?0:1;

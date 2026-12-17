@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const parent = 'docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c';
+const target = `${parent}/continuation`;
+fs.mkdirSync(target, { recursive: true });
+let code = fs.readFileSync('.build/nrl-native-c.cjs', 'utf8');
+code = code.replace(`dir='${parent}'`, `dir='${target}'`);
+code = code.replace('const build=JSON.parse(fs.readFileSync(`${dir}/native-build.json`));', `const build=JSON.parse(fs.readFileSync('${parent}/native-build.json'));`);
+const start = code.indexOf('const r=');
+const end = code.indexOf('\nfunction run', start);
+assert(start >= 0 && end > start);
+code = code.slice(0, start) + `const r=JSON.parse(fs.readFileSync('${parent}/native-run.json'));r.origin='${parent}/native-run.json';r.continuationStartedAt=new Date().toISOString();r.commands=[];delete r.error;delete r.actualExitCode;delete r.finishedAt;` + code.slice(end);
+const begin = code.indexOf(' assert.equal(build.result');
+const finish = code.indexOf(' // Read actual displayed control bounds.', begin);
+assert(begin >= 0 && finish > begin);
+code = code.slice(0, begin) + ` assert.equal(build.result,'passed');assert.equal(hash(fs.readFileSync(build.apk.path)),build.apk.rawSha256);for(const s of r.sourceBindings)assert.equal(lf(s.path),s.sha256LF,s.path);samePid('continuation-pid');run('settle-collapse',['-s',serial,'shell','cmd','statusbar','collapse']);await wait(800);\n` + code.slice(finish);
+fs.writeFileSync('.build/nrl-native-continuation.cjs', code, { flag: 'wx' });
+console.log(target);

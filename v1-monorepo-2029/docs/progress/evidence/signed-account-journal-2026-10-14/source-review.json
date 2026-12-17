@@ -1,0 +1,208 @@
+{
+  "format": "superfast.f3.signed-journal-source-review.v1",
+  "status": "passed_scoped_static_review",
+  "reviewedAtUtc": "2026-10-14T02:30:54.816Z",
+  "reviewer": "/root/freeze_account_decision_scope",
+  "independentOfImplementationAuthor": true,
+  "reviewMethod": "Human-readable AI source reasoning against the fixed contract; writer only captures file hashes and writes this authored judgement. No suite/model execution.",
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/signed-account-journal-candidate.md",
+      "bytes": 9783,
+      "rawSha256": "769c2ad9a15695dfbd00d5e471688edf85a9f4873bfc97dcfec9d8793918fde3"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/bootstrap_identity.go",
+      "bytes": 773,
+      "rawSha256": "c72430e2b663d9f13a25edced03ff9cd440ad826c68a130282c860aa81b45fa1"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/journal.go",
+      "bytes": 16484,
+      "rawSha256": "e23aa07363a50eb68ed23de4055cb71e68d8b42e65be236ca1fa0be1769901b1"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/codec.go",
+      "bytes": 1902,
+      "rawSha256": "3a83227d906c4e77c24fc9dce1b82646e7ad2f4428a463db0736dd89b93803a7"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/go.mod",
+      "bytes": 610,
+      "rawSha256": "b98807fc16c15fca99795a3c2d6637b4473e1ccb5de4ec3b5ad9e8f43c4cc2ac"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/go.sum",
+      "bytes": 708,
+      "rawSha256": "cb1d13b9852fb207459751f0d5fd5894ce722a983d390ee70c75f68a8239a285"
+    },
+    {
+      "path": "tests/protocol/account-signed-journal-candidate/README.md",
+      "bytes": 1346,
+      "rawSha256": "89e609a1a09bbd017547bd8582b35405ae8aee7c83ed7833d454f1235ce26d7d"
+    },
+    {
+      "path": "tests/vectors/transactions/signed_journal_reference.py",
+      "bytes": 13998,
+      "rawSha256": "173893f28b647a791bcc37035b00c2f7d018e79a63f688135d64ae8fcb76cc2e"
+    },
+    {
+      "path": "tests/vectors/transactions/signed-journal-v0.1.json",
+      "bytes": 167507,
+      "rawSha256": "edd1a4d5383f1bd2480ab1b6ced54b2f96d8c3c2e9a80f98f94455295048d0d4"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "bytes": 11069,
+      "rawSha256": "85cf542eb28eed16f6768e6568e212789474ac0993432bad1da00f23c76f892b"
+    }
+  ],
+  "protectedBindings": [
+    {
+      "path": "tests/protocol/account-execution-candidate/execution.go",
+      "bytes": 9895,
+      "rawSha256": "02343ae76e086b811734410773f55204775999a1082819550dbb902374ba2182",
+      "matchesRootStartProtectedSet": true
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof.go",
+      "bytes": 9198,
+      "rawSha256": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea",
+      "matchesRootStartProtectedSet": true
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/journal.go",
+      "bytes": 13684,
+      "rawSha256": "d4809abb0e8ea24a587a944d468ee1cb9b3fb5dc2a5bf2f38645008509bcee6e",
+      "matchesRootStartProtectedSet": true
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/codec.go",
+      "bytes": 2743,
+      "rawSha256": "cced67fe4c52e04a8bcdf35092084359ced36cdeaff0451032cf72e189f4f0a6",
+      "matchesRootStartProtectedSet": true
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/log.go",
+      "bytes": 13027,
+      "rawSha256": "291313ececc10247b36d3cb210a1c4bfcf1c6b307577c28e2078630e4b5ada88",
+      "matchesRootStartProtectedSet": true
+    },
+    {
+      "path": "tests/vectors/transactions/signed-account-execution-v0.1.json",
+      "bytes": 349951,
+      "rawSha256": "99adc37fa3a6033a01df9b9f9ffc10ebedade5ff0388d2ce469a7796fe48fd97",
+      "matchesRootStartProtectedSet": true
+    }
+  ],
+  "protectedSetObservation": {
+    "artifactCount": 331,
+    "rootStartBinding": {
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/start.json",
+      "bytes": 84268,
+      "rawSha256": "76d06432cc0c5a80b308b0d89c8aa4a906baaf3f6813a74fe4ae4de0f887777a"
+    },
+    "hashListRawDigest": "eb5ab349a86a096ee3ce8ca0874b2d63d28dc11d542b16f7e4cc1e514df766a6",
+    "scope": "Root-start declared protection set plus six reviewed actual old source/data matches; complete current-set recheck belongs to root validation."
+  },
+  "checks": [
+    {
+      "id": "API-OWNERSHIP",
+      "result": "reviewed",
+      "judgement": "Public Open constructs its own executor/bootstrap and actual log; no supplied verifier, Match, Prepared, approval flag, mutable old store, context change or signing operation. Store copies share one mutex/core/lifetime."
+    },
+    {
+      "id": "BOOTSTRAP",
+      "result": "reviewed",
+      "judgement": "The new pure helper validates namespace and clones/sorts all given accounts through old accountledger before the unchanged canonical bootstrap encoder. It returns only an unverified hash, not a live state or funds capability."
+    },
+    {
+      "id": "SIGNED-DOMAIN",
+      "result": "reviewed",
+      "judgement": "JournalID hashes the exact 44-byte SFASJID1/version1/suite1/base layout, binding the fixed proof suite and separating unsigned journal headers. A framing domain clarification was resolved before fixture generation."
+    },
+    {
+      "id": "COMPLETE-BYTES",
+      "result": "reviewed",
+      "judgement": "Payload stores exact full envelope, fixed candidate TxID, revision and exact length; bounded complete parsing rejects unknown domain/version, length mismatch and trailing bytes. Candidate ID and proof facts come from old opaque cryptographic Match, not stored booleans or caller projections."
+    },
+    {
+      "id": "REPLAY",
+      "result": "reviewed",
+      "judgement": "Open validates the complete actual outer log then every full frame, strictly ordered payload/outer sequence, full signature, candidate ID, duplicate/collision and owned shadow accounting. No replay prefix is exposed; failed Open closes its private log."
+    },
+    {
+      "id": "SHADOW",
+      "result": "reviewed",
+      "judgement": "Private executor Prepare/Inspect/Commit finishes before IO. Full envelope/raw/projection raw, public key, digest, candidate ID, live scope/parameters, fee total and local revision are checked. The old executor performs sequence/generation and account rules; there is no second funds-rule implementation."
+    },
+    {
+      "id": "PUBLICATION",
+      "result": "reviewed",
+      "judgement": "All new-layer next account snapshot, immutable history map, entry bytes, frame and receipt data exist before Append. Append success is followed only by private state-pointer publication and opaque receipt value; no live Commit/Verify or second balance file follows IO."
+    },
+    {
+      "id": "DUPLICATE",
+      "result": "reviewed",
+      "judgement": "Full byte equality accompanies candidate-ID lookup. Exact duplicate rejects without append/account mutation; different valid signatures cannot evade the account nonce checks by changing candidate IDs."
+    },
+    {
+      "id": "RESOURCE",
+      "result": "reviewed",
+      "judgement": "398-byte cap precedes input copy, revisions cannot wrap, and payload/record/total-file budgets are checked with subtractive overflow-safe arithmetic before Append. Limits are local development budgets, not chain population rules."
+    },
+    {
+      "id": "POISON",
+      "result": "reviewed",
+      "judgement": "Only exact durablelog.ErrLimits is classified as known prewrite resource refusal. All other Append errors latch shared poison; Submit/Lookup/Snapshot reject thereafter. Close latches shared closed before closing the old log, including on close failure."
+    },
+    {
+      "id": "VIEWS",
+      "result": "reviewed",
+      "judgement": "State snapshots and each receipt/replay access copy public slices. Live opaque receipts can arise only after this instance receives actual Append success. Reopened/query views remain separate historical data and cannot manufacture a receipt."
+    },
+    {
+      "id": "AUTHORITY",
+      "result": "reviewed",
+      "judgement": "Only explicit local-durability and complete-envelope cryptographic matching facts are true. Given state trust remains unverified; Finalized, ProductionAccepted and FundsAuthorized remain false. StateView has no cryptographic-match flag."
+    },
+    {
+      "id": "REFERENCE-SCOPE",
+      "result": "reviewed",
+      "judgement": "The independent Python directly constructs new framing/bootstrap bytes using unchanged public fixed signed/account facts; it neither reads new Go nor runs old proof/ledger algorithms. Seven reused signed state facts, five bootstrap associations, twelve new replay refusals and four literal anchors are accurately scoped, not seven newly generated signatures or new crypto tests."
+    },
+    {
+      "id": "CI",
+      "result": "reviewed",
+      "judgement": "The added Linux-only step sets the absolute fixed signed-vector path and invokes only the new module vet/test with a finite timeout. It does not restore Windows jobs or import production funding APIs. Prior job content remains historical; remote CI has not run."
+    }
+  ],
+  "workflowPriorBinding": {
+    "path": "docs/progress/evidence/signed-account-journal-2026-10-14/workflow-before.snapshot",
+    "bytes": 10650,
+    "rawSha256": "d0104abbdd8ef093bd84033a7eac66cfbee38d783f14521201bb8e2ffea4f1d0"
+  },
+  "closedDesignClarifications": [
+    {
+      "id": "SC-01",
+      "summary": "Bind fixed proof suite1 in the separate signed JournalID domain; 44-byte contract and code agreed before independent corpus generation.",
+      "resolvedBeforeReferenceGeneration": true
+    }
+  ],
+  "unresolvedFindings": [],
+  "limitations": [
+    "Independent consumer source and actual new Linux run are pending and will be reviewed separately before the engineering evidence association.",
+    "Reviewer ran no behavior, model, app, old suite, native build or device operation.",
+    "This static review does not establish returned-error fault execution, physical power loss, race testing, rollback/fencing or hostile same-UID resistance.",
+    "Given state and whole-log initial-state replacement are not authenticated; this is not a production transaction, user authorization, finality, complete protocol freeze or professional approval.",
+    "Old durablelog retains its documented post-sync allocation/runtime/OOM boundary; new-layer preallocation does not erase it."
+  ],
+  "professionalApproval": false,
+  "fundsAuthorized": false,
+  "productionEntryConnected": false,
+  "writerBinding": {
+    "path": ".build/saj-independent-source-review.cjs",
+    "bytes": 9234,
+    "rawSha256": "bf17374fcd08592317124e8cad828b4cd5833cd36d0b65719f455b32ae7cc6b9"
+  }
+}

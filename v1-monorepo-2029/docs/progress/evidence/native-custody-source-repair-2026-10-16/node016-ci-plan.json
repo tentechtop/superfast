@@ -1,0 +1,220 @@
+{
+  "linuxOnly": true,
+  "race": true,
+  "processBatch": "enrollment-resume-20261016",
+  "commands": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\cmd\\superfast-node-infra\\main.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\enrollment_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\fault_latch_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\initialization_fault_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_identity_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\record.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_anchor_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_lifecycle.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\resource_fault_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\resource_fault_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\config.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\development_identity_consumer_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\enrollment.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\enrollment_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\session_concurrency_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\recovery_host_linux_test.go"
+      ]
+    },
+    {
+      "name": "modules",
+      "command": "go",
+      "args": [
+        "mod",
+        "download"
+      ]
+    },
+    {
+      "name": "integrity",
+      "command": "go",
+      "args": [
+        "mod",
+        "verify"
+      ]
+    },
+    {
+      "name": "vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ]
+    },
+    {
+      "name": "independent-public-enrollment-resume-20261016",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\enrollment-resume-20261016\\enrollment_reference.py"
+      ]
+    },
+    {
+      "name": "independent-public-terminal-fault-latch-20261016",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\terminal-fault-latch-20261016\\fault_reference.py"
+      ]
+    },
+    {
+      "name": "independent-public-resource-fault-latch-20261016",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\resource-fault-latch-20261016\\resource_reference.py"
+      ]
+    },
+    {
+      "name": "boot-new-and-affected-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^Test(InitFault|InitializationCuts|InitializationUnknown|InitializationLegacy|InitializationPending|UnknownWrite|HaltUnknownWrite|ResourceFaultStartupCleanup|ResourceFaultFinishClose|Enrollment|ResourceFaultIndependentV2Codec|TerminalFaultIndependentCodec|ReplayWriteSuccessfulAckNeedsCleanBoundaryAndHaltWins)",
+        "./internal/boot"
+      ]
+    },
+    {
+      "name": "recovery-affected-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "^Test(DevelopmentIdentityConsumer|Enrollment|Halt|RecoveryComplete|RecoveryCatches|RecoveryRefuses|RecoveryEnrollment|RecoverySessionCopiesSnapshotAndClose$)",
+        "./internal/recovery"
+      ]
+    },
+    {
+      "name": "host-affected-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=90s",
+        "."
+      ]
+    },
+    {
+      "name": "boot-process-helper",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\boot.test",
+        "./internal/boot"
+      ]
+    },
+    {
+      "name": "cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-race",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ]
+    },
+    {
+      "name": "actual-cli-version-matched-process-cuts",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\enrollment-resume-20261016\\process_test.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\boot.test",
+        "<private Linux temporary workspace>\\enrollment-resume-20261016",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\testdata\\recovery-v1.json"
+      ]
+    },
+    {
+      "name": "pending-enrollment-no-bootstrap-refusal",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\scripts\\check-infra-pending-enrollment.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "<private Linux temporary workspace>\\enrollment-resume-20261016"
+      ]
+    },
+    {
+      "name": "actual-observed-terminal-fault-process-cuts",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\terminal-fault-latch-20261016\\process_test.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\boot.test",
+        "<private Linux temporary workspace>\\terminal-fault"
+      ]
+    },
+    {
+      "name": "actual-resource-fault-process-cuts",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\resource-fault-latch-20261016\\process_test.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\boot.test",
+        "<private Linux temporary workspace>\\resource-fault"
+      ]
+    },
+    {
+      "name": "actual-initialization-fault-process-cuts",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\initialization-fault-proof-20261016\\process_test.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\superfast-node-infra",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792121808684\\boot.test",
+        "<private Linux temporary workspace>\\initialization-fault"
+      ]
+    }
+  ]
+}

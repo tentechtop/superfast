@@ -1,0 +1,41 @@
+function sourceEntries() {
+  const paths = [
+    ...new Set(
+      git(['ls-files', '--cached', '--others', '--exclude-standard', '-z'])
+        .split('\0')
+        .filter(Boolean),
+    ),
+  ];
+  const contextPaths = new Set([
+    'AI_HANDOFF.md',
+    'docs/development-plan.md',
+    'docs/milestone-versioning.md',
+    'docs/module-map.md',
+    'docs/protocol-v1.md',
+    'docs/engineering-standards.md',
+    'docs/consensus-baseline.md',
+    'docs/execution-baseline.md',
+    'docs/p2p-baseline.md',
+    'docs/sol-reuse-review.md',
+    'docs/wallet-agent-design.md',
+    'docs/node-panel-design.md',
+    'docs/studio-design-direction.md',
+    'docs/button-material-design.md',
+    'superfast-wallet/DESIGN.md',
+    'superfast-admin/DESIGN.md',
+  ]);
+  return paths
+    .filter((path) => {
+      if (contextPaths.has(path) || path.startsWith('docs/protocol-freeze/')) return true;
+      if (/^(docs|node_modules|\.build|\.runtime|work)\//.test(path)) return false;
+      if (/(^|\/)(design|\.gradle|Pods|DerivedData|build|Generated Files)\//.test(path))
+        return false;
+      if (/\.md$/i.test(path) && !/(^|\/)AGENTS\.md$/.test(path)) return false;
+      return true;
+    })
+    .sort()
+    .map((path) => ({
+      path,
+      sha256: existsSync(file(path)) ? sourceHash(readFileSync(file(path))) : 'deleted',
+    }));
+}

@@ -1,0 +1,32 @@
+diff --git a/docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.before b/scripts/handoff.mjs
+index 65e3d54..c5470ea 100644
+--- a/docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.before
++++ b/scripts/handoff.mjs
+@@ -45,9 +45,24 @@ function sourceHash(bytes) {
+   return sha(isText ? decoded.replaceAll('\r\n', '\n') : bytes);
+ }
+ function git(args, allowFailure = false) {
+-  const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true });
+-  if (allowFailure && !result.error && result.status !== 0) return null;
+-  assert(!result.error && result.status === 0, 'Git 状态读取失败，不能生成可信源码清单');
++  const result = spawnSync('git', args, {
++    cwd: root,
++    encoding: 'utf8',
++    windowsHide: true,
++    maxBuffer: 64 * 1024 * 1024,
++  });
++  if (
++    allowFailure &&
++    !result.error &&
++    result.signal === null &&
++    Number.isInteger(result.status) &&
++    result.status !== 0
++  )
++    return null;
++  assert(
++    !result.error && result.signal === null && result.status === 0,
++    `Git 状态读取失败，不能生成可信源码清单 (error=${result.error?.code ?? 'none'}, signal=${result.signal ?? 'none'}, exit=${result.status ?? 'null'})`,
++  );
+   return result.stdout;
+ }
+ function uniqueMap(items, label, allowEmpty = false) {

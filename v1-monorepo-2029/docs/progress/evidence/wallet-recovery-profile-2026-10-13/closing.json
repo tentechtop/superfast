@@ -1,0 +1,219 @@
+{
+  "startedAt": "2026-10-13T08:48:23.598Z",
+  "result": "passed",
+  "scope": "Changed registry/progress/docs metadata only. No passed source/Go/Python/old suite/device/API replay. Full freeze must still refuse.",
+  "commands": [
+    {
+      "id": "format-write",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/SESSION_LOG.md"
+      ],
+      "startedAt": "2026-10-13T08:48:23.599Z",
+      "finishedAt": "2026-10-13T08:48:24.151Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-format-write.stdout.raw",
+        "bytes": 119,
+        "rawSha256": "2b1f20d8f94637af3195a0334eab03351dc1a3cd8f4dd44ed3cb5f2904039bfe"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-format-write.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/wallet-recovery-profile-2026-10-13.md",
+        "docs/module-map.md",
+        "CHANGELOG.md"
+      ],
+      "startedAt": "2026-10-13T08:48:24.152Z",
+      "finishedAt": "2026-10-13T08:48:24.726Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-format-check.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-format-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "startedAt": "2026-10-13T08:48:24.783Z",
+      "finishedAt": "2026-10-13T08:48:25.080Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-freeze-check.stdout.raw",
+        "bytes": 44329,
+        "rawSha256": "e0b8b3e6e949c5e047c1f65aeaa215ef592f9bf7a464bdcf3bf96f94d97b5bfc"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-freeze-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "startedAt": "2026-10-13T08:48:25.082Z",
+      "finishedAt": "2026-10-13T08:48:25.422Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-freeze-ready.stdout.raw",
+        "bytes": 44329,
+        "rawSha256": "e0b8b3e6e949c5e047c1f65aeaa215ef592f9bf7a464bdcf3bf96f94d97b5bfc"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-freeze-ready.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "startedAt": "2026-10-13T08:48:25.423Z",
+      "finishedAt": "2026-10-13T08:48:26.023Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-handoff-sync.stdout.raw",
+        "bytes": 143,
+        "rawSha256": "cf08851a8a8f6af42f56047e3c491b97695bf2a885e5b6a95e20912e5a4b51ac"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-handoff-sync.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "startedAt": "2026-10-13T08:48:26.024Z",
+      "finishedAt": "2026-10-13T08:48:26.513Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-handoff-check.stdout.raw",
+        "bytes": 202,
+        "rawSha256": "41e244145e3646969611230aa0d0b8770b640177d06f2df80fa7545b3cc14424"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/closing-handoff-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "original255ArtifactObjectsAndHashesPreserved": true,
+  "twelveValidatedSourceBindingsStillCurrent": true,
+  "fifteenIndependentlyReviewedSourcesStillCurrent": true,
+  "linuxOnlyNewCiStructurePassed": true,
+  "remoteCiRun": false,
+  "freeze": {
+    "result": "passed",
+    "ready": false,
+    "scope": "Registry structure, local references and LF digests only; no model execution or review approval",
+    "pending": [
+      "F1-01: open",
+      "F1-02: open",
+      "F1-03: open",
+      "F1-04: open",
+      "F1-05: open",
+      "F1-06: open",
+      "F1-07: open",
+      "F1.modelCheck: not_run",
+      "F1.professionalReview: not_run",
+      "F1: draft",
+      "F2-01: open",
+      "F2.modelCheck: not_run",
+      "F2.professionalReview: not_run",
+      "F2: draft",
+      "F3-01: open",
+      "F3.modelCheck: not_run",
+      "F3.professionalReview: not_run",
+      "F3: draft",
+      "F4-01: open",
+      "F4.modelCheck: not_run",
+      "F4.professionalReview: not_run",
+      "F4: draft",
+      "F5-01: open",
+      "F5.modelCheck: not_run",
+      "F5.professionalReview: not_run",
+      "F5: draft",
+      "F6-01: open",
+      "F6.modelCheck: not_run",
+      "F6.professionalReview: not_run",
+      "F6: draft",
+      "F7-01: open",
+      "F7.modelCheck: not_run",
+      "F7.professionalReview: not_run",
+      "F7: draft",
+      "F8-01: open",
+      "F8.modelCheck: not_run",
+      "F8.professionalReview: not_run",
+      "F8: draft",
+      "checks.model: not_run",
+      "checks.crossPlatformVectors: not_run",
+      "checks.professionalReview: not_run"
+    ]
+  },
+  "softwareVersion": "0.0.1",
+  "sourceSnapshot": {
+    "sourceDigest": "bd1a8287397eafd1fea8fc20c478a8bc4537f7ce5526372bccaf805a11582ce6",
+    "entries": 469,
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+    "capturedAt": "2026-10-13T08:48:25.844Z"
+  },
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T08:48:26.514Z"
+}

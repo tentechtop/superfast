@@ -1,0 +1,178 @@
+{
+  "format": "superfast.f7.durable-log-python-result.v1",
+  "result": "passed",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "stdlibOnly": true,
+  "cases": [
+    {
+      "id": "valid-header-only",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "valid-first-empty-payload",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "valid-two-records",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "valid-three-records-at-payload-limit",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "header-wrong-magic",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "header-wrong-version",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "header-wrong-network",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "header-wrong-chain",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "header-wrong-genesis",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "header-wrong-journal",
+      "result": "passed",
+      "failure": "header"
+    },
+    {
+      "id": "first-frame-too-small-length",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-frame-over-limit-length",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-frame-u32-max-length",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-wrong-magic-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-wrong-version-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-wrong-sequence-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-wrong-previous-hash-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-wrong-payload-length-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "first-record-hash-mismatch",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "second-record-sequence-reuse-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "second-record-payload-mismatch",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "second-record-previous-mismatch-resealed",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "trailing-zero",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "trailing-length-no-record",
+      "result": "passed",
+      "failure": "corrupt"
+    },
+    {
+      "id": "file-over-limit",
+      "result": "passed",
+      "failure": "limits"
+    },
+    {
+      "id": "record-count-over-limit",
+      "result": "passed",
+      "failure": "limits"
+    }
+  ],
+  "caseCount": 26,
+  "prefixChecks": 478,
+  "acceptedPrefixLengths": [
+    138,
+    228,
+    323,
+    477
+  ],
+  "undetectableCompletePrefixRollback": "expected_limitation",
+  "crossDirectoryClone": "not_detected_by_byte_oracle",
+  "diskSyncPowerLossAndSignerSafety": "not_tested",
+  "sources": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\durable_log_reference.py",
+      "sha256LF": "ef8b6c5c4997f3be4d7a40d56a4a8256d80d7cdb84dfe0721bbf0218c5e9ea02"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\durable-log-v0.1.json",
+      "sha256LF": "e2cf6321b8ffde86a2a504070cc8181adeabde2239a308e62f8eb963896e7dd8"
+    }
+  ],
+  "providers": [
+    {
+      "name": "hashlib",
+      "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\hashlib.py",
+      "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab"
+    },
+    {
+      "name": "json",
+      "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\json\\__init__.py",
+      "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5"
+    },
+    {
+      "name": "struct",
+      "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\struct.py",
+      "sha256": "9c231f9497caf513a22dee8f790b07f969b0e45854a0bdd6dd84b492e08c2856"
+    }
+  ]
+}

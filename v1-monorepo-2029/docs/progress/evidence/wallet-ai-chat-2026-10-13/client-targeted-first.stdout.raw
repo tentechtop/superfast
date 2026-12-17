@@ -1,0 +1,542 @@
+TAP version 13
+# Subtest: endpoint root policy accepts TLS and precise loopback; rejects credential/query/path/plain external input
+    # Subtest: https://public-fixture.invalid
+    ok 1 - https://public-fixture.invalid
+      ---
+      duration_ms: 0.6953
+      type: 'test'
+      ...
+    # Subtest: https://public-fixture.invalid/v1/
+    ok 2 - https://public-fixture.invalid/v1/
+      ---
+      duration_ms: 0.2448
+      type: 'test'
+      ...
+    # Subtest: http://127.0.0.1:8317/v1
+    ok 3 - http://127.0.0.1:8317/v1
+      ---
+      duration_ms: 0.1294
+      type: 'test'
+      ...
+    # Subtest: http://localhost:8317/
+    ok 4 - http://localhost:8317/
+      ---
+      duration_ms: 0.0844
+      type: 'test'
+      ...
+    # Subtest: http://[::1]:8317/v1/
+    ok 5 - http://[::1]:8317/v1/
+      ---
+      duration_ms: 0.0849
+      type: 'test'
+      ...
+    # Subtest: refuse http://public-fixture.invalid
+    ok 6 - refuse http://public-fixture.invalid
+      ---
+      duration_ms: 0.64
+      type: 'test'
+      ...
+    # Subtest: refuse http://127.0.0.2:8317
+    ok 7 - refuse http://127.0.0.2:8317
+      ---
+      duration_ms: 0.1319
+      type: 'test'
+      ...
+    # Subtest: refuse http://10.0.2.2:8317
+    ok 8 - refuse http://10.0.2.2:8317
+      ---
+      duration_ms: 0.2175
+      type: 'test'
+      ...
+    # Subtest: refuse http://localhost.public-fixture.invalid
+    ok 9 - refuse http://localhost.public-fixture.invalid
+      ---
+      duration_ms: 0.2549
+      type: 'test'
+      ...
+    # Subtest: refuse ftp://localhost
+    ok 10 - refuse ftp://localhost
+      ---
+      duration_ms: 0.1643
+      type: 'test'
+      ...
+    # Subtest: refuse file:///tmp/a
+    ok 11 - refuse file:///tmp/a
+      ---
+      duration_ms: 0.0984
+      type: 'test'
+      ...
+    # Subtest: refuse https://user:public-password@public-fixture.invalid
+    ok 12 - refuse https://user:public-password@public-fixture.invalid
+      ---
+      duration_ms: 0.0906
+      type: 'test'
+      ...
+    # Subtest: refuse https://public-fixture.invalid?x=1
+    ok 13 - refuse https://public-fixture.invalid?x=1
+      ---
+      duration_ms: 0.0796
+      type: 'test'
+      ...
+    # Subtest: refuse https://public-fixture.invalid\#part
+    ok 14 - refuse https://public-fixture.invalid\#part
+      ---
+      duration_ms: 0.0725
+      type: 'test'
+      ...
+    # Subtest: refuse https://public-fixture.invalid/v1/models
+    ok 15 - refuse https://public-fixture.invalid/v1/models
+      ---
+      duration_ms: 0.084
+      type: 'test'
+      ...
+    # Subtest: refuse https://public-fixture.invalid/custom
+    ok 16 - refuse https://public-fixture.invalid/custom
+      ---
+      duration_ms: 0.0708
+      type: 'test'
+      ...
+    # Subtest: refuse  https://public-fixture.invalid
+    ok 17 - refuse  https://public-fixture.invalid
+      ---
+      duration_ms: 0.0727
+      type: 'test'
+      ...
+    # Subtest: refuse https://public-fixture.invalid 
+    ok 18 - refuse https://public-fixture.invalid 
+      ---
+      duration_ms: 0.0587
+      type: 'test'
+      ...
+    # Subtest: refuse 
+    ok 19 - refuse 
+      ---
+      duration_ms: 0.0453
+      type: 'test'
+      ...
+    # Subtest: refuse xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    ok 20 - refuse xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      ---
+      duration_ms: 0.0342
+      type: 'test'
+      ...
+    1..20
+ok 1 - endpoint root policy accepts TLS and precise loopback; rejects credential/query/path/plain external input
+  ---
+  duration_ms: 4.9769
+  type: 'test'
+  ...
+# Subtest: RN locked URL runtime supports the same IPv6 endpoint, without treating Node URL as native proof
+not ok 2 - RN locked URL runtime supports the same IPv6 endpoint, without treating Node URL as native proof
+  ---
+  duration_ms: 71.8347
+  type: 'test'
+  location: 'F:\\workSpace2029\\superfast\\tests\\wallet-ai-client.test.cjs:107:1'
+  failureType: 'testCodeFailure'
+  error: 'unexpected URL dependency'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    require (F:\workSpace2029\superfast\tests\wallet-ai-client.test.cjs:122:15)
+    locked-RN-URL:1:28
+    Script.runInContext (node:vm:149:12)
+    Script.runInNewContext (node:vm:154:17)
+    Object.runInNewContext (node:vm:310:38)
+    TestContext.<anonymous> (F:\workSpace2029\superfast\tests\wallet-ai-client.test.cjs:114:6)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1306:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+    Test.postRun (node:internal/test_runner/test:1447:19)
+  ...
+# Subtest: exact config/message host shapes reject accessors, inherited fields and secrets before any transport
+    # Subtest: extra
+    ok 1 - extra
+      ---
+      duration_ms: 0.6179
+      type: 'test'
+      ...
+    # Subtest: symbol
+    ok 2 - symbol
+      ---
+      duration_ms: 0.0968
+      type: 'test'
+      ...
+    # Subtest: getter
+    ok 3 - getter
+      ---
+      duration_ms: 0.117
+      type: 'test'
+      ...
+    # Subtest: prototype
+    ok 4 - prototype
+      ---
+      duration_ms: 0.0604
+      type: 'test'
+      ...
+    # Subtest: missing
+    ok 5 - missing
+      ---
+      duration_ms: 0.0601
+      type: 'test'
+      ...
+    # Subtest: secret input LOCAL_TEST_ONLY_AP
+    ok 6 - secret input LOCAL_TEST_ONLY_AP
+      ---
+      duration_ms: 1.6177
+      type: 'test'
+      ...
+    # Subtest: secret input API value LOCAL_TE
+    ok 7 - secret input API value LOCAL_TE
+      ---
+      duration_ms: 0.299
+      type: 'test'
+      ...
+    # Subtest: secret input private_key: aaaaa
+    ok 8 - secret input private_key: aaaaa
+      ---
+      duration_ms: 0.2279
+      type: 'test'
+      ...
+    # Subtest: secret input 私钥 = 0xbbbbbbbbbbb
+    ok 9 - secret input 私钥 = 0xbbbbbbbbbbb
+      ---
+      duration_ms: 0.5061
+      type: 'test'
+      ...
+    # Subtest: secret input mnemonic: public f
+    ok 10 - secret input mnemonic: public f
+      ---
+      duration_ms: 0.537
+      type: 'test'
+      ...
+    # Subtest: secret input 助记词: public fixtur
+    ok 11 - secret input 助记词: public fixtur
+      ---
+      duration_ms: 0.2127
+      type: 'test'
+      ...
+    1..11
+ok 3 - exact config/message host shapes reject accessors, inherited fields and secrets before any transport
+  ---
+  duration_ms: 9.6475
+  type: 'test'
+  ...
+# Subtest: message budgets and invalid IDs stop locally, with copied content and no body credential
+    # Subtest: budget 0
+    ok 1 - budget 0
+      ---
+      duration_ms: 0.1572
+      type: 'test'
+      ...
+    # Subtest: budget 1
+    ok 2 - budget 1
+      ---
+      duration_ms: 0.0984
+      type: 'test'
+      ...
+    # Subtest: budget 2
+    ok 3 - budget 2
+      ---
+      duration_ms: 0.1581
+      type: 'test'
+      ...
+    # Subtest: budget 3
+    ok 4 - budget 3
+      ---
+      duration_ms: 0.1034
+      type: 'test'
+      ...
+    # Subtest: budget 4
+    ok 5 - budget 4
+      ---
+      duration_ms: 0.0669
+      type: 'test'
+      ...
+    # Subtest: budget 5
+    ok 6 - budget 5
+      ---
+      duration_ms: 0.1386
+      type: 'test'
+      ...
+    # Subtest: budget 6
+    ok 7 - budget 6
+      ---
+      duration_ms: 0.6981
+      type: 'test'
+      ...
+    # Subtest: id 0
+    ok 8 - id 0
+      ---
+      duration_ms: 0.319
+      type: 'test'
+      ...
+    # Subtest: id -1
+    ok 9 - id -1
+      ---
+      duration_ms: 0.0971
+      type: 'test'
+      ...
+    # Subtest: id 0.5
+    ok 10 - id 0.5
+      ---
+      duration_ms: 0.1067
+      type: 'test'
+      ...
+    # Subtest: id NaN
+    ok 11 - id NaN
+      ---
+      duration_ms: 0.1073
+      type: 'test'
+      ...
+    # Subtest: id Infinity
+    ok 12 - id Infinity
+      ---
+      duration_ms: 0.1149
+      type: 'test'
+      ...
+    # Subtest: id 2147483648
+    ok 13 - id 2147483648
+      ---
+      duration_ms: 0.1725
+      type: 'test'
+      ...
+    1..13
+ok 4 - message budgets and invalid IDs stop locally, with copied content and no body credential
+  ---
+  duration_ms: 3.8901
+  type: 'test'
+  ...
+# Subtest: model list is actual bounded data, has no screenshot fallback and rejects secret IDs
+    # Subtest: empty actual list
+    ok 1 - empty actual list
+      ---
+      duration_ms: 0.1334
+      type: 'test'
+      ...
+    # Subtest: missing data
+    ok 2 - missing data
+      ---
+      duration_ms: 0.1476
+      type: 'test'
+      ...
+    # Subtest: duplicate
+    ok 3 - duplicate
+      ---
+      duration_ms: 0.1094
+      type: 'test'
+      ...
+    # Subtest: too many
+    ok 4 - too many
+      ---
+      duration_ms: 0.1235
+      type: 'test'
+      ...
+    # Subtest: long ID
+    ok 5 - long ID
+      ---
+      duration_ms: 0.0738
+      type: 'test'
+      ...
+    # Subtest: configured API key is never a displayed provider model ID
+    ok 6 - configured API key is never a displayed provider model ID
+      ---
+      duration_ms: 0.1297
+      type: 'test'
+      ...
+    # Subtest: configured API key is never included as selected model in request body
+    ok 7 - configured API key is never included as selected model in request body
+      ---
+      duration_ms: 0.1205
+      type: 'test'
+      ...
+    1..7
+ok 5 - model list is actual bounded data, has no screenshot fallback and rejects secret IDs
+  ---
+  duration_ms: 1.5144
+  type: 'test'
+  ...
+# Subtest: complete assistant text only: no tools, incomplete results, provider errors or secret echoes
+    # Subtest: reply boundary 0
+    ok 1 - reply boundary 0
+      ---
+      duration_ms: 0.1481
+      type: 'test'
+      ...
+    # Subtest: reply boundary 1
+    ok 2 - reply boundary 1
+      ---
+      duration_ms: 0.0931
+      type: 'test'
+      ...
+    # Subtest: reply boundary 2
+    ok 3 - reply boundary 2
+      ---
+      duration_ms: 0.077
+      type: 'test'
+      ...
+    # Subtest: reply boundary 3
+    ok 4 - reply boundary 3
+      ---
+      duration_ms: 0.0704
+      type: 'test'
+      ...
+    # Subtest: reply boundary 4
+    ok 5 - reply boundary 4
+      ---
+      duration_ms: 0.0656
+      type: 'test'
+      ...
+    # Subtest: reply boundary 5
+    ok 6 - reply boundary 5
+      ---
+      duration_ms: 0.0689
+      type: 'test'
+      ...
+    # Subtest: reply boundary 6
+    ok 7 - reply boundary 6
+      ---
+      duration_ms: 0.0676
+      type: 'test'
+      ...
+    # Subtest: reply boundary 7
+    ok 8 - reply boundary 7
+      ---
+      duration_ms: 0.0814
+      type: 'test'
+      ...
+    # Subtest: reply boundary 8
+    ok 9 - reply boundary 8
+      ---
+      duration_ms: 0.1294
+      type: 'test'
+      ...
+    # Subtest: reply boundary 9
+    ok 10 - reply boundary 9
+      ---
+      duration_ms: 0.0842
+      type: 'test'
+      ...
+    # Subtest: reply boundary 10
+    ok 11 - reply boundary 10
+      ---
+      duration_ms: 0.0661
+      type: 'test'
+      ...
+    # Subtest: reply boundary 11
+    ok 12 - reply boundary 11
+      ---
+      duration_ms: 0.0879
+      type: 'test'
+      ...
+    # Subtest: reply boundary 12
+    ok 13 - reply boundary 12
+      ---
+      duration_ms: 0.0644
+      type: 'test'
+      ...
+    # Subtest: provider non200 body is not parsed or exposed
+    ok 14 - provider non200 body is not parsed or exposed
+      ---
+      duration_ms: 0.1506
+      type: 'test'
+      ...
+    1..14
+ok 6 - complete assistant text only: no tools, incomplete results, provider errors or secret echoes
+  ---
+  duration_ms: 1.7776
+  type: 'test'
+  ...
+# Subtest: all effort values are exact and provider refusal never triggers downgrade/retry
+    # Subtest: default
+    ok 1 - default
+      ---
+      duration_ms: 0.1677
+      type: 'test'
+      ...
+    # Subtest: none
+    ok 2 - none
+      ---
+      duration_ms: 0.0873
+      type: 'test'
+      ...
+    # Subtest: minimal
+    ok 3 - minimal
+      ---
+      duration_ms: 0.0683
+      type: 'test'
+      ...
+    # Subtest: low
+    ok 4 - low
+      ---
+      duration_ms: 0.0618
+      type: 'test'
+      ...
+    # Subtest: medium
+    ok 5 - medium
+      ---
+      duration_ms: 0.0615
+      type: 'test'
+      ...
+    # Subtest: high
+    ok 6 - high
+      ---
+      duration_ms: 0.0655
+      type: 'test'
+      ...
+    # Subtest: xhigh
+    ok 7 - xhigh
+      ---
+      duration_ms: 0.0613
+      type: 'test'
+      ...
+    # Subtest: max
+    ok 8 - max
+      ---
+      duration_ms: 0.115
+      type: 'test'
+      ...
+    1..8
+ok 7 - all effort values are exact and provider refusal never triggers downgrade/retry
+  ---
+  duration_ms: 0.9638
+  type: 'test'
+  ...
+# Subtest: new pure-client network and cancellation error categories stay fixed
+    # Subtest: CANCELLED
+    ok 1 - CANCELLED
+      ---
+      duration_ms: 0.1504
+      type: 'test'
+      ...
+    # Subtest: TIMEOUT
+    ok 2 - TIMEOUT
+      ---
+      duration_ms: 0.0752
+      type: 'test'
+      ...
+    # Subtest: UNAVAILABLE
+    ok 3 - UNAVAILABLE
+      ---
+      duration_ms: 0.0613
+      type: 'test'
+      ...
+    1..3
+ok 8 - new pure-client network and cancellation error categories stay fixed
+  ---
+  duration_ms: 0.5405
+  type: 'test'
+  ...
+# Subtest: real localhost HTTP captures exact route/header/body; Node transport does not substitute for Android acceptance
+ok 9 - real localhost HTTP captures exact route/header/body; Node transport does not substitute for Android acceptance
+  ---
+  duration_ms: 68.979
+  type: 'test'
+  ...
+1..9
+# tests 85
+# suites 0
+# pass 84
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1045.4562

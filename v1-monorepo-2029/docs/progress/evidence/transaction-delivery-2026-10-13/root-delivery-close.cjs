@@ -1,0 +1,14 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process'),crypto=require('node:crypto');
+const dir='docs/progress/evidence/transaction-delivery-2026-10-13',path=dir+'/closing.json';if(fs.existsSync(path))throw new Error('closing exists');
+const commands=[];const save=()=>fs.writeFileSync(path,JSON.stringify({at:new Date().toISOString(),commands},null,2)+'\n');
+function run(name,args,expected=0){const n=commands.length,r=cp.spawnSync(process.execPath,args,{windowsHide:true,timeout:120000,maxBuffer:8*1024*1024});const stdout=dir+`/closing-${n}-stdout.txt`,stderr=dir+`/closing-${n}-stderr.txt`;fs.writeFileSync(stdout,r.stdout||Buffer.alloc(0),{flag:'wx'});fs.writeFileSync(stderr,r.stderr||Buffer.alloc(0),{flag:'wx'});const c={name,command:process.execPath,args,expectedExit:expected,exitCode:r.status,error:r.error?.code??null,stdout,stderr};commands.push(c);save();console.log(JSON.stringify(c));assert.equal(r.status,expected,name);assert(!r.error);}
+const formats=['docs/module-map.md','docs/progress/evidence/transaction-delivery-2026-10-13.md','docs/progress/current.json','docs/protocol-freeze/manifest.json'];
+run('scoped-metadata-format',['node_modules/prettier/bin/prettier.cjs','--write',...formats]);
+run('scoped-metadata-format-check',['node_modules/prettier/bin/prettier.cjs','--check',...formats]);
+run('freeze-check',['scripts/check-protocol-freeze.mjs']);
+run('freeze-not-ready',['scripts/check-protocol-freeze.mjs','--require-frozen'],1);
+run('scoped-dirty-observation',['-e',"const c=require('node:child_process').spawnSync('git',['status','--short'],{encoding:'utf8',windowsHide:true});process.stdout.write(c.stdout);process.stderr.write(c.stderr);process.exit(c.status??1)"]);
+run('handoff-sync',['scripts/handoff.mjs','sync']);run('handoff-check',['scripts/handoff.mjs','check']);
+const report=JSON.parse(fs.readFileSync(path)),snapshot=JSON.parse(fs.readFileSync('docs/progress/source-snapshot.json'));Object.assign(report,{result:'passed',sourceSnapshot:{entries:snapshot.entries.length,digest:snapshot.digest,gitHead:snapshot.gitHead},softwareVersion:JSON.parse(fs.readFileSync('package.json')).version,milestoneCompleted:false});fs.writeFileSync(path,JSON.stringify(report,null,2)+'\n');
+const helpers=['delivery-validate.cjs','delivery-consumer-record.cjs','delivery-timeout-record.cjs','delivery-register.cjs','delivery-log.cjs','delivery-close.cjs'];const records=[];for(const file of helpers){const original='.build/'+file,target=dir+'/root-'+file;fs.copyFileSync(original,target,fs.constants.COPYFILE_EXCL);records.push({original,target,sha256:crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')});}
+fs.writeFileSync(dir+'/root-helper-archive.json',JSON.stringify(records,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({result:'passed',commands:commands.length,sourceDigest:snapshot.digest}));

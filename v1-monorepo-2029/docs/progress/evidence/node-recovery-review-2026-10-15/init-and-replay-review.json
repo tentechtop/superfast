@@ -1,0 +1,141 @@
+{
+  "batch": "NODE-INFRA-REPLAY-WRITE-INTENT-20261015",
+  "reviewedArchivedSources": 35,
+  "initArchivedSources": 28,
+  "commands": [
+    {
+      "name": "format",
+      "exitCode": 0
+    },
+    {
+      "name": "independent-operation-reference",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-vet",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-boot",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-recovery",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-host",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-cli",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-build-metadata",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-workspace",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-stage",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-environment",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-boot-new-and-affected",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-recovery-new-and-affected",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-host-affected",
+      "exitCode": 0
+    },
+    {
+      "name": "linux-process-replay-write",
+      "exitCode": 0
+    }
+  ],
+  "groups": {
+    "boot": {
+      "top": 12,
+      "includingSubtests": 59,
+      "failed": 0
+    },
+    "recovery": {
+      "top": 6,
+      "includingSubtests": 31,
+      "failed": 0
+    },
+    "host": {
+      "top": 4,
+      "includingSubtests": 9,
+      "failed": 0
+    }
+  },
+  "actualProcess": {
+    "cuts": [
+      {
+        "stage": "replay_before_intent",
+        "result": "no_intent_no_checkpoint_write"
+      },
+      {
+        "stage": "replay_intent_ack",
+        "result": "pending_refused_even_if_target_complete"
+      },
+      {
+        "stage": "replay_db_ack",
+        "result": "pending_refused_even_if_target_complete"
+      },
+      {
+        "stage": "replay_checked",
+        "result": "pending_refused_even_if_target_complete"
+      },
+      {
+        "stage": "replay_success_ack",
+        "result": "pending_refused_even_if_target_complete"
+      },
+      {
+        "stage": "replay_clean_closed",
+        "result": "exact_clean_completion_then_read_only_unclean_restart"
+      }
+    ],
+    "acks": 3,
+    "refusals": 8,
+    "kills": 7
+  },
+  "review": {
+    "kind": "bounded integrator source and producer-evidence review",
+    "result": "passed_with_open_scope",
+    "findings": [
+      "exact identities and initial completion do not recreate a completed empty/missing DB",
+      "HALT is checked before boot mutation",
+      "checkpoint intent receipt and guard precede DB Sync",
+      "full before/after/run chain replay and exact target checks",
+      "unclean run remains unresolved even after checkpoint success ACK",
+      "log/DB close precede lease release; no cleanup or bypass of intent",
+      "matching replay-intent process consumer now selected by root Linux gate"
+    ],
+    "limits": [
+      "intent log deletion has no enabled anchor in this exact version",
+      "intent/clean/boot/HALT own IO uncertainty remains",
+      "no physical power loss, race, mobile node, external freshness or named professional approval",
+      "new enabled-anchor WIP not reviewed or approved"
+    ]
+  },
+  "testsRerun": false,
+  "ci": {
+    "syntaxAndPlan": "passed",
+    "actualLinuxWrapper": "not_run",
+    "remote": "not_run",
+    "race": "not_run"
+  }
+}

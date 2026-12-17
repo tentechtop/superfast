@@ -1,0 +1,67 @@
+{
+  "batch": "NATIVE-CUSTODY-OWNER-20261016",
+  "dispatch": "MANAGER-WALLET-006",
+  "stage": "ready_for_scoped_review",
+  "closure": "docs/progress/evidence/native-custody-owner-2026-10-16/closure.json",
+  "candidate": "0.64.0",
+  "artifacts": 525,
+  "software": "0.0.1",
+  "F001": {
+    "oldVersion": "0.63.0",
+    "oldSource": {
+      "path": "docs/progress/evidence/native-custody-owner-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "sha256": "ff606d14ebf40a43d9c0f7dfedceaa7643aa7665f3c117aa1d2cabd93ff7a222",
+      "bytes": 11873
+    },
+    "oldIndependentDisposition": "needs_changes",
+    "report": "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/review-result.json",
+    "fixedVersion": "0.64.0",
+    "fixedController": {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "sha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36",
+      "bytes": 14425
+    },
+    "selfTest": "passed4groups18checks: actual unmodified controller methods, original five JNI declaration transformer; UNKNOWN/DURABLE_REVOKED stop old B/new prepare; real concurrent entered-IO/stop/close",
+    "stopLinearization": "short creationGate for register/start/stop, no IO or cross-cancellation under gate; all other native IDs revoked; already-started IO facts preserved",
+    "independentRepairReview": "not_run_pending",
+    "professional": "not_run"
+  },
+  "passed": {
+    "nativeOwnerGroups": 18,
+    "nativeAssertions": 226,
+    "payloadClearObservations": 16,
+    "publicJdkChecks": 26,
+    "f001ControllerGroups": 4,
+    "f001ControllerChecks": 18,
+    "abiCompile": [
+      "API24 arm64-v8a",
+      "API24 x86_64"
+    ],
+    "jniCompile": true,
+    "androidJavaCompile": "API36 declarations,JDK21 --release17,deprecated compatibility API warnings",
+    "normalLibrariesNoTestSeamsOrSoftwareGcm": true,
+    "localManifestXml": "parsed only",
+    "foundationCi": "format/selector only; remote not_run",
+    "registry": "passed;ready=false,525draft"
+  },
+  "notRun": [
+    "actual Android protected Activity/Canvas/touch/IME/assist/autofill/secure screenshots and safe inset layout",
+    "Context/JNI/AppUID/noBackup execution",
+    "Keystore actual per-use authentication/original CryptoObject and device-credential lifecycle",
+    "real human backup or secret import",
+    "Android background/lock/suspension/native owner UI destruction runtime",
+    "iOS",
+    "current-version independent repair/engineering review",
+    "named professional/side-channel review",
+    "crash restart/orphan-key/unknown-file reconciliation",
+    "remote CI",
+    "complete protocol/stages/trusted accounts/simulation/transaction-specific signing/node real receipts/funds"
+  ],
+  "next": [
+    "independent F001 repaired-controller review on exact0.64.0, keep old needs_changes record",
+    "real Android protected UI/lifecycle/credential auth verification when legitimate device prerequisites available; product entry remains closed until applicable gates",
+    "crash/orphan/unknown observation and product bridge only after review/stage/security prerequisites; trusted accounts/signing/submission/receipts remain separate"
+  ],
+  "productEnabled": false,
+  "milestoneCompleted": false
+}

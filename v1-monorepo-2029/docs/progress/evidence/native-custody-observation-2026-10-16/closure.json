@@ -1,0 +1,1435 @@
+{
+  "batch": "NATIVE-CUSTODY-OBSERVATION-20261016",
+  "dispatch": "MANAGER-WALLET-007",
+  "at": "2026-10-16T03:19:32.367Z",
+  "stage": "independent_public_responsibility_and_observation_module_saved_not_integrated",
+  "sources": [
+    {
+      "path": "native/wallet-custody/observation/creation_observation.h",
+      "sha256": "5fd08edf4a43e0336c3316b618a80df98124ac2c5bdbe06e931609db12c34910",
+      "bytes": 3702
+    },
+    {
+      "path": "native/wallet-custody/observation/creation_observation.c",
+      "sha256": "9ddd964999f67dae7e76e52b315277b82be7f35d371b5c7878d94244a5d03d53",
+      "bytes": 16772
+    },
+    {
+      "path": "native/wallet-custody/observation/observation_directory.c",
+      "sha256": "0c4da1c8c0817ea048e6a27a94e058bb27d2fe3492859c7f5c2b6492f6464d1a",
+      "bytes": 1645
+    },
+    {
+      "path": "native/wallet-custody/observation/observation_jni.c",
+      "sha256": "60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a",
+      "bytes": 3073
+    },
+    {
+      "path": "native/wallet-custody/observation/CMakeLists.txt",
+      "sha256": "2386963bc4b6c58de8f68df0c8a40a1f47897f63c054a430e7c5df5bdd8dbf99",
+      "bytes": 1757
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+      "sha256": "5f33b14c55f24e7122775496e241c2457d3fd9d4f6a823302be9257f3de6eb65",
+      "bytes": 4369
+    },
+    {
+      "path": "tests/native/custody-observation/observation_test.c",
+      "sha256": "c4b0c2e4a2cad6d250337d578f0a48a569d3c9e67d116f0be4a0afdcd946ec6c",
+      "bytes": 12526
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-observation-candidate.md",
+      "sha256": "4f99dbec6e5cae58db79623dcd92f6f1c9051884861599cd5afc8fba647c9830",
+      "bytes": 7933
+    },
+    {
+      "path": ".github/workflows/android-custody-observation.yml",
+      "sha256": "5de13e0788c4431a17904be609e8b98ea26b05e8f0b67e765ae731096e3092a2",
+      "bytes": 3495
+    }
+  ],
+  "reused": [
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256": "66cb7f5ddd817fef2317a0ee4c7bc1c851f3f89e7c92910334b913d5a0bb0817",
+      "bytes": 12110
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_full.c",
+      "sha256": "d95657c471473734208c0b256d7877a9856ec546a5db48b6499bf6ddac8533b3",
+      "bytes": 15958
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_full.h",
+      "sha256": "438ed1575fc37024df524936cda1c56e673a7aec8cc4d736399050cc3799ef38",
+      "bytes": 2452
+    },
+    {
+      "path": "native/wallet-custody/host/CMakeLists.txt",
+      "sha256": "f08d7f898b0dff06fc6851c41f0beb6a4a4ac564820324a335f2f21ff8bdca4b",
+      "bytes": 4904
+    },
+    {
+      "path": "native/wallet-custody/host/custody_host.c",
+      "sha256": "9c01c7fb41189546c34d1dad894d74c10b82ac4239e0deb1529b42584023c627",
+      "bytes": 25759
+    },
+    {
+      "path": "native/wallet-custody/host/custody_host.h",
+      "sha256": "cbab5207636783a6aa8e027e0c4c89009112c7f7141fb1e0c6179d252341f897",
+      "bytes": 5404
+    },
+    {
+      "path": "native/wallet-custody/android/jni/custody_host_jni.c",
+      "sha256": "3a12d2bb817a499874f3c03915353091ed488072d6d9475e224137a252b6669a",
+      "bytes": 16681
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "sha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36",
+      "bytes": 14425
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+      "sha256": "c577656f6d70fce1f3612f1d19a59362146f029d745a4441f4d5d63b48c15ccc",
+      "bytes": 2830
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+      "sha256": "286f55ffa1a1b47980b2a9e2ad972a1700fde90fbd58d4cb112480a3412dccc9",
+      "bytes": 2554
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+      "sha256": "3b183855c72a8305028df736ec453a0b97a03c59f4a11a4b4b1e8559775465a7",
+      "bytes": 1033
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+      "sha256": "ce3d8eda013b5142c80418eec2e916933c000bb2b8c93ee375c3ff94dabdba8d",
+      "bytes": 9171
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+      "sha256": "78d8375db1de9dc83cf3a62c71bd7d12b3e6d49255dea4a5d1f4ce8c471f0942",
+      "bytes": 17282
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/AndroidManifest.xml",
+      "sha256": "410b688337eb9c791e25aa504fffe423cb2def8a60fd9bc1ff97c1fa4b82a380",
+      "bytes": 548
+    },
+    {
+      "path": "tests/native/custody-owner/fixtures.mjs",
+      "sha256": "1692a76fce849c9e728e54225485a06a7c38c252a42f3744bebe1206881ebbe4",
+      "bytes": 2019
+    },
+    {
+      "path": "tests/native/custody-owner/owner_test.c",
+      "sha256": "00396e3ba224737819c223d101e2e92f54d3283aa7ac838392f3489617772987",
+      "bytes": 7195
+    },
+    {
+      "path": "tests/native/custody-owner/OwnerPublicTest.java",
+      "sha256": "d00d995e4aa78c1259db874b0321f4923e0b90267b0d76955e68a91943381647",
+      "bytes": 2377
+    },
+    {
+      "path": "tests/native/custody-owner/Boundary.java",
+      "sha256": "0ceec203e4eb0db35a645664357b769b7fbdc2cd84075154edbee620f5883493",
+      "bytes": 2114
+    },
+    {
+      "path": "tests/native/custody-owner/PublicationStopTest.java",
+      "sha256": "6c72ace39c022d539002e24702abb13ae63d34ead37888678af68c04916495eb",
+      "bytes": 3158
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-owner-candidate.md",
+      "sha256": "e2bb388b1f5bdf3f81a773848a2ea79ad3573bdc2f0f4a448375e8fe981530b3",
+      "bytes": 5313
+    },
+    {
+      "path": "scripts/check-node-infra.mjs",
+      "sha256": "fa9c481476ceff4f706bc03849e4b23226818873c75b40332b446d86a9c34ace",
+      "bytes": 8975
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "sha256": "dd4c798d0c35b0204186b9b526af064ce336730442ba48dfb76e51ad98a28a29",
+      "bytes": 14489
+    },
+    {
+      "path": "tests/native/custody-publication/publication_test.c",
+      "sha256": "e18127dce4c735c87fe4d4ebce643864dc209ff8705cdfb4ee717a8ded88332b",
+      "bytes": 11729
+    },
+    {
+      "path": "tests/native/custody-publication/PublicationPublicTest.java",
+      "sha256": "0dadf3952078d968d71705efb0e48e8b45744e8ee630a9d7ba5db633446ccbe3",
+      "bytes": 3726
+    },
+    {
+      "path": "tests/native/custody-publication/compatibility_test.c",
+      "sha256": "b1fff0efd5b8b7a3f206573f1fc56c9d4977ee78cbf373277b2d78e964d764ba",
+      "bytes": 1252
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-publication-candidate.md",
+      "sha256": "7d07d981bd8db84d1275da509e78aa0679045257ea5eb785634b0244dc943c6a",
+      "bytes": 4941
+    },
+    {
+      "path": ".github/workflows/android-custody-publication.yml",
+      "sha256": "8bce2f3743be8ee3a4b2102a5681f128a9ba7de5127074e6a6126a90137ba28d",
+      "bytes": 4560
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+      "sha256": "60de4c537af11249f6e3868af5bc814f8ce5e12003c2fd6f4cf9c56577d0ebcf",
+      "bytes": 4698
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+      "sha256": "32b719f4fd2214d7a0f7c42f2c92f3d9083d74a9de6b687816b25d0cdea522cc",
+      "bytes": 1563
+    },
+    {
+      "path": "native/wallet-custody/host/custody_directory.c",
+      "sha256": "e6ef77b9f3497ff7dab84a13e6f0a50d3f9d2f55033f1f3defed03d342b1d11b",
+      "bytes": 3103
+    },
+    {
+      "path": "native/wallet-custody/host/custody_directory.h",
+      "sha256": "c9be05eeb9f3130233294617f40b5c677a4d97b7990cb8ce070ac7f009eebcb1",
+      "bytes": 464
+    },
+    {
+      "path": "tests/native/custody-host/fixtures.mjs",
+      "sha256": "c438a8a49dcae4afc1ac2c16772f7f2f87b83d9f255bcc45ef06dda72e50e9a6",
+      "bytes": 3056
+    },
+    {
+      "path": "tests/native/custody-host/public_gcm_config.h",
+      "sha256": "1cd8c60b5aa36de478646f60b8849fa91a2fbbba803001e67b0c01f5cb3da604",
+      "bytes": 69
+    },
+    {
+      "path": "tests/native/custody-host/public_gcm.c",
+      "sha256": "53b6d718a47b04e23791c2d8bd057ab281e7d976e204776121fa5e3a2a8c8328",
+      "bytes": 1676
+    },
+    {
+      "path": "tests/native/custody-host/host_test.c",
+      "sha256": "8cc8e65708afdf24644fb452d10eac8286280f81d1ea5519f568a2ddb76228d1",
+      "bytes": 8265
+    },
+    {
+      "path": "tests/native/custody-host/VaultBoundHostPublicTest.java",
+      "sha256": "fb9d7587141c99a719836ed85ba481191435e6bbbb7926da46f1ffc2d18f408f",
+      "bytes": 3265
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-host-candidate.md",
+      "sha256": "d64c487a9f0673cb1561f4897e4fe7a833279af396ef64ff227d79377e6d7e0f",
+      "bytes": 5814
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_provider.c",
+      "sha256": "ffee9af4f32df87029e7f485ee15cb71c96696fa3357f9958917fcf5827089d5",
+      "bytes": 6194
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_provider.h",
+      "sha256": "b6ea002cb4fa43b483560c7067aaf01c6834a16588561c7c4225b36154f2bfd6",
+      "bytes": 1295
+    },
+    {
+      "path": "native/wallet-custody/recovery/provider-lock.json",
+      "sha256": "2df8e275960f73fa82a20db8a586faeda8cab043496f74f9412bfc616e221b5f",
+      "bytes": 65659
+    },
+    {
+      "path": "native/wallet-custody/payload/recovery_payload.c",
+      "sha256": "946db17a62bc05e18d54bf4958cb7c26b925d2000aa7b05c2c0baae409b3aa8c",
+      "bytes": 4460
+    },
+    {
+      "path": "native/wallet-custody/payload/recovery_payload.h",
+      "sha256": "fe9410ea9ec4a6874ddc507d6b65c50db50e4e050b71b4ff365134f94b544064",
+      "bytes": 1299
+    },
+    {
+      "path": "native/wallet-custody/payload/profile-v1.txt",
+      "sha256": "40c160aa12946d15aabc2fb8c0eb11f049c494fda3f9317b875573f8e2c6e68e",
+      "bytes": 356
+    },
+    {
+      "path": "native/wallet-custody/store/vault_store.c",
+      "sha256": "1be473909e19e4852e8ec41c8c77703e24ae838af8af3008a19b233245aa7b99",
+      "bytes": 5178
+    },
+    {
+      "path": "native/wallet-custody/store/vault_store.h",
+      "sha256": "71a5b588506228d821e6c9745ecaed2e1de75e0909467d0a9925a6ccf133dfc7",
+      "bytes": 1036
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "bytes": 14441
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "bytes": 1846
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "sha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526",
+      "bytes": 6672
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "sha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254",
+      "bytes": 2213
+    }
+  ],
+  "preimages": [
+    {
+      "path": ".github/workflows/foundation.yml",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/.github/workflows/foundation.yml",
+      "sha256": "66cb7f5ddd817fef2317a0ee4c7bc1c851f3f89e7c92910334b913d5a0bb0817"
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_full.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/recovery/recovery_full.c",
+      "sha256": "d95657c471473734208c0b256d7877a9856ec546a5db48b6499bf6ddac8533b3"
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_full.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/recovery/recovery_full.h",
+      "sha256": "438ed1575fc37024df524936cda1c56e673a7aec8cc4d736399050cc3799ef38"
+    },
+    {
+      "path": "native/wallet-custody/host/CMakeLists.txt",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/host/CMakeLists.txt",
+      "sha256": "f08d7f898b0dff06fc6851c41f0beb6a4a4ac564820324a335f2f21ff8bdca4b"
+    },
+    {
+      "path": "native/wallet-custody/host/custody_host.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/host/custody_host.c",
+      "sha256": "9c01c7fb41189546c34d1dad894d74c10b82ac4239e0deb1529b42584023c627"
+    },
+    {
+      "path": "native/wallet-custody/host/custody_host.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/host/custody_host.h",
+      "sha256": "cbab5207636783a6aa8e027e0c4c89009112c7f7141fb1e0c6179d252341f897"
+    },
+    {
+      "path": "native/wallet-custody/android/jni/custody_host_jni.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/jni/custody_host_jni.c",
+      "sha256": "3a12d2bb817a499874f3c03915353091ed488072d6d9475e224137a252b6669a"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+      "sha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+      "sha256": "c577656f6d70fce1f3612f1d19a59362146f029d745a4441f4d5d63b48c15ccc"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+      "sha256": "286f55ffa1a1b47980b2a9e2ad972a1700fde90fbd58d4cb112480a3412dccc9"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+      "sha256": "3b183855c72a8305028df736ec453a0b97a03c59f4a11a4b4b1e8559775465a7"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+      "sha256": "ce3d8eda013b5142c80418eec2e916933c000bb2b8c93ee375c3ff94dabdba8d"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+      "sha256": "78d8375db1de9dc83cf3a62c71bd7d12b3e6d49255dea4a5d1f4ce8c471f0942"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/AndroidManifest.xml",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/AndroidManifest.xml",
+      "sha256": "410b688337eb9c791e25aa504fffe423cb2def8a60fd9bc1ff97c1fa4b82a380"
+    },
+    {
+      "path": "tests/native/custody-owner/fixtures.mjs",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-owner/fixtures.mjs",
+      "sha256": "1692a76fce849c9e728e54225485a06a7c38c252a42f3744bebe1206881ebbe4"
+    },
+    {
+      "path": "tests/native/custody-owner/owner_test.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-owner/owner_test.c",
+      "sha256": "00396e3ba224737819c223d101e2e92f54d3283aa7ac838392f3489617772987"
+    },
+    {
+      "path": "tests/native/custody-owner/OwnerPublicTest.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-owner/OwnerPublicTest.java",
+      "sha256": "d00d995e4aa78c1259db874b0321f4923e0b90267b0d76955e68a91943381647"
+    },
+    {
+      "path": "tests/native/custody-owner/Boundary.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-owner/Boundary.java",
+      "sha256": "0ceec203e4eb0db35a645664357b769b7fbdc2cd84075154edbee620f5883493"
+    },
+    {
+      "path": "tests/native/custody-owner/PublicationStopTest.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-owner/PublicationStopTest.java",
+      "sha256": "6c72ace39c022d539002e24702abb13ae63d34ead37888678af68c04916495eb"
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-owner-candidate.md",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/docs/protocol-freeze/native-custody-owner-candidate.md",
+      "sha256": "e2bb388b1f5bdf3f81a773848a2ea79ad3573bdc2f0f4a448375e8fe981530b3"
+    },
+    {
+      "path": "scripts/check-node-infra.mjs",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/scripts/check-node-infra.mjs",
+      "sha256": "fa9c481476ceff4f706bc03849e4b23226818873c75b40332b446d86a9c34ace"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "sha256": "dd4c798d0c35b0204186b9b526af064ce336730442ba48dfb76e51ad98a28a29"
+    },
+    {
+      "path": "tests/native/custody-publication/publication_test.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-publication/publication_test.c",
+      "sha256": "e18127dce4c735c87fe4d4ebce643864dc209ff8705cdfb4ee717a8ded88332b"
+    },
+    {
+      "path": "tests/native/custody-publication/PublicationPublicTest.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-publication/PublicationPublicTest.java",
+      "sha256": "0dadf3952078d968d71705efb0e48e8b45744e8ee630a9d7ba5db633446ccbe3"
+    },
+    {
+      "path": "tests/native/custody-publication/compatibility_test.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-publication/compatibility_test.c",
+      "sha256": "b1fff0efd5b8b7a3f206573f1fc56c9d4977ee78cbf373277b2d78e964d764ba"
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-publication-candidate.md",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/docs/protocol-freeze/native-custody-publication-candidate.md",
+      "sha256": "7d07d981bd8db84d1275da509e78aa0679045257ea5eb785634b0244dc943c6a"
+    },
+    {
+      "path": ".github/workflows/android-custody-publication.yml",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/.github/workflows/android-custody-publication.yml",
+      "sha256": "8bce2f3743be8ee3a4b2102a5681f128a9ba7de5127074e6a6126a90137ba28d"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+      "sha256": "60de4c537af11249f6e3868af5bc814f8ce5e12003c2fd6f4cf9c56577d0ebcf"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+      "sha256": "32b719f4fd2214d7a0f7c42f2c92f3d9083d74a9de6b687816b25d0cdea522cc"
+    },
+    {
+      "path": "native/wallet-custody/host/custody_directory.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/host/custody_directory.c",
+      "sha256": "e6ef77b9f3497ff7dab84a13e6f0a50d3f9d2f55033f1f3defed03d342b1d11b"
+    },
+    {
+      "path": "native/wallet-custody/host/custody_directory.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/host/custody_directory.h",
+      "sha256": "c9be05eeb9f3130233294617f40b5c677a4d97b7990cb8ce070ac7f009eebcb1"
+    },
+    {
+      "path": "tests/native/custody-host/fixtures.mjs",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-host/fixtures.mjs",
+      "sha256": "c438a8a49dcae4afc1ac2c16772f7f2f87b83d9f255bcc45ef06dda72e50e9a6"
+    },
+    {
+      "path": "tests/native/custody-host/public_gcm_config.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-host/public_gcm_config.h",
+      "sha256": "1cd8c60b5aa36de478646f60b8849fa91a2fbbba803001e67b0c01f5cb3da604"
+    },
+    {
+      "path": "tests/native/custody-host/public_gcm.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-host/public_gcm.c",
+      "sha256": "53b6d718a47b04e23791c2d8bd057ab281e7d976e204776121fa5e3a2a8c8328"
+    },
+    {
+      "path": "tests/native/custody-host/host_test.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-host/host_test.c",
+      "sha256": "8cc8e65708afdf24644fb452d10eac8286280f81d1ea5519f568a2ddb76228d1"
+    },
+    {
+      "path": "tests/native/custody-host/VaultBoundHostPublicTest.java",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/custody-host/VaultBoundHostPublicTest.java",
+      "sha256": "fb9d7587141c99a719836ed85ba481191435e6bbbb7926da46f1ffc2d18f408f"
+    },
+    {
+      "path": "docs/protocol-freeze/native-custody-host-candidate.md",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/docs/protocol-freeze/native-custody-host-candidate.md",
+      "sha256": "d64c487a9f0673cb1561f4897e4fe7a833279af396ef64ff227d79377e6d7e0f"
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_provider.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/recovery/recovery_provider.c",
+      "sha256": "ffee9af4f32df87029e7f485ee15cb71c96696fa3357f9958917fcf5827089d5"
+    },
+    {
+      "path": "native/wallet-custody/recovery/recovery_provider.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/recovery/recovery_provider.h",
+      "sha256": "b6ea002cb4fa43b483560c7067aaf01c6834a16588561c7c4225b36154f2bfd6"
+    },
+    {
+      "path": "native/wallet-custody/recovery/provider-lock.json",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/recovery/provider-lock.json",
+      "sha256": "2df8e275960f73fa82a20db8a586faeda8cab043496f74f9412bfc616e221b5f"
+    },
+    {
+      "path": "native/wallet-custody/payload/recovery_payload.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/payload/recovery_payload.c",
+      "sha256": "946db17a62bc05e18d54bf4958cb7c26b925d2000aa7b05c2c0baae409b3aa8c"
+    },
+    {
+      "path": "native/wallet-custody/payload/recovery_payload.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/payload/recovery_payload.h",
+      "sha256": "fe9410ea9ec4a6874ddc507d6b65c50db50e4e050b71b4ff365134f94b544064"
+    },
+    {
+      "path": "native/wallet-custody/payload/profile-v1.txt",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/payload/profile-v1.txt",
+      "sha256": "40c160aa12946d15aabc2fb8c0eb11f049c494fda3f9317b875573f8e2c6e68e"
+    },
+    {
+      "path": "native/wallet-custody/store/vault_store.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/store/vault_store.c",
+      "sha256": "1be473909e19e4852e8ec41c8c77703e24ae838af8af3008a19b233245aa7b99"
+    },
+    {
+      "path": "native/wallet-custody/store/vault_store.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-custody/store/vault_store.h",
+      "sha256": "71a5b588506228d821e6c9745ecaed2e1de75e0909467d0a9925a6ccf133dfc7"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-task-journal/task_journal.c",
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/native/wallet-task-journal/task_journal.h",
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/vault-envelope/vault.c",
+      "sha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "snapshot": "docs/progress/evidence/native-custody-observation-2026-10-16/source-before/tests/native/vault-envelope/vault.h",
+      "sha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+    }
+  ],
+  "binaries": [
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/libcustody_observation.a",
+      "sha256": "0b2a84acb7729fda7535e9aee6f14e8dc0d0bb9be4131d55f36a8eb8e69b2ef9",
+      "bytes": 83566
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/libsuperfast_custody_observation.so",
+      "sha256": "16cb625441d352d95bfc7becee7556789b7d698181c2220673ecaab0b691bb99",
+      "bytes": 139208
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/custody_observation_test",
+      "sha256": "19c741adcbfe35a11616c3734c30581f34fd5551024b2074548497578fee6d82",
+      "bytes": 145128
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/libcustody_storage.a",
+      "sha256": "a30983c8c58e5b238f230f46dc837a8b91e6153edf212e4740cb8699634ab537",
+      "bytes": 112960
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/recovery/libsuperfast_recovery_provider.a",
+      "sha256": "7a43ac4d7b043d646ce47fe5ae456cc8989a2d6fa9fabfe5769418abb71a48a5",
+      "bytes": 233126
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/arm64-v8a/host/recovery/libnr_primitives.a",
+      "sha256": "acae2ca1ac2d94809d69eaf773c1f858b710bfd9ef3076b8fbf48ddcc21f6053",
+      "bytes": 569040
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/libcustody_observation.a",
+      "sha256": "c8220745e773b92e27c1bf9115a51d056549598112c1599b263e863b57dbff7a",
+      "bytes": 82030
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/libsuperfast_custody_observation.so",
+      "sha256": "0ae329e49d944e245a024851ca4257315d7a0d2d1ed552edfcbbc1653e6aa84d",
+      "bytes": 136328
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/custody_observation_test",
+      "sha256": "69b0f69919c9056c7627ef47177e30c1ae6e8439a8d29d252ed4081940cc05f1",
+      "bytes": 2159056
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/libcustody_storage.a",
+      "sha256": "2bdcda48e50762c448cb7e88b324ffaa6c783e389f02cde34a9785ec4b9e9572",
+      "bytes": 113472
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/recovery/libsuperfast_recovery_provider.a",
+      "sha256": "73f079cbae6216978646adc8a63f8e922036e5bb9e67493fd4664d79c3c31b43",
+      "bytes": 233374
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/x86_64/host/recovery/libnr_primitives.a",
+      "sha256": "e4aef3af58c68326800226aff8d5c990162a54e5231e1f4ca707423b1f732a77",
+      "bytes": 581792
+    }
+  ],
+  "javaClasses": [
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultAead.class",
+      "sha256": "035a73afd974cfc2d625123a3e292648ac71b38a2272dda16fe2b39256f4622e",
+      "bytes": 2426
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$Code.class",
+      "sha256": "483fda1c7fa715e45dfd7320a16da31b5e80cd2e286dc013b72fc6697f47fcb8",
+      "bytes": 1799
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$Failure.class",
+      "sha256": "1b878f34308d9fa8861ad0b1b8f8a1bdb2bfc4944e415be537ae4d74b38e0360",
+      "bytes": 814
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$KeyFacts.class",
+      "sha256": "6f4528896d2bf75e602ef9f4c226db0979492cedb5974ae16e217ac7e79ad71e",
+      "bytes": 2060
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$KeyHandle.class",
+      "sha256": "f2281affb1e139df5a0fe381ee959ab9bc5efa22671bd02a30c3fc9f3e2c59cc",
+      "bytes": 1467
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$LoadedKey.class",
+      "sha256": "7c08c0a293b894b81c227184918a534326b986ed2a54b18bb410b2db862b568a",
+      "bytes": 676
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys$PreparedOperation.class",
+      "sha256": "153e9f13e907851bcf10f851189a37331734a92875c8d91f2d3840e6e004cee0",
+      "bytes": 2512
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/AndroidVaultKeys.class",
+      "sha256": "a877b1c0ffdfefb7b3d752ad3a783a5c1a6a975cfc070b366cde594235f45e84",
+      "bytes": 9666
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/CustodyObservation$Snapshot.class",
+      "sha256": "bf0d973538e01458389307a530fca95f94399bc37918e40c5a0a808520fab810",
+      "bytes": 2409
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/CustodyObservation.class",
+      "sha256": "25b96cc98e6cc0b8faac803e40e8ac304260b82024ea70a7aa67ca229f3a4d3a",
+      "bytes": 2996
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/CustodyOwnerState$Phase.class",
+      "sha256": "b8bd77ab3df63fb17625b93f3f6cfb6494cf9b518a15055661fa23c18ff80370",
+      "bytes": 1656
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/CustodyOwnerState.class",
+      "sha256": "4b21088694100b794b1d7a2a52042fd6500a2ef903132b8080de41b62cb550a8",
+      "bytes": 1361
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeCustodyOwner$1.class",
+      "sha256": "7d3f84c78809d4f85658d55671ae5d1892c19d3c57401893fd29d1ae9475a756",
+      "bytes": 1112
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeCustodyOwner$2.class",
+      "sha256": "833cccc57c8ea0d8f226c6efd6c3b430c32d8d8c3d18bfe565e67447f4a511b1",
+      "bytes": 4862
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeCustodyOwner$Screen.class",
+      "sha256": "4dbee642f67bea02e9f9b9a669a7d97fdd21809f831389334785aa5b11c0da45",
+      "bytes": 564
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeCustodyOwner.class",
+      "sha256": "039b555b094feb1429cda5856d6a84b9ce8f856c889347b988f93e02dd90dde9",
+      "bytes": 9531
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeVaultHost$CreateAttempt.class",
+      "sha256": "1f0de991f519b7984362ee1a9e5bf58b50336eb76fd4919bd14542b6531f8897",
+      "bytes": 4675
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeVaultHost$DraftPlan.class",
+      "sha256": "52e9b430e7c856125179b2abab4d2602e956ec9e2aeaad34b7c665e922b15cbb",
+      "bytes": 534
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeVaultHost$Identity.class",
+      "sha256": "d6ffee20acd803ed5acf90f0b2a0896f60f0def1464b6e037e3e1cddb85d7ba8",
+      "bytes": 671
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeVaultHost$OpenAttempt.class",
+      "sha256": "75dded7d0b1ce98603c44641e1414bba7a81d67d03a05e7d0186e652b2c83add",
+      "bytes": 3057
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/NativeVaultHost.class",
+      "sha256": "680ab062bc1b56d8a675fbaf4b13f05354e054897e4a62ce43bb478e3f9c9ae8",
+      "bytes": 8603
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/ProtectedCustodyActivity$1.class",
+      "sha256": "831b577e9b5f975bdaad90cf6ce546edeeb988b221c263858a0fb0f44cccd567",
+      "bytes": 754
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/ProtectedCustodyActivity$SecretField.class",
+      "sha256": "302183ad7e3a918284bbf49a67b04a10fc405b07dca3c410aa3e459cb7d9b769",
+      "bytes": 4930
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/ProtectedCustodyActivity.class",
+      "sha256": "9785d4668f1d0b3f4b6b4fc7e6dbd4aefb3635da271b9b6df58d95ed7e96e761",
+      "bytes": 17421
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/SecretBuffer$Chars.class",
+      "sha256": "ce6b29c533fd962781217291790b730fc401704a27fb6acaea8bbcd7c5d56e2e",
+      "bytes": 266
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/SecretBuffer.class",
+      "sha256": "282043a0b30af106efffe8263a8d167a62a1c90dc3a5481a20661d5ea972a057",
+      "bytes": 3019
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/VaultAeadOperation$Clock.class",
+      "sha256": "f73b041542390664d234b8e2359b6b2f5b663f37a32f3b633a210ad68f265c9e",
+      "bytes": 281
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/VaultAeadOperation$Code.class",
+      "sha256": "5e48e270e10674a7f28f75953f2531aa5d5e7e125513120498f0209f007a2abb",
+      "bytes": 1500
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/VaultAeadOperation$Failure.class",
+      "sha256": "01dbaf697a1a7eca6a507befde6c1167b42f6f6d3c0a2d1314d90b752550bffb",
+      "bytes": 727
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/VaultAeadOperation.class",
+      "sha256": "ee440e04dd369572a26f127b92d8cf406f83d306247bf7dbd720b83b2a1e2528",
+      "bytes": 3768
+    },
+    {
+      "path": ".build/native-custody-observation-2026-10-16/java/com/superfast/walletcustody/VaultPublicationResult.class",
+      "sha256": "b034e46bf273b5c6fc056c59e11bfcab55591d65384b82f2ed4be80c40e7585f",
+      "bytes": 2577
+    }
+  ],
+  "manifest": {
+    "before": "0.64.0",
+    "after": "0.65.0",
+    "revisions": [],
+    "newArtifacts": [
+      {
+        "path": "native/wallet-custody/observation/creation_observation.h",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "5fd08edf4a43e0336c3316b618a80df98124ac2c5bdbe06e931609db12c34910"
+      },
+      {
+        "path": "native/wallet-custody/observation/creation_observation.c",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "9ddd964999f67dae7e76e52b315277b82be7f35d371b5c7878d94244a5d03d53"
+      },
+      {
+        "path": "native/wallet-custody/observation/observation_directory.c",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "0c4da1c8c0817ea048e6a27a94e058bb27d2fe3492859c7f5c2b6492f6464d1a"
+      },
+      {
+        "path": "native/wallet-custody/observation/observation_jni.c",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "60416f5162caa1b3a73218bb8e43c7e68f27b5e79d14064d41f50dd2b9f5067a"
+      },
+      {
+        "path": "native/wallet-custody/observation/CMakeLists.txt",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "2386963bc4b6c58de8f68df0c8a40a1f47897f63c054a430e7c5df5bdd8dbf99"
+      },
+      {
+        "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "5f33b14c55f24e7122775496e241c2457d3fd9d4f6a823302be9257f3de6eb65"
+      },
+      {
+        "path": "tests/native/custody-observation/observation_test.c",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "c4b0c2e4a2cad6d250337d578f0a48a569d3c9e67d116f0be4a0afdcd946ec6c"
+      },
+      {
+        "path": "docs/protocol-freeze/native-custody-observation-candidate.md",
+        "version": "0.1.1",
+        "status": "draft",
+        "sha256": "4f99dbec6e5cae58db79623dcd92f6f1c9051884861599cd5afc8fba647c9830"
+      },
+      {
+        "path": ".github/workflows/android-custody-observation.yml",
+        "version": "0.1.0",
+        "status": "draft",
+        "sha256": "5de13e0788c4431a17904be609e8b98ea26b05e8f0b67e765ae731096e3092a2"
+      }
+    ],
+    "preserved": 525,
+    "total": 534,
+    "allDraft": true,
+    "softwareVersion": "0.0.1",
+    "milestoneCompleted": false,
+    "inBatchClarification": {
+      "path": "docs/protocol-freeze/native-custody-observation-candidate.md",
+      "beforeSha256": "b03d8359ba0107da26741cc9081664d07772965fdd8cfd3a4cd7d6f3d0651c47",
+      "afterSha256": "4f99dbec6e5cae58db79623dcd92f6f1c9051884861599cd5afc8fba647c9830",
+      "version": "0.1.0 to0.1.1 before batch closure",
+      "preimage": "docs/progress/evidence/native-custody-observation-2026-10-16/protocol-before-lock-clarification.snapshot",
+      "scope": "correct text: mutation mutex spans IO; cancel is atomic/nonwaiting; no implementation change or test rerun"
+    }
+  },
+  "passed": {
+    "newNativeGroups": 23,
+    "reportedMainProcessChecks": 279,
+    "realSigkillReopenCases": 8,
+    "softwareKeyMetadataOnly": true,
+    "abiCompile": [
+      "API24 arm64-v8a",
+      "API24 x86_64"
+    ],
+    "jniCompile": true,
+    "javaCompile": "API36/JDK21 --release17; unchanged006 deprecated API note retained",
+    "normalSymbols": "no test seams/wrappers/softwareGcm",
+    "registry": "passed ready=false,534draft",
+    "ci": "new independent Linux workflow format/config only,remote not_run"
+  },
+  "execution": {
+    "runtime": {
+      "commands": [
+        {
+          "name": "workspace",
+          "args": [
+            "mktemp",
+            "-d",
+            "/tmp/superfast-custody-observation-XXXXXX"
+          ],
+          "exitCode": 0
+        },
+        {
+          "name": "filesystem",
+          "args": [
+            "stat",
+            "-f",
+            "-c",
+            "%t",
+            "/tmp/superfast-custody-observation-CVLha9"
+          ],
+          "exitCode": 0
+        },
+        {
+          "name": "stage-test",
+          "args": [
+            "cp",
+            "/mnt/f/workSpace2029/superfast/.build/native-custody-observation-2026-10-16/x86_64/custody_observation_test",
+            "/tmp/superfast-custody-observation-CVLha9/test"
+          ],
+          "exitCode": 0
+        },
+        {
+          "name": "stage-fixture",
+          "args": [
+            "cp",
+            "/mnt/f/workSpace2029/superfast/.build/native-custody-host-2026-10-16/fixtures/valid.bin",
+            "/tmp/superfast-custody-observation-CVLha9/valid.bin"
+          ],
+          "exitCode": 0
+        },
+        {
+          "name": "chmod",
+          "args": [
+            "chmod",
+            "700",
+            "/tmp/superfast-custody-observation-CVLha9/test"
+          ],
+          "exitCode": 0
+        },
+        {
+          "name": "runtime",
+          "args": [
+            "/tmp/superfast-custody-observation-CVLha9/test",
+            "/tmp/superfast-custody-observation-CVLha9/data",
+            "/tmp/superfast-custody-observation-CVLha9/valid.bin"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "workspace": "/tmp/superfast-custody-observation-CVLha9",
+      "fixture": {
+        "path": ".build/native-custody-host-2026-10-16/fixtures/valid.bin",
+        "sha256": "106b1740521d301d89e3c073071804952880faff63f0d1a1a3508b0dd1fd47f0"
+      },
+      "scope": "New public responsibility/observation and eight real child SIGKILL/reopen cases only; WSL static NDK Bionic/ext, software key-existence fixture, not Android/AppUID/Keystore/auth or power-loss proof"
+    },
+    "java": {
+      "args": [
+        "-J-Duser.language=en",
+        "-J-Dfile.encoding=UTF-8",
+        "--release",
+        "17",
+        "-cp",
+        "F:/DependencyLibrary/AndroidSdk/platforms/android-36/android.jar",
+        "-d",
+        ".build/native-custody-observation-2026-10-16/java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java"
+      ],
+      "exitCode": 0,
+      "sources": [
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+          "sha256": "32b719f4fd2214d7a0f7c42f2c92f3d9083d74a9de6b687816b25d0cdea522cc"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+          "sha256": "dd4c798d0c35b0204186b9b526af064ce336730442ba48dfb76e51ad98a28a29"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+          "sha256": "5f33b14c55f24e7122775496e241c2457d3fd9d4f6a823302be9257f3de6eb65"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+          "sha256": "3b183855c72a8305028df736ec453a0b97a03c59f4a11a4b4b1e8559775465a7"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+          "sha256": "ce3d8eda013b5142c80418eec2e916933c000bb2b8c93ee375c3ff94dabdba8d"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+          "sha256": "e70f8ad3a861881fb2195691130934a38a46b59fdcb949191b66347d15480c36"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+          "sha256": "78d8375db1de9dc83cf3a62c71bd7d12b3e6d49255dea4a5d1f4ce8c471f0942"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+          "sha256": "286f55ffa1a1b47980b2a9e2ad972a1700fde90fbd58d4cb112480a3412dccc9"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+          "sha256": "60de4c537af11249f6e3868af5bc814f8ce5e12003c2fd6f4cf9c56577d0ebcf"
+        },
+        {
+          "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+          "sha256": "c577656f6d70fce1f3612f1d19a59362146f029d745a4441f4d5d63b48c15ccc"
+        }
+      ],
+      "scope": "compile new public observation adapter with unchanged006 classes only, no Android runtime/key access/old tests"
+    },
+    "metadata": {
+      "commands": [
+        {
+          "abi": "arm64-v8a",
+          "name": "normal-symbols",
+          "args": [
+            "-g",
+            "--defined-only",
+            ".build/native-custody-observation-2026-10-16/arm64-v8a/libcustody_observation.a",
+            ".build/native-custody-observation-2026-10-16/arm64-v8a/libsuperfast_custody_observation.so"
+          ],
+          "exitCode": 0
+        },
+        {
+          "abi": "arm64-v8a",
+          "name": "jni-elf",
+          "args": [
+            "-h",
+            "-l",
+            ".build/native-custody-observation-2026-10-16/arm64-v8a/libsuperfast_custody_observation.so"
+          ],
+          "exitCode": 0
+        },
+        {
+          "abi": "x86_64",
+          "name": "normal-symbols",
+          "args": [
+            "-g",
+            "--defined-only",
+            ".build/native-custody-observation-2026-10-16/x86_64/libcustody_observation.a",
+            ".build/native-custody-observation-2026-10-16/x86_64/libsuperfast_custody_observation.so"
+          ],
+          "exitCode": 0
+        },
+        {
+          "abi": "x86_64",
+          "name": "jni-elf",
+          "args": [
+            "-h",
+            "-l",
+            ".build/native-custody-observation-2026-10-16/x86_64/libsuperfast_custody_observation.so"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "normalLibrariesExcludeTestSeamsAndSoftwareGcm": true,
+      "old006": {
+        "sourceFiles": 49,
+        "binaries": 16,
+        "java": 29,
+        "publicJdk": 6,
+        "controllerFixture": 24,
+        "originalClass": 1,
+        "unchanged": true
+      }
+    },
+    "raw": [
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-build.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-build.stderr.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-build.stdout.raw",
+        "sha256": "61b4f561ff7f91b452783b5380727796d07ffad890a16daf966cb8cbc7ecdf9e",
+        "bytes": 409
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-build.stdout.raw.initial",
+        "sha256": "832832f0a1e7ec116fc2eacdbee9d804a183f131dc81f424100ff13697c99fee",
+        "bytes": 3476
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-configure.stderr.raw",
+        "sha256": "a0a845ace4303fa9f12ece95342c52134913ca1871426dd5d566727c9a9b185e",
+        "bytes": 1967
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-configure.stderr.raw.initial",
+        "sha256": "a0a845ace4303fa9f12ece95342c52134913ca1871426dd5d566727c9a9b185e",
+        "bytes": 1967
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-configure.stdout.raw",
+        "sha256": "c6f978963355ae670683ec62a6b6c410711993f251f369ebfbb69594d8c6e963",
+        "bytes": 158
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-configure.stdout.raw.initial",
+        "sha256": "8c58ed99abd48bf6d8b90bac5725f4cf02701ea4dfcf1147a12749ce2b6e7623",
+        "bytes": 2244
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-jni-elf.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-jni-elf.stdout.raw",
+        "sha256": "759b953b46933a1fc0357492b73848d61396a976fab2adeafd0d85fe77adcc9e",
+        "bytes": 2464
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-normal-symbols.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/arm64-v8a-normal-symbols.stdout.raw",
+        "sha256": "bbc32bbd188b6d29f993e0ea847d3fb8892b58c4808dd69279f47302f619dfa6",
+        "bytes": 1568
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/chmod.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/chmod.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/chmod.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/chmod.stdout.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/ci-format.raw.txt",
+        "sha256": "f79ea81e24fedd4422b02afd1a6e3ab8095ac906db564255398551ab85372eca",
+        "bytes": 67
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/filesystem.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/filesystem.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/filesystem.stdout.raw",
+        "sha256": "acb5579ae017fb68847efbe71fb7220ad41994689e75dc0d45df13c5551dcdf2",
+        "bytes": 5
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/filesystem.stdout.raw.initial",
+        "sha256": "acb5579ae017fb68847efbe71fb7220ad41994689e75dc0d45df13c5551dcdf2",
+        "bytes": 5
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/freeze-check-final.raw.txt",
+        "sha256": "9559de23271293eb86df7db10056aaed880b7871962a9465fb1f5c1e0a5cd7ea",
+        "bytes": 88586
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/freeze-check.raw.txt",
+        "sha256": "b19a630bdbc8a52f6fa944bfebbb5258792e9d6d886078c4f3bce470bfa2c008",
+        "bytes": 88586
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/java-compile.stderr.raw",
+        "sha256": "6e20bbfef3bb2545f06a835493908ce9a393c22e82e9f5a26d9fa7ff102f8419",
+        "bytes": 199
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/java-compile.stderr.raw.initial",
+        "sha256": "6e20bbfef3bb2545f06a835493908ce9a393c22e82e9f5a26d9fa7ff102f8419",
+        "bytes": 199
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/java-compile.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/java-compile.stdout.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/runtime.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/runtime.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/runtime.stdout.raw",
+        "sha256": "2ba1a3f7cfe3f680bca25df13c8ce4b1258b5f2f17fa2881875a6f6921791af9",
+        "bytes": 148
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/runtime.stdout.raw.initial",
+        "sha256": "7c641a40f98e4b1804f2a46ae3cf03621499b17a9eee0135aa40f0034705cb4a",
+        "bytes": 148
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-fixture.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-fixture.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-fixture.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-fixture.stdout.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-test.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-test.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-test.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/stage-test.stdout.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/workspace.stderr.raw",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/workspace.stderr.raw.initial",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/workspace.stdout.raw",
+        "sha256": "4c2bcabd3afd7757b1523a9cc6738220e73d8c23891dc863a84bcb81460cbfd3",
+        "bytes": 42
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/workspace.stdout.raw.initial",
+        "sha256": "771121f066f5ec508a0e6fba1d6fd4ab519ca5c951f6f0f98ac6c9a63a6adab1",
+        "bytes": 42
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-build.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-build.stderr.raw.initial",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-build.stdout.raw",
+        "sha256": "79946e76f0bca0db1dab57ccee483ca0220758087fc58684b33cd51364efd2e9",
+        "bytes": 409
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-build.stdout.raw.initial",
+        "sha256": "d1133795a3b7407e8813b1cfb6e21947a2cadc9feed934200ca1a052c11bc3ca",
+        "bytes": 3476
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-configure.stderr.raw",
+        "sha256": "9c7aeb3a644ed2701a1baa296a594c677a64768b1750d53fa8592333b53a03f7",
+        "bytes": 1986
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-configure.stderr.raw.initial",
+        "sha256": "9c7aeb3a644ed2701a1baa296a594c677a64768b1750d53fa8592333b53a03f7",
+        "bytes": 1986
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-configure.stdout.raw",
+        "sha256": "2d1780d49c3b202993c7f9f9cbe7a4f2bc6799c07cea98dc409e4382c5554000",
+        "bytes": 155
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-configure.stdout.raw.initial",
+        "sha256": "f61993d1f1d8ec762862e81424ea7e1efd1eb67d128a4738b8e01cb3f4a65a63",
+        "bytes": 2242
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-jni-elf.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-jni-elf.stdout.raw",
+        "sha256": "b9ce7eed9cdcfe5d5d881329501767bdbc997d99d91a88f2397def606c68a5e5",
+        "bytes": 2486
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-normal-symbols.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/progress/evidence/native-custody-observation-2026-10-16/x86_64-normal-symbols.stdout.raw",
+        "sha256": "cecb111952b49317e821fa850b6a3c7cb7a949eb9e016979c62af7fd9ecfabe9",
+        "bytes": 1565
+      }
+    ]
+  },
+  "initialValidation": {
+    "result": "passed20/241/eightSIGKILL before process-binding and extra CAS/unknown-intent source changes",
+    "sourceAndBinaries": {
+      "result": "passed20groups241checks8SIGKILL",
+      "copied": [
+        {
+          "original": "native/wallet-custody/observation/creation_observation.c",
+          "path": "docs/progress/evidence/native-custody-observation-2026-10-16/pre-process-binding/native/wallet-custody/observation/creation_observation.c",
+          "sha256": "babfb0b48e6f8c7a91fcb657c99d4521146ca71eb76fcaf315e01b793813ed9b"
+        },
+        {
+          "original": "tests/native/custody-observation/observation_test.c",
+          "path": "docs/progress/evidence/native-custody-observation-2026-10-16/pre-process-binding/tests/native/custody-observation/observation_test.c",
+          "sha256": "d5da2d0bd57ee839ad4d7b8b7b95a23f371e12cacc23098cc900369a6acef789"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/x86_64/libcustody_observation.a",
+          "sha256": "b3581610c123a5e02e9696c3f501b6745e94ce47f31e71ce0348cad78152e254"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/x86_64/libsuperfast_custody_observation.so",
+          "sha256": "2fd20b4f2963a9272bf22672bc945b8f3c5826c1f8bea2d96eab2747ca880c3f"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/x86_64/custody_observation_test",
+          "sha256": "e72d910a5d88bef01197599fcd5c043eb057aec9e0f1321afe237f42df7daecc"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/arm64-v8a/libcustody_observation.a",
+          "sha256": "1c59c0118e946fd91aeb23405884d3b6d1efea1dcee22431cea6b723b943339c"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/arm64-v8a/libsuperfast_custody_observation.so",
+          "sha256": "6e3144f31c553e2d5defd2ea95a322599d45f237b258f29bbae3decf7823bea7"
+        },
+        {
+          "path": ".build/native-custody-observation-2026-10-16/initial-validation/arm64-v8a/custody_observation_test",
+          "sha256": "e3e0baafba962d409c96c9a5f4c8857d28c2b9ca647a5e32e7ecf217a7901911"
+        }
+      ],
+      "reason": "new process-binding and additional CAS/unknown-intent cases will change current observation source; affected new suite rerun is justified, not old006 or recovery tests"
+    },
+    "whyRerun": "creating-PID checks and new concurrent CAS/unknown-intent cases changed current module; final affected new suite rerun justified. Counts are not added together; old006/005/recovery/race not rerun"
+  },
+  "actualIntegration": {
+    "c": "independent APIs co_begin/enter_key/publish_intent/enter_publish/report/observe; no real key creation or host submission called",
+    "java": "package-private public alias/disk snapshot observer only, no product/RN registration, actual JNI/AppUID runtime not_run",
+    "writerEntrancesConnected": false,
+    "productRestartFencingFixed": false,
+    "old006SourceAnd76ArtifactsUnchanged": true
+  },
+  "contract": {
+    "recordBytes": 177,
+    "packetBytes": 232,
+    "slot": "fixed singleton in trusted no_backup,not automatically resolved/reused",
+    "authority": "all authenticated/backup/complete/fresh/funds flags remain false",
+    "ackBoundary": "only same-call full responsibility ACK issues a process-bound local ticket; separate publish-intent ACK before its one publish reservation; reopen observation never regenerates tickets",
+    "lateFacts": "report a single owned late IO fact after cancellation, map reported durable to durable-revoked if already revoked; report-write unknown stops ticket",
+    "readSemantics": "payload-read-only existing tj_load/vs_load guards may sync. Not zero write syscalls; cooperative no guard deletion assumption; missing/pending guards fail closed",
+    "locks": "mutation try-lock acquisition returns BUSY rather than waits; acquired mutex serializes IO. co_cancel is atomic and never waits; destroy only after workers join",
+    "unimplemented": "real authentication, fresh-state/antirollback/deletion protection, orphan reconciliation/resolution/multiple-wallet lifecycle and all entry wiring"
+  },
+  "review": {
+    "selfReview": "public record/ownership/stages/CAS/cancel/PID/directory/unknown/false-success boundaries reviewed; no full-security claim",
+    "independentThisVersion": "not_run",
+    "professional": "not_run",
+    "sideChannel": "not_run",
+    "externalAssociation": "docs/progress/evidence/native-custody-observation-2026-10-16/review-association.json"
+  },
+  "old006": {
+    "F001": "open, previous author4/18 not independent approval",
+    "Q2": "input rejection feedback issue open in unchanged006",
+    "Q1Q3": "written ordering concerns pending; not dynamically reproduced",
+    "blockedIndependentExecution": "manager-reported possible cybersecurity risk before execution; original rejection payload not provided, no environment/permission/program retry; source-quality review only"
+  },
+  "notRun": [
+    "actual Android Context/JNI/AppUID/filesystem/alias inventory",
+    "real Keystore/authentication/AEAD full derived identity/human backup",
+    "packet parsing/observation on Android runtime",
+    "old006 F001 independent execution validation: platform-blocked per manager",
+    "current007 independent/qualified professional/side-channel",
+    "C race detector/all concurrency schedules",
+    "physical EIO/power loss",
+    "iOS",
+    "remote CI",
+    "product writer-entry integration/global restart fencing",
+    "complete protocol/stages/trusted accounts/simulation/transaction-specific signing/node real receipts/funds"
+  ],
+  "notRepeated": [
+    "old00523/14/1 and00618/26/F0014groups",
+    "recovery72/95370/101/Unicode/AEAD/store suites",
+    "six already-passed Linux portable Go race consumers",
+    "old timer four independent facts (hash/raw association only)",
+    "old APK/no-source-change packaging"
+  ],
+  "setupNotes": "Runner-creation inline shell quoting treated -DNH_OWNER_VECTORS as node option; saved argument-array build script succeeded. One no-op patch pattern mismatch also left source untouched. These setup errors remain tool history only, no fabricated raw. No native compile/runtime failure. Initial20 pass and final23 pass are distinct preserved source/binary observations.",
+  "ownershipAudit": "docs/progress/evidence/native-custody-observation-2026-10-16/ownership-audit.json",
+  "softwareVersion": "0.0.1",
+  "head": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+  "milestoneCompleted": false,
+  "productionFundingEnabled": false,
+  "device": {
+    "serial": "11785d69",
+    "state": "offline",
+    "source": "actual start-of-batch adb devices -l tool output",
+    "configurationDataCredentialsPinUnchanged": true
+  },
+  "resources": "Both native runs exited; eight final SIGKILL children and fork PID child waited/reaped. WSL public workspaces retained, no background consumer/process. No phone/config/credentials/PIN/diagnostic app/APK/toolchain installation or Windows delivery.",
+  "next": [
+    "resolve006 Q2/ordering and appropriate F001 independent review within permitted scope, keeping original records",
+    "independently review this public observation module and its no-authority/failure assumptions",
+    "only after those gates wire responsibility to every real create/import/key/publish entrance, then Android/AppUID/authenticated observation and user-driven reconciliation; do not claim existing product restart guarantee"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-14T04:26:47.859Z",
+  "finding": "Append draft checked Digest() accessor success but did not compare expected digest from the complete fixed header/previous/sequence/frame domain. It assigned the returned digest directly.",
+  "identifiedBy": "root static reading; independent reviewer confirmed narrower original condition",
+  "originalSources": [
+    {
+      "source": "tests/protocol/timeout-journal-candidate/journal.go",
+      "target": "docs/progress/evidence/timeout-entry-journal-2026-10-14/before-digest-guard-journal.go.snapshot",
+      "bytes": 16163,
+      "rawSha256": "ed384840a92c963cfa72e62f71d872916dc8aaee9a0714f1d7e7469394199064"
+    },
+    {
+      "source": "tests/protocol/timeout-journal-candidate/codec.go",
+      "target": "docs/progress/evidence/timeout-entry-journal-2026-10-14/before-digest-guard-codec.go.snapshot",
+      "bytes": 2362,
+      "rawSha256": "c7e60c22863fa5aa327ee5043eb8a94148d6fd0aefe008a20df1531696d9a68f"
+    }
+  ],
+  "implementationTestsOrBuildsRun": false,
+  "corpusAlreadyGeneratedOnce": true,
+  "contractUnchanged": "d5ab3b8359dabdeffce6b61951598aaa75abf6e3d8f28a8b0f8619a762f3dd4b",
+  "plannedCorrection": "Precompute the existing durable-log record digest and compare exactly; a finite private negative seam with real foreign-header same-seq/same-payload receipt exercises mismatch poison, not a physical IO fault.",
+  "expectedFactsChanged": false,
+  "productionEntryConnected": false,
+  "professionalApproval": false
+}

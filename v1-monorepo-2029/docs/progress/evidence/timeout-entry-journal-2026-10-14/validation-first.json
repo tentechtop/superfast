@@ -1,0 +1,309 @@
+{
+  "id": "F1-F7-TIMEOUT-JOURNAL-20261014",
+  "result": "failed",
+  "startedAtUtc": "2026-10-14T04:30:37.777Z",
+  "commands": [
+    {
+      "id": "new-go-format",
+      "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "args": [
+        "-l",
+        "tests/protocol/timeout-journal-candidate/journal.go",
+        "tests/protocol/timeout-journal-candidate/codec.go",
+        "tests/protocol/timeout-journal-candidate/journal_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T04:30:37.785Z",
+      "completedAtUtc": "2026-10-14T04:30:37.842Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-new-go-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-new-go-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-material-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "tests/protocol/timeout-journal-candidate/README.md",
+        "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+        "tests/native/timeout-journal/README.md",
+        ".github/workflows/timeout-entry-journal.yml"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T04:30:37.844Z",
+      "completedAtUtc": "2026-10-14T04:30:38.073Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-new-material-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-new-material-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "workflow-structure",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const fs=require('node:fs'),yaml=require('yaml'),assert=require('node:assert/strict');const j=yaml.parse(fs.readFileSync('.github/workflows/timeout-entry-journal.yml','utf8')).jobs['timeout-journal'];assert.equal(j['runs-on'],'ubuntu-latest');const s=j.steps.at(-1);assert.equal(s['working-directory'],'tests/protocol/timeout-journal-candidate');assert.match(s.env.TIMEOUT_JOURNAL_VECTORS,/timeout-journal-v0.1.json$/);assert.equal(s.env.GOFLAGS,'-mod=readonly');assert.match(s.run,/go vet \\./);assert.match(s.run,/go test -count=1 -timeout=90s \\./);console.log('new Linux-only TC journal step verified structurally; remote CI not run');"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T04:30:38.074Z",
+      "completedAtUtc": "2026-10-14T04:30:38.277Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-workflow-structure.stdout.raw",
+        "bytes": 72,
+        "rawSha256": "37f7f65e83784d5da99eca3a20a5bd3b002bd40c3356fb0eb9d3000028a36a0f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-workflow-structure.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "go-environment",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "env",
+        "GOVERSION",
+        "GOOS",
+        "GOARCH",
+        "CGO_ENABLED",
+        "GOROOT",
+        "GOMOD",
+        "GOMODCACHE"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+      "startedAtUtc": "2026-10-14T04:30:38.278Z",
+      "completedAtUtc": "2026-10-14T04:30:38.401Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-go-environment.stdout.raw",
+        "bytes": 172,
+        "rawSha256": "cede707cd61d057b0c1829bbf1d63c78cd076eb8076d2a1dc39669ef9c7e1b47"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-go-environment.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "selected-dependencies",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "list",
+        "-deps",
+        "-test",
+        "-json",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+      "startedAtUtc": "2026-10-14T04:30:38.402Z",
+      "completedAtUtc": "2026-10-14T04:30:39.112Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-selected-dependencies.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/actual-selected-dependencies.stderr.raw",
+        "bytes": 170,
+        "rawSha256": "fb6c09b7f0c8b6fd4c0d1d04ff040345f5356ba686ebb164bcbe2e7d2235f6d6"
+      }
+    }
+  ],
+  "sourceBindingsBefore": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal.go",
+      "bytes": 16393,
+      "rawSha256": "0d0dbdb3116bc8cbadeb5e6abb11191fb7ef00ae482ae5dd29b206c5acd7390e"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/codec.go",
+      "bytes": 3384,
+      "rawSha256": "c0f66981c6124ef36b801f23769ee0eaa7d7d07ff851fb894630af6608af155a"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+      "bytes": 36408,
+      "rawSha256": "5eb8307387247f58e0c70ca73a576284fbbab4e2b4679da683219bd28fd16c96"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.mod",
+      "bytes": 445,
+      "rawSha256": "bb4984499d33244966ed99083e9389aab0ff234dc039050ae5bf3b15907a2cca"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.sum",
+      "bytes": 1527,
+      "rawSha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/README.md",
+      "bytes": 1247,
+      "rawSha256": "67e3f8e764dc368ec1b984c1f6fe9d89257fda0f006b223a9b2fa10b0db86f90"
+    },
+    {
+      "path": "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+      "bytes": 9318,
+      "rawSha256": "d5ab3b8359dabdeffce6b61951598aaa75abf6e3d8f28a8b0f8619a762f3dd4b"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout_journal_reference.py",
+      "bytes": 21888,
+      "rawSha256": "e9abb09b17b17e3387e1959d0051f68667795fc5a4b05e12ec5f9a4f0d2a6d7e"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+      "bytes": 155396,
+      "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+    },
+    {
+      "path": "tests/native/timeout-journal/README.md",
+      "bytes": 6499,
+      "rawSha256": "e8616c58cdde71ff9532534b3c209d249160c99003f2a38cc473067430744ada"
+    },
+    {
+      "path": ".github/workflows/timeout-entry-journal.yml",
+      "bytes": 686,
+      "rawSha256": "be0110ada327a79313c6f12e671dc11d50939a12224b00500a9400ba77349571"
+    }
+  ],
+  "newPaths": [
+    "tests/protocol/timeout-journal-candidate/journal.go",
+    "tests/protocol/timeout-journal-candidate/codec.go",
+    "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+    "tests/protocol/timeout-journal-candidate/go.mod",
+    "tests/protocol/timeout-journal-candidate/go.sum",
+    "tests/protocol/timeout-journal-candidate/README.md",
+    "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+    "tests/vectors/consensus/timeout_journal_reference.py",
+    "tests/vectors/consensus/timeout-journal-v0.1.json",
+    "tests/native/timeout-journal/README.md",
+    ".github/workflows/timeout-entry-journal.yml"
+  ],
+  "toolBindingsBefore": [
+    {
+      "path": "F:/DependencyLibrary/golang/bin/go.exe",
+      "bytes": 14689792,
+      "rawSha256": "65839ac908894ff5dd762d8ed40162990b99a1794a2f6af2535ee61cb81d1306"
+    },
+    {
+      "path": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "bytes": 3266560,
+      "rawSha256": "730a2e1c98e04e7c3711c4d83dd575365f00ba27e8739d895a69be706cbf7fa5"
+    },
+    {
+      "path": "C:/Windows/System32/wsl.exe",
+      "bytes": 200704,
+      "rawSha256": "4d72baae271c9c282bad0ef5ddadce577e8fabcd9a33f6765df34945b957bc7b"
+    },
+    {
+      "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "bytes": 92279112,
+      "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+    }
+  ],
+  "protectedArtifactCount": 358,
+  "distribution": "Ubuntu-22.04",
+  "buildDirectory": ".build/timeout-journal-1791952237776",
+  "remoteDirectory": "/tmp/superfast-timeout-journal-1791952237776",
+  "selectedEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOPROXY": "off"
+  },
+  "oldSuitesReplayed": false,
+  "professionalApproval": false,
+  "productionEntryConnected": false,
+  "historyAuthenticated": false,
+  "completeViewEntry": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "failure": "selected-dependencies\n\n1 !== 0\n",
+  "finishedAtUtc": "2026-10-14T04:30:39.115Z",
+  "sourceBindingsAfter": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal.go",
+      "bytes": 16393,
+      "rawSha256": "0d0dbdb3116bc8cbadeb5e6abb11191fb7ef00ae482ae5dd29b206c5acd7390e"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/codec.go",
+      "bytes": 3384,
+      "rawSha256": "c0f66981c6124ef36b801f23769ee0eaa7d7d07ff851fb894630af6608af155a"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+      "bytes": 36408,
+      "rawSha256": "5eb8307387247f58e0c70ca73a576284fbbab4e2b4679da683219bd28fd16c96"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.mod",
+      "bytes": 445,
+      "rawSha256": "bb4984499d33244966ed99083e9389aab0ff234dc039050ae5bf3b15907a2cca"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.sum",
+      "bytes": 1527,
+      "rawSha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/README.md",
+      "bytes": 1247,
+      "rawSha256": "67e3f8e764dc368ec1b984c1f6fe9d89257fda0f006b223a9b2fa10b0db86f90"
+    },
+    {
+      "path": "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+      "bytes": 9318,
+      "rawSha256": "d5ab3b8359dabdeffce6b61951598aaa75abf6e3d8f28a8b0f8619a762f3dd4b"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout_journal_reference.py",
+      "bytes": 21888,
+      "rawSha256": "e9abb09b17b17e3387e1959d0051f68667795fc5a4b05e12ec5f9a4f0d2a6d7e"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+      "bytes": 155396,
+      "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+    },
+    {
+      "path": "tests/native/timeout-journal/README.md",
+      "bytes": 6499,
+      "rawSha256": "e8616c58cdde71ff9532534b3c209d249160c99003f2a38cc473067430744ada"
+    },
+    {
+      "path": ".github/workflows/timeout-entry-journal.yml",
+      "bytes": 686,
+      "rawSha256": "be0110ada327a79313c6f12e671dc11d50939a12224b00500a9400ba77349571"
+    }
+  ]
+}

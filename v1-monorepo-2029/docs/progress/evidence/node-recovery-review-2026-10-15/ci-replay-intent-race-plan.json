@@ -1,0 +1,111 @@
+{
+  "linuxOnly": true,
+  "race": true,
+  "processBatch": "replay-write-intent-20261015",
+  "commands": [
+    {
+      "name": "format",
+      "command": "gofmt",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\cmd\\superfast-node-infra\\main.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\host_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\identity_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_identity_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\record.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_codec_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_process_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\replay_write_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\boot\\session_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\config.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\halt_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_linux.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\path_unsupported.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\internal\\recovery\\recovery_linux_test.go",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\recovery_host_linux_test.go"
+      ]
+    },
+    {
+      "name": "modules",
+      "command": "go",
+      "args": [
+        "mod",
+        "download"
+      ]
+    },
+    {
+      "name": "integrity",
+      "command": "go",
+      "args": [
+        "mod",
+        "verify"
+      ]
+    },
+    {
+      "name": "vet",
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ]
+    },
+    {
+      "name": "runtime-tests",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=90s",
+        "./..."
+      ]
+    },
+    {
+      "name": "boot-process-helper",
+      "command": "go",
+      "args": [
+        "test",
+        "-race",
+        "-c",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792075792199\\boot.test",
+        "./internal/boot"
+      ]
+    },
+    {
+      "name": "cli",
+      "command": "go",
+      "args": [
+        "build",
+        "-race",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792075792199\\superfast-node-infra",
+        "./cmd/superfast-node-infra"
+      ]
+    },
+    {
+      "name": "actual-cli-version-matched-process-cuts",
+      "command": "python3",
+      "args": [
+        "F:\\workSpace2029\\superfast\\docs\\progress\\collaboration\\node-infra\\batches\\replay-write-intent-20261015\\process_test.py",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792075792199\\superfast-node-infra",
+        "F:\\workSpace2029\\superfast\\.build\\node-infra-check-1792075792199\\boot.test",
+        "<private Linux temporary workspace>",
+        "F:\\workSpace2029\\superfast\\native\\node-runtime\\testdata\\recovery-v1.json"
+      ]
+    }
+  ]
+}

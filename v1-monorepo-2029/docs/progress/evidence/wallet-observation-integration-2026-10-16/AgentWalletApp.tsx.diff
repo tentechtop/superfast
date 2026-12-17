@@ -1,0 +1,70 @@
+diff --git a/docs/progress/evidence/wallet-observation-integration-2026-10-16/AgentWalletApp.tsx.before b/packages/wallet-ui/src/AgentWalletApp.tsx
+index 7772fdd..8ec8e32 100644
+--- a/docs/progress/evidence/wallet-observation-integration-2026-10-16/AgentWalletApp.tsx.before
++++ b/packages/wallet-ui/src/AgentWalletApp.tsx
+@@ -28,6 +28,7 @@ import { VoiceSettings } from './VoiceSettings';
+ import { AgentWorkPanel, WorkSources } from './AgentWorkPanel';
+ import { agentColors } from './agentTheme';
+ import { PagedText } from './PagedText';
++import { CustodyObservationScreen } from './CustodyObservationScreen';
+ 
+ const { text: ink, secondaryText: muted, accent: green, background } = agentColors;
+ type Tab = 'agent' | 'wallet' | 'records';
+@@ -71,13 +72,16 @@ export function AgentWalletApp({ logo, orbit }: Artwork) {
+   const [tab, setTab] = useState<Tab>('agent');
+   const [proxyOpen, setProxyOpen] = useState(false);
+   const [voiceOpen, setVoiceOpen] = useState(false);
++  const [observationOpen, setObservationOpen] = useState(false);
+   return (
+     <SafeAreaProvider>
+       <StatusBar barStyle="light-content" />
+       <AiChatPanel
+-        active={tab === 'agent' && !proxyOpen && !voiceOpen}
++        active={tab === 'agent' && !proxyOpen && !voiceOpen && !observationOpen}
+         render={(chat) =>
+-          voiceOpen ? (
++          observationOpen ? (
++            <CustodyObservationScreen onClose={() => setObservationOpen(false)} />
++          ) : voiceOpen ? (
+             <VoiceSettings onClose={() => setVoiceOpen(false)} />
+           ) : proxyOpen ? (
+             <ProxySettings onClose={() => setProxyOpen(false)} />
+@@ -90,6 +94,7 @@ export function AgentWalletApp({ logo, orbit }: Artwork) {
+               orbit={orbit}
+               onOpenProxy={() => setProxyOpen(true)}
+               onOpenVoice={() => setVoiceOpen(true)}
++              onOpenObservation={() => setObservationOpen(true)}
+             />
+           )
+         }
+@@ -106,12 +111,14 @@ function AgentSurface({
+   orbit,
+   onOpenProxy,
+   onOpenVoice,
++  onOpenObservation,
+ }: Artwork & {
+   chat: AiChatView;
+   tab: Tab;
+   setTab: (tab: Tab) => void;
+   onOpenProxy: () => void;
+   onOpenVoice: () => void;
++  onOpenObservation: () => void;
+ }) {
+   const { width, height } = useWindowDimensions();
+   const insets = useSafeAreaInsets();
+@@ -352,6 +359,15 @@ function AgentSurface({
+                   </View>
+                 </View>
+                 <Text style={styles.note}>创建与导入暂未开放。</Text>
++                <Control
++                  label="本地钱包状态"
++                  onPress={onOpenObservation}
++                  style={styles.settingsButton}
++                >
++                  <Icon name="wallet" />
++                  <Text style={styles.quickText}>本地钱包状态</Text>
++                  <Icon name="upRight" color={muted} size={16} />
++                </Control>
+                 <Control label="语音服务设置" onPress={onOpenVoice} style={styles.settingsButton}>
+                   <Icon name="microphone" />
+                   <Text style={styles.quickText}>语音服务</Text>

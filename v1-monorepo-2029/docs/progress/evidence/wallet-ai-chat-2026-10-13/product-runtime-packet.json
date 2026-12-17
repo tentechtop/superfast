@@ -1,0 +1,71 @@
+{
+  "observedAt": "2026-10-13T06:47:32.906Z",
+  "result": "passed_for_listed_flows",
+  "scope": "Actual selected Android16 x86_64 emulator product settings and live text chat. No chain, signing, long-term memory, iOS or hardware-keystore approval.",
+  "serial": "emulator-5554",
+  "applicationIDs": [
+    "com.superfastwallet.preview",
+    "com.superfastadmin.preview"
+  ],
+  "wallet": {
+    "build": "wallet-d-build.json",
+    "install": "wallet-d-install.json",
+    "actualSettingsOpened": true,
+    "realServiceModelsObserved": 10,
+    "nonTextCandidatesDisabled": [
+      "gpt-image-2",
+      "codex-auto-review"
+    ],
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "saveStatusObserved": true,
+    "chatEvidence": "wallet-d-real-chat.xml",
+    "screen": "wallet-d-real-chat.png",
+    "coldRestart": {
+      "beforePID": "4392",
+      "afterPID": "5050",
+      "modelAndEffortRecovered": true,
+      "conversationCleared": true,
+      "evidence": "wallet-d-restarted.xml"
+    }
+  },
+  "admin": {
+    "build": "admin-b-build.json",
+    "install": "admin-b-install.json",
+    "actualWalletWorkspaceSelected": true,
+    "realServiceModelsObserved": 10,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "saveStatusObserved": true,
+    "chatEvidence": "admin-b-real-chat.xml",
+    "screen": "admin-b-real-chat.png",
+    "workspaceSwitch": {
+      "inactiveAiPanelAbsent": true,
+      "savedConfigRecovered": true,
+      "oldConversationAbsent": true,
+      "evidence": [
+        "admin-b-node-workspace.xml",
+        "admin-b-returned-wallet.xml"
+      ]
+    },
+    "cancel": {
+      "evidence": "admin-b-cancel-outcome.json",
+      "actualPendingCancelButtonClicked": true,
+      "cancelStatusObserved": true,
+      "afterFiveSecondsNoAssistantText": true,
+      "providerSocketAbortInstrumented": false
+    }
+  },
+  "unverified": {
+    "privateCiphertextFileInspection": "not_run: adbd root unavailable; separate failure record preserved",
+    "nativeHostPauseSocketAbort": "not instrumented; static listener review and APK-source binding only",
+    "manualAndroidNotificationBlur": "not_run for this feature",
+    "allOtherModelEffortPairs": "not_run",
+    "deleteSettingsNativeRuntime": "not_run",
+    "nativeTLSRedirectTimeoutResponseLimit": "static/source+pure transport guards only; actual native boundary scenarios not run",
+    "iOS": "native bridge unavailable; not verified",
+    "walletPrivateKeysAndFunds": "not implemented"
+  },
+  "credentialsInEvidence": false,
+  "physicalPhoneOperated": false
+}

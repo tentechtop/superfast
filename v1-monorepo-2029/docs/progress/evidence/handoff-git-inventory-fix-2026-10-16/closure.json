@@ -1,0 +1,305 @@
+{
+  "at": "2026-10-16T07:19:50.330Z",
+  "batch": "HANDOFF-GIT-INVENTORY-FIX-20261016",
+  "dispatch": "MANAGER-WALLET-018",
+  "stage": "standard_node_handoff_git_inventory_fixed_sync_check_passed_metadata_only",
+  "source": {
+    "path": "scripts/handoff.mjs",
+    "sha256": "bd3c1435707b4e031d9c531728549490f1e1a2b4b29c9820514d429f0368c49e"
+  },
+  "preimage": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.before",
+    "sha256": "906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f"
+  },
+  "fixedSnapshot": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.fixed.snapshot",
+    "sha256": "bd3c1435707b4e031d9c531728549490f1e1a2b4b29c9820514d429f0368c49e"
+  },
+  "diff": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.diff",
+    "sha256": "05ea5cd81ca4640a244bc319c2993c0c26fa87f049f26bc29d462ba9d4408be4"
+  },
+  "preparation": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/preparation.json",
+    "sha256": "1301389512410e4ca47bdc8fa400d5675078fdc7955f25366f5a28dce6368e11"
+  },
+  "sourceChange": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/source-change.json",
+    "sha256": "9a208ecf25c25a0e562d266d05ae966fd13e77685152e70e2eef712b26a6eedd"
+  },
+  "managerFailureAssociation": {
+    "provenance": "Direct MANAGER-WALLET-018 delegation;not independently rerun old source",
+    "defaultCheck": {
+      "at": "2026-10-16T07:09:04Z",
+      "command": "node scripts/handoff.mjs check",
+      "exitCode": 1,
+      "error": "Git 状态读取失败，不能生成可信源码清单"
+    },
+    "directedGit": {
+      "at": "2026-10-16T07:10:37Z",
+      "program": "git",
+      "args": [
+        "ls-files",
+        "--cached",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "status": null,
+      "signal": "SIGTERM",
+      "errorCode": "ENOBUFS",
+      "stdoutBytes": 1052672,
+      "stderrBytes": 0
+    },
+    "old017": "Temporary metadata adapter passed only that adapted module invocation;not standard default node/npm acceptance"
+  },
+  "historical017": {
+    "path": "docs/progress/evidence/reviewed-candidate-integration-2026-10-16/closure.json",
+    "sha256": "8ccd75ff823b283ce383f051b080b9ff6626c178f4178fa14fc903d06a75e9f6"
+  },
+  "commands": [
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.metadata.json",
+      "sha256": "e9176d5d35d97cd8858436e8dd646b4a5f604fd40ff6736c35641b70d7b7f72c",
+      "exitCode": 1,
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "raw": [
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.stdout.raw.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.stderr.raw.txt",
+          "sha256": "16041a3f876f614d5a56c5b86b511b80dab87909633d463a7b6e05126c49d73e"
+        }
+      ]
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.metadata.json",
+      "sha256": "859825864477e5c726cbf70006da713220a6befdfb15e9f6af6e4bc5071dd4c8",
+      "exitCode": 0,
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "raw": [
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.stdout.raw.txt",
+          "sha256": "08a8bb10a7ead7880571fa140443db3eedfe020c3743c6140ed7776ef2260a05"
+        },
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.stderr.raw.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.metadata.json",
+      "sha256": "b727d5c92db6a6bb06855025cdbea7a73a4197ae692c034990da8a9fea563b0d",
+      "exitCode": 0,
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "raw": [
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.stdout.raw.txt",
+          "sha256": "75bdea8c15c2fd2b104379ac903eee30f3e564a5abdf5eb54efc3f8a7b2eb98b"
+        },
+        {
+          "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.stderr.raw.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "npmAliases": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/npm-alias-association.json",
+    "sha256": "d786b8468fbecf5447a0f0034b8969dfa1ac771cf7291818641e19d8fbac2aaf"
+  },
+  "peerReview": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/peer-review.json",
+    "sha256": "9e0e7da6ec74243a41c1afcfcb10f38aabcaaceb48fec3ca10e2a3fe96c0a067"
+  },
+  "closing": {
+    "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/closing-verification.json",
+    "sha256": "49d09c8ef1e2dd9e586a29afac67ff4204cc6b722d0ec02b76353e609a65003b"
+  },
+  "currentRefs": [
+    {
+      "path": "scripts/handoff.mjs",
+      "sha256": "bd3c1435707b4e031d9c531728549490f1e1a2b4b29c9820514d429f0368c49e"
+    },
+    {
+      "path": "docs/progress/current.json",
+      "sha256": "9d163ba1d12a631438b21d5979604b90746a10e398c800affe44b3522e901819"
+    },
+    {
+      "path": "docs/progress/SESSION_LOG.md",
+      "sha256": "ffb36e1f889e387e82aa94f65fa75e018d6b41be6f0b712d9f31dd7e5c21dab7"
+    },
+    {
+      "path": "docs/progress/MILESTONES.md",
+      "sha256": "443b4d262c377d5ca3df84197dccb9e8b61d9e2d08157117252ab353a04e35c8"
+    },
+    {
+      "path": "docs/progress/NEXT_TASK.md",
+      "sha256": "84d3c741fb38d152cd71485fc1db7fe963967c93b9a9a09f3b3be6a5352c2b0a"
+    },
+    {
+      "path": "docs/progress/source-snapshot.json",
+      "sha256": "9c318c104db08c78e9c3a37f35f68b714dce320f45a4acf5f33a383499886bf8"
+    },
+    {
+      "path": "docs/protocol-freeze/manifest.json",
+      "sha256": "d4e03e9e11c073aedd6acf6e11a3b02b98d913e3b9c5ff35c3cfe718147bcb3b"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bfd1c5062224f5e10231f0b1afa1550a2be3130ee6d199d77c72e9c35b2acebe"
+    }
+  ],
+  "ownFiles": [
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.metadata.json",
+      "sha256": "e9176d5d35d97cd8858436e8dd646b4a5f604fd40ff6736c35641b70d7b7f72c"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.stderr.raw.txt",
+      "sha256": "16041a3f876f614d5a56c5b86b511b80dab87909633d463a7b6e05126c49d73e"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/after-source-check.stdout.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.metadata.json",
+      "sha256": "b727d5c92db6a6bb06855025cdbea7a73a4197ae692c034990da8a9fea563b0d"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/check.stdout.raw.txt",
+      "sha256": "75bdea8c15c2fd2b104379ac903eee30f3e564a5abdf5eb54efc3f8a7b2eb98b"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/close.cjs",
+      "sha256": "4603fb8342813a0d3e5f6d0a3f7c7328467a29748e3e74cc79efde8d69bd8474"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/closing-verification.json",
+      "sha256": "49d09c8ef1e2dd9e586a29afac67ff4204cc6b722d0ec02b76353e609a65003b"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/current-before.json",
+      "sha256": "a014218ec6f0cfcc15fbf439454b251e024816260079a376ff3a913ab761e62d"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.before",
+      "sha256": "906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.diff",
+      "sha256": "05ea5cd81ca4640a244bc319c2993c0c26fa87f049f26bc29d462ba9d4408be4"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/handoff.mjs.fixed.snapshot",
+      "sha256": "bd3c1435707b4e031d9c531728549490f1e1a2b4b29c9820514d429f0368c49e"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/manifest-before.json",
+      "sha256": "d4e03e9e11c073aedd6acf6e11a3b02b98d913e3b9c5ff35c3cfe718147bcb3b"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/MILESTONES.before.snapshot",
+      "sha256": "a275e11268153e28419c233a3c18ddb1dd4bd14adfb75277d0af1aaa22cbc39c"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/NEXT_TASK.before.snapshot",
+      "sha256": "7a15c4b48ae253b727f869dbfbb6f6ee99dac0bf8dd1e237f9b3f6302f8a7449"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/npm-alias-association.json",
+      "sha256": "d786b8468fbecf5447a0f0034b8969dfa1ac771cf7291818641e19d8fbac2aaf"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/package-before.json",
+      "sha256": "bfd1c5062224f5e10231f0b1afa1550a2be3130ee6d199d77c72e9c35b2acebe"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/peer-review.json",
+      "sha256": "9e0e7da6ec74243a41c1afcfcb10f38aabcaaceb48fec3ca10e2a3fe96c0a067"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/preparation.json",
+      "sha256": "1301389512410e4ca47bdc8fa400d5675078fdc7955f25366f5a28dce6368e11"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/prepare.cjs",
+      "sha256": "86ee7b9deb905cfbe3f65260d9522eb9e72ab1741ed44857eb4e50ccfb22d046"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/record.cjs",
+      "sha256": "0b203703bdab4cb868bb45a15e237c2991b5aaa7b56714a3b35b4b89fe4a9627"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/run-standard.cjs",
+      "sha256": "51e537109407e5aba6d78e8548c86dca68bf9ea3bd088199d94a189065b248be"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/SESSION_LOG.before.snapshot",
+      "sha256": "7d0fd4ad6f2afca59496d499dce77c271f612e5bfb2abd54f63ecaaac58c2e7d"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/source-change.json",
+      "sha256": "9a208ecf25c25a0e562d266d05ae966fd13e77685152e70e2eef712b26a6eedd"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/source-snapshot-before.json",
+      "sha256": "82c916366d06edc19972def084f4a6a61845087341fa52883be0b650fe76904f"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.metadata.json",
+      "sha256": "859825864477e5c726cbf70006da713220a6befdfb15e9f6af6e4bc5071dd4c8"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/handoff-git-inventory-fix-2026-10-16/sync.stdout.raw.txt",
+      "sha256": "08a8bb10a7ead7880571fa140443db3eedfe020c3743c6140ed7776ef2260a05"
+    }
+  ],
+  "candidate": "0.69.0 unchanged",
+  "artifacts": 556,
+  "sourceCount": 845,
+  "sourceDigest": "37c3068bfdd59188f7547cf4820865b3ee492f8d8fdc8ee2c252078b69dece47",
+  "softwareVersion": "0.0.1",
+  "manifestDecision": "No existing handoff.mjs artifact;no protocol change. Retain0.69.0/556;register exact new tool source in normal source snapshot,not invent F-domain artifact or software release",
+  "noTruncationSuccess": "Collector returns stdout only on no-error/no-signal/status0. Capture beyond64MiB still fails with code/signal/status;no retry/filter relaxation",
+  "notRun": [
+    "old-source reproduction (manager evidence reused)",
+    "freeze matrix",
+    "TS/JS business/Go/C/Hermes/build tests",
+    "npm duplicate alias execution",
+    "API/config/credentials/device/ADB/APK",
+    "original015/F001/auth/funds execution"
+  ],
+  "projectBusinessExecutions": 0,
+  "F001": "open",
+  "original015Retried": false,
+  "professional": "not_run",
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false,
+  "commitCreated": false,
+  "tagCreated": false,
+  "pushedOrPublished": false,
+  "next": "Existing017 next-core-dependencies remains;this tool repair adds no consensus/sync/block or wallet financial capability"
+}

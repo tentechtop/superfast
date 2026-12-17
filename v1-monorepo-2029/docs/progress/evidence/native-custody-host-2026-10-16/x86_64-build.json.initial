@@ -1,0 +1,40 @@
+{
+  "commands": [
+    {
+      "name": "configure",
+      "args": [
+        "-S",
+        "native/wallet-custody/host",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\native-custody-host-2026-10-16\\x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DNR_STATIC_PUBLIC_TEST=ON",
+        "-DSECP256K1_SOURCE_DIR=F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+        "-DMBEDTLS_SOURCE_DIR=F:/workSpace2029/superfast/.build/native-recovery-provider-2026-10-15/deps/source/mbedtls-3.6.7",
+        "-DETHASH_SOURCE_DIR=F:/workSpace2029/superfast/.build/native-recovery-provider-2026-10-15/deps/source/ethash-83bd5ad51acf7d7fdba215347cc805d51a194d2b",
+        "-DUTF8PROC_SOURCE_DIR=F:/workSpace2029/superfast/.build/native-recovery-full-2026-10-16/deps/source/utf8proc-1cb28a66ca79a0845e99433fd1056257456cef8b",
+        "-DNRF_VECTORS=F:/workSpace2029/superfast/.build/native-recovery-full-2026-10-16/vectors"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "args": [
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\native-custody-host-2026-10-16\\x86_64",
+        "--target",
+        "custody_host",
+        "superfast_wallet_custody_host",
+        "custody_host_test",
+        "-j",
+        "2"
+      ],
+      "exitCode": 1
+    }
+  ]
+}

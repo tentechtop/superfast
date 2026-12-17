@@ -1,0 +1,128 @@
+{
+  "format": "superfast.f8.native-task-journal-probe-source-review.v1",
+  "status": "passed",
+  "reviewedAtUtc": "2026-10-13T14:25:38.788Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "professionalApproval": false,
+  "scope": "Static review of two new public hardlink probe sources and four unchanged candidate references; not repair/replay of the original failed native run.",
+  "bindings": [
+    {
+      "path": "tests/native/task-journal/hardlink_probe.c",
+      "bytes": 11568,
+      "sha256": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e",
+      "sha256LF": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e"
+    },
+    {
+      "path": "tests/native/task-journal/hardlink-probe.README.md",
+      "bytes": 1873,
+      "sha256": "a9ad1ddf42634e322b392b14206e37ff5650eb7b4e9a97258e6b5fdfe395de4e",
+      "sha256LF": "a9ad1ddf42634e322b392b14206e37ff5650eb7b4e9a97258e6b5fdfe395de4e"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "sha256LF": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "sha256LF": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/README.md",
+      "bytes": 6259,
+      "sha256": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000",
+      "sha256LF": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000"
+    },
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "sha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528",
+      "sha256LF": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    }
+  ],
+  "sourceStable": true,
+  "unresolvedFindings": [],
+  "newSources": [
+    "tests/native/task-journal/hardlink_probe.c",
+    "tests/native/task-journal/hardlink-probe.README.md"
+  ],
+  "readonlyReferences": [
+    "native/wallet-task-journal/task_journal.h",
+    "native/wallet-task-journal/task_journal.c",
+    "native/wallet-task-journal/README.md",
+    "docs/protocol-freeze/native-task-journal-candidate.md"
+  ],
+  "unchangedPriorSourceReview": {
+    "path": "docs/progress/evidence/native-task-journal-2026-10-13/source-review.json",
+    "bytes": 11190,
+    "sha256": "3e6dd3bd4b6b075bb1e9eb3fdd87663f48e14d188cf823a3a07bab99dc1f888d",
+    "sha256LF": "3e6dd3bd4b6b075bb1e9eb3fdd87663f48e14d188cf823a3a07bab99dc1f888d"
+  },
+  "existingArchiveObservedAtReviewTime": {
+    "path": ".build/task-journal-1791900776059/build-x86_64/libsuperfast_task_journal.a",
+    "bytes": 60664,
+    "sha256": "24cd203204e3434a7382d8b7f7e74161c8be94a21d401faa454ef7319138a4f1",
+    "sha256LF": "d8190d6798e99d7fd0a55803f386ef102cf2bafa742fc4bfcb1256c7c5556f20"
+  },
+  "findings": [
+    {
+      "id": "PROBE-ERRNO",
+      "status": "passed-source",
+      "detail": "linkat return and numeric errno are captured immediately before other syscalls; output uses a fixed token whitelist with numeric errno, no strerror/path/payload, and does not infer the original cause."
+    },
+    {
+      "id": "PROBE-PRECONDITION",
+      "status": "passed-source",
+      "detail": "Only successful actual link creation with live own-UID regular0600 source/target, same dev/inode and nlink>1 can run load/CAS. Unconstructable target remains blocked; guard actualCode/wholeOutputZero are null and status not_run."
+    },
+    {
+      "id": "PROBE-VERDICT",
+      "status": "passed-source",
+      "detail": "Real constructed record/lock/pending guard requires FILE_POLICY and complete zero output. exit0 is three passed guards, exit1 a failed real guard, exit2 blocked setup. Source/root setup diagnostics remain separate. It never converts missing-load OK to a hardlink pass."
+    },
+    {
+      "id": "PROBE-SCOPE",
+      "status": "passed-source",
+      "detail": "Fresh synthetic public namespace only; prior126 consumer, independent16 vectors and core are unchanged. Root will link the existing archive; reviewer does not compile, execute, use ADB, recreate old tests or change APP/SELinux/PIN."
+    }
+  ],
+  "historicalResult": {
+    "report": {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/native-validation.json",
+      "bytes": 23924,
+      "sha256": "d8b0ea25efcf70e9235c27284eb70b0b456532cb60131b570a577dc81032d024",
+      "sha256LF": "d8b0ea25efcf70e9235c27284eb70b0b456532cb60131b570a577dc81032d024"
+    },
+    "commands": 19,
+    "nativeCases": 126,
+    "passed": 120,
+    "failed": 6,
+    "originalErrnoCaptured": false,
+    "originalExactCause": "unknown; future fresh probe does not retrospectively establish it"
+  },
+  "runtime": {
+    "newProbeCompile": "not_run at this source-review point",
+    "newProbeDevice": "not_run at this source-review point"
+  },
+  "limits": [
+    "Public shell UID fixture diagnostics, not APP private-directory validation.",
+    "Unsupported IO, foreign owner, all crash cuts, real power loss and production JSON/revision bridge remain unfinished.",
+    "No proof of wallet secrets, signatures, authenticity, finality, funds or professional approval."
+  ],
+  "reviewerExecution": {
+    "fileOnly": true,
+    "candidateExecution": false,
+    "build": false,
+    "adb": false,
+    "oldSuiteReplay": false,
+    "helper": {
+      "path": ".build/task-journal-probe-source-review.cjs",
+      "bytes": 5170,
+      "sha256": "8a8f035bacf18141ff6940a0aa12459d1f7004ddac7ded7af90c51bff94a3d41",
+      "sha256LF": "8a8f035bacf18141ff6940a0aa12459d1f7004ddac7ded7af90c51bff94a3d41"
+    }
+  }
+}

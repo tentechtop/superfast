@@ -1,0 +1,998 @@
+{
+  "format": "superfast.transaction-delivery.engineering-review.v1",
+  "reviewedAt": "2026-10-13T13:31:47.747Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "sourceStable": true,
+  "scope": "Independent read-only association of the current bounded shared coordinator, authored consumer sources, actual Node TAP/real timer and host file close/reopen evidence under scripted trust ports. This is not a production journal, authenticated network, cryptographic signature/finality, native APP or whole wallet/chain acceptance.",
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+      "bytes": 4420,
+      "rawSha256": "0d330ad30dba15e6e46473d15fe7af17bad7f208a8b3ac778a95689b1eb3095b",
+      "sha256LF": "0d330ad30dba15e6e46473d15fe7af17bad7f208a8b3ac778a95689b1eb3095b"
+    },
+    {
+      "path": "packages/wallet-ui/src/transactionDelivery.ts",
+      "bytes": 17722,
+      "rawSha256": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2",
+      "sha256LF": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "bytes": 2436,
+      "rawSha256": "dcd28d115307ceb41afa39beeb7bb85c8144fe4a489dd08c03f546105918e364",
+      "sha256LF": "dcd28d115307ceb41afa39beeb7bb85c8144fe4a489dd08c03f546105918e364"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "bytes": 876,
+      "rawSha256": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0",
+      "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-admin-agent-rules.md",
+      "bytes": 24323,
+      "rawSha256": "3887d39714e7dbda0d2d0e4d731f99187a1a0121cf423d049273f90019eb7db5",
+      "sha256LF": "3887d39714e7dbda0d2d0e4d731f99187a1a0121cf423d049273f90019eb7db5"
+    }
+  ],
+  "readonlyReferences": [
+    {
+      "path": "packages/wallet-ui/src/accountEnvelope.ts",
+      "bytes": 11382,
+      "rawSha256": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6",
+      "sha256LF": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "bytes": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    }
+  ],
+  "consumerSourceBindings": [
+    {
+      "path": "tests/wallet-transaction-delivery.test.cjs",
+      "bytes": 29023,
+      "rawSha256": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9",
+      "sha256LF": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9"
+    },
+    {
+      "path": "tests/wallet-transaction-delivery-timeout.test.cjs",
+      "bytes": 5577,
+      "rawSha256": "200849b789a75cd56b04880d85e98ca63ff6a9a26efe441be3bf992ac84a19aa",
+      "sha256LF": "200849b789a75cd56b04880d85e98ca63ff6a9a26efe441be3bf992ac84a19aa"
+    }
+  ],
+  "sha256LFBindingDigest": "1f7907c5427e30e1469219a17a2a83b42c5c55d9be6541d3e493dcc43e3cb9c9",
+  "sourceReview": {
+    "path": "docs/progress/evidence/transaction-delivery-2026-10-13/source-review.json",
+    "bytes": 18061,
+    "rawSha256": "e366c038ed70d394bf1234b2ca398453b2ccbd7e59cb2f430030d959e9249ada"
+  },
+  "sourceReviewPreserved": true,
+  "consumerEvidence": [
+    {
+      "commandRecord": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first-command.json",
+        "bytes": 4067,
+        "rawSha256": "95b11b8154184fd87f73ef0903a6516f1b046777af75eb953e736d189dc0cd43"
+      },
+      "wrapper": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/consumer-validation.json",
+        "bytes": 2730,
+        "rawSha256": "68ad831aa0a4412da96b0358dc965f13a9c5c18da30e9e822822c37b6d35417f"
+      },
+      "actualExitCode": 0,
+      "startedAtUtc": "2026-10-13T13:20:01.1842345Z",
+      "completedAtUtc": "2026-10-13T13:20:01.7376879Z",
+      "pinned": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\wallet-transaction-delivery.test.cjs",
+          "bytes": 29023,
+          "rawSha256": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\transactionDelivery.ts",
+          "bytes": 17722,
+          "rawSha256": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\transactionDelivery.js",
+          "bytes": 15630,
+          "rawSha256": "0159bb598b5bb1b3891b22c044be92dc2fdcb5cbb809347f343a96135fcce5ee"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\accountEnvelope.js",
+          "bytes": 10894,
+          "rawSha256": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\accountIntent.js",
+          "bytes": 12365,
+          "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account-proof-v0.1.json",
+          "bytes": 87924,
+          "rawSha256": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\transaction-delivery-2026-10-13\\public-test-plan.json",
+          "bytes": 2184,
+          "rawSha256": "cb6781e4cbeaf0b3396a7dfa3d5f3579dc6b6724d8ffa4c1c8b3166c55d29d34"
+        }
+      ],
+      "stdout": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first.stdout.raw",
+        "bytes": 10931,
+        "rawSha256": "f205aa1124d436961eae6e49173066f63607dcb0d0ab4b1d561b8c7d9bb736b0"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": {
+        "tests": 66,
+        "pass": 66,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "successfulRows": [
+        "ok 1 - staging and send intention become journal records before the first network send; ACK is not finality",
+        "ok 2 - stage journal failure stops the controller and sends nothing",
+        "    ok 1 - false",
+        "    ok 2 - true",
+        "ok 3 - send-intention journal failure, including persisted-but-rejected writes, sends nothing and needs reopen",
+        "ok 4 - ACK journal failure does not erase the already sent transaction; recovery queries without implicit resend",
+        "ok 5 - a real host file journal closes and reopens with exact bytes/txID; this is not Android power-loss durability",
+        "ok 6 - unknown and not_found never create a replacement transaction; retries preserve bytes and stop after three sends",
+        "    ok 1 - before-lookup",
+        "    ok 2 - second-network-check",
+        "    ok 3 - network-changed-during-cas",
+        "ok 7 - wrong network before lookup, before submission, or while send-intention CAS waits never sends",
+        "ok 8 - current submission policy refuses fixed errors without consuming a send attempt",
+        "    ok 1 - success",
+        "    ok 2 - failure",
+        "ok 9 - final success and failure require the independent scripted receipt adapter and survive a verified restart",
+        "    ok 1 - boolean",
+        "    ok 2 - txid",
+        "    ok 3 - network",
+        "    ok 4 - height-lf",
+        "    ok 5 - block-lf",
+        "    ok 6 - extra-approved",
+        "    ok 7 - throw",
+        "    ok 8 - proxy-trap",
+        "ok 10 - fake, mismatched, malformed and privately throwing final receipt adapters cannot mark a task final",
+        "ok 11 - terminal journal facts are reverified and cannot silently replace the saved receipt",
+        "ok 12 - stop requested during policy wait gates CAS/send immediately, then persists; querying remains allowed",
+        "ok 13 - stop requested while send-intention CAS waits prevents sending without pretending the attempt was never recorded",
+        "ok 14 - stop during an already started send does not claim chain cancellation or drop its ACK",
+        "ok 15 - two controllers preparing the same send revision race through CAS and only one sends",
+        "ok 16 - sixteen ordinary queued operations apply backpressure while one stop request still fits its reserve",
+        "ok 17 - stage owns invocation-time strings even when the caller mutates the original object before its queued work runs",
+        "    ok 1 - lookup-boolean",
+        "    ok 2 - lookup-extra",
+        "    ok 3 - lookup-finalized-no-proof",
+        "    ok 4 - lookup-proof-lf",
+        "    ok 5 - lookup-descriptor-trap",
+        "    ok 6 - ACK-finalized-is-not-accepted",
+        "ok 18 - lookup and ACK malformed shapes never manufacture a result; reflection failures use fixed codes",
+        "    ok 1 - extra",
+        "    ok 2 - symbol",
+        "    ok 3 - prototype",
+        "    ok 4 - accessor",
+        "    ok 5 - version",
+        "    ok 6 - negative-revision",
+        "    ok 7 - unsafe-revision",
+        "    ok 8 - task-lf",
+        "    ok 9 - step-cr",
+        "    ok 10 - txid-lf",
+        "    ok 11 - attempts-four",
+        "    ok 12 - durable-has-attempt",
+        "    ok 13 - unknown-zero-attempts",
+        "    ok 14 - stop-string",
+        "    ok 15 - nonterminal-has-receipt",
+        "    ok 16 - final-no-proof",
+        "    ok 17 - wrong-envelope",
+        "    ok 18 - descriptor-trap",
+        "ok 19 - strict bad journal records reject before network work and retain fixed public errors",
+        "    ok 1 - shape",
+        "    ok 2 - shape",
+        "    ok 3 - signature-provider-private-error",
+        "    ok 4 - restored-ID-changed",
+        "ok 20 - invalid stage host input and independent signature checks have no journal/network side effects",
+        "    ok 1 - load",
+        "    ok 2 - revision",
+        "ok 21 - load failures and revision exhaustion cannot send or overwrite a staged transaction"
+      ],
+      "topLevel": 21,
+      "subtests": 45
+    },
+    {
+      "commandRecord": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout-command.json",
+        "bytes": 4090,
+        "rawSha256": "a4ec84ff29eba2c6191a21be81625501d161ccc75935811920c220e484ef1b10"
+      },
+      "wrapper": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/consumer-timeout-validation.json",
+        "bytes": 2278,
+        "rawSha256": "195aec7aca5db827e6b0c6eaa13f89a4a71ad16e59d512f442bfe48be57785b7"
+      },
+      "actualExitCode": 0,
+      "startedAtUtc": "2026-10-13T13:25:42.8801595Z",
+      "completedAtUtc": "2026-10-13T13:25:58.2236471Z",
+      "pinned": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\wallet-transaction-delivery-timeout.test.cjs",
+          "bytes": 5577,
+          "rawSha256": "200849b789a75cd56b04880d85e98ca63ff6a9a26efe441be3bf992ac84a19aa"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\wallet-transaction-delivery.test.cjs",
+          "bytes": 29023,
+          "rawSha256": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\transactionDelivery.ts",
+          "bytes": 17722,
+          "rawSha256": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\transactionDelivery.js",
+          "bytes": 15630,
+          "rawSha256": "0159bb598b5bb1b3891b22c044be92dc2fdcb5cbb809347f343a96135fcce5ee"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\accountEnvelope.js",
+          "bytes": 10894,
+          "rawSha256": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\.build\\shared\\wallet-ui\\src\\accountIntent.js",
+          "bytes": 12365,
+          "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account-proof-v0.1.json",
+          "bytes": 87924,
+          "rawSha256": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+        }
+      ],
+      "stdout": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout.stdout.raw",
+        "bytes": 782,
+        "rawSha256": "1d77de138ea2e6a33944c85543a2f08c8e20de0496144a73b41a81d8b61a563e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "successfulRows": [
+        "ok 1 - a real 15-second send timeout stays unknown; a late ACK cannot publish, and restart only queries the original transaction"
+      ],
+      "topLevel": 1,
+      "subtests": 0
+    }
+  ],
+  "combinedConsumerCounts": {
+    "tests": 67,
+    "passed": 67,
+    "failed": 0,
+    "distinctCommands": 2,
+    "mainSuiteOnlyOnce": true,
+    "timeoutOnlyOnce": true,
+    "mainTopLevel": 21,
+    "mainSubtests": 45
+  },
+  "timeoutObservation": {
+    "actualElapsedMs": 15004,
+    "aborted": true,
+    "attempts": 1,
+    "status": "broadcast_unknown",
+    "writesBeforeLate": 2,
+    "writesAfterLateAndRestart": 2,
+    "sendCalls": 1,
+    "restartSendCalls": 0,
+    "lookupCalls": 2,
+    "sameTxID": true,
+    "sameEnvelope": true,
+    "realTimer": true,
+    "realNetwork": false,
+    "nativeDurability": false,
+    "fundsAuthorized": false
+  },
+  "timeoutObservationScope": "Real Node timer15004ms aborts this send signal. Lateaccepted settlement after two event-loop turns leaves two records unchanged; a new controller queries the same txID without sending. Other RPC stages, OS suspension, actual transport cancellation and native timers are not independently exercised by this one timer case.",
+  "qualityObservations": [
+    {
+      "binding": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first.json",
+        "bytes": 1810,
+        "rawSha256": "a2af9885be86bdffce1defe39e6a0a9ca625373586374a7650d2a9574cce3ebc"
+      },
+      "round": "first",
+      "sourceBindings": [
+        {
+          "path": "packages/wallet-ui/src/transactionDelivery.ts",
+          "sha256LF": "fbdc52d3a38af0edccc2281dd0905f4a28e911ea92242104138933003dacec3b"
+        },
+        {
+          "path": "tsconfig.shared.json",
+          "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+        },
+        {
+          "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+          "sha256LF": "beab7856aa2c459ab87d6f7823eabad59daaaf50b83fa4919324f43c55f2e90a"
+        }
+      ],
+      "commands": [
+        {
+          "name": "scoped-format",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "packages/wallet-ui/src/transactionDelivery.ts",
+            "tsconfig.shared.json",
+            "docs/protocol-freeze/transaction-delivery-candidate.md"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-0-stdout.txt",
+            "bytes": 90,
+            "rawSha256": "73ccc114b90eb94d3dfba2276f106f23cc4b97aa1feac7191d5e80eb75d1a8b9"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-0-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "workspace-types",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "exitCode": 2,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-1-stdout.txt",
+            "bytes": 154,
+            "rawSha256": "550d9c4b3901aaf992cf6c6080c64c584fb134da8f189c1c2d3151009b3c8ee6"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-1-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised.json",
+        "bytes": 2239,
+        "rawSha256": "0e9d804cb486e4ca2ce3527a051946ef5a635055d84a8d9084cfd9962a182b9e"
+      },
+      "round": "types-revised",
+      "sourceBindings": [
+        {
+          "path": "packages/wallet-ui/src/transactionDelivery.ts",
+          "sha256LF": "9e10a9c442247c306cf35b6b02e12b49c47ad37cca7decb6109b4735dcc65b2a"
+        },
+        {
+          "path": "tsconfig.shared.json",
+          "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+        },
+        {
+          "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+          "sha256LF": "beab7856aa2c459ab87d6f7823eabad59daaaf50b83fa4919324f43c55f2e90a"
+        }
+      ],
+      "commands": [
+        {
+          "name": "changed-source-format",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "packages/wallet-ui/src/transactionDelivery.ts"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-0-stdout.txt",
+            "bytes": 52,
+            "rawSha256": "8bdff199d4004ad851355aa8436977993f83fbdf39d5ef4f7b3ec81ad4ff97af"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-0-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "workspace-types",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-1-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-1-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "shared-compile",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.shared.json"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-2-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-2-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final.json",
+        "bytes": 2526,
+        "rawSha256": "03efd01f004200efd64a9d28ac3a213e592bd8922c5b7e48adb0107ca6ed315d"
+      },
+      "round": "compile-final",
+      "sourceBindings": [
+        {
+          "path": "packages/wallet-ui/src/transactionDelivery.ts",
+          "sha256LF": "561d6709f18dbaa179da20c4edf6c4a9c6925c2f52fe6546ca2de8fd6bab345e"
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "dcd28d115307ceb41afa39beeb7bb85c8144fe4a489dd08c03f546105918e364"
+        },
+        {
+          "path": "tsconfig.shared.json",
+          "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+        },
+        {
+          "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+          "sha256LF": "3816cd7e47b5502b34911757842ce51b8b41962690be690c023d2607ab5f9baf"
+        }
+      ],
+      "commands": [
+        {
+          "name": "changed-scope-format",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "packages/wallet-ui/src/transactionDelivery.ts",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json",
+            "docs/protocol-freeze/transaction-delivery-candidate.md"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-0-stdout.txt",
+            "bytes": 150,
+            "rawSha256": "1b2fdf3e73cfd0caf13dee9cacee373cf0bdff9df99b7dc03100d6230a0e954c"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-0-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "workspace-types",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-1-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-1-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "shared-compile",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.shared.json"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-2-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-2-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded.json",
+        "bytes": 2540,
+        "rawSha256": "7dce9047f7fa67ab3fde04e4ada11a61f8ea4b459f61a7d1582f5def17152927"
+      },
+      "round": "compile-bounded",
+      "sourceBindings": [
+        {
+          "path": "packages/wallet-ui/src/transactionDelivery.ts",
+          "sha256LF": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2"
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "dcd28d115307ceb41afa39beeb7bb85c8144fe4a489dd08c03f546105918e364"
+        },
+        {
+          "path": "tsconfig.shared.json",
+          "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+        },
+        {
+          "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+          "sha256LF": "0d330ad30dba15e6e46473d15fe7af17bad7f208a8b3ac778a95689b1eb3095b"
+        }
+      ],
+      "commands": [
+        {
+          "name": "changed-scope-format",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "packages/wallet-ui/src/transactionDelivery.ts",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json",
+            "docs/protocol-freeze/transaction-delivery-candidate.md"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-0-stdout.txt",
+            "bytes": 139,
+            "rawSha256": "2747263d860d8f1add8caf2bea7fb16e5537a861983e9a5f83bbabedaa9fb4d8"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-0-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "workspace-types",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-1-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-1-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "shared-compile",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.shared.json"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-2-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-2-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality.json",
+        "bytes": 2323,
+        "rawSha256": "65d8b19d11b585fd013d5bd58f768a194eb4f119c05ea53e7178464275db5a07"
+      },
+      "round": "quality",
+      "sourceBindings": [
+        {
+          "path": "packages/wallet-ui/src/transactionDelivery.ts",
+          "sha256LF": "bf7f6d2dea81d7044ecdb2cf7d93b5137630d16904353275175ad562e95c6ec2"
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "dcd28d115307ceb41afa39beeb7bb85c8144fe4a489dd08c03f546105918e364"
+        },
+        {
+          "path": "tsconfig.shared.json",
+          "sha256LF": "8727f40bc20c7d27affab592a07bf86ac5e282d9a8ea19f3408b13798ec57fa0"
+        },
+        {
+          "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+          "sha256LF": "0d330ad30dba15e6e46473d15fe7af17bad7f208a8b3ac778a95689b1eb3095b"
+        },
+        {
+          "path": "tests/wallet-transaction-delivery.test.cjs",
+          "sha256LF": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9"
+        }
+      ],
+      "commands": [
+        {
+          "name": "current-source-format-check",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "packages/wallet-ui/src/transactionDelivery.ts",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json",
+            "docs/protocol-freeze/transaction-delivery-candidate.md",
+            "tests/wallet-transaction-delivery.test.cjs"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-0-stdout.txt",
+            "bytes": 66,
+            "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-0-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "changed-scope-eslint",
+          "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "args": [
+            "node_modules/eslint/bin/eslint.js",
+            "packages/wallet-ui/src/transactionDelivery.ts",
+            "packages/wallet-ui/src/index.ts"
+          ],
+          "exitCode": 0,
+          "stdout": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-1-stdout.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-1-stderr.txt",
+            "bytes": 0,
+            "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    }
+  ],
+  "actualQualityCommands": 13,
+  "rawStreams": [
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-0-stdout.txt",
+      "bytes": 90,
+      "rawSha256": "73ccc114b90eb94d3dfba2276f106f23cc4b97aa1feac7191d5e80eb75d1a8b9"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-0-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-1-stdout.txt",
+      "bytes": 154,
+      "rawSha256": "550d9c4b3901aaf992cf6c6080c64c584fb134da8f189c1c2d3151009b3c8ee6"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first-1-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-0-stdout.txt",
+      "bytes": 52,
+      "rawSha256": "8bdff199d4004ad851355aa8436977993f83fbdf39d5ef4f7b3ec81ad4ff97af"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-0-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-1-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-1-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-2-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/types-revised-2-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-0-stdout.txt",
+      "bytes": 150,
+      "rawSha256": "1b2fdf3e73cfd0caf13dee9cacee373cf0bdff9df99b7dc03100d6230a0e954c"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-0-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-1-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-1-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-2-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-final-2-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-0-stdout.txt",
+      "bytes": 139,
+      "rawSha256": "2747263d860d8f1add8caf2bea7fb16e5537a861983e9a5f83bbabedaa9fb4d8"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-0-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-1-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-1-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-2-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded-2-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-0-stdout.txt",
+      "bytes": 66,
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-0-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-1-stdout.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/quality-1-stderr.txt",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first.stdout.raw",
+      "bytes": 10931,
+      "rawSha256": "f205aa1124d436961eae6e49173066f63607dcb0d0ab4b1d561b8c7d9bb736b0"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout.stdout.raw",
+      "bytes": 782,
+      "rawSha256": "1d77de138ea2e6a33944c85543a2f08c8e20de0496144a73b41a81d8b61a563e"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "totalActualCommands": 15,
+  "sourceSnapshots": [
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/source-first.ts",
+      "bytes": 16526,
+      "rawSha256": "fbdc52d3a38af0edccc2281dd0905f4a28e911ea92242104138933003dacec3b"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/source-before-backpressure.ts",
+      "bytes": 16975,
+      "rawSha256": "561d6709f18dbaa179da20c4edf6c4a9c6925c2f52fe6546ca2de8fd6bab345e"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/public-test-first-source.snapshot",
+      "bytes": 29023,
+      "rawSha256": "b463af4d750d783344dec8b1c2bffdaafc4860d43471ddd403c7e66d1422f7e9"
+    },
+    {
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/timeout-source.snapshot",
+      "bytes": 5577,
+      "rawSha256": "200849b789a75cd56b04880d85e98ca63ff6a9a26efe441be3bf992ac84a19aa"
+    }
+  ],
+  "artifactAssociation": {
+    "currentCompiledCoordinator": {
+      "path": ".build/shared/wallet-ui/src/transactionDelivery.js",
+      "bytes": 15630,
+      "rawSha256": "0159bb598b5bb1b3891b22c044be92dc2fdcb5cbb809347f343a96135fcce5ee"
+    },
+    "pinnedCompiledDependencies": [
+      {
+        "path": ".build/shared/wallet-ui/src/accountEnvelope.js",
+        "bytes": 10894,
+        "rawSha256": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57"
+      },
+      {
+        "path": ".build/shared/wallet-ui/src/accountIntent.js",
+        "bytes": 12365,
+        "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+      }
+    ],
+    "oldPublicFixture": {
+      "path": "tests/vectors/transactions/account-proof-v0.1.json",
+      "bytes": 87924,
+      "rawSha256": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+    },
+    "selectedFixtureID": "wide-transfer",
+    "selectedEnvelope": "5346545853454e31010001003d01000053465458505245310100010100030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a60676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b32397e5f4552091a69125d5dfcb7b8c2659029395bdfffffffffffffffff0807060504030201feffffffffffffff03000000000000009ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b62697077ffffffffffffffffbdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f96dce3eaf1f8ff060d141b222930373e454c535a61fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4a2e9a23c137e5826afc466aff395177195600f62b3b9af5e84eebf9ddee9de1141cdfa0f0823fe65d9adf2e9ac4f6029b20ca6a54cefec917bade411ebbb09f601",
+    "selectedTxID": "78fc372fc9d0a04f59e09f75d157dd3198d2d7c8c7a55731f933ada9b59235dd",
+    "networkTriple": {
+      "networkID": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+      "genesisHash": "41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a",
+      "chainIDLE": "222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+    },
+    "codecConsumedAsNewCompositionDependency": true,
+    "oldCodecOrCryptoSuitesReplayed": false
+  },
+  "consumerStaticReview": [
+    {
+      "topic": "Ordered journal/unknown/CAS behavior",
+      "conclusion": "66consumer assertions inspect persisted signed/intent state before send, ACK nonfinality, persisted-but-rejected CAS and poisoned controllers, ACK write failure, same-byte bounded retry, post-CAS network change, strict fixed failures and terminal re-verification. Scripted signature/identity/finality returns are explicit mocks and do not certify those ports."
+    },
+    {
+      "topic": "File evidence",
+      "conclusion": "One host temporary PUBLIC_TEST journal writes a file, fsyncs that file, renames and closes/reopens. It verifies exact envelope/txID plus lookup-first restoration. There is no directory fsync, process-exclusion lock, abrupt process kill, power loss or native storage adaptation; no promise of crash-durable atomicCAS can be derived from this helper."
+    },
+    {
+      "topic": "Concurrent/fenced behavior",
+      "conclusion": "Two controller calls reach a barrier at lookup on the same in-memory revision; one synchronous memoryCAS wins and only one sends. This establishes that authored same-process case, not cross-process persistentCAS, race-detector coverage or actual endpoint lease/fencing."
+    },
+    {
+      "topic": "Cancel/backpressure/copy",
+      "conclusion": "Three deferred cases cover stop during policy/CAS/started send without claiming chain revocation. A running lookup plus15 queued ordinary actions rejects an extra ordinary call while stop fits its reserve; invocation-time mutation does not change staged task/bytes. These are scheduler-level Node cases, not native background/lock lifecycle verification."
+    },
+    {
+      "topic": "Real timeout and lateACK",
+      "conclusion": "One independent actual15s case proves the send timeout branch, actual signal abort and no post-timeout journal ACK/final write after a late accepted response in that case. It intentionally preserves broadcast_unknown and continues to query the original transaction; no replacement or signature is created."
+    }
+  ],
+  "moduleLoadingLimitation": {
+    "defaultModule": ".build/shared/wallet-ui/src/transactionDelivery.js",
+    "conditionalEnvironmentVariable": "SUPERFAST_TRANSACTION_DELIVERY_MODULE",
+    "actualVariableValueCapturedInCommandReport": false,
+    "actualRequireResolvedPathCaptured": false,
+    "pinnedDefaultArtifactIsForcedRuntimeLoadProof": false,
+    "scope": "Both command reports pin the test/source/defaultcompiled files before/after, and TAP shows actual consumer results. The actual selected require path/ambient override was not separately captured; this review does not elevate default-path association to an enforced runtime-loader proof or a product defect."
+  },
+  "remainingAcceptance": [
+    "Production native atomic/durable signed journal with bounded writes/locks, process/crash/directory sync/backup/rollback/fault behavior",
+    "Authenticated IO with endpoint lease/epoch fencing",
+    "Real independent signature and complete HotStuff2/F7 finality/history/execution verification",
+    "Device signing/content approval/cancellation, node RPC and actual chain final receipt",
+    "Other RPC timeout stages, native OS/timer/background and all Android/iOS product/task integration",
+    "Full multi-step task execution, full protocol freeze and identified professional review"
+  ],
+  "reviewerActivity": {
+    "fileReadsHashesAndTAPParseOnly": true,
+    "candidateModuleImported": false,
+    "testsReexecuted": false,
+    "GoOrPythonOrOldSuite": false,
+    "deviceOrBuildExecuted": false,
+    "sourceTestOrGlobalFilesEdited": false
+  },
+  "productionJournalValidated": false,
+  "productionSignatureVerification": false,
+  "productionFinalityProof": false,
+  "productionEndpointFencing": false,
+  "actualNetwork": false,
+  "actualAndroid": false,
+  "actualFundsOperation": false,
+  "newSigningPermission": false,
+  "fundsAuthorized": false,
+  "productAgentCompleted": false,
+  "fullWalletComplete": false,
+  "fullChainComplete": false,
+  "completeProtocolFrozen": false,
+  "milestoneAcceptance": false
+}

@@ -1,0 +1,1494 @@
+{
+  "format": "superfast.wallet-account-projection.engineering-review.v1",
+  "atUtc": "2026-10-13T04:54:59.847Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "reviewKind": "independent_read_only_engineering_evidence_association",
+  "scope": "Bounded new wallet declaration-state projection consumer, isolated x86_64 Android diagnostic and actual Hermes packet; no complete chain or funds acceptance.",
+  "professionalApproval": false,
+  "fullProtocolFreeze": false,
+  "productionAcceptance": false,
+  "milestoneComplete": false,
+  "unresolvedFindings": [],
+  "checks": [
+    {
+      "id": "CURRENT_SOURCES",
+      "status": "passed",
+      "detail": "All 15 source bindings agree across revised consumer validation, build and native execution, and current bytes/LF hashes. Independent source review 17 bindings remain exact, including two read-only references."
+    },
+    {
+      "id": "RAW_COMMANDS",
+      "status": "passed",
+      "detail": "Actual producer commands and raw stdout/stderr match pinned hashes and sizes. Build has 6 exit-0 commands. Device packet has 15 commands: 14 exit 0, expected pm-path absence exit 1. No expected absence is represented as build/app failure."
+    },
+    {
+      "id": "APK_AND_INSTALLED_PACKAGE",
+      "status": "passed",
+      "detail": "Original and pulled installed APK are byte-for-byte equal. Independent ZIP extraction finds 478 entries, exact generated HBC 98 and 10 matching x86_64 ELF libraries, including Hermes. Actual aapt records isolated diagnostic AppId; apksigner records debug v2 signature and no INTERNET permission."
+    },
+    {
+      "id": "MAP_ASSOCIATION",
+      "status": "passed",
+      "detail": "Three generated map bytes match. Packager map contains exact current content of codec/math/calculator/runner/entry and the complete unchanged 75-plan/16-classification facts. Recomputed Metro map composition equals composed map. This is file-data association, not repeat functional execution."
+    },
+    {
+      "id": "ACTUAL_NATIVE_RESULT",
+      "status": "passed",
+      "detail": "Selected emulator-5554 superfast-m0-preview Android16/API36/x86_64 installed diagnostic cold-launches. Package/PID raw links PID6190; one complete PID-scoped RESULT line deep-equals native-result.json and native-run nativeReport. It reports Release Hermes bytecode98, 100/100, 10529 assertions, 75 plans (16 success/59 refusal), 16 classifications, zero errors and false signing/funds flags."
+    },
+    {
+      "id": "VISUAL_OBSERVATION",
+      "status": "passed",
+      "detail": "Reviewer viewed the saved diagnostic screenshot. Visible title, declaration-state boundary, passed result, 100/100, 75/16 facts, Hermes=true and full summary JSON agree with raw packet. Screenshot hash equals actual screencap raw stdout."
+    },
+    {
+      "id": "REVIEW_CORRECTION",
+      "status": "passed",
+      "detail": "Canonical-input-observation and source review withdraw initial incorrect end-anchor defect claim. Original pinned RN-Babel module passed 29/29 new boundary tests, exit0. Helper expectation exit1 caused an assertion failure, not a consumer vulnerability; explicit character-check rewrite is retained as refactor/boundary coverage."
+    }
+  ],
+  "apk": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+    "bytes": 17403549,
+    "rawSha256": "580fa40e28dab5e3031dd81ee3700c59e082c6e9c98fc10dd4f76c7388e6ca13"
+  },
+  "installedApk": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\installed-base.apk",
+    "bytes": 17403549,
+    "rawSha256": "580fa40e28dab5e3031dd81ee3700c59e082c6e9c98fc10dd4f76c7388e6ca13"
+  },
+  "hermesBytecode": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle",
+    "bytes": 1179896,
+    "rawSha256": "56a5e9aa8ded020edc1276ea16f35759e38a1283a43c96ad41ae961b29882d2c",
+    "bytecodeVersion": 98,
+    "exactApkEntryMatch": true,
+    "apkEntry": "assets/index.android.bundle"
+  },
+  "nativeLibraries": [
+    {
+      "path": "lib/x86_64/libappmodules.so",
+      "bytes": 47448,
+      "rawSha256": "227dedc1a3df4ac70f40e2fa7f4b1d3d1cb0a72e04dae1ed8b205ddc826c694a",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libc++_shared.so",
+      "bytes": 1252080,
+      "rawSha256": "0a2c7afa35b183fdd5a3cb20e2080ad54cbea06c2a4f0bc8f122cb7d1e9e0b9f",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libfbjni.so",
+      "bytes": 172952,
+      "rawSha256": "a51410366a0394e05bc04052cfb237c70dcf7d4d53a56e1d00a041436cb0b653",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libhermestooling.so",
+      "bytes": 135280,
+      "rawSha256": "4b1d47c2b257c531e7fef74f44854987e7ca3fc42b025ec59fd67fcda93faa39",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libhermesvm.so",
+      "bytes": 2575016,
+      "rawSha256": "a5f1e4b9ae8e4ac64c0f6e4c606e8facfe5e14a0c3cf15a5726dfb0e6b0f0f25",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libimagepipeline.so",
+      "bytes": 8464,
+      "rawSha256": "2e596f4955f65abaa93c891b49eb58b5416581806a04bde0097cc369ae4dbfb3",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libjsi.so",
+      "bytes": 402984,
+      "rawSha256": "86c2487ef7f138387369393fd9df659e7b93d567aa9a16b5eae03db5034f87ed",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libnative-filters.so",
+      "bytes": 30528,
+      "rawSha256": "1a5270f007dd4b2f0fc52ceac82e05143648ba9be59c2213a21cf61c84f1f5e5",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libnative-imagetranscoder.so",
+      "bytes": 720432,
+      "rawSha256": "f6b92ad7f1c30973f40704c46987504757c3d079c7f4ace6efc8b318dd9c22f3",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    },
+    {
+      "path": "lib/x86_64/libreactnative.so",
+      "bytes": 6323056,
+      "rawSha256": "6501121d97b8185ba66fb551a1c3b9f5ca6790ade17e8e67caa1d0cf61a59fdb",
+      "exactExtractedMatch": true,
+      "elfClass": 64,
+      "elfMachine": "x86_64"
+    }
+  ],
+  "generatedMapBindings": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\intermediates\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.packager.map",
+      "bytes": 5511111,
+      "rawSha256": "0a4b7d6422bf8fbd789e14fb320b82434d69602b748b50b2421c7524050e18b9"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\intermediates\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.compiler.map",
+      "bytes": 865360,
+      "rawSha256": "f68f2998de2243ec2a12a3f7846fee858696be1bcfa8a2e77243d2e31a0b67a1"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\generated\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.map",
+      "bytes": 4019456,
+      "rawSha256": "e210e32e7fe8298487a69ae22ac5671529b91349b9c9b3ae919a665a161583d4"
+    }
+  ],
+  "composedMapRecomputedExact": true,
+  "mapSourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "exactCurrentSourceContent": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountAmounts.ts",
+      "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountAmounts.ts",
+      "sha256LF": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb",
+      "exactCurrentSourceContent": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountProjection.ts",
+      "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountProjection.ts",
+      "sha256LF": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7",
+      "exactCurrentSourceContent": true
+    },
+    {
+      "path": "tests/native/wallet-account-projection/runner.ts",
+      "mapSource": "F:/workSpace2029/superfast/tests/native/wallet-account-projection/runner.ts",
+      "sha256LF": "661e546cf2e1c8d6a619bf4fe2ada47f1a9b3924bb26fc956a5ac20382237cc4",
+      "exactCurrentSourceContent": true
+    },
+    {
+      "path": "tests/native/wallet-account-projection/index.js",
+      "mapSource": "F:/workSpace2029/superfast/tests/native/wallet-account-projection/index.js",
+      "sha256LF": "239d0c0982c3a18397f55c9f8484ddd80bc71cce510f034d3de7b96320a69bcf",
+      "exactCurrentSourceContent": true
+    },
+    {
+      "path": "tests/vectors/transactions/account-plan-v0.1.json",
+      "mapSource": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account-plan-v0.1.json",
+      "sha256LF": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2",
+      "exactCurrentSourceContent": true
+    }
+  ],
+  "runtime": {
+    "serial": "emulator-5554",
+    "avd": "superfast-m0-preview",
+    "applicationId": "com.superfastwallet.projectiondiagnostic",
+    "installedPackagePath": "/data/app/~~dRZ0lhF-p0Bs_-bfP5htig==/com.superfastwallet.projectiondiagnostic-waCvUc_wbUDI_F7IsdmIBw==/base.apk",
+    "device": {
+      "abi": "x86_64",
+      "sdk": "36",
+      "release": "16"
+    },
+    "pid": "6190",
+    "nativeReport": {
+      "format": "superfast.f8.android-hermes-account-projection-result.v1",
+      "meaning": "pure candidate calculation on unverified given state; no signature or funds execution",
+      "result": "passed",
+      "engine": {
+        "hermesInternalPresent": true,
+        "runtimeProperties": {
+          "Bytecode Version": 98,
+          "Static Hermes": true,
+          "Builtins Frozen": false,
+          "VM Experiments": 0,
+          "Build": "Release",
+          "GC": "hades (concurrent)",
+          "OSS Release Version": "250829098.0.9",
+          "Debugger Enabled": false,
+          "CommonJS Modules": "None"
+        }
+      },
+      "counts": {
+        "cases": 100,
+        "passed": 100,
+        "failed": 0,
+        "assertions": 10529,
+        "planFacts": 75,
+        "classificationFacts": 16,
+        "successfulProjections": 16,
+        "refusedPlans": 59
+      },
+      "dataFlags": {
+        "trust": "unverified_given_state",
+        "applied": false,
+        "signatureVerified": false,
+        "fundsAuthorized": false
+      },
+      "cases": [],
+      "errors": [],
+      "successfulCaseNamesOmitted": true
+    },
+    "resultLog": {
+      "commandId": "logcat-0",
+      "pid": "6190",
+      "marker": "SUPERFAST_ACCOUNT_PROJECTION_NATIVE_RESULT:"
+    },
+    "screenshot": {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/diagnostic-screen.png",
+      "rawSha256": "486fe41a9f797cf7e5659fad7cdf6e3849662c15d1920bcd3815f2fc4c4fc821",
+      "bytes": 285161
+    }
+  },
+  "actualProducerCommands": [
+    {
+      "packet": "revised-validation",
+      "id": "format-write",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "packages/wallet-ui/src/accountProjection.ts",
+        "packages/wallet-ui/src/accountAmounts.ts",
+        "tests/wallet-account-projection.test.cjs",
+        "tests/native/wallet-account-projection/runner.ts",
+        "tests/native/wallet-account-projection/index.js",
+        "docs/protocol-freeze/wallet-account-projection-candidate.md",
+        "packages/wallet-ui/src/index.ts",
+        "tsconfig.shared.json"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stdout.raw",
+        "bytes": 470,
+        "rawSha256": "9b3d97f97a0268e9896dc3cca2379975d4d2b4b265c60e2658f031df059c88be"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "revised-validation",
+      "id": "format-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "packages/wallet-ui/src/accountProjection.ts",
+        "packages/wallet-ui/src/accountAmounts.ts",
+        "tests/wallet-account-projection.test.cjs",
+        "tests/native/wallet-account-projection/runner.ts",
+        "tests/native/wallet-account-projection/index.js",
+        "docs/protocol-freeze/wallet-account-projection-candidate.md",
+        "packages/wallet-ui/src/index.ts",
+        "tsconfig.shared.json"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "revised-validation",
+      "id": "types-shared",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.shared.json"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "revised-validation",
+      "id": "types-product",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "revised-validation",
+      "id": "types-native-runner",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--target",
+        "ES2022",
+        "--module",
+        "CommonJS",
+        "--moduleResolution",
+        "Node",
+        "--resolveJsonModule",
+        "--esModuleInterop",
+        "--strict",
+        "--noUncheckedIndexedAccess",
+        "--exactOptionalPropertyTypes",
+        "--skipLibCheck",
+        "tests/native/wallet-account-projection/runner.ts"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "revised-validation",
+      "id": "rn-babel-consumer",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/wallet-account-projection.test.cjs"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": null,
+      "finishedAt": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stdout.raw",
+        "bytes": 28843,
+        "rawSha256": "c97e242cf9aa2b13f74eef8489c48fdf4c18013b55a164afb36d66ad60c9b656"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "autolink",
+      "command": [
+        "D:\\SoftwareSpace\\nvmspace\\nvm\\v24.16.0\\node.exe",
+        "F:\\workSpace2029\\superfast\\node_modules\\@react-native-community\\cli\\build\\bin.js",
+        "config"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:45:11.980Z",
+      "finishedAt": "2026-10-13T04:45:13.213Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-autolink.stdout.raw",
+        "rawSha256": "7b69fc5ef9010d65dd45ca4cb5d38f1643a51b921b05bff188e391a1261edcd5",
+        "bytes": 17127
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-autolink.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "gradle",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "F:\\workSpace2029\\superfast\\.build\\wap-gradle.ps1",
+        "-Preparation",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\projection-preparation.json"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:45:13.214Z",
+      "finishedAt": "2026-10-13T04:46:34.039Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-gradle.stdout.raw",
+        "rawSha256": "91f80b834a907270efd6026f76cc321cac8fd1d8ad65e433b3deb85d5e9e7c20",
+        "bytes": 10206
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-gradle.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "apk-inspection",
+      "command": [
+        "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "-B",
+        ".build/nac-apk-inspect.py",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:46:34.056Z",
+      "finishedAt": "2026-10-13T04:46:34.936Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apk-inspection.stdout.raw",
+        "rawSha256": "9a139b0d0f06321cd599389428a3f439e9b517724b20ec855a224fe5867ad4f0",
+        "bytes": 18425
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apk-inspection.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "aapt-badging",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "badging",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:46:34.937Z",
+      "finishedAt": "2026-10-13T04:46:34.986Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-badging.stdout.raw",
+        "rawSha256": "7cb15092fe14ca21edef955cf9ed5d017e822b8cdfe89f12a57f2306eaf2b31c",
+        "bytes": 6392
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-badging.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "aapt-permissions",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "permissions",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:46:34.987Z",
+      "finishedAt": "2026-10-13T04:46:35.048Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-permissions.stdout.raw",
+        "rawSha256": "b701d91008d9d42fe9134f3192c78727bfac2f04aebd9f38fe63925036ab8cc3",
+        "bytes": 253
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-permissions.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-build",
+      "id": "apksigner",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        ".build/nac-apksigner.ps1",
+        "-Apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:46:35.050Z",
+      "finishedAt": "2026-10-13T04:46:36.399Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apksigner.stdout.raw",
+        "rawSha256": "8a333bbbc68d6087974497380c0bc256b60ddb220c217dbb3055a5069856141e",
+        "bytes": 1007
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apksigner.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "inventory",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "devices",
+        "-l"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.075Z",
+      "finishedAt": "2026-10-13T04:51:34.138Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-inventory.stdout.raw",
+        "rawSha256": "993cdc05f7f67f3a2046478581e0c4e13289756381c5c5b68bff7547afb483ef",
+        "bytes": 229
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-inventory.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "avd-name",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.139Z",
+      "finishedAt": "2026-10-13T04:51:34.198Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-avd-name.stdout.raw",
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4",
+        "bytes": 28
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-avd-name.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "boot",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.199Z",
+      "finishedAt": "2026-10-13T04:51:34.266Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-boot.stdout.raw",
+        "rawSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "bytes": 3
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-boot.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "abi",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.267Z",
+      "finishedAt": "2026-10-13T04:51:34.333Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-abi.stdout.raw",
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243",
+        "bytes": 8
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-abi.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "sdk",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.334Z",
+      "finishedAt": "2026-10-13T04:51:34.401Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-sdk.stdout.raw",
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5",
+        "bytes": 4
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-sdk.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "release",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.release"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.402Z",
+      "finishedAt": "2026-10-13T04:51:34.464Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-release.stdout.raw",
+        "rawSha256": "b7a33ec2d3fa6748259d5a72ed976b7308fa7355fd99818bc0dc12fece595277",
+        "bytes": 4
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-release.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "preexisting",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.projectiondiagnostic"
+      ],
+      "actualExitCode": 1,
+      "expectedAbsence": true,
+      "startedAt": "2026-10-13T04:51:34.465Z",
+      "finishedAt": "2026-10-13T04:51:34.535Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-preexisting.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-preexisting.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "install",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "install",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:34.536Z",
+      "finishedAt": "2026-10-13T04:51:35.754Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-install.stdout.raw",
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+        "bytes": 38
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-install.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "package-path",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.projectiondiagnostic"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:35.755Z",
+      "finishedAt": "2026-10-13T04:51:35.863Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-path.stdout.raw",
+        "rawSha256": "138d9e9030df36ede6e25ce23543660c2a8b991705f618890921c7dcc22d2c5a",
+        "bytes": 121
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-path.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "pull-installed",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "pull",
+        "/data/app/~~dRZ0lhF-p0Bs_-bfP5htig==/com.superfastwallet.projectiondiagnostic-waCvUc_wbUDI_F7IsdmIBw==/base.apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\wallet-account-projection-20261013\\installed-base.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:35.864Z",
+      "finishedAt": "2026-10-13T04:51:36.235Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pull-installed.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pull-installed.stderr.raw",
+        "rawSha256": "dcc2d3849ad3544bf9aa7676db194b352995f5d1949d0d9f3a759ed353094237",
+        "bytes": 177
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "package-details",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "package",
+        "com.superfastwallet.projectiondiagnostic"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:36.250Z",
+      "finishedAt": "2026-10-13T04:51:36.478Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-details.stdout.raw",
+        "rawSha256": "73a6c708a9662b6bb0d5c7f254a001143a49b1c406b67a05f6dedad933b98f8a",
+        "bytes": 6195
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-details.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "launch",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.projectiondiagnostic/com.superfastwallet.MainActivity"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:36.479Z",
+      "finishedAt": "2026-10-13T04:51:37.357Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-launch.stdout.raw",
+        "rawSha256": "9ffb8783761a7e8beabc6b15d9d24150077896c11691547d584418452bb49597",
+        "bytes": 257
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-launch.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "pid",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.projectiondiagnostic"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:37.358Z",
+      "finishedAt": "2026-10-13T04:51:37.485Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pid.stdout.raw",
+        "rawSha256": "87a90ac033149a0bf43ed7bc6565c7da3153cf96e55a13b76dd248358506a288",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pid.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "logcat-0",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=6190",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:37.486Z",
+      "finishedAt": "2026-10-13T04:51:37.661Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-logcat-0.stdout.raw",
+        "rawSha256": "7e7c85f417117fda9fd32b354b49ce3fc42d23d0297e0d2156ac494924f52494",
+        "bytes": 984
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-logcat-0.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "native-run",
+      "id": "screenshot",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "actualExitCode": 0,
+      "expectedAbsence": false,
+      "startedAt": "2026-10-13T04:51:37.664Z",
+      "finishedAt": "2026-10-13T04:51:38.098Z",
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-screenshot.stdout.raw",
+        "rawSha256": "486fe41a9f797cf7e5659fad7cdf6e3849662c15d1920bcd3815f2fc4c4fc821",
+        "bytes": 285161
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-screenshot.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "commandCounts": {
+    "revisedValidation": 6,
+    "nativeBuild": 6,
+    "nativeDevice": 15,
+    "nativeExit0": 14,
+    "nativeExpectedAbsenceExit1": 1,
+    "rawStreamsVerified": 56
+  },
+  "canonicalInputCorrection": {
+    "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/canonical-input-observation.json",
+    "originalCompiledModule": {
+      "source": "packages/wallet-ui/src/accountProjection.ts",
+      "path": "F:\\workSpace2029\\superfast\\.build\\wap-runtime-1791866403049\\accountProjection.js",
+      "bytes": 11872,
+      "rawSha256": "827bde8b8b63a0d636de780926ff6a0d4a2a7608b0d9202b9958b71075aae63d"
+    },
+    "originalModuleNewBoundaryCases": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "originalTestProcessActualExitCode": 0,
+    "helperActualExitCode": 1,
+    "conclusion": "Withdraw initial reviewer/root vulnerability claim. Explicit character checks are a refactor plus added boundary coverage; no preexisting acceptance of terminal line terminators was observed.",
+    "professionalApproval": false
+  },
+  "preservation": {
+    "sourceReview": "docs/progress/evidence/wallet-account-projection-2026-10-13/source-review.json",
+    "originalValidation": "docs/progress/evidence/wallet-account-projection-2026-10-13/final-validation.json",
+    "originalSourceObservations": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-source-observations.json",
+    "unavailableOriginalTestSourceBytes": [
+      "tests/wallet-account-projection.test.cjs",
+      "tests/native/wallet-account-projection/runner.ts"
+    ],
+    "sourceReviewRetainedUnmodified": true,
+    "originalModulePassingProbeRetained": true
+  },
+  "limitations": [
+    "The native case names are intentionally condensed: cases=[] and successfulCaseNamesOmitted=true. Actual aggregate counts/errors are retained; this is not a claim that successful names are in the raw log.",
+    "Execution is on one Android16 x86_64 emulator with public facts and debug-signed diagnostic APK; no iOS/physical-device/production release acceptance.",
+    "Declared account state, parameters and projections remain unverified candidate data. No signature, funds authority, trusted ledger history, durable chain commit, professional audit or full protocol freeze is established."
+  ],
+  "reviewerExecution": {
+    "functions": "not_run",
+    "suites": "not_run",
+    "Go": "not_run",
+    "Python": "not_run",
+    "nativeBuild": "not_run",
+    "ADB": "not_run",
+    "fileDataHashesAndMapsOnly": true,
+    "screenshotViewed": true,
+    "helperCorrection": "Initial reviewer file-data association asserted a single CR before LF in saved AVD output; raw contains doubled CR. Corrected read-only line parsing to trim each line. No source, device, test or evidence was changed; no product failure."
+  },
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/accountProjection.ts",
+      "bytes": 14498,
+      "rawSha256": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7",
+      "sha256LF": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountAmounts.ts",
+      "bytes": 5286,
+      "rawSha256": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb",
+      "sha256LF": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tests/wallet-account-projection.test.cjs",
+      "bytes": 19354,
+      "rawSha256": "48b8fdd973e05406770919ba8da66ceca083dc886dd3c8dd3247c1bcae282baa",
+      "sha256LF": "48b8fdd973e05406770919ba8da66ceca083dc886dd3c8dd3247c1bcae282baa",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tests/native/wallet-account-projection/runner.ts",
+      "bytes": 10807,
+      "rawSha256": "661e546cf2e1c8d6a619bf4fe2ada47f1a9b3924bb26fc956a5ac20382237cc4",
+      "sha256LF": "661e546cf2e1c8d6a619bf4fe2ada47f1a9b3924bb26fc956a5ac20382237cc4",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tests/native/wallet-account-projection/index.js",
+      "bytes": 2626,
+      "rawSha256": "239d0c0982c3a18397f55c9f8484ddd80bc71cce510f034d3de7b96320a69bcf",
+      "sha256LF": "239d0c0982c3a18397f55c9f8484ddd80bc71cce510f034d3de7b96320a69bcf",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-projection-candidate.md",
+      "bytes": 5187,
+      "rawSha256": "f7042c546ddaf18a83a9110d84ef3b67d3a18fb344d8381c995ae50ef2073804",
+      "sha256LF": "f7042c546ddaf18a83a9110d84ef3b67d3a18fb344d8381c995ae50ef2073804",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "bytes": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "bytes": 1465,
+      "rawSha256": "086326fffeb3c859a4768d376480e39fa0d6e16588ae22a4b434324ed48f0808",
+      "sha256LF": "086326fffeb3c859a4768d376480e39fa0d6e16588ae22a4b434324ed48f0808",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "bytes": 570,
+      "rawSha256": "02c06d80d82e723a34d8cbb49b1c33572d53c6f2df14de96b2b238fe18fc66c0",
+      "sha256LF": "02c06d80d82e723a34d8cbb49b1c33572d53c6f2df14de96b2b238fe18fc66c0",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 568,
+      "rawSha256": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "package.json",
+      "bytes": 4426,
+      "rawSha256": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 371918,
+      "rawSha256": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "superfast-wallet/babel.config.js",
+      "bytes": 72,
+      "rawSha256": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292",
+      "sha256LF": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tests/vectors/transactions/account-plan-v0.1.json",
+      "bytes": 221115,
+      "rawSha256": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2",
+      "sha256LF": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan.go",
+      "bytes": 10578,
+      "rawSha256": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "sha256LF": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "docs/protocol-freeze/account-plan-candidate.md",
+      "bytes": 6650,
+      "rawSha256": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0",
+      "sha256LF": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0",
+      "matchedSourceReview": true
+    },
+    {
+      "path": "tests/vectors/transactions/account_plan_reference.py",
+      "bytes": 26426,
+      "rawSha256": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "sha256LF": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "matchedSourceReview": true
+    }
+  ],
+  "sourceBindingDigestSha256": "0bb787644ea2fd9e8cbfbecdba100617708ce59b7bf4722819e837bc91a90861",
+  "packetBindings": [
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/revised-validation.json",
+      "bytes": 12074,
+      "rawSha256": "9d4b157def4e7a177d5019e5fde162f4635b3dedcfb4d4057e97e54bc390077f"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-build.json",
+      "bytes": 51408,
+      "rawSha256": "b811ad89a2ba9d78dcad15bba81219d7c5660481e4bd30da09739888922802d3"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-run.json",
+      "bytes": 21360,
+      "rawSha256": "1612712ffbc9028dd5a5f29552e108fde57c08913b3dfb0fac40bdfbb411f111"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-result.json",
+      "bytes": 995,
+      "rawSha256": "494a992728f1c43a34b7ccc51c494d347a455290d55b2031c2790cb9f2671833"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/source-review.json",
+      "bytes": 30947,
+      "rawSha256": "85aba258c438fc9b170e6aad3fcec839b98e3fd1c421d4ccc9d2198bbce5c7df"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/source-review.md",
+      "bytes": 5598,
+      "rawSha256": "bcec47d3a2676eabdc9a4472d72ad747eb29a092594c33aa9550b7a1ae2f4679"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/canonical-input-observation.json",
+      "bytes": 2518,
+      "rawSha256": "618dd4c06eae22222c969e47a3dcf6d9bdc3223fc75eb6d0175e4c97d5934a5d"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-source-observations.json",
+      "bytes": 5061,
+      "rawSha256": "ae32aaf4f7d5338a3e6707430180ce1899a72231dcde73616e7ff1bb7961ea8d"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/final-validation.json",
+      "bytes": 11978,
+      "rawSha256": "c7908698bc12bd965d2eee3672f95f7a53f1343ae271aeb4f5b316660ef7e66f"
+    }
+  ],
+  "rawStreams": [
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stdout.raw",
+      "bytes": 470,
+      "rawSha256": "9b3d97f97a0268e9896dc3cca2379975d4d2b4b265c60e2658f031df059c88be"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stdout.raw",
+      "bytes": 66,
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stdout.raw",
+      "bytes": 28843,
+      "rawSha256": "c97e242cf9aa2b13f74eef8489c48fdf4c18013b55a164afb36d66ad60c9b656"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-autolink.stdout.raw",
+      "rawSha256": "7b69fc5ef9010d65dd45ca4cb5d38f1643a51b921b05bff188e391a1261edcd5",
+      "bytes": 17127
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-autolink.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-gradle.stdout.raw",
+      "rawSha256": "91f80b834a907270efd6026f76cc321cac8fd1d8ad65e433b3deb85d5e9e7c20",
+      "bytes": 10206
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-gradle.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apk-inspection.stdout.raw",
+      "rawSha256": "9a139b0d0f06321cd599389428a3f439e9b517724b20ec855a224fe5867ad4f0",
+      "bytes": 18425
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apk-inspection.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-badging.stdout.raw",
+      "rawSha256": "7cb15092fe14ca21edef955cf9ed5d017e822b8cdfe89f12a57f2306eaf2b31c",
+      "bytes": 6392
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-badging.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-permissions.stdout.raw",
+      "rawSha256": "b701d91008d9d42fe9134f3192c78727bfac2f04aebd9f38fe63925036ab8cc3",
+      "bytes": 253
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-aapt-permissions.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apksigner.stdout.raw",
+      "rawSha256": "8a333bbbc68d6087974497380c0bc256b60ddb220c217dbb3055a5069856141e",
+      "bytes": 1007
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/build-apksigner.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-inventory.stdout.raw",
+      "rawSha256": "993cdc05f7f67f3a2046478581e0c4e13289756381c5c5b68bff7547afb483ef",
+      "bytes": 229
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-inventory.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-avd-name.stdout.raw",
+      "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4",
+      "bytes": 28
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-avd-name.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-boot.stdout.raw",
+      "rawSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-boot.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-abi.stdout.raw",
+      "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243",
+      "bytes": 8
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-abi.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-sdk.stdout.raw",
+      "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5",
+      "bytes": 4
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-sdk.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-release.stdout.raw",
+      "rawSha256": "b7a33ec2d3fa6748259d5a72ed976b7308fa7355fd99818bc0dc12fece595277",
+      "bytes": 4
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-release.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-preexisting.stdout.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-preexisting.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-install.stdout.raw",
+      "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "bytes": 38
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-install.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-path.stdout.raw",
+      "rawSha256": "138d9e9030df36ede6e25ce23543660c2a8b991705f618890921c7dcc22d2c5a",
+      "bytes": 121
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-path.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pull-installed.stdout.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pull-installed.stderr.raw",
+      "rawSha256": "dcc2d3849ad3544bf9aa7676db194b352995f5d1949d0d9f3a759ed353094237",
+      "bytes": 177
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-details.stdout.raw",
+      "rawSha256": "73a6c708a9662b6bb0d5c7f254a001143a49b1c406b67a05f6dedad933b98f8a",
+      "bytes": 6195
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-package-details.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-launch.stdout.raw",
+      "rawSha256": "9ffb8783761a7e8beabc6b15d9d24150077896c11691547d584418452bb49597",
+      "bytes": 257
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-launch.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pid.stdout.raw",
+      "rawSha256": "87a90ac033149a0bf43ed7bc6565c7da3153cf96e55a13b76dd248358506a288",
+      "bytes": 6
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-pid.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-logcat-0.stdout.raw",
+      "rawSha256": "7e7c85f417117fda9fd32b354b49ce3fc42d23d0297e0d2156ac494924f52494",
+      "bytes": 984
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-logcat-0.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-screenshot.stdout.raw",
+      "rawSha256": "486fe41a9f797cf7e5659fad7cdf6e3849662c15d1920bcd3815f2fc4c4fc821",
+      "bytes": 285161
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-screenshot.stderr.raw",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "bytes": 3723,
+      "rawSha256": "dda3ce9cd50bca683a4189a17d3fcf0b2067860c3334c52d89476fca830e9847"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

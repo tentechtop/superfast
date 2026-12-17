@@ -1,0 +1,332 @@
+=== RUN   TestSingleScopeBinding
+=== RUN   TestSingleScopeBinding/network
+=== RUN   TestSingleScopeBinding/chain-high-byte
+=== RUN   TestSingleScopeBinding/genesis
+=== RUN   TestSingleScopeBinding/height
+=== RUN   TestSingleScopeBinding/rules
+=== RUN   TestSingleScopeBinding/set
+=== RUN   TestSingleScopeBinding/parent
+=== RUN   TestSingleScopeBinding/key
+--- PASS: TestSingleScopeBinding (0.02s)
+    --- PASS: TestSingleScopeBinding/network (0.00s)
+    --- PASS: TestSingleScopeBinding/chain-high-byte (0.00s)
+    --- PASS: TestSingleScopeBinding/genesis (0.00s)
+    --- PASS: TestSingleScopeBinding/height (0.00s)
+    --- PASS: TestSingleScopeBinding/rules (0.00s)
+    --- PASS: TestSingleScopeBinding/set (0.00s)
+    --- PASS: TestSingleScopeBinding/parent (0.00s)
+    --- PASS: TestSingleScopeBinding/key (0.00s)
+=== RUN   TestIntentUniquenessAndIndependentPhases
+--- PASS: TestIntentUniquenessAndIndependentPhases (0.03s)
+=== RUN   TestExitBoundaryIsMonotoneBookkeeping
+--- PASS: TestExitBoundaryIsMonotoneBookkeeping (0.05s)
+=== RUN   TestHaltIsDurableTerminalAndNeverAutomatic
+--- PASS: TestHaltIsDurableTerminalAndNeverAutomatic (0.02s)
+=== RUN   TestInvalidLocalInputDoesNotAppendOrPoison
+--- PASS: TestInvalidLocalInputDoesNotAppendOrPoison (0.01s)
+=== RUN   TestReplayRejectsWholeSemanticImage
+=== RUN   TestReplayRejectsWholeSemanticImage/no-first-bind
+=== RUN   TestReplayRejectsWholeSemanticImage/wrong-first-bind
+=== RUN   TestReplayRejectsWholeSemanticImage/bind-twice
+=== RUN   TestReplayRejectsWholeSemanticImage/unknown-version
+=== RUN   TestReplayRejectsWholeSemanticImage/empty-payload
+=== RUN   TestReplayRejectsWholeSemanticImage/unknown-kind
+=== RUN   TestReplayRejectsWholeSemanticImage/unknown-halt
+=== RUN   TestReplayRejectsWholeSemanticImage/truncated-event
+=== RUN   TestReplayRejectsWholeSemanticImage/duplicate-prepare
+=== RUN   TestReplayRejectsWholeSemanticImage/conflict-prepare
+=== RUN   TestReplayRejectsWholeSemanticImage/duplicate-commit
+=== RUN   TestReplayRejectsWholeSemanticImage/conflict-commit
+=== RUN   TestReplayRejectsWholeSemanticImage/duplicate-exit
+=== RUN   TestReplayRejectsWholeSemanticImage/prepare-after-exit
+=== RUN   TestReplayRejectsWholeSemanticImage/commit-after-exit
+=== RUN   TestReplayRejectsWholeSemanticImage/foreign-context
+=== RUN   TestReplayRejectsWholeSemanticImage/intent-after-halt
+=== RUN   TestReplayRejectsWholeSemanticImage/duplicate-halt
+=== RUN   TestReplayRejectsWholeSemanticImage/bind-after-halt
+--- PASS: TestReplayRejectsWholeSemanticImage (0.37s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/no-first-bind (0.01s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/wrong-first-bind (0.01s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/bind-twice (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/unknown-version (0.01s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/empty-payload (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/unknown-kind (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/unknown-halt (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/truncated-event (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/duplicate-prepare (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/conflict-prepare (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/duplicate-commit (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/conflict-commit (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/duplicate-exit (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/prepare-after-exit (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/commit-after-exit (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/foreign-context (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/intent-after-halt (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/duplicate-halt (0.02s)
+    --- PASS: TestReplayRejectsWholeSemanticImage/bind-after-halt (0.02s)
+=== RUN   TestObservedPrefixChecksExistingBytesBeforeInitialization
+--- PASS: TestObservedPrefixChecksExistingBytesBeforeInitialization (0.02s)
+=== RUN   TestCopiesAndConcurrentHandleCopiesShareState
+--- PASS: TestCopiesAndConcurrentHandleCopiesShareState (0.08s)
+=== RUN   TestUnknownCompletionPoisonsBeforeApply
+=== RUN   TestUnknownCompletionPoisonsBeforeApply/intent
+=== RUN   TestUnknownCompletionPoisonsBeforeApply/halt
+--- PASS: TestUnknownCompletionPoisonsBeforeApply (0.03s)
+    --- PASS: TestUnknownCompletionPoisonsBeforeApply/intent (0.02s)
+    --- PASS: TestUnknownCompletionPoisonsBeforeApply/halt (0.02s)
+=== RUN   TestWrongReceiptAssociationPoisons
+--- PASS: TestWrongReceiptAssociationPoisons (0.01s)
+=== RUN   TestBudgetFailureStopsStoreAndZeroHandlesReject
+--- PASS: TestBudgetFailureStopsStoreAndZeroHandlesReject (0.01s)
+=== RUN   TestSafetyIndependentVectorsAndCodecCases
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-bind-distinct
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-bind-zero-syntax
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-intent-prepare
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-intent-commit
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-intent-exit
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-intent-maximum-view
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-halt-io
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-halt-rollback
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-halt-history-gap
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-halt-fence-loss
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/vector-halt-operator-stop
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-bind-distinct
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-bind-zero-syntax
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-prepare
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-commit
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-exit
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-maximum-view
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-io
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-rollback
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-history-gap
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-fence-loss
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-operator-stop
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-wrong-domain
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-wrong-version
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-unknown-kind
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-bind-truncated
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-bind-trailer
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-truncated-length
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-unknown-length
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-u32max-length
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-truncated-payload
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-trailer
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-inner-domain
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-inner-version
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-purpose
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-intent-purpose-size-mismatch
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-halt-zero-reason
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-halt-unknown-reason
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-halt-trailer
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-halt-truncated
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-record-over-max
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-zero-budget
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-loosened-budget
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-tight-bind-at-budget
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-tight-bind-below-budget
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-tight-halt-at-budget
+=== RUN   TestSafetyIndependentVectorsAndCodecCases/codec-tight-commit-below-budget
+=== NAME  TestSafetyIndependentVectorsAndCodecCases
+    interop_linux_test.go:270: consumed all 11 fixed vectors and all 36 independent codec cases
+--- PASS: TestSafetyIndependentVectorsAndCodecCases (0.01s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-bind-distinct (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-bind-zero-syntax (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-intent-prepare (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-intent-commit (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-intent-exit (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-intent-maximum-view (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-halt-io (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-halt-rollback (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-halt-history-gap (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-halt-fence-loss (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/vector-halt-operator-stop (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-bind-distinct (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-bind-zero-syntax (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-prepare (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-commit (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-exit (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-intent-maximum-view (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-io (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-rollback (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-history-gap (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-fence-loss (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-valid-halt-operator-stop (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-wrong-domain (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-wrong-version (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-unknown-kind (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-bind-truncated (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-bind-trailer (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-truncated-length (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-unknown-length (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-u32max-length (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-truncated-payload (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-trailer (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-inner-domain (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-inner-version (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-wrong-purpose (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-intent-purpose-size-mismatch (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-halt-zero-reason (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-halt-unknown-reason (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-halt-trailer (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-halt-truncated (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-record-over-max (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-zero-budget (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-loosened-budget (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-tight-bind-at-budget (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-tight-bind-below-budget (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-tight-halt-at-budget (0.00s)
+    --- PASS: TestSafetyIndependentVectorsAndCodecCases/codec-tight-commit-below-budget (0.00s)
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/bind-only
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/prepare-commit-exit-halt
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/commit-without-local-prepare
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+    interop_linux_test.go:348: syntax accepted; this test grants no Safe1/QC1/lock/signing permission
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/different-phases-same-view-different-block-syntax
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+    interop_linux_test.go:348: syntax accepted; this test grants no Safe1/QC1/lock/signing permission
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/prepare-equals-exit-floor
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/lower-exit-retains-floor
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/maximum-exit-floor
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/missing-bind
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-key-bind
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/second-bind
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/duplicate-prepare
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/conflicting-prepare
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/conflicting-commit-prepareID
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/duplicate-exit
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/prepare-below-exit-floor
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/commit-below-exit-floor
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-network
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-chain
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-genesis
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-height
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-rules
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-set
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-parent
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/intent-after-halt
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/halt-after-halt
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyIndependentTransitionsOnLinuxFiles/malformed-event
+    interop_linux_test.go:287: actual Linux journal filesystem type 0xef53
+=== NAME  TestSafetyIndependentTransitionsOnLinuxFiles
+    interop_linux_test.go:352: consumed all 26 independent transition cases without semantic repair
+--- PASS: TestSafetyIndependentTransitionsOnLinuxFiles (0.53s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/bind-only (0.01s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/prepare-commit-exit-halt (0.04s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/commit-without-local-prepare (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/different-phases-same-view-different-block-syntax (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/prepare-equals-exit-floor (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/lower-exit-retains-floor (0.03s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/maximum-exit-floor (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/missing-bind (0.01s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-key-bind (0.01s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/second-bind (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/duplicate-prepare (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/conflicting-prepare (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/conflicting-commit-prepareID (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/duplicate-exit (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/prepare-below-exit-floor (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/commit-below-exit-floor (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-network (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-chain (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-genesis (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-height (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-rules (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-set (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/wrong-context-parent (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/intent-after-halt (0.03s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/halt-after-halt (0.02s)
+    --- PASS: TestSafetyIndependentTransitionsOnLinuxFiles/malformed-event (0.02s)
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes
+    interop_linux_test.go:406: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes/older-observation-present
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes/latest-observation-present
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes/missing-observation
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes/wrong-observation-digest
+=== RUN   TestSafetyExactJournalBytesAndObservedPrefixes/sequence-zero-not-record
+=== NAME  TestSafetyExactJournalBytesAndObservedPrefixes
+    interop_linux_test.go:454: consumed all 5 independent observed-prefix cases; observations remain unauthenticated
+--- PASS: TestSafetyExactJournalBytesAndObservedPrefixes (0.08s)
+    --- PASS: TestSafetyExactJournalBytesAndObservedPrefixes/older-observation-present (0.00s)
+    --- PASS: TestSafetyExactJournalBytesAndObservedPrefixes/latest-observation-present (0.00s)
+    --- PASS: TestSafetyExactJournalBytesAndObservedPrefixes/missing-observation (0.00s)
+    --- PASS: TestSafetyExactJournalBytesAndObservedPrefixes/wrong-observation-digest (0.00s)
+    --- PASS: TestSafetyExactJournalBytesAndObservedPrefixes/sequence-zero-not-record (0.00s)
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/network
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/full-chain-high-bit
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/genesis
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/height
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/rules
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/set
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/parent
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyHeaderBindsEveryContextFieldAndKey/consensus-key
+    interop_linux_test.go:475: actual Linux journal filesystem type 0xef53
+--- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey (0.01s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/network (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/full-chain-high-bit (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/genesis (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/height (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/rules (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/set (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/parent (0.00s)
+    --- PASS: TestSafetyHeaderBindsEveryContextFieldAndKey/consensus-key (0.00s)
+=== RUN   TestSafetyObservedPrefixAndRollbackLimitations
+    interop_linux_test.go:496: actual Linux journal filesystem type 0xef53
+=== RUN   TestSafetyObservedPrefixAndRollbackLimitations/nil-observation
+    interop_linux_test.go:536: expected_limitation: nil/stale observation accepts complete rollback; no trusted freshness, retained Halt or signing permission is established
+=== RUN   TestSafetyObservedPrefixAndRollbackLimitations/stale-observation
+    interop_linux_test.go:536: expected_limitation: nil/stale observation accepts complete rollback; no trusted freshness, retained Halt or signing permission is established
+--- PASS: TestSafetyObservedPrefixAndRollbackLimitations (0.01s)
+    --- PASS: TestSafetyObservedPrefixAndRollbackLimitations/nil-observation (0.00s)
+    --- PASS: TestSafetyObservedPrefixAndRollbackLimitations/stale-observation (0.00s)
+=== RUN   TestSafetyJournalChildProcess
+    interop_linux_test.go:546: parent helper invocation: child executions = 0
+--- PASS: TestSafetyJournalChildProcess (0.00s)
+=== RUN   TestSafetyAcknowledgedPrefixesSurviveKill
+=== RUN   TestSafetyAcknowledgedPrefixesSurviveKill/bind
+    interop_linux_test.go:674: actual Linux journal filesystem type 0xef53
+    interop_linux_test.go:677: actual child mode=bind acknowledged sequence=1 then terminated by SIGKILL
+=== RUN   TestSafetyAcknowledgedPrefixesSurviveKill/intent
+    interop_linux_test.go:674: actual Linux journal filesystem type 0xef53
+    interop_linux_test.go:677: actual child mode=intent acknowledged sequence=2 then terminated by SIGKILL
+=== RUN   TestSafetyAcknowledgedPrefixesSurviveKill/halt
+    interop_linux_test.go:674: actual Linux journal filesystem type 0xef53
+    interop_linux_test.go:677: actual child mode=halt acknowledged sequence=5 then terminated by SIGKILL
+=== NAME  TestSafetyAcknowledgedPrefixesSurviveKill
+    interop_linux_test.go:707: actual child executions = 3; process-kill recovery only, no power-loss or cross-device fencing claim
+--- PASS: TestSafetyAcknowledgedPrefixesSurviveKill (0.13s)
+    --- PASS: TestSafetyAcknowledgedPrefixesSurviveKill/bind (0.04s)
+    --- PASS: TestSafetyAcknowledgedPrefixesSurviveKill/intent (0.03s)
+    --- PASS: TestSafetyAcknowledgedPrefixesSurviveKill/halt (0.06s)
+PASS

@@ -1,0 +1,46 @@
+{
+  "format": "superfast.f6.quote-report-reference-result.v1",
+  "version": "0.1.0",
+  "status": "passed",
+  "mode": "generate-and-replay",
+  "atUtc": "2026-10-12T08:28:15.665217+00:00",
+  "pythonVersion": "3.12.14",
+  "generator": "Independent Python stdlib, without importing or reading the Go quote implementation.",
+  "reportCount": 8,
+  "decodeCaseCount": 53,
+  "encodeCaseCount": 12,
+  "outcomeCounts": {
+    "decodeCases:TRUNCATED": 21,
+    "decodeCases:LENGTH": 9,
+    "decodeCases:DOMAIN": 4,
+    "decodeCases:VERSION": 3,
+    "decodeCases:PURPOSE": 3,
+    "decodeCases:TAG": 2,
+    "decodeCases:TRAILING": 1,
+    "decodeCases:LIMIT_INPUT": 3,
+    "decodeCases:LIMIT_CONFIG": 5,
+    "decodeCases:accepted": 2,
+    "encodeCases:accepted": 2,
+    "encodeCases:LIMIT_OUTPUT": 3,
+    "encodeCases:LIMIT_CONFIG": 5,
+    "encodeCases:OPTION_VALUE": 1,
+    "encodeCases:VERSION": 1
+  },
+  "bindings": [
+    {
+      "path": "tests/vectors/oracle/quote_report_reference.py",
+      "rawSha256": "ab07c6f8b5a1cbdf05613695b874fba9b945d03ae4ffa19884fa08c232f9eb10"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-report-v0.1.json",
+      "rawSha256": "84667a2089aa7864fbb1fd64e71c1447e12ff205052db53b0297be0b684ddc32"
+    }
+  ],
+  "notCovered": [
+    "Report signing or signature verification",
+    "Market/source/key eligibility or replay nonce acceptance",
+    "Authenticated stake snapshot, unique-position weight, coverage or median policy",
+    "Publish-time truth, freshness, report acceptance, risk-state updates or HotStuff-2 finality",
+    "Running-chain or wallet funds integration, Android/iOS/remote CI or professional approval"
+  ]
+}

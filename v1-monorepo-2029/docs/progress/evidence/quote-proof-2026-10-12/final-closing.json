@@ -1,0 +1,584 @@
+{
+  "startedAt": "2026-10-12T09:18:05.836Z",
+  "result": "passed",
+  "scope": "Current artifact/source/raw/ELF/Python/providers/distributions/stage/review and progress format/static/freeze/handoff only. No new or old functional test reruns, no milestone completion or tag.",
+  "commands": [
+    {
+      "id": "format-progress",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/quote-proof-2026-10-12.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/cross-review.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/cross-review.json",
+        "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-format-progress.stdout.txt",
+        "sha256": "020201df7cfc58473e853b59909e910eaeadbd1cc73be23ce6f35c35e065f271",
+        "bytes": 550
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-format-progress.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format-progress-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/quote-proof-2026-10-12.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/cross-review.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/cross-review.json",
+        "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-format-progress-check.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-format-progress-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-source-check.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-source-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-freeze-check.stdout.txt",
+        "sha256": "939382fc08d0d99d8cc5c52359b56b78929d4375acd309586bff1d806c499d43",
+        "bytes": 29849
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-freeze-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-freeze-ready.stdout.txt",
+        "sha256": "939382fc08d0d99d8cc5c52359b56b78929d4375acd309586bff1d806c499d43",
+        "bytes": 29849
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-freeze-ready.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-handoff-sync.stdout.txt",
+        "sha256": "d163e7c3a1d82250c8341a809a50f7e67b80e1d1e9e369ffeea3d96b91ca4ed0",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-handoff-check.stdout.txt",
+        "sha256": "58ab722712c0d2bb6c8411279757c13e0072fd85c13bceab313d33a4126d10f4",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12/closing-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "oldArtifactsPreserved": 169,
+  "newArtifacts": [
+    {
+      "path": "tests/protocol/quote-proof-candidate/proof.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "f3d8dd8e92cd30583b1ab96dc40e1d15276984dae7854bb053ad8672713e96f9"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/proof_test.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "aed740f5867b4e22df448dbc6b1aea49dcfae361616d234074bd1a68679f65fc"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/go.mod",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "93d02308748d2343bc5f4b8f902e419ea30a04017489d31565ed9fe0151d118c"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/go.sum",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/README.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "fd0e665928b75e6c05e4ed391f51835030e786a99b21ae1eccfaae147053a6b5"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-proof-v0.1.json",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "6bc2723638ce2e921138779c9d1a93935f0630a69cb2d7c0ad7cfac4ecd4fc89"
+    },
+    {
+      "path": "tests/vectors/oracle/quote_proof_reference.py",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "6d4b1f52c5982f301ae441a5c1e9484fd0e505f189f10b5ee56e9c432d0323db"
+    },
+    {
+      "path": "docs/protocol-freeze/quote-proof-candidate.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "20fea2d7571a3b53adbda44ecacab6a6bae7d70ac63d98d6c0bf4937da3774c1"
+    }
+  ],
+  "rawStreams": [
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-format-write.stdout.txt",
+      "sha256": "11d7786d8d72a7f9f0dd44b67e8f94b466b1140d6fe8a39a5836bad866a71847",
+      "bytes": 237
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-format-write.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-format-check.stdout.txt",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-format-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-python.stdout.txt",
+      "sha256": "40b718bd90d6b13fc13c0e8f20ea478fba9b487347a8de86a055c85eed1e8041",
+      "bytes": 271
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-python.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-version.stdout.txt",
+      "sha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+      "bytes": 34
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-go-env.stdout.txt",
+      "sha256": "e231d4c3875cc60fb890c9a722b5f53f7003cb9e795c7f4d9ca6df91df4e8fad",
+      "bytes": 249
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-go-env.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-gofmt.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-gofmt.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-modverify.stdout.txt",
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+      "bytes": 21
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-modverify.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-vet.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-vet.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-build.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-build.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-uname.stdout.txt",
+      "sha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+      "bytes": 139
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-uname.stderr.txt",
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-runtime.stdout.txt",
+      "sha256": "cb00d60d5b89e5952a6861e0f2fb971265914958c55944eb2f2d198f6eb3fca2",
+      "bytes": 10591
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-runtime.stderr.txt",
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    }
+  ],
+  "currentSourceBindings": [
+    {
+      "path": "tests/protocol/quote-proof-candidate/proof.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "f3d8dd8e92cd30583b1ab96dc40e1d15276984dae7854bb053ad8672713e96f9"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/proof_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "aed740f5867b4e22df448dbc6b1aea49dcfae361616d234074bd1a68679f65fc"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "93d02308748d2343bc5f4b8f902e419ea30a04017489d31565ed9fe0151d118c"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/quote-proof-candidate/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fd0e665928b75e6c05e4ed391f51835030e786a99b21ae1eccfaae147053a6b5"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-proof-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6bc2723638ce2e921138779c9d1a93935f0630a69cb2d7c0ad7cfac4ecd4fc89"
+    },
+    {
+      "path": "tests/vectors/oracle/quote_proof_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6d4b1f52c5982f301ae441a5c1e9484fd0e505f189f10b5ee56e9c432d0323db"
+    },
+    {
+      "path": "docs/protocol-freeze/quote-proof-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "20fea2d7571a3b53adbda44ecacab6a6bae7d70ac63d98d6c0bf4937da3774c1"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/edpoint.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quotewire/wire.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0d83c274e3dfd58453f4e6ca92990c49153045e0cf4cc35f998e564df1b5e52b"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9d5e23831e1298e755654435036cbb55fcd86e465cd59f85265412d75b35de54"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/points.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e7a1bdced0c6eb4d0fe767e0e8db4b159694d0b09f5b3aa847a8cb8ccbcd4005"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "97c0987e78fe39627423f5f16ea7dab332e95ac7173a97a1b3faa49ad2a245b1"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/oracle-requirements.txt",
+      "mode": "sha256-utf8-LF",
+      "sha256": "52bd86c65dcbda67f8e0cbfc67c279afdf764a684738043156c018cb17eb492a"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "mode": "sha256-utf8-LF",
+      "sha256": "627ec6e8a72bbe756bbfe390a0f8bce278e5fb14e2938820a8c210c8e68d9f5e"
+    }
+  ],
+  "tests": {
+    "topLevel": 5,
+    "passNames": 77
+  },
+  "binary": {
+    "path": ".build/qp-1791796127089/quoteproof.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 5470217,
+    "sha256": "40bb9a8fc943dd2ce614b1c4436291fb07856cbe22fd24230f8301a4a6cc19a9"
+  },
+  "python": [
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/generation-python.json",
+      "rawSha256": "62c5508104c70cc2d116eb862b3edb97d6994549d7726bff9f363c37814c584f",
+      "caseCount": 63,
+      "loadedProviderFiles": 130,
+      "distributions": 11
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/supplement-python.json",
+      "rawSha256": "53690bfbddc481516d71e7371ba0f910664fce7b21dcccb248ba1ee6360626a2",
+      "caseCount": 1,
+      "loadedProviderFiles": 130,
+      "distributions": 11
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-python.json",
+      "rawSha256": "d9c613371bba294a0a4e36c9a4c1fd50a619136d96b7ae57809324f033eca8a9",
+      "caseCount": 64,
+      "loadedProviderFiles": 130,
+      "distributions": 11
+    }
+  ],
+  "finalRuntime": {
+    "executableSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "providerFiles": 7
+  },
+  "stageHistory": {
+    "initialCases": 63,
+    "supplementNewCases": 1,
+    "finalCases": 64,
+    "initial63Retained": true,
+    "completedBeforeGo": true
+  },
+  "reviews": [
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/cross-review.json",
+      "rawSha256": "e0d52cc6dd9fb26f4a96b9c6fa8934883c4913adee4c672fa05f3f92ea155a1f",
+      "status": "passed",
+      "scope": "Static cross-author review of root external Go consumption tests and independent Python/fixed facts; excludes reviewer-authored proof.go; no Go/Python execution"
+    },
+    {
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.json",
+      "rawSha256": "e4362a45a9db90bc19cea0d2ded7c728bac2e4f1626c7ed0a006008d52e73633",
+      "status": "passed",
+      "scope": "Read-only review of dedicated QuoteKeyID and raw single-PoP-key signature-match adapter, fixed Python facts and existing native evidence association. No feature tests were re-executed."
+    }
+  ],
+  "freeze": {
+    "result": "passed",
+    "ready": false,
+    "artifacts": 177,
+    "pending": [
+      "F1-01: open",
+      "F1-02: open",
+      "F1-03: open",
+      "F1-04: open",
+      "F1-05: open",
+      "F1-06: open",
+      "F1-07: open",
+      "F1.modelCheck: not_run",
+      "F1.professionalReview: not_run",
+      "F1: draft",
+      "F2-01: open",
+      "F2.modelCheck: not_run",
+      "F2.professionalReview: not_run",
+      "F2: draft",
+      "F3-01: open",
+      "F3.modelCheck: not_run",
+      "F3.professionalReview: not_run",
+      "F3: draft",
+      "F4-01: open",
+      "F4.modelCheck: not_run",
+      "F4.professionalReview: not_run",
+      "F4: draft",
+      "F5-01: open",
+      "F5.modelCheck: not_run",
+      "F5.professionalReview: not_run",
+      "F5: draft",
+      "F6-01: open",
+      "F6.modelCheck: not_run",
+      "F6.professionalReview: not_run",
+      "F6: draft",
+      "F7-01: open",
+      "F7.modelCheck: not_run",
+      "F7.professionalReview: not_run",
+      "F7: draft",
+      "F8-01: open",
+      "F8.modelCheck: not_run",
+      "F8.professionalReview: not_run",
+      "F8: draft",
+      "checks.model: not_run",
+      "checks.crossPlatformVectors: not_run",
+      "checks.professionalReview: not_run"
+    ]
+  },
+  "sourceSnapshot": {
+    "path": "docs/progress/source-snapshot.json",
+    "rawSha256": "94bd944c78419d1accc4cfffc99629ec6b0dc579afc97d1644990286957dd639",
+    "entries": 376,
+    "sourceDigest": "4634c49be2eaa0e402966d89b1f5fa7893c10484e231ff72f49778e5d6ba4c31",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "helperObservationsAtClosingOnly": [
+    {
+      "path": ".build/qp-run.cjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "87bf6f6a6d71c25f96e0bfa7b6542d95354ef78c85d44f6e1e6ff5fbc2bc05f8"
+    },
+    {
+      "path": ".build/qp-python-replay.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6230beea34062f43277ff315ff7940341fcb8f72bb947fca84cb721604a6a117"
+    },
+    {
+      "path": ".build/qp-register.cjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "7d4e6b3fb20ac4c2f25e57d0640c8bc72c94b3b04a39ce6ddd644bc1bdd1e4fe"
+    },
+    {
+      "path": ".build/qp-close.cjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9cf5e849605870ad57dc06d67af73713d190efadfe870ff8a40847642902d544"
+    }
+  ],
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T09:18:08.925Z"
+}

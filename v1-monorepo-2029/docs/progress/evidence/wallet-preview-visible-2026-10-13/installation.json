@@ -1,0 +1,274 @@
+{
+  "startedAtUtc": "2026-10-13T05:27:38.066Z",
+  "result": "passed",
+  "scope": "User asked to see wallet application. Install and foreground the existing historical wallet preview on selected emulator only. No rebuild, current-source freshness assertion, real funds, signing or physical phone operation.",
+  "applicationId": "com.superfastwallet.preview",
+  "serial": "emulator-5554",
+  "commands": [
+    {
+      "id": "avd",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/avd.stdout.raw",
+        "bytes": 28,
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/avd.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "preexisting",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.preview"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/preexisting.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/preexisting.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "install",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "install",
+        "F:\\workSpace2029\\superfast\\.build\\releases\\superfast-wallet-0.0.1-preview-x86_64.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/install.stdout.raw",
+        "bytes": 38,
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/install.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "package-path",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.preview"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/package-path.stdout.raw",
+        "bytes": 108,
+        "rawSha256": "49f9d2828ace996399d41bcfce8c03fa3d19cc03eb8d9dafddb47e98ce400d76"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/package-path.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "pull",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "pull",
+        "/data/app/~~9PlRSf4Lt7Sdxkpl3g0f8Q==/com.superfastwallet.preview-w-7wMcZSUi89PqxY2D2X7g==/base.apk",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-preview-installed-20261013.apk"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/pull.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/pull.stderr.raw",
+        "bytes": 164,
+        "rawSha256": "f40f3c383d05b6f2cd3a8938ce229075a449422d40bbac2a8452e1a7b3495009"
+      }
+    },
+    {
+      "id": "launch",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.preview/com.superfastwallet.MainActivity"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/launch.stdout.raw",
+        "bytes": 233,
+        "rawSha256": "f42417392ccd523cb0273bd26c86a985a4c7184733637538827ec509fb1fd07a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/launch.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "pid",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.preview"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/pid.stdout.raw",
+        "bytes": 6,
+        "rawSha256": "bfac7544829de6b58640c8e33e3efb9d58c2deab7e345a3c3266546bfca7940e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/pid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "foreground",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/foreground.stdout.raw",
+        "bytes": 65290,
+        "rawSha256": "f59233d2210aa4914239a83113572a66664e78288d4de94198ffca77b97e41d6"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/foreground.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "screenshot",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/screenshot.stdout.raw",
+        "bytes": 158088,
+        "rawSha256": "fb28849e91ca62a489f27444baa80b162e904420f153896ed1665e2c7ddff372"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/screenshot.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "historicalReceipt": ".build/releases/superfast-wallet-0.0.1-preview-x86_64.apk.json",
+  "fundsImplemented": false,
+  "physicalPhoneOperated": false,
+  "apk": {
+    "path": ".build/releases/superfast-wallet-0.0.1-preview-x86_64.apk",
+    "bytes": 17731037,
+    "rawSha256": "72c1a40b83d1fdd81610b5084d084acdd630253c48844b42f5fa250f29121a5e"
+  },
+  "preexisting": "",
+  "installedPath": "/data/app/~~9PlRSf4Lt7Sdxkpl3g0f8Q==/com.superfastwallet.preview-w-7wMcZSUi89PqxY2D2X7g==/base.apk",
+  "installedApk": {
+    "path": ".build/wallet-preview-installed-20261013.apk",
+    "bytes": 17731037,
+    "rawSha256": "72c1a40b83d1fdd81610b5084d084acdd630253c48844b42f5fa250f29121a5e"
+  },
+  "launch": "Starting: Intent { cmp=com.superfastwallet.preview/com.superfastwallet.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.superfastwallet.preview/com.superfastwallet.MainActivity\r\nTotalTime: 1290\r\nWaitTime: 1301\r\nComplete\r\n",
+  "pid": "6616",
+  "topResumedLine": "    topResumedActivity=ActivityRecord{231450520 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t15}",
+  "screenshot": {
+    "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/wallet-home.png",
+    "bytes": 158088,
+    "rawSha256": "fb28849e91ca62a489f27444baa80b162e904420f153896ed1665e2c7ddff372"
+  },
+  "actualExitCode": 0,
+  "finishedAtUtc": "2026-10-13T05:27:44.931Z"
+}

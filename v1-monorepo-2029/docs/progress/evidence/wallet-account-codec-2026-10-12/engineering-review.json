@@ -1,0 +1,117 @@
+{
+  "format": "superfast.f8.wallet-account-codec-engineering-review.v1",
+  "status": "passed",
+  "reviewer": "/root/wallet_account_codec_reviewer",
+  "reviewedAtUTC": "2026-10-12T10:46:07.187Z",
+  "method": "Independent static code, contract and evidence inspection; no functional test reruns, old Go/Python execution or device interaction.",
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/wallet-account-codec.test.cjs",
+      "sha256LF": "d514cc1b9055443123077bc53ee2ff01baaa5745425f5e1a9e2eb344cd3f2459"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet_account_host_reference.py",
+      "sha256LF": "84e796ad6aef01758996274daef0f4bc2cbf254832d630c35f8cf6b8078e2491"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-codec-candidate.md",
+      "sha256LF": "7be3f0694e56cfe3f9a59c6e463b23f0f6ebc023cc0d2d672e025eb1543f8925"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "ea1f0e3c57b98a961f81ab8a7cec395ef11d0c2b36dc3b92cba3abfaf65b19e0"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "6de8a5819d246ef171eb6e0e73695d8780ddeb76e56877039458b0e4f7c43076"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "310ff30f3bd214d47f31e20f46628e45adfe4db5102de94a7492960fc0901265"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "sha256LF": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67"
+    }
+  ],
+  "unresolvedFindings": [],
+  "resolvedPreRunFindings": [
+    "Independent Python replay originally omitted strict contract metadata, fixed case/outcome scope, literal anchor content and nonempty unique IDs; revised before final replay with original generation source retained, all 160 facts unchanged.",
+    "Node legacy adapter initially omitted complete old metadata and field-shape checks; complete contract, field widths and family IDs now checked.",
+    "JSON cannot model BigInt/native backing and descriptors; actual Node probes now distinguish runtime-only values and do not assign Python proof to native JS hosts."
+  ],
+  "inspectedEvidence": {
+    "commandCount": 12,
+    "rawStreams": 24,
+    "stableSourceBindings": 15,
+    "nodeTopLevel": 7,
+    "nodePassed": 302,
+    "properPrefixesCheckedInsideOneTest": 1204,
+    "independentHostCases": 160,
+    "independentHostSuccesses": 29,
+    "independentHostRefusals": 131,
+    "literalIntegerAnchors": 3,
+    "pythonActualRuntimeFiles": 61,
+    "babelActualLoadedFiles": 494,
+    "nodeActualLoadedFiles": 18,
+    "oldStatementsAppliedToNewImplementation": 4,
+    "oldCasesAppliedToNewImplementation": 87,
+    "oldGoHistoricalELF": {
+      "path": ".build/aw-1791799591970/accountwire.test",
+      "format": "ELF64-LE-x86_64",
+      "bytes": 4890469,
+      "sha256": "a0eec32d087b441c01d80817aa68fef4159c3683875e0884102850db0ae9232f"
+    },
+    "oldGoReexecuted": false,
+    "hermesBytecode": {
+      "path": ".build/wac-1791801812674/accountIntent.hbc",
+      "bytes": 11938,
+      "sha256": "98b4928227a5c0b1bdfeb1c9ac21582d6c13639ab5ef9fa8bf0e620636aa56de",
+      "meaning": "Compiler output only; not Hermes runtime/device execution"
+    },
+    "hermesRuntimeExecuted": false
+  },
+  "conclusions": [
+    "Complete flat 16-field TS carrier and exact SFTXPRE1 layout match the unchanged Go carrier; decode and encode preserve canonical u64 strings and full LE256 bytes without unsafe scalar coercion.",
+    "Intrinsic slot checks, exact prototypes, fixed nonshared backing, bounded copies, strict own data fields and budget-before-enumeration behavior are implemented and exercised under the recorded Babel-emitted Node runtime.",
+    "Fresh raw/field outputs and exact decimal formatting preserve ownership and precision; no signing, transaction ID, funds permission, state simulation or submission is added.",
+    "Shared export/config and CI connection are source-level integration only; two apps do not yet expose native account funds operations."
+  ],
+  "limitations": [
+    "Hermes bytecode compilation and dump do not prove Hermes runtime, Android/iOS device or native UI behavior.",
+    "Complete F1-F8 freeze, named professional cryptographic/funds review, authenticated simulation, safe device keys, per-transaction UI consent, ledger execution and actual wallet funds closure remain uncompleted.",
+    "Remote CI was configured but not executed; canceled Windows product delivery remains canceled."
+  ]
+}

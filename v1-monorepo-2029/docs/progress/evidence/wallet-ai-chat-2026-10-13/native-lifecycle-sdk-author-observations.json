@@ -1,0 +1,64 @@
+{
+  "format": "superfast.wallet-ai-chat.native-lifecycle-sdk-author-observations.v1",
+  "supersedesOnlyCurrentSourceBinding": "native-code-author-observations.json remains the original source implementation observation; it is not overwritten.",
+  "changes": [
+    {
+      "file": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+      "reason": "Root requested actual native host lifecycle enforcement.",
+      "implementation": "Registers LifecycleEventListener. Actual ReactContext RESUMED plus private foreground gate; pause/destroy cancel active requests with AI_CANCELLED and reject new background network with AI_UNAVAILABLE. Resume only permits new requests and ignores queued notifications if the actual host is paused. Success settlement and pause acceptance serialize using requestLock; existing single-settlement AtomicBoolean retained. Module invalidation removes its listener and permanently shuts networking."
+    },
+    {
+      "file": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+      "reason": "Actual wallet-b compilation failure reported by root: unresolved public-SDK O_DIRECTORY at AiConfigVault.kt:65.",
+      "failureEvidence": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-b-build.json",
+      "implementation": "Uses public OsConstants.O_RDONLY, then Os.fstat + OsConstants.S_ISDIR to confirm the opened descriptor is a directory, then fsync and finally close. No hardcoded platform flag; fixed storage failure preserved."
+    }
+  ],
+  "ownerHashCommand": {
+    "command": "Get-FileHash -Algorithm SHA256 -LiteralPath native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt, native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt | Select-Object Path,Hash | ConvertTo-Json",
+    "cwd": "F:\\workSpace2029\\superfast",
+    "actualExitCode": 0,
+    "toolChunkId": "fce95e",
+    "sourceFacts": [
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\SuperfastAiAccessModule.kt",
+        "Hash": "53B02DACA58C7686D01843933CBC843BEAB1E1989BF755D365B45B64350931D1"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\AiConfigVault.kt",
+        "Hash": "32267502703E868EEB14BCDA366AEB5444A659A0D58CFA9E1910E4346B3072DE"
+      }
+    ],
+    "toolReturnedOutput": "[\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\SuperfastAiAccessModule.kt\",\r\n    \"Hash\": \"53B02DACA58C7686D01843933CBC843BEAB1E1989BF755D365B45B64350931D1\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\AiConfigVault.kt\",\r\n    \"Hash\": \"32267502703E868EEB14BCDA366AEB5444A659A0D58CFA9E1910E4346B3072DE\"\r\n  }\r\n]\r\n",
+    "rawStreamFilesSaved": false
+  },
+  "compileOrRuntimeByThisAuthor": "not_run; root owns affected Gradle and actual native validation",
+  "fixedServiceDiagnostics": [
+    {
+      "toolChunkId": "77c39a",
+      "executable": "F:\\workSpace2029\\CLIProxyAPI\\cli-proxy-api.exe",
+      "config": "F:\\workSpace2029\\CLIProxyAPI\\config.yaml",
+      "processId": 9860,
+      "actualProcessExitCode": 0,
+      "classification": "PORT_BIND_FAILURE",
+      "rawLogsPrinted": false,
+      "rawLogsSaved": false
+    },
+    {
+      "classification": "WINDOWS_PORT_RESERVED",
+      "port": 8317,
+      "ipv4ReservedRange": "8312-8411",
+      "ipv6ReservedRange": "8312-8411",
+      "scope": "Read-only netsh excluded-port inspection; no exclusion or system change."
+    },
+    {
+      "classification": "EXISTING_LOOPBACK_PROXY_AVAILABLE",
+      "address": "http://127.0.0.1:7897",
+      "listenerProcessId": 36432,
+      "listenerProcessName": "verge-mihomo",
+      "scope": "Read-only listener lookup and unauthenticated TCP connection; root owns CLI configuration and service restart."
+    }
+  ],
+  "secretsPolicy": "No API key, OAuth/token value, auth filename, complete config, raw provider body or raw startup log is printed or saved here. Subsequent proxy suggestion used listener and public proxy-client source only; no new authenticated provider request by this author.",
+  "freeze": "Both revised native files frozen after the root-requested SDK and lifecycle changes."
+}

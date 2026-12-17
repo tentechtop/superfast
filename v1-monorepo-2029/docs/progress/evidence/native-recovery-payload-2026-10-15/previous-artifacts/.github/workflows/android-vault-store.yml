@@ -1,0 +1,46 @@
+name: Android ciphertext store prerequisite
+on:
+  push:
+    paths:
+      - 'native/wallet-custody/store/**'
+      - 'native/wallet-task-journal/task_journal.*'
+      - 'tests/native/vault-envelope/vault.*'
+      - 'tests/native/vault-store/**'
+      - '.github/workflows/android-vault-store.yml'
+  pull_request:
+    paths:
+      - 'native/wallet-custody/store/**'
+      - 'native/wallet-task-journal/task_journal.*'
+      - 'tests/native/vault-envelope/vault.*'
+      - 'tests/native/vault-store/**'
+      - '.github/workflows/android-vault-store.yml'
+permissions:
+  contents: read
+jobs:
+  public-container-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Build both Android ABIs with the existing codec and atomic journal
+        shell: bash
+        run: |
+          set -euo pipefail
+          for abi in arm64-v8a x86_64; do
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" -S native/wallet-custody/store -B ".build/vault-store-ci/$abi" -G Ninja \
+              -DCMAKE_MAKE_PROGRAM="$ANDROID_HOME/cmake/3.22.1/bin/ninja" \
+              -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.1.12297006/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI="$abi" -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --build ".build/vault-store-ci/$abi" --target vault_store_test
+          done
+      - name: Run only the new public consumer on Android shell
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb push .build/vault-store-ci/x86_64/vault_store_test /data/local/tmp/superfast-vault-store-ci
+            adb shell chmod 700 /data/local/tmp/superfast-vault-store-ci
+            adb shell /data/local/tmp/superfast-vault-store-ci

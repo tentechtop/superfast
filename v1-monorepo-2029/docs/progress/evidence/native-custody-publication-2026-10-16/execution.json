@@ -1,0 +1,41 @@
+{
+  "commands": [
+    {
+      "name": "workspace",
+      "args": [
+        "mktemp",
+        "-d",
+        "/tmp/superfast-custody-publication-XXXXXX"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-test",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-publication-2026-10-16/x86_64/custody_publication_test",
+        "/tmp/superfast-custody-publication-bTn0Jj/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-custody-publication-bTn0Jj/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime",
+      "args": [
+        "/tmp/superfast-custody-publication-bTn0Jj/test",
+        "/tmp/superfast-custody-publication-bTn0Jj/data"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-custody-publication-bTn0Jj",
+  "scope": "new async publication composition only; static NDK Bionic on WSL Linux, public/ephemeral test material, not Android AppUID/auth or user backup"
+}

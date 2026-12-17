@@ -1,0 +1,43 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const { createHash } = require('node:crypto');
+const dir = 'docs/progress/evidence/wallet-emulator-2026-10-12';
+const receipt = JSON.parse(fs.readFileSync(dir + '/build-receipt.json', 'utf8'));
+const digest = (p) => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const sources = receipt.packageVerification.sourceFreshness.workspaceSources.map((s) => ({ ...s, actualSha256: createHash('sha256').update(fs.readFileSync(s.path, 'utf8').replaceAll('\r\n', '\n')).digest('hex') }));
+const sourcePass = sources.every((s) => s.sha256 === s.actualSha256);
+const localHash = digest('.build/releases/superfast-wallet-0.0.1-preview-x86_64.apk');
+const installedHash = digest('.build/emulator-installed-wallet.apk');
+const assertions = [
+  ['initial.xml', ['资产金额未知','尚未创建或导入钱包','尚未连接节点','AI 尚未配置'], []],
+  ['connected.xml', ['运行状态快照 · 链尚未初始化','软件 0.0.1-dev · windows / amd64','进程 116648','不具备交易服务'], []],
+  ['expired.xml', ['运行快照已过期 · 需重新查询','查询结果已超过有效期','13336296'], []],
+  ['refreshed.xml', ['运行状态快照 · 链尚未初始化','13379511'], []],
+  ['foreground.xml', ['运行快照已过期 · 需重新查询','离开前台或当前工作区后','13379511'], []],
+  ['cleared.xml', ['尚未连接节点','http://127.0.0.1:19100'], ['进程 116648','清除快照']],
+  ['cancel-active.xml', ['content-desc="取消"','正在查询节点运行状态'], []],
+  ['cancel-verified.xml', ['尚未连接节点'], ['进程 116648','正在查询节点运行状态']],
+  ['cancel-after-release.xml', ['尚未连接节点'], ['进程 116648','正在查询节点运行状态']],
+  ['invalid-endpoint.xml', ['not-a-url','请输入完整的节点地址'], ['进程 116648']],
+  ['unavailable.xml', ['http://127.0.0.1:19101','无法连接节点，请检查地址和运行状态'], ['进程 116648']],
+  ['font-130-bottom.xml', ['节点服务地址','连接 / 刷新','AI 尚未配置'], []],
+  ['final-connected.xml', ['http://127.0.0.1:19100','运行状态快照 · 链尚未初始化','进程 116648'], []],
+].map(([file, includes, excludes]) => { const xml = fs.readFileSync(dir + '/' + file, 'utf8'); return { file, includes, excludes, result: includes.every((x) => xml.includes(x)) && excludes.every((x) => !xml.includes(x)) ? 'passed' : 'failed' }; });
+const entries = JSON.parse(fs.readFileSync(dir + '/commands.json', 'utf8'));
+const events = JSON.parse(fs.readFileSync(dir + '/delay-server.json', 'utf8'));
+const request = events.events.filter((e) => e.type === 'request' && e.path === '/v1/runtime')[1];
+const closed = events.events.find((e) => e.type === 'response_closed' && e.at > request.at);
+const cancelDuration = Date.parse(closed.at) - Date.parse(request.at);
+const result = sourcePass && localHash === receipt.sha256 && installedHash === localHash && assertions.every((x) => x.result === 'passed') && entries.every((e) => e.exitCode === 0) && cancelDuration < 5000 ? 'passed' : 'failed';
+const report = { recordedAt: new Date().toISOString(), result, scope: 'Android36 x86_64 wallet preview M0.03 native read-only query subchecks only. No ledger, signing, funds, AI configuration, full mobile or release approval.',
+  emulator: { serial: 'emulator-5554', model: 'sdk_gphone64_x86_64', sdk: 36, abi: 'x86_64,arm64-v8a', size: '1344x2992', density: 480, restoredFontScale: '1.0', appPid: 4361 },
+  installation: { result: localHash === receipt.sha256 && installedHash === localHash ? 'passed' : 'failed', applicationId: receipt.applicationId, versionName: receipt.packageVerification.versionName, sha256: installedHash, bytes: fs.statSync('.build/emulator-installed-wallet.apk').size, signing: receipt.signing },
+  sourceFreshness: { result: sourcePass ? 'passed' : 'failed', sources }, assertions,
+  cancellation: { result: cancelDuration < 5000 ? 'passed' : 'failed', requestAt: request.at, responseClosedAt: closed.at, ms: cancelDuration, limitation: 'Second attempt observed active cancel button then closed request before 5s timeout; release attempted on destroyed response. First attempt had already timed out and is not manual-cancel evidence. No actual late successful delivery in this native test.' },
+  commands: { count: entries.length, result: entries.every((e) => e.exitCode === 0) ? 'passed' : 'failed', path: dir + '/commands.json' },
+  notRun: ['Actual account creation/import, keystore, transaction signing/transfer', 'AI endpoint/model/reasoning UI', 'Admin emulator test', 'TalkBack spoken behavior', 'Full docked soft keyboard', 'Other Android versions, iOS and mobile node host', 'Whole-system lifecycle and long-duration stress', 'Professional/security/release approval'],
+};
+fs.writeFileSync(dir + '/verification.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ result, sourceCount: sources.length, assertionCount: assertions.length, installedHash, cancelDurationMs: cancelDuration, failedAssertions: assertions.filter((a) => a.result !== 'passed') }, null, 2));
+process.exitCode = result === 'passed' ? 0 : 1;

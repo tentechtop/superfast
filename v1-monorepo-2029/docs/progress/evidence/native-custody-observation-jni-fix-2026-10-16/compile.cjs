@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const dir='docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16',abi=process.argv[2],build='.build/native-custody-observation-jni-fix-2026-10-16/'+abi,commands=[];
+if(!['arm64-v8a','x86_64'].includes(abi)||fs.existsSync(dir+'/'+abi+'-compile.json'))throw Error('ABI or already built');
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),old='.build/native-custody-observation-2026-10-16/'+abi;
+const original=JSON.parse(fs.readFileSync('docs/progress/evidence/native-custody-observation-2026-10-16/closure.json'));
+const archives=['libcustody_observation.a','host/libcustody_storage.a','host/recovery/libsuperfast_recovery_provider.a','host/recovery/libnr_primitives.a','host/recovery/secp-build/lib/libsecp256k1.a'].map(n=>{const p=old+'/'+n,entry=original.binaries.find(x=>x.path===p);if(entry&&sha(p)!==entry.sha256)throw Error('archive moved');return {path:p,sha256:sha(p),originalClosureMember:!!entry,scope:entry?'original007 closure binary':'original007 producer auxiliary secp archive; separately bound'};});
+fs.writeFileSync(dir+'/'+abi+'-inputs.json',JSON.stringify({source:{path:'native/wallet-custody/observation/observation_jni.c',sha256:sha('native/wallet-custody/observation/observation_jni.c')},archives},null,2)+'\n');
+function run(name,program,args){const r=spawnSync(program,args,{windowsHide:true,encoding:null});for(const k of ['stdout','stderr'])fs.writeFileSync(`${dir}/${abi}-${name}.${k}.raw`,r[k]??Buffer.alloc(0));commands.push({name,program,args,exitCode:r.status});fs.writeFileSync(dir+'/'+abi+'-compile.json',JSON.stringify({commands,scope:'ordinary JNI compilation/static inspection only; no runtime,tests,Java/binding/device/environment changes'},null,2)+'\n');if(r.error||r.status!==0)throw Error(name+' failed; raw saved');return r.stdout.toString('utf8');}
+const cmake='F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe';
+run('configure',cmake,['-S',dir,'-B',build,'-G','Ninja','-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe','-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake','-DANDROID_ABI='+abi,'-DANDROID_PLATFORM=android-24','-DSUPERFAST_ROOT='+process.cwd().split(path.sep).join('/'),'-DORIGINAL_ABI_DIR='+path.resolve(old).split(path.sep).join('/')]);
+run('jni',cmake,['--build',build,'--target','superfast_custody_observation','-j','2']);
+const llvm='F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin',output=build+'/libsuperfast_custody_observation.so';
+const symbols=run('symbols',llvm+'/llvm-nm.exe',['-g','--defined-only',output]);if(!symbols.includes('Java_com_superfast_walletcustody_CustodyObservation_nativeObserve')||/nh_test_|nr_test_|nrf_test_|__wrap_|public_seal|public_unseal|mbedtls_gcm/.test(symbols))throw Error('symbols');
+run('elf',llvm+'/llvm-readelf.exe',['-h','-l',output]);
+for(const x of archives)if(sha(x.path)!==x.sha256)throw Error('archive changed');
+fs.writeFileSync(dir+'/'+abi+'-output.json',JSON.stringify({path:output,sha256:sha(output),bytes:fs.statSync(output).size,archivesUnchanged:true,compiledTranslationUnits:1,runtime:'not_run'},null,2)+'\n');
+console.log(abi+' JNI compile and static ELF/symbol inspection passed; original archives retained; no execution');

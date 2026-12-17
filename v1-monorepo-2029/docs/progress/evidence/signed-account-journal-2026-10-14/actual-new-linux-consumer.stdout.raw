@@ -1,0 +1,82 @@
+=== RUN   TestSignedFileStateReceiptAndReplay
+=== RUN   TestSignedFileStateReceiptAndReplay/signed-transfer-repeat-next-nonce
+    composition_linux_test.go:301: Linux journal filesystem type 0xef53
+=== RUN   TestSignedFileStateReceiptAndReplay/close-reopen-permanent-nonce-generation
+    composition_linux_test.go:301: Linux journal filesystem type 0xef53
+--- PASS: TestSignedFileStateReceiptAndReplay (0.07s)
+    --- PASS: TestSignedFileStateReceiptAndReplay/signed-transfer-repeat-next-nonce (0.04s)
+    --- PASS: TestSignedFileStateReceiptAndReplay/close-reopen-permanent-nonce-generation (0.03s)
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals
+    composition_linux_test.go:375: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/same-complete-state
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/same-state-different-order
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/different-namespace
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/different-rules
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/different-retained-nonce
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/old-unsigned-payload-domain
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/unknown-payload-version
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/short-payload-header
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/envelope-length-mismatch
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/extra-payload-tail
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/skipped-revision
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/stored-candidate-id-mismatch
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/invalid-signature-in-self-consistent-outer-frame
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/duplicate-exact-envelope
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/same-nonce-different-valid-envelope
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/old-unsigned-journal-id-domain
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+=== RUN   TestSignedBootstrapDomainAndReplayRefusals/partial-final-frame-real-file
+    composition_linux_test.go:411: Linux journal filesystem type 0xef53
+--- PASS: TestSignedBootstrapDomainAndReplayRefusals (0.07s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/same-complete-state (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/same-state-different-order (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/different-namespace (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/different-rules (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/different-retained-nonce (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/old-unsigned-payload-domain (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/unknown-payload-version (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/short-payload-header (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/envelope-length-mismatch (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/extra-payload-tail (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/skipped-revision (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/stored-candidate-id-mismatch (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/invalid-signature-in-self-consistent-outer-frame (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/duplicate-exact-envelope (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/same-nonce-different-valid-envelope (0.01s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/old-unsigned-journal-id-domain (0.00s)
+    --- PASS: TestSignedBootstrapDomainAndReplayRefusals/partial-final-frame-real-file (0.00s)
+=== RUN   TestSignedRejectionsBeforeIOAndUsableBudgets
+    composition_linux_test.go:435: Linux journal filesystem type 0xef53
+=== RUN   TestSignedRejectionsBeforeIOAndUsableBudgets/payload
+    composition_linux_test.go:457: Linux journal filesystem type 0xef53
+=== RUN   TestSignedRejectionsBeforeIOAndUsableBudgets/records
+    composition_linux_test.go:457: Linux journal filesystem type 0xef53
+=== RUN   TestSignedRejectionsBeforeIOAndUsableBudgets/file
+    composition_linux_test.go:457: Linux journal filesystem type 0xef53
+--- PASS: TestSignedRejectionsBeforeIOAndUsableBudgets (0.04s)
+    --- PASS: TestSignedRejectionsBeforeIOAndUsableBudgets/payload (0.01s)
+    --- PASS: TestSignedRejectionsBeforeIOAndUsableBudgets/records (0.01s)
+    --- PASS: TestSignedRejectionsBeforeIOAndUsableBudgets/file (0.01s)
+=== RUN   TestSignedSameNonceCompetitionAndSharedClose
+    composition_linux_test.go:504: Linux journal filesystem type 0xef53
+--- PASS: TestSignedSameNonceCompetitionAndSharedClose (0.02s)
+=== RUN   TestSignedGuardFailurePoisonsCopiesWithoutASecondWrite
+    composition_linux_test.go:575: Linux journal filesystem type 0xef53
+--- PASS: TestSignedGuardFailurePoisonsCopiesWithoutASecondWrite (0.02s)
+=== RUN   TestSignedJournalChildProcess
+--- PASS: TestSignedJournalChildProcess (0.00s)
+=== RUN   TestSignedDurableACKThenRealSIGKILLAndReopen
+    composition_linux_test.go:658: Linux journal filesystem type 0xef53
+    composition_linux_test.go:730: real child pid 41: returned signed durable ACK -> SIGKILL -> exact signed file and permanent sequences restored; physical power loss not tested
+--- PASS: TestSignedDurableACKThenRealSIGKILLAndReopen (0.05s)
+PASS

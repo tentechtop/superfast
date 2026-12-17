@@ -1,0 +1,53 @@
+{
+  "format": "superfast.f6.quote-proof-cross-review.v1",
+  "version": "0.1.0",
+  "reviewer": "/root/quote_proof_owner",
+  "atUtc": "2026-10-12T09:06:25.393Z",
+  "status": "passed",
+  "scope": "Static cross-author review of root external Go consumption tests and independent Python/fixed facts; excludes reviewer-authored proof.go; no Go/Python execution",
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/quote-proof-candidate/proof_test.go",
+      "sha256LF": "aed740f5867b4e22df448dbc6b1aea49dcfae361616d234074bd1a68679f65fc"
+    },
+    {
+      "path": "tests/vectors/oracle/quote_proof_reference.py",
+      "sha256LF": "6d4b1f52c5982f301ae441a5c1e9484fd0e505f189f10b5ee56e9c432d0323db"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-proof-v0.1.json",
+      "sha256LF": "6bc2723638ce2e921138779c9d1a93935f0630a69cb2d7c0ad7cfac4ecd4fc89"
+    }
+  ],
+  "materialCounts": {
+    "keys": 2,
+    "keyIDCases": 8,
+    "cases": 64,
+    "successes": 6,
+    "rejections": 58,
+    "codeCounts": {
+      "success": 6,
+      "NETWORK": 6,
+      "SIGNATURE": 30,
+      "KEY_ID": 2,
+      "KEY_VERSION": 2,
+      "UNVERIFIED_KEY": 1,
+      "SIGNATURE_LENGTH": 3,
+      "REPORT": 8,
+      "LIMITS": 3,
+      "RESOURCE": 3
+    }
+  },
+  "unresolvedFindings": [],
+  "closedFindings": [
+    {
+      "id": "NETWORK_TEST_HELPER",
+      "resolution": "Root changed source-text keyed map to an explicit three-field list before first formal Go execution; inspected final list."
+    }
+  ],
+  "notCovered": [
+    "execution/results, provider/raw/ELF binding checked by final engineering review",
+    "author production proof.go review",
+    "race, Android/iOS, live chain, wallet funds, historical quote authority, protocol freeze, professional review"
+  ]
+}

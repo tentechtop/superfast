@@ -1,0 +1,145 @@
+{
+  "capturedUtc": "2026-10-11T16:56:33.9169359Z",
+  "status": "blocked-non-elevated-and-native-components-missing",
+  "lockedRnwVersion": "0.84.0",
+  "minimumVisualStudioVersion": "18.6.1",
+  "requiredToolset": "v145",
+  "configuredStableChannel": "https://aka.ms/vs/18/stable/channel",
+  "configuredChannelId": "VisualStudio.18.Release",
+  "stableRelease": {
+    "id": "VisualStudio.18.Release/18.10.3+12224.181",
+    "buildBranch": "stable",
+    "buildVersion": "18.10.12224.181",
+    "commitId": "127d1156d0a5351e47baf570d5530767cc686732",
+    "communityOrLowerFlightId": "5b8965cd201241d",
+    "featureReleaseMonth": "09",
+    "featureReleaseYear": "2026",
+    "includeBuildVersionInDisplayVersion": "False",
+    "localBuild": "build-lab",
+    "manifestName": "VisualStudio.18.Release",
+    "manifestType": "channel",
+    "productDisplayVersion": "18.10.3",
+    "productLine": "Dev18",
+    "productLineVersion": "18",
+    "productMilestone": "RTW",
+    "productMilestoneIsPreRelease": "False",
+    "productName": "Visual Studio",
+    "productPatchVersion": "3",
+    "productPreReleaseMilestoneSuffix": "1.0",
+    "productRelease": "RTW",
+    "productSemanticVersion": "18.10.3+12224.181",
+    "professionalOrGreaterFlightId": "e78e8fe6d3fe457",
+    "qBuildSessionId": "680d3b08-a532-332f-d62a-5eef3b43c391"
+  },
+  "stableMeetsMinimum": true,
+  "instanceId": "6156f3df",
+  "installationPath": "E:\\softspace\\vsst",
+  "productId": "Microsoft.VisualStudio.Product.BuildTools",
+  "setupBootstrapperReceipt": "setup-bootstrapper-verification.json",
+  "catalogIntegrity": {
+    "status": "failed",
+    "sourcePayload": {
+      "fileName": "VisualStudio.vsman",
+      "sha256": "5a0474ac0d50b9805144617bc0e9fd93c18a7a80a1a82ec690e9bf6b8a25ccc8",
+      "size": 31207558,
+      "url": "https://download.visualstudio.microsoft.com/download/pr/e5f740e0-92f9-49d7-ab3b-5d17b84108fd/5a0474ac0d50b9805144617bc0e9fd93c18a7a80a1a82ec690e9bf6b8a25ccc8/VisualStudio.vsman"
+    },
+    "attempts": [
+      {
+        "file": "vs18-stable-catalog.json",
+        "byteLength": 18375498,
+        "sha256": "7c3ba7bdc81a44b65b98dbc1c7cebc3d49249624a642f08ee7e8ae6fb7534867"
+      },
+      {
+        "file": "vs18-stable-catalog-retry.json",
+        "byteLength": 18375498,
+        "sha256": "7c3ba7bdc81a44b65b98dbc1c7cebc3d49249624a642f08ee7e8ae6fb7534867"
+      }
+    ],
+    "responseContentEncodingPresent": false,
+    "responseContentLength": 18375498,
+    "detachedSignaturePresent": true,
+    "detachedSignatureValidated": false,
+    "catalogUsedForInstallation": false,
+    "cause": "Unresolved; HTTP body length and SHA256 disagree with channel payload. No decompression claim, digest override, or acceptance."
+  },
+  "recommendedBuildToolsIds": [
+    "Microsoft.VisualStudio.Workload.VCTools",
+    "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+    "Microsoft.VisualStudio.Component.Windows11SDK.22621",
+    "Microsoft.VisualStudio.Workload.UniversalBuildTools",
+    "Microsoft.VisualStudio.ComponentGroup.UWP.VC.BuildTools"
+  ],
+  "packagingPrerequisiteComponentForBuildTools": "Microsoft.VisualStudio.ComponentGroup.UWP.BuildTools",
+  "packagingPrerequisiteComponentForIde": "Microsoft.VisualStudio.ComponentGroup.UWP.Support",
+  "observedCatalogDependencyPaths": [
+    "VC.Tools.x86.x64 -> VC.MSBuild.v180.x64.v145",
+    "VC.Tools.x86.x64 -> VisualCpp.Tools.HostX64.TargetX64 (14.51.36260)",
+    "UniversalBuildTools -> ComponentGroup.UWP.BuildTools -> PackageGroup.UWP.Common.Build -> DesktopBridge.Build",
+    "PackageGroup.UWP.Common.Build -> VisualCpp.CRT.Appx.Desktop.140.Msi"
+  ],
+  "catalogDependencyPathTrust": "Diagnostic only, because catalog payload integrity failed; BuildTools component IDs independently corroborated by Microsoft Learn.",
+  "installationPlan": [
+    {
+      "operation": "update",
+      "executable": "F:\\workSpace2029\\superfast\\.build\\native-downloads\\vs_Setup-18.10.3.exe",
+      "arguments": [
+        "update",
+        "--installPath",
+        "E:\\softspace\\vsst",
+        "--productId",
+        "Microsoft.VisualStudio.Product.BuildTools",
+        "--channelId",
+        "VisualStudio.18.Release",
+        "--quiet",
+        "--wait",
+        "--norestart"
+      ]
+    },
+    {
+      "operation": "modify",
+      "executable": "F:\\workSpace2029\\superfast\\.build\\native-downloads\\vs_Setup-18.10.3.exe",
+      "arguments": [
+        "modify",
+        "--installPath",
+        "E:\\softspace\\vsst",
+        "--productId",
+        "Microsoft.VisualStudio.Product.BuildTools",
+        "--channelId",
+        "VisualStudio.18.Release",
+        "--add",
+        "Microsoft.VisualStudio.Workload.VCTools",
+        "--add",
+        "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+        "--add",
+        "Microsoft.VisualStudio.Component.Windows11SDK.22621",
+        "--add",
+        "Microsoft.VisualStudio.Workload.UniversalBuildTools",
+        "--add",
+        "Microsoft.VisualStudio.ComponentGroup.UWP.VC.BuildTools",
+        "--quiet",
+        "--wait",
+        "--norestart"
+      ]
+    }
+  ],
+  "commandExecutionRequirements": [
+    "Elevated administrator token before starting bootstrapper; no automatic RunAs/UAC or registry policy changes",
+    "Target only the already registered BuildTools instance 6156f3df at E:\\softspace\\vsst; preserve VS2022",
+    "--wait only supported by bootstrapper, not installed setup.exe; wait for caller process too",
+    "--norestart defers necessary restart; exit3010 requires reboot before usable, exit1641 indicates reboot was initiated",
+    "Update first; independently query stable complete >=18.6.1; modify then rerun component and actual-file checks",
+    "Do not pass local anomalous catalog as --installCatalogUri or suppress official Installer validation"
+  ],
+  "officialSources": [
+    "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-history",
+    "https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-build-tools?view=visualstudio",
+    "https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio?view=visualstudio",
+    "https://learn.microsoft.com/en-us/visualstudio/install/command-line-parameter-examples?view=visualstudio",
+    "https://learn.microsoft.com/en-us/visualstudio/install/configure-policies-for-enterprise-deployments?view=visualstudio",
+    "https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c-runtime-packages-desktop-bridge"
+  ],
+  "installationAttempted": false,
+  "systemChanged": false,
+  "buildAttempted": false
+}

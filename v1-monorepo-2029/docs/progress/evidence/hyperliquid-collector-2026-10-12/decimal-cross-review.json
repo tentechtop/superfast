@@ -1,0 +1,90 @@
+{
+  "format": "superfast.f6.price-quantum-cross-review.v1",
+  "version": "0.1.0",
+  "batch": "F6-HYPERLIQUID-COLLECTOR-20261012",
+  "workPackage": "M0.04",
+  "atUtc": "2026-10-12T07:38:30Z",
+  "reviewer": "/root/hl_collector_owner",
+  "status": "passed_bounded_static",
+  "reviewType": "Independent peer engineering review of files written by other agents; no collector self-review and no named professional assurance.",
+  "testsRunByReviewer": false,
+  "findings": [],
+  "closedFindings": [],
+  "scope": [
+    "Exact positive decimal conversion and unsigned 256-bit tool carrier",
+    "ASCII syntax, significant precision, trailing-zero treatment and bounded inputs",
+    "Deterministic rejection ordering and zero result on every error",
+    "Independent Python arithmetic derivation and complete 22-case fixed corpus",
+    "Go test-to-requirement mapping without claiming test execution",
+    "No source, freshness, protocol-unit, report, price-use or signing authority"
+  ],
+  "checks": [
+    {
+      "id": "exact-integer-conversion",
+      "status": "passed_static",
+      "evidence": "Go concatenates validated integer/fraction digits and scales with integer powers; Python separately adds scaled integer and fraction. Neither uses binary floating point or rounding."
+    },
+    {
+      "id": "syntax-and-precision",
+      "status": "passed_static",
+      "evidence": "ASCII decimal grammar, forbidden signs/exponents/leading integer zeros/whitespace and trailing-zero trimming match the written contract. Significant overprecision is rejected before zero classification."
+    },
+    {
+      "id": "bounds-and-rejections",
+      "status": "passed_static",
+      "evidence": "256 UTF-8 bytes and 18 decimal places are tool budgets; limits, syntax, precision, zero and overflow ordering matches both implementations. Every Go error returns a zero carrier; 2^256-1 and one-over cases are explicit."
+    },
+    {
+      "id": "independent-corpus",
+      "status": "passed_static",
+      "evidence": "Python imports no Go implementation or network provider. It derives all 22 synthetic facts from the written conversion contract and replay compares the whole fixture. Go consumes every case with unique IDs and error-class expectations."
+    },
+    {
+      "id": "scope-not-promoted",
+      "status": "passed_static",
+      "evidence": "Source authenticity, freshness, frozen price unit, report acceptance, chain finality, risk use and wallet signing remain separate unfinished boundaries. Native Android/iOS and professional assurance are not claimed."
+    }
+  ],
+  "bindings": [
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal.go",
+      "sha256": "d15c33c2a764b9894da3616bd3694c21d2e2b5b4bfc2d2aca2ed43669a89e2a9",
+      "hashBasis": "UTF-8 with CRLF normalized to LF",
+      "bytesLf": 2788
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal_test.go",
+      "sha256": "66260f5a570f94425570335af598cc1de4abb89c3ba79f91877af2178d877181",
+      "hashBasis": "UTF-8 with CRLF normalized to LF",
+      "bytesLf": 7406
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/README.md",
+      "sha256": "59045011fda67246fcaf5318afa1b13ccd4fc16f0571409ddca1539a77599297",
+      "hashBasis": "UTF-8 with CRLF normalized to LF",
+      "bytesLf": 3076
+    },
+    {
+      "path": "tests/vectors/oracle/price_quantum_reference.py",
+      "sha256": "3f4a68a6ee2fc9fd1512d2d0259d85ce6ea55f48103e504499f271625e2d9ff0",
+      "hashBasis": "UTF-8 with CRLF normalized to LF",
+      "bytesLf": 6190
+    },
+    {
+      "path": "tests/vectors/oracle/price-quantum-v0.1.json",
+      "sha256": "a74eebbbf82a56e730bfed11ce802181dca59045f5416e9378a078fec94b3c99",
+      "hashBasis": "UTF-8 with CRLF normalized to LF",
+      "bytesLf": 4919
+    }
+  ],
+  "unperformed": [
+    "Go or Python execution by this reviewer",
+    "Linux ELF or HTTP execution by this reviewer",
+    "Live provider or provider uptime validation",
+    "Android and iOS native integration",
+    "Authenticated chain market units or source freshness",
+    "Validator signing, report qualification or accepted stake snapshot",
+    "Complete F1-F8 protocol freeze and chain finality",
+    "Named professional cryptographic, security or financial-risk review"
+  ]
+}

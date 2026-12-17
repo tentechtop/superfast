@@ -1,0 +1,569 @@
+Compiled from "WalletSpeechModule.kt"
+public final class com.superfast.aiaccess.WalletSpeechModule extends com.facebook.react.bridge.ReactContextBaseJavaModule implements com.facebook.react.bridge.LifecycleEventListener {
+  private final com.facebook.react.bridge.ReactApplicationContext context;
+
+  private final android.os.Handler main;
+
+  private volatile boolean closed;
+
+  private com.superfast.aiaccess.WalletSpeechModule$Session current;
+
+  public com.superfast.aiaccess.WalletSpeechModule(com.facebook.react.bridge.ReactApplicationContext);
+    Code:
+       0: aload_1
+       1: ldc           #11                 // String context
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: invokespecial #19                 // Method com/facebook/react/bridge/ReactContextBaseJavaModule."<init>":(Lcom/facebook/react/bridge/ReactApplicationContext;)V
+      11: aload_0
+      12: aload_1
+      13: putfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      16: aload_0
+      17: new           #24                 // class android/os/Handler
+      20: dup
+      21: invokestatic  #30                 // Method android/os/Looper.getMainLooper:()Landroid/os/Looper;
+      24: invokespecial #33                 // Method android/os/Handler."<init>":(Landroid/os/Looper;)V
+      27: putfield      #37                 // Field main:Landroid/os/Handler;
+      30: aload_0
+      31: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      34: aload_0
+      35: checkcast     #6                  // class com/facebook/react/bridge/LifecycleEventListener
+      38: invokevirtual #43                 // Method com/facebook/react/bridge/ReactApplicationContext.addLifecycleEventListener:(Lcom/facebook/react/bridge/LifecycleEventListener;)V
+      41: return
+
+  public java.lang.String getName();
+    Code:
+       0: ldc           #49                 // String SuperfastWalletSpeech
+       2: areturn
+
+  public final void available(com.facebook.react.bridge.Promise);
+    Code:
+       0: aload_1
+       1: ldc           #54                 // String promise
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #37                 // Field main:Landroid/os/Handler;
+      10: aload_1
+      11: aload_0
+      12: invokedynamic #72,  0             // InvokeDynamic #0:run:(Lcom/facebook/react/bridge/Promise;Lcom/superfast/aiaccess/WalletSpeechModule;)Ljava/lang/Runnable;
+      17: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      20: pop
+      21: return
+
+  public final void start(double, com.facebook.react.bridge.Promise);
+    Code:
+       0: aload_3
+       1: ldc           #54                 // String promise
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #37                 // Field main:Landroid/os/Handler;
+      10: aload_0
+      11: dload_1
+      12: aload_3
+      13: invokedynamic #87,  0             // InvokeDynamic #1:run:(Lcom/superfast/aiaccess/WalletSpeechModule;DLcom/facebook/react/bridge/Promise;)Ljava/lang/Runnable;
+      18: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      21: pop
+      22: return
+
+  public final void stop(double);
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field main:Landroid/os/Handler;
+       4: aload_0
+       5: dload_1
+       6: invokedynamic #99,  0             // InvokeDynamic #2:run:(Lcom/superfast/aiaccess/WalletSpeechModule;D)Ljava/lang/Runnable;
+      11: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      14: pop
+      15: return
+
+  private final void stopSession(com.superfast.aiaccess.WalletSpeechModule$Session);
+    Code:
+       0: nop
+       1: aload_1
+       2: invokevirtual #109                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getRecognizer:()Landroid/speech/SpeechRecognizer;
+       5: dup
+       6: ifnull        15
+       9: invokevirtual #114                // Method android/speech/SpeechRecognizer.stopListening:()V
+      12: goto          16
+      15: pop
+      16: aload_0
+      17: getfield      #37                 // Field main:Landroid/os/Handler;
+      20: aload_1
+      21: invokevirtual #118                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getTimeout:()Ljava/lang/Runnable;
+      24: invokevirtual #122                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      27: aload_0
+      28: getfield      #37                 // Field main:Landroid/os/Handler;
+      31: aload_1
+      32: invokevirtual #118                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getTimeout:()Ljava/lang/Runnable;
+      35: ldc2_w        #123                // long 10000l
+      38: invokevirtual #128                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+      41: pop
+      42: goto          54
+      45: astore_2
+      46: aload_0
+      47: aload_1
+      48: ldc           #130                // String UNAVAILABLE
+      50: aconst_null
+      51: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+      54: return
+    Exception table:
+       from    to  target type
+           0    42    45   Class java/lang/Exception
+
+  public final void cancel(double);
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field main:Landroid/os/Handler;
+       4: aload_0
+       5: dload_1
+       6: invokedynamic #144,  0            // InvokeDynamic #3:run:(Lcom/superfast/aiaccess/WalletSpeechModule;D)Ljava/lang/Runnable;
+      11: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      14: pop
+      15: return
+
+  private final void finish(com.superfast.aiaccess.WalletSpeechModule$Session, java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: aload_1
+       5: if_acmpeq     9
+       8: return
+       9: aload_2
+      10: ifnonnull     38
+      13: aload_0
+      14: getfield      #151                // Field closed:Z
+      17: ifne          33
+      20: aload_0
+      21: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      24: invokevirtual #155                // Method com/facebook/react/bridge/ReactApplicationContext.getLifecycleState:()Lcom/facebook/react/common/LifecycleState;
+      27: getstatic     #161                // Field com/facebook/react/common/LifecycleState.RESUMED:Lcom/facebook/react/common/LifecycleState;
+      30: if_acmpeq     38
+      33: ldc           #163                // String CANCELLED
+      35: goto          39
+      38: aload_2
+      39: astore        4
+      41: aload_0
+      42: aconst_null
+      43: putfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+      46: aload_0
+      47: getfield      #37                 // Field main:Landroid/os/Handler;
+      50: aload_1
+      51: invokevirtual #118                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getTimeout:()Ljava/lang/Runnable;
+      54: invokevirtual #122                // Method android/os/Handler.removeCallbacks:(Ljava/lang/Runnable;)V
+      57: nop
+      58: aload_1
+      59: invokevirtual #109                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getRecognizer:()Landroid/speech/SpeechRecognizer;
+      62: dup
+      63: ifnull        72
+      66: invokevirtual #165                // Method android/speech/SpeechRecognizer.cancel:()V
+      69: goto          78
+      72: pop
+      73: goto          78
+      76: astore        5
+      78: nop
+      79: aload_1
+      80: invokevirtual #109                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getRecognizer:()Landroid/speech/SpeechRecognizer;
+      83: dup
+      84: ifnull        93
+      87: invokevirtual #168                // Method android/speech/SpeechRecognizer.destroy:()V
+      90: goto          99
+      93: pop
+      94: goto          99
+      97: astore        5
+      99: aload_1
+     100: aconst_null
+     101: invokevirtual #172                // Method com/superfast/aiaccess/WalletSpeechModule$Session.setRecognizer:(Landroid/speech/SpeechRecognizer;)V
+     104: aload         4
+     106: ifnonnull     126
+     109: aload_3
+     110: ifnull        126
+     113: aload_1
+     114: invokevirtual #176                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getPromise:()Lcom/facebook/react/bridge/Promise;
+     117: aload_3
+     118: invokeinterface #182,  2          // InterfaceMethod com/facebook/react/bridge/Promise.resolve:(Ljava/lang/Object;)V
+     123: goto          153
+     126: aload_1
+     127: invokevirtual #176                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getPromise:()Lcom/facebook/react/bridge/Promise;
+     130: aload         4
+     132: dup
+     133: ifnonnull     139
+     136: pop
+     137: ldc           #130                // String UNAVAILABLE
+     139: aload         4
+     141: dup
+     142: ifnonnull     148
+     145: pop
+     146: ldc           #130                // String UNAVAILABLE
+     148: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+     153: return
+    Exception table:
+       from    to  target type
+          57    73    76   Class java/lang/Exception
+          78    94    97   Class java/lang/Exception
+
+  public void onHostResume();
+    Code:
+       0: return
+
+  public void onHostPause();
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field main:Landroid/os/Handler;
+       4: aload_0
+       5: invokedynamic #202,  0            // InvokeDynamic #4:run:(Lcom/superfast/aiaccess/WalletSpeechModule;)Ljava/lang/Runnable;
+      10: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      13: pop
+      14: return
+
+  public void onHostDestroy();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method onHostPause:()V
+       4: return
+
+  public void invalidate();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #151                // Field closed:Z
+       5: aload_0
+       6: getfield      #37                 // Field main:Landroid/os/Handler;
+       9: aload_0
+      10: invokedynamic #211,  0            // InvokeDynamic #5:run:(Lcom/superfast/aiaccess/WalletSpeechModule;)Ljava/lang/Runnable;
+      15: invokevirtual #76                 // Method android/os/Handler.post:(Ljava/lang/Runnable;)Z
+      18: pop
+      19: aload_0
+      20: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      23: aload_0
+      24: checkcast     #6                  // class com/facebook/react/bridge/LifecycleEventListener
+      27: invokevirtual #214                // Method com/facebook/react/bridge/ReactApplicationContext.removeLifecycleEventListener:(Lcom/facebook/react/bridge/LifecycleEventListener;)V
+      30: aload_0
+      31: invokespecial #216                // Method com/facebook/react/bridge/ReactContextBaseJavaModule.invalidate:()V
+      34: return
+
+  private static final void available$lambda$0(com.facebook.react.bridge.Promise, com.superfast.aiaccess.WalletSpeechModule);
+    Code:
+       0: nop
+       1: aload_0
+       2: aload_1
+       3: getfield      #151                // Field closed:Z
+       6: ifne          26
+       9: aload_1
+      10: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      13: checkcast     #218                // class android/content/Context
+      16: invokestatic  #222                // Method android/speech/SpeechRecognizer.isRecognitionAvailable:(Landroid/content/Context;)Z
+      19: ifeq          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: invokestatic  #228                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      30: invokeinterface #182,  2          // InterfaceMethod com/facebook/react/bridge/Promise.resolve:(Ljava/lang/Object;)V
+      35: goto          49
+      38: astore_2
+      39: aload_0
+      40: iconst_0
+      41: invokestatic  #228                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      44: invokeinterface #182,  2          // InterfaceMethod com/facebook/react/bridge/Promise.resolve:(Ljava/lang/Object;)V
+      49: return
+    Exception table:
+       from    to  target type
+           0    35    38   Class java/lang/Exception
+
+  private static final void start$lambda$1(com.superfast.aiaccess.WalletSpeechModule, double, com.facebook.react.bridge.Promise);
+    Code:
+       0: aload_0
+       1: getfield      #151                // Field closed:Z
+       4: ifne          69
+       7: aload_0
+       8: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+      11: invokevirtual #155                // Method com/facebook/react/bridge/ReactApplicationContext.getLifecycleState:()Lcom/facebook/react/common/LifecycleState;
+      14: getstatic     #161                // Field com/facebook/react/common/LifecycleState.RESUMED:Lcom/facebook/react/common/LifecycleState;
+      17: if_acmpne     69
+      20: dload_1
+      21: invokestatic  #236                // Method java/lang/Math.abs:(D)D
+      24: ldc2_w        #237                // double 1.7976931348623157E308d
+      27: dcmpg
+      28: ifgt          35
+      31: iconst_1
+      32: goto          36
+      35: iconst_0
+      36: ifeq          69
+      39: dload_1
+      40: dconst_1
+      41: dcmpg
+      42: iflt          69
+      45: dload_1
+      46: ldc2_w        #239                // double 2.147483647E9d
+      49: dcmpl
+      50: ifgt          69
+      53: dload_1
+      54: dconst_1
+      55: drem
+      56: dconst_0
+      57: dcmpg
+      58: ifne          65
+      61: iconst_1
+      62: goto          66
+      65: iconst_0
+      66: ifne          80
+      69: aload_3
+      70: ldc           #130                // String UNAVAILABLE
+      72: ldc           #130                // String UNAVAILABLE
+      74: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+      79: return
+      80: aload_0
+      81: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+      84: ifnull        98
+      87: aload_3
+      88: ldc           #242                // String BUSY
+      90: ldc           #242                // String BUSY
+      92: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+      97: return
+      98: nop
+      99: aload_0
+     100: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+     103: checkcast     #218                // class android/content/Context
+     106: invokestatic  #222                // Method android/speech/SpeechRecognizer.isRecognitionAvailable:(Landroid/content/Context;)Z
+     109: ifne          123
+     112: aload_3
+     113: ldc           #244                // String NO_SERVICE
+     115: ldc           #244                // String NO_SERVICE
+     117: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+     122: return
+     123: aload_0
+     124: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+     127: ldc           #246                // String android.permission.RECORD_AUDIO
+     129: invokevirtual #250                // Method com/facebook/react/bridge/ReactApplicationContext.checkSelfPermission:(Ljava/lang/String;)I
+     132: ifeq          159
+     135: aload_3
+     136: ldc           #252                // String PERMISSION
+     138: ldc           #252                // String PERMISSION
+     140: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+     145: return
+     146: astore        4
+     148: aload_3
+     149: ldc           #130                // String UNAVAILABLE
+     151: ldc           #130                // String UNAVAILABLE
+     153: invokeinterface #186,  3          // InterfaceMethod com/facebook/react/bridge/Promise.reject:(Ljava/lang/String;Ljava/lang/String;)V
+     158: return
+     159: new           #105                // class com/superfast/aiaccess/WalletSpeechModule$Session
+     162: dup
+     163: aload_0
+     164: dload_1
+     165: d2i
+     166: aload_3
+     167: invokespecial #255                // Method com/superfast/aiaccess/WalletSpeechModule$Session."<init>":(Lcom/superfast/aiaccess/WalletSpeechModule;ILcom/facebook/react/bridge/Promise;)V
+     170: astore        4
+     172: aload_0
+     173: aload         4
+     175: putfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+     178: nop
+     179: aload_0
+     180: getfield      #22                 // Field context:Lcom/facebook/react/bridge/ReactApplicationContext;
+     183: checkcast     #218                // class android/content/Context
+     186: invokestatic  #259                // Method android/speech/SpeechRecognizer.createSpeechRecognizer:(Landroid/content/Context;)Landroid/speech/SpeechRecognizer;
+     189: astore        5
+     191: aload         4
+     193: aload         5
+     195: invokevirtual #172                // Method com/superfast/aiaccess/WalletSpeechModule$Session.setRecognizer:(Landroid/speech/SpeechRecognizer;)V
+     198: aload         5
+     200: new           #261                // class com/superfast/aiaccess/WalletSpeechModule$start$1$2
+     203: dup
+     204: aload_0
+     205: aload         4
+     207: invokespecial #264                // Method com/superfast/aiaccess/WalletSpeechModule$start$1$2."<init>":(Lcom/superfast/aiaccess/WalletSpeechModule;Lcom/superfast/aiaccess/WalletSpeechModule$Session;)V
+     210: checkcast     #266                // class android/speech/RecognitionListener
+     213: invokevirtual #270                // Method android/speech/SpeechRecognizer.setRecognitionListener:(Landroid/speech/RecognitionListener;)V
+     216: new           #272                // class android/content/Intent
+     219: dup
+     220: ldc_w         #274                // String android.speech.action.RECOGNIZE_SPEECH
+     223: invokespecial #277                // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+     226: ldc_w         #279                // String android.speech.extra.LANGUAGE_MODEL
+     229: ldc_w         #281                // String free_form
+     232: invokevirtual #285                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     235: ldc_w         #287                // String android.speech.extra.LANGUAGE
+     238: ldc_w         #289                // String zh-CN
+     241: invokevirtual #285                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     244: ldc_w         #291                // String android.speech.extra.PARTIAL_RESULTS
+     247: iconst_0
+     248: invokevirtual #294                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+     251: ldc_w         #296                // String android.speech.extra.MAX_RESULTS
+     254: iconst_1
+     255: invokevirtual #299                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+     258: ldc_w         #301                // String android.speech.extra.PREFER_OFFLINE
+     261: iconst_1
+     262: invokevirtual #294                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+     265: dup
+     266: ldc_w         #303                // String putExtra(...)
+     269: invokestatic  #306                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     272: astore        6
+     274: aload_0
+     275: getfield      #37                 // Field main:Landroid/os/Handler;
+     278: aload         4
+     280: invokevirtual #118                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getTimeout:()Ljava/lang/Runnable;
+     283: ldc2_w        #307                // long 30000l
+     286: invokevirtual #128                // Method android/os/Handler.postDelayed:(Ljava/lang/Runnable;J)Z
+     289: pop
+     290: aload         5
+     292: aload         6
+     294: invokevirtual #312                // Method android/speech/SpeechRecognizer.startListening:(Landroid/content/Intent;)V
+     297: goto          311
+     300: astore        5
+     302: aload_0
+     303: aload         4
+     305: ldc           #130                // String UNAVAILABLE
+     307: aconst_null
+     308: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+     311: return
+    Exception table:
+       from    to  target type
+          98   146   146   Class java/lang/Exception
+         178   297   300   Class java/lang/Exception
+
+  private static final void stop$lambda$4(com.superfast.aiaccess.WalletSpeechModule, double);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: dup
+       5: ifnull        72
+       8: astore_3
+       9: aload_3
+      10: astore        4
+      12: iconst_0
+      13: istore        5
+      15: aload         4
+      17: invokevirtual #323                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getId:()I
+      20: i2d
+      21: dload_1
+      22: dcmpg
+      23: ifne          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ifeq          38
+      34: aload_3
+      35: goto          39
+      38: aconst_null
+      39: dup
+      40: ifnull        72
+      43: astore        4
+      45: iconst_0
+      46: istore        5
+      48: aload         4
+      50: iconst_1
+      51: invokevirtual #327                // Method com/superfast/aiaccess/WalletSpeechModule$Session.setStopRequested:(Z)V
+      54: aload         4
+      56: invokevirtual #331                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getReady:()Z
+      59: ifeq          68
+      62: aload_0
+      63: aload         4
+      65: invokespecial #333                // Method stopSession:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;)V
+      68: nop
+      69: goto          74
+      72: pop
+      73: nop
+      74: return
+
+  private static final void cancel$lambda$7(com.superfast.aiaccess.WalletSpeechModule, double);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: dup
+       5: ifnull        60
+       8: astore_3
+       9: aload_3
+      10: astore        4
+      12: iconst_0
+      13: istore        5
+      15: aload         4
+      17: invokevirtual #323                // Method com/superfast/aiaccess/WalletSpeechModule$Session.getId:()I
+      20: i2d
+      21: dload_1
+      22: dcmpg
+      23: ifne          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ifeq          38
+      34: aload_3
+      35: goto          39
+      38: aconst_null
+      39: dup
+      40: ifnull        60
+      43: astore        4
+      45: iconst_0
+      46: istore        5
+      48: aload_0
+      49: aload         4
+      51: ldc           #163                // String CANCELLED
+      53: aconst_null
+      54: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+      57: goto          61
+      60: pop
+      61: return
+
+  private static final void onHostPause$lambda$9(com.superfast.aiaccess.WalletSpeechModule);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: dup
+       5: ifnull        22
+       8: astore_1
+       9: iconst_0
+      10: istore_2
+      11: aload_0
+      12: aload_1
+      13: ldc           #163                // String CANCELLED
+      15: aconst_null
+      16: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+      19: goto          23
+      22: pop
+      23: return
+
+  private static final void invalidate$lambda$11(com.superfast.aiaccess.WalletSpeechModule);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: dup
+       5: ifnull        22
+       8: astore_1
+       9: iconst_0
+      10: istore_2
+      11: aload_0
+      12: aload_1
+      13: ldc           #163                // String CANCELLED
+      15: aconst_null
+      16: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+      19: goto          23
+      22: pop
+      23: return
+
+  public static final void access$finish(com.superfast.aiaccess.WalletSpeechModule, com.superfast.aiaccess.WalletSpeechModule$Session, java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokespecial #134                // Method finish:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;Ljava/lang/String;Ljava/lang/String;)V
+       7: return
+
+  public static final com.superfast.aiaccess.WalletSpeechModule$Session access$getCurrent$p(com.superfast.aiaccess.WalletSpeechModule);
+    Code:
+       0: aload_0
+       1: getfield      #147                // Field current:Lcom/superfast/aiaccess/WalletSpeechModule$Session;
+       4: areturn
+
+  public static final void access$stopSession(com.superfast.aiaccess.WalletSpeechModule, com.superfast.aiaccess.WalletSpeechModule$Session);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #333                // Method stopSession:(Lcom/superfast/aiaccess/WalletSpeechModule$Session;)V
+       5: return
+
+  public static final android.os.Handler access$getMain$p(com.superfast.aiaccess.WalletSpeechModule);
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field main:Landroid/os/Handler;
+       4: areturn
+}

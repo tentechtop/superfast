@@ -1,0 +1,42 @@
+[
+  {
+    "scenario": "stale-appframe",
+    "expected": "reject",
+    "exitCode": 1,
+    "rejected": true,
+    "error": "Error: Stale bundled source: packages/wallet-ui/src/AppFrame.tsx\r",
+    "fixture": "bundle-review-fixture-stale-appframe.json"
+  },
+  {
+    "scenario": "missing-required",
+    "expected": "reject",
+    "exitCode": 1,
+    "rejected": true,
+    "error": "Error: Missing required bundled workspace source: packages/wallet-ui/src/AppFrame.tsx\r",
+    "fixture": "bundle-review-fixture-missing-required.json"
+  },
+  {
+    "scenario": "duplicate-appframe",
+    "expected": "reject",
+    "exitCode": 1,
+    "rejected": true,
+    "error": "Error: Duplicate workspace source: packages/wallet-ui/src/AppFrame.tsx\r",
+    "fixture": "bundle-review-fixture-duplicate-appframe.json"
+  },
+  {
+    "scenario": "invalid-source-content",
+    "expected": "reject",
+    "exitCode": 1,
+    "rejected": true,
+    "error": "Error: Missing source content: packages/wallet-ui/src/AppFrame.tsx\r",
+    "fixture": "bundle-review-fixture-invalid-source-content.json"
+  },
+  {
+    "scenario": "invalid-source-root",
+    "expected": "reject",
+    "exitCode": 1,
+    "rejected": true,
+    "error": "Error: Expected composed source map with embedded original sources.\r",
+    "fixture": "bundle-review-fixture-invalid-source-root.json"
+  }
+]

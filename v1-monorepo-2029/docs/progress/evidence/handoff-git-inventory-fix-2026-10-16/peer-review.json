@@ -1,0 +1,19 @@
+{
+  "scope": "Internal bounded read-only source review,no program execution",
+  "reviewer": "/root/review_q2_cleanup",
+  "disposition": "no_new_actionable_issue",
+  "source": {
+    "path": "scripts/handoff.mjs",
+    "sha256": "bd3c1435707b4e031d9c531728549490f1e1a2b4b29c9820514d429f0368c49e"
+  },
+  "beforeSha256": "906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f",
+  "conclusions": [
+    "Only Git helper changed;entire prefix/suffix outside helper identical",
+    "source filter,NUL split,sort,path rules,sourceHash/digest and view/status validation unchanged",
+    "64MiB explicit;error/signal/abnormal null status rejected;normal optional integer-nonzero revparse semantics preserved",
+    "No partial stdout accepted or dirty exclusion;diagnostic only code/signal/status",
+    "No existing manifest handoff entry;normal source snapshot registration sufficient,0.69.0/556 retained"
+  ],
+  "firstCheckRead": "expected source-only drift;not called final pass by reviewer",
+  "professional": "not_run"
+}

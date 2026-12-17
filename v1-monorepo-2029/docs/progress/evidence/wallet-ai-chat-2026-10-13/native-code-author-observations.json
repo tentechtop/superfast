@@ -1,0 +1,61 @@
+{
+  "format": "superfast.wallet-ai-chat.native-code-author-observations.v1",
+  "scope": "New native/ai-access/android shared library source implementation only; both APP registration/build, ADB and functional validation are owned by root.",
+  "hashCommand": {
+    "command": "Get-FileHash -Algorithm SHA256 -LiteralPath native/ai-access/android/build.gradle, native/ai-access/android/src/main/AndroidManifest.xml, native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt, native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt, native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt, native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt | Select-Object Path,Hash | ConvertTo-Json",
+    "cwd": "F:\\workSpace2029\\superfast",
+    "actualExitCode": 0,
+    "toolChunkId": "27ee8c",
+    "wallTimeSeconds": 0.3937252,
+    "sourceFacts": [
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\build.gradle",
+        "Hash": "F4FCBF8BADDA66EEE0A000CEFE9F4C320C282DA63122F1A6B9CAF479B09613A2"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\AndroidManifest.xml",
+        "Hash": "678647A824EF7AB16066708585790AB265135D32FDF84BCD918A4B050F8891B9"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\AiPolicy.kt",
+        "Hash": "C92555F8E3F6EAC5AD2BF2BD9251C9AC142439CF012D37FB2DF2E6C56694DECB"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\AiConfigVault.kt",
+        "Hash": "EA024C61117C758624E5591015FF741D14D3BB2A082663E4464D163657E099DB"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\SuperfastAiAccessModule.kt",
+        "Hash": "3A7D62BD763A6954576C6D2D7D582F0C77EC8BAE9E406C9DEAA91F39EF9635A1"
+      },
+      {
+        "Path": "F:\\workSpace2029\\superfast\\native\\ai-access\\android\\src\\main\\java\\com\\superfast\\aiaccess\\SuperfastAiAccessPackage.kt",
+        "Hash": "35531B856D24E80657C433ACF7F2C00B6AD5495E866C47DFF954BE543231F050"
+      }
+    ],
+    "toolReturnedOutput": "[\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\build.gradle\",\r\n    \"Hash\": \"F4FCBF8BADDA66EEE0A000CEFE9F4C320C282DA63122F1A6B9CAF479B09613A2\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\AndroidManifest.xml\",\r\n    \"Hash\": \"678647A824EF7AB16066708585790AB265135D32FDF84BCD918A4B050F8891B9\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\AiPolicy.kt\",\r\n    \"Hash\": \"C92555F8E3F6EAC5AD2BF2BD9251C9AC142439CF012D37FB2DF2E6C56694DECB\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\AiConfigVault.kt\",\r\n    \"Hash\": \"EA024C61117C758624E5591015FF741D14D3BB2A082663E4464D163657E099DB\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\SuperfastAiAccessModule.kt\",\r\n    \"Hash\": \"3A7D62BD763A6954576C6D2D7D582F0C77EC8BAE9E406C9DEAA91F39EF9635A1\"\r\n  },\r\n  {\r\n    \"Path\": \"F:\\\\workSpace2029\\\\superfast\\\\native\\\\ai-access\\\\android\\\\src\\\\main\\\\java\\\\com\\\\superfast\\\\aiaccess\\\\SuperfastAiAccessPackage.kt\",\r\n    \"Hash\": \"35531B856D24E80657C433ACF7F2C00B6AD5495E866C47DFF954BE543231F050\"\r\n  }\r\n]\r\n",
+    "rawStreamFilesSaved": false
+  },
+  "nativeCompile": "not_run_by_code_author",
+  "keystoreStorageExecution": "not_run_by_code_author",
+  "httpExecution": "not_run_by_code_author",
+  "testsUsedRealKeys": false,
+  "implementationNotes": [
+    "API module SuperfastAiAccess; ReactPackage com.superfast.aiaccess.SuperfastAiAccessPackage.",
+    "Strict four-field config; AndroidKeyStore AES256/GCM random IV and package/version AAD; encrypted noBackup AtomicFile, explicit FD sync, directory sync and post-commit ciphertext equality.",
+    "Request exact five fields; positive Int32 id; active duplicate rejection only, no historical-id high-water mark.",
+    "HTTP four workers with SynchronousQueue, no queued HTTP jobs; bounded config queue; native total timeout 60s, connect 10s, read 20s; cancellation disconnects and module invalidation closes all accepted operations.",
+    "Timer installed after concurrent cancellation is immediately cancelled; config registration and invalidation are serialized to avoid dropped unresolved queued promises.",
+    "Non-2xx response body is not opened; redirects disabled; system TLS unchanged; HTTP restricted to exact loopback hosts; no provider exception/body logging.",
+    "No product APP files, UI, root state, old freeze artifacts, or node-owned files changed by this code author."
+  ],
+  "references": [
+    "https://developer.android.com/reference/android/util/AtomicFile",
+    "https://developer.android.com/privacy-and-security/keystore",
+    "https://developer.android.com/reference/java/net/HttpURLConnection",
+    "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/ReactPackage.kt",
+    "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/bridge/Promise.kt",
+    "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/bridge/BaseJavaModule.java"
+  ],
+  "limitations": "Source hashes and API/source reading do not establish compilation, Android Keystore execution, HTTP behavior, hardware backing, or product acceptance."
+}

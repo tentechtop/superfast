@@ -1,0 +1,204 @@
+name: Foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  runtime-and-client:
+    strategy:
+      matrix:
+        # Windows builds are suspended by the user's 2026-10-12 scope decision.
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: superfas-node/go.mod
+          cache: false
+      - run: npm ci --ignore-scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p .build
+      - run: >-
+          python3 -m pip install --disable-pip-version-check --only-binary=:all:
+          --report .build/identity-oracle-install.json
+          -r tests/vectors/encoding/identity-oracle-requirements.txt
+      - run: >-
+          python3 -m pip install --disable-pip-version-check --only-binary=:all:
+          --target .build/bls-oracle --report .build/bls-oracle-install.json
+          -r tests/vectors/cryptography/bls/oracle-requirements.txt
+      - run: python3 tests/vectors/encoding/context_ids_reference.py --output docs/progress/evidence/f2-ids-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 tests/vectors/encoding/quorum_bitmap_reference.py --output docs/progress/evidence/f2-bitmap-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 tests/vectors/cryptography/bls/point_reference.py --output docs/progress/evidence/f2-point-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/cryptography/bls/verify_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/f2-core-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-verify-python.json
+      - run: python3 -B tests/vectors/cryptography/bls/certificate_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/f2-core-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-certificate-python.json
+      - run: python3 -B tests/vectors/encoding/key_identity_reference.py --output docs/progress/evidence/identity-wallet-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-key-python.json
+      - run: python3 -B tests/vectors/stake/unique_snapshot_reference.py --output docs/progress/evidence/identity-wallet-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-stake-python.json
+      - run: python3 -B tests/vectors/cryptography/bls/identity_stake_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/identity-wallet-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-interop-python.json
+      - run: python3 -B tests/vectors/storage/durable_log_reference.py --output docs/progress/evidence/f7-durable-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/storage/safety_record_reference.py --output docs/progress/evidence/f7-safetylog-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/oracle/price_quantum_reference.py --output docs/progress/evidence/hyperliquid-collector-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/oracle/quote_report_reference.py --output docs/progress/evidence/quote-report-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json --runtime-output docs/progress/evidence/quote-report-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-runtime.json
+      - run: python3 -B tests/vectors/oracle/quote_proof_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/quote-proof-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/oracle/quote_set_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/quote-set-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/transactions/account_wire_reference.py --output docs/progress/evidence/account-wire-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/transactions/wallet_account_host_reference.py --output docs/progress/evidence/wallet-account-codec-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: python3 -B tests/vectors/transactions/account_proof_reference.py --library-root .build/bls-oracle --output docs/progress/evidence/account-proof-2026-10-12/wip-ci-${{ github.run_id }}-${{ github.run_attempt }}-python.json
+      - run: npm run check
+        env:
+          SUPERFAST_INFRA_RACE: '1'
+      - name: Check embedded node storage
+        run: |
+          go mod verify
+          go vet ./...
+          go test -race ./...
+        working-directory: native/node-storage
+      - run: go test ./...
+        working-directory: tests/protocol/quote-proof-candidate
+      - run: go test ./...
+        working-directory: tests/protocol/quote-set-candidate
+      - run: go test ./...
+        working-directory: tests/protocol/account-proof-candidate
+        if: runner.os == 'Linux'
+      - name: Check shared envelope with real Go recovery candidate
+        if: runner.os == 'Linux'
+        run: |
+          node tests/protocol/account-envelope-client/run.cjs --out "$GITHUB_WORKSPACE/.build/account-envelope-client-packets.json"
+          go -C tests/protocol/account-envelope-interop run . < .build/account-envelope-client-packets.json > .build/account-envelope-client-go-result.json
+          node tests/protocol/account-envelope-client/check-go.cjs .build/account-envelope-client-packets.json .build/account-envelope-client-go-result.json
+      - name: Check isolated public wallet recovery profile
+        if: runner.os == 'Linux'
+        working-directory: tests/protocol/wallet-recovery-candidate
+        run: |
+          python3 -B ../../vectors/wallet/wallet_recovery_reference.py > "$GITHUB_WORKSPACE/.build/wallet-recovery-reference.json"
+          go vet ./...
+          go test ./...
+      - name: Check shared signed bytes through development account execution
+        if: runner.os == 'Linux'
+        run: |
+          node tests/protocol/account-execution-client/run.cjs --out "$GITHUB_WORKSPACE/.build/signed-account-client-packets.json"
+          SUPERFAST_SIGNED_EXECUTION_PACKETS="$GITHUB_WORKSPACE/.build/signed-account-client-packets.json" go -C tests/protocol/account-execution-candidate test ./...
+      - name: Check signed development account journal on real Linux files
+        if: runner.os == 'Linux'
+        env:
+          SUPERFAST_SIGNED_JOURNAL_VECTORS: ${{ github.workspace }}/tests/vectors/transactions/signed-journal-v0.1.json
+        run: |
+          go -C tests/protocol/account-signed-journal-candidate vet .
+          go -C tests/protocol/account-signed-journal-candidate test -count=1 -timeout=90s .
+      # On Linux, check also executes the native primitive codec and fixed byte vectors.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go-primitive-linux-evidence
+          path: docs/progress/evidence/f2-go-2026-10-12/wip-project-check-*
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: durable-log-python-evidence
+          path: docs/progress/evidence/f7-durable-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: safety-record-python-evidence
+          path: docs/progress/evidence/f7-safetylog-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: price-quantum-python-evidence
+          path: docs/progress/evidence/hyperliquid-collector-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quote-report-python-evidence
+          path: docs/progress/evidence/quote-report-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quote-proof-python-evidence
+          path: docs/progress/evidence/quote-proof-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quote-set-python-evidence
+          path: docs/progress/evidence/quote-set-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: account-wire-python-evidence
+          path: docs/progress/evidence/account-wire-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wallet-account-host-python-evidence
+          path: docs/progress/evidence/wallet-account-codec-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: account-proof-python-evidence
+          path: docs/progress/evidence/account-proof-2026-10-12/wip-ci-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: context-id-python-evidence
+          path: docs/progress/evidence/f2-ids-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quorum-bitmap-python-evidence
+          path: docs/progress/evidence/f2-bitmap-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bls-point-python-evidence
+          path: docs/progress/evidence/f2-point-2026-10-12/wip-ci-*-python.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bls-certificate-python-evidence
+          path: |
+            docs/progress/evidence/f2-core-2026-10-12/wip-ci-*-python.json
+            .build/bls-oracle-install.json
+          if-no-files-found: warn
+      - run: go test -race ./...
+        if: runner.os == 'Linux'
+        working-directory: superfas-node
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: identity-stake-python-evidence
+          path: |
+            docs/progress/evidence/identity-wallet-2026-10-12/wip-ci-*-python.json
+            .build/identity-oracle-install.json
+          if-no-files-found: warn
+  dependency-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run security:check

@@ -1,0 +1,3237 @@
+{
+  "format": "superfast.native-signature-provider.engineering-review.v1",
+  "reviewedAt": "2026-10-13T10:21:50.466Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "scope": "Actual isolated Android x86_64 public signing plus ARM build and new full-envelope input into unchanged historical Linux verifier; no product secret wallet acceptance",
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/native-signature-provider-candidate.md",
+      "kind": "new_candidate_source",
+      "bytes": 5224,
+      "rawSha256": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335",
+      "sha256LF": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.h",
+      "kind": "new_candidate_source",
+      "bytes": 1872,
+      "rawSha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602",
+      "sha256LF": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.c",
+      "kind": "new_candidate_source",
+      "bytes": 7400,
+      "rawSha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438",
+      "sha256LF": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider_test.c",
+      "kind": "new_candidate_source",
+      "bytes": 11701,
+      "rawSha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb",
+      "sha256LF": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/CMakeLists.txt",
+      "kind": "new_candidate_source",
+      "bytes": 2991,
+      "rawSha256": "09aea1bb61fc9663333aef89b9ec72a95eacfd891701501d51bf0929aa4d3d75",
+      "sha256LF": "09aea1bb61fc9663333aef89b9ec72a95eacfd891701501d51bf0929aa4d3d75"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/README.md",
+      "kind": "new_candidate_source",
+      "bytes": 3220,
+      "rawSha256": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5",
+      "sha256LF": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider-lock.json",
+      "kind": "new_candidate_source",
+      "bytes": 31072,
+      "rawSha256": "6ffe802770723500c48f239a3136f25f74bb202e16a671c2efa761df9164f63a",
+      "sha256LF": "6ffe802770723500c48f239a3136f25f74bb202e16a671c2efa761df9164f63a"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/interop.cjs",
+      "kind": "new_candidate_source",
+      "bytes": 5392,
+      "rawSha256": "2c3703f8c4bfb419b2dbf257d1d13f9776a8d72b4ba47c4a2467625866801d90",
+      "sha256LF": "2c3703f8c4bfb419b2dbf257d1d13f9776a8d72b4ba47c4a2467625866801d90"
+    },
+    {
+      "path": "tests/vectors/wallet/native_signature_provider_reference.py",
+      "kind": "new_candidate_source",
+      "bytes": 13402,
+      "rawSha256": "2375b38edf8774b945d401a3f919db16dd614f021b68a0532f235d40082f04f1",
+      "sha256LF": "2375b38edf8774b945d401a3f919db16dd614f021b68a0532f235d40082f04f1"
+    },
+    {
+      "path": "tests/vectors/wallet/native-signature-provider-v0.1.json",
+      "kind": "new_candidate_source",
+      "bytes": 16770,
+      "rawSha256": "faea069af24ee1c0d91e85d740fbd51f920192b23e0c2b7446d17db2309a10fc",
+      "sha256LF": "faea069af24ee1c0d91e85d740fbd51f920192b23e0c2b7446d17db2309a10fc"
+    },
+    {
+      "path": "tests/vectors/transactions/signed-account-execution-v0.1.json",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 349951,
+      "rawSha256": "99adc37fa3a6033a01df9b9f9ffc10ebedade5ff0388d2ce469a7796fe48fd97",
+      "sha256LF": "99adc37fa3a6033a01df9b9f9ffc10ebedade5ff0388d2ce469a7796fe48fd97"
+    },
+    {
+      "path": "tests/vectors/transactions/account_proof_reference.py",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 22221,
+      "rawSha256": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e",
+      "sha256LF": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountEnvelope.ts",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 11382,
+      "rawSha256": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6",
+      "sha256LF": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": ".build/shared/wallet-ui/src/accountEnvelope.js",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 10894,
+      "rawSha256": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57",
+      "sha256LF": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57"
+    },
+    {
+      "path": ".build/shared/wallet-ui/src/accountIntent.js",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 12365,
+      "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347",
+      "sha256LF": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 44567,
+      "rawSha256": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830",
+      "sha256LF": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_preallocated.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 5966,
+      "rawSha256": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85",
+      "sha256LF": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_recovery.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 5225,
+      "rawSha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622",
+      "sha256LF": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/secp256k1.c",
+      "kind": "readonly_acquired_provider",
+      "bytes": 30470,
+      "rawSha256": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a",
+      "sha256LF": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 10477,
+      "rawSha256": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee",
+      "sha256LF": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 18679,
+      "rawSha256": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2",
+      "sha256LF": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modules/recovery/main_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 6135,
+      "rawSha256": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9",
+      "sha256LF": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/CMakeLists.txt",
+      "kind": "readonly_acquired_provider",
+      "bytes": 17737,
+      "rawSha256": "271f586387382ff1c970e159399d99bff14e1ac4d6e842cf60fd1bbb693a1db3",
+      "sha256LF": "271f586387382ff1c970e159399d99bff14e1ac4d6e842cf60fd1bbb693a1db3"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/README.md",
+      "kind": "readonly_acquired_provider",
+      "bytes": 9512,
+      "rawSha256": "2d0882a9f52806191befff14aa6a6794639cfdce71acaa6bf90fc8c02e2884a9",
+      "sha256LF": "2d0882a9f52806191befff14aa6a6794639cfdce71acaa6bf90fc8c02e2884a9"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/COPYING",
+      "kind": "readonly_acquired_provider",
+      "bytes": 1057,
+      "rawSha256": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f",
+      "sha256LF": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f"
+    }
+  ],
+  "sha256LFBindingDigest": "b0b72fd7fedc41d1e233d3f3b40c741ee0610823d86a2f5abf7cc29d7f2c79d7",
+  "sourceStable": true,
+  "sourceReviews": {
+    "initial": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/source-review.json",
+      "kind": "immutable_initial_source_review",
+      "bytes": 19261,
+      "rawSha256": "5f697e9ab0fdb041da0f44d55256835254200e2faf7448110b230a13a35cc4d6",
+      "sha256LF": "5f697e9ab0fdb041da0f44d55256835254200e2faf7448110b230a13a35cc4d6"
+    },
+    "revised": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/source-review-revised.json",
+      "kind": "immutable_cmake_revision_review",
+      "bytes": 17468,
+      "rawSha256": "21eab415a8c7b64d0068f8db95fb52631e549c3b1772ca610e851b74d4459d02",
+      "sha256LF": "21eab415a8c7b64d0068f8db95fb52631e549c3b1772ca610e851b74d4459d02"
+    },
+    "initialOnlyCMakeSuperseded": true
+  },
+  "actualRecord": {
+    "path": "docs/progress/evidence/native-signature-provider-2026-10-13/native-validation.json",
+    "kind": "root_actual_continuation",
+    "bytes": 39095,
+    "rawSha256": "f249bdf113af4ffe982c39df5b9eeeb16fde0fc6ba85e1c8ae7614f1ba8c216c"
+  },
+  "actualCommands": [
+    {
+      "id": "configure-r2-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSECP256K1_SOURCE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+        "-DNSP_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\vectors"
+      ],
+      "startedAt": "2026-10-13T10:14:39.950Z",
+      "finishedAt": "2026-10-13T10:14:49.461Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-x86_64.stdout.raw",
+        "bytes": 2239,
+        "rawSha256": "ed2f5a45c6f133dcc3523956ad0302bc48fdafe658d6dded40dfeb143c0ad3de"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-x86_64.stderr.raw",
+        "bytes": 2033,
+        "rawSha256": "71bd755b38fb25a32e6341c987e50fd046e8a6a4087117377c32cc57e656097c"
+      }
+    },
+    {
+      "id": "build-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-x86_64",
+        "--target",
+        "nsp_provider_test",
+        "--parallel",
+        "4"
+      ],
+      "startedAt": "2026-10-13T10:14:49.462Z",
+      "finishedAt": "2026-10-13T10:14:54.869Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-x86_64.stdout.raw",
+        "bytes": 601,
+        "rawSha256": "7aeeba387aec7df45f308bd9f00257f241b62f52260dd56d417a9afac094defd"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-x86_64",
+        "-t",
+        "deps"
+      ],
+      "startedAt": "2026-10-13T10:14:54.870Z",
+      "finishedAt": "2026-10-13T10:14:54.917Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "bytes": 44505,
+        "rawSha256": "a8c80d5401f145f3450007c8d10dbfe8fd1a4f3b37ce8252359092adc4d99a28"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-x86_64/nsp_provider_test"
+      ],
+      "startedAt": "2026-10-13T10:14:54.933Z",
+      "finishedAt": "2026-10-13T10:14:54.992Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "bytes": 2787,
+        "rawSha256": "dc329ded04fdc3ca7563052860374413dfd00173bcee5796bb6401f24b453fd8"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-r2-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-arm64-v8a",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=arm64-v8a",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSECP256K1_SOURCE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+        "-DNSP_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\vectors"
+      ],
+      "startedAt": "2026-10-13T10:14:55.001Z",
+      "finishedAt": "2026-10-13T10:15:03.935Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-arm64-v8a.stdout.raw",
+        "bytes": 2241,
+        "rawSha256": "1068ed94826834f273498e45c2bd04f0701b6ae6bbba114057f586e8c5eb3d7d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-arm64-v8a.stderr.raw",
+        "bytes": 2014,
+        "rawSha256": "65c77a8abbdc1403c64a6b069243c9785ccd493d7d6d994f0a3056c719e2010f"
+      }
+    },
+    {
+      "id": "build-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-arm64-v8a",
+        "--target",
+        "nsp_provider_test",
+        "--parallel",
+        "4"
+      ],
+      "startedAt": "2026-10-13T10:15:03.936Z",
+      "finishedAt": "2026-10-13T10:15:08.780Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "bytes": 601,
+        "rawSha256": "7aeeba387aec7df45f308bd9f00257f241b62f52260dd56d417a9afac094defd"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-arm64-v8a",
+        "-t",
+        "deps"
+      ],
+      "startedAt": "2026-10-13T10:15:08.780Z",
+      "finishedAt": "2026-10-13T10:15:08.837Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "bytes": 43735,
+        "rawSha256": "c5c43ab82e257aecca1ba60944c0e4863f0048e24b061946cade6beafe1a0a28"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-arm64-v8a/nsp_provider_test"
+      ],
+      "startedAt": "2026-10-13T10:15:08.844Z",
+      "finishedAt": "2026-10-13T10:15:08.887Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "bytes": 2765,
+        "rawSha256": "9d9d17f90b003da103214699b983b436412815a7f125c3602249ab7c19781738"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-state",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "get-state"
+      ],
+      "startedAt": "2026-10-13T10:15:08.896Z",
+      "finishedAt": "2026-10-13T10:15:08.953Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-abi",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "startedAt": "2026-10-13T10:15:08.954Z",
+      "finishedAt": "2026-10-13T10:15:09.057Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-abi.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-api",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "startedAt": "2026-10-13T10:15:09.058Z",
+      "finishedAt": "2026-10-13T10:15:09.123Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-api.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-api.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-push",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-r2-x86_64\\nsp_provider_test",
+        "/data/local/tmp/superfast-nsp-1791886509123"
+      ],
+      "startedAt": "2026-10-13T10:15:09.124Z",
+      "finishedAt": "2026-10-13T10:15:09.214Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-push.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-push.stderr.raw",
+        "bytes": 159,
+        "rawSha256": "e629cd358b8f7ab37c54bc7c89542d281444afe5ea048058df18aa5e3c0b58f6"
+      }
+    },
+    {
+      "id": "device-mode",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "chmod",
+        "700",
+        "/data/local/tmp/superfast-nsp-1791886509123"
+      ],
+      "startedAt": "2026-10-13T10:15:09.214Z",
+      "finishedAt": "2026-10-13T10:15:09.313Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-mode.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-mode.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-hash",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-nsp-1791886509123"
+      ],
+      "startedAt": "2026-10-13T10:15:09.314Z",
+      "finishedAt": "2026-10-13T10:15:09.391Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-hash.stdout.raw",
+        "bytes": 111,
+        "rawSha256": "55dfb90fb306d4422b9143d955f1b20a6203da31245eee529b037b025eff6d94"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-hash.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-run",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "/data/local/tmp/superfast-nsp-1791886509123"
+      ],
+      "startedAt": "2026-10-13T10:15:09.392Z",
+      "finishedAt": "2026-10-13T10:15:09.475Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-run.stdout.raw",
+        "bytes": 3033,
+        "rawSha256": "e716de343d81b6fa2bab0eea02d647cf6b8aecf034c0cddb53bb0b633e705b6d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-run.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "packets",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "--packets",
+        "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-run.stdout.raw",
+        "docs/progress/evidence/native-signature-provider-2026-10-13/actual-native-packets.json"
+      ],
+      "startedAt": "2026-10-13T10:15:09.476Z",
+      "finishedAt": "2026-10-13T10:15:09.624Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-packets.stdout.raw",
+        "bytes": 91,
+        "rawSha256": "2f8b4fcde50c94228d44e49ad0a801e85b330423346e573218a575a23c1d3d95"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-packets.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "linux-new-input",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "startedAt": "2026-10-13T10:15:09.625Z",
+      "finishedAt": "2026-10-13T10:15:11.674Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-new-input.stdout.raw",
+        "bytes": 2889,
+        "rawSha256": "8d78ad04532672c606f53b054cb5d541e7a5bd94372005fe019f4b814bc0b88e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-new-input.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "check-new-input",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "--check",
+        "docs/progress/evidence/native-signature-provider-2026-10-13/actual-native-packets.json",
+        "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-output.json"
+      ],
+      "startedAt": "2026-10-13T10:15:11.675Z",
+      "finishedAt": "2026-10-13T10:15:11.868Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-check-new-input.stdout.raw",
+        "bytes": 112,
+        "rawSha256": "971d5578d874800a0f4eed507c53115f02b93d576d6b0bf26278365545f3e907"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-check-new-input.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "continuationActualCommandCount": 18,
+  "continuationAllExitZero": true,
+  "reusedSuccessfulCommands": [
+    {
+      "id": "header",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "--header",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\vectors/nsp_vectors.h"
+      ],
+      "startedAt": "2026-10-13T10:08:28.256Z",
+      "finishedAt": "2026-10-13T10:08:28.406Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stdout.raw",
+        "bytes": 62,
+        "rawSha256": "f1383ca082a34c7ed299397dcc2bf4a6e34d27b3ca76927f81bdf8d774d7ba0f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/protocol-freeze/native-signature-provider-candidate.md",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "tests/native/secp256k1-provider/provider-lock.json",
+        "tests/native/secp256k1-provider/README.md",
+        "tests/vectors/wallet/native-signature-provider-v0.1.json"
+      ],
+      "startedAt": "2026-10-13T10:08:28.409Z",
+      "finishedAt": "2026-10-13T10:08:28.784Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "rawGroups": {
+    "continuation": [
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2239,
+        "rawSha256": "ed2f5a45c6f133dcc3523956ad0302bc48fdafe658d6dded40dfeb143c0ad3de"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 2033,
+        "rawSha256": "71bd755b38fb25a32e6341c987e50fd046e8a6a4087117377c32cc57e656097c"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 601,
+        "rawSha256": "7aeeba387aec7df45f308bd9f00257f241b62f52260dd56d417a9afac094defd"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 44505,
+        "rawSha256": "a8c80d5401f145f3450007c8d10dbfe8fd1a4f3b37ce8252359092adc4d99a28"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2787,
+        "rawSha256": "dc329ded04fdc3ca7563052860374413dfd00173bcee5796bb6401f24b453fd8"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2241,
+        "rawSha256": "1068ed94826834f273498e45c2bd04f0701b6ae6bbba114057f586e8c5eb3d7d"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-r2-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 2014,
+        "rawSha256": "65c77a8abbdc1403c64a6b069243c9785ccd493d7d6d994f0a3056c719e2010f"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 601,
+        "rawSha256": "7aeeba387aec7df45f308bd9f00257f241b62f52260dd56d417a9afac094defd"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 43735,
+        "rawSha256": "c5c43ab82e257aecca1ba60944c0e4863f0048e24b061946cade6beafe1a0a28"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2765,
+        "rawSha256": "9d9d17f90b003da103214699b983b436412815a7f125c3602249ab7c19781738"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-state.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-state.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-abi.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-abi.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-api.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-api.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-push.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-push.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 159,
+        "rawSha256": "e629cd358b8f7ab37c54bc7c89542d281444afe5ea048058df18aa5e3c0b58f6"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-mode.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-mode.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-hash.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 111,
+        "rawSha256": "55dfb90fb306d4422b9143d955f1b20a6203da31245eee529b037b025eff6d94"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-hash.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-run.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 3033,
+        "rawSha256": "e716de343d81b6fa2bab0eea02d647cf6b8aecf034c0cddb53bb0b633e705b6d"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-device-run.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-packets.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 91,
+        "rawSha256": "2f8b4fcde50c94228d44e49ad0a801e85b330423346e573218a575a23c1d3d95"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-packets.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-new-input.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2889,
+        "rawSha256": "8d78ad04532672c606f53b054cb5d541e7a5bd94372005fe019f4b814bc0b88e"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-new-input.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-check-new-input.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 112,
+        "rawSha256": "971d5578d874800a0f4eed507c53115f02b93d576d6b0bf26278365545f3e907"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-check-new-input.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "firstAttempt": [
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 62,
+        "rawSha256": "f1383ca082a34c7ed299397dcc2bf4a6e34d27b3ca76927f81bdf8d774d7ba0f"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 496,
+        "rawSha256": "9189059685df2b99db7ec1529ded90a71edb6b76c019590215b5dd36f25c9851"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 75,
+        "rawSha256": "95ddd4923fcecd9ea9074695b3b5f801c3881c18bfc618d993f262d60215d3f8"
+      }
+    ],
+    "reference": [
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reference-generate.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 972,
+        "rawSha256": "ffb0ef1b8907467a0d6d9688c071b4dae578d270ad6715b47d6d04a8c30d2e97"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reference-generate.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "formatting": [
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/pre-format.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 255,
+        "rawSha256": "cd08e0c5340275d9bf72f1992c44b285c4b92a2f37afe8afbacf26998010469b"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/pre-format.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "actualRawStreamCount": 46,
+  "preservedFirstFailure": {
+    "record": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/native-validation-first.json",
+      "kind": "actual_initial_failed_configuration",
+      "bytes": 14528,
+      "rawSha256": "dced50c0d3e414f384b83d8526e036dfdf60f96c71d61ee7bf474b3b357db74b"
+    },
+    "commands": [
+      {
+        "id": "header",
+        "actualExitCode": 0
+      },
+      {
+        "id": "format",
+        "actualExitCode": 0
+      },
+      {
+        "id": "configure-x86_64",
+        "actualExitCode": 1
+      }
+    ],
+    "noBinaryOrDeviceRunAtFirstFailure": true,
+    "actualApiGateFailure": true,
+    "abiGateFailureObserved": false,
+    "originalSourceReconstruction": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/cmake-first-reconstruction.json",
+      "kind": "explicit_reconstruction_observation",
+      "bytes": 782,
+      "rawSha256": "300ecf65695f024065fe6beae99b9ab4c1bafd1e6c94768312ec2527218af851"
+    },
+    "originalCMakeNotCapturedBeforeEdit": true,
+    "affectedActualConfigurationsNowPassed": true
+  },
+  "acquiredProvider": {
+    "record": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/provider-acquisition.json",
+      "kind": "original_tls_acquisition",
+      "bytes": 51307,
+      "rawSha256": "1e641bae661d0a1d602631a07289df1573cf9a042407258f5711c1ba83de69ba"
+    },
+    "independentFullArchiveReview": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reviewer-acquisition.json",
+      "kind": "independent_archive_review",
+      "bytes": 49770,
+      "rawSha256": "aef471d48a2ead7f46f69f663bd6c3a9621caa62c1eb9d7ce44e1d236885b54d"
+    },
+    "tag": "v0.8.0",
+    "commit": "6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+    "currentLockedFiles": 189,
+    "archive": {
+      "path": ".build/native-signature-provider/source.tar.gz",
+      "bytes": 2440876,
+      "sha256": "3fe9fd705f4fdf2fe90d6e04b6c1fedd7e8f244a119315886f6468f52c2dfc33"
+    },
+    "localGPGVerified": false,
+    "licenses": [
+      {
+        "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/COPYING",
+        "kind": "upstream_runtime_mit",
+        "bytes": 1057,
+        "rawSha256": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/NOTICE",
+        "kind": "existing_ndk_license_notice",
+        "bytes": 522923,
+        "rawSha256": "4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/NOTICE.toolchain",
+        "kind": "existing_compiler_license_notice",
+        "bytes": 806124,
+        "rawSha256": "cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e"
+      },
+      {
+        "path": ".build/f2-core-py-ecc/py_ecc-8.0.0.dist-info/licenses/LICENSE",
+        "kind": "reference_provider_license",
+        "bytes": 1083,
+        "rawSha256": "29e1254f1df58829e3474ab81752b18097d2086f890843f0235331ac953af9ba"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/workspace/pkg/mod/github.com/decred/dcrd/dcrec/secp256k1/v4@v4.4.0/LICENSE",
+        "kind": "reused_go_recovery_provider_license",
+        "bytes": 854,
+        "rawSha256": "480be5fb1be03ff19fd71d863f453f16262e98d4e568f5bccfcb7aa3ccf8cf0d"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/workspace/pkg/mod/golang.org/x/crypto@v0.33.0/LICENSE",
+        "kind": "reused_go_crypto_license",
+        "bytes": 1453,
+        "rawSha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/workspace/pkg/mod/golang.org/x/sys@v0.30.0/LICENSE",
+        "kind": "reused_go_sys_license",
+        "bytes": 1453,
+        "rawSha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      }
+    ]
+  },
+  "build": {
+    "ndk": {
+      "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/source.properties",
+      "kind": "existing_ndk_metadata",
+      "bytes": 108,
+      "rawSha256": "e9b907b9c90bc2f0aaa87049580cc0c3ee0bb6aff50b58e4d1a8876ba3aeb026",
+      "sha256LF": "e9b907b9c90bc2f0aaa87049580cc0c3ee0bb6aff50b58e4d1a8876ba3aeb026"
+    },
+    "officialToolchainSources": [
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "kind": "official_installed_ndk_source",
+        "bytes": 10343,
+        "rawSha256": "22c1f80acd4a272be56b108b97320197046f407412757d3651c098327ea59a60",
+        "sha256LF": "22c1f80acd4a272be56b108b97320197046f407412757d3651c098327ea59a60"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake",
+        "kind": "official_installed_ndk_source",
+        "bytes": 29775,
+        "rawSha256": "517fefa5c8f0d12075d771df4c84d42e3a9ee62141859443d932214cfe9b6403",
+        "sha256LF": "517fefa5c8f0d12075d771df4c84d42e3a9ee62141859443d932214cfe9b6403"
+      }
+    ],
+    "actualToolsCurrentFingerprints": [
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 9819992,
+        "rawSha256": "41d609bae2a65a9a8e2060bb222d6e031d33c0546054d354137eb490933cb8ac"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 554840,
+        "rawSha256": "d5d6705439aac3162ff6cfb1509246cdbbecaf9d10d7c846713af2c07d8d7ee8"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 126673512,
+        "rawSha256": "047dfde05acc6fcce5af669e25cd8d40b4f509b8842d151d6d8a43a1c6a35fd6"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 8252008,
+        "rawSha256": "5bb69ac14e2e14d26516249f84ab94bf520812c156ae30618e0b094208d79a39"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 6641760,
+        "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+      }
+    ],
+    "compilerObservation": "Both actual configure stdout: Clang18.0.2; NDK27.1.12297006/r27b metadata and target flags checked",
+    "androidAPI": 24,
+    "onlyRecovery": true,
+    "providerLinkedStaticallyButSystemLibcDynamic": true,
+    "originalGeneratedHeader": {
+      "path": ".build/native-signature-provider/vectors/nsp_vectors.h",
+      "bytes": 4219,
+      "rawSha256": "93b6424f75de9afefdedbbe16512680da60429ce8910a6eb13fe35aa59ca5d2e",
+      "publicTestDataOnly": true
+    },
+    "all9HeaderFactsExact": true,
+    "nativeBinaries": [
+      {
+        "path": ".build/native-signature-provider/build-r2-x86_64/nsp_provider_test",
+        "kind": "actual_android_binary",
+        "bytes": 1253456,
+        "rawSha256": "caaf540405dca6983321969373e5a0783497a852741cf58870a97827705f5453",
+        "elfClass": "ELF64-LE",
+        "machine": 62,
+        "elfType": "DYN-PIE",
+        "segments": [
+          {
+            "type": 6,
+            "flags": 4,
+            "offset": 64,
+            "virtualAddress": 64,
+            "fileSize": 560,
+            "memorySize": 560,
+            "alignment": 8
+          },
+          {
+            "type": 3,
+            "flags": 4,
+            "offset": 624,
+            "virtualAddress": 624,
+            "fileSize": 21,
+            "memorySize": 21,
+            "alignment": 1
+          },
+          {
+            "type": 1,
+            "flags": 5,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 166048,
+            "memorySize": 166048,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 166048,
+            "virtualAddress": 182432,
+            "fileSize": 1176,
+            "memorySize": 1888,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 167232,
+            "virtualAddress": 200000,
+            "fileSize": 24,
+            "memorySize": 48,
+            "alignment": 16384
+          },
+          {
+            "type": 2,
+            "flags": 6,
+            "offset": 166704,
+            "virtualAddress": 183088,
+            "fileSize": 368,
+            "memorySize": 368,
+            "alignment": 8
+          },
+          {
+            "type": 1685382482,
+            "flags": 4,
+            "offset": 166048,
+            "virtualAddress": 182432,
+            "fileSize": 1176,
+            "memorySize": 1888,
+            "alignment": 1
+          },
+          {
+            "type": 1685382480,
+            "flags": 4,
+            "offset": 95984,
+            "virtualAddress": 95984,
+            "fileSize": 396,
+            "memorySize": 396,
+            "alignment": 4
+          },
+          {
+            "type": 1685382481,
+            "flags": 6,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 0,
+            "memorySize": 0,
+            "alignment": 0
+          },
+          {
+            "type": 4,
+            "flags": 4,
+            "offset": 648,
+            "virtualAddress": 648,
+            "fileSize": 188,
+            "memorySize": 188,
+            "alignment": 4
+          }
+        ],
+        "interpreter": "/system/bin/linker64",
+        "neededSystemLibraries": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "nonExecutableStack": true,
+        "allLoadAlignmentAtLeast16384": true,
+        "abi": "x86_64",
+        "actualRun": "passed",
+        "compileCommands": [
+          {
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/tests/native/secp256k1-provider -IF:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIC -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\superfast_nsp.dir\\provider.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider_test.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/.build/native-signature-provider/vectors -IF:/workSpace2029/superfast/tests/native/secp256k1-provider -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIE -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\nsp_provider_test.dir\\provider_test.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider_test.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\secp256k1.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -DUSE_ASM_X86_64=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1.dir\\secp256k1.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\secp256k1.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -DUSE_ASM_X86_64=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1_precomputed.dir\\precomputed_ecmult.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult_gen.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -DUSE_ASM_X86_64=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1_precomputed.dir\\precomputed_ecmult_gen.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult_gen.c"
+          }
+        ],
+        "buildSnapshots": [
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/x86_64-CMakeCache.txt.snapshot",
+            "bytes": 20964,
+            "rawSha256": "221d94370d50996b70312909e4834d4ddc7d237fe8bf4ef5f34f0d1b56e02b9e"
+          },
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/x86_64-build.ninja.snapshot",
+            "bytes": 38613,
+            "rawSha256": "fece96e16f85bf044d4f2efe01612aa954f543d281549ee8699eec6c242aee07"
+          },
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/x86_64-compile_commands.json.snapshot",
+            "bytes": 5698,
+            "rawSha256": "96a3ac412ea2e7b52a48b5ee7ac8e7c1a22769f39194b2f32b9677c1ccb6cf80"
+          }
+        ],
+        "providerLinkedStatically": true
+      },
+      {
+        "path": ".build/native-signature-provider/build-r2-arm64-v8a/nsp_provider_test",
+        "kind": "actual_android_binary",
+        "bytes": 1334536,
+        "rawSha256": "9efad69c371df4e8fb4613b10a300e325ea5fd06778c06a5ab612e47e6a8994b",
+        "elfClass": "ELF64-LE",
+        "machine": 183,
+        "elfType": "DYN-PIE",
+        "segments": [
+          {
+            "type": 6,
+            "flags": 4,
+            "offset": 64,
+            "virtualAddress": 64,
+            "fileSize": 560,
+            "memorySize": 560,
+            "alignment": 8
+          },
+          {
+            "type": 3,
+            "flags": 4,
+            "offset": 624,
+            "virtualAddress": 624,
+            "fileSize": 21,
+            "memorySize": 21,
+            "alignment": 1
+          },
+          {
+            "type": 1,
+            "flags": 5,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 151408,
+            "memorySize": 151408,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 151408,
+            "virtualAddress": 167792,
+            "fileSize": 1192,
+            "memorySize": 4240,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 152600,
+            "virtualAddress": 185368,
+            "fileSize": 24,
+            "memorySize": 48,
+            "alignment": 16384
+          },
+          {
+            "type": 2,
+            "flags": 6,
+            "offset": 152056,
+            "virtualAddress": 168440,
+            "fileSize": 368,
+            "memorySize": 368,
+            "alignment": 8
+          },
+          {
+            "type": 1685382482,
+            "flags": 4,
+            "offset": 151408,
+            "virtualAddress": 167792,
+            "fileSize": 1192,
+            "memorySize": 4240,
+            "alignment": 1
+          },
+          {
+            "type": 1685382480,
+            "flags": 4,
+            "offset": 96064,
+            "virtualAddress": 96064,
+            "fileSize": 404,
+            "memorySize": 404,
+            "alignment": 4
+          },
+          {
+            "type": 1685382481,
+            "flags": 6,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 0,
+            "memorySize": 0,
+            "alignment": 0
+          },
+          {
+            "type": 4,
+            "flags": 4,
+            "offset": 648,
+            "virtualAddress": 648,
+            "fileSize": 188,
+            "memorySize": 188,
+            "alignment": 4
+          }
+        ],
+        "interpreter": "/system/bin/linker64",
+        "neededSystemLibraries": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "nonExecutableStack": true,
+        "allLoadAlignmentAtLeast16384": true,
+        "abi": "arm64-v8a",
+        "actualRun": "not_run",
+        "compileCommands": [
+          {
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/tests/native/secp256k1-provider -IF:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIC -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\superfast_nsp.dir\\provider.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider_test.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/.build/native-signature-provider/vectors -IF:/workSpace2029/superfast/tests/native/secp256k1-provider -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIE -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\nsp_provider_test.dir\\provider_test.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider\\provider_test.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\secp256k1.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1.dir\\secp256k1.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\secp256k1.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1_precomputed.dir\\precomputed_ecmult.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult.c"
+          },
+          {
+            "file": "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult_gen.c",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_RECOVERY=1 -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2  -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -std=c90 -o provider-build\\src\\CMakeFiles\\secp256k1_precomputed.dir\\precomputed_ecmult_gen.c.o -c F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d\\src\\precomputed_ecmult_gen.c"
+          }
+        ],
+        "buildSnapshots": [
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/arm64-v8a-CMakeCache.txt.snapshot",
+            "bytes": 20978,
+            "rawSha256": "2cb02951b62138b1f787520ddafdaba196e156ce2767d1d82c61685a6f952384"
+          },
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/arm64-v8a-build.ninja.snapshot",
+            "bytes": 38595,
+            "rawSha256": "6bfa7602a822f6de58cff9fd4af1fba06077c716a26e479f17012f038f0b168e"
+          },
+          {
+            "path": "docs/progress/evidence/native-signature-provider-2026-10-13/arm64-v8a-compile_commands.json.snapshot",
+            "bytes": 5661,
+            "rawSha256": "b5f4ab1de89dd7d711749ebead101c958e78b93bcbbb599a3d0acbae52d5f077"
+          }
+        ],
+        "providerLinkedStatically": true
+      }
+    ],
+    "actualLoadedNinjaDependencies": [
+      {
+        "abi": "x86_64",
+        "objectDependencyBlocks": [
+          {
+            "object": "CMakeFiles/superfast_nsp.dir/provider.c.o",
+            "files": 54
+          },
+          {
+            "object": "CMakeFiles/nsp_provider_test.dir/provider_test.c.o",
+            "files": 45
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o",
+            "files": 66
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o",
+            "files": 65
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1.dir/secp256k1.c.o",
+            "files": 99
+          }
+        ],
+        "uniqueLoadedFiles": 105,
+        "lockedProviderFiles": 47,
+        "files": [
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 7400,
+            "rawSha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1872,
+            "rawSha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stddef.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4727,
+            "rawSha256": "23b9e2c5d397e05164b24bb46466bf14d951b8caec2d8e1a67a95b14f9a38625"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_ptrdiff_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 455,
+            "rawSha256": "f8ed1e1bc21e4b2c847efed8801ea0811a51d9d07e0abbdc11abd94296050ad7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_size_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 443,
+            "rawSha256": "038312bb5b077de77fd44c733fce9d19f125382d8138305a53d622134e2cc52f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_wchar_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 589,
+            "rawSha256": "fa7a422398852ff3190a79e98d0dc2377f43784530fd8c31da942a2f50c4bf13"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_null.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 863,
+            "rawSha256": "033fa6c5d016c99455de6f8d1d193d88948bcfc51c2094cb1b66db7985b1df45"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_offsetof.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 444,
+            "rawSha256": "0646eef92cb53ec8a75b8f972b7cc44baf35df535439f5249a0c9039de6cb8d9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdint.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 30946,
+            "rawSha256": "7ce5540d5fb6e8da9760928e76cbdd5ebef329d701ad598d30d8e6f9d5d78b34"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdint.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6679,
+            "rawSha256": "b0468a437b15cdc6f8dfae4bd415ff0f6404a464d884206ecda3445529d46f19"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wchar_limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1828,
+            "rawSha256": "52b3b385044a1074a5f80791f394c32e676e76e4547fa74f188368e960cb34da"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/cdefs.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12911,
+            "rawSha256": "da25177815aa245fd9e8ea9aa362352c968745bfc731d639133b88bf49402abb"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/versioning.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4382,
+            "rawSha256": "ec615c330dbabfb69ff45f6781c4aa7db57b521f0503dbfc390fb465ce62121d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/api-level.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 8050,
+            "rawSha256": "54fdb30d96bdce02f112c69000430707914b8cf2ac73fd1a71b543344e66cabe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/get_device_api_level_inlines.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2026,
+            "rawSha256": "0da6d124387c34fa3b780c746ebcc6aa26e9734c1adf576d0931c94a5dc3cf5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/ndk-version.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 710,
+            "rawSha256": "39df3805b36930e49f701c5abe5d3487814236267ca020ab17afeb1739eaf5c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdlib.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 9386,
+            "rawSha256": "1b0096b7390b6f91bb715637b717c335475a68691227667e0befc32b12ba5760"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/alloca.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1853,
+            "rawSha256": "8b37d2043c412085f2463bc6718704a1f08eaa4ffd14a519cd42f58ec0914ad4"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wait.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2786,
+            "rawSha256": "55403f950f345ac474b039b8f76a1c07b7c403d54bc46f7d82b1aa6d910dc04a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/wait.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 553,
+            "rawSha256": "218e875e67eee102943c150bb7cf9590acbafbf371559b2fb85a7daf36bd81fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/malloc.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 14875,
+            "rawSha256": "c3ea6282e22bf257eaacea09552d0e0d86e844dc700e4407ce707918294766c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdio.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 15277,
+            "rawSha256": "9b2b32cfe32beba6fcb6fc6a191118ae49dbaee48dea50f7383993b26c486e24"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4656,
+            "rawSha256": "a3023546ebc6e9bddff757cccca8cf3992b1cf25b84884648639f949aaf01c90"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 992,
+            "rawSha256": "8e20bd6ad75ba12e73a54c35f61b04b6ba6574c3dfb65a5c0cb3edc2a1200c5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 204,
+            "rawSha256": "4b8d02254d1d5ee1b7eb6ee962a63a935330799c14eaf07f93698c2cf8e59e2a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 282,
+            "rawSha256": "f676ab1191fcad85565228eb0e4cf53edc98e5fb0b4dba9ae3ebf1855e9ada96"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/int-ll64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 686,
+            "rawSha256": "a34ebb4aa0604ff54f78922f50bb7dc82d9587cfc426aa4f0c1ef0c74b051dbe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/bitsperlong.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 395,
+            "rawSha256": "e343383ddabdc6ebd93054b2d758efc6247daf8ec5e1e0769f0dfa9f9e63be84"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/bitsperlong.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 444,
+            "rawSha256": "f24a8dda9daa2edb383b4a5fb5fd29c2747407f2fc98bdb08e24f3f96dbd7229"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 537,
+            "rawSha256": "b4dfa3505ea263b2867e7305c6ca1274415cde7236496cf524556ce0ce59099d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/stddef.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 688,
+            "rawSha256": "48205e6addfba20a92489a44faff1d560fa13f45dfd77629695683d4fd3895f9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 265,
+            "rawSha256": "8a815cacf2f9a05fe591cbb9d5ae593bac7b3d36f71184ee723de979802e5aed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 258,
+            "rawSha256": "3b257afbda9f2900ec061e0a3351fa19d66b5495cee169900de3f640be0210ba"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 324,
+            "rawSha256": "1248ea8b090d92a712b85cb0e4a71464404b100e7c85e90b4edb19a66198c30a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/posix_types_64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 505,
+            "rawSha256": "daba3320e459d498913ce51af77fc820f1edcfcb64e551170259c82a2ac99e1b"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1995,
+            "rawSha256": "07903723d5a5ec855cfcbf0e00f50a80a6b076ff7bacc94fa675171851513f53"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/pthread_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2599,
+            "rawSha256": "17f36210483e362e6d3f59193613e790b1a181ad07b568ced1c128e742d4453f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdarg.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3058,
+            "rawSha256": "b47104b4497b3906f3a2784d547fbe4f01f47f8df80d2288cbba3e8153bbd2f8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___gnuc_va_list.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 467,
+            "rawSha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_list.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 448,
+            "rawSha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_arg.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 793,
+            "rawSha256": "db0cca3b7768cf07807553fb88ea74e00cba4503e08a5f5504989fb3cc3e4cf1"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___va_copy.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 445,
+            "rawSha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_copy.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 451,
+            "rawSha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/seek_constants.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2111,
+            "rawSha256": "12e2e51b6f2b1c12765932779b8bc3c8a17afb6df32dffcfcc82f05bf5a737ed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdio.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6320,
+            "rawSha256": "17ed477955135de60db93a190ff09a4e8b82bdb8a6d13e1930f64b3806c23d00"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/xlocale.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1959,
+            "rawSha256": "3223f187323107c76cb208bf14dceda3b642ec73578ae279d5b10cb4e42ee3fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdlib.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2180,
+            "rawSha256": "80e6d63d26218737be9dc69bc9fa11c8dff0aca00fcd09988619f89bbebde789"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/legacy_stdlib_inlines.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2032,
+            "rawSha256": "fd39582bb1b5e762dc52e1260fc85e66b4cacf4f350ab0382f63da19f5d3f15d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/string.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12209,
+            "rawSha256": "031b6a8769facdab6f38f04dc6b436a3c9ff72257ceb11defbe212468e31635c"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/strcasecmp.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2949,
+            "rawSha256": "bb14e7d2d52c588602c2251302517d64f0768a54170def122a9b79fdec112248"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/string.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 10514,
+            "rawSha256": "335db657f2d35890084a819c9cf6ac70504c1b8d76abf4b8ea1d655de1f0891e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 44567,
+            "rawSha256": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_preallocated.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5966,
+            "rawSha256": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_recovery.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5225,
+            "rawSha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider_test.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11701,
+            "rawSha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/vectors/nsp_vectors.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4219,
+            "rawSha256": "93b6424f75de9afefdedbbe16512680da60429ce8910a6eb13fe35aa59ca5d2e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult_gen.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 259715,
+            "rawSha256": "c0a7af0884b7b07962be67e9da674e0d75a8d412d116153b8eae2a9e5527d401"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/group.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11798,
+            "rawSha256": "f5f85b79a0c1659bf0a85ff199844b60fc2ace13d46c15fcac518e1db0ee1fb0"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 15119,
+            "rawSha256": "4a044d83637686a021448c152bcef029337af9c53ce5d70983b73fa450b58ffc"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/util.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 16095,
+            "rawSha256": "1ae020ca4feba019413b549de263e7c07c656fa1f9edd6b63cc563943ae4097b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/checkmem.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5355,
+            "rawSha256": "f367089bffa53b8998047de2f718f75d627dad549a1e5dc2a9ce9ab9f581ffe8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3540,
+            "rawSha256": "de837ee8c890eb2f23b2e7b8753a62648dbeaa3d93c1c936a0fe93177a1943fa"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5432,
+            "rawSha256": "27054ad0b069ee2e1ac97f3ccc607680db0c4dccd0ae6822be4367e1c4c35be5"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/float.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5767,
+            "rawSha256": "7503eae108f6828e729e91044ff231ce3a8198d0bbc7b67f0a8d9b4ec69e1fe8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 544,
+            "rawSha256": "b67c7dc51627702441cc1761f20dc7f358e0e9cbfc1d8e690cf16890d3e1a2e7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/posix_limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 9224,
+            "rawSha256": "4b10374f6011eb56e0bef1c51e98969fc12749e89e481037a6be2b9421010325"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2380,
+            "rawSha256": "cbaa91c253ba84d99efcd334c7a39906c164d5edf3cde81200a44a606205cdce"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_gen.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5584,
+            "rawSha256": "b15359caff9a96a348d23305b20b6b0f24d667d2614e3e078b0749e3aaedeb75"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2660,
+            "rawSha256": "4a30c765a9bd49b57bba6a0879fdea66f915f606e6f9f4c92abf580668d50999"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5463,
+            "rawSha256": "4e9622fb9b90e971ee40f1f5b7598fc5067870512db1ace4241333d1329e856b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_4x64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 801,
+            "rawSha256": "42aed583b28bda7982c54a6f63e50c0ae5f9c27d5f66d92ec6bf6c90e765735a"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult_gen.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 973,
+            "rawSha256": "8f514bed441bccf7e34ff05ff49d3a44e9395519a8fdcf176e6aeab7b5dbd5fc"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/util_local_visibility.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 402,
+            "rawSha256": "d47d4a58f40157ab2a298151f366c5ebec8f7a1e7aaba88e36b530b1c01584ca"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2409168,
+            "rawSha256": "1fba19c482de09f566ed9e7bf6a526e4edb59a1cf38218e3ab413000a0e0deda"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2768,
+            "rawSha256": "1e87f35efb7e7e5b6ea1d6ec22bbaeab33ccd4eacc41a9092ee518ece9237ced"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scratch.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2224,
+            "rawSha256": "4af5e1ff665c0418bcc5b1c2de954e7b377f9bdfdd4309e0296938918fac11ef"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1585,
+            "rawSha256": "d792b8a49759deff5f1e4092558fa9ae11d24e02695e44bee63a8f0ba8e18503"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/secp256k1.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 30470,
+            "rawSha256": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/assumptions.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4667,
+            "rawSha256": "cc875f356cc8f7f272def71f7d7261e44cc27a18a5b668cd8192c84d238e4e68"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_native.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 581,
+            "rawSha256": "b4c52c7ff091083f5eca9879b98641c7a38356a3c5321cbcc22ae1573e7711e1"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 14052,
+            "rawSha256": "a0ffc1e76ae4087ecb0a38bff62924710c5094ba9a209aeadc73a291b2f7b2af"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 18473,
+            "rawSha256": "2c42559c21f23ca02848b76b29c5a2aca36d2fd932b902adfc9ba755ff850f6c"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modinv64_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 37653,
+            "rawSha256": "1254dc7ea941fc4d4ef0a85eed80db58d9e2647a8b8d19238d6afc048d63764d"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3622,
+            "rawSha256": "89ac5d91d64f857038d063dd70eec4b29b4f32aa218c790fe049137c347186cb"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modinv64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1969,
+            "rawSha256": "b71cf177d768beac28fcb4f0ef545aafaad16ad0f275c70ee4c60b5f7549ac41"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52_int128_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11353,
+            "rawSha256": "9f3071c7da547b94e0e6eabe0dbedc42535ea7c470f1dc891d0a24aa5d19dcf7"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12113,
+            "rawSha256": "6ba654bd4edc0349d1d7f1dfc25ba2d73dd9f2ecdca8078e384bf7b7837d663f"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_4x64_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 33058,
+            "rawSha256": "92bc1023ee0e53cbd955a779b2f70d8b29bdc51ca02b61f23dda7054455264de"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/group_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 34553,
+            "rawSha256": "f55f65b95486c79ab44b55a767fb0879b27983a119757f9207b3c367478ff29e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 34325,
+            "rawSha256": "ce70d26cb987c9bb2a2477389459437fc2831546c9c14404b58cf7ed07f32cc1"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_const_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 19584,
+            "rawSha256": "07238bcf17c3292bb8198f7f37baf068bdc9a6a57f843c439e220eb08f400607"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_const.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1354,
+            "rawSha256": "4705e7baabcbf8fd1853f8cef45a7f6a3075b98925d91cc209afda2c956942ba"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_gen_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 16891,
+            "rawSha256": "a97fb72b41a12644520c09e9290346e7bd52c48492a74d6c90613e869163f88b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 18679,
+            "rawSha256": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 10477,
+            "rawSha256": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1164,
+            "rawSha256": "f97753416b0971133ad9d8acf9af02259931d0285a0333a9753201a353070ef6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/eckey_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3439,
+            "rawSha256": "4d327c593520c3f60f7b86d407df0870c26cf58037e4156ba8f92258304fd6b6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/eckey.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1449,
+            "rawSha256": "cf511599285faecd27ace6191eca3945d85bc852b11076a1b1727759a6b03056"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 376,
+            "rawSha256": "5683c02dfc495639da259d80624711c1c449bbaee6186729e399e713a28b4719"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_native_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2881,
+            "rawSha256": "ecaafefadbde3db034d4f44678096833d2d113fd21b4ff7044095b6153ec03a8"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scratch_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3677,
+            "rawSha256": "294a55d429fa4cc9dec46ade345bbb2bfdff4055eb1cbf1ba6168a23e5e74db6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/selftest.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1659,
+            "rawSha256": "2eda8afb246812b36e9761977c93ed75a95e1ccfbdab1c31ffba4986b937335e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hsort_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4798,
+            "rawSha256": "2861489c01b927b27d99efe173799a812434748b4addd30d102187ce4f3b66a9"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hsort.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1685,
+            "rawSha256": "220cb669835d34c252598ecff860c93edda337a9f8c2fc07b2b6cead7d48b284"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modules/recovery/main_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6135,
+            "rawSha256": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9"
+          }
+        ]
+      },
+      {
+        "abi": "arm64-v8a",
+        "objectDependencyBlocks": [
+          {
+            "object": "CMakeFiles/superfast_nsp.dir/provider.c.o",
+            "files": 53
+          },
+          {
+            "object": "CMakeFiles/nsp_provider_test.dir/provider_test.c.o",
+            "files": 44
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o",
+            "files": 65
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o",
+            "files": 64
+          },
+          {
+            "object": "provider-build/src/CMakeFiles/secp256k1.dir/secp256k1.c.o",
+            "files": 98
+          }
+        ],
+        "uniqueLoadedFiles": 104,
+        "lockedProviderFiles": 47,
+        "files": [
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 7400,
+            "rawSha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1872,
+            "rawSha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stddef.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4727,
+            "rawSha256": "23b9e2c5d397e05164b24bb46466bf14d951b8caec2d8e1a67a95b14f9a38625"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_ptrdiff_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 455,
+            "rawSha256": "f8ed1e1bc21e4b2c847efed8801ea0811a51d9d07e0abbdc11abd94296050ad7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_size_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 443,
+            "rawSha256": "038312bb5b077de77fd44c733fce9d19f125382d8138305a53d622134e2cc52f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_wchar_t.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 589,
+            "rawSha256": "fa7a422398852ff3190a79e98d0dc2377f43784530fd8c31da942a2f50c4bf13"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_null.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 863,
+            "rawSha256": "033fa6c5d016c99455de6f8d1d193d88948bcfc51c2094cb1b66db7985b1df45"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_offsetof.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 444,
+            "rawSha256": "0646eef92cb53ec8a75b8f972b7cc44baf35df535439f5249a0c9039de6cb8d9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdint.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 30946,
+            "rawSha256": "7ce5540d5fb6e8da9760928e76cbdd5ebef329d701ad598d30d8e6f9d5d78b34"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdint.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6679,
+            "rawSha256": "b0468a437b15cdc6f8dfae4bd415ff0f6404a464d884206ecda3445529d46f19"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wchar_limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1828,
+            "rawSha256": "52b3b385044a1074a5f80791f394c32e676e76e4547fa74f188368e960cb34da"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/cdefs.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12911,
+            "rawSha256": "da25177815aa245fd9e8ea9aa362352c968745bfc731d639133b88bf49402abb"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/versioning.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4382,
+            "rawSha256": "ec615c330dbabfb69ff45f6781c4aa7db57b521f0503dbfc390fb465ce62121d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/api-level.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 8050,
+            "rawSha256": "54fdb30d96bdce02f112c69000430707914b8cf2ac73fd1a71b543344e66cabe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/get_device_api_level_inlines.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2026,
+            "rawSha256": "0da6d124387c34fa3b780c746ebcc6aa26e9734c1adf576d0931c94a5dc3cf5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/ndk-version.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 710,
+            "rawSha256": "39df3805b36930e49f701c5abe5d3487814236267ca020ab17afeb1739eaf5c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdlib.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 9386,
+            "rawSha256": "1b0096b7390b6f91bb715637b717c335475a68691227667e0befc32b12ba5760"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/alloca.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1853,
+            "rawSha256": "8b37d2043c412085f2463bc6718704a1f08eaa4ffd14a519cd42f58ec0914ad4"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wait.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2786,
+            "rawSha256": "55403f950f345ac474b039b8f76a1c07b7c403d54bc46f7d82b1aa6d910dc04a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/wait.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 553,
+            "rawSha256": "218e875e67eee102943c150bb7cf9590acbafbf371559b2fb85a7daf36bd81fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/malloc.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 14875,
+            "rawSha256": "c3ea6282e22bf257eaacea09552d0e0d86e844dc700e4407ce707918294766c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdio.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 15277,
+            "rawSha256": "9b2b32cfe32beba6fcb6fc6a191118ae49dbaee48dea50f7383993b26c486e24"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4656,
+            "rawSha256": "a3023546ebc6e9bddff757cccca8cf3992b1cf25b84884648639f949aaf01c90"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 992,
+            "rawSha256": "8e20bd6ad75ba12e73a54c35f61b04b6ba6574c3dfb65a5c0cb3edc2a1200c5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 204,
+            "rawSha256": "4b8d02254d1d5ee1b7eb6ee962a63a935330799c14eaf07f93698c2cf8e59e2a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 282,
+            "rawSha256": "f676ab1191fcad85565228eb0e4cf53edc98e5fb0b4dba9ae3ebf1855e9ada96"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/int-ll64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 686,
+            "rawSha256": "a34ebb4aa0604ff54f78922f50bb7dc82d9587cfc426aa4f0c1ef0c74b051dbe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/bitsperlong.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 300,
+            "rawSha256": "e17e530bc6dc93aa7fe66ec8c176e86487b8eb14e80255531c04cc9808513053"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/bitsperlong.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 444,
+            "rawSha256": "f24a8dda9daa2edb383b4a5fb5fd29c2747407f2fc98bdb08e24f3f96dbd7229"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 537,
+            "rawSha256": "b4dfa3505ea263b2867e7305c6ca1274415cde7236496cf524556ce0ce59099d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/stddef.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 688,
+            "rawSha256": "48205e6addfba20a92489a44faff1d560fa13f45dfd77629695683d4fd3895f9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 265,
+            "rawSha256": "8a815cacf2f9a05fe591cbb9d5ae593bac7b3d36f71184ee723de979802e5aed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 258,
+            "rawSha256": "3b257afbda9f2900ec061e0a3351fa19d66b5495cee169900de3f640be0210ba"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 405,
+            "rawSha256": "54c9c13ed0a1894336d70abb439bcd182a19c04396a05e379f217f0ff5eb132f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/posix_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1995,
+            "rawSha256": "07903723d5a5ec855cfcbf0e00f50a80a6b076ff7bacc94fa675171851513f53"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/pthread_types.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2599,
+            "rawSha256": "17f36210483e362e6d3f59193613e790b1a181ad07b568ced1c128e742d4453f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdarg.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3058,
+            "rawSha256": "b47104b4497b3906f3a2784d547fbe4f01f47f8df80d2288cbba3e8153bbd2f8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___gnuc_va_list.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 467,
+            "rawSha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_list.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 448,
+            "rawSha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_arg.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 793,
+            "rawSha256": "db0cca3b7768cf07807553fb88ea74e00cba4503e08a5f5504989fb3cc3e4cf1"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___va_copy.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 445,
+            "rawSha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_copy.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 451,
+            "rawSha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/seek_constants.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2111,
+            "rawSha256": "12e2e51b6f2b1c12765932779b8bc3c8a17afb6df32dffcfcc82f05bf5a737ed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdio.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6320,
+            "rawSha256": "17ed477955135de60db93a190ff09a4e8b82bdb8a6d13e1930f64b3806c23d00"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/xlocale.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1959,
+            "rawSha256": "3223f187323107c76cb208bf14dceda3b642ec73578ae279d5b10cb4e42ee3fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdlib.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2180,
+            "rawSha256": "80e6d63d26218737be9dc69bc9fa11c8dff0aca00fcd09988619f89bbebde789"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/legacy_stdlib_inlines.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2032,
+            "rawSha256": "fd39582bb1b5e762dc52e1260fc85e66b4cacf4f350ab0382f63da19f5d3f15d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/string.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12209,
+            "rawSha256": "031b6a8769facdab6f38f04dc6b436a3c9ff72257ceb11defbe212468e31635c"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/strcasecmp.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2949,
+            "rawSha256": "bb14e7d2d52c588602c2251302517d64f0768a54170def122a9b79fdec112248"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/string.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 10514,
+            "rawSha256": "335db657f2d35890084a819c9cf6ac70504c1b8d76abf4b8ea1d655de1f0891e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 44567,
+            "rawSha256": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_preallocated.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5966,
+            "rawSha256": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_recovery.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5225,
+            "rawSha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/secp256k1-provider/provider_test.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11701,
+            "rawSha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/vectors/nsp_vectors.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4219,
+            "rawSha256": "93b6424f75de9afefdedbbe16512680da60429ce8910a6eb13fe35aa59ca5d2e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult_gen.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 259715,
+            "rawSha256": "c0a7af0884b7b07962be67e9da674e0d75a8d412d116153b8eae2a9e5527d401"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/group.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11798,
+            "rawSha256": "f5f85b79a0c1659bf0a85ff199844b60fc2ace13d46c15fcac518e1db0ee1fb0"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 15119,
+            "rawSha256": "4a044d83637686a021448c152bcef029337af9c53ce5d70983b73fa450b58ffc"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/util.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 16095,
+            "rawSha256": "1ae020ca4feba019413b549de263e7c07c656fa1f9edd6b63cc563943ae4097b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/checkmem.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5355,
+            "rawSha256": "f367089bffa53b8998047de2f718f75d627dad549a1e5dc2a9ce9ab9f581ffe8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3540,
+            "rawSha256": "de837ee8c890eb2f23b2e7b8753a62648dbeaa3d93c1c936a0fe93177a1943fa"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5432,
+            "rawSha256": "27054ad0b069ee2e1ac97f3ccc607680db0c4dccd0ae6822be4367e1c4c35be5"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/float.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5767,
+            "rawSha256": "7503eae108f6828e729e91044ff231ce3a8198d0bbc7b67f0a8d9b4ec69e1fe8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 544,
+            "rawSha256": "b67c7dc51627702441cc1761f20dc7f358e0e9cbfc1d8e690cf16890d3e1a2e7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/posix_limits.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 9224,
+            "rawSha256": "4b10374f6011eb56e0bef1c51e98969fc12749e89e481037a6be2b9421010325"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2380,
+            "rawSha256": "cbaa91c253ba84d99efcd334c7a39906c164d5edf3cde81200a44a606205cdce"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_gen.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5584,
+            "rawSha256": "b15359caff9a96a348d23305b20b6b0f24d667d2614e3e078b0749e3aaedeb75"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2660,
+            "rawSha256": "4a30c765a9bd49b57bba6a0879fdea66f915f606e6f9f4c92abf580668d50999"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 5463,
+            "rawSha256": "4e9622fb9b90e971ee40f1f5b7598fc5067870512db1ace4241333d1329e856b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_4x64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 801,
+            "rawSha256": "42aed583b28bda7982c54a6f63e50c0ae5f9c27d5f66d92ec6bf6c90e765735a"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult_gen.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 973,
+            "rawSha256": "8f514bed441bccf7e34ff05ff49d3a44e9395519a8fdcf176e6aeab7b5dbd5fc"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/util_local_visibility.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 402,
+            "rawSha256": "d47d4a58f40157ab2a298151f366c5ebec8f7a1e7aaba88e36b530b1c01584ca"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2409168,
+            "rawSha256": "1fba19c482de09f566ed9e7bf6a526e4edb59a1cf38218e3ab413000a0e0deda"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2768,
+            "rawSha256": "1e87f35efb7e7e5b6ea1d6ec22bbaeab33ccd4eacc41a9092ee518ece9237ced"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scratch.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2224,
+            "rawSha256": "4af5e1ff665c0418bcc5b1c2de954e7b377f9bdfdd4309e0296938918fac11ef"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/precomputed_ecmult.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1585,
+            "rawSha256": "d792b8a49759deff5f1e4092558fa9ae11d24e02695e44bee63a8f0ba8e18503"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/secp256k1.c",
+            "kind": "actual_ninja_dependency",
+            "bytes": 30470,
+            "rawSha256": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/assumptions.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4667,
+            "rawSha256": "cc875f356cc8f7f272def71f7d7261e44cc27a18a5b668cd8192c84d238e4e68"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_native.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 581,
+            "rawSha256": "b4c52c7ff091083f5eca9879b98641c7a38356a3c5321cbcc22ae1573e7711e1"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 14052,
+            "rawSha256": "a0ffc1e76ae4087ecb0a38bff62924710c5094ba9a209aeadc73a291b2f7b2af"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 18473,
+            "rawSha256": "2c42559c21f23ca02848b76b29c5a2aca36d2fd932b902adfc9ba755ff850f6c"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modinv64_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 37653,
+            "rawSha256": "1254dc7ea941fc4d4ef0a85eed80db58d9e2647a8b8d19238d6afc048d63764d"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3622,
+            "rawSha256": "89ac5d91d64f857038d063dd70eec4b29b4f32aa218c790fe049137c347186cb"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modinv64.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1969,
+            "rawSha256": "b71cf177d768beac28fcb4f0ef545aafaad16ad0f275c70ee4c60b5f7549ac41"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/field_5x52_int128_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 11353,
+            "rawSha256": "9f3071c7da547b94e0e6eabe0dbedc42535ea7c470f1dc891d0a24aa5d19dcf7"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 12113,
+            "rawSha256": "6ba654bd4edc0349d1d7f1dfc25ba2d73dd9f2ecdca8078e384bf7b7837d663f"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scalar_4x64_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 33058,
+            "rawSha256": "92bc1023ee0e53cbd955a779b2f70d8b29bdc51ca02b61f23dda7054455264de"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/group_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 34553,
+            "rawSha256": "f55f65b95486c79ab44b55a767fb0879b27983a119757f9207b3c367478ff29e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 34325,
+            "rawSha256": "ce70d26cb987c9bb2a2477389459437fc2831546c9c14404b58cf7ed07f32cc1"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_const_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 19584,
+            "rawSha256": "07238bcf17c3292bb8198f7f37baf068bdc9a6a57f843c439e220eb08f400607"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_const.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1354,
+            "rawSha256": "4705e7baabcbf8fd1853f8cef45a7f6a3075b98925d91cc209afda2c956942ba"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecmult_gen_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 16891,
+            "rawSha256": "a97fb72b41a12644520c09e9290346e7bd52c48492a74d6c90613e869163f88b"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 18679,
+            "rawSha256": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 10477,
+            "rawSha256": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1164,
+            "rawSha256": "f97753416b0971133ad9d8acf9af02259931d0285a0333a9753201a353070ef6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/eckey_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3439,
+            "rawSha256": "4d327c593520c3f60f7b86d407df0870c26cf58037e4156ba8f92258304fd6b6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/eckey.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1449,
+            "rawSha256": "cf511599285faecd27ace6191eca3945d85bc852b11076a1b1727759a6b03056"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 376,
+            "rawSha256": "5683c02dfc495639da259d80624711c1c449bbaee6186729e399e713a28b4719"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/int128_native_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 2881,
+            "rawSha256": "ecaafefadbde3db034d4f44678096833d2d113fd21b4ff7044095b6153ec03a8"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/scratch_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 3677,
+            "rawSha256": "294a55d429fa4cc9dec46ade345bbb2bfdff4055eb1cbf1ba6168a23e5e74db6"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/selftest.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1659,
+            "rawSha256": "2eda8afb246812b36e9761977c93ed75a95e1ccfbdab1c31ffba4986b937335e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hsort_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 4798,
+            "rawSha256": "2861489c01b927b27d99efe173799a812434748b4addd30d102187ce4f3b66a9"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hsort.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 1685,
+            "rawSha256": "220cb669835d34c252598ecff860c93edda337a9f8c2fc07b2b6cead7d48b284"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modules/recovery/main_impl.h",
+            "kind": "actual_ninja_dependency",
+            "bytes": 6135,
+            "rawSha256": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9"
+          }
+        ]
+      }
+    ]
+  },
+  "nativeExecution": {
+    "device": "emulator-5554",
+    "abi": "x86_64",
+    "androidAPI36": true,
+    "deviceState": "device",
+    "remoteBinaryPath": "/data/local/tmp/superfast-nsp-1791886509123",
+    "pushedBinarySHAExact": true,
+    "actualFullPublicFacts": [
+      {
+        "id": "protocol-transfer-first",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "49355b5a3b8809ed77b801c1f84c903c7c13f09d83eae490e5296707bb160ff4651a1607fc68b0de39dcb8ac79685d20c057e81a7ec30bff60d4cca6fb12920401"
+      },
+      {
+        "id": "protocol-transfer-next",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "10c6d8243f3036735b165d096fd204bad6663a9f98ef8d1159552b20904e07254cb64161a1093a18adb69e8b3e3f0210b6daa0c6553e8531d73bde2ed02c276b01"
+      },
+      {
+        "id": "protocol-transfer-alternate",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "6f8cea368b44f2e38bdf3455010e78cb88af1d80b3100fb570a32756051618694bbb906b6555e7bee2b596444a8adda3c15f100ded14cc312920e743ede8beef00"
+      },
+      {
+        "id": "protocol-close-first",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "3379007c852f102aaa77419ede5ca7c1b1514642933783a41a0af2a01292557b7737f51dad07dd6e247611640851965e63c58c7ad8cc632ad2b2a8cb12ba1b9100"
+      },
+      {
+        "id": "protocol-reopen-return",
+        "publicKeyHex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+        "signatureHex": "ba0b58506131e4e58894e4d5e3b9bf9e0ba63aacab733126a081a168fc45bd46478e5acb41913c69768c2a266f9900b6d5078644bae3cd829902a4e4ffa6f13500"
+      },
+      {
+        "id": "protocol-transfer-postreopen",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "0c519e38d4c54704e78fb843c87ff430cfce93b0225c0540483b73d456acf0f64d883b3f33333c50d427a40ee91a054649ec067ffe9ebe9a0b00a8ed0dfce78201"
+      },
+      {
+        "id": "public-digest-zero",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "a0b37f8fba683cc68f6574cd43b39f0343a50008bf6ccea9d13231d9e7e2e1e411edc8d307254296264aebfc3dc76cd8b668373a072fd64665b50000e9fcce5201"
+      },
+      {
+        "id": "public-digest-order",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "a0b37f8fba683cc68f6574cd43b39f0343a50008bf6ccea9d13231d9e7e2e1e411edc8d307254296264aebfc3dc76cd8b668373a072fd64665b50000e9fcce5201"
+      },
+      {
+        "id": "public-digest-order-plus-one",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "signatureHex": "6673ffad2147741f04772b6f921f0ba6af0c1e77fc439e65c36dedf4092e88984c1a971652e0ada880120ef8025e709fff2080c4a39aae068d12eed009b68c8901"
+      }
+    ],
+    "result": {
+      "result": "passed",
+      "vectors": 9,
+      "assertions": 156,
+      "failures": 0
+    },
+    "all9CompleteKeysAndSignaturesEqualIndependentFacts": true,
+    "actualProductAppInstall": false,
+    "recordedForegroundOrUIOperations": false,
+    "recordedAppDataOrUserKeyOperations": false,
+    "onlyTemporaryCliPushAndMode700": true,
+    "foregroundBeforeAfterMeasured": false,
+    "arm64Runtime": "not_run"
+  },
+  "completeInterop": {
+    "actualNativePackets": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-native-packets.json",
+      "bytes": 5671,
+      "rawSha256": "044c68e1700ef3ac9ac6ede4f5e36f559c814f856034a2597990fc55c31324c3"
+    },
+    "packetCount": 6,
+    "packetCompleteBytesAndRawNativeSignaturesExact": true,
+    "actualLinuxOutput": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-linux-output.json",
+      "kind": "new_actual_linux_public_output",
+      "bytes": 2889,
+      "rawSha256": "8d78ad04532672c606f53b054cb5d541e7a5bd94372005fe019f4b814bc0b88e"
+    },
+    "all6PublicKeyAddressDigestIDExactIndependentFacts": true,
+    "actualResults": [
+      {
+        "caseID": "protocol-transfer-first",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "addressHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "signingDigestHex": "3915b4df15332e6dbf3217b3c8a4060d89093ffb60a9910b4c5ebe5ef01c867a",
+        "candidateTxIDHex": "f5deed9761b00cc5f3009b8dedc52b1273f52df901b1c6f3159597f62f5e8ac6"
+      },
+      {
+        "caseID": "protocol-transfer-next",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "addressHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "signingDigestHex": "c310f9dfdc7ff64ebec4871b79624d0f6ff3cadc423679d571f18ba28ca4ce6b",
+        "candidateTxIDHex": "14f8790fecf041860ccca1900a570bec28f7d44f8eb227b71392b51f7bd514ca"
+      },
+      {
+        "caseID": "protocol-transfer-alternate",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "addressHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "signingDigestHex": "01d7e8a7c66532d8d1996ed337f443ae8369e01f5f796fbab667645e0581c65d",
+        "candidateTxIDHex": "34973911242af8994526e18191daa796578fd5b241790d59d7445a456e9e5577"
+      },
+      {
+        "caseID": "protocol-close-first",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "addressHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "signingDigestHex": "56cfed656ecdd54ed350336ccceb13f9d7b40532d2102455afef1c1a9d9b7cb2",
+        "candidateTxIDHex": "b8fa7b6317ec0c919cba713f813351e47c13f15cfab8b1655a735130b9ef8520"
+      },
+      {
+        "caseID": "protocol-reopen-return",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "04c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee51ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a",
+        "addressHex": "2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "signingDigestHex": "fc249d10cf58035bc4a4ea3165a69561686f45a644e02987a998468e020d5969",
+        "candidateTxIDHex": "eb8bff340ee32bcec72cfcd860041b53096d5e2fb02442adee868317b05e638a"
+      },
+      {
+        "caseID": "protocol-transfer-postreopen",
+        "actualCode": "OK",
+        "cryptographicMatch": true,
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "addressHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "signingDigestHex": "47a4461bc133eb1377da9e2be20ab4ec9be193b72c4ecd1eb3eb288dc479b874",
+        "candidateTxIDHex": "69c041639385176930ec5e7b7dd01f32e7ebdf65ac21cdf82d22869db3cac2bc"
+      }
+    ],
+    "acceptedTransaction": false,
+    "applied": false,
+    "fundsAuthorized": false
+  },
+  "reusedLinuxVerifier": {
+    "record": {
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/linux-interop.json",
+      "kind": "historical_actual_verifier_provenance",
+      "bytes": 36440,
+      "rawSha256": "657475d65fc210b667feffb853d33b80ab7cd9e44853161029753795ba60c3ce"
+    },
+    "priorIndependentReview": {
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/engineering-review.json",
+      "kind": "historical_independent_review",
+      "bytes": 60113,
+      "rawSha256": "7838f7be5c38c30f6088f78f0443bf4d6e6bd9a749155480dd7a60cbe1ca9f31"
+    },
+    "binary": {
+      "path": ".build/aec-1791876765445/account-envelope-interop",
+      "bytes": 5285412,
+      "rawSha256": "844a2d12973da9e97da34f61005617b2a410de112afe95014e707fc249fa978b",
+      "format": "ELF64-LE-x86_64"
+    },
+    "sourceBindingCount": 14,
+    "allCurrentSourceHashesMatchHistorical": true,
+    "loadedPackages": [
+      {
+        "importPath": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "module": {
+          "Path": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+          "Version": "v4.4.0",
+          "Time": "2025-02-20T17:33:47Z",
+          "Indirect": true,
+          "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0",
+          "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4\\@v\\v4.4.0.mod",
+          "GoVersion": "1.17",
+          "Sum": "h1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=",
+          "GoModSum": "h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40="
+        },
+        "fileCount": 13
+      },
+      {
+        "importPath": "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+        "module": {
+          "Path": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+          "Version": "v4.4.0",
+          "Time": "2025-02-20T17:33:47Z",
+          "Indirect": true,
+          "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0",
+          "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4\\@v\\v4.4.0.mod",
+          "GoVersion": "1.17",
+          "Sum": "h1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=",
+          "GoModSum": "h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40="
+        },
+        "fileCount": 3
+      },
+      {
+        "importPath": "golang.org/x/sys/cpu",
+        "module": {
+          "Path": "golang.org/x/sys",
+          "Version": "v0.30.0",
+          "Time": "2025-01-31T15:57:49Z",
+          "Indirect": true,
+          "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0",
+          "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\sys\\@v\\v0.30.0.mod",
+          "GoVersion": "1.18",
+          "Sum": "h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=",
+          "GoModSum": "h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA="
+        },
+        "fileCount": 12
+      },
+      {
+        "importPath": "golang.org/x/crypto/sha3",
+        "module": {
+          "Path": "golang.org/x/crypto",
+          "Version": "v0.33.0",
+          "Time": "2025-02-04T19:03:03Z",
+          "Indirect": true,
+          "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0",
+          "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\crypto\\@v\\v0.33.0.mod",
+          "GoVersion": "1.20",
+          "Sum": "h1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=",
+          "GoModSum": "h1:bVdXmD7IV/4GdElGPozy6U7lWdRXA4qyRVGJV57uQ5M="
+        },
+        "fileCount": 8
+      },
+      {
+        "importPath": "superfast.local/node/internal/protocol/borsh",
+        "module": {
+          "Path": "superfast.local/node",
+          "Version": "v0.0.0",
+          "Replace": {
+            "Path": "../../../superfas-node",
+            "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+            "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+            "GoVersion": "1.24.6"
+          },
+          "Indirect": true,
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 1
+      },
+      {
+        "importPath": "superfast.local/node/internal/protocol/contextwire",
+        "module": {
+          "Path": "superfast.local/node",
+          "Version": "v0.0.0",
+          "Replace": {
+            "Path": "../../../superfas-node",
+            "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+            "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+            "GoVersion": "1.24.6"
+          },
+          "Indirect": true,
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 1
+      },
+      {
+        "importPath": "superfast.local/node/internal/protocol/keyidentity",
+        "module": {
+          "Path": "superfast.local/node",
+          "Version": "v0.0.0",
+          "Replace": {
+            "Path": "../../../superfas-node",
+            "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+            "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+            "GoVersion": "1.24.6"
+          },
+          "Indirect": true,
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 2
+      },
+      {
+        "importPath": "superfast.local/node/internal/protocol/accountwire",
+        "module": {
+          "Path": "superfast.local/node",
+          "Version": "v0.0.0",
+          "Replace": {
+            "Path": "../../../superfas-node",
+            "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+            "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+            "GoVersion": "1.24.6"
+          },
+          "Indirect": true,
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 1
+      },
+      {
+        "importPath": "superfast.local/node/account-proof-candidate",
+        "module": {
+          "Path": "superfast.local/node/account-proof-candidate",
+          "Version": "v0.0.0",
+          "Replace": {
+            "Path": "../account-proof-candidate",
+            "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+            "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate\\go.mod",
+            "GoVersion": "1.24.6"
+          },
+          "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+          "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 1
+      },
+      {
+        "importPath": "superfast.local/node/account-envelope-interop",
+        "module": {
+          "Path": "superfast.local/node/account-envelope-interop",
+          "Main": true,
+          "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+          "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "fileCount": 1
+      }
+    ],
+    "currentLoadedSourceFiles": 43,
+    "allCurrentLoadedSourceHashesMatchHistorical": true,
+    "historicalBuildInfo": "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445\\account-envelope-interop: go1.24.6\n\tpath\tsuperfast.local/node/account-envelope-interop\n\tmod\tsuperfast.local/node/account-envelope-interop\tv0.0.0-20261011144450-b700eac9ef5d+dirty\t\n\tdep\tgithub.com/decred/dcrd/dcrec/secp256k1/v4\tv4.4.0\th1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=\n\tdep\tgolang.org/x/crypto\tv0.33.0\th1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=\n\tdep\tgolang.org/x/sys\tv0.30.0\th1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=\n\tdep\tsuperfast.local/node\tv0.0.0\n\t=>\t../../../superfas-node\t(devel)\t\n\t\n\tdep\tsuperfast.local/node/account-proof-candidate\tv0.0.0\n\t=>\t../account-proof-candidate\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=b700eac9ef5d79be8cd49340fe6ef2711cebe108\n\tbuild\tvcs.time=2026-10-11T14:44:50Z\n\tbuild\tvcs.modified=true\n",
+    "historicalActualBuildInfoAndDependenciesRawVerified": true,
+    "newInputOnly": true,
+    "recompiled": false,
+    "oldSuiteRepeated": false
+  },
+  "reusedCodec": {
+    "record": {
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/client-validation.json",
+      "kind": "historical_actual_codec_provenance",
+      "bytes": 2171,
+      "rawSha256": "27d61b97c14210013c24ca879484bca10834ebf546ff5f50225e401ad6345b3a"
+    },
+    "sourceAndCompiledFingerprintsCurrentAndUnchanged": true,
+    "compiledOrOldSuiteRepeated": false
+  },
+  "independentReference": {
+    "record": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reference-generate.json",
+      "kind": "actual_independent_public_math",
+      "bytes": 51520,
+      "rawSha256": "0332ea4c6a0d7d8f27541cdb7fb653f03d9dc103a3dab56bae2e5a8170859842"
+    },
+    "command": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reference-generate-command.json",
+      "kind": "actual_once_reference_command",
+      "bytes": 3043,
+      "rawSha256": "dfe2aacbdab04c7ee9ed4489b3dc102cd7fbc541d0f4e71fc335a5e2651168e7"
+    },
+    "counts": {
+      "freshSignatureFacts": 9,
+      "protocolEnvelopes": 6,
+      "genericDigestBoundaries": 3,
+      "fullPublicKeys": 9,
+      "fullRecoverableSignatures": 9,
+      "recoveryChecks": 9,
+      "determinismChecks": 9,
+      "candidateTxIDs": 6,
+      "bits2octetsLiteralChecks": 3,
+      "reductionSignatureRelations": 2,
+      "publicKeyAddressAnchors": 4,
+      "keccakAnchors": 2
+    },
+    "loadedFileCount": 127,
+    "loadedFilesAndExecutableRawHashesVerified": true,
+    "curveProvider": "py-ecc==8.0.0",
+    "nonceProvider": "new stdlib hashlib/hmac RFC6979 in this source",
+    "sourceSnapshotExact": true,
+    "preFormatSnapshotAndCurrentParsedEqual": true,
+    "currentFormattedFactsRaw": {
+      "path": "tests/vectors/wallet/native-signature-provider-v0.1.json",
+      "kind": "current_formatted_public_facts",
+      "bytes": 16770,
+      "rawSha256": "faea069af24ee1c0d91e85d740fbd51f920192b23e0c2b7446d17db2309a10fc"
+    },
+    "formattingRecord": {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/pre-format.json",
+      "kind": "format_only_equivalence",
+      "bytes": 1272,
+      "rawSha256": "403577a11c7d3a83c534ecdcd44b11d2132b2eed77d21e4cb3f3046f2c8ed0d5"
+    },
+    "historicalContractHash": "4702e952af2b4909b59078e9f221330a42db6da641c331588cca82a236d22d6d",
+    "currentContractHash": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335",
+    "mathOrOldSuiteReplayed": false
+  },
+  "reviewerHelperHistory": [
+    {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reviewer-acquisition-helper-correction.json",
+      "kind": "preserved_reviewer_file_only_failure",
+      "bytes": 790,
+      "rawSha256": "485bed509ed3f08015e83981944722b17b4310039d3da7e634e4963bc2fcf722"
+    },
+    {
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reviewer-acquisition-license-heading-correction.json",
+      "kind": "preserved_reviewer_file_only_failure",
+      "bytes": 831,
+      "rawSha256": "37109828959fd26a630a4349f6e794fd35bf5ef04fed0c0be92d2fc2f89c5771"
+    }
+  ],
+  "limitations": [
+    "All executed input keys are explicit PUBLIC_TEST scalars1/2 and blinding seeds fixed/public. This is an isolated internal provider consumer, not product wallet signing, native authentication, Keystore, secure key creation/import or per-transaction permission.",
+    "ARM64 built and its complete ELF/config/dependencies are associated, but it was not executed on an ARM device. Emulator x86_64 process is not proof of product app ABI/mobile integration.",
+    "LowS/recid0/1 output facts and ordinary NULL/width/scalar failures were actual exercised; forced highS/recid2/3, allocation/OOM, corrupted-context/fatal integrity, invalid-address/UAF, sanitizer/race and process-kill erasure were not run.",
+    "Volatile controlled-buffer/context clearing and upstream constant-time design/source properties are not independent side-channel/power/cache/fault or complete secret erasure measurements, professional approval or production secret host assurance.",
+    "Actual sequence only pushed a unique temporary CLI to/data/local/tmp, chmod700, queried device ABI/API/hash and executed it. No recorded install/launch/input/product data operations; foreground before/after was not measured and user concurrent interactions are not excluded.",
+    "Official tag/source/archive bodies and all189files are associated, but maintainer GPG verification and independent toolchain supply-chain trust remain unperformed. NDK tool/current-header hashes do not capture every host dynamic runtime DLL.",
+    "CMake compiler/ASM/warning feature probes can report Failed as normal supported-feature detection; both complete configure commands returned0. They are not provider functional tests or a crypto defect.",
+    "Historical successful header/format and first actual API-gate configure failure are preserved. Historical original CMake was not captured before editing; reconstructed bytes precisely match initial reviewed hash. Earlier unsupported ABI-variable inference is withdrawn.",
+    "New native signatures genuinely passed through unchanged shared codec into unchanged real Linux recovery/verification binary; this does not validate funds permission, trusted initial ledger/state/simulation, durable submission, consensus finality, production suite/profile or a full wallet/chain."
+  ],
+  "reviewerExecutedFunctionsOrCommands": false,
+  "candidatePublicSignaturesGenerated": true,
+  "nativeCryptographicCandidateExecuted": true,
+  "walletNativeSigningImplemented": false,
+  "professionalSecurityApproval": false,
+  "productionAccepted": false,
+  "fundsAuthorized": false,
+  "fullWalletComplete": false,
+  "fullChainComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneAcceptance": false
+}

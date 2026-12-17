@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-14T04:36:57.137Z",
+  "result": "failed",
+  "nativeReport": "validation-resume.json",
+  "actualConsumerExit": 1,
+  "actualCounts": {
+    "passed": 18,
+    "failed": 41,
+    "skipped": 1,
+    "topPassed": 1,
+    "topFailed": 7
+  },
+  "source": {
+    "path": "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+    "rawSha256": "5eb8307387247f58e0c70ca73a576284fbbab4e2b4679da683219bd28fd16c96",
+    "beforeFixSnapshot": "before-private-directory-consumer.snapshot"
+  },
+  "observations": "Real Open returned LOG_PATH in file-based cases; no child durable ACK or SIGKILL occurred. Bootstrap parameter and four private error-seam negatives passed. Original consumer and all streams retained.",
+  "sourceFinding": "New consumer used t.TempDir directly although old durablelog requires a caller-owned0700 dir; local Go1.24.6 TempDir numeric children use os.Mkdir(dir,0777) before process umask. Directory mode was not explicitly logged in this first native run; no retroactive claim of its numeric value.",
+  "sdkSource": {
+    "path": "F:/DependencyLibrary/golang/src/testing/testing.go",
+    "bytes": 81160,
+    "rawSha256": "82c63860ac61a0e028e6152ef96d7794a6373ec625e1efbc1870b2781a24bc1f"
+  },
+  "plannedCorrection": "Only new test fixture private directory setup with explicit chmod0700 and real mode/UID observation; retain original guard and all expected bytes/errors. Rerun affected failing tests only, not previously passed alias/input or four scripted poison negatives.",
+  "childFirstOutcome": "failed before ACK, ACK JSON parse saw Go failure output; not a durable recovery pass",
+  "professionalApproval": false
+}

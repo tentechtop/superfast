@@ -1,0 +1,58 @@
+{
+  "testedAt": "2026-10-11T15:44:45.794Z",
+  "platform": "physical Android",
+  "deviceModel": "Xiaomi 2211133C / fuxi",
+  "os": "Android 16",
+  "display": "1080 x 2400",
+  "architecture": "arm64-v8a",
+  "safeAreaContextVersion": "5.7.0",
+  "result": "passed",
+  "scope": "preview installation, visible native first screen, running process and actual Windows runtime HTTP connection only",
+  "previousStartup": "failed with safe-area-context 5.5.2; native crash logs and original receipts preserved",
+  "records": [
+    {
+      "product": "wallet",
+      "artifactSha256": "15f955e9b015d5d166904c9bd929d3b5a8b194fd2ea37f5e60a1899873550fc1",
+      "installation": "passed",
+      "nativeStartup": "passed",
+      "loopbackRuntimeConnection": "passed",
+      "interaction": "user manually entered endpoint and tapped connect; adb install/start/UI dump and observed process check",
+      "appPid": 29464,
+      "runtimePid": 116648,
+      "endpoint": "http://127.0.0.1:19100",
+      "ui": "wallet-connected-ui.xml",
+      "screenshot": "wallet-connected.png"
+    },
+    {
+      "product": "admin",
+      "artifactSha256": "ac40a22ff17202fd2d990ce026cec8e083f6d4d9187a314c2eb29d25cff97204",
+      "installation": "passed",
+      "nativeStartup": "passed",
+      "loopbackRuntimeConnection": "passed",
+      "interaction": "user manually entered endpoint and tapped connect; adb install/start/UI dump and observed process check",
+      "appPid": 31540,
+      "runtimePid": 116648,
+      "endpoint": "http://127.0.0.1:19100",
+      "ui": "admin-connected-ui.xml",
+      "screenshot": "admin-connected.png"
+    }
+  ],
+  "notRun": [
+    "disconnect/timeout/restart recovery",
+    "workspace isolation",
+    "large-font/rotation/screen-reader",
+    "iOS",
+    "mobile node host",
+    "Windows GUI installer"
+  ],
+  "observedVisualIssue": "Android status-bar icons are white on light background; full visual/accessibility acceptance remains open",
+  "automationRejection": "ADB click/input command rejected by automatic approval with blocked by policy and no detailed reason; no rejected input was executed",
+  "fixture": {
+    "nodePid": 116648,
+    "session": 85013,
+    "endpoint": "127.0.0.1:19100",
+    "adbReverse": "tcp:19100 -> tcp:19100",
+    "disposition": "running for current user inspection; inspect identity before stopping",
+    "ownedEmulator": "PID 121272 stopped after exact path/AVD/port check; unauthorized, no emulator app result"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "startedAt": "2026-10-13T06:25:27.671Z",
+  "product": "wallet",
+  "attempt": "c",
+  "result": "passed",
+  "scope": "Current product Android x86_64 bundled preview with AI text UI and native API-credential access. Not chain funds, signing, iOS or release acceptance.",
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/aiClient.ts",
+      "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b"
+    },
+    {
+      "path": "packages/wallet-ui/src/aiNative.ts",
+      "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550"
+    },
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f"
+    },
+    {
+      "path": "packages/wallet-ui/src/WalletHome.tsx",
+      "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12"
+    },
+    {
+      "path": "superfast-wallet/android/settings.gradle",
+      "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852"
+    },
+    {
+      "path": "superfast-wallet/android/app/build.gradle",
+      "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+      "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79"
+    },
+    {
+      "path": "superfast-wallet/App.tsx",
+      "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3"
+    },
+    {
+      "path": "superfast-wallet/index.js",
+      "sha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd"
+    },
+    {
+      "path": "native/ai-access/android/build.gradle",
+      "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2"
+    },
+    {
+      "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+      "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+      "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+      "sha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+      "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+      "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050"
+    }
+  ],
+  "commands": [
+    {
+      "id": "gradle",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        ".build/ai-product-gradle.ps1",
+        "-Product",
+        "wallet"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T06:25:27.679Z",
+      "finishedAt": "2026-10-13T06:26:32.098Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-c-gradle.stdout.raw",
+        "rawSha256": "96af93ee6c1cc52a0c9dd4fdef409c3aa744115f83c08ed2a41045d2b4e9f883",
+        "bytes": 16532
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-c-gradle.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "verify",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        ".build/ai-product-verify.ps1",
+        "-Apk",
+        "F:\\workSpace2029\\superfast\\.build\\ai-product-20261013\\wallet-c\\superfast-wallet-0.0.1-preview-x86_64-ai.apk",
+        "-Product",
+        "wallet"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T06:26:32.136Z",
+      "finishedAt": "2026-10-13T06:26:34.914Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-c-verify.stdout.raw",
+        "rawSha256": "bc23131ea5d347b0128461fc9f2a28468c34b5dd2c55b25f92a2391a11db15b5",
+        "bytes": 4921
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-c-verify.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "apk": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\ai-product-20261013\\wallet-c\\superfast-wallet-0.0.1-preview-x86_64-ai.apk",
+    "bytes": 17841113,
+    "rawSha256": "b066020fe4d94ffb56dd171fbd08a662cbdbdf54b8d1e515482c30f08199a2f4"
+  },
+  "packageVerification": {
+    "result": "passed",
+    "applicationId": "com.superfastwallet.preview",
+    "versionName": "0.0.1-preview",
+    "sha256": "b066020fe4d94ffb56dd171fbd08a662cbdbdf54b8d1e515482c30f08199a2f4",
+    "signerCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "bytecodeVersion": 98,
+    "bundledJavaScriptBytes": 1321568,
+    "embeddedBundleSha256": "0b92c846ca1706cd7bba57fc85fc77863bcd5bf815268341a4401ed1fb972963",
+    "sourceFreshness": {
+      "result": "passed",
+      "product": "wallet",
+      "sourceMapSha256": "5411a235f7c53c52f938de302ce4717a495c2cf7920ec1eb40953ecf9f76c713",
+      "generatedBundleSha256": "0b92c846ca1706cd7bba57fc85fc77863bcd5bf815268341a4401ed1fb972963",
+      "workspaceSources": [
+        {
+          "path": "design-system/studio-material.ts",
+          "sha256": "fddf74cc9062babc795199814ea3f51b3932f8a3aed4266640b1be4263851bad"
+        },
+        {
+          "path": "packages/node-client/src/generated/runtime.ts",
+          "sha256": "94fbaa72630c0c642060d392d410f0a167064ff85d373feb9272845ace732d2a"
+        },
+        {
+          "path": "packages/node-client/src/index.ts",
+          "sha256": "abdd4113f58be7858477f985db20ef66eeb6f186ae228e114b153c7d9b7e2bc6"
+        },
+        {
+          "path": "packages/node-client/src/schema.ts",
+          "sha256": "56f1589408da11d8bfc6d0090cf770d248f5891154b217b562cb5d57552d8425"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountAmounts.ts",
+          "sha256": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountIntent.ts",
+          "sha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountProjection.ts",
+          "sha256": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountProjectionReview.ts",
+          "sha256": "f8c05f815bb6cb7de8a5f576097536e2adbe47a3925cd5cb36a73aec43c8c0ef"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountProjectionReviewNative.ts",
+          "sha256": "42e187e9fc2c17d790ac14e21afc2402436d4a8e0d136abdf69987689f9a43e1"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountReview.ts",
+          "sha256": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+          "sha256": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9"
+        },
+        {
+          "path": "packages/wallet-ui/src/accountReviewNative.ts",
+          "sha256": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c"
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f"
+        },
+        {
+          "path": "packages/wallet-ui/src/aiClient.ts",
+          "sha256": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b"
+        },
+        {
+          "path": "packages/wallet-ui/src/aiNative.ts",
+          "sha256": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550"
+        },
+        {
+          "path": "packages/wallet-ui/src/AppFrame.tsx",
+          "sha256": "16c4c7cf87b79a32b2f919af2c059c759c2cda874f173e264482297bee81e00b"
+        },
+        {
+          "path": "packages/wallet-ui/src/authorization.ts",
+          "sha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67"
+        },
+        {
+          "path": "packages/wallet-ui/src/Button.tsx",
+          "sha256": "83ac1a29e7ee53c2213c39563fbe379f3afa8c489d4c28f8aa077a9654bfd29c"
+        },
+        {
+          "path": "packages/wallet-ui/src/ConnectionPanel.tsx",
+          "sha256": "ee637f4e1577a0fac0d72bcc2f7bd72ca7b9a7eb6827162b43e9d4f469cb12c5"
+        },
+        {
+          "path": "packages/wallet-ui/src/theme.ts",
+          "sha256": "3928081909deb5dec0f82c95f7eb71a20f6ee7213351976e07c6ac8a3fc5fdd8"
+        },
+        {
+          "path": "packages/wallet-ui/src/WalletHome.tsx",
+          "sha256": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e"
+        },
+        {
+          "path": "superfast-wallet/App.tsx",
+          "sha256": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3"
+        },
+        {
+          "path": "superfast-wallet/index.js",
+          "sha256": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd"
+        }
+      ],
+      "scope": "Current bundled workspace source text against composed source map; assets and dependency contents are separate checks"
+    },
+    "nativeArchitectures": [
+      "x86_64"
+    ],
+    "cleartextDomains": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "scope": "APK structure, metadata, signature, bytecode header, native ABI and compiled loopback policy; not installation/device acceptance"
+  },
+  "bundle": {
+    "path": "F:\\workSpace2029\\superfast\\superfast-wallet\\android\\app\\build\\generated\\assets\\react\\preview\\index.android.bundle",
+    "bytes": 1321568,
+    "rawSha256": "0b92c846ca1706cd7bba57fc85fc77863bcd5bf815268341a4401ed1fb972963"
+  },
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T06:26:34.921Z"
+}

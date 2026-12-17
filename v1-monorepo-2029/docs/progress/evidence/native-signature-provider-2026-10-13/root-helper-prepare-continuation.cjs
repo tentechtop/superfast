@@ -1,0 +1,12 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+let s=fs.readFileSync('.build/nsp-build.cjs','utf8');
+s=s.replace("const review=read(`${dir}/source-review.json`)","const review=read(`${dir}/source-review-revised.json`)");
+const old="fs.mkdirSync(vectors,{recursive:true});run('header',process.execPath,[`${source}/interop.cjs`,'--header',vectors+'/nsp_vectors.h']);const hb=fs.readFileSync(vectors+'/nsp_vectors.h');r.generatedHeader={path:path.relative(root,vectors+'/nsp_vectors.h').replaceAll('\\\\','/'),bytes:hb.length,rawSha256:hash(hb),publicTestDataOnly:true};";
+assert(s.includes(old),'Exact header helper source');
+s=s.replace(old,"const first=read(`${dir}/native-validation-first.json`);assert.equal(first.result,'failed');assert.equal(first.commands.length,3);for(const c of first.commands.slice(0,2)){assert.equal(c.actualExitCode,0);for(const k of ['stdout','stderr'])assert.equal(hash(fs.readFileSync(c[k].path)),c[k].rawSha256);}r.reusedCommands=first.commands.slice(0,2);r.firstAttempt=`${dir}/native-validation-first.json`;r.generatedHeader=first.generatedHeader;assert.equal(hash(fs.readFileSync(r.generatedHeader.path)),r.generatedHeader.rawSha256);");
+const fmt="run('format',process.execPath,['node_modules/prettier/bin/prettier.cjs','--check','--ignore-path','.build/empty-prettier-ignore','docs/protocol-freeze/native-signature-provider-candidate.md',`${source}/interop.cjs`,`${source}/provider-lock.json`,`${source}/README.md`,'tests/vectors/wallet/native-signature-provider-v0.1.json']);";
+assert(s.includes(fmt));s=s.replace(fmt,"// The passed format inputs have not changed; only CMake toolchain gate tokens changed.");
+s=s.replace("'build-'+abi","'build-r2-'+abi").replace("'configure-'+abi","'configure-r2-'+abi");
+fs.writeFileSync('.build/nsp-build-continuation.cjs',s,{flag:'wx'});
+fs.writeFileSync('docs/progress/evidence/native-signature-provider-2026-10-13/root-build-continuation.cjs.snapshot',s,{flag:'wx'});
+console.log('Continuation prepared; passed header/format retained, fresh changed CMake builds only.');

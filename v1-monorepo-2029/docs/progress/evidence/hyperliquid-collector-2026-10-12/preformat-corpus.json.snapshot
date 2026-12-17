@@ -1,0 +1,175 @@
+{
+  "format": "superfast.f6.price-quantum-vectors.v1",
+  "version": "0.1.0",
+  "scope": "Synthetic arithmetic carrier facts only; no provider, freshness, market eligibility, signature, report acceptance, ledger, or trade authorization.",
+  "contract": {
+    "maxRawBytes": 256,
+    "maxDecimals": 18,
+    "maxUintDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "syntax": "ASCII (0|[1-9][0-9]*)(\\.[0-9]+)?",
+    "failureOrder": [
+      "limits",
+      "syntax",
+      "precision",
+      "zero",
+      "overflow"
+    ],
+    "fractionRule": "Trim trailing zero digits, require remaining fraction length <= decimals, and scale exactly without rounding."
+  },
+  "cases": [
+    {
+      "id": "unit-integer",
+      "raw": "1",
+      "decimals": 0,
+      "expectedError": null,
+      "expectedUintDecimal": "1"
+    },
+    {
+      "id": "synthetic-btc-like-decimal",
+      "raw": "61234.5678",
+      "decimals": 4,
+      "expectedError": null,
+      "expectedUintDecimal": "612345678"
+    },
+    {
+      "id": "fraction-trailing-zeros",
+      "raw": "12.340000",
+      "decimals": 2,
+      "expectedError": null,
+      "expectedUintDecimal": "1234"
+    },
+    {
+      "id": "smallest-18-decimal-quantum",
+      "raw": "0.000000000000000001",
+      "decimals": 18,
+      "expectedError": null,
+      "expectedUintDecimal": "1"
+    },
+    {
+      "id": "integer-scaled-18",
+      "raw": "7",
+      "decimals": 18,
+      "expectedError": null,
+      "expectedUintDecimal": "7000000000000000000"
+    },
+    {
+      "id": "zero-integer",
+      "raw": "0",
+      "decimals": 0,
+      "expectedError": "zero",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "zero-fraction-trim-before-precision",
+      "raw": "0.000",
+      "decimals": 0,
+      "expectedError": "zero",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "negative-sign",
+      "raw": "-1",
+      "decimals": 0,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "exponent",
+      "raw": "1e2",
+      "decimals": 2,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "leading-zero-integer",
+      "raw": "01",
+      "decimals": 0,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "leading-zeros-before-fraction",
+      "raw": "00.1",
+      "decimals": 1,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "whitespace",
+      "raw": " 1",
+      "decimals": 0,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "missing-integer",
+      "raw": ".1",
+      "decimals": 1,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "empty-fraction",
+      "raw": "1.",
+      "decimals": 1,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "non-ascii-digit",
+      "raw": "١",
+      "decimals": 0,
+      "expectedError": "syntax",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "significant-overprecision",
+      "raw": "1.001",
+      "decimals": 2,
+      "expectedError": "precision",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "all-fraction-zeros-integer-precision",
+      "raw": "1.000",
+      "decimals": 0,
+      "expectedError": null,
+      "expectedUintDecimal": "1"
+    },
+    {
+      "id": "uint256-exact-maximum",
+      "raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "decimals": 0,
+      "expectedError": null,
+      "expectedUintDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+    },
+    {
+      "id": "uint256-one-over-maximum",
+      "raw": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "decimals": 0,
+      "expectedError": "overflow",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "raw-byte-boundary-256",
+      "raw": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decimals": 0,
+      "expectedError": null,
+      "expectedUintDecimal": "1"
+    },
+    {
+      "id": "raw-byte-over-boundary-257",
+      "raw": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decimals": 0,
+      "expectedError": "limits",
+      "expectedUintDecimal": null
+    },
+    {
+      "id": "invalid-decimals-before-syntax",
+      "raw": "not-a-price",
+      "decimals": 19,
+      "expectedError": "limits",
+      "expectedUintDecimal": null
+    }
+  ]
+}

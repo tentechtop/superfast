@@ -1,0 +1,835 @@
+{
+  "format": "superfast.wallet-ai-chat.source-review.v1",
+  "recordedAt": "2026-10-13T06:29:02.665Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "scope": "Independent static source review of new product AI configuration/text chat, shared native Android library and product registration. New pure-client functional testing is separately scoped; static approval does not establish native/product execution or full wallet/chain acceptance.",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "bindings": [
+    {
+      "path": "docs/ai-chat-implementation.md",
+      "kind": "reviewed_source",
+      "bytes": 5513,
+      "rawSha256": "9393206b83dbbb9963c939bd429cfd5c60781b2ec38c6a7b7b09a06985bbf4ac",
+      "sha256LF": "9393206b83dbbb9963c939bd429cfd5c60781b2ec38c6a7b7b09a06985bbf4ac"
+    },
+    {
+      "path": "packages/wallet-ui/src/aiClient.ts",
+      "kind": "reviewed_source",
+      "bytes": 11512,
+      "rawSha256": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+      "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b"
+    },
+    {
+      "path": "packages/wallet-ui/src/aiNative.ts",
+      "kind": "reviewed_source",
+      "bytes": 2912,
+      "rawSha256": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+      "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550"
+    },
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "kind": "reviewed_source",
+      "bytes": 27546,
+      "rawSha256": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+      "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f"
+    },
+    {
+      "path": "packages/wallet-ui/src/WalletHome.tsx",
+      "kind": "reviewed_source",
+      "bytes": 2158,
+      "rawSha256": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+      "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "kind": "reviewed_source",
+      "bytes": 1871,
+      "rawSha256": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+      "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "kind": "reviewed_source",
+      "bytes": 774,
+      "rawSha256": "860c4afaf29df8c12ff00d1b2a1d2a1a93e85cdd1be4e24bbd30067c8eb704dd",
+      "sha256LF": "860c4afaf29df8c12ff00d1b2a1d2a1a93e85cdd1be4e24bbd30067c8eb704dd"
+    },
+    {
+      "path": "tests/wallet-ai-client.test.cjs",
+      "kind": "reviewed_source",
+      "bytes": 23750,
+      "rawSha256": "2835fdf583c6e6e807b627063edc41af61d35034e0008d1be5f0d940f528adfe",
+      "sha256LF": "2835fdf583c6e6e807b627063edc41af61d35034e0008d1be5f0d940f528adfe"
+    },
+    {
+      "path": "native/ai-access/android/build.gradle",
+      "kind": "reviewed_source",
+      "bytes": 545,
+      "rawSha256": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+      "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2"
+    },
+    {
+      "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+      "kind": "reviewed_source",
+      "bytes": 149,
+      "rawSha256": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+      "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+      "kind": "reviewed_source",
+      "bytes": 5819,
+      "rawSha256": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+      "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+      "kind": "reviewed_source",
+      "bytes": 5252,
+      "rawSha256": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+      "sha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+      "kind": "reviewed_source",
+      "bytes": 12796,
+      "rawSha256": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+      "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+      "kind": "reviewed_source",
+      "bytes": 554,
+      "rawSha256": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+      "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050"
+    },
+    {
+      "path": "superfast-wallet/App.tsx",
+      "kind": "reviewed_source",
+      "bytes": 417,
+      "rawSha256": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+      "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3"
+    },
+    {
+      "path": "superfast-admin/App.tsx",
+      "kind": "reviewed_source",
+      "bytes": 4118,
+      "rawSha256": "ba815abaec3caae72a609e92a90911781325d5d6f3f4e3610b9f6a20e35ca861",
+      "sha256LF": "ba815abaec3caae72a609e92a90911781325d5d6f3f4e3610b9f6a20e35ca861"
+    },
+    {
+      "path": "superfast-wallet/android/settings.gradle",
+      "kind": "reviewed_source",
+      "bytes": 467,
+      "rawSha256": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+      "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852"
+    },
+    {
+      "path": "superfast-admin/android/settings.gradle",
+      "kind": "reviewed_source",
+      "bytes": 466,
+      "rawSha256": "926ca5cecd008e71091c9ea01bbf0932af16864a77b0c4c5486ae035cedc3b5f",
+      "sha256LF": "926ca5cecd008e71091c9ea01bbf0932af16864a77b0c4c5486ae035cedc3b5f"
+    },
+    {
+      "path": "superfast-wallet/android/app/build.gradle",
+      "kind": "reviewed_source",
+      "bytes": 6224,
+      "rawSha256": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+      "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4"
+    },
+    {
+      "path": "superfast-admin/android/app/build.gradle",
+      "kind": "reviewed_source",
+      "bytes": 6222,
+      "rawSha256": "ac7918465683383c7800d67a28a25ddc07b94ee7aaec88bdf7c4ca31a7b40113",
+      "sha256LF": "ac7918465683383c7800d67a28a25ddc07b94ee7aaec88bdf7c4ca31a7b40113"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+      "kind": "reviewed_source",
+      "bytes": 888,
+      "rawSha256": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+      "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79"
+    },
+    {
+      "path": "superfast-admin/android/app/src/main/java/com/superfastadmin/MainApplication.kt",
+      "kind": "reviewed_source",
+      "bytes": 887,
+      "rawSha256": "0e0bec990a050f933f38f7993e383d5dffd8a1307b3f42f618c5fcd43e867a91",
+      "sha256LF": "0e0bec990a050f933f38f7993e383d5dffd8a1307b3f42f618c5fcd43e867a91"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/preview/AndroidManifest.xml",
+      "kind": "reviewed_source",
+      "bytes": 451,
+      "rawSha256": "1f4f084c13899de17724c3f3266754e07d1edbdacf6389312765a8a192c0d4d5",
+      "sha256LF": "1f4f084c13899de17724c3f3266754e07d1edbdacf6389312765a8a192c0d4d5"
+    },
+    {
+      "path": "superfast-admin/android/app/src/preview/AndroidManifest.xml",
+      "kind": "reviewed_source",
+      "bytes": 451,
+      "rawSha256": "1f4f084c13899de17724c3f3266754e07d1edbdacf6389312765a8a192c0d4d5",
+      "sha256LF": "1f4f084c13899de17724c3f3266754e07d1edbdacf6389312765a8a192c0d4d5"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/preview/res/xml/preview_network_security_config.xml",
+      "kind": "reviewed_source",
+      "bytes": 342,
+      "rawSha256": "9187f485f22fde712aea8de5243664710440a9ee08e9f1b172978eef96a15001",
+      "sha256LF": "9187f485f22fde712aea8de5243664710440a9ee08e9f1b172978eef96a15001"
+    },
+    {
+      "path": "superfast-admin/android/app/src/preview/res/xml/preview_network_security_config.xml",
+      "kind": "reviewed_source",
+      "bytes": 342,
+      "rawSha256": "9187f485f22fde712aea8de5243664710440a9ee08e9f1b172978eef96a15001",
+      "sha256LF": "9187f485f22fde712aea8de5243664710440a9ee08e9f1b172978eef96a15001"
+    },
+    {
+      "path": "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/bridge/ReactContext.java",
+      "kind": "locked_readonly_reference",
+      "bytes": 18316,
+      "rawSha256": "dc8d655c36d4cbdea37530ec3efdb8a75630aed331b3932d74af11893d891662",
+      "sha256LF": "dc8d655c36d4cbdea37530ec3efdb8a75630aed331b3932d74af11893d891662"
+    },
+    {
+      "path": "node_modules/react-native/Libraries/Blob/URL.js",
+      "kind": "locked_readonly_reference",
+      "bytes": 6514,
+      "rawSha256": "8d5ee781805c74a16a5a04b0eb069d3bb69a7705e4a0c9ad1e2c8a96d20929db",
+      "sha256LF": "8d5ee781805c74a16a5a04b0eb069d3bb69a7705e4a0c9ad1e2c8a96d20929db"
+    }
+  ],
+  "sha256LFBindingDigest": "1e37e9d0e5218f271b8e1ce952b215502331ecb04db010026b2941d27ae64526",
+  "evidence": [
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-first.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 2338,
+      "rawSha256": "f0791ec3b6991b24a50d36111bd2f7de12cd8534a0794eb43f45ec537b653010",
+      "sha256LF": "f0791ec3b6991b24a50d36111bd2f7de12cd8534a0794eb43f45ec537b653010"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-second.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 2343,
+      "rawSha256": "eb102d03d906d32f22da1a00484645b8e72c8b057f005924240d195011442995",
+      "sha256LF": "eb102d03d906d32f22da1a00484645b8e72c8b057f005924240d195011442995"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-third.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 2338,
+      "rawSha256": "9da2c58dd5e967bd5b0f3a4adb233c2e2855ecdb9352a3a8a8db74aebcf1ba5b",
+      "sha256LF": "9da2c58dd5e967bd5b0f3a4adb233c2e2855ecdb9352a3a8a8db74aebcf1ba5b"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-fourth.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 2346,
+      "rawSha256": "9246a3404dd0634d20aface078464e224bcbb82189b05c1803f24c06fd0f163c",
+      "sha256LF": "9246a3404dd0634d20aface078464e224bcbb82189b05c1803f24c06fd0f163c"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-reviewer-test-history.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 2122,
+      "rawSha256": "00f5e50faaff52ab5399fe665c39d81d24770f2915666d2780000ce19d265b4c",
+      "sha256LF": "00f5e50faaff52ab5399fe665c39d81d24770f2915666d2780000ce19d265b4c"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-reviewer-test-history-supplement.json",
+      "kind": "reviewer_actual_evidence",
+      "bytes": 4226,
+      "rawSha256": "9033e85ea688e319c1c599c4c77e4c5b32481bc0ce921bbe6d881607f49cf6c6",
+      "sha256LF": "9033e85ea688e319c1c599c4c77e4c5b32481bc0ce921bbe6d881607f49cf6c6"
+    }
+  ],
+  "rootValidation": {
+    "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/formal-validation.json",
+    "kind": "root_actual_validation",
+    "bytes": 7390,
+    "rawSha256": "90cd00e709cb15d4bd8ee072ae7f577131f4aad2fa8fbc57fdad89cc51cc283b",
+    "sha256LF": "90cd00e709cb15d4bd8ee072ae7f577131f4aad2fa8fbc57fdad89cc51cc283b",
+    "producer": "root",
+    "independentFunctionalRerun": false,
+    "actualCommands": [
+      {
+        "id": "product-types",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "actualExitCode": 0
+      },
+      {
+        "id": "shared-types",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "node_modules/typescript/bin/tsc",
+          "-p",
+          "tsconfig.shared.json",
+          "--noEmit"
+        ],
+        "actualExitCode": 0
+      },
+      {
+        "id": "lint",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "node_modules/eslint/bin/eslint.js",
+          "packages/wallet-ui/src/aiClient.ts",
+          "packages/wallet-ui/src/aiNative.ts",
+          "packages/wallet-ui/src/AiChatPanel.tsx",
+          "packages/wallet-ui/src/WalletHome.tsx"
+        ],
+        "actualExitCode": 0
+      },
+      {
+        "id": "format",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "node_modules/prettier/bin/prettier.cjs",
+          "--check",
+          "--ignore-path",
+          ".build/empty-prettier-ignore",
+          "packages/wallet-ui/src/aiClient.ts",
+          "packages/wallet-ui/src/aiNative.ts",
+          "packages/wallet-ui/src/AiChatPanel.tsx",
+          "packages/wallet-ui/src/WalletHome.tsx",
+          "packages/wallet-ui/src/index.ts",
+          "tsconfig.shared.json",
+          "docs/ai-chat-implementation.md"
+        ],
+        "actualExitCode": 0
+      }
+    ],
+    "associatedBindings": [
+      {
+        "path": "packages/wallet-ui/src/aiClient.ts",
+        "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+        "currentSha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+        "matchesCurrent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/aiNative.ts",
+        "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+        "currentSha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+        "matchesCurrent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+        "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+        "currentSha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+        "matchesCurrent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/WalletHome.tsx",
+        "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+        "currentSha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+        "matchesCurrent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/index.ts",
+        "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+        "currentSha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+        "matchesCurrent": true
+      },
+      {
+        "path": "tsconfig.shared.json",
+        "sha256LF": "860c4afaf29df8c12ff00d1b2a1d2a1a93e85cdd1be4e24bbd30067c8eb704dd",
+        "currentSha256LF": "860c4afaf29df8c12ff00d1b2a1d2a1a93e85cdd1be4e24bbd30067c8eb704dd",
+        "matchesCurrent": true
+      },
+      {
+        "path": "tests/wallet-ai-client.test.cjs",
+        "sha256LF": "2835fdf583c6e6e807b627063edc41af61d35034e0008d1be5f0d940f528adfe",
+        "currentSha256LF": "2835fdf583c6e6e807b627063edc41af61d35034e0008d1be5f0d940f528adfe",
+        "matchesCurrent": true
+      },
+      {
+        "path": "docs/ai-chat-implementation.md",
+        "sha256LF": "9393206b83dbbb9963c939bd429cfd5c60781b2ec38c6a7b7b09a06985bbf4ac",
+        "currentSha256LF": "9393206b83dbbb9963c939bd429cfd5c60781b2ec38c6a7b7b09a06985bbf4ac",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-wallet/android/settings.gradle",
+        "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+        "currentSha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-wallet/android/app/build.gradle",
+        "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+        "currentSha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+        "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+        "currentSha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-admin/android/settings.gradle",
+        "sha256LF": "926ca5cecd008e71091c9ea01bbf0932af16864a77b0c4c5486ae035cedc3b5f",
+        "currentSha256LF": "926ca5cecd008e71091c9ea01bbf0932af16864a77b0c4c5486ae035cedc3b5f",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-admin/android/app/build.gradle",
+        "sha256LF": "ac7918465683383c7800d67a28a25ddc07b94ee7aaec88bdf7c4ca31a7b40113",
+        "currentSha256LF": "ac7918465683383c7800d67a28a25ddc07b94ee7aaec88bdf7c4ca31a7b40113",
+        "matchesCurrent": true
+      },
+      {
+        "path": "superfast-admin/android/app/src/main/java/com/superfastadmin/MainApplication.kt",
+        "sha256LF": "0e0bec990a050f933f38f7993e383d5dffd8a1307b3f42f618c5fcd43e867a91",
+        "currentSha256LF": "0e0bec990a050f933f38f7993e383d5dffd8a1307b3f42f618c5fcd43e867a91",
+        "matchesCurrent": true
+      },
+      {
+        "path": "native/ai-access/android/build.gradle",
+        "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+        "currentSha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+        "matchesCurrent": true
+      },
+      {
+        "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+        "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+        "currentSha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+        "matchesCurrent": true
+      },
+      {
+        "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+        "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+        "currentSha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+        "matchesCurrent": true
+      },
+      {
+        "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+        "sha256LF": "ea024c61117c758624e5591015ff741d14d3bb2a082663e4464d163657e099db",
+        "currentSha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+        "matchesCurrent": false
+      },
+      {
+        "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+        "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+        "currentSha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+        "matchesCurrent": true
+      },
+      {
+        "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+        "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+        "currentSha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+        "matchesCurrent": true
+      }
+    ],
+    "classification": "Actual root product/shared TypeScript, targeted lint/format only; does not compile Kotlin. Only separately reviewed AiConfigVault native SDK compatibility revision may postdate this run; all JS/test bindings must match without rerun."
+  },
+  "rootBuildHistory": [
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-a-build.json",
+      "kind": "root_actual_build_history",
+      "bytes": 4594,
+      "rawSha256": "b11b66ab21666449fa4d28f1087a871206da03abffdcb8a8adbfd8d04d7d832e",
+      "sha256LF": "b11b66ab21666449fa4d28f1087a871206da03abffdcb8a8adbfd8d04d7d832e",
+      "producer": "root",
+      "independentBuildRerun": false,
+      "result": "failed",
+      "actualExitCode": 1,
+      "actualCommands": [
+        {
+          "id": "gradle",
+          "actualExitCode": 1
+        }
+      ],
+      "currentAssociation": [
+        {
+          "path": "packages/wallet-ui/src/aiClient.ts",
+          "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "currentSha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/aiNative.ts",
+          "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "currentSha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "currentSha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/WalletHome.tsx",
+          "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "currentSha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "currentSha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/settings.gradle",
+          "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "currentSha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/build.gradle",
+          "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "currentSha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+          "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "currentSha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/App.tsx",
+          "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "currentSha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/index.js",
+          "sha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "currentSha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/build.gradle",
+          "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "currentSha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+          "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "currentSha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+          "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "currentSha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+          "sha256LF": "ea024c61117c758624e5591015ff741d14d3bb2a082663e4464d163657e099db",
+          "currentSha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+          "matchesCurrent": false
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+          "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "currentSha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+          "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "currentSha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "matchesCurrent": true
+        }
+      ],
+      "classification": "Actual offline missing-cache failure."
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-b-build.json",
+      "kind": "root_actual_build_history",
+      "bytes": 4592,
+      "rawSha256": "bdecbf85425efa8b1738db0a57281bb8e6f7fd75ad2a0f28e9ea1a9f5f6d6923",
+      "sha256LF": "bdecbf85425efa8b1738db0a57281bb8e6f7fd75ad2a0f28e9ea1a9f5f6d6923",
+      "producer": "root",
+      "independentBuildRerun": false,
+      "result": "failed",
+      "actualExitCode": 1,
+      "actualCommands": [
+        {
+          "id": "gradle",
+          "actualExitCode": 1
+        }
+      ],
+      "currentAssociation": [
+        {
+          "path": "packages/wallet-ui/src/aiClient.ts",
+          "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "currentSha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/aiNative.ts",
+          "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "currentSha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "currentSha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/WalletHome.tsx",
+          "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "currentSha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "currentSha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/settings.gradle",
+          "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "currentSha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/build.gradle",
+          "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "currentSha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+          "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "currentSha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/App.tsx",
+          "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "currentSha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/index.js",
+          "sha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "currentSha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/build.gradle",
+          "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "currentSha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+          "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "currentSha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+          "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "currentSha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+          "sha256LF": "ea024c61117c758624e5591015ff741d14d3bb2a082663e4464d163657e099db",
+          "currentSha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+          "matchesCurrent": false
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+          "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "currentSha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+          "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "currentSha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "matchesCurrent": true
+        }
+      ],
+      "classification": "Actual Kotlin compilation O_DIRECTORY SDK failure, preceding the narrowly reviewed vault revision."
+    },
+    {
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-c-build.json",
+      "kind": "root_actual_build_history",
+      "bytes": 10490,
+      "rawSha256": "98ca5ac022271576b97d72c41c4bddaac553269b368d1cfa825dd09842e604ab",
+      "sha256LF": "98ca5ac022271576b97d72c41c4bddaac553269b368d1cfa825dd09842e604ab",
+      "producer": "root",
+      "independentBuildRerun": false,
+      "result": "passed",
+      "actualExitCode": 0,
+      "actualCommands": [
+        {
+          "id": "gradle",
+          "actualExitCode": 0
+        },
+        {
+          "id": "verify",
+          "actualExitCode": 0
+        }
+      ],
+      "currentAssociation": [
+        {
+          "path": "packages/wallet-ui/src/aiClient.ts",
+          "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "currentSha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/aiNative.ts",
+          "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "currentSha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "currentSha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/WalletHome.tsx",
+          "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "currentSha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e",
+          "matchesCurrent": true
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "currentSha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/settings.gradle",
+          "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "currentSha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/build.gradle",
+          "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "currentSha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+          "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "currentSha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/App.tsx",
+          "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "currentSha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3",
+          "matchesCurrent": true
+        },
+        {
+          "path": "superfast-wallet/index.js",
+          "sha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "currentSha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/build.gradle",
+          "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "currentSha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+          "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "currentSha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+          "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "currentSha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+          "sha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+          "currentSha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+          "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "currentSha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1",
+          "matchesCurrent": true
+        },
+        {
+          "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+          "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "currentSha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050",
+          "matchesCurrent": true
+        }
+      ],
+      "classification": "Root actual Gradle and package-verification commands exit zero with revised native source binding; package/runtime evidence not independently re-executed by this source review."
+    }
+  ],
+  "reviewerFunctionalValidation": {
+    "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-fourth.json",
+    "actualExitCode": 0,
+    "tests": {
+      "tests": 109,
+      "pass": 109,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourceStable": true,
+    "scope": "Only new pure client, exact public fixtures, and actual localhost Node HTTP. No real credential or product fixture. No native/Keystore/Android lifecycle/network execution, ADB or build."
+  },
+  "reviewedProperties": [
+    "Pure-client endpoint policy parses its supported grammar independently of variable RN URL getters; TLS or exact loopback HTTP only, no authority credentials, query, fragment, arbitrary routes or ambiguous numeric host spellings.",
+    "Exact plain/null-prototype own data config/message fields, copied primitive values, fixed request routes, actual bounded model discovery, and exact reasoning-effort selection; provider refusal has no retry or automatic downgrade.",
+    "Request serialization is bounded by UTF8 bytes at 128KiB; JSON response UTF8 bytes at 1MiB; model/message/text budgets remain explicit. Buffer oracle tests verify exact byte edges independently, including valid surrogate pairs.",
+    "The supplied API credential is only the native Authorization Bearer value; literal or escaped credential is excluded from request body by client/native checks, including selected/provider model IDs and accepted response text. Typical private-key/mnemonic labelled inputs are locally rejected. This is not a universal secret detector.",
+    "safeAiError makes a fresh whitelisted fixed instance from own data descriptors; native translation is fixed and does not forward provider bodies, error text, arbitrary codes or getter values to UI/logs.",
+    "UI endpoint changes clear draft credential; model list carries normalized endpoint plus credential ownership; send requires the saved source match and an actual text-candidate model. Closing another-source draft cannot make its models usable with old credentials.",
+    "UI uses operation identity plus epoch and actual active/focus state for completion; accepted complete replies alone append user/assistant history. Secret-input rejection does not enter history or restore secret composer content. Hide/background/settings/clear/unmount cancel old HTTP and invalidate late updates.",
+    "UI effect callbacks are owned by each subscription setup with a listening flag; old queued callbacks cannot revive or pause a later setup. Shared WalletHome forwards admin workspace active state and retains unknown assets at the top.",
+    "Native config is exactly four fields; AndroidKeyStore AES256/GCM randomized IV with package/version AAD, encrypted AtomicFile under noBackupFilesDir, FD/directory sync and exact published ciphertext check. Corrupt/failed storage is fixed rejection; no plaintext/AsyncStorage or wallet-key fallback.",
+    "Native HTTP uses four nonqueued workers, a bounded config queue, active request ownership, actual disconnect cancellation, 10s connect/20s read/60s total limits and bounded strict UTF8 response decoding. Redirect following is disabled on each connection and non2xx bodies are not read; default TLS verification is retained.",
+    "Native LifecycleEventListener closes foreground acceptance and aborts/rejects accepted HTTP on host pause/destroy; request registration and successful settlement are serialized against pause. Actual lifecycle state checks prevent stale queued resume from reopening networking; invalidate removes listener and stops all executors.",
+    "Text-only adapter and native methods expose no tools/functions/signing/broadcast/funds endpoint, no fake balances/model replies, no trust promotion or full-chain completion. Unsupported native platforms fail unavailable."
+  ],
+  "observationHistory": [
+    "First and second targeted attempt failures were reviewer VM Babel require omissions, corrected in test-only code. They are retained and are not product-defect evidence.",
+    "Third attempt demonstrated the then-current client rejecting valid IPv6 loopback with the actual locked RN URL implementation inside a Node VM. Current self parser passes that same observation in fourth; this is not an actual Android IPv6 acceptance claim.",
+    "Current native lifecycle revision was reviewed after explicit root authorization; earlier native-code-author-observations hashes describe the pre-lifecycle source and are not used as current source bindings.",
+    "Actual first product native build failed for offline dependency cache absence; online second attempt reached Kotlin and failed at SDK unavailable O_DIRECTORY. Historical build raws are retained by root. New directory open/check/fsync revision is static source reviewed separately and does not inherit native compilation success from TypeScript results."
+  ],
+  "limitations": [
+    "Source review and Node HTTP fixtures do not prove Android Keystore, native cancellation/background/redirect/timeout/limits, APK maps/install, product interaction or live user API service. Those need separately bound actual root evidence.",
+    "Preview network security XML explicitly permits HTTP 127.0.0.1 and localhost, while client/native policy also accepts [::1]. Android IPv6 HTTP behavior has not been established by this review; no inferred device-success claim is made.",
+    "Plain config/credential strings exist transiently in app memory and native request header construction; encrypted storage does not establish hardware backing, hostile OS protection or universal secret detection.",
+    "Text-model filtering is a local candidate heuristic; actual provider request determines compatibility. No effort-support claim is inferred from list discovery.",
+    "iOS implementation, long-term chat/memory, wallet key creation/recovery/signing, Agent transaction tools, whole-system/full protocol freeze, professional security approval and software milestone acceptance remain outside this review."
+  ],
+  "fullProtocolFrozen": false,
+  "walletFundsCapabilityValidated": false,
+  "fullChainComplete": false,
+  "milestoneAcceptance": false
+}

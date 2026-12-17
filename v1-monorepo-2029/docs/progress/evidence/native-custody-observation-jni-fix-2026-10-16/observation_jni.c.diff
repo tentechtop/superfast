@@ -1,0 +1,31 @@
+diff --git a/docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/observation_jni.c.before b/native/wallet-custody/observation/observation_jni.c
+index 26fb075..bf778e8 100644
+--- a/docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16/observation_jni.c.before
++++ b/native/wallet-custody/observation/observation_jni.c
+@@ -5,11 +5,22 @@
+ static void put(uint8_t *p,uint64_t v,unsigned n){for(unsigned i=0;i<n;++i)p[i]=(uint8_t)(v>>(8*i));}
+ typedef struct{JNIEnv *env;jobject adapter;} key_call;
+ static int keys(void *context,const uint8_t *wallet,co_key_facts *out){
+-  key_call *call=context;JNIEnv *env=call->env;jbyteArray id=NULL;jlongArray result=NULL;jclass type=(*env)->GetObjectClass(env,call->adapter);int valid=0;
+-  if(wallet){id=(*env)->NewByteArray(env,16);if(id)(*env)->SetByteArrayRegion(env,id,0,16,(const jbyte*)wallet);if(!id)goto done;}
+-  if(!type)goto done;jmethodID method=(*env)->GetMethodID(env,type,"keyFacts","([B)[J");if(!method)goto done;
++  key_call *call=context;JNIEnv *env=call->env;jbyteArray id=NULL;jlongArray result=NULL;jclass type=NULL;int valid=0;
++  if((*env)->ExceptionCheck(env))goto done;
++  type=(*env)->GetObjectClass(env,call->adapter);
++  if((*env)->ExceptionCheck(env)||!type)goto done;
++  if(wallet){
++    id=(*env)->NewByteArray(env,16);
++    if((*env)->ExceptionCheck(env)||!id)goto done;
++    (*env)->SetByteArrayRegion(env,id,0,16,(const jbyte*)wallet);
++    if((*env)->ExceptionCheck(env))goto done;
++  }
++  jmethodID method=(*env)->GetMethodID(env,type,"keyFacts","([B)[J");
++  if((*env)->ExceptionCheck(env)||!method)goto done;
+   result=(jlongArray)(*env)->CallObjectMethod(env,call->adapter,method,id);
+-  if((*env)->ExceptionCheck(env)||!result||(*env)->GetArrayLength(env,result)!=2)goto done;
++  if((*env)->ExceptionCheck(env)||!result)goto done;
++  jsize length=(*env)->GetArrayLength(env,result);
++  if((*env)->ExceptionCheck(env)||length!=2)goto done;
+   jlong values[2];(*env)->GetLongArrayRegion(env,result,0,2,values);
+   if(!(*env)->ExceptionCheck(env)&&(values[0]==0||values[0]==1)&&values[1]>=0){out->known_key_exists=(int)values[0];out->unowned_keys=(uint64_t)values[1];valid=1;}
+ done:

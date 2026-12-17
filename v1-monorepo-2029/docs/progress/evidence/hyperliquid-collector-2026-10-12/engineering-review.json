@@ -1,0 +1,412 @@
+{
+  "format": "superfast.engineering-review.v1",
+  "batch": "F6-HYPERLIQUID-COLLECTOR-20261012",
+  "version": "0.1.0",
+  "status": "passed",
+  "reviewedAtUtc": "2026-10-12T07:45:46.881Z",
+  "reviewer": "/root/collector_independent_review",
+  "scope": "Independent arithmetic facts and engineering review of two isolated read-only source packages, official HTTP shape, complete current source, actual captured streams, Linux ELF execution, provider association, and retained failure history. No Go/Python test reruns by reviewer.",
+  "independence": {
+    "wroteGoImplementation": false,
+    "wroteGoTests": false,
+    "wroteIndependentPythonBeforeReadingGo": true,
+    "initialGenerationBeforeFormalGo": true,
+    "reviewerReranGoOrPython": false
+  },
+  "findings": [
+    {
+      "id": "PRECISION-BOUND",
+      "status": "closed_before_formal",
+      "description": "Collector initially accepted request decimals through 77; changed to pricequantum.MaxDecimals=18 before formal runs. Local precision19 test proves zero requests."
+    },
+    {
+      "id": "CANCEL-FIXTURE-CLEANUP",
+      "status": "closed_after_failed_runtime",
+      "description": "Initial Linux test waited in httptest.Close because its synthetic handler did not drain POST body. Preserve timeout exit2 and before-source snapshot. Revised handler drains body and uses cleanup release; cancellation/deadline nil/sentinel assertions remain intact. Only affected collector was rebuilt and rerun."
+    }
+  ],
+  "unresolvedEngineeringFindings": [],
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "d15c33c2a764b9894da3616bd3694c21d2e2b5b4bfc2d2aca2ed43669a89e2a9"
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "66260f5a570f94425570335af598cc1de4abb89c3ba79f91877af2178d877181"
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "59045011fda67246fcaf5318afa1b13ccd4fc16f0571409ddca1539a77599297"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "174022f2b5be05dbe00f05ddd2e6bcaac1d5b704454ab63b4d04d6dd0b6c85bd"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "74758f3bae770278139eeeca3afa05ea7ea339eaf98f0c86c2bb6ebb1773a8f5"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "861ef7e9c5c44ff6ff4f9eae1130950dd17775c265b1cfbab06dae410fc844fd"
+    },
+    {
+      "path": "tests/vectors/oracle/price-quantum-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "a74eebbbf82a56e730bfed11ce802181dca59045f5416e9378a078fec94b3c99"
+    },
+    {
+      "path": "tests/vectors/oracle/price_quantum_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3f4a68a6ee2fc9fd1512d2d0259d85ce6ea55f48103e504499f271625e2d9ff0"
+    },
+    {
+      "path": "docs/protocol-freeze/hyperliquid-collector-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "88668741009a757c180fae148c887969907907850e625de8921e3f2dbd188a6f"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quotemedian/median.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0f9bcd7722e3961a32d71fd9777cee26c31af6305b0dfeec4f922f2466f474d3"
+    }
+  ],
+  "arithmetic": {
+    "caseCount": 22,
+    "classes": {
+      "accepted": 8,
+      "zero": 2,
+      "syntax": 8,
+      "precision": 1,
+      "overflow": 1,
+      "limits": 2
+    },
+    "originalCompleteSnapshots": true,
+    "formattedFixtureSemanticallyUnchanged": true,
+    "referenceSourceUnchanged": true
+  },
+  "runtime": {
+    "compiler": "go version go1.24.6 windows/amd64",
+    "target": {
+      "CGO_ENABLED": "0",
+      "GOARCH": "amd64",
+      "GOFLAGS": "-mod=readonly",
+      "GOHOSTOS": "windows",
+      "GOMOD": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+      "GOOS": "linux",
+      "GOVERSION": "go1.24.6",
+      "GOWORK": "off"
+    },
+    "host": "Linux LAPTOP-3KKUVVM0 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "pricequantum": {
+      "topLevel": 6,
+      "passNames": 67
+    },
+    "hyperliquid": {
+      "topLevel": 9,
+      "passNames": 41
+    },
+    "currentTotals": {
+      "topLevel": 15,
+      "passNames": 108
+    },
+    "binaries": [
+      {
+        "path": ".build/f68-1791790636711/pricequantum.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 4835434,
+        "sha256": "c03bc1cfc8a83d795dd3ef77cf8eae11f30cc803e95bcb5bd57515c11feb78a2"
+      },
+      {
+        "path": ".build/f68-1791790636711/hyperliquid.test",
+        "sha256": "9099f2e2ea2cd1ced31b52bc0ecc926b8e1afaba5b4b4fab0b9e6b0a69db8006",
+        "bytes": 11030683
+      },
+      {
+        "path": ".build/hl-repaired-1791790931135.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 11027699,
+        "sha256": "364ff1b93d335b3aaa97c9b70aa97360295ba7c249e508a9893946972d348ad7"
+      }
+    ]
+  },
+  "providers": {
+    "pythonVersion": "3.12.14",
+    "associationPath": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python-runtime.json",
+    "actualExecutableAndNonNullProviderHashesMatched": true,
+    "note": "The _json entry has no file/hash; no separate file provenance is claimed for that entry. All recorded non-null module paths and the executable were checked."
+  },
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-native.json",
+      "rawSha256": "4ab4c4673a57808d7eafd69efcb8b72e6f776c7e610d1a647b3294e7486463f4"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revised-native.json",
+      "rawSha256": "2ba794f137fa71f5c0d2abaf9868666b9a330513aa015dec8d6e0e0d6eb562a2"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-native.json",
+      "rawSha256": "e9a7d97dae209d24aaf72db454a4582c09a42dc9d27f07f40610803d4a5873e6"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repaired-native.json",
+      "rawSha256": "12b4d2f8fcfb36c31be8c0b1a243e8ca19fda6b37890bfde4e798b5a5b8c0ffd"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/generation-command.json",
+      "rawSha256": "900fb7a5e3f747f526672346f35648af2a2104f9a7ab3d40e3daf2a0a6cd2deb"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/generated-python.json",
+      "rawSha256": "9f5e5e895c52679dad132e8b95c4fd649b12b0bd9ff8339656c84d7a60d9718d"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python.json",
+      "rawSha256": "ca7f564130c0dfcfc33d440b129ddad583f929a02139bba38ca0004eb1c98911"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python-runtime.json",
+      "rawSha256": "e653425cb837d88a55a4ba6c8084988f2054b5f0897583362f98834878e77f8b"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/primary-sources.json",
+      "rawSha256": "ffcc0fd8de4c16410cdf5b727f9fa9212ee3f41837bceaaa3eb61f3961fcb804"
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-format.stdout.txt",
+      "rawSha256": "ebe82dad128d5e5d8936334ceac09492f3c60bd9e0b4a16cc7fd7075513b33de",
+      "bytes": 23
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-format.stderr.txt",
+      "rawSha256": "da91e2056c1d46a4cf4585c6c04a132c920c5a7f839008363b163384eacaa93e",
+      "bytes": 136
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revision-format.stdout.txt",
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revision-format.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revision-python.stdout.txt",
+      "rawSha256": "33c9de2a3e9097478f705462f878b6a40cf3ae6ee9fa4755b118546f7f0e6fb5",
+      "bytes": 1036
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revision-python.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-format.stdout.txt",
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-format.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-python.stdout.txt",
+      "rawSha256": "6c799e423c975672ef57c0a6e2e92cc68e8ce7beb9862f021869849892a3120c",
+      "bytes": 1036
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-python.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-version.stdout.txt",
+      "rawSha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+      "bytes": 34
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-version.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-go-env.stdout.txt",
+      "rawSha256": "984443e4e8f364565772dbf4326f125c471b1cbbd4280d33715b5237c1379e79",
+      "bytes": 224
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-go-env.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-gofmt.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-gofmt.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-vet.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-vet.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-uname.stdout.txt",
+      "rawSha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+      "bytes": 139
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-uname.stderr.txt",
+      "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-pricequantum-build.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-pricequantum-build.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-pricequantum-runtime.stdout.txt",
+      "rawSha256": "9b2b239ad775548e031759c0105e239d4e27cf79434165ecdd6446cb5d717ec1",
+      "bytes": 7273
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-pricequantum-runtime.stderr.txt",
+      "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-hyperliquid-build.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-hyperliquid-build.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-hyperliquid-runtime.stdout.txt",
+      "rawSha256": "e926b28a1609c12b63179b0a5d015dda9b14099ba98bc4c62e4fb352993b0024",
+      "bytes": 4994
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-hyperliquid-runtime.stderr.txt",
+      "rawSha256": "2ba54bc35b4b549d66bf586c5b87e33c65b5a51c6a825e352403cb6b159763fd",
+      "bytes": 2378
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-gofmt.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-gofmt.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-vet.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-vet.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-build.stdout.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-build.stderr.txt",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-runtime.stdout.txt",
+      "rawSha256": "5b36a9728a65f63f135a3e1ba0d5aeceb757b7dfad952b6671385ce52c6be8df",
+      "bytes": 5171
+    },
+    {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-runtime.stderr.txt",
+      "rawSha256": "b06c2443edd902556ca1477af31a23c29cc918c0124c78762ab79cf7b5a459f3",
+      "bytes": 235
+    }
+  ],
+  "rawCapture": {
+    "nativeStreamsByteExact": true,
+    "writeMode": "Node Buffer, exclusive-create; decoded only for parsing",
+    "wslWarning": "UTF-16LE host warning prefix is preserved as original bytes; displayed UTF-8 text is not used to classify it as evidence loss."
+  },
+  "failureHistory": [
+    {
+      "report": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-native.json",
+      "stage": "format",
+      "exitCode": 1,
+      "beforeGo": true
+    },
+    {
+      "report": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revised-native.json",
+      "stage": "provenance wrapper output association",
+      "exitCode": 1,
+      "pythonCommandExitCode": 0,
+      "beforeGo": true,
+      "reason": "Uncaught successful SystemExit prevented post-reference metadata creation; new wrapper handles only zero exit and uses distinct outputs."
+    },
+    {
+      "report": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-native.json",
+      "stage": "collector fixture cleanup timeout",
+      "runtimeExitCode": 2,
+      "pricePassed": true,
+      "reason": "Captured stack places wait in httptest.Close; no source-client failure assertion, but entire initial collector run remains failed."
+    }
+  ],
+  "authorityBoundary": "HTTPS transport and exact quantum establish neither market price truth nor chain source/market identity, timestamps/freshness, validator eligibility/report validity, complete coverage, finality or trade authority. No signer, ledger/runtime endpoint, risk engine, wallet or Windows product was connected.",
+  "notRun": [
+    "live Hyperliquid interoperability or uptime",
+    "source update freshness and disconnect recovery policy",
+    "F6 complete report authentication/eligibility/stake snapshots/coverage/tie/expiry",
+    "Pyth verification receiver",
+    "complete F1-F8 freeze and independent protocol model",
+    "consensus/ledger full recovery and freshness/fencing",
+    "wallet/admin device signing and chain funds path",
+    "Android/iOS native source path",
+    "race",
+    "remote CI",
+    "named security/cryptography/financial-risk professional review"
+  ],
+  "conclusion": "Bounded read-only source candidate and exact decimal carrier checks pass with current source. Professional approvals and complete blockchain/wallet delivery remain unfulfilled."
+}

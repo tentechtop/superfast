@@ -1,0 +1,73 @@
+{
+  "format": "superfast.f8.wallet-account-codec-cross-review.v1",
+  "recordedAtUTC": "2026-10-12T10:46:53.320Z",
+  "reviewer": "/root/wallet_account_codec_owner",
+  "status": "passed",
+  "scope": "Static cross-author review of root tests, independent Python/vector facts, written contract, shared exports/build scope and configured CI. The reviewer authored accountIntent.ts and did not review its own production implementation here. No functional test, compiler or oracle execution was performed by this review.",
+  "sourceBindings": [
+    {
+      "path": "tests/wallet-account-codec.test.cjs",
+      "sha256LF": "d514cc1b9055443123077bc53ee2ff01baaa5745425f5e1a9e2eb344cd3f2459"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet_account_host_reference.py",
+      "sha256LF": "84e796ad6aef01758996274daef0f4bc2cbf254832d630c35f8cf6b8078e2491"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-codec-candidate.md",
+      "sha256LF": "7be3f0694e56cfe3f9a59c6e463b23f0f6ebc023cc0d2d672e025eb1543f8925"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "ea1f0e3c57b98a961f81ab8a7cec395ef11d0c2b36dc3b92cba3abfaf65b19e0"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "6de8a5819d246ef171eb6e0e73695d8780ddeb76e56877039458b0e4f7c43076"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "310ff30f3bd214d47f31e20f46628e45adfe4db5102de94a7492960fc0901265"
+    }
+  ],
+  "completedChecks": [
+    "The root test consumes complete old contract metadata, 4 full independent statements, all 63 decode cases and all 24 encode cases against the new TS implementation, without executing the old Go or Python implementation.",
+    "The independent host corpus contains 107 encode, 30 decode and 23 exact-amount cases, 29 successes and 131 refusals; full-width u64/u256 anchors and outcomes are independently computed using Python integers.",
+    "Canonical lowercase bytesHex materialization has even-width and exhaustive forbidden-character checks, so trailing line terminators or malformed wrappers are not silently converted into accepted Uint8Array values.",
+    "Runtime-only tests exercise strict own descriptors without getter execution, trapping proxies, plain/null-prototype records, wrong carriers, Buffer/subclass/cross-realm, SAB/resizable/detached backing, shadow fields, resource-before-enumeration, offset views, owned outputs, all 1204 proper prefixes and BigInt/nonfinite input rejection.",
+    "Independent Python verification validates complete contract metadata, exact family/case shapes, nonempty unique case IDs, fixed case/outcome counts and all three literal integer anchors; it imports no TS/Go implementation, old fixture or signer.",
+    "The original generated corpus, pre-format snapshot and current corpus are semantically identical. The reference revision strengthens metadata checks without regenerating expected facts.",
+    "The shared package exports one implementation for both clients, tsconfig.shared includes the new source, and existing test discovery runs the new CJS file in configured CI; the CI Python step saves run-specific evidence and has not been run remotely.",
+    "The contract preserves unsigned-declaration syntax and separates Node behavior, Babel runtime, Hermes bytecode compilation, native execution, authorization, funds and complete protocol acceptance."
+  ],
+  "preFormalCorrections": [
+    "Root strengthened old/new corpus metadata assertions before the formal Node run; this was a static test-harness correction, not a failed Go/Node execution.",
+    "Root replaced the new test helper hex regex end-anchor assumption with an exhaustive forbidden-character check before the formal run; no production relaxation or expected-fact regeneration occurred.",
+    "The independent reference author strengthened corpus metadata/case-scope/unique-ID/literal-anchor validation before the formal replay, preserving the successful initial generation source, revised source and unchanged corpus snapshots in reference-revision.json."
+  ],
+  "observedEvidence": {
+    "runtimeReport": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-runtime.json",
+    "actualCommandCount": 12,
+    "allActualCommandExitCodes": 0,
+    "sourceBindingCount": 15,
+    "sourceStable": true,
+    "node": {
+      "topLevel": 7,
+      "tests": 302,
+      "passed": 302
+    },
+    "nativeTransformation": "React Native Babel-emitted JavaScript actually executed by Node; this is not execution by Hermes or a phone.",
+    "hermes": "HBC version 98 compilation and bytecode dump only; compiler output is not a native runtime result."
+  },
+  "unresolvedFindings": [],
+  "exclusions": [
+    "No self-review of accountIntent.ts production code.",
+    "No new functional test, compiler, oracle replay, old Go/Python rerun or remote CI execution.",
+    "No signature, funds authorization, authenticated account state, minimum-balance execution, chain acceptance or native Android/iOS claim.",
+    "No milestone completion/release approval or restoration of Windows product delivery."
+  ]
+}

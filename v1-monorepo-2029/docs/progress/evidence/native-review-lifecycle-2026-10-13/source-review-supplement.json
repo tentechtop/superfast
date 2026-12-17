@@ -1,0 +1,225 @@
+{
+  "format": "superfast.f8.native-account-review-lifecycle-source-review-supplement.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T03:34:57.203Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "scope": "Independent static re-read of the single new consumer clock-fixture revision and source-hash reobservation. Historical source-review stays immutable. Existing candidate wallet code and actual-native runner/entry are unchanged. No wallet function, test, build, ADB or native operation executed by this reviewer.",
+  "historicalReview": {
+    "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/source-review.json",
+    "sha256LF": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774",
+    "rawSha256": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774",
+    "bytes": 13937
+  },
+  "exactRevision": {
+    "path": "tests/wallet-account-review-lifecycle.test.cjs",
+    "beforeSha256LF": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+    "afterSha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+    "firstSnapshot": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/validation-first-source/03-wallet-account-review-lifecycle.test.cjs",
+      "sha256LF": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+      "rawSha256": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+      "bytes": 23302
+    },
+    "revisedSnapshot": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/validation-revised-source/03-wallet-account-review-lifecycle.test.cjs",
+      "sha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "rawSha256": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "bytes": 23329
+    },
+    "beforeLiteral": "    h.state.clockAction = null;\n    h.emit('blur');",
+    "afterLiteral": "    h.state.clockAction = null;\n    h.state.time = 1000.2;\n    h.emit('blur');",
+    "onlyChange": "Add h.state.time = 1000.2 after resetting clockAction, so subsequent default time stays at the returned fractional sample instead of rolling back to 1000.125.",
+    "meaning": "The original controller correctly permanently rejected a real fractional rollback. The new test fixture now preserves monotonic time while still testing blur/focus reentry and permanent old-handle invalidation. No production algorithm or expected refusal boundary changed."
+  },
+  "sourceComparison": {
+    "count": 20,
+    "unchanged": 19,
+    "changed": 1,
+    "changedPaths": [
+      "tests/wallet-account-review-lifecycle.test.cjs"
+    ]
+  },
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-account-review-lifecycle.md",
+      "sha256LF": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "rawSha256": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "bytes": 5353,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+      "sha256LF": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "rawSha256": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "bytes": 12710,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewNative.ts",
+      "sha256LF": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "rawSha256": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "bytes": 2119,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "rawSha256": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "bytes": 1112,
+      "matchedHistorical": true
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "rawSha256": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "bytes": 471,
+      "matchedHistorical": true
+    },
+    {
+      "path": "tests/wallet-account-review-lifecycle.test.cjs",
+      "sha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "rawSha256": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "bytes": 23329,
+      "matchedHistorical": false
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+      "sha256LF": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd",
+      "rawSha256": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd",
+      "bytes": 13719,
+      "matchedHistorical": true
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/index.js",
+      "sha256LF": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "rawSha256": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "bytes": 2966,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReview.ts",
+      "sha256LF": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "rawSha256": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "bytes": 15479,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "rawSha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "bytes": 15459,
+      "matchedHistorical": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "bytes": 12714,
+      "matchedHistorical": true
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "rawSha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "bytes": 84368,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/package.json",
+      "sha256LF": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "rawSha256": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "bytes": 6328,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/Libraries/AppState/AppState.js",
+      "sha256LF": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "rawSha256": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "bytes": 6006,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/Libraries/Core/setUpPerformance.js",
+      "sha256LF": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "rawSha256": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "bytes": 993,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/jsitooling/react/runtime/JSRuntimeBindings.cpp",
+      "sha256LF": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "rawSha256": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "bytes": 1664,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/react/timing/primitives.h",
+      "sha256LF": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "rawSha256": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "bytes": 10163,
+      "matchedHistorical": true
+    },
+    {
+      "path": "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/appstate/AppStateModule.kt",
+      "sha256LF": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "rawSha256": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "bytes": 3205,
+      "matchedHistorical": true
+    },
+    {
+      "path": ".build/nrl-old-manifest.json",
+      "sha256LF": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "rawSha256": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "bytes": 107951,
+      "matchedHistorical": true
+    },
+    {
+      "path": "docs/architecture-decisions/0005-account-sequence-and-evm-envelope.md",
+      "sha256LF": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "rawSha256": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "bytes": 2140,
+      "matchedHistorical": true
+    }
+  ],
+  "observationsOfAuthorValidation": {
+    "firstReport": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-validation.json",
+      "sha256LF": "b8d61e4a4dd9abe2a2288e3158a188313bfe46f54cb69eec3a41ca0b025f51a7",
+      "rawSha256": "b8d61e4a4dd9abe2a2288e3158a188313bfe46f54cb69eec3a41ca0b025f51a7",
+      "bytes": 16443
+    },
+    "analysis": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-validation-analysis.json",
+      "sha256LF": "e64aba442f946956e316388d4b23779e172135f5c175a641a2af9a05c8228d43",
+      "rawSha256": "e64aba442f946956e316388d4b23779e172135f5c175a641a2af9a05c8228d43",
+      "bytes": 2537
+    },
+    "finalReport": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/final-validation.json",
+      "sha256LF": "aa69e6a9e93a322fdb0318c370927ccd6f98c0e06ed45be1cd5b255c3c8ba0d6",
+      "rawSha256": "aa69e6a9e93a322fdb0318c370927ccd6f98c0e06ed45be1cd5b255c3c8ba0d6",
+      "bytes": 130456
+    },
+    "firstActual": {
+      "tests": 65,
+      "pass": 64,
+      "fail": 1
+    },
+    "revisedActual": {
+      "commands": 5,
+      "allActualExitCodesZero": true,
+      "tests": 65,
+      "pass": 65,
+      "fail": 0
+    },
+    "sourceSnapshotsEach": 16,
+    "executedByReviewer": false,
+    "meaning": "Read-only evidence observation; Node/VM synthetic lifecycle ports are not actual Android lifecycle or iOS acceptance."
+  },
+  "findings": [],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "productionAcceptance": false,
+  "actualNativeEvidenceStatus": "pending_separate_engineering_review"
+}

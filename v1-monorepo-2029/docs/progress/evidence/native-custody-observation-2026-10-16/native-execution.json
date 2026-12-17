@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {
+      "name": "workspace",
+      "args": [
+        "mktemp",
+        "-d",
+        "/tmp/superfast-custody-observation-XXXXXX"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "filesystem",
+      "args": [
+        "stat",
+        "-f",
+        "-c",
+        "%t",
+        "/tmp/superfast-custody-observation-CVLha9"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-test",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-observation-2026-10-16/x86_64/custody_observation_test",
+        "/tmp/superfast-custody-observation-CVLha9/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-fixture",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-host-2026-10-16/fixtures/valid.bin",
+        "/tmp/superfast-custody-observation-CVLha9/valid.bin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-custody-observation-CVLha9/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime",
+      "args": [
+        "/tmp/superfast-custody-observation-CVLha9/test",
+        "/tmp/superfast-custody-observation-CVLha9/data",
+        "/tmp/superfast-custody-observation-CVLha9/valid.bin"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-custody-observation-CVLha9",
+  "fixture": {
+    "path": ".build/native-custody-host-2026-10-16/fixtures/valid.bin",
+    "sha256": "106b1740521d301d89e3c073071804952880faff63f0d1a1a3508b0dd1fd47f0"
+  },
+  "scope": "New public responsibility/observation and eight real child SIGKILL/reopen cases only; WSL static NDK Bionic/ext, software key-existence fixture, not Android/AppUID/Keystore/auth or power-loss proof"
+}

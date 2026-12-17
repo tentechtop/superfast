@@ -1,0 +1,104 @@
+{
+  "startedAt": "2026-10-13T06:20:45.489Z",
+  "product": "wallet",
+  "attempt": "a",
+  "result": "failed",
+  "scope": "Current product Android x86_64 bundled preview with AI text UI and native API-credential access. Not chain funds, signing, iOS or release acceptance.",
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/aiClient.ts",
+      "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b"
+    },
+    {
+      "path": "packages/wallet-ui/src/aiNative.ts",
+      "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550"
+    },
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "sha256LF": "954c1fef04ee5f167cb11218d0b70cc661c897375f0c65d7abcab3354300779f"
+    },
+    {
+      "path": "packages/wallet-ui/src/WalletHome.tsx",
+      "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12"
+    },
+    {
+      "path": "superfast-wallet/android/settings.gradle",
+      "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852"
+    },
+    {
+      "path": "superfast-wallet/android/app/build.gradle",
+      "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+      "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79"
+    },
+    {
+      "path": "superfast-wallet/App.tsx",
+      "sha256LF": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3"
+    },
+    {
+      "path": "superfast-wallet/index.js",
+      "sha256LF": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd"
+    },
+    {
+      "path": "native/ai-access/android/build.gradle",
+      "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2"
+    },
+    {
+      "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+      "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+      "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+      "sha256LF": "ea024c61117c758624e5591015ff741d14d3bb2a082663e4464d163657e099db"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+      "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+      "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050"
+    }
+  ],
+  "commands": [
+    {
+      "id": "gradle",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        ".build/ai-product-gradle.ps1",
+        "-Product",
+        "wallet"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T06:20:45.493Z",
+      "finishedAt": "2026-10-13T06:21:03.605Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-a-gradle.stdout.raw",
+        "rawSha256": "df71d254a62cf391674f82cc03622a16121df04e8673d3b8663de38dbd7f9c15",
+        "bytes": 2202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-a-gradle.stderr.raw",
+        "rawSha256": "4bf34f56d9d47e4a46cffb11d3fc391d4b4f3ec0d6c6a4056ffb3f926a7b20d0",
+        "bytes": 14250
+      }
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: gradle\n\n1 !== 0\n\n    at run (F:\\workSpace2029\\superfast\\.build\\ai-product-build.cjs:7:690)\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\ai-product-build.cjs:9:2)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "actualExitCode": 1,
+  "finishedAt": "2026-10-13T06:21:03.608Z"
+}

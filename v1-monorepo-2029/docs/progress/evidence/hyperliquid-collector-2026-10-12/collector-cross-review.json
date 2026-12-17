@@ -1,0 +1,212 @@
+{
+  "format": "superfast.f6.collector-cross-static-review.v1",
+  "version": "0.1.0",
+  "batch": "F6-HYPERLIQUID-COLLECTOR-20261012",
+  "workPackage": "M0.04",
+  "reviewedAtUTC": "2026-10-12T07:40:58.437Z",
+  "reviewer": "/root/price_quantum_owner",
+  "reviewType": "independent_cross_static",
+  "status": "passed",
+  "scope": "Bounded Hyperliquid HTTP collector source, its tests and README only. This reviewer implemented pricequantum and does not self-review that package or certify its arithmetic here. No runtime tests were rerun by this reviewer.",
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client.go",
+      "sha256LF": "174022f2b5be05dbe00f05ddd2e6bcaac1d5b704454ab63b4d04d6dd0b6c85bd",
+      "bytes": 14150,
+      "bytesLF": 14150
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client_test.go",
+      "sha256LF": "74758f3bae770278139eeeca3afa05ea7ea339eaf98f0c86c2bb6ebb1773a8f5",
+      "bytes": 13751,
+      "bytesLF": 13751
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/README.md",
+      "sha256LF": "861ef7e9c5c44ff6ff4f9eae1130950dd17775c265b1cfbab06dae410fc844fd",
+      "bytes": 8201,
+      "bytesLF": 8201
+    }
+  ],
+  "requirements": [
+    {
+      "requirement": "Source collection stays outside deterministic execution and price authority",
+      "assessment": "UnverifiedObservation contains source text, caller decimal conversion and endpoint origin only; Fetch invokes no ledger, signature, median, risk engine or runtime worker."
+    },
+    {
+      "requirement": "Exact one application-level public info request; no alternate price field",
+      "assessment": "POST payload is exactly {\"type\":\"metaAndAssetCtxs\"}; output selects fresh name-to-array pairing and only selected string oraclePx. No mark/mid/cached fallback or application retry loop."
+    },
+    {
+      "requirement": "Reject invalid local selections before network work",
+      "assessment": "validateLimits/context/validateRequests/validateEndpoint precede collectionClient and Do. Request decimals now use pricequantum.MaxDecimals; precision19 and zero network count are present in TestInvalidLocalArgumentsNeverRequest."
+    },
+    {
+      "requirement": "Bound HTTP and reject unsafe TLS client settings",
+      "assessment": "Explicit endpoint, HTTPS verification, unsupported/insecure client rejection, no redirects/proxy/cookie jar/decompression; response header, body, asset, request, depth and timeout limits inspected. Trusted local TCP/TLS verification callback boundary remains explicit."
+    },
+    {
+      "requirement": "Validate the complete response and expose no partial result",
+      "assessment": "UTF-8, escaped surrogate pairing, decoded duplicate keys including ignored fields, bounded nesting, JSON grammar and trailing values are checked; metadata universe and context arrays are freshly equal-length paired; all error exits return nil observations."
+    },
+    {
+      "requirement": "Tests exercise transport and parsing, rather than a fake success path",
+      "assessment": "Inspected nine top-level tests using real loopback httptest HTTP/TLS servers, exact request capture, trusted/untrusted synthetic certificates, redirect target count, cancellation/deadline, strict whole response failures and all-or-nothing behavior. This is static coverage inspection only."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "F6-HL-CROSS-001",
+      "priority": "P2",
+      "finding": "An earlier validateRequests admitted PriceDecimals 19 through 77 even though the converter budget is 18, causing network work before a later ErrPrice.",
+      "resolution": "Current validateRequests rejects values above pricequantum.MaxDecimals before HTTP construction. The precision19 local argument test also checks that the shared server request count remains zero.",
+      "status": "resolved_in_current_bound_source"
+    }
+  ],
+  "scopeClarifications": [
+    "A supplied *http.Transport and explicit trust roots/callbacks are trusted local Go program configuration. Standard type alone is not hostile callback isolation. Clone preserves custom TCP dialing callbacks; a selected loopback HTTP URL does not prove the dialer reached loopback.",
+    "Transport.Clone calls nextProtoOnce.Do and may initialize HTTP protocol defaults in the original transport. The collector does not directly assign caller client settings; it cannot promise no internal activity on the original transport.",
+    "Fetch issues one Client.Do and has no application-level retry or fallback. Go standard transport can make internal attempts: HTTP/1 shouldRetryRequest handles selected safe retry conditions, and HTTP/2 can replay resettable bodies after permitted stream/connection failures. One Fetch is not proof of one TCP connection or one provider request in every failure mode.",
+    "Explicit rejection of insecure TLS/custom TLS dialing/incorrect ServerName is not certification of arbitrary caller callbacks or trust roots. HTTPS transport authentication does not authenticate a chain market, quote freshness, validator eligibility or signed report."
+  ],
+  "actualStandardLibrary": {
+    "version": "go1.24.6\ntime 2025-08-01T19:18:26Z",
+    "sourceBindings": [
+      {
+        "path": "F:/DependencyLibrary/golang/src/net/http/transport.go",
+        "sha256LF": "8c4863bf8068514bec805d9208a7ccdc29da24f997abe06725be297586acc7fb",
+        "bytes": 95498,
+        "bytesLF": 95498,
+        "sha256Raw": "8c4863bf8068514bec805d9208a7ccdc29da24f997abe06725be297586acc7fb"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/src/net/http/client.go",
+        "sha256LF": "21d268176f752335cf8597ca0a59a7d2ebb1c3d7aa143118931d6c22eeb7a1e5",
+        "bytes": 34877,
+        "bytesLF": 34877,
+        "sha256Raw": "21d268176f752335cf8597ca0a59a7d2ebb1c3d7aa143118931d6c22eeb7a1e5"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/src/net/http/request.go",
+        "sha256LF": "42ff62ba023571fff931424982e7abb050fb2de3c243bc00bf07babb52a64894",
+        "bytes": 50492,
+        "bytesLF": 50492,
+        "sha256Raw": "42ff62ba023571fff931424982e7abb050fb2de3c243bc00bf07babb52a64894"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/src/net/http/h2_bundle.go",
+        "sha256LF": "250f12341c77e8cedd242bb008be9eb8e0d15fb06310c1810c597da7fdf51790",
+        "bytes": 394136,
+        "bytesLF": 394136,
+        "sha256Raw": "250f12341c77e8cedd242bb008be9eb8e0d15fb06310c1810c597da7fdf51790"
+      }
+    ],
+    "inspectedLocations": [
+      {
+        "file": "transport.go",
+        "line": 329,
+        "subject": "Clone invokes nextProtoOnce.Do, preserves exported dial/callback settings and clones TLS/next-protocol configuration"
+      },
+      {
+        "file": "transport.go",
+        "line": 808,
+        "subject": "HTTP/1 shouldRetryRequest safe internal retry conditions"
+      },
+      {
+        "file": "transport.go",
+        "line": 1276,
+        "subject": "DialContext and Dial callbacks can replace TCP routing"
+      },
+      {
+        "file": "transport.go",
+        "line": 1681,
+        "subject": "addTLS fills ServerName from host when empty and uses HandshakeContext"
+      },
+      {
+        "file": "client.go",
+        "line": 694,
+        "subject": "CheckRedirect runs before a redirected request is sent"
+      },
+      {
+        "file": "h2_bundle.go",
+        "line": 8055,
+        "subject": "HTTP/2 bounded retry loop and request-context cancellation"
+      },
+      {
+        "file": "h2_bundle.go",
+        "line": 8130,
+        "subject": "HTTP/2 resettable request bodies and permitted retry errors, including REFUSED_STREAM/GOAWAY"
+      }
+    ]
+  },
+  "runtimeVerification": {
+    "status": "not_run_by_this_reviewer",
+    "reason": "Root performs the first formal Go/Linux runs and records actual commands, exits, logs and source bindings separately. No execution result is inferred from source inspection."
+  },
+  "unresolvedBlockingFindingsInScope": [],
+  "notCertified": [
+    "pricequantum arithmetic self-review",
+    "live provider uptime/freshness or reliability",
+    "source/market/quote-currency authentication",
+    "authenticated validator reports, coverage and chain price application",
+    "full F1-F8 freeze, consensus/recovery or risk engine",
+    "professional security, cryptography or financial risk review",
+    "native Android/iOS behavior",
+    "Windows delivery"
+  ],
+  "testFixtureRepair": {
+    "reviewedAtUTC": "2026-10-12T07:44:46.375Z",
+    "scope": "Static comparison of root-performed cancellation/deadline test fixture repair, not a new runtime execution or production change.",
+    "currentTestSha256LF": "74758f3bae770278139eeeca3afa05ea7ea339eaf98f0c86c2bb6ebb1773a8f5",
+    "retainedFailedSnapshot": {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/failed-runtime-client-test.go.snapshot",
+      "sha256Raw": "9ec965fc55edfb428e817af8c4ce4f9f75023f3e03c84ce7a72e09bff7a33032",
+      "sha256LF": "9ec965fc55edfb428e817af8c4ce4f9f75023f3e03c84ce7a72e09bff7a33032"
+    },
+    "initialExecutionObserved": {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-native.json",
+      "sha256Raw": "e9a7d97dae209d24aaf72db454a4582c09a42dc9d27f07f40610803d4a5873e6",
+      "result": "failed",
+      "hyperliquidRuntimeActualExitCode": 2
+    },
+    "failure": "The first formal Linux runtime timed out while httptest.Server.Close waited for the fixture handler, which awaited only the request context without draining the POST body.",
+    "sourceDiff": "Only TestCancellationAndDeadlineReturnNoObservations changes. Drain the POST body, select either request context cancellation or a fixture release channel, then close release before Server.Close in one defer. All canceled/deadline error assertions, nil observations and 20 ms deadline remain.",
+    "productionSourceChanged": false,
+    "assertionsRemovedOrWeakened": false,
+    "unchangedOutsideRepairedFunction": true,
+    "repairedRootExecutionObserved": {
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repaired-native.json",
+      "sha256Raw": "12b4d2f8fcfb36c31be8c0b1a243e8ca19fda6b37890bfde4e798b5a5b8c0ffd",
+      "result": "passed",
+      "commandActualExitCodes": [
+        {
+          "id": "gofmt",
+          "actualExitCode": 0
+        },
+        {
+          "id": "vet",
+          "actualExitCode": 0
+        },
+        {
+          "id": "build",
+          "actualExitCode": 0
+        },
+        {
+          "id": "runtime",
+          "actualExitCode": 0
+        }
+      ],
+      "tests": {
+        "topLevel": 9,
+        "passNames": 41
+      },
+      "runtimeOutput": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-runtime.stdout.txt",
+        "sha256": "5b36a9728a65f63f135a3e1ba0d5aeceb757b7dfad952b6671385ce52c6be8df",
+        "bytes": 5171
+      }
+    },
+    "executedByThisReviewer": false,
+    "conclusion": "Accept the fixture cleanup repair; the latest test binding was already the repaired version and remains unchanged. Initial failure evidence is preserved separately; no source test or production boundary is relaxed."
+  }
+}

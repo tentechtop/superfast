@@ -1,0 +1,19 @@
+import groovy.json.JsonOutput
+allprojects { project ->
+    if (project.name == 'superfast-wallet-observation') {
+        project.tasks.withType(JavaCompile).configureEach { task ->
+            task.doFirst {
+                def report = new File(rootProject.projectDir, '../../docs/progress/evidence/wallet-observation-integration-2026-10-16/gradle-java-inputs.json')
+                report.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+                    task: task.path,
+                    sourceFiles: task.source.files.collect { it.canonicalPath.replace('\\', '/') }.sort(),
+                    destination: task.destinationDirectory.get().asFile.canonicalPath.replace('\\', '/'),
+                    javaVersion: JavaVersion.current().toString(),
+                    sourceCompatibility: task.sourceCompatibility,
+                    targetCompatibility: task.targetCompatibility,
+                    classpath: task.classpath.files.collect { it.canonicalPath.replace('\\', '/') }.sort()
+                ])) + '\n'
+            }
+        }
+    }
+}

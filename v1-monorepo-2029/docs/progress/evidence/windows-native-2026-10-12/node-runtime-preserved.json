@@ -1,0 +1,39 @@
+{
+  "observedAt": "2026-10-11T16:39:14.491Z",
+  "scope": "Existing authorized local read-only runtime and health; no chain or funds",
+  "v1/runtime": {
+    "status": 200,
+    "body": {
+      "apiVersion": "superfast.runtime.v1",
+      "softwareVersion": "0.0.1-dev",
+      "instanceId": "d7b93079ad33b94514f02c3e0ebcfbc66724d6b662bc7c47e57d47a93c917749",
+      "process": {
+        "pid": 116648,
+        "startedAt": "2026-10-11T15:38:29.2805355Z",
+        "uptimeMs": "3645238",
+        "os": "windows",
+        "arch": "amd64"
+      },
+      "chain": null,
+      "capabilities": {
+        "ledger": false,
+        "consensus": false,
+        "transactions": false,
+        "admin": false
+      }
+    }
+  },
+  "health/live": {
+    "status": 200,
+    "body": {
+      "status": "alive"
+    }
+  },
+  "health/ready": {
+    "status": 503,
+    "body": {
+      "reason": "chain_not_initialized",
+      "status": "not_ready"
+    }
+  }
+}

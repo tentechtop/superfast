@@ -1,0 +1,163 @@
+{
+  "capturedAfterRunUtc": "2026-10-11T17:32:37.4118922Z",
+  "status": "passed",
+  "scope": "M0.03 shared read-only RuntimeConnection behavior; not mobile UI/device acceptance or a chain implementation",
+  "nodeVersion": "v24.16.0",
+  "commands": [
+    "node node_modules/prettier/bin/prettier.cjs --write tests/runtime-connection.test.cjs",
+    "npm run build:shared",
+    "node --test tests/runtime-connection.test.cjs",
+    "node node_modules/prettier/bin/prettier.cjs --check tests/runtime-connection.test.cjs",
+    "npm run test:client"
+  ],
+  "sharedTypeScriptBuildExitCode": 0,
+  "finalTestExitCode": 0,
+  "prettierCheckExitCode": 0,
+  "runs": [
+    {
+      "logFile": "runtime-connection-tests-first-run.log",
+      "runtime": {
+        "binary": "F:\\workSpace2029\\superfast\\.build\\superfast-node.exe",
+        "endpoint": "http://127.0.0.1:8423",
+        "firstPid": 108064,
+        "secondPid": 122548,
+        "firstInstanceId": "625b7187192d629b16d2860666719056e1e6991834a3da8a37ab0e0d8497ea21",
+        "secondInstanceId": "f2395392656a10fc978a47bfc07f9c9cbc08fb5cd124ab7b0b950ecc6f631d30",
+        "chain": null,
+        "windowsBuildInvoked": false
+      },
+      "tests": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "logFile": "runtime-connection-tests.log",
+      "runtime": {
+        "binary": "F:\\workSpace2029\\superfast\\.build\\superfast-node.exe",
+        "endpoint": "http://127.0.0.1:2968",
+        "firstPid": 114476,
+        "secondPid": 75384,
+        "firstInstanceId": "fc276a0c5e13e0592ed2c7b2fe64e2ee36065872a7df5c272e2ef9fd1adbc321",
+        "secondInstanceId": "e44e4d0be67b182f04738fd7e6338176cf396cec19acedf960ced9855ec2266c",
+        "chain": null,
+        "windowsBuildInvoked": false
+      },
+      "tests": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "logFile": "tests.log",
+      "runtime": {
+        "binary": "F:\\workSpace2029\\superfast\\.build\\superfast-node.exe",
+        "endpoint": "http://127.0.0.1:14107",
+        "firstPid": 61592,
+        "secondPid": 64140,
+        "firstInstanceId": "4b06c646a821eaae9725db20c07297c197d09699911f6d748e1f1621be9d274d",
+        "secondInstanceId": "bdf29ad1652fa8829df3f00cb06e96096e5802e7b94609dbefa282af8c13c0ac",
+        "chain": null,
+        "windowsBuildInvoked": false
+      },
+      "tests": 19,
+      "passed": 19,
+      "failed": 0
+    }
+  ],
+  "finalTests": 19,
+  "finalPassed": 19,
+  "finalFailed": 0,
+  "finalSkipped": 0,
+  "ownedProcessCleanup": [
+    {
+      "processId": 108064,
+      "running": false
+    },
+    {
+      "processId": 122548,
+      "running": false
+    },
+    {
+      "processId": 114476,
+      "running": false
+    },
+    {
+      "processId": 75384,
+      "running": false
+    },
+    {
+      "processId": 61592,
+      "running": false
+    },
+    {
+      "processId": 64140,
+      "running": false
+    }
+  ],
+  "fileHashesAfterRun": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\runtime-connection.test.cjs",
+      "sha256": "a7d606fbc1c6771a9cd8503ced2b6eda1c2a7b4dfc333a20a55103d1283f6104",
+      "byteLength": 16911
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\packages\\node-client\\src\\index.ts",
+      "sha256": "abdd4113f58be7858477f985db20ef66eeb6f186ae228e114b153c7d9b7e2bc6",
+      "byteLength": 7883
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\packages\\node-client\\src\\schema.ts",
+      "sha256": "56f1589408da11d8bfc6d0090cf770d248f5891154b217b562cb5d57552d8425",
+      "byteLength": 2803
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\shared\\node-client\\src\\index.js",
+      "sha256": "be588011b8fd4a564366b56b340261b14ec3ef8c5175e4ce5acf82f424cad19e",
+      "byteLength": 7762
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\shared\\node-client\\src\\schema.js",
+      "sha256": "cca619eef3be1d69eb46c9740521025e01656f4dc52acb7cd5e038dfa2211923",
+      "byteLength": 2775
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\superfast-node.exe",
+      "sha256": "b3936a11875d13755c45497184b5f70dcba5673c8c5831f14832d7c963378cf3",
+      "byteLength": 8550912
+    }
+  ],
+  "validated": [
+    "No immediate subscribe notification; latest completed/pending query protected from older responses even when transport ignores AbortSignal",
+    "Old failure cannot overwrite a newer successful snapshot",
+    "Edit/clear/cancel removes prior data and blocks late results",
+    "Invalid input blocks transport and cannot revive prior response",
+    "Inactive aborts pending I/O, marks prior snapshot stale, and does not refresh on activation",
+    "Default15000ms freshness boundary, completion timestamp, refresh replaces older expiry, no automatic polling",
+    "Dispose is permanent; unsubscribe/clear/dispose suppress subsequent observable callbacks",
+    "Actual HTTP malformedJSON/unknownAPI/falselyenabledledger rejected as INVALID_RESPONSE",
+    "Actual HTTP default5s TIMEOUT and explicit request cancellation",
+    "Two independent connection instances observe real local process, fail after stop, and manually reconnect to different instance at same endpoint"
+  ],
+  "limitations": [
+    "Clock/race fixtures only exercise the public state machine; they are not mobile process lifecycle or UI accessibility proof",
+    "No native client rebuild/install, phone input or Windows build/toolchain operation was performed",
+    "The runtime binary already existed; its snapshot explicitly has null chain and disabled ledger/consensus/transactions/admin",
+    "SDK errors already covered by existing node-client tests remain separate from the new class tests"
+  ],
+  "windowsBuildInvoked": false,
+  "installerInvoked": false,
+  "existingPhoneRuntimeModified": false,
+  "newRuntimeConnectionTests": 15,
+  "remainingNodeProcesses": [
+    {
+      "processId": 116648,
+      "executablePath": "C:\\Users\\hcg\\AppData\\Local\\Temp\\go-build2554735585\\b001\\exe\\superfast-node.exe",
+      "commandLine": "C:\\Users\\hcg\\AppData\\Local\\Temp\\go-build2554735585\\b001\\exe\\superfast-node.exe"
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/android_statusbar",
+    "finding": "Real HTTP cancellation arrival lacked a bounded test timeout",
+    "resolution": "Added timeout12000ms to that single test; final complete client regression passed19/19",
+    "scope": "Independent read-only review found no implementation-mirroring or ownership/cleanup defect; native lifecycle/accessibility remains separate"
+  }
+}

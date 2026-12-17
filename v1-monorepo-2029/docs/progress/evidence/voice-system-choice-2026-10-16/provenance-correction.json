@@ -1,0 +1,112 @@
+{
+  "request": "MANAGER-VOICE-PROVENANCE-008",
+  "checkedAtUtc": "2026-10-16T01:13:10.991Z",
+  "finding": "The system-only answer is the existing 2026-10-15 async reply. No new 2026-10-16 human event establishes a later system-only decision.",
+  "priorIncorrectClaim": "2026-10-16 latest direct human reply supersedes API",
+  "originalSystemReply": {
+    "turn": {
+      "id": "01a13f65-3e0e-7dd0-9a61-a1d3f149ab89",
+      "startedAt": 1792064962,
+      "completedAt": 1792067713
+    },
+    "question": {
+      "type": "agentMessage",
+      "id": "call_84c7b62df48e4dc0817ff7a6c0636984",
+      "text": "你刚提供的 OpenAI key，也要用于“按住说话”转文字吗？\n- 只用于聊天，语音仍仅用系统识别\n- 聊天和语音转文字都使用 OpenAI",
+      "phase": "final_answer"
+    },
+    "event": {
+      "type": "userMessage",
+      "id": "01a13f6f-d284-7923-bb35-895e4fcc6bae",
+      "content": [
+        {
+          "type": "text",
+          "text": "<send_user_message_question_reply>\n[{\"questionItemId\":\"[\\\"request_user_input_async\\\",\\\"call_84c7b62df48e4dc0817ff7a6c0636984\\\",0]\",\"question\":\"你刚提供的 OpenAI key，也要用于“按住说话”转文字吗？\",\"answer\":\"只用于聊天，语音仍仅用系统识别\"}]\n</send_user_message_question_reply>\n"
+        }
+      ]
+    },
+    "actualArrivalUtc": "2026-10-15T12:00:55.428Z",
+    "actualArrivalAsiaShanghai": "2026-10-15 20:00:55.428 +08:00",
+    "rawRolloutMessageId": "msg_01a13f6f-d284-7923-bb35-894495e6d96f",
+    "questionId": "call_84c7b62df48e4dc0817ff7a6c0636984"
+  },
+  "laterApiDecision": {
+    "turn": {
+      "id": "01a13fb9-d468-7dd2-9cdd-bffe1cd44a39",
+      "startedAt": 1792070505,
+      "completedAt": 1792071685
+    },
+    "event": {
+      "type": "userMessage",
+      "id": "01a13fbd-8f44-7173-a9f3-24df32e4d001",
+      "content": [
+        {
+          "type": "text",
+          "text": "还有会提示手机未安装语言识别服务 需要用Api\n"
+        }
+      ]
+    },
+    "actualArrivalUtc": "2026-10-15T13:25:50.020Z",
+    "actualArrivalAsiaShanghai": "2026-10-15 21:25:50.020 +08:00",
+    "rawRolloutMessageId": "msg_01a13fbd-8f44-7173-a9f3-24c3072623b2"
+  },
+  "currentActivationAudit": [
+    {
+      "turnId": "01a14243-9bb3-73a3-8874-36942a32330b",
+      "startedAt": 1792113089,
+      "completedAt": null,
+      "userMessageIds": [],
+      "functionCallTriggers": [
+        {
+          "id": "fco_01a14243-9c03-7152-b7cf-fd9b60c8b90c",
+          "name": "send_message_to_thread",
+          "namespace": "codex_app"
+        }
+      ],
+      "contextCompactions": 0
+    },
+    {
+      "turnId": "01a14229-010a-7bb2-b06a-d69178d60d12",
+      "startedAt": 1792111346,
+      "completedAt": 1792113006,
+      "userMessageIds": [],
+      "functionCallTriggers": [
+        {
+          "id": "fco_01a14229-015a-7651-ac19-01c8dd420250",
+          "name": "send_message_to_thread",
+          "namespace": "codex_app"
+        },
+        {
+          "id": "fco_01a14231-dcf2-7e42-9470-e5e83c29dc3e",
+          "name": "send_message_to_thread",
+          "namespace": "codex_app"
+        }
+      ],
+      "contextCompactions": 1
+    },
+    {
+      "turnId": "01a14215-e133-7911-9468-ff306afcd60b",
+      "startedAt": 1792110092,
+      "completedAt": 1792110935,
+      "userMessageIds": [],
+      "functionCallTriggers": [
+        {
+          "id": "fco_01a14215-e154-7802-b967-ca06e4909ccf",
+          "name": "send_message_to_thread",
+          "namespace": "codex_app"
+        },
+        {
+          "id": "fco_01a14220-04a4-74e3-8c8b-0793041597e8",
+          "name": "send_message_to_thread",
+          "namespace": "codex_app"
+        }
+      ],
+      "contextCompactions": 0
+    }
+  ],
+  "rawSelectedEvents": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-raw-events.json",
+  "errorAssessment": "I treated a repeated historical async reply in recovered context as newly arrived authorization. The read_thread event ID/question and original rollout timestamp establish its original date.",
+  "disposition": "append correction; restore verified later API source/config direction; preserve system APK/source/evidence and prior failures; no repeat packaging or credential/data operation",
+  "newHumanAuthorizationFound": false,
+  "noCredentialValuesCopied": true
+}

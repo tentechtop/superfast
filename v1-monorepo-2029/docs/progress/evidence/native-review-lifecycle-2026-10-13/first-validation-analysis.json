@@ -1,0 +1,50 @@
+{
+  "format": "superfast.f8.native-review-lifecycle-first-validation-analysis.v1",
+  "atUtc": "2026-10-13T03:32:57.776Z",
+  "firstReport": {
+    "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-validation.json",
+    "rawSha256": "b8d61e4a4dd9abe2a2288e3158a188313bfe46f54cb69eec3a41ca0b025f51a7"
+  },
+  "finalReport": {
+    "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/final-validation.json",
+    "rawSha256": "aa69e6a9e93a322fdb0318c370927ccd6f98c0e06ed45be1cd5b255c3c8ba0d6"
+  },
+  "actualFirstTests": {
+    "tests": 65,
+    "pass": 64,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "diagnosis": "New test fixture clock callback returned 1000.2 ms but left its subsequent default at 1000.125 ms, correctly causing the controller CLOCK_INVALID latch on the next healthy review. Product code was unchanged; the test now updates its default to the same 1000.2 ms.",
+  "testBefore": {
+    "path": "tests/wallet-account-review-lifecycle.test.cjs",
+    "sha256LF": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+    "rawSha256": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+    "bytes": 23302,
+    "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/validation-first-source/03-wallet-account-review-lifecycle.test.cjs"
+  },
+  "testAfter": {
+    "path": "tests/wallet-account-review-lifecycle.test.cjs",
+    "sha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+    "rawSha256": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+    "bytes": 23329,
+    "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/validation-revised-source/03-wallet-account-review-lifecycle.test.cjs"
+  },
+  "helperChange": "Only explicitly selected --test-reporter=tap instead of Node 24 default pretty reporter; final TAP summary is parsed exactly.",
+  "firstHelperRecovery": {
+    "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-helper-reconstructed.cjs",
+    "rawSha256": "42eca0be47c459a23f15259135085c02c5c7bab91c8d0d76c0b397ef9d69e394",
+    "provenance": "Reconstructed after first validation by reverting the single reporter argument; byte hash matches the helper hash recorded before that actual run. It is not claimed as a snapshot captured at the first run."
+  },
+  "finalTests": {
+    "tests": 65,
+    "pass": 65,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "priorFirstReportAndRawPreserved": true
+}

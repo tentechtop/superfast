@@ -1,0 +1,37 @@
+{
+  "format": "superfast.f3.signed-journal-reference-affected-normalization.v1",
+  "atUtc": "2026-10-14T02:34:14.462Z",
+  "reason": "Pre-suite static inspection: StateView must be address-sorted even when the equivalent bootstrap input is reversed.",
+  "affectedPath": "bootstrapCases[same-state-different-order].initialState.accounts",
+  "change": "Only the two complete public account records in this state view were reordered by address; the caller initial input intentionally remains reversed.",
+  "originalCorpus": {
+    "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\signed-journal-v0.1.json",
+    "bytes": 167507,
+    "sha256": "edd1a4d5383f1bd2480ab1b6ced54b2f96d8c3c2e9a80f98f94455295048d0d4"
+  },
+  "currentCorpus": {
+    "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\signed-journal-v0.1.json",
+    "bytes": 167507,
+    "sha256": "fcbffbdb8c7808fb67645ca22f7c0bb31d231775c4e60ebf7a7aed8376631170"
+  },
+  "originalSourceSnapshot": {
+    "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\signed-account-journal-2026-10-14\\reference-source.py.snapshot",
+    "bytes": 13998,
+    "sha256": "173893f28b647a791bcc37035b00c2f7d018e79a63f688135d64ae8fcb76cc2e"
+  },
+  "correctedSource": {
+    "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\signed_journal_reference.py",
+    "bytes": 14121,
+    "sha256": "c29fb5c2b41c4a0f715ed8c56bdb011bb163a786a2685daad0c7865a58320998"
+  },
+  "originalGenerationReportPreserved": true,
+  "originalStreamsPreserved": true,
+  "otherParsedFactsDeepEqual": true,
+  "envelopesProofIDsSignaturesBootstrapDomainsFrameBytesAndTransitionFactsChanged": false,
+  "pythonOrGoExecutedAgain": false,
+  "correctionHelper": {
+    "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\signed-account-journal-2026-10-14\\reference-normalize-state.cjs",
+    "bytes": 3260,
+    "sha256": "39c8173485287ab4fa83e2f1b8fbbbede0fad26cbcdfc9fbcf8661b5cd8b2eb9"
+  }
+}

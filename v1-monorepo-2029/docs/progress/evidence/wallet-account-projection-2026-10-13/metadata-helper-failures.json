@@ -1,0 +1,20 @@
+{
+  "atUtc": "2026-10-13T04:56:06.041Z",
+  "scope": "Ignored coordinator metadata helpers only; no functional/native run failure.",
+  "observations": [
+    {
+      "action": "wap-save first call",
+      "actualExitCode": 1,
+      "error": "Read independent engineering-review.result, but its explicit schema field is status; assertion undefined !== passed before metadata mutations.",
+      "fix": "Read explicit status field; no acceptance changed."
+    },
+    {
+      "action": "wap-close first call",
+      "actualExitCode": 1,
+      "error": "Dependent closing was mistakenly started after save had failed; manifest still235 versus expected241; zero commands executed, no handoff sync.",
+      "preservedReport": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-closing.json",
+      "fix": "Preserve failed report; correct save first and only close after its actual exit0."
+    }
+  ],
+  "professionalApproval": false
+}

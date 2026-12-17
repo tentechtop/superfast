@@ -1,0 +1,226 @@
+{
+  "format": "superfast.identity-stake-core-engineering-review.v1",
+  "batch": "F2-IDENTITY-WALLET-20261012",
+  "reviewer": "/root/wallet_confirmation",
+  "result": "passed_with_scope_limits",
+  "recordedAt": "2026-10-12T04:45:36.196Z",
+  "independentOfAuthors": true,
+  "walletAuthorizationReviewed": false,
+  "walletExclusion": "Reviewer authored authorization.ts and its tests; root/another agent independently reviews that candidate. This report does not approve the wallet module.",
+  "scope": "Static engineering review of new keyidentity/stakeview packages, their independent fixed oracles/tests/docs, isolated declaration+keyID+PoP+unique supplied eligibility+certificate composition, integration specification, scoped CI/check and existing raw evidence association. No professional or runtime authorization is granted.",
+  "reviewMethods": [
+    "Read fixed source and tests",
+    "Read independent fixture generation/replay and literal RFC TEST anchor",
+    "Read draft specifications and existing protocol prerequisites",
+    "Read primary RFC8032 and pinned Go1.24.6 public sources",
+    "Read-only raw stream/source/provider/ELF association helper; no test/build execution"
+  ],
+  "sourceSnapshots": [
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/edpoint.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9246aa0c0c4715781f32189d0581377686e1f2e4ecaa75ec56923f5518012612"
+    },
+    {
+      "path": "superfas-node/internal/protocol/stakeview/stake.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b0dd1f08b60f20d5b9ee5142327e4a14c702f1c66c2be62ecda59d24da0eb59d"
+    },
+    {
+      "path": "superfas-node/internal/protocol/stakeview/stake_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e3fd280af828066b6a2a08d15bd20f41b3ec1463bf47677b1fa98ea33a0980a4"
+    },
+    {
+      "path": "superfas-node/internal/protocol/stakeview/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e35d0682fd92797a21eefbc4cb233065ecc37601809bcb57948f9b60438ca561"
+    },
+    {
+      "path": "tests/protocol/identity-stake-interop/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3e910fd2d4f4a313b5443d2a48e0ac70c92f0de0de8c81e2e7c9e68e88254978"
+    },
+    {
+      "path": "tests/protocol/identity-stake-interop/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/identity-stake-interop/interop_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "c40092df907cd08c10ed0fd780a866a3d22580a075695003e6cf404c203309d1"
+    },
+    {
+      "path": "tests/vectors/encoding/key_identity_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "703593945335f92f6522c7417eab8e5ec0cba592586ac55b398dd7390ad6c0e2"
+    },
+    {
+      "path": "tests/vectors/stake/unique_snapshot_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "87ce3628a5497e8c027550f43eaff46ef9fac93fda0cbf6fea62387f431cefaa"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/identity_stake_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ad77b6a836ea2cf110c1d01207ae1b36a3370aa6f81875bd5e7a95d1257ab6bd"
+    },
+    {
+      "path": "docs/protocol-freeze/key-identity-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fd6b21fbbe736e60016fb885a723c581f89fc26660018d923e8d9247866ce6e1"
+    },
+    {
+      "path": "docs/protocol-freeze/unique-stake-snapshot-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b8b0798ff5f7d14dc6a80a6fef431e1ce1e386b4a2d704fa7119ebd3d406f72c"
+    },
+    {
+      "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587"
+    },
+    {
+      "path": "tests/vectors/encoding/identity-oracle-requirements.txt",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3ff424fbb96a689a9a076acdf495e0d54aef27009d0a463765eeee6e219d9201"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "c2200a723b8acf24fa7221e865fde5063660177b541bdfe9353220b833972b4d"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9e671899f891cd6aec21e1050291398098246cd2e8744bbddaacf0709ff5e873"
+    }
+  ],
+  "primaryReferences": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.3",
+      "scope": "Public-point decoding and complete addition formula comparison only; no professional cryptographic proof"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/golang/go/go1.24.6/src/crypto/ed25519/ed25519.go",
+      "scope": "Pure Ed25519 Verify entry point and variant boundary"
+    }
+  ],
+  "observations": [
+    "Key names bind networkID/chainIDLE/genesis and purpose/suite/version/full raw public carrier; all 256 chain bits retained.",
+    "Declaration signature proves only the declarer signed those bytes; BLS PoP, ownership/history/activation and stake eligibility remain distinct.",
+    "Strict prime-order public-point profile is explicitly an additional draft restriction, not claimed RFC mandatory policy or a production signing provider.",
+    "Unique position IDs are checked before either eligibility view aggregation; consensus belongs to validators and governance to principal owners independently.",
+    "Complete caller-supplied denominator and exact big.Int totals are preserved; budgets fail entire construction and do not prune members or create a protocol population cap.",
+    "Exact consensus-key mapping plus independent keyID/PoP binding is preserved through deterministic member sorting and reversal cases.",
+    "QC2 inline QC1 and outer COMMIT signatures are verified separately over distinct full raw messages; no ValidQC/FinalProof/runtime vote API exists.",
+    "Independent Python expected bytes/commitments/signatures were generated before Go execution and do not execute/import Go.",
+    "Ubuntu-only CI adds exact test providers and isolated local module execution; remote CI/race remain not_run and no Windows delivery was resumed."
+  ],
+  "resolvedFindings": [
+    {
+      "id": "ER-C01",
+      "detail": "Interop Python providerFiles omitted actual cryptography rust provider and source origin distinction.",
+      "resolution": "Root added _rust.pyd raw hash and sys.prefix origin checks, explicit bundled cryptography vs isolated py_ecc source, and final fixed replay; final report association passed."
+    },
+    {
+      "id": "ER-C02",
+      "detail": "Interop scope used owner-signature wording while ownership is not established.",
+      "resolution": "Root changed to declarer-signature and retained untrusted-history disclaimers."
+    },
+    {
+      "id": "ER-E01",
+      "detail": "Keyidentity Python generation durable report omitted original command/exit receipt and raw streams.",
+      "resolution": "Owner preserved actual original exec_command chunk/argv/exit0 and report hash in keyidentity-python-receipt.json. Missing original raw streams remain an explicit limitation; no recreated stream evidence or rerun is claimed."
+    }
+  ],
+  "unresolvedActionableFindings": [],
+  "evidenceAssociation": {
+    "path": "docs/progress/evidence/identity-wallet-2026-10-12/engineering-review-association.json",
+    "rawSha256": "0b84e5a5d410aeec3a615e21e77d1f2ac78cb25dbff70dcad86cf0a40da19cd8",
+    "result": "passed_with_scope_limits",
+    "totals": {
+      "rawStreams": 44,
+      "nativeSourceBindings": 33,
+      "allSourceBindings": 40,
+      "providerBindings": 7,
+      "binaries": 3,
+      "nativeCommands": 22,
+      "testsRerun": 0,
+      "buildsRerun": 0
+    },
+    "nativeReports": [
+      {
+        "path": "docs/progress/evidence/f2-identity-wallet-2026-10-12/keyidentity-native.json",
+        "rawSha256": "b212abd1b7905bd5f2e6be7de0e9da39fb7563f93d2ad70ce9a601f3fb7dd89d",
+        "commands": 7,
+        "tests": {
+          "topLevel": 8,
+          "passNames": 45
+        },
+        "sourceStable": true,
+        "binaryRuntime": "Actual retained WSL command/output associated; no re-execution"
+      },
+      {
+        "path": "docs/progress/evidence/f2-identity-wallet-2026-10-12/stake-native.json",
+        "rawSha256": "23d5907cb4aed37d8fe81a7b1e37e732c2315104d5f47416605ea882b48ed4fe",
+        "commands": 7,
+        "tests": {
+          "topLevel": 7,
+          "passNames": 42
+        },
+        "sourceStable": true,
+        "binaryRuntime": "Actual retained WSL command/output associated; no re-execution"
+      },
+      {
+        "path": "docs/progress/evidence/identity-wallet-2026-10-12/interop-native.json",
+        "rawSha256": "e61daff4763002d1209d719c4b0e406910b27d51482ccf09fd54bb1c68958626",
+        "commands": 8,
+        "tests": {
+          "topLevel": 3,
+          "passNames": 38
+        },
+        "sourceStable": true,
+        "binaryRuntime": "Actual retained WSL command/output associated; no re-execution"
+      }
+    ],
+    "receiptLimits": [
+      {
+        "path": "docs/progress/evidence/f2-identity-wallet-2026-10-12/keyidentity-python-receipt.json",
+        "limitation": "Actual original exec_command exit/argv recorded by owner; no original Python generation raw streams or direct runtime-version observation are claimed."
+      }
+    ]
+  },
+  "narrative": {
+    "path": "docs/progress/evidence/identity-wallet-2026-10-12/engineering-review-core.md",
+    "sha256LF": "520cbec1b1602db84615a634344d123186fdee246f3d7bd8bf5df5309d99fcea"
+  },
+  "validationPerformedByReviewer": {
+    "testsRerun": 0,
+    "buildsRerun": 0,
+    "networksStarted": 0
+  },
+  "notRunOrNotEstablished": [
+    "Named professional cryptographic/protocol/funds review",
+    "Authenticated historical ownership/key rotation/registration/activation/nonce eligibility",
+    "Trusted checkpoints/long-range chain proofs",
+    "F1 full all-message/finality/state/durable commit integration",
+    "PoS lifecycle/economic state machine",
+    "Production authenticated P2P and chunked/real streams",
+    "Android/iOS/Hermes and signing-device/user-gesture flows",
+    "Race/remote CI runs",
+    "Complete F1-F8 freeze and unresolved dependency safety gates"
+  ],
+  "releaseOrFundsApproval": false
+}

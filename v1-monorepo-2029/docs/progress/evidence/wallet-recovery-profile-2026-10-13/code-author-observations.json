@@ -1,0 +1,92 @@
+{
+  "format": "superfast.f8.wallet-recovery-code-author-observations.v1",
+  "batch": "F8-WALLET-RECOVERY-PROFILE-20261013",
+  "scope": "Five new isolated module files; existing english.txt and NOTICE.txt are read-only.",
+  "originalRawStreamsSaved": false,
+  "observedCommands": [
+    {
+      "cwd": "tests/protocol/wallet-recovery-candidate",
+      "command": "gofmt -w recovery.go recovery_test.go; go mod tidy -e",
+      "shellExitCode": 0,
+      "combinedToolOutput": "",
+      "individualExitCodesRecorded": false
+    },
+    {
+      "cwd": "tests/protocol/wallet-recovery-candidate",
+      "command": "GOPROXY=off GOSUMDB=off go mod tidy; go mod verify; read go.mod/go.sum",
+      "shellExitCode": 0,
+      "moduleVerifyObservedOutput": "all modules verified",
+      "individualExitCodesRecorded": false,
+      "note": "This was the only actual go mod verify. No verification is repeated."
+    },
+    {
+      "cwd": "tests/protocol/wallet-recovery-candidate",
+      "command": "gofmt -w recovery.go recovery_test.go; git status; source hashes",
+      "shellExitCode": 0,
+      "individualExitCodesRecorded": false
+    },
+    {
+      "cwd": "tests/protocol/wallet-recovery-candidate",
+      "command": "gofmt -w recovery.go recovery_test.go",
+      "exitCode": 0,
+      "combinedToolOutput": "",
+      "note": "Final standalone formatting after pure NFKD and relation consumer edits."
+    },
+    {
+      "cwd": "repository root",
+      "command": "go version",
+      "shellExitCode": 0,
+      "observedOutput": "go version go1.24.6 windows/amd64"
+    }
+  ],
+  "sourceSnapshotBeforePureNFKD": {
+    "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/code-before-exact-nfkd.raw",
+    "sha256": "7e4d16a6874ae48c1f3e18ac7fc60cad765eb5a322ca4de95b14584f18ab47ea",
+    "note": "Exact bytes copied before editing; the original used whole-input norm.NFKD.Bytes. No consumer test was run against that source."
+  },
+  "sourceRevisionReason": "Actual x/text v0.22.0 composition.go inserts U+034F after 30 non-starters; pure BIP39 Unicode NFKD must not insert it. Fixed per-rune decomposition with stable cross-rune CCC ordering and CCC=0 boundaries. Existing user CGJ remains.",
+  "sources": [
+    {
+      "path": "tests/protocol/wallet-recovery-candidate/recovery.go",
+      "sha256": "e51e1bb91ec26989fb640427f42f528f30820591bfc4c57f5a2f8bc6c0e9d368"
+    },
+    {
+      "path": "tests/protocol/wallet-recovery-candidate/recovery_test.go",
+      "sha256": "64d87f2e12d3a43d2d924601ff4c3d9535e8058777fdfae4cac2d28d32040bd2"
+    },
+    {
+      "path": "tests/protocol/wallet-recovery-candidate/go.mod",
+      "sha256": "27ad7078dd734536a8d30a361bed32d5a022383963acd43d438baafde1e1c791"
+    },
+    {
+      "path": "tests/protocol/wallet-recovery-candidate/go.sum",
+      "sha256": "30dcb814b51ae52d4001ff31867a6f7b30b95037f43983966d8818695b5452e9"
+    },
+    {
+      "path": "tests/protocol/wallet-recovery-candidate/README.md",
+      "sha256": "2f1e736d50c4c5e8da2932a949f37048802bbbc8e2a41d600d7f8343fc374147"
+    }
+  ],
+  "notRunByAuthor": [
+    "Go consumer tests",
+    "go vet",
+    "test binary compilation",
+    "Linux execution",
+    "Windows product build",
+    "Android/ADB",
+    "old suites",
+    "device/user secrets"
+  ],
+  "limitations": [
+    "Candidate public-fact module only",
+    "No production profile approval",
+    "No native secret host or professional security approval",
+    "Best effort controlled-buffer clearing does not prove erasure of Go/runtime/provider copies"
+  ],
+  "formalValidationOwner": "root",
+  "independentReferenceFixtureFinalizationOwner": "native_review_lifecycle_tests",
+  "contract": {
+    "path": "docs/protocol-freeze/wallet-recovery-profile-candidate.md",
+    "sha256": "d623a10f561e595fba643061b9bea48e568598892f720c9fe3c4fccba8958a1c"
+  }
+}

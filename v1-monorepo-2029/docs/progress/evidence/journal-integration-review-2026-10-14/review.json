@@ -1,0 +1,237 @@
+{
+  "format": "superfast.f8.journal-integration-independent-engineering-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-14T01:22:03.019Z",
+  "reviewer": "/root/account_plan_review",
+  "status": "passed_scoped_engineering_review",
+  "independentReview": true,
+  "professionalApproval": false,
+  "scope": "Static review of current shared adapter, its copied validator integration, explicit native host contract and native core/probe source; independent association of stored historical reports/snapshots/raw streams. Reviewer did not compile, execute any candidate or old suite, operate a device, update global progress/manifest or edit implementation/node-owner files.",
+  "findings": [],
+  "unresolvedFindings": [],
+  "checkedProperties": [
+    "deliveryJournal reuses copyDeliveryRecord / parseRecord for the full fixed record, complete envelope structure and receipt/network shape. It copies all data, binds taskID/stepID to frozen constructor identity, and compares native and payload revisions; no boolean authenticates a signature, simulation or finality.",
+    "Journal ID is fixed lowercase nonzero 16-byte hex and the trusted native port receives only that fixed identity. Exact own-data packet records reject unknown, inherited, accessor or non-plain shapes without evaluating getters. The final C file header separately checks all journal ID bytes.",
+    "Canonical ASCII JSON is re-created from the owned fixed schema and must exactly equal stored payload. This rejects duplicate keys, alternate field order/numeric spellings/escapes, trailing whitespace, excess payload and inconsistent revisions; no CRC or serialization success grants funds authority.",
+    "Call-entry ownership makes pending writes independent of later caller mutation. Captured port functions retain their original this. The adapter queue is serial and capped at 16 pending operations; it does not claim to bound native IO suspension.",
+    "Every CAS first reads and checks the complete old task record and expected native revision. The real port must then atomically compare that same revision; scripted CAS competition covers the adapter response, while actual JNI/POSIX integration and cross-process cancellation remain absent.",
+    "Creating a record accepts only signed_durable, zero attempts and no receipt/proof. Existing envelope/txID cannot be replaced, attempts cannot regress or skip and can increase only with broadcast_unknown intent. A persisted stop cannot clear or increase attempts.",
+    "Terminal status, attempt count and full receipt/proof cannot be replaced; only an irreversible stop flag update may remain. The executor still independently rechecks signatures and terminal evidence on reopen through trusted host obligations.",
+    "After entering the native CAS, any failure, malformed ACK or non-durable/mismatched full revision/payload ACK stops the instance. Subsequent queued operations stop; recovery needs a newly constructed adapter which reads the persisted original bytes. Read-only validation/conflict refusals before CAS do not falsely claim an unknown write.",
+    "Current C core takes a new open-file-description nonblocking flock per operation, validates directory/file UID/mode/type/link and inode relations, then checks complete record and expected revision under the same lock. Caller data is owned before filesystem operations.",
+    "C publish writes the full pending header/payload, fsyncs and closes it, renames and fsyncs the directory; only completion including lock release/close may return durable. Failed outputs are zero. CRC is accidental-corruption detection and pending is not a committed record.",
+    "Hardlink probe captures errno immediately after linkat, checks actual source/target stat identity/nlink before invoking a guard, and returns blocked with guard not_run when no real fixture exists. It never infers an earlier errno or turns an absent target into a tested hardlink refusal.",
+    "Nine saved reports, 78 original stdout/stderr streams and 22 current/source-snapshot records matched their captured hashes. The precise adapter source change is only the stopped-attempt-count guard; transactionDelivery is byte-identical to the saved prior source after removing its sole owned-copy export.",
+    "Recorded 61/61 adapter checks, the real 1-failure cancellation regression and its corrected 1-pass replay are distinct evidence. The first compiled-file hash was captured after that first run; saved matching snapshots establish association, not a reconstructed pre-run lock. No old 61/67/126 suite was rerun by this reviewer.",
+    "Original Android x86_64 output remains failed (126 total, 120 pass, 6 fail). The new probe remains blocked (three actual EACCES, no created hardlink, three guards not_run). Shell UID 2000 and shared 0xef53 do not prove APP UID/noBackup or ext4 specifically; ARM64 was built but not executed."
+  ],
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/deliveryJournal.ts",
+      "bytes": 8691,
+      "rawSha256": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57",
+      "sha256LF": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57"
+    },
+    {
+      "path": "packages/wallet-ui/src/transactionDelivery.ts",
+      "bytes": 17908,
+      "rawSha256": "332a06e9e38a9832962e61ad88e5e2616e6691d45765150e91cfc4ba5adcc3f5",
+      "sha256LF": "332a06e9e38a9832962e61ad88e5e2616e6691d45765150e91cfc4ba5adcc3f5"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "bytes": 2666,
+      "rawSha256": "93943989cd47c38b0ccd18b551876ce494440c65dc310bb07f6b965c21592502",
+      "sha256LF": "93943989cd47c38b0ccd18b551876ce494440c65dc310bb07f6b965c21592502"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "bytes": 925,
+      "rawSha256": "6180c354ebb322a756714aedef4e03ff651efd49ac9972f611250f93f70b6918",
+      "sha256LF": "6180c354ebb322a756714aedef4e03ff651efd49ac9972f611250f93f70b6918"
+    },
+    {
+      "path": "tests/wallet-delivery-journal.test.cjs",
+      "bytes": 18059,
+      "rawSha256": "8c55d68d886eff854323919932e3e1d3aa7a4cecb47551f60118adb3156ba036",
+      "sha256LF": "8c55d68d886eff854323919932e3e1d3aa7a4cecb47551f60118adb3156ba036"
+    },
+    {
+      "path": "tests/wallet-delivery-journal-cancellation.test.cjs",
+      "bytes": 1549,
+      "rawSha256": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca",
+      "sha256LF": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca"
+    },
+    {
+      "path": "docs/protocol-freeze/delivery-journal-adapter-candidate.md",
+      "bytes": 3193,
+      "rawSha256": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9",
+      "sha256LF": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9"
+    },
+    {
+      "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+      "bytes": 4696,
+      "rawSha256": "195f058af261ca6a3a0781a6d995a46420dbe2e77766ededb4d7deb4d5fd2a95",
+      "sha256LF": "195f058af261ca6a3a0781a6d995a46420dbe2e77766ededb4d7deb4d5fd2a95"
+    },
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "rawSha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528",
+      "sha256LF": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "rawSha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "sha256LF": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "rawSha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "sha256LF": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "tests/native/task-journal/hardlink_probe.c",
+      "bytes": 11568,
+      "rawSha256": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e",
+      "sha256LF": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e"
+    }
+  ],
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/validation-first.json",
+      "bytes": 10638,
+      "rawSha256": "44c522e6db92d65ac629e80aea882565d82f04c9570f5dfb750d8c92b029cfa9",
+      "sha256LF": "44c522e6db92d65ac629e80aea882565d82f04c9570f5dfb750d8c92b029cfa9"
+    },
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/cancellation-first.json",
+      "bytes": 1606,
+      "rawSha256": "0f2768750da3a43dd0c3e4d74cae60430748fbbb0b98a40221fb7827dfbcc5da",
+      "sha256LF": "0f2768750da3a43dd0c3e4d74cae60430748fbbb0b98a40221fb7827dfbcc5da"
+    },
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/cancellation-fixed.json",
+      "bytes": 1606,
+      "rawSha256": "284fe482f31e2e4bd024639432041069f6c6a0c18904df7faca086f8b7fe89ee",
+      "sha256LF": "284fe482f31e2e4bd024639432041069f6c6a0c18904df7faca086f8b7fe89ee"
+    },
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-validation.json",
+      "bytes": 5118,
+      "rawSha256": "8fa33c67eafc1d3dffaa7e442996b275ece2ace4493efa8f775118a4c22270d6",
+      "sha256LF": "8fa33c67eafc1d3dffaa7e442996b275ece2ace4493efa8f775118a4c22270d6"
+    },
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/coordinator-association.json",
+      "bytes": 5498,
+      "rawSha256": "4381bd3cc9a9b03fcdbf03c83765f631b5557deb8a010b51d430e2f55509073e",
+      "sha256LF": "4381bd3cc9a9b03fcdbf03c83765f631b5557deb8a010b51d430e2f55509073e"
+    },
+    {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/native-validation.json",
+      "bytes": 23924,
+      "rawSha256": "d8b0ea25efcf70e9235c27284eb70b0b456532cb60131b570a577dc81032d024",
+      "sha256LF": "d8b0ea25efcf70e9235c27284eb70b0b456532cb60131b570a577dc81032d024"
+    },
+    {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/first-association.json",
+      "bytes": 73818,
+      "rawSha256": "1d53db31bc55993dbc6e1beded60e6ba2fac0c457ddedf6f04391e7d5f76cb2f",
+      "sha256LF": "1d53db31bc55993dbc6e1beded60e6ba2fac0c457ddedf6f04391e7d5f76cb2f"
+    },
+    {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/hardlink-probe-validation.json",
+      "bytes": 14984,
+      "rawSha256": "81f851268e0a73bb0d2057fb90eea4bd02d17b3d7b0d9583dfbb342779c52a24",
+      "sha256LF": "81f851268e0a73bb0d2057fb90eea4bd02d17b3d7b0d9583dfbb342779c52a24"
+    },
+    {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/continuation-association.json",
+      "bytes": 4725,
+      "rawSha256": "6c4b51caa95bb4e4573b0366b34ed1d997f819a974c05b6dda6244bc73443e78",
+      "sha256LF": "6c4b51caa95bb4e4573b0366b34ed1d997f819a974c05b6dda6244bc73443e78"
+    },
+    {
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14.md",
+      "bytes": 3577,
+      "rawSha256": "502bfa0aadf85ca758a117acf75ff884e9d84fd4dfbd4ce1d0b53ea4018e1504",
+      "sha256LF": "502bfa0aadf85ca758a117acf75ff884e9d84fd4dfbd4ce1d0b53ea4018e1504"
+    },
+    {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13.md",
+      "bytes": 5559,
+      "rawSha256": "80c2f880170ad0d11150dc977267e1a2e7e10dc12e92f6d2b9c464656c603d36",
+      "sha256LF": "80c2f880170ad0d11150dc977267e1a2e7e10dc12e92f6d2b9c464656c603d36"
+    },
+    {
+      "path": "docs/progress/evidence/journal-integration-review-2026-10-14/association.json",
+      "bytes": 48604,
+      "rawSha256": "cd06eb3b8b30ed4703a3de0629e85a8508e20514d374d51ab17b9c791e3ee2de",
+      "sha256LF": "cd06eb3b8b30ed4703a3de0629e85a8508e20514d374d51ab17b9c791e3ee2de"
+    }
+  ],
+  "binaryBindings": [
+    {
+      "path": ".build/task-journal-1791900776059/build-x86_64/task_journal_test",
+      "bytes": 444240,
+      "rawSha256": "47253f67f41c9270d6846772303e926ff93593831ee4b37d80194a9285dbfb1a",
+      "kind": "captured Android ELF"
+    },
+    {
+      "path": ".build/task-journal-1791900776059/build-arm64-v8a/task_journal_test",
+      "bytes": 477384,
+      "rawSha256": "6f29c1d94f5b2eda650cd7ef84bbec34a8d860c939e8c6793698b34e5f5531df",
+      "kind": "captured Android ELF"
+    },
+    {
+      "path": ".build/task-journal-probe-1791901576423/hardlink_probe",
+      "bytes": 53592,
+      "rawSha256": "e7822665c089d965bb6d3eb64508c97009c6ef2bd45b9a7267fbe4176414b9ae",
+      "kind": "captured Android ELF"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64\\libsuperfast_task_journal.a",
+      "bytes": 60664,
+      "rawSha256": "24cd203204e3434a7382d8b7f7e74161c8be94a21d401faa454ef7319138a4f1",
+      "kind": "reused x86_64 archive"
+    }
+  ],
+  "fileAssociation": {
+    "path": "docs/progress/evidence/journal-integration-review-2026-10-14/association.json",
+    "verifiedOriginalStreams": 78,
+    "currentAndSnapshotBindings": 22,
+    "reportsInspected": 9
+  },
+  "preservedResults": {
+    "adapter61": "passed at original source; not replayed",
+    "cancellationFirst": "failed / actual exit 1 / Missing expected rejection",
+    "cancellationFixed": "passed / actual exit 0 / one new regression",
+    "originalNative": "failed / 126 total / 120 passed / 6 failed",
+    "hardlinkProbe": "blocked / exit 2 / 3 EACCES / 3 guard not_run / 0 passed",
+    "oldErrnoBackfilled": false,
+    "oldNativeInitialization": "Original binary.actualRun not_run initialization is retained; actual command/marker evidence separately proves x86_64 executed_failed",
+    "historicalEngineering": "Earlier source reviews / first-association retain their original scope. Coordinator reports are association by author, not independent or professional approval."
+  },
+  "nativeAcceptance": "failed; hardlink guards not_run",
+  "productJournalConnected": false,
+  "fundsAuthorized": false,
+  "milestoneCompleted": false,
+  "reviewerOperations": {
+    "compile": false,
+    "functionalTests": false,
+    "oldSuiteReplay": false,
+    "candidateExecution": false,
+    "deviceOperation": false,
+    "implementationEdit": false
+  },
+  "remaining": [
+    "Actual JNI/RN native port, APP UID/noBackup directory, production task history and Android product journal integration are not implemented or accepted.",
+    "The original complete native suite remains failed; all three real-hardlink refusal guards remain not_run. IO fault injection, every crash cut point, real power loss, anti-rollback, encryption and malicious same-UID isolation remain outside acceptance.",
+    "Source/file-association review does not approve wallet secret custody, per-transaction native authentication/signing, trusted account/simulation, node submission, finality/real receipt or funds execution.",
+    "Full protocol freeze, named professional approval, iOS and production financial acceptance remain unfinished; software version / milestone completion / release are not granted by this report."
+  ],
+  "reviewerCorrection": "An initial read-only JSON inspection used the wrong marker prefix and failed TypeError; corrected to the actual stored SUPERFAST_NATIVE_TASK_JOURNAL_RESULT. No source, evidence, test or native operation was altered."
+}

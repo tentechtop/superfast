@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-16T07:17:39.674Z",
+  "batch": "HANDOFF-GIT-INVENTORY-FIX-20261016",
+  "dispatch": "MANAGER-WALLET-018",
+  "inputs": [
+    {
+      "path": "scripts/handoff.mjs",
+      "preimage": "handoff.mjs.before",
+      "sha256": "906f22f89bc92011ac7490bfc2dc3228d98b27a20265a41a9ce415817dedd45f"
+    },
+    {
+      "path": "docs/progress/current.json",
+      "preimage": "current-before.json",
+      "sha256": "a014218ec6f0cfcc15fbf439454b251e024816260079a376ff3a913ab761e62d"
+    },
+    {
+      "path": "docs/progress/source-snapshot.json",
+      "preimage": "source-snapshot-before.json",
+      "sha256": "82c916366d06edc19972def084f4a6a61845087341fa52883be0b650fe76904f"
+    },
+    {
+      "path": "docs/progress/SESSION_LOG.md",
+      "preimage": "SESSION_LOG.before.snapshot",
+      "sha256": "7d0fd4ad6f2afca59496d499dce77c271f612e5bfb2abd54f63ecaaac58c2e7d"
+    },
+    {
+      "path": "docs/progress/MILESTONES.md",
+      "preimage": "MILESTONES.before.snapshot",
+      "sha256": "a275e11268153e28419c233a3c18ddb1dd4bd14adfb75277d0af1aaa22cbc39c"
+    },
+    {
+      "path": "docs/progress/NEXT_TASK.md",
+      "preimage": "NEXT_TASK.before.snapshot",
+      "sha256": "7a15c4b48ae253b727f869dbfbb6f6ee99dac0bf8dd1e237f9b3f6302f8a7449"
+    },
+    {
+      "path": "docs/protocol-freeze/manifest.json",
+      "preimage": "manifest-before.json",
+      "sha256": "d4e03e9e11c073aedd6acf6e11a3b02b98d913e3b9c5ff35c3cfe718147bcb3b"
+    },
+    {
+      "path": "package.json",
+      "preimage": "package-before.json",
+      "sha256": "bfd1c5062224f5e10231f0b1afa1550a2be3130ee6d199d77c72e9c35b2acebe"
+    }
+  ],
+  "baselineSourceCount": 845,
+  "baselineSourceDigest": "a520cc4681b3859cda1ad88cf3840b00fff07bb75579c93ae3e8c315dea7e894",
+  "prior017Closure": {
+    "path": "docs/progress/evidence/reviewed-candidate-integration-2026-10-16/closure.json",
+    "sha256": "8ccd75ff823b283ce383f051b080b9ff6626c178f4178fa14fc903d06a75e9f6"
+  },
+  "existingBaselineSourcesUnchanged": 845,
+  "manifestRegistration": "No existing handoff.mjs artifact;no protocol change. Retain0.69.0/556;register exact new tool source in normal source snapshot,not invent F-domain artifact or software release",
+  "managerFailure": {
+    "provenance": "Direct MANAGER-WALLET-018 delegation;not independently rerun old source",
+    "defaultCheck": {
+      "at": "2026-10-16T07:09:04Z",
+      "command": "node scripts/handoff.mjs check",
+      "exitCode": 1,
+      "error": "Git 状态读取失败，不能生成可信源码清单"
+    },
+    "directedGit": {
+      "at": "2026-10-16T07:10:37Z",
+      "program": "git",
+      "args": [
+        "ls-files",
+        "--cached",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "status": null,
+      "signal": "SIGTERM",
+      "errorCode": "ENOBUFS",
+      "stdoutBytes": 1052672,
+      "stderrBytes": 0
+    },
+    "old017": "Temporary metadata adapter passed only that adapted module invocation;not standard default node/npm acceptance"
+  }
+}

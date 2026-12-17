@@ -1,0 +1,565 @@
+{
+  "startedAt": "2026-10-12T10:52:28.666Z",
+  "result": "passed",
+  "scope": "Only current source/raw/compiled/runtime/reference stages/tool/HBC/reviews/old artifact protection and progress/static/freeze/handoff; no functional rerun/native execution/milestone completion.",
+  "commands": [
+    {
+      "id": "format-progress",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/cross-review.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/cross-review.json",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-format-progress.stdout.raw",
+        "sha256": "6a379ea2a38f033f2027f66f0e99bc4856133627524a6c1b2124d9fb60ad87d2",
+        "bytes": 594
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-format-progress.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format-progress-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/cross-review.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/cross-review.json",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-format-progress-check.stdout.raw",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-format-progress-check.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-source-check.stdout.raw",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-source-check.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-freeze-check.stdout.raw",
+        "sha256": "96ab5aedc9f8621417520af9f30c75d116878729c8cda43220910963decbab79",
+        "bytes": 33066
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-freeze-check.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-freeze-ready.stdout.raw",
+        "sha256": "96ab5aedc9f8621417520af9f30c75d116878729c8cda43220910963decbab79",
+        "bytes": 33066
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-freeze-ready.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-handoff-sync.stdout.raw",
+        "sha256": "1b8a2167bbacf61a102d70eae81e1176fdf76d0bb4ec7a5bf25001bb0e6aca7e",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-handoff-sync.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-handoff-check.stdout.raw",
+        "sha256": "753250cd3535bdbe726edd43bd533c94c5c05fd695e4e3586740f4f8cf971183",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/closing-handoff-check.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "oldArtifactsPreserved": 192,
+  "newArtifacts": [
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/wallet-account-codec.test.cjs",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "d514cc1b9055443123077bc53ee2ff01baaa5745425f5e1a9e2eb344cd3f2459"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet_account_host_reference.py",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "84e796ad6aef01758996274daef0f4bc2cbf254832d630c35f8cf6b8078e2491"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-codec-candidate.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "7be3f0694e56cfe3f9a59c6e463b23f0f6ebc023cc0d2d672e025eb1543f8925"
+    }
+  ],
+  "tests": {
+    "topLevel": 7,
+    "tests": 302,
+    "passed": 302
+  },
+  "rawStreams": [
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-format-write.stdout.raw",
+      "sha256": "3518144c0d636c25bf430bdf114a8c930f0962f482421b824bc6484b6367c580",
+      "bytes": 332
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-format-write.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-format-check.stdout.raw",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-format-check.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-python.stdout.raw",
+      "sha256": "a985d9e4cd0ded1090390730772ce90fc39cb2f33a2c0b9b77b07b8768071356",
+      "bytes": 333
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-python.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-typescript-version.stdout.raw",
+      "sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "bytes": 15
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-typescript-version.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-lint.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-lint.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-typecheck.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-typecheck.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-shared-build.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-shared-build.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-babel.stdout.raw",
+      "sha256": "acdb4d93d9024cc269cc97489f4c17b1b26e14bf4cf31bdffbc3b8406b9d9a41",
+      "bytes": 63
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-babel.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-node-tests.stdout.raw",
+      "sha256": "1220950467bd3fb50ad97b2896bcdbafada7c21030cf5ee373e6db2852fa8d56",
+      "bytes": 43433
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-node-tests.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-version.stdout.raw",
+      "sha256": "6261c19f3df72c8d739c8a73636f2027108613e48ae6e654e9aac5df66339c25",
+      "bytes": 219
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-version.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-compile.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-compile.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-dump.stdout.raw",
+      "sha256": "103b6b9d8ab82933eb377867ae7ff7ed9b2cf3728890b9932fa8055c1825b7c3",
+      "bytes": 80732
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-hermes-dump.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "currentSourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "mode": "sha256-utf8-LF",
+      "sha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/wallet-account-codec.test.cjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "d514cc1b9055443123077bc53ee2ff01baaa5745425f5e1a9e2eb344cd3f2459"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet_account_host_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "84e796ad6aef01758996274daef0f4bc2cbf254832d630c35f8cf6b8078e2491"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-codec-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "7be3f0694e56cfe3f9a59c6e463b23f0f6ebc023cc0d2d672e025eb1543f8925"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ea1f0e3c57b98a961f81ab8a7cec395ef11d0c2b36dc3b92cba3abfaf65b19e0"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6de8a5819d246ef171eb6e0e73695d8780ddeb76e56877039458b0e4f7c43076"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "mode": "sha256-utf8-LF",
+      "sha256": "310ff30f3bd214d47f31e20f46628e45adfe4db5102de94a7492960fc0901265"
+    },
+    {
+      "path": "package.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67"
+    }
+  ],
+  "compilation": {
+    "tsc": {
+      "path": ".build/shared/wallet-ui/src/accountIntent.js",
+      "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+    },
+    "babel": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\wac-1791801812674\\accountIntent.native.cjs",
+      "rawSha256": "b2a96dd79dd56a5fb59d263cb8725151d8920609caa990bcc6a97e80c3650641",
+      "bytes": 9631
+    },
+    "babelLoaded": 494,
+    "nodeLoaded": 18,
+    "hermes": {
+      "path": ".build/wac-1791801812674/accountIntent.hbc",
+      "bytes": 11938,
+      "sha256": "98b4928227a5c0b1bdfeb1c9ac21582d6c13639ab5ef9fa8bf0e620636aa56de",
+      "meaning": "Compiler output only; not Hermes runtime/device execution"
+    },
+    "hermesRuntimeExecuted": false
+  },
+  "stageHistory": {
+    "generatedOnce": true,
+    "corpusSemanticUnchanged": true,
+    "initialSource": "6faab873ee943ad844b4fdc6c8a94b7bc51d97ba42604002731671e6f83f4486",
+    "revisedSource": "84e796ad6aef01758996274daef0f4bc2cbf254832d630c35f8cf6b8078e2491",
+    "referenceRevisionBeforeFormal": true
+  },
+  "python": [
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/generation-python.json",
+      "rawSha256": "058c2512338d3056c05da2d25d49edc45cc3ee883cd1c1e519d9e03a78f9e8e8",
+      "runtimeFiles": 61,
+      "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "executableRawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-python.json",
+      "rawSha256": "ea39177182b0da206cb107901441c7e189490f948ea3ed6934b78330885f4822",
+      "runtimeFiles": 61,
+      "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "executableRawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1"
+    }
+  ],
+  "oldGoHistoricalOnly": {
+    "binary": {
+      "path": ".build/aw-1791799591970/accountwire.test",
+      "format": "ELF64-LE-x86_64",
+      "bytes": 4890469,
+      "sha256": "a0eec32d087b441c01d80817aa68fef4159c3683875e0884102850db0ae9232f"
+    },
+    "tests": {
+      "topLevel": 4,
+      "passNames": 107
+    },
+    "executedAgain": false
+  },
+  "reviews": [
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/cross-review.json",
+      "rawSha256": "1ff554d1bd56fd2eb3a1eb8c295b034925a81061fb43ff2f2aba78eca656f433",
+      "status": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.json",
+      "rawSha256": "dc31880e634ded1b0e09cafb879c1a644aec1a660fc275d057374425b1a9d560",
+      "status": "passed"
+    }
+  ],
+  "freeze": {
+    "result": "passed",
+    "ready": false,
+    "artifacts": 197,
+    "pending": [
+      "F1-01: open",
+      "F1-02: open",
+      "F1-03: open",
+      "F1-04: open",
+      "F1-05: open",
+      "F1-06: open",
+      "F1-07: open",
+      "F1.modelCheck: not_run",
+      "F1.professionalReview: not_run",
+      "F1: draft",
+      "F2-01: open",
+      "F2.modelCheck: not_run",
+      "F2.professionalReview: not_run",
+      "F2: draft",
+      "F3-01: open",
+      "F3.modelCheck: not_run",
+      "F3.professionalReview: not_run",
+      "F3: draft",
+      "F4-01: open",
+      "F4.modelCheck: not_run",
+      "F4.professionalReview: not_run",
+      "F4: draft",
+      "F5-01: open",
+      "F5.modelCheck: not_run",
+      "F5.professionalReview: not_run",
+      "F5: draft",
+      "F6-01: open",
+      "F6.modelCheck: not_run",
+      "F6.professionalReview: not_run",
+      "F6: draft",
+      "F7-01: open",
+      "F7.modelCheck: not_run",
+      "F7.professionalReview: not_run",
+      "F7: draft",
+      "F8-01: open",
+      "F8.modelCheck: not_run",
+      "F8.professionalReview: not_run",
+      "F8: draft",
+      "checks.model: not_run",
+      "checks.crossPlatformVectors: not_run",
+      "checks.professionalReview: not_run"
+    ]
+  },
+  "sourceSnapshot": {
+    "path": "docs/progress/source-snapshot.json",
+    "rawSha256": "ee6116d780d36a75057d22c0e805bb222ef8ad7ebaa4132adbfdba83ec64f96b",
+    "entries": 394,
+    "sourceDigest": "a1630d298aaeee7af1fa18758cc3e3682a0caa0a66276ed7404d6215b3ba9d0c",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "helperObservationsAtClosingOnly": [
+    {
+      "path": ".build/wac-run.cjs",
+      "sha256": "91bd496f09aad6c1b1d7464c16e7618397bb78dd91170f36514267b71d07d645"
+    },
+    {
+      "path": ".build/wac-babel.cjs",
+      "sha256": "585bc78e92d2f30932e23b30e2023242c64876d11b1a338b4428bdb3ec5897d3"
+    },
+    {
+      "path": ".build/wac-runtime-capture.cjs",
+      "sha256": "7670aa96e5cbbbf4793b88cd734f606fda9cc099065b0be4b6ac2a454dcd4f06"
+    },
+    {
+      "path": ".build/wac-register.cjs",
+      "sha256": "ba1b0661af6fc604af8988d480c5f9d4fab43ce1daf6c1d1ecfee0d41109f95e"
+    },
+    {
+      "path": ".build/wac-close.cjs",
+      "sha256": "a6f6a993c1d6110b5dd45afc661bb9d84140641a2919f1c89d6f03b9669250c2"
+    }
+  ],
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T10:52:32.091Z"
+}

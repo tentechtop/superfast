@@ -1,0 +1,178 @@
+{
+  "at": "2026-10-14T03:21:19.503Z",
+  "commands": [
+    {
+      "name": "metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/progress/evidence/pacemaker-window-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-0-stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-0-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/progress/evidence/pacemaker-window-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-1-stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-1-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-2-stdout.raw",
+        "bytes": 58144,
+        "rawSha256": "61d799a0a7c5d7f0fd3962cc600a5c5d47ba8a857f7134f0b9ffd810654befbb"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-2-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-3-stdout.raw",
+        "bytes": 58144,
+        "rawSha256": "61d799a0a7c5d7f0fd3962cc600a5c5d47ba8a857f7134f0b9ffd810654befbb"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-3-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const r=require('node:child_process').spawnSync('git',['status','--short'],{windowsHide:true});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1)"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-4-stdout.raw",
+        "bytes": 14126,
+        "rawSha256": "575da2a0203a68d0f21c9e8b5098b764fdca7c201d6356ed7e1253ded734663b"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-4-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-5-stdout.raw",
+        "bytes": 143,
+        "rawSha256": "85bff84a9c17a5785c57d91d58ffc6b50e3bcf1952bdfc74d456e1440044f491"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-5-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-6-stdout.raw",
+        "bytes": 202,
+        "rawSha256": "fbceda3d7f7367b0700d37d300e2103ea422242580b4f3e37e2bd69ada9f5f00"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/closing-6-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": "passed_metadata_closure_only",
+  "sourceSnapshot": {
+    "entries": 538,
+    "sourceDigest": "8dab49ad22fda18ae36836d2a9c2509eed7c3bc29e8c1b5251e26a2ecc31a465",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "candidate": "0.46.0",
+  "artifacts": 350,
+  "pendingFreeze": 42,
+  "newAndOld343SourcesUnchanged": true,
+  "independentScopedReview": "passed",
+  "professionalApproval": false,
+  "fullF1_02Closed": false,
+  "consensusImplemented": false,
+  "behaviorOrOldModelsReplayedAtClosure": false,
+  "remoteCI": "not_run",
+  "milestoneCompleted": false,
+  "fundsAuthorized": false,
+  "softwareVersion": "0.0.1"
+}

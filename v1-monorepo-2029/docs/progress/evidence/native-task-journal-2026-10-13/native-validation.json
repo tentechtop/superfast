@@ -1,0 +1,593 @@
+{
+  "format": "superfast.native-task-journal-validation.v1",
+  "startedAt": "2026-10-13T14:12:56.053Z",
+  "result": "failed",
+  "commands": [
+    {
+      "id": "vectors-header",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "tests/native/task-journal/fixtures.cjs",
+        "--out",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\vectors/task_journal_vectors.h"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-vectors-header.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-vectors-header.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "source-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/native-task-journal-candidate.md",
+        "native/wallet-task-journal/README.md",
+        "tests/native/task-journal/README.md",
+        "tests/native/task-journal/fixtures.cjs",
+        "tests/vectors/wallet/task-journal-v0.1.json"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-source-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-source-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-x86_64",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "-S",
+        "F:\\workSpace2029\\superfast\\native\\wallet-task-journal",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DTASK_JOURNAL_TEST_SOURCE=F:\\workSpace2029\\superfast\\tests\\native\\task-journal\\task_journal_test.c",
+        "-DTASK_JOURNAL_TEST_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "bytes": 490,
+        "rawSha256": "da8374920cabb25d3ed4842df8b27151449b52ad5a70a8bd548b8736d9a12395"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-x86_64",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64",
+        "--target",
+        "task_journal_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-build-x86_64.stdout.raw",
+        "bytes": 319,
+        "rawSha256": "f3d9fff8e51be102c0f5b056e140871f63d861bbbc494bdf9e81a943fa05559f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-build-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-x86_64",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+      "args": [
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "bytes": 29180,
+        "rawSha256": "f44fb2462ac73868fc0fa7c6700f2f8651783924f87a92fefbf6065104367755"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-x86_64",
+      "command": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64\\task_journal_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "bytes": 2786,
+        "rawSha256": "6a0d57222bd4b4860cb1338e65db6411510f20ae1df9a2aeb884e213524e8d95"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-arm64-v8a",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "-S",
+        "F:\\workSpace2029\\superfast\\native\\wallet-task-journal",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-arm64-v8a",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=arm64-v8a",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DTASK_JOURNAL_TEST_SOURCE=F:\\workSpace2029\\superfast\\tests\\native\\task-journal\\task_journal_test.c",
+        "-DTASK_JOURNAL_TEST_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-configure-arm64-v8a.stdout.raw",
+        "bytes": 493,
+        "rawSha256": "b4f0a02e3fd4dbe1506af270766014cadc768e51c0feaf8ced8c35f048407861"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-configure-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-arm64-v8a",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-arm64-v8a",
+        "--target",
+        "task_journal_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "bytes": 319,
+        "rawSha256": "f3d9fff8e51be102c0f5b056e140871f63d861bbbc494bdf9e81a943fa05559f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-arm64-v8a",
+      "command": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+      "args": [
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-arm64-v8a",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "bytes": 29465,
+        "rawSha256": "7aaf0f5352bf37dda2dab2315e0273d53837bdbe8c0c0a4618aecd4e4fa2599a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-arm64-v8a",
+      "command": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-arm64-v8a\\task_journal_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "bytes": 2764,
+        "rawSha256": "fc3181ac14e0f107833e8ea5e238edc23f26368a5ecd0a4f133cd8f634fb2976"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-state",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "get-state"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-abi",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-abi.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-api",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-api.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-api.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "foreground-before",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-foreground-before.stdout.raw",
+        "bytes": 37729,
+        "rawSha256": "9beb222976152ef3c9d54885331937882595ef81ce96c4f23a9ba068e78116e3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-foreground-before.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-push",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64\\task_journal_test",
+        "/data/local/tmp/superfast-task-journal-1791900783205"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-push.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-push.stderr.raw",
+        "bytes": 156,
+        "rawSha256": "31e8d310da20c69fd9e1c52d68afc1f2d1f9c2135506f5bec30c14e0952c783e"
+      }
+    },
+    {
+      "id": "device-mode",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "chmod",
+        "700",
+        "/data/local/tmp/superfast-task-journal-1791900783205"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-mode.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-mode.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-hash",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-task-journal-1791900783205"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-hash.stdout.raw",
+        "bytes": 120,
+        "rawSha256": "e0dfeca349f2ce6f9dfc3aa3d7ebc7efc20a0e3eff4e0603b4de53c83796952b"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-hash.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "private-directory",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "mkdir",
+        "-m",
+        "700",
+        "/data/local/tmp/superfast-task-journal-1791900783205-data"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-private-directory.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-private-directory.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-run",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "/data/local/tmp/superfast-task-journal-1791900783205",
+        "/data/local/tmp/superfast-task-journal-1791900783205-data"
+      ],
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-run.stdout.raw",
+        "bytes": 12903,
+        "rawSha256": "ef9c08492b74fcb8f5071ebe29d020718494ad1ada24ab6a88ab3dfefabf5e7d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/actual-device-run.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binaries": [
+    {
+      "abi": "x86_64",
+      "path": ".build/task-journal-1791900776059/build-x86_64/task_journal_test",
+      "bytes": 444240,
+      "rawSha256": "47253f67f41c9270d6846772303e926ff93593831ee4b37d80194a9285dbfb1a",
+      "format": "Android-ELF64-LE",
+      "actualRun": "not_run",
+      "buildInputs": [
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/x86_64-CMakeCache.txt.snapshot",
+          "bytes": 15052,
+          "rawSha256": "9dc0d90a692d094ef6fcf318cac38d6b132d779263f1be6303f0e76b653f3a32"
+        },
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/x86_64-build.ninja.snapshot",
+          "bytes": 26298,
+          "rawSha256": "b93d707075f5f397d816d91018c923645d2b77351e8ab69299c4cf2dd531b9d2"
+        },
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/x86_64-compile_commands.json.snapshot",
+          "bytes": 1891,
+          "rawSha256": "89c0ef6f2ac4d1821beea9e350e479b56c04cc70303ace867111fd5c99a2c9f9"
+        }
+      ]
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": ".build/task-journal-1791900776059/build-arm64-v8a/task_journal_test",
+      "bytes": 477384,
+      "rawSha256": "6f29c1d94f5b2eda650cd7ef84bbec34a8d860c939e8c6793698b34e5f5531df",
+      "format": "Android-ELF64-LE",
+      "actualRun": "not_run",
+      "buildInputs": [
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/arm64-v8a-CMakeCache.txt.snapshot",
+          "bytes": 15064,
+          "rawSha256": "0a60af450b4ec11f259874770a5ebf03c2ab3f16444d0342e70a313add04cd47"
+        },
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/arm64-v8a-build.ninja.snapshot",
+          "bytes": 26313,
+          "rawSha256": "b0872ffa629da13bf3f31d17ff8b9317b8740e9307839ef5602bd6835adbe773"
+        },
+        {
+          "path": "docs/progress/evidence/native-task-journal-2026-10-13/arm64-v8a-compile_commands.json.snapshot",
+          "bytes": 1899,
+          "rawSha256": "0068d551577fc3027478923b81c2aa8aced66b18a9775eabce1c6a7fc8bb19f6"
+        }
+      ]
+    }
+  ],
+  "scope": "New private directory journal primitive only. Public shellUID opaque data; no APP/noBackup/JNI/RN/actual signed task bridge/crypto/funds/Windows product changes.",
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "sha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528",
+      "sha256LF": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "sha256LF": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "sha256LF": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/CMakeLists.txt",
+      "bytes": 2052,
+      "sha256": "f82580bfa80446b83410bc04324ec7f95c9373553a870c4cfc0cf3f355717da5",
+      "sha256LF": "f82580bfa80446b83410bc04324ec7f95c9373553a870c4cfc0cf3f355717da5"
+    },
+    {
+      "path": "native/wallet-task-journal/README.md",
+      "bytes": 6259,
+      "sha256": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000",
+      "sha256LF": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000"
+    },
+    {
+      "path": "tests/native/task-journal/task_journal_test.c",
+      "bytes": 27876,
+      "sha256": "e3b7f1636c12c2bb053d2d15e71855bbc131fb91558df9258ce7dc672b034e49",
+      "sha256LF": "e3b7f1636c12c2bb053d2d15e71855bbc131fb91558df9258ce7dc672b034e49"
+    },
+    {
+      "path": "tests/native/task-journal/README.md",
+      "bytes": 2853,
+      "sha256": "574c4ebd87d940ba5473fa882e52b802850b8ae44c9652b849b5ad2a9225a96c",
+      "sha256LF": "574c4ebd87d940ba5473fa882e52b802850b8ae44c9652b849b5ad2a9225a96c"
+    },
+    {
+      "path": "tests/native/task-journal/fixtures.cjs",
+      "bytes": 2557,
+      "sha256": "82be6e73e8b76868060c0bdab7e309a17caca8ab9b94073e9f8cfdf68fb6bd4a",
+      "sha256LF": "82be6e73e8b76868060c0bdab7e309a17caca8ab9b94073e9f8cfdf68fb6bd4a"
+    },
+    {
+      "path": "tests/vectors/wallet/task_journal_reference.py",
+      "bytes": 9624,
+      "sha256": "23e3399fe0f480438a33f3ab9c99075d4d7aa18962126cfb9c722066ac117c2d",
+      "sha256LF": "23e3399fe0f480438a33f3ab9c99075d4d7aa18962126cfb9c722066ac117c2d"
+    },
+    {
+      "path": "tests/vectors/wallet/task-journal-v0.1.json",
+      "bytes": 848181,
+      "sha256": "139d70dfbe7046acbf278d05f163175e52624bdde24f1cf5c2e37edb22e9a4dd",
+      "sha256LF": "139d70dfbe7046acbf278d05f163175e52624bdde24f1cf5c2e37edb22e9a4dd"
+    }
+  ],
+  "buildDirectory": ".build/task-journal-1791900776059",
+  "generatedHeader": {
+    "path": "docs/progress/evidence/native-task-journal-2026-10-13/generated-task_journal_vectors.h",
+    "compilerPath": ".build/task-journal-1791900776059/vectors/task_journal_vectors.h",
+    "bytes": 1728060,
+    "rawSha256": "169c7c5435aba6f6424606af8ab9bb0593ccae34ac2ccc1c97e92284297b8124"
+  },
+  "deviceState": "device",
+  "deviceABI": "x86_64",
+  "deviceAPI": "36",
+  "foregroundBefore": [
+    "    topResumedActivity=ActivityRecord{244840322 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t19}"
+  ],
+  "remoteBinary": "/data/local/tmp/superfast-task-journal-1791900783205",
+  "remotePrivateRoot": "/data/local/tmp/superfast-task-journal-1791900783205-data",
+  "actualExitCode": 1,
+  "error": "AssertionError [ERR_ASSERTION]: device-run\n\n1 !== 0\n\n    at run (F:\\workSpace2029\\superfast\\.build\\task-journal-native.cjs:7:704)\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\task-journal-native.cjs:28:15)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "finishedAt": "2026-10-13T14:13:04.044Z"
+}

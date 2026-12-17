@@ -1,0 +1,414 @@
+TAP version 13
+# Subtest: staging and send intention become journal records before the first network send; ACK is not finality
+ok 1 - staging and send intention become journal records before the first network send; ACK is not finality
+  ---
+  duration_ms: 11.2303
+  type: 'test'
+  ...
+# Subtest: stage journal failure stops the controller and sends nothing
+ok 2 - stage journal failure stops the controller and sends nothing
+  ---
+  duration_ms: 6.2965
+  type: 'test'
+  ...
+# Subtest: send-intention journal failure, including persisted-but-rejected writes, sends nothing and needs reopen
+    # Subtest: false
+    ok 1 - false
+      ---
+      duration_ms: 4.9829
+      type: 'test'
+      ...
+    # Subtest: true
+    ok 2 - true
+      ---
+      duration_ms: 2.9857
+      type: 'test'
+      ...
+    1..2
+ok 3 - send-intention journal failure, including persisted-but-rejected writes, sends nothing and needs reopen
+  ---
+  duration_ms: 8.5612
+  type: 'test'
+  ...
+# Subtest: ACK journal failure does not erase the already sent transaction; recovery queries without implicit resend
+ok 4 - ACK journal failure does not erase the already sent transaction; recovery queries without implicit resend
+  ---
+  duration_ms: 2.3602
+  type: 'test'
+  ...
+# Subtest: a real host file journal closes and reopens with exact bytes/txID; this is not Android power-loss durability
+ok 5 - a real host file journal closes and reopens with exact bytes/txID; this is not Android power-loss durability
+  ---
+  duration_ms: 45.4229
+  type: 'test'
+  ...
+# Subtest: unknown and not_found never create a replacement transaction; retries preserve bytes and stop after three sends
+ok 6 - unknown and not_found never create a replacement transaction; retries preserve bytes and stop after three sends
+  ---
+  duration_ms: 4.876
+  type: 'test'
+  ...
+# Subtest: wrong network before lookup, before submission, or while send-intention CAS waits never sends
+    # Subtest: before-lookup
+    ok 1 - before-lookup
+      ---
+      duration_ms: 1.1768
+      type: 'test'
+      ...
+    # Subtest: second-network-check
+    ok 2 - second-network-check
+      ---
+      duration_ms: 1.358
+      type: 'test'
+      ...
+    # Subtest: network-changed-during-cas
+    ok 3 - network-changed-during-cas
+      ---
+      duration_ms: 1.5609
+      type: 'test'
+      ...
+    1..3
+ok 7 - wrong network before lookup, before submission, or while send-intention CAS waits never sends
+  ---
+  duration_ms: 4.4473
+  type: 'test'
+  ...
+# Subtest: current submission policy refuses fixed errors without consuming a send attempt
+ok 8 - current submission policy refuses fixed errors without consuming a send attempt
+  ---
+  duration_ms: 1.0168
+  type: 'test'
+  ...
+# Subtest: final success and failure require the independent scripted receipt adapter and survive a verified restart
+    # Subtest: success
+    ok 1 - success
+      ---
+      duration_ms: 2.5608
+      type: 'test'
+      ...
+    # Subtest: failure
+    ok 2 - failure
+      ---
+      duration_ms: 1.8757
+      type: 'test'
+      ...
+    1..2
+ok 9 - final success and failure require the independent scripted receipt adapter and survive a verified restart
+  ---
+  duration_ms: 4.6375
+  type: 'test'
+  ...
+# Subtest: fake, mismatched, malformed and privately throwing final receipt adapters cannot mark a task final
+    # Subtest: boolean
+    ok 1 - boolean
+      ---
+      duration_ms: 1.286
+      type: 'test'
+      ...
+    # Subtest: txid
+    ok 2 - txid
+      ---
+      duration_ms: 1.1983
+      type: 'test'
+      ...
+    # Subtest: network
+    ok 3 - network
+      ---
+      duration_ms: 0.9921
+      type: 'test'
+      ...
+    # Subtest: height-lf
+    ok 4 - height-lf
+      ---
+      duration_ms: 1.5456
+      type: 'test'
+      ...
+    # Subtest: block-lf
+    ok 5 - block-lf
+      ---
+      duration_ms: 1.4204
+      type: 'test'
+      ...
+    # Subtest: extra-approved
+    ok 6 - extra-approved
+      ---
+      duration_ms: 1.1224
+      type: 'test'
+      ...
+    # Subtest: throw
+    ok 7 - throw
+      ---
+      duration_ms: 1.171
+      type: 'test'
+      ...
+    # Subtest: proxy-trap
+    ok 8 - proxy-trap
+      ---
+      duration_ms: 1.1855
+      type: 'test'
+      ...
+    1..8
+ok 10 - fake, mismatched, malformed and privately throwing final receipt adapters cannot mark a task final
+  ---
+  duration_ms: 10.3908
+  type: 'test'
+  ...
+# Subtest: terminal journal facts are reverified and cannot silently replace the saved receipt
+ok 11 - terminal journal facts are reverified and cannot silently replace the saved receipt
+  ---
+  duration_ms: 1.8945
+  type: 'test'
+  ...
+# Subtest: stop requested during policy wait gates CAS/send immediately, then persists; querying remains allowed
+ok 12 - stop requested during policy wait gates CAS/send immediately, then persists; querying remains allowed
+  ---
+  duration_ms: 2.0149
+  type: 'test'
+  ...
+# Subtest: stop requested while send-intention CAS waits prevents sending without pretending the attempt was never recorded
+ok 13 - stop requested while send-intention CAS waits prevents sending without pretending the attempt was never recorded
+  ---
+  duration_ms: 1.5296
+  type: 'test'
+  ...
+# Subtest: stop during an already started send does not claim chain cancellation or drop its ACK
+ok 14 - stop during an already started send does not claim chain cancellation or drop its ACK
+  ---
+  duration_ms: 1.8009
+  type: 'test'
+  ...
+# Subtest: two controllers preparing the same send revision race through CAS and only one sends
+ok 15 - two controllers preparing the same send revision race through CAS and only one sends
+  ---
+  duration_ms: 2.0143
+  type: 'test'
+  ...
+# Subtest: sixteen ordinary queued operations apply backpressure while one stop request still fits its reserve
+ok 16 - sixteen ordinary queued operations apply backpressure while one stop request still fits its reserve
+  ---
+  duration_ms: 4.0615
+  type: 'test'
+  ...
+# Subtest: stage owns invocation-time strings even when the caller mutates the original object before its queued work runs
+ok 17 - stage owns invocation-time strings even when the caller mutates the original object before its queued work runs
+  ---
+  duration_ms: 0.3878
+  type: 'test'
+  ...
+# Subtest: lookup and ACK malformed shapes never manufacture a result; reflection failures use fixed codes
+    # Subtest: lookup-boolean
+    ok 1 - lookup-boolean
+      ---
+      duration_ms: 0.8773
+      type: 'test'
+      ...
+    # Subtest: lookup-extra
+    ok 2 - lookup-extra
+      ---
+      duration_ms: 0.8188
+      type: 'test'
+      ...
+    # Subtest: lookup-finalized-no-proof
+    ok 3 - lookup-finalized-no-proof
+      ---
+      duration_ms: 1.0302
+      type: 'test'
+      ...
+    # Subtest: lookup-proof-lf
+    ok 4 - lookup-proof-lf
+      ---
+      duration_ms: 0.7677
+      type: 'test'
+      ...
+    # Subtest: lookup-descriptor-trap
+    ok 5 - lookup-descriptor-trap
+      ---
+      duration_ms: 0.9009
+      type: 'test'
+      ...
+    # Subtest: ACK-finalized-is-not-accepted
+    ok 6 - ACK-finalized-is-not-accepted
+      ---
+      duration_ms: 1.0837
+      type: 'test'
+      ...
+    1..6
+ok 18 - lookup and ACK malformed shapes never manufacture a result; reflection failures use fixed codes
+  ---
+  duration_ms: 5.79
+  type: 'test'
+  ...
+# Subtest: strict bad journal records reject before network work and retain fixed public errors
+    # Subtest: extra
+    ok 1 - extra
+      ---
+      duration_ms: 0.1106
+      type: 'test'
+      ...
+    # Subtest: symbol
+    ok 2 - symbol
+      ---
+      duration_ms: 0.0484
+      type: 'test'
+      ...
+    # Subtest: prototype
+    ok 3 - prototype
+      ---
+      duration_ms: 0.0447
+      type: 'test'
+      ...
+    # Subtest: accessor
+    ok 4 - accessor
+      ---
+      duration_ms: 0.0438
+      type: 'test'
+      ...
+    # Subtest: version
+    ok 5 - version
+      ---
+      duration_ms: 0.0443
+      type: 'test'
+      ...
+    # Subtest: negative-revision
+    ok 6 - negative-revision
+      ---
+      duration_ms: 0.0433
+      type: 'test'
+      ...
+    # Subtest: unsafe-revision
+    ok 7 - unsafe-revision
+      ---
+      duration_ms: 0.0325
+      type: 'test'
+      ...
+    # Subtest: task-lf
+    ok 8 - task-lf
+      ---
+      duration_ms: 0.0323
+      type: 'test'
+      ...
+    # Subtest: step-cr
+    ok 9 - step-cr
+      ---
+      duration_ms: 0.0386
+      type: 'test'
+      ...
+    # Subtest: txid-lf
+    ok 10 - txid-lf
+      ---
+      duration_ms: 0.0425
+      type: 'test'
+      ...
+    # Subtest: attempts-four
+    ok 11 - attempts-four
+      ---
+      duration_ms: 0.0339
+      type: 'test'
+      ...
+    # Subtest: durable-has-attempt
+    ok 12 - durable-has-attempt
+      ---
+      duration_ms: 0.2158
+      type: 'test'
+      ...
+    # Subtest: unknown-zero-attempts
+    ok 13 - unknown-zero-attempts
+      ---
+      duration_ms: 0.2
+      type: 'test'
+      ...
+    # Subtest: stop-string
+    ok 14 - stop-string
+      ---
+      duration_ms: 0.0515
+      type: 'test'
+      ...
+    # Subtest: nonterminal-has-receipt
+    ok 15 - nonterminal-has-receipt
+      ---
+      duration_ms: 0.4764
+      type: 'test'
+      ...
+    # Subtest: final-no-proof
+    ok 16 - final-no-proof
+      ---
+      duration_ms: 0.2124
+      type: 'test'
+      ...
+    # Subtest: wrong-envelope
+    ok 17 - wrong-envelope
+      ---
+      duration_ms: 0.2314
+      type: 'test'
+      ...
+    # Subtest: descriptor-trap
+    ok 18 - descriptor-trap
+      ---
+      duration_ms: 0.0861
+      type: 'test'
+      ...
+    1..18
+ok 19 - strict bad journal records reject before network work and retain fixed public errors
+  ---
+  duration_ms: 2.8816
+  type: 'test'
+  ...
+# Subtest: invalid stage host input and independent signature checks have no journal/network side effects
+    # Subtest: shape
+    ok 1 - shape
+      ---
+      duration_ms: 0.0992
+      type: 'test'
+      ...
+    # Subtest: shape
+    ok 2 - shape
+      ---
+      duration_ms: 0.062
+      type: 'test'
+      ...
+    # Subtest: signature-provider-private-error
+    ok 3 - signature-provider-private-error
+      ---
+      duration_ms: 0.3131
+      type: 'test'
+      ...
+    # Subtest: restored-ID-changed
+    ok 4 - restored-ID-changed
+      ---
+      duration_ms: 0.5903
+      type: 'test'
+      ...
+    1..4
+ok 20 - invalid stage host input and independent signature checks have no journal/network side effects
+  ---
+  duration_ms: 1.25
+  type: 'test'
+  ...
+# Subtest: load failures and revision exhaustion cannot send or overwrite a staged transaction
+    # Subtest: load
+    ok 1 - load
+      ---
+      duration_ms: 0.082
+      type: 'test'
+      ...
+    # Subtest: revision
+    ok 2 - revision
+      ---
+      duration_ms: 1.2546
+      type: 'test'
+      ...
+    1..2
+ok 21 - load failures and revision exhaustion cannot send or overwrite a staged transaction
+  ---
+  duration_ms: 1.4524
+  type: 'test'
+  ...
+1..21
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.568

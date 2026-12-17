@@ -1,0 +1,53 @@
+{
+  "format": "superfast.f8.android-review-lifecycle-result.v1",
+  "meaning": "actual native lifecycle review diagnostic; no trusted state, signing or submission",
+  "result": "failed",
+  "engine": {
+    "hermesInternalPresent": true,
+    "nativePerformanceNowPresent": true,
+    "runtimeProperties": {
+      "Bytecode Version": 98,
+      "Static Hermes": true,
+      "Builtins Frozen": false,
+      "VM Experiments": 0,
+      "Build": "Release",
+      "GC": "hades (concurrent)",
+      "OSS Release Version": "250829098.0.9",
+      "Debugger Enabled": false,
+      "CommonJS Modules": "None"
+    }
+  },
+  "clockSamples": [
+    6870649.9492,
+    6870687.0589,
+    6872075.4873
+  ],
+  "counts": {
+    "assertions": 17,
+    "events": 1,
+    "rawFacts": 1
+  },
+  "stages": [
+    {
+      "name": "actual-native-hook-and-initial-live-review",
+      "result": "passed"
+    },
+    {
+      "name": "actual-expiry",
+      "result": "failed"
+    }
+  ],
+  "nativeEventObservations": [
+    {
+      "event": "change",
+      "state": "active",
+      "phase": "waiting-real-expiry"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "actual-expiry",
+      "code": "ERROR_CODE"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "superfast.f3.signed-journal-review-writer-observation.v1",
+  "command": "D:/SoftwareSpace/nvmspace/nvm/v24.16.0/node.exe .build/saj-independent-evidence-review.cjs",
+  "actualExitCode": 1,
+  "execToolChunkID": "639186",
+  "observedErrorExcerpt": "AssertionError: actual 20552; expected undefined, at validateBinding and start.protectedArtifacts.forEach",
+  "sourceSnapshot": "review-association-writer-first.snapshot",
+  "cause": "The review-only association helper initially assumed that root-start protected hash entries have byte counts. Those entries contain path and raw/LF hashes without bytes.",
+  "repair": "Check byte count whenever the source metadata actually records it; always require exact raw hash. No source, corpus, functional assertion or actual Linux result changed.",
+  "engineeringReportsWrittenBeforeFailure": false,
+  "suiteExecuted": false,
+  "modelExecuted": false,
+  "accountImplementationChanged": false,
+  "professionalApproval": false
+}

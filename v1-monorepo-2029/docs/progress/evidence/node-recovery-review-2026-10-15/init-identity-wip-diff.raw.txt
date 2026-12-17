@@ -1,0 +1,1135 @@
+
+PATH native/node-runtime/internal/boot/halt_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/halt_linux_test.go b/native/node-runtime/internal/boot/halt_linux_test.go
+index e201037..c258e09 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/halt_linux_test.go
++++ b/native/node-runtime/internal/boot/halt_linux_test.go
+@@ -75,7 +75,7 @@ func TestHaltDurableOneWayAndCopiesStop(t *testing.T) {
+ 
+ func TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite(t *testing.T) {
+ 	for _, value := range [][]byte{nil, {}, []byte("bad"), encode(record{Network: network(), StorageID: [32]byte{4}, RunID: [32]byte{5}, Boot: 1})} {
+-		g, _, err := prepareDirectories(path(t))
++		g, _, err := prepareTest(t, path(t))
+ 		if err != nil {
+ 			t.Fatal(err)
+ 		}
+@@ -84,7 +84,7 @@ func TestHaltAnyPresentValueOrReadErrorRefusesBeforeWrite(t *testing.T) {
+ 			t.Fatal("present halt value permitted initialization", err)
+ 		}
+ 	}
+-	g, _, err := prepareDirectories(path(t))
++	g, _, err := prepareTest(t, path(t))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+@@ -110,7 +110,7 @@ func TestHaltUnknownWriteNoAcknowledgementNoRetry(t *testing.T) {
+ 			name = "written_but_error"
+ 		}
+ 		t.Run(name, func(t *testing.T) {
+-			g, _, err := prepareDirectories(path(t))
++			g, _, err := prepareTest(t, path(t))
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+@@ -142,6 +142,10 @@ func TestHaltUnknownWriteNoAcknowledgementNoRetry(t *testing.T) {
+ 				t.Fatal("injected persistence outcome changed")
+ 			}
+ 			if written {
++				g, _, err = prepareTest(t, g.root)
++				if err != nil {
++					t.Fatal(err)
++				}
+ 				reopened := &checkpointFault{values: f.values}
+ 				if next, err := start(reopened, g, false, network()); !errors.Is(err, ErrHalted) || next != nil || reopened.applies != 0 {
+ 					t.Fatal("surviving unacknowledged HALT ignored", err)
+
+PATH native/node-runtime/internal/boot/identity.go
+// Copyright 2026 Superfast contributors.
+// SPDX-License-Identifier: Apache-2.0
+package boot
+
+import "errors"
+
+var (
+	ErrIdentity = errors.New("infra: incomplete, missing or mismatched local initialization identity; no automatic reset")
+	ErrLocked   = errors.New("infra: data root already owned")
+)
+
+const identityName = "infra-identity-v1"
+const completionName = "infra-initialized-v1"
+const identityKey = "superfast/infra/identity/v1"
+
+type initialization struct {
+	first                     record
+	pending, emptyKV, resumed bool
+}
+
+// Private fault/process seam. Public Open cannot accept an observer.
+type stageObserver func(string) error
+
+func atStage(observer stageObserver, stage string) error {
+	if observer != nil {
+		if err := observer(stage); err != nil {
+			return errors.Join(ErrUnknown, err)
+		}
+	}
+	return nil
+}
+
+func decodeIdentity(raw []byte) (record, error) {
+	r, err := decode(raw)
+	if err != nil || r.Boot != 1 || r.Clean {
+		return record{}, ErrIdentity
+	}
+	return r, nil
+}
+
+PATH native/node-runtime/internal/boot/identity_linux_test.go
+//go:build linux
+
+package boot
+
+import (
+	"bytes"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sync"
+	"syscall"
+	"testing"
+
+	storage "superfast.local/node-storage"
+)
+
+var initializationCut = errors.New("PUBLIC_TEST: initialization cut")
+
+func cutInitialization(t *testing.T, root, stage string) {
+	t.Helper()
+	seen := false
+	s, err := openObserved(root, network(), func(at string) error {
+		if at == stage {
+			seen = true
+			return initializationCut
+		}
+		return nil
+	})
+	if s != nil || !seen || !errors.Is(err, ErrUnknown) || !errors.Is(err, initializationCut) {
+		t.Fatal(stage, s, err)
+	}
+}
+
+func TestInitializationCutsPreserveIdentityOrRefuse(t *testing.T) {
+	for _, tc := range []struct{ stage, mode, sequence string }{
+		{"root_created", "refuse", ""}, {"intent_opened", "refuse", ""},
+		{"intent_written", "initialization_recovered", "1"}, {"intent_synced", "initialization_recovered", "1"},
+		{"kv_created", "initialization_recovered", "1"}, {"boot_before_write", "refuse", ""},
+		{"boot_synced", "initialization_recovered", "1"}, {"completion_opened", "refuse", ""},
+		{"completion_written", "unclean_restart", "2"}, {"completion_synced", "unclean_restart", "2"},
+	} {
+		t.Run(tc.stage, func(t *testing.T) {
+			root := path(t)
+			cutInitialization(t, root, tc.stage)
+			before, _ := os.ReadFile(filepath.Join(root, identityName))
+			s, err := Open(root, network())
+			if tc.mode == "refuse" {
+				if s != nil || !errors.Is(err, ErrIdentity) {
+					t.Fatal("uncertain cut recovered", err)
+				}
+				after, _ := os.ReadFile(filepath.Join(root, identityName))
+				if !bytes.Equal(before, after) {
+					t.Fatal("refusal rewrote identity")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer s.Abort()
+			first, err := decodeIdentity(before)
+			if err != nil {
+				t.Fatal(err)
+			}
+			v := snapshot(t, s)
+			if v.StorageID != hex.EncodeToString(first.StorageID[:]) || v.BootSequence != tc.sequence || v.Recovery != tc.mode {
+				t.Fatal(v)
+			}
+			if tc.sequence == "1" && v.RunID != hex.EncodeToString(first.RunID[:]) {
+				t.Fatal("pending recovery regenerated first run")
+			}
+			seal, err := os.ReadFile(filepath.Join(root, completionName))
+			if err != nil || !bytes.Equal(seal, before) {
+				t.Fatal("completion changed identity", err)
+			}
+			bound, err := s.core.db.Get([]byte(identityKey))
+			if err != nil || !bytes.Equal(bound, before) {
+				t.Fatal("KV identity mismatch", err)
+			}
+		})
+	}
+}
+
+func TestInitializationLegacyMissingAndChangedIdentityRefusals(t *testing.T) {
+	for _, kind := range []string{"legacy_empty", "legacy_kv", "legacy_halt", "missing_kv", "missing_intent", "missing_completion", "wrong_completion_id", "wrong_kv_id", "wrong_boot_id", "wrong_network"} {
+		t.Run(kind, func(t *testing.T) {
+			root := path(t)
+			if kind == "legacy_empty" || kind == "legacy_kv" || kind == "legacy_halt" {
+				if err := os.Mkdir(root, 0700); err != nil {
+					t.Fatal(err)
+				}
+				if kind != "legacy_empty" {
+					kv := filepath.Join(root, "infra-kv-v1")
+					if err := os.Mkdir(kv, 0700); err != nil {
+						t.Fatal(err)
+					}
+					db, err := storage.Open(kv)
+					if err != nil {
+						t.Fatal(err)
+					}
+					key := recordKey
+					if kind == "legacy_halt" {
+						key = haltKey
+					}
+					if err := db.Apply([]storage.Mutation{{Key: []byte(key), Value: []byte("legacy-public-data")}}); err != nil {
+						t.Fatal(err)
+					}
+					db.Close()
+				}
+			} else {
+				s := open(t, root)
+				s.Close()
+				switch kind {
+				case "missing_kv":
+					if err := os.Rename(filepath.Join(root, "infra-kv-v1"), filepath.Join(root, "retained-original-kv")); err != nil {
+						t.Fatal(err)
+					}
+				case "missing_intent", "missing_completion":
+					name := identityName
+					if kind == "missing_completion" {
+						name = completionName
+					}
+					if err := os.Rename(filepath.Join(root, name), filepath.Join(root, "retained-"+name)); err != nil {
+						t.Fatal(err)
+					}
+				case "wrong_completion_id":
+					r, _, err := readIdentity(filepath.Join(root, identityName), false)
+					if err != nil {
+						t.Fatal(err)
+					}
+					r.StorageID[0] ^= 1
+					if err := os.WriteFile(filepath.Join(root, completionName), encode(r), 0600); err != nil {
+						t.Fatal(err)
+					}
+				case "wrong_kv_id", "wrong_boot_id":
+					db, err := storage.Open(filepath.Join(root, "infra-kv-v1"))
+					if err != nil {
+						t.Fatal(err)
+					}
+					key := identityKey
+					if kind == "wrong_boot_id" {
+						key = recordKey
+					}
+					raw, err := db.Get([]byte(key))
+					if err != nil {
+						t.Fatal(err)
+					}
+					r, err := decode(raw)
+					if err != nil {
+						t.Fatal(err)
+					}
+					r.StorageID[0] ^= 1
+					if err := db.Apply([]storage.Mutation{{Key: []byte(key), Value: encode(r)}}); err != nil {
+						t.Fatal(err)
+					}
+					db.Close()
+				}
+			}
+			n := network()
+			want := ErrIdentity
+			if kind == "wrong_network" {
+				n.NetworkID[0]++
+				want = ErrNetwork
+			}
+			if got, err := Open(root, n); got != nil || !errors.Is(err, want) {
+				t.Fatal("changed/legacy identity accepted", err)
+			}
+			if kind == "missing_kv" {
+				if _, err := os.Lstat(filepath.Join(root, "infra-kv-v1")); !errors.Is(err, os.ErrNotExist) {
+					t.Fatal("missing initialized KV recreated")
+				}
+			}
+			if kind == "legacy_empty" || kind == "legacy_kv" || kind == "legacy_halt" {
+				if _, err := os.Lstat(filepath.Join(root, identityName)); !errors.Is(err, os.ErrNotExist) {
+					t.Fatal("legacy identity manufactured")
+				}
+			}
+		})
+	}
+}
+
+func TestInitializationIdentityFilesStrictAndGuarded(t *testing.T) {
+	for _, name := range []string{identityName, completionName} {
+		for _, kind := range []string{"truncated", "extra", "checksum", "permissions", "symlink", "hardlink", "fifo"} {
+			t.Run(name+"/"+kind, func(t *testing.T) {
+				root := path(t)
+				s := open(t, root)
+				s.Close()
+				p := filepath.Join(root, name)
+				b, err := os.ReadFile(p)
+				if err != nil {
+					t.Fatal(err)
+				}
+				switch kind {
+				case "truncated":
+					b = b[:210]
+				case "extra":
+					b = append(b, 0)
+				case "checksum":
+					b[179] ^= 1
+				case "permissions":
+					if err := os.Chmod(p, 0644); err != nil {
+						t.Fatal(err)
+					}
+				case "symlink", "fifo":
+					backup := filepath.Join(root, "retained-original")
+					if err := os.Rename(p, backup); err != nil {
+						t.Fatal(err)
+					}
+					if kind == "symlink" {
+						err = os.Symlink(backup, p)
+					} else {
+						err = syscall.Mkfifo(p, 0600)
+					}
+					if err != nil {
+						t.Fatal(err)
+					}
+				case "hardlink":
+					if err := os.Link(p, filepath.Join(root, "retained-link")); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if kind == "truncated" || kind == "extra" || kind == "checksum" {
+					if err := os.WriteFile(p, b, 0600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if next, err := Open(root, network()); next != nil || !errors.Is(err, ErrIdentity) {
+					t.Fatal("unsafe identity accepted", err)
+				}
+			})
+		}
+	}
+	root := path(t)
+	s := open(t, root)
+	p := filepath.Join(root, identityName)
+	raw, err := os.ReadFile(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(p, filepath.Join(root, "retained-identity")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Close(); !errors.Is(err, ErrIdentity) {
+		t.Fatal("inode drift allowed clean write", err)
+	}
+}
+
+func TestInitializationRootLeaseAndCompetingInitializers(t *testing.T) {
+	root := path(t)
+	var wg sync.WaitGroup
+	release := make(chan struct{})
+	entered := make(chan struct{})
+	result := make(chan error, 1)
+	go func() {
+		s, err := openObserved(root, network(), func(stage string) error {
+			if stage == "intent_synced" {
+				close(entered)
+				<-release
+			}
+			return nil
+		})
+		if err == nil {
+			err = s.Close()
+		}
+		result <- err
+	}()
+	<-entered
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if s, err := Open(root, network()); s != nil || !errors.Is(err, ErrLocked) {
+				t.Error("initializer overlap", err)
+			}
+		}()
+	}
+	wg.Wait()
+	close(release)
+	if err := <-result; err != nil {
+		t.Fatal(err)
+	}
+	s := open(t, root)
+	if snapshot(t, s).BootSequence != "2" {
+		t.Fatal("competing initializer changed boot")
+	}
+	if other, err := Open(root, network()); other != nil || !errors.Is(err, ErrLocked) {
+		t.Fatal("running lease lost", err)
+	}
+}
+
+func TestInitializationUnknownAtomicWriteAndHaltNotBypassed(t *testing.T) {
+	for _, written := range []bool{false, true} {
+		t.Run(fmt.Sprint("unknown_written_", written), func(t *testing.T) {
+			root := path(t)
+			g, _, err := prepareTest(t, root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := &checkpointFault{values: map[string][]byte{}, failAt: 1, writeThenFail: written}
+			if s, err := start(f, g, true, network()); s != nil || !errors.Is(err, ErrUnknown) || f.applies != 1 {
+				t.Fatal("unknown init acknowledged", err)
+			}
+			if _, err := os.Lstat(filepath.Join(root, completionName)); !errors.Is(err, os.ErrNotExist) {
+				t.Fatal("unknown init completed")
+			}
+			g.release()
+			g, pending, err := prepareTest(t, root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			reopened := &checkpointFault{values: f.values}
+			if s, err := start(reopened, g, pending, network()); err != nil {
+				t.Fatal(err)
+			} else {
+				s.Abort()
+			}
+			// A complete atomic, previously unacknowledged image can be synced
+			// and sealed. This is not a promise to persist an I/O failure.
+		})
+	}
+	for _, missingSeal := range []bool{false, true} {
+		t.Run(fmt.Sprint("halt_missing_seal_", missingSeal), func(t *testing.T) {
+			root := path(t)
+			s := open(t, root)
+			if err := s.HaltKnownHistory(); err != nil {
+				t.Fatal(err)
+			}
+			s.Abort()
+			if missingSeal {
+				if err := os.Rename(filepath.Join(root, completionName), filepath.Join(root, "retained-completion")); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if next, err := Open(root, network()); next != nil || !errors.Is(err, ErrHalted) {
+				t.Fatal("initialization bypassed HALT", err)
+			}
+		})
+	}
+}
+
+func TestInitializationPendingPartialAndAdvancedImagesRefused(t *testing.T) {
+	for _, kind := range []string{"only_boot", "only_identity", "wrong_id", "checkpoint", "advanced_boot"} {
+		t.Run(kind, func(t *testing.T) {
+			g, _, err := prepareTest(t, path(t))
+			if err != nil {
+				t.Fatal(err)
+			}
+			first := encode(g.first)
+			values := map[string][]byte{recordKey: first, identityKey: first}
+			switch kind {
+			case "only_boot":
+				delete(values, identityKey)
+			case "only_identity":
+				delete(values, recordKey)
+			case "wrong_id":
+				r := g.first
+				r.StorageID[0] ^= 1
+				values[recordKey] = encode(r)
+			case "checkpoint":
+				values[replayKey] = encodeReplay(point())
+			case "advanced_boot":
+				r := g.first
+				r.Boot++
+				values[recordKey] = encode(r)
+			}
+			f := &checkpointFault{values: values}
+			if s, err := start(f, g, true, network()); s != nil || !errors.Is(err, ErrIdentity) || f.applies != 0 {
+				t.Fatal("partial/advanced image overwritten", err)
+			}
+		})
+	}
+}
+
+// Public-test helper for real cut points; never selected by a production flag.
+func TestInitializationProcessHelper(t *testing.T) {
+	root, cut := os.Getenv("SUPERFAST_PUBLIC_TEST_INIT_ROOT"), os.Getenv("SUPERFAST_PUBLIC_TEST_INIT_CUT")
+	if root == "" {
+		t.Skip("process helper")
+	}
+	wait := func(stage string) error {
+		if stage == cut {
+			if err := json.NewEncoder(os.Stdout).Encode(map[string]string{"event": "initialization_cut", "stage": stage}); err != nil {
+				t.Fatal(err)
+			}
+			var b [1]byte
+			_, _ = os.Stdin.Read(b[:])
+			t.Fatal("parent must SIGKILL cut process")
+		}
+		return nil
+	}
+	s, err := openObserved(root, network(), wait)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Abort()
+	wait("session_ready")
+	t.Fatal("unknown process cut")
+}
+
+PATH native/node-runtime/internal/boot/path_identity_linux.go
+// Copyright 2026 Superfast contributors.
+// SPDX-License-Identifier: Apache-2.0
+//go:build linux
+
+package boot
+
+import (
+	"crypto/rand"
+	"errors"
+	"io"
+	"os"
+	"path/filepath"
+	"syscall"
+)
+
+type directoryGuard struct {
+	initialization
+	root, kv                               string
+	rootInfo, kvInfo, intentInfo, sealInfo os.FileInfo
+	lease                                  *os.File
+}
+
+func privateDirectory(path string) (os.FileInfo, error) {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return nil, errors.Join(ErrPath, err)
+	}
+	stat, ok := info.Sys().(*syscall.Stat_t)
+	if !ok || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 || info.Mode().Perm() != 0700 ||
+		info.Mode()&(os.ModeSetuid|os.ModeSetgid|os.ModeSticky) != 0 || stat.Uid != uint32(os.Geteuid()) {
+		return nil, ErrPath
+	}
+	return info, nil
+}
+
+func syncDirectory(path string) error {
+	d, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	return errors.Join(d.Sync(), d.Close())
+}
+
+func readIdentity(path string, synchronize bool) (record, os.FileInfo, error) {
+	fd, err := syscall.Open(path, syscall.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_CLOEXEC|syscall.O_NONBLOCK, 0)
+	if err != nil {
+		return record{}, nil, errors.Join(ErrIdentity, err)
+	}
+	f := os.NewFile(uintptr(fd), "infra-identity")
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return record{}, nil, errors.Join(ErrIdentity, err)
+	}
+	stat, ok := info.Sys().(*syscall.Stat_t)
+	if !ok || !info.Mode().IsRegular() || info.Mode().Perm() != 0600 || info.Mode()&(os.ModeSetuid|os.ModeSetgid|os.ModeSticky) != 0 || stat.Uid != uint32(os.Geteuid()) || stat.Nlink != 1 || info.Size() != recordSize {
+		return record{}, nil, ErrIdentity
+	}
+	raw, err := io.ReadAll(io.LimitReader(f, recordSize+1))
+	if err != nil {
+		return record{}, nil, errors.Join(ErrIdentity, err)
+	}
+	r, err := decodeIdentity(raw)
+	if err != nil {
+		return record{}, nil, err
+	}
+	after, err := os.Lstat(path)
+	if err != nil || !os.SameFile(info, after) {
+		return record{}, nil, ErrIdentity
+	}
+	if synchronize {
+		if err := errors.Join(f.Sync(), syncDirectory(filepath.Dir(path))); err != nil {
+			return record{}, nil, errors.Join(ErrUnknown, err)
+		}
+	}
+	if err := f.Close(); err != nil {
+		return record{}, nil, errors.Join(ErrUnknown, err)
+	}
+	return r, info, nil
+}
+
+func writeIdentity(root, name, stage string, r record, observer stageObserver) (os.FileInfo, error) {
+	p := filepath.Join(root, name)
+	fd, err := syscall.Open(p, syscall.O_WRONLY|syscall.O_CREAT|syscall.O_EXCL|syscall.O_NOFOLLOW|syscall.O_CLOEXEC, 0600)
+	if err != nil {
+		return nil, errors.Join(ErrUnknown, err)
+	}
+	f := os.NewFile(uintptr(fd), "infra-identity-create")
+	defer f.Close()
+	if err := atStage(observer, stage+"_opened"); err != nil {
+		return nil, err
+	}
+	raw := encode(r)
+	n, err := f.Write(raw)
+	if err != nil || n != len(raw) {
+		return nil, errors.Join(ErrUnknown, err, io.ErrShortWrite)
+	}
+	if err := atStage(observer, stage+"_written"); err != nil {
+		return nil, err
+	}
+	if err := errors.Join(f.Sync(), syncDirectory(root)); err != nil {
+		return nil, errors.Join(ErrUnknown, err)
+	}
+	if err := f.Close(); err != nil {
+		return nil, errors.Join(ErrUnknown, err)
+	}
+	if err := atStage(observer, stage+"_synced"); err != nil {
+		return nil, err
+	}
+	got, info, err := readIdentity(p, false)
+	if err != nil || got != r {
+		return nil, errors.Join(ErrUnknown, ErrIdentity, err)
+	}
+	return info, nil
+}
+
+func prepareDirectories(root string, network Network, observer stageObserver) (g directoryGuard, pending bool, result error) {
+	if !filepath.IsAbs(root) || filepath.Clean(root) != root || root == "/" {
+		return g, false, ErrPath
+	}
+	created := true
+	if err := os.Mkdir(root, 0700); err != nil {
+		if !errors.Is(err, os.ErrExist) {
+			return g, false, errors.Join(ErrPath, err)
+		}
+		created = false
+	}
+	g.root, g.kv = root, filepath.Join(root, "infra-kv-v1")
+	var err error
+	g.rootInfo, err = privateDirectory(root)
+	if err != nil {
+		return g, false, err
+	}
+	fd, err := syscall.Open(root, syscall.O_RDONLY|syscall.O_DIRECTORY|syscall.O_NOFOLLOW|syscall.O_CLOEXEC, 0)
+	if err != nil {
+		return g, false, errors.Join(ErrPath, err)
+	}
+	g.lease = os.NewFile(uintptr(fd), "infra-root-lease")
+	defer func() {
+		if result != nil {
+			result = errors.Join(result, g.release())
+		}
+	}()
+	if err := syscall.Flock(fd, syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		return g, false, errors.Join(ErrLocked, err)
+	}
+	if info, err := g.lease.Stat(); err != nil || !os.SameFile(info, g.rootInfo) {
+		return g, false, ErrPath
+	}
+	if err := syncDirectory(filepath.Dir(root)); err != nil {
+		return g, false, err
+	}
+	if created {
+		if err := atStage(observer, "root_created"); err != nil {
+			return g, false, err
+		}
+		entries, readErr := os.ReadDir(root)
+		if readErr != nil || len(entries) != 0 {
+			return g, false, ErrIdentity
+		}
+		g.first = record{Network: network, Boot: 1}
+		if _, err := rand.Read(g.first.StorageID[:]); err != nil {
+			return g, false, err
+		}
+		if _, err := rand.Read(g.first.RunID[:]); err != nil {
+			return g, false, err
+		}
+		if _, err := decodeIdentity(encode(g.first)); err != nil {
+			return g, false, err
+		}
+		g.intentInfo, err = writeIdentity(root, identityName, "intent", g.first, observer)
+	} else {
+		g.resumed = true
+		g.first, g.intentInfo, err = readIdentity(filepath.Join(root, identityName), true)
+	}
+	if err != nil {
+		return g, false, err
+	}
+	if g.first.Network != network {
+		return g, false, ErrNetwork
+	}
+	g.pending = true
+	seal := filepath.Join(root, completionName)
+	if _, err := os.Lstat(seal); err == nil {
+		var completed record
+		completed, g.sealInfo, err = readIdentity(seal, true)
+		if err != nil || completed != g.first {
+			return g, false, errors.Join(ErrIdentity, err)
+		}
+		g.pending = false
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return g, false, errors.Join(ErrIdentity, err)
+	}
+	if _, err := os.Lstat(g.kv); errors.Is(err, os.ErrNotExist) {
+		if !g.pending {
+			return g, false, ErrIdentity
+		}
+		if err := os.Mkdir(g.kv, 0700); err != nil {
+			return g, false, errors.Join(ErrPath, err)
+		}
+	} else if err != nil {
+		return g, false, errors.Join(ErrPath, err)
+	}
+	g.kvInfo, err = privateDirectory(g.kv)
+	if err != nil {
+		return g, false, err
+	}
+	if err := syncDirectory(root); err != nil {
+		return g, false, err
+	}
+	entries, err := os.ReadDir(g.kv)
+	if err != nil {
+		return g, false, err
+	}
+	g.emptyKV = len(entries) == 0
+	if err := atStage(observer, "kv_created"); err != nil {
+		return g, false, err
+	}
+	if err := g.check(); err != nil {
+		return g, false, err
+	}
+	return g, g.pending, nil
+}
+
+func (g *directoryGuard) complete(observer stageObserver) error {
+	if g.pending {
+		info, err := writeIdentity(g.root, completionName, "completion", g.first, observer)
+		if err != nil {
+			return err
+		}
+		g.sealInfo, g.pending = info, false
+	}
+	return g.check()
+}
+
+func (g directoryGuard) check() error {
+	r, err := privateDirectory(g.root)
+	if err != nil || !os.SameFile(r, g.rootInfo) {
+		return ErrPath
+	}
+	if g.lease == nil {
+		return ErrPath
+	}
+	if info, err := g.lease.Stat(); err != nil || !os.SameFile(info, r) {
+		return ErrPath
+	}
+	k, err := privateDirectory(g.kv)
+	if err != nil || !os.SameFile(k, g.kvInfo) {
+		return ErrPath
+	}
+	intent, info, err := readIdentity(filepath.Join(g.root, identityName), false)
+	if err != nil || intent != g.first || !os.SameFile(info, g.intentInfo) {
+		return ErrIdentity
+	}
+	if g.pending {
+		if _, err := os.Lstat(filepath.Join(g.root, completionName)); !errors.Is(err, os.ErrNotExist) {
+			return ErrIdentity
+		}
+	} else {
+		seal, info, err := readIdentity(filepath.Join(g.root, completionName), false)
+		if err != nil || seal != g.first || !os.SameFile(info, g.sealInfo) {
+			return ErrIdentity
+		}
+	}
+	return nil
+}
+
+func (g directoryGuard) release() error {
+	if g.lease == nil {
+		return nil
+	}
+	return g.lease.Close()
+}
+
+PATH native/node-runtime/internal/boot/path_unsupported.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/path_unsupported.go b/native/node-runtime/internal/boot/path_unsupported.go
+index 9dba93d..6ea856e 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/path_unsupported.go
++++ b/native/node-runtime/internal/boot/path_unsupported.go
+@@ -2,10 +2,15 @@
+ 
+ package boot
+ 
+-type directoryGuard struct{ kv string }
++type directoryGuard struct {
++	initialization
++	kv string
++}
+ 
+-func prepareDirectories(string) (directoryGuard, bool, error) {
++func prepareDirectories(string, Network, stageObserver) (directoryGuard, bool, error) {
+ 	return directoryGuard{}, false, ErrUnsupported
+ }
+ 
+-func (directoryGuard) check() error { return ErrUnsupported }
++func (directoryGuard) check() error                  { return ErrUnsupported }
++func (*directoryGuard) complete(stageObserver) error { return ErrUnsupported }
++func (directoryGuard) release() error                { return nil }
+
+PATH native/node-runtime/internal/boot/replay_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/replay_linux_test.go b/native/node-runtime/internal/boot/replay_linux_test.go
+index ee875de..fe46e38 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/replay_linux_test.go
++++ b/native/node-runtime/internal/boot/replay_linux_test.go
+@@ -154,7 +154,7 @@ func (f *checkpointFault) Apply(ms []storage.Mutation) error {
+ func (f *checkpointFault) Close() error { f.closes++; return nil }
+ func TestReplayUnknownWriteStopsReadsAndCleanMarker(t *testing.T) {
+ 	for _, written := range []bool{false, true} {
+-		g, _, err := prepareDirectories(path(t))
++		g, _, err := prepareTest(t, path(t))
+ 		if err != nil {
+ 			t.Fatal(err)
+ 		}
+@@ -185,15 +185,16 @@ func TestReplayUnknownWriteStopsReadsAndCleanMarker(t *testing.T) {
+ 	}
+ }
+ func TestReplayCorruptionPoisonsSession(t *testing.T) {
+-	g, _, err := prepareDirectories(path(t))
++	g, _, err := prepareTest(t, path(t))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	f := &checkpointFault{values: map[string][]byte{replayKey: []byte("broken")}}
++	f := &checkpointFault{values: map[string][]byte{}}
+ 	s, err := start(f, g, true, network())
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++	f.values[replayKey] = []byte("broken")
+ 	if _, _, err := s.LoadReplayPoint(); !errors.Is(err, ErrReplayPoint) {
+ 		t.Fatal(err)
+ 	}
+
+PATH native/node-runtime/internal/boot/session.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/session.go b/native/node-runtime/internal/boot/session.go
+index d6ddb0b..57c49e0 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/session.go
++++ b/native/node-runtime/internal/boot/session.go
+@@ -3,6 +3,7 @@
+ package boot
+ 
+ import (
++	"bytes"
+ 	"crypto/rand"
+ 	"encoding/hex"
+ 	"errors"
+@@ -49,20 +50,30 @@ type core struct {
+ type Session struct{ core *core }
+ 
+ // Open synchronously writes the running record before exposing this session.
+-// Existing KV directories without a valid record are refused, never initialized.
++// Independent initialization identity, owned root lease and completion are
++// required before exposing a Session. Legacy directories are refused.
+ func Open(dataDir string, network Network) (*Session, error) {
++	return openObserved(dataDir, network, nil)
++}
++
++func openObserved(dataDir string, network Network, observer stageObserver) (session *Session, result error) {
+ 	if err := network.Validate(); err != nil {
+ 		return nil, err
+ 	}
+-	guard, fresh, err := prepareDirectories(dataDir)
++	guard, pending, err := prepareDirectories(dataDir, network, observer)
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	defer func() {
++		if session == nil {
++			result = errors.Join(result, guard.release())
++		}
++	}()
+ 	db, err := storage.Open(guard.kv)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	s, err := start(db, guard, fresh, network)
++	s, err := startObserved(db, guard, pending, network, observer)
+ 	if err != nil {
+ 		return nil, errors.Join(err, db.Close())
+ 	}
+@@ -70,55 +81,85 @@ func Open(dataDir string, network Network) (*Session, error) {
+ }
+ 
+ func start(db storeIO, guard directoryGuard, fresh bool, network Network) (*Session, error) {
++	return startObserved(db, guard, fresh, network, nil)
++}
++
++func startObserved(db storeIO, guard directoryGuard, pending bool, network Network, observer stageObserver) (*Session, error) {
+ 	if err := guard.check(); err != nil {
+ 		return nil, err
+ 	}
+ 	if err := checkHalt(db); err != nil {
+ 		return nil, err
+ 	}
++	identity, identityErr := db.Get([]byte(identityKey))
+ 	raw, err := db.Get([]byte(recordKey))
+ 	var r record
+ 	recovery := "new"
+-	if errors.Is(err, storage.ErrNotFound) && fresh {
+-		r.Network = network
+-		if _, err := rand.Read(r.StorageID[:]); err != nil {
+-			return nil, err
++	if pending {
++		_, replayErr := db.Get([]byte(replayKey))
++		if !errors.Is(replayErr, storage.ErrNotFound) {
++			return nil, errors.Join(ErrIdentity, replayErr)
+ 		}
+-	} else if err != nil {
+-		if errors.Is(err, storage.ErrNotFound) {
+-			return nil, ErrMetadata
++		absent := errors.Is(err, storage.ErrNotFound) && errors.Is(identityErr, storage.ErrNotFound)
++		complete := err == nil && identityErr == nil && bytes.Equal(raw, encode(guard.first)) && bytes.Equal(identity, encode(guard.first))
++		if !(absent && guard.emptyKV) && !complete {
++			return nil, errors.Join(ErrIdentity, err, identityErr)
++		}
++		r = guard.first
++		if guard.resumed {
++			recovery = "initialization_recovered"
+ 		}
+-		return nil, err
+ 	} else {
+-		if fresh {
+-			return nil, ErrMetadata
++		if identityErr != nil || !bytes.Equal(identity, encode(guard.first)) {
++			return nil, errors.Join(ErrIdentity, identityErr)
++		}
++		if err != nil {
++			return nil, errors.Join(ErrMetadata, err)
+ 		}
+ 		r, err = decode(raw)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		if r.Network != network {
+-			return nil, ErrNetwork
++		if r.Network != network || r.StorageID != guard.first.StorageID {
++			return nil, ErrIdentity
+ 		}
+ 		recovery = "unclean_restart"
+ 		if r.Clean {
+ 			recovery = "clean_restart"
+ 		}
+-	}
+-	if r.Boot == math.MaxUint64 {
+-		return nil, ErrExhausted
+-	}
+-	if _, err := rand.Read(r.RunID[:]); err != nil {
+-		return nil, err
++		if r.Boot == math.MaxUint64 {
++			return nil, ErrExhausted
++		}
++		if _, err := rand.Read(r.RunID[:]); err != nil {
++			return nil, err
++		}
++		r.Boot++
+ 	}
+ 	if r.StorageID == [32]byte{} || r.RunID == [32]byte{} {
+ 		return nil, ErrMetadata
+ 	}
+-	r.Boot++
+ 	r.Clean = false
+-	// Construct returned status before the sync write. The post-write directory
+-	// guard can still fail; no Session is then returned and the write is unknown.
+-	// This does not guarantee survival of runtime/OOM or physical failure.
++	if err := atStage(observer, "boot_before_write"); err != nil {
++		return nil, err
++	}
++	mutations := []storage.Mutation{{Key: []byte(recordKey), Value: encode(r)}}
++	if pending {
++		mutations = append(mutations, storage.Mutation{Key: []byte(identityKey), Value: encode(guard.first)})
++	}
++	if err := db.Apply(mutations); err != nil {
++		return nil, errors.Join(ErrUnknown, err)
++	}
++	if err := atStage(observer, "boot_synced"); err != nil {
++		return nil, err
++	}
++	if err := guard.check(); err != nil {
++		return nil, errors.Join(ErrUnknown, err)
++	}
++	if err := guard.complete(observer); err != nil {
++		return nil, errors.Join(ErrUnknown, err)
++	}
++	// Both durable boundaries and guards precede exposing any Session. Runtime
++	// allocation/OOM and physical failure remain outside this process contract.
+ 	c := &core{db: db, guard: guard, current: r, status: Status{
+ 		SchemaVersion: "superfast.infra.storage.v1",
+ 		StorageID:     hex.EncodeToString(r.StorageID[:]), RunID: hex.EncodeToString(r.RunID[:]),
+@@ -127,12 +168,6 @@ func start(db storeIO, guard directoryGuard, fresh bool, network Network) (*Sess
+ 		GenesisHash: hex.EncodeToString(network.GenesisHash[:]),
+ 	}}
+ 	session := &Session{core: c}
+-	if err := db.Apply([]storage.Mutation{{Key: []byte(recordKey), Value: encode(r)}}); err != nil {
+-		return nil, errors.Join(ErrUnknown, err)
+-	}
+-	if err := guard.check(); err != nil {
+-		return nil, errors.Join(ErrUnknown, err)
+-	}
+ 	return session, nil
+ }
+ 
+@@ -189,6 +224,6 @@ func (s *Session) finish(clean bool) error {
+ 			}
+ 		}
+ 	}
+-	c.closeErr = errors.Join(writeErr, c.db.Close())
++	c.closeErr = errors.Join(writeErr, c.db.Close(), c.guard.release())
+ 	return c.closeErr
+ }
+
+PATH native/node-runtime/internal/boot/session_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/session_linux_test.go b/native/node-runtime/internal/boot/session_linux_test.go
+index a77a139..c0d0a92 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/boot/session_linux_test.go
++++ b/native/node-runtime/internal/boot/session_linux_test.go
+@@ -24,6 +24,14 @@ func network() Network {
+ 	return Network{NetworkID: [32]byte{1}, ChainIDLE: [32]byte{2}, GenesisHash: [32]byte{3}}
+ }
+ func path(t *testing.T) string { t.Helper(); return filepath.Join(t.TempDir(), "node") }
++func prepareTest(t *testing.T, p string) (directoryGuard, bool, error) {
++	t.Helper()
++	g, pending, err := prepareDirectories(p, network(), nil)
++	if err == nil {
++		t.Cleanup(func() { _ = g.release() })
++	}
++	return g, pending, err
++}
+ func open(t *testing.T, p string) *Session {
+ 	t.Helper()
+ 	s, err := Open(p, network())
+@@ -276,6 +284,7 @@ func TestPrivatePathsAndPreinitializationInterruption(t *testing.T) {
+ 					t.Fatal(err)
+ 				}
+ 			default:
++				want = ErrIdentity // Existing roots without new identity cannot migrate implicitly.
+ 				if err := os.Mkdir(p, 0700); err != nil {
+ 					t.Fatal(err)
+ 				}
+@@ -296,9 +305,6 @@ func TestPrivatePathsAndPreinitializationInterruption(t *testing.T) {
+ 					if err := os.Mkdir(kv, mode); err != nil {
+ 						t.Fatal(err)
+ 					}
+-					if tc == "interrupted_before_record" {
+-						want = ErrMetadata
+-					}
+ 				}
+ 			}
+ 			if got, err := Open(p, network()); !errors.Is(err, want) || got != nil {
+@@ -375,7 +381,7 @@ func (f *faultStore) Close() error { f.closes++; return nil }
+ func TestUnknownWriteDoesNotPublishOrRetry(t *testing.T) {
+ 	for _, written := range []bool{false, true} {
+ 		p := path(t)
+-		g, _, err := prepareDirectories(p)
++		g, _, err := prepareTest(t, p)
+ 		if err != nil {
+ 			t.Fatal(err)
+ 		}
+
+PATH native/node-runtime/internal/recovery/halt_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/recovery/halt_linux_test.go b/native/node-runtime/internal/recovery/halt_linux_test.go
+index a82ada4..2ae080e 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/recovery/halt_linux_test.go
++++ b/native/node-runtime/internal/recovery/halt_linux_test.go
+@@ -34,8 +34,8 @@ func TestHaltRecoveryConfigurationAndLockAreNotHistoryHazards(t *testing.T) {
+ 		t.Run(kind, func(t *testing.T) {
+ 			root := filepath.Join(t.TempDir(), "node")
+ 			cfg := decodeConfig(t, sc.Config)
+-			seed(t, root, sc.States[0].FileHex)
+ 			b := bootOpen(t, root)
++			seed(t, root, sc.States[0].FileHex)
+ 			recoverOpen(t, root, cfg, true, b).Close()
+ 			b.Close()
+ 			changed := decodeConfig(t, sc.Config)
+
+PATH native/node-runtime/internal/recovery/recovery_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/recovery/recovery_linux_test.go b/native/node-runtime/internal/recovery/recovery_linux_test.go
+index a7bbbda..4d49b24 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/internal/recovery/recovery_linux_test.go
++++ b/native/node-runtime/internal/recovery/recovery_linux_test.go
+@@ -141,8 +141,8 @@ func TestRecoveryCompletePublicStatesAndRestart(t *testing.T) {
+ 			root := filepath.Join(t.TempDir(), "node")
+ 			cfg := decodeConfig(t, sc.Config)
+ 			last := sc.States[len(sc.States)-1]
+-			seed(t, root, last.FileHex)
+ 			b := bootOpen(t, root)
++			seed(t, root, last.FileHex)
+ 			r := recoverOpen(t, root, cfg, true, b)
+ 			assertState(t, r, last, "enrolled")
+ 			if err := r.Close(); err != nil {
+@@ -173,8 +173,8 @@ func TestRecoveryCatchesUpOnlyByExtendingRememberedPrefix(t *testing.T) {
+ 	sc := facts(t).Scenarios[0]
+ 	cfg := decodeConfig(t, sc.Config)
+ 	root := filepath.Join(t.TempDir(), "node")
+-	seed(t, root, sc.States[0].FileHex)
+ 	b := bootOpen(t, root)
++	seed(t, root, sc.States[0].FileHex)
+ 	r := recoverOpen(t, root, cfg, true, b)
+ 	assertState(t, r, sc.States[0], "enrolled")
+ 	r.Close()
+@@ -196,8 +196,8 @@ func TestRecoveryRefusesRegressedForkedMissingAndBadLogs(t *testing.T) {
+ 			if kind == "regressed" {
+ 				start = sc.States[1].FileHex
+ 			}
+-			seed(t, root, start)
+ 			b := bootOpen(t, root)
++			seed(t, root, start)
+ 			r := recoverOpen(t, root, cfg, true, b)
+ 			r.Close()
+ 			b.Close()
+@@ -272,8 +272,8 @@ func TestRecoveryEnrollmentAndBootstrapDriftRefusals(t *testing.T) {
+ 	for _, field := range []string{"namespace", "rules", "height", "parameter", "account", "fee", "repeat_enrollment"} {
+ 		t.Run(field, func(t *testing.T) {
+ 			root := filepath.Join(t.TempDir(), "node")
+-			seed(t, root, sc.States[0].FileHex)
+ 			b := bootOpen(t, root)
++			seed(t, root, sc.States[0].FileHex)
+ 			r := recoverOpen(t, root, cfg, true, b)
+ 			r.Close()
+ 			b.Close()
+
+PATH native/node-runtime/recovery_host_linux_test.go
+diff --git a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/recovery_host_linux_test.go b/native/node-runtime/recovery_host_linux_test.go
+index 28568e0..35e2ac3 100644
+--- a/docs/progress/evidence/node-recovery-review-2026-10-15/exact-known-halt/native/node-runtime/recovery_host_linux_test.go
++++ b/native/node-runtime/recovery_host_linux_test.go
+@@ -41,9 +41,13 @@ func TestRecoveryHostRequiresCompleteReplayedStateBeforeStartup(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	dir := filepath.Join(cfg.DataDir, recovery.JournalDirectory)
+-	if err := os.MkdirAll(dir, 0700); err != nil {
+-		t.Fatal(err)
++	e0, cancel0, done0 := startHost(t, cfg)
++	if e0.DevelopmentRecovery == nil || e0.DevelopmentRecovery.Revision != "0" {
++		t.Fatal("fresh identity did not precede journal enrollment", e0)
+ 	}
++	cancel0()
++	stopped(t, done0)
++	cfg.InitializeDevelopmentRecovery = false
+ 	log, err := hex.DecodeString(last.FileHex)
+ 	if err != nil {
+ 		t.Fatal(err)

@@ -1,0 +1,154 @@
+{
+  "format": "superfast.wallet-native-custody.material-review.v1",
+  "reviewedAt": "2026-10-13T10:55:27.440Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "scope": "Concrete proposed recovery/control-address options and centralized native-custody interface/remaining gates; no direction or product approval",
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "bytes": 3282,
+      "rawSha256": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c",
+      "sha256LF": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c"
+    },
+    {
+      "path": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "bytes": 2180,
+      "rawSha256": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666",
+      "sha256LF": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "bytes": 2894,
+      "rawSha256": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163",
+      "sha256LF": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "bytes": 7235,
+      "rawSha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af",
+      "sha256LF": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "bytes": 3282,
+      "rawSha256": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c",
+      "sha256LF": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c"
+    },
+    {
+      "path": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "bytes": 2180,
+      "rawSha256": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666",
+      "sha256LF": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "bytes": 2894,
+      "rawSha256": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163",
+      "sha256LF": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "bytes": 7235,
+      "rawSha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af",
+      "sha256LF": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    }
+  ],
+  "sha256LFBindingDigest": "2b2d6571d237a4448cd0fe65e995bf2d2cd52a9ab01a73e2cde675d9e840420f",
+  "sourceStable": true,
+  "directionSelected": false,
+  "selectedOption": null,
+  "humanAnswer": null,
+  "decisionID": "D-WALLET-KEY-PROFILE",
+  "recommendedOption": "A",
+  "readyForHumanDirectionReview": true,
+  "engineeringRecommendationIsHumanAuthority": false,
+  "findings": [
+    {
+      "topic": "Direction authority",
+      "conclusion": "A recommendation is separate from a real user selection. Inventory selectedOption/humanAnswer null, awaiting status and proposed ADR consistently preserve that requirement. Previously confirmed account sequenceA does not select recovery pathA."
+    },
+    {
+      "topic": "Address scope",
+      "conclusion": "A reuses the fixed Ethereum coin60 path and address algorithm for identical valid recovery inputs; this neither registers Superfast coin type nor grants bareEthereum raw funds rights. B keeps curve/address form but needs an explicitly determined distinct path/coin type. Product selection/registry depends on the real answer."
+    },
+    {
+      "topic": "Native secret boundary",
+      "conclusion": "Creation/import/display/backup confirmation and secret-derived signing belong to protected native UI/logic. JS/Agent gets public identity/task state only, not recovery material, generic signing, confirmation handles or a bool authority. Management login and funds permission are separate."
+    },
+    {
+      "topic": "Authentication and lifecycle",
+      "conclusion": "Native transaction decoding and trusted account/simulation checks precede per-operation authentication/actual protected key use. Cancel/expiry/background/lock/source changes invalidate unsigned context; foreground does not revive it. API24–29, no secure lock, hardware absence/enrollment/invalidated key andiOS remain expressly undefined/unvalidated, not removed or silently weakened."
+    },
+    {
+      "topic": "Cipher/storage scope",
+      "conclusion": "Proposed AES256GCM wrapping authenticates complete metadata header and opaque payload; nonce uniqueness/tag validation are future realCipher requirements. NoBackup, key-file atomicity/orphans/recovery/rollback and durable post-sign task handling are explicit unfinished gates. Tag validity alone is not freshness, derived address ownership or funds authorization."
+    },
+    {
+      "topic": "Independent structure work",
+      "conclusion": "165byte header layout,17..4112 ciphertext-with-tag and182..4277 blob arithmetic are consistent. Prefix/length/nonzero/index/limits are syntax only. Format output stays unverified_ciphertext with allauthority flagsfalse; no AES, Keystore, RNG, disk, network, secrets, curve or address relation is implemented by this codec."
+    }
+  ],
+  "primarySources": [
+    {
+      "title": "BIP39",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+      "observed": "256bit entropy maps to24 words; allowed12/15/18/21/24; UTF8NFKD and2048 HMACSHA512 PBKDF2 yield64byte seed. Any passphrase yields a wallet; checksum does not identify intended passphrase."
+    },
+    {
+      "title": "BIP32",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki",
+      "observed": "Secp256k1 deterministic child derivation. Upstream suggests next index for a rare invalid child; candidate explicitly refuses at the declared exact index rather than silently changing path."
+    },
+    {
+      "title": "BIP44",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki",
+      "observed": "Five-level purpose/coin/account/change/index hierarchy supports the declared fixed account0/change0 candidate; complete discovery/interoperability is not claimed."
+    },
+    {
+      "title": "SLIP44",
+      "url": "https://github.com/satoshilabs/slips/blob/master/slip-0044.md",
+      "observed": "Coin60 is Ether; no Superfast registration is inferred from choosing this existing path."
+    },
+    {
+      "title": "Android KeyGenParameterSpec.Builder",
+      "url": "https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationParameters(int,%20int)",
+      "observed": "API30 authentication parameters permit per-use timeout0 and allowed strong biometric/device-credential flags; actual cryptographic operation and device implementation still require validation."
+    },
+    {
+      "title": "Android Keystore system",
+      "url": "https://developer.android.com/privacy-and-security/keystore",
+      "observed": "Actual security level/hardware capabilities must be examined. StrongBox describes AES/P256 support, not a blanket secp256k1 hardware guarantee."
+    }
+  ],
+  "pendingUserDirection": [
+    "D-WALLET-KEY-PROFILE actual human A/B response; silence, agent recommendation, engineering check or professional status is not an answer"
+  ],
+  "remainingNativeAcceptance": [
+    "Production profile registry/payload schema and full transaction/management suites",
+    "Native CSPRNG, BIP39/32 recovery, safe import/display/backup flow and secret memory host",
+    "Real AESGCM/Keystore/Keychain protected wrapping and native per-use authentication/CryptoObject binding",
+    "Actual security levels, crossUID/backup/reinstall/enrollment/device-lock invalidation and no-auth fallback rejection",
+    "Complete public metadata/derived-key/address ownership checks after protected decrypt",
+    "Crash/directory durability/orphan key-file recovery/rollback and post-sign durable unknown-result recovery",
+    "Native per-transaction content approval/cancellation/lifecycle and independent trusted state/simulation",
+    "Actual Android/iOS and dependency/identified professional review",
+    "Persistent broadcast and real chain final receipt/full-system milestone gates"
+  ],
+  "runtimeEvidenceReplayed": false,
+  "cryptoOrDeviceExecuted": false,
+  "oldProvider9OrRecovery101TestsRepeated": false,
+  "AEADImplemented": false,
+  "keyStoreCustodyImplemented": false,
+  "addressOwnershipVerified": false,
+  "perTransactionPermissionImplemented": false,
+  "productionNativeSecretsImplemented": false,
+  "productionFundingEnabled": false,
+  "fullWalletComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneAcceptance": false
+}

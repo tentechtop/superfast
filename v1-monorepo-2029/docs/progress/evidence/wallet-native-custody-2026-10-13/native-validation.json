@@ -1,0 +1,606 @@
+{
+  "startedAt": "2026-10-13T11:10:52.742Z",
+  "result": "passed",
+  "scope": "New isolated public synthetic ciphertext structural codec only; no AEAD, secret, secure lock, Keystore, product install, UI, API changes, user signature or chain funds.",
+  "commands": [
+    {
+      "id": "header",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "--header",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors/vault_vectors.h"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stdout.raw",
+        "bytes": 210,
+        "rawSha256": "f34e41ecdd4c3fcf78315130900e92526e3340e31083b1fdc354c8bb5a1afaf4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/wallet-key-profile-choices.md",
+        "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+        "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+        "docs/protocol-freeze/wallet-native-custody-candidate.md",
+        "tests/native/vault-envelope/README.md",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "tests/vectors/wallet/vault-envelope-v0.1.json"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DVAULT_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "bytes": 483,
+        "rawSha256": "5a2069a0ad2b84fabf9c4c04d67d9de343c7a06921a4cf4e3dece6059f08ba08"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "--target",
+        "vault_envelope_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stdout.raw",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "bytes": 10730,
+        "rawSha256": "d796cff52767654fad4e6c00819c02906f0eb2c3f0a83750aa4919d53c5fbb01"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64/vault_envelope_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "bytes": 2784,
+        "rawSha256": "26a4d0f072983b2fa96926bfeac0f7b567f1ecea871d8d8cc9950e855af44c29"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=arm64-v8a",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DVAULT_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stdout.raw",
+        "bytes": 486,
+        "rawSha256": "1e4c5f02d719424c95b12f043768c795426e9cd4204fda510eeea04bb0738a1e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "--target",
+        "vault_envelope_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "bytes": 10422,
+        "rawSha256": "fe04e1ab927983929291d145f351ce097792fd81c04932dfd824fdfc484668bb"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a/vault_envelope_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "bytes": 2762,
+        "rawSha256": "8b41b7c1c1c8d22bc9f6aba0a5a05d47d36762873243d68227086ac599d79473"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-state",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "get-state"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-abi",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-api",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-push",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64\\vault_envelope_test",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stderr.raw",
+        "bytes": 151,
+        "rawSha256": "562f894a4baefd16794dadace4fb293d02e38c3e13aba413fc24db204300c241"
+      }
+    },
+    {
+      "id": "device-mode",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "chmod",
+        "700",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-hash",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stdout.raw",
+        "bytes": 113,
+        "rawSha256": "0a7c7979bb2c37a4e34ce88e516446592ab30188cedffb99073e77a60fdc8280"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-run",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stdout.raw",
+        "bytes": 49472,
+        "rawSha256": "f2cbd486e944279867e2bd482e6921e6a30256d8b0d251c77eef35240742f9a5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "--check",
+        "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stdout.raw"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stdout.raw",
+        "bytes": 146,
+        "rawSha256": "1d861280aa19417ee9c0faba1280a9c57d73bb5daac29ec32a3aab786cf40189"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binaries": [
+    {
+      "abi": "x86_64",
+      "path": ".build/vault-1791889852746/build-x86_64/vault_envelope_test",
+      "bytes": 123776,
+      "rawSha256": "edab6a3db0a5dbe16f6fe572d0b8acd364bae4bedfcadb01d980cebec0c8ad6c",
+      "format": "Android-ELF64-LE",
+      "actualRun": "passed",
+      "readelf": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00\n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0xC1D0\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          121664 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         10\n  Size of section headers:           64 (bytes)\n  Number of section headers:         33\n  Section header string table index: 31\n\nElf file type is DYN (Shared object file)\nEntry point 0xc1d0\nThere are 10 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8\n  INTERP         0x000270 0x0000000000000270 0x0000000000000270 0x000015 0x000015 R   0x1\n      [Requesting program interpreter: /system/bin/linker64]\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x00f270 0x00f270 R E 0x4000\n  LOAD           0x00f270 0x0000000000013270 0x0000000000013270 0x001778 0x001d90 RW  0x4000\n  LOAD           0x0109f0 0x00000000000189f0 0x00000000000189f0 0x000018 0x000040 RW  0x4000\n  DYNAMIC        0x0107e0 0x00000000000147e0 0x00000000000147e0 0x000170 0x000170 RW  0x8\n  GNU_RELRO      0x00f270 0x0000000000013270 0x0000000000013270 0x001778 0x001d90 R   0x1\n  GNU_EH_FRAME   0x00bf84 0x000000000000bf84 0x000000000000bf84 0x000064 0x000064 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0\n  NOTE           0x000288 0x0000000000000288 0x0000000000000288 0x0000bc 0x0000bc R   0x4\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.android.ident .note.gnu.build-id .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame .text .plt \n   03     .data.rel.ro .dynamic .got .got.plt .relro_padding \n   04     .data .bss \n   05     .dynamic \n   06     .data.rel.ro .dynamic .got .got.plt .relro_padding \n   07     .eh_frame_hdr \n   08     \n   09     .note.android.ident .note.gnu.build-id \n   None   .comment .debug_loc .debug_abbrev .debug_info .debug_ranges .debug_str .debug_line .symtab .shstrtab .strtab \n",
+      "buildInputs": [
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-CMakeCache.txt.snapshot",
+          "bytes": 14832,
+          "rawSha256": "2230661b53c2de2fb1e771be4f4be4fdba1abddbd1f36feb984b20179a5e9bd4"
+        },
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-build.ninja.snapshot",
+          "bytes": 26093,
+          "rawSha256": "a38d22d103f32c8a239ec747b592f61f86f7cf16dc6607d2b61463d9491b3767"
+        },
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-compile_commands.json.snapshot",
+          "bytes": 1783,
+          "rawSha256": "5b2d5d553d3102172d402faa1f542fa099d4104c712593106cd2c6a56fe70c8e"
+        }
+      ]
+    },
+    {
+      "abi": "arm64-v8a",
+      "path": ".build/vault-1791889852746/build-arm64-v8a/vault_envelope_test",
+      "bytes": 133904,
+      "rawSha256": "e9e4d6299a3e95e00e10f6ea1dd6227663603875e499d05d20ede02bca4c9f67",
+      "format": "Android-ELF64-LE",
+      "actualRun": "not_run",
+      "readelf": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00\n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xC374\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          131792 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         10\n  Size of section headers:           64 (bytes)\n  Number of section headers:         33\n  Section header string table index: 31\n\nElf file type is DYN (Shared object file)\nEntry point 0xc374\nThere are 10 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8\n  INTERP         0x000270 0x0000000000000270 0x0000000000000270 0x000015 0x000015 R   0x1\n      [Requesting program interpreter: /system/bin/linker64]\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x00f410 0x00f410 R E 0x4000\n  LOAD           0x00f410 0x0000000000013410 0x0000000000013410 0x001788 0x001bf0 RW  0x4000\n  LOAD           0x010b98 0x0000000000018b98 0x0000000000018b98 0x000018 0x000040 RW  0x4000\n  DYNAMIC        0x010980 0x0000000000014980 0x0000000000014980 0x000170 0x000170 RW  0x8\n  GNU_RELRO      0x00f410 0x0000000000013410 0x0000000000013410 0x001788 0x001bf0 R   0x1\n  GNU_EH_FRAME   0x00bf80 0x000000000000bf80 0x000000000000bf80 0x000064 0x000064 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0\n  NOTE           0x000288 0x0000000000000288 0x0000000000000288 0x0000bc 0x0000bc R   0x4\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.android.ident .note.gnu.build-id .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame .text .plt \n   03     .data.rel.ro .dynamic .got .got.plt .relro_padding \n   04     .data .bss \n   05     .dynamic \n   06     .data.rel.ro .dynamic .got .got.plt .relro_padding \n   07     .eh_frame_hdr \n   08     \n   09     .note.android.ident .note.gnu.build-id \n   None   .comment .debug_loc .debug_abbrev .debug_info .debug_ranges .debug_str .debug_line .symtab .shstrtab .strtab \n",
+      "buildInputs": [
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-CMakeCache.txt.snapshot",
+          "bytes": 14844,
+          "rawSha256": "905329658f765afecdcf8778fdc792b6a83e57ea45f7f5e1d529ed9f26283aaf"
+        },
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-build.ninja.snapshot",
+          "bytes": 26108,
+          "rawSha256": "f876c59be17c30ab1740e997faa2c98ad0375c077b1676d02afb244f3ea71d31"
+        },
+        {
+          "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-compile_commands.json.snapshot",
+          "bytes": 1791,
+          "rawSha256": "01b545ea1b644cd28aa974385d78c02e82f664e187f1caa81d1ed2a19c5a919c"
+        }
+      ]
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "kind": "new_source",
+      "bytes": 3282,
+      "rawSha256": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c",
+      "sha256LF": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c"
+    },
+    {
+      "path": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "kind": "new_source",
+      "bytes": 2180,
+      "rawSha256": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666",
+      "sha256LF": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "kind": "new_source",
+      "bytes": 2894,
+      "rawSha256": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163",
+      "sha256LF": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "kind": "new_source",
+      "bytes": 7235,
+      "rawSha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af",
+      "sha256LF": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "kind": "new_source",
+      "bytes": 2213,
+      "rawSha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254",
+      "sha256LF": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "kind": "new_source",
+      "bytes": 6672,
+      "rawSha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526",
+      "sha256LF": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault_test.c",
+      "kind": "new_source",
+      "bytes": 15682,
+      "rawSha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398",
+      "sha256LF": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+    },
+    {
+      "path": "tests/native/vault-envelope/CMakeLists.txt",
+      "kind": "new_source",
+      "bytes": 1604,
+      "rawSha256": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998",
+      "sha256LF": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998"
+    },
+    {
+      "path": "tests/native/vault-envelope/README.md",
+      "kind": "new_source",
+      "bytes": 2647,
+      "rawSha256": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800",
+      "sha256LF": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800"
+    },
+    {
+      "path": "tests/native/vault-envelope/fixtures.cjs",
+      "kind": "new_source",
+      "bytes": 6366,
+      "rawSha256": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a",
+      "sha256LF": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a"
+    },
+    {
+      "path": "tests/vectors/wallet/vault_envelope_reference.py",
+      "kind": "new_source",
+      "bytes": 17994,
+      "rawSha256": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6",
+      "sha256LF": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6"
+    },
+    {
+      "path": "tests/vectors/wallet/vault-envelope-v0.1.json",
+      "kind": "new_source",
+      "bytes": 106501,
+      "rawSha256": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4",
+      "sha256LF": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4"
+    }
+  ],
+  "buildDirectory": ".build/vault-1791889852746",
+  "generatedHeader": {
+    "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/generated-vault_vectors.h",
+    "compilerPath": ".build/vault-1791889852746/vectors/vault_vectors.h",
+    "bytes": 88945,
+    "rawSha256": "0881818c3b004e59a4375addbb700ff60f0ba5f99fad3afc772be6e7813045ab"
+  },
+  "deviceState": "device",
+  "deviceABI": "x86_64",
+  "deviceAPI": "36",
+  "remoteBinaryPath": "/data/local/tmp/superfast-vault-1791889858559",
+  "nativeResult": {
+    "result": "passed",
+    "cases": 47,
+    "successes": 8,
+    "refusals": 39,
+    "assertions": 224,
+    "failures": 0
+  },
+  "completeComparison": {
+    "result": "passed",
+    "actualCases": 47,
+    "structuralSuccesses": 8,
+    "refusals": 39,
+    "authenticated": false,
+    "secretsAvailable": false,
+    "fundsAuthorized": false
+  },
+  "sourceStable": true,
+  "authenticated": false,
+  "secretsAvailable": false,
+  "fundsAuthorized": false,
+  "directionSelected": false,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T11:10:59.072Z"
+}

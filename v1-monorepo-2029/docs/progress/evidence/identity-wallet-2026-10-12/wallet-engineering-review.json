@@ -1,0 +1,154 @@
+{
+  "format": "superfast.wallet-authorization-engineering-review.v1",
+  "batch": "F2-IDENTITY-WALLET-20261012",
+  "reviewer": "/root/stake_candidate",
+  "recordedAt": "2026-10-12T04:39:37.495Z",
+  "classification": "independent AI scoped engineering review; not named professional review",
+  "result": "passed_with_scope_limits",
+  "scope": "Static review of another owner wallet authorization candidate, its tests/specification/shared compiler config; existing actual compile/test evidence association only. No tests or compiler rerun.",
+  "originalEvidence": {
+    "path": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-native.json",
+    "algorithm": "sha256-raw",
+    "sha256": "e9ba7b243767039b3e201e1becab9fe6043cbec769a7b27fb33dd0c1148e3846"
+  },
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "matchesOriginalBeforeAndAfter": true
+    },
+    {
+      "path": "tests/wallet-authorization.test.cjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "e0bab6d21db48ecc5d2155994fb683cbd3a3b946786a610bca988dfd0f720f88",
+      "matchesOriginalBeforeAndAfter": true
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-authorization-candidate.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "1a3dee93afb6768588ded454dd2eb133092f88f558c31044cdaa3f2f22171243",
+      "matchesOriginalBeforeAndAfter": true
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "cad3f72cadc3362a9a82a464fd835552fb062e4c34b734b1d8d93809d8ec6d76",
+      "matchesOriginalBeforeAndAfter": true
+    },
+    {
+      "path": "tsconfig.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "matchesOriginalBeforeAndAfter": true
+    }
+  ],
+  "rawStreamBindings": [
+    {
+      "commandIndex": 0,
+      "stream": "stdout",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-tsc.stdout.txt",
+      "algorithm": "sha256-raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "matchesOriginal": true
+    },
+    {
+      "commandIndex": 0,
+      "stream": "stderr",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-tsc.stderr.txt",
+      "algorithm": "sha256-raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "matchesOriginal": true
+    },
+    {
+      "commandIndex": 1,
+      "stream": "stdout",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-test.stdout.txt",
+      "algorithm": "sha256-raw",
+      "sha256": "4cf012f9bde8eb558477aa7efb1f3219e72d57f3a4821218c46e603189149a20",
+      "bytes": 7174,
+      "matchesOriginal": true
+    },
+    {
+      "commandIndex": 1,
+      "stream": "stderr",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-test.stderr.txt",
+      "algorithm": "sha256-raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "matchesOriginal": true
+    }
+  ],
+  "compiledArtifactBinding": {
+    "path": ".build/shared/wallet-ui/src/authorization.js",
+    "algorithm": "sha256-raw",
+    "sha256": "1ee6dff4e3158ac5e045f7665d3983eced7f16f3d7c562efb5c3a1f45c773668",
+    "bytes": 13211,
+    "matchesOriginal": true
+  },
+  "reportedRuntime": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "arch": "x64",
+    "execPath": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "typescript": "5.9.3"
+  },
+  "actualRecordedCommands": [
+    {
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.shared.json"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-10-12T04:33:56.522Z",
+      "finishedAt": "2026-10-12T04:33:59.977Z"
+    },
+    {
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/wallet-authorization.test.cjs"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-10-12T04:33:59.977Z",
+      "finishedAt": "2026-10-12T04:34:00.344Z"
+    }
+  ],
+  "verifiedRecordedTAP": {
+    "topLevel": 14,
+    "passNames": 45,
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checks": [
+    "All raw unsigned, network/genesis/full32-byte chain/rules/account, display and simulation carriers, revision and expiry bind by copied exact-byte equality.",
+    "Private per-instance WeakMaps carry opaque handle authority; forged, cloned, inherited, serialized, cross-instance and consumed handles fail.",
+    "A valid consume attempt deletes permit and active state before clock or current input processing; finally invalidates any nested authority even on failure.",
+    "Foreground gating, epoch revocation and second time checks cover lifecycle/preparation changes during callbacks; expired/invalid/rollback clocks cannot revive authority.",
+    "Budgets only tighten; own data descriptors reject getters; intrinsic typed-array length prevents own-length spoofing; shared/resizable/detached carriers reject before copying.",
+    "Documented trusted host/clock/UI boundary is explicit. No real user gesture, schema/simulation authentication, signing, broadcast, Hermes or APP integration is claimed.",
+    "Five current source LF hashes, both original before/after maps, four raw streams, compiled JavaScript raw hash and TAP totals all match recorded evidence."
+  ],
+  "actionableFindings": [],
+  "limitations": [
+    "This is a volatile preparatory primitive, not a security sandbox against arbitrary same-realm code or modified global intrinsics.",
+    "Session confirming/consuming methods must remain inside trusted wallet UI/executor; Agent cannot receive the session or handles.",
+    "Canonical unsigned/account/display/simulation schemas, network history, actual display/gesture and native safe signing remain unimplemented or unaccepted.",
+    "Host lifecycle integration, wallet/admin reuse, device/Hermes execution, signed-transaction atomic record/broadcast recovery and funds invariants remain unrun.",
+    "Full F1-F8 freeze, dependency security blockers and named professional authorization/security review remain open."
+  ],
+  "professionalReview": "not_run",
+  "hermesAndroidIOS": "not_run",
+  "fullProtocolFreeze": "not_run",
+  "testsRerun": false,
+  "reviewHelperCorrection": "Initial ignored review helper had a Markdown template-string escaping syntax error before any evidence reads or review writes; corrected helper only. No product source or runtime tests changed/rerun."
+}

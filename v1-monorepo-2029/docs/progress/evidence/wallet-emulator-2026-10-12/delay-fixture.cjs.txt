@@ -1,0 +1,35 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const dir = 'docs/progress/evidence/wallet-emulator-2026-10-12';
+const payload = fs.readFileSync(dir + '/host-runtime.json', 'utf8').replace(/^\uFEFF/, '');
+const events = [];
+const sockets = new Set();
+function record(type, value = {}) {
+  events.push({ at: new Date().toISOString(), type, ...value });
+  fs.writeFileSync(dir + '/delay-server.json', JSON.stringify({ fixture: 'held copy of host read-only runtime; not a node', pid: process.pid, events }, null, 2) + '\n');
+}
+const held = [];
+const server = http.createServer((req, res) => {
+  record('request', { path: req.url, method: req.method });
+  if (req.url === '/v1/runtime') {
+    held.push(res);
+    res.on('close', () => record('response_closed', { writableEnded: res.writableEnded }));
+    return;
+  }
+  if (req.url === '/release') {
+    for (const pending of held.splice(0)) {
+      record('release_attempt', { destroyed: pending.destroyed, writableEnded: pending.writableEnded });
+      if (!pending.destroyed) { pending.writeHead(200, { 'Content-Type': 'application/json' }); pending.end(payload); }
+    }
+    res.end('released'); return;
+  }
+  if (req.url === '/shutdown') {
+    res.end('shutdown');
+    setTimeout(() => { for (const socket of sockets) socket.destroy(); server.close(() => { record('stopped'); process.exit(0); }); }, 50);
+    return;
+  }
+  res.writeHead(404); res.end();
+});
+server.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); });
+server.listen(19102, '127.0.0.1', () => record('listening', { port: 19102 }));
+setTimeout(() => { record('bounded_timeout'); for (const socket of sockets) socket.destroy(); server.close(() => process.exit(0)); }, 300000).unref();

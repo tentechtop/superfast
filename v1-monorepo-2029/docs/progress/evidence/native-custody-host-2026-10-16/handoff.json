@@ -1,0 +1,37 @@
+{
+  "batch": "NATIVE-CUSTODY-HOST-20261016",
+  "status": "minimal_native_lifecycle_and_android_host_code_saved",
+  "closure": "docs/progress/evidence/native-custody-host-2026-10-16/closure.json",
+  "nativeResults": {
+    "newNativeGroups": 30,
+    "assertions": 205,
+    "observedZeroizedClearCalls": 911,
+    "newJdkSnapshotBindingGroups": 9,
+    "newJdkChecks": 16,
+    "androidJavaCompile": "API36 compile only, retains API30+ key gate",
+    "nativeAbiCompile": [
+      "Android API24 x86_64",
+      "Android API24 arm64-v8a"
+    ],
+    "normalLibrariesNoTestSeamsOrSoftwareGcm": "passed",
+    "registry": "draft only"
+  },
+  "notRun": [
+    "Android Context/JNI real execution",
+    "real App UID/Keystore per-use authentication",
+    "native create/import/backup UI",
+    "product registration and owner UI lifecycle wiring",
+    "JNI creation/seal bridge and durable new-wallet publication",
+    "iOS",
+    "independent/professional/side-channel review",
+    "new host remote CI"
+  ],
+  "next": [
+    "native host real Android/AppUID/auth verification when device available; no lowering lock requirements",
+    "protected native creation/import input and confirmed backup/AEAD publication remain gated",
+    "exact node enrollment/init delivery review, matching CI and owner-requested read-only identity helper"
+  ],
+  "productCreateImportEnabled": false,
+  "softwareVersion": "0.0.1",
+  "noMilestoneTag": true
+}

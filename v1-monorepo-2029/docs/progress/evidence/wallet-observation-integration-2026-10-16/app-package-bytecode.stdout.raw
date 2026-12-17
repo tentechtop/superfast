@@ -1,0 +1,101 @@
+Compiled from "MainApplication.kt"
+public final class com.superfastwallet.MainApplication extends android.app.Application implements com.facebook.react.ReactApplication {
+  private final kotlin.Lazy reactHost$delegate;
+
+  public com.superfastwallet.MainApplication();
+    Code:
+       0: aload_0
+       1: invokespecial #10                 // Method android/app/Application."<init>":()V
+       4: aload_0
+       5: aload_0
+       6: invokedynamic #30,  0             // InvokeDynamic #0:invoke:(Lcom/superfastwallet/MainApplication;)Lkotlin/jvm/functions/Function0;
+      11: invokestatic  #36                 // Method kotlin/LazyKt.lazy:(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      14: putfield      #40                 // Field reactHost$delegate:Lkotlin/Lazy;
+      17: return
+
+  public com.facebook.react.ReactHost getReactHost();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field reactHost$delegate:Lkotlin/Lazy;
+       4: astore_1
+       5: aload_1
+       6: invokeinterface #49,  1           // InterfaceMethod kotlin/Lazy.getValue:()Ljava/lang/Object;
+      11: checkcast     #51                 // class com/facebook/react/ReactHost
+      14: areturn
+
+  public void onCreate();
+    Code:
+       0: aload_0
+       1: invokespecial #54                 // Method android/app/Application.onCreate:()V
+       4: getstatic     #60                 // Field com/superfast/aiaccess/WalletHttpProxy.INSTANCE:Lcom/superfast/aiaccess/WalletHttpProxy;
+       7: aload_0
+       8: checkcast     #62                 // class android/content/Context
+      11: invokevirtual #66                 // Method com/superfast/aiaccess/WalletHttpProxy.install:(Landroid/content/Context;)V
+      14: aload_0
+      15: checkcast     #62                 // class android/content/Context
+      18: invokestatic  #71                 // Method com/facebook/react/ReactNativeApplicationEntryPoint.loadReactNative:(Landroid/content/Context;)V
+      21: return
+
+  private static final com.facebook.react.ReactHost reactHost_delegate$lambda$1(com.superfastwallet.MainApplication);
+    Code:
+       0: aload_0
+       1: invokevirtual #75                 // Method getApplicationContext:()Landroid/content/Context;
+       4: dup
+       5: ldc           #77                 // String getApplicationContext(...)
+       7: invokestatic  #83                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      10: new           #85                 // class com/facebook/react/PackageList
+      13: dup
+      14: aload_0
+      15: checkcast     #4                  // class android/app/Application
+      18: invokespecial #88                 // Method com/facebook/react/PackageList."<init>":(Landroid/app/Application;)V
+      21: invokevirtual #92                 // Method com/facebook/react/PackageList.getPackages:()Ljava/util/ArrayList;
+      24: astore_1
+      25: aload_1
+      26: astore_2
+      27: astore        4
+      29: iconst_0
+      30: istore_3
+      31: aload_2
+      32: new           #94                 // class com/superfast/aiaccess/SuperfastAiAccessPackage
+      35: dup
+      36: invokespecial #95                 // Method com/superfast/aiaccess/SuperfastAiAccessPackage."<init>":()V
+      39: invokevirtual #101                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      42: pop
+      43: aload_2
+      44: new           #103                // class com/superfast/aiaccess/SuperfastSpeechPackage
+      47: dup
+      48: invokespecial #104                // Method com/superfast/aiaccess/SuperfastSpeechPackage."<init>":()V
+      51: invokevirtual #101                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      54: pop
+      55: aload_2
+      56: new           #106                // class com/superfast/delivery/SuperfastTaskJournalPackage
+      59: dup
+      60: invokespecial #107                // Method com/superfast/delivery/SuperfastTaskJournalPackage."<init>":()V
+      63: invokevirtual #101                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      66: pop
+      67: aload_2
+      68: new           #109                // class com/superfast/walletobservation/CustodyObservationPackage
+      71: dup
+      72: invokespecial #110                // Method com/superfast/walletobservation/CustodyObservationPackage."<init>":()V
+      75: invokevirtual #101                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      78: pop
+      79: nop
+      80: aload         4
+      82: aload_1
+      83: dup
+      84: ldc           #112                // String apply(...)
+      86: invokestatic  #83                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      89: checkcast     #114                // class java/util/List
+      92: aconst_null
+      93: aconst_null
+      94: aconst_null
+      95: aconst_null
+      96: iconst_0
+      97: aconst_null
+      98: aconst_null
+      99: aconst_null
+     100: sipush        1020
+     103: aconst_null
+     104: invokestatic  #120                // Method com/facebook/react/defaults/DefaultReactHost.getDefaultReactHost$default:(Landroid/content/Context;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/runtime/JSRuntimeFactory;ZLjava/util/List;Lkotlin/jvm/functions/Function1;Lcom/facebook/react/runtime/BindingsInstaller;ILjava/lang/Object;)Lcom/facebook/react/ReactHost;
+     107: areturn
+}

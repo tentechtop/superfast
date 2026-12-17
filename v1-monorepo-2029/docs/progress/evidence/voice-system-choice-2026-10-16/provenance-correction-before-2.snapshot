@@ -1,0 +1,116 @@
+package com.superfast.aiaccess
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import com.facebook.react.ReactPackage
+import com.facebook.react.bridge.*
+import com.facebook.react.common.LifecycleState
+import com.facebook.react.uimanager.ViewManager
+
+/** Registered only by the wallet. No audio files, cloud API keys, or automatic chat submission. */
+class SuperfastSpeechPackage : ReactPackage {
+  override fun createNativeModules(context: ReactApplicationContext): List<NativeModule> = listOf(WalletSpeechModule(context))
+  override fun createViewManagers(context: ReactApplicationContext): List<ViewManager<*, *>> = emptyList()
+}
+
+class WalletSpeechModule(private val context: ReactApplicationContext) : ReactContextBaseJavaModule(context), LifecycleEventListener {
+  private val main = Handler(Looper.getMainLooper())
+  @Volatile private var closed = false
+  private var current: Session? = null
+  private inner class Session(val id: Int, val promise: Promise) {
+    var recognizer: SpeechRecognizer? = null
+    var ready = false
+    var stopRequested = false
+    val timeout = Runnable { finish(this, "TIMEOUT", null) }
+  }
+  init { context.addLifecycleEventListener(this) }
+  override fun getName() = "SuperfastWalletSpeech"
+  @ReactMethod fun available(promise: Promise) { main.post {
+    try { promise.resolve(!closed && SpeechRecognizer.isRecognitionAvailable(context)) }
+    catch (_: Exception) { promise.resolve(false) }
+  } }
+  @ReactMethod fun start(id: Double, promise: Promise) { main.post {
+    if (closed || context.lifecycleState != LifecycleState.RESUMED || !id.isFinite() || id < 1 || id > Int.MAX_VALUE || id % 1.0 != 0.0) { promise.reject("UNAVAILABLE", "UNAVAILABLE"); return@post }
+    if (current != null) { promise.reject("BUSY", "BUSY"); return@post }
+    try {
+      if (!SpeechRecognizer.isRecognitionAvailable(context)) { promise.reject("NO_SERVICE", "NO_SERVICE"); return@post }
+      if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { promise.reject("PERMISSION", "PERMISSION"); return@post }
+    } catch (_: Exception) { promise.reject("UNAVAILABLE", "UNAVAILABLE"); return@post }
+    val session = Session(id.toInt(), promise)
+    current = session
+    try {
+      val recognizer = SpeechRecognizer.createSpeechRecognizer(context)
+      session.recognizer = recognizer
+      recognizer.setRecognitionListener(object : RecognitionListener {
+        override fun onReadyForSpeech(params: Bundle?) {
+          if (current !== session) return
+          session.ready = true
+          if (session.stopRequested) stopSession(session)
+        }
+        override fun onBeginningOfSpeech() { }
+        override fun onRmsChanged(value: Float) { }
+        override fun onBufferReceived(buffer: ByteArray?) { }
+        override fun onEndOfSpeech() { if (current === session) { main.removeCallbacks(session.timeout); main.postDelayed(session.timeout, 10000) } }
+        override fun onPartialResults(results: Bundle?) { }
+        override fun onEvent(type: Int, params: Bundle?) { }
+        override fun onError(error: Int) {
+          val code = when (error) {
+            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "PERMISSION"
+            SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "NO_SPEECH"
+            SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "NETWORK"
+            else -> "UNAVAILABLE"
+          }
+          finish(session, code, null)
+        }
+        override fun onResults(results: Bundle?) {
+          val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+          if (text.isNullOrBlank()) finish(session, "NO_SPEECH", null)
+          else finish(session, null, text)
+        }
+      })
+      val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
+        .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+      main.postDelayed(session.timeout, 30000)
+      recognizer.startListening(intent)
+    } catch (_: Exception) { finish(session, "UNAVAILABLE", null) }
+  } }
+  @ReactMethod fun stop(id: Double) { main.post {
+    current?.takeIf { it.id.toDouble() == id }?.let { session ->
+      session.stopRequested = true
+      if (session.ready) stopSession(session)
+    }
+  } }
+  private fun stopSession(session: Session) {
+    try {
+      session.recognizer?.stopListening()
+      main.removeCallbacks(session.timeout)
+      main.postDelayed(session.timeout, 10000)
+    } catch (_: Exception) { finish(session, "UNAVAILABLE", null) }
+  }
+  @ReactMethod fun cancel(id: Double) { main.post { current?.takeIf { it.id.toDouble() == id }?.let { finish(it, "CANCELLED", null) } } }
+  private fun finish(session: Session, requestedCode: String?, text: String?) {
+    if (current !== session) return
+    val code = if (requestedCode == null && (closed || context.lifecycleState != LifecycleState.RESUMED)) "CANCELLED" else requestedCode
+    current = null
+    main.removeCallbacks(session.timeout)
+    try { session.recognizer?.cancel() } catch (_: Exception) { }
+    try { session.recognizer?.destroy() } catch (_: Exception) { }
+    session.recognizer = null
+    if (code == null && text != null) session.promise.resolve(text) else session.promise.reject(code ?: "UNAVAILABLE", code ?: "UNAVAILABLE")
+  }
+  override fun onHostResume() { }
+  override fun onHostPause() { main.post { current?.let { finish(it, "CANCELLED", null) } } }
+  override fun onHostDestroy() = onHostPause()
+  override fun invalidate() { closed = true; main.post { current?.let { finish(it, "CANCELLED", null) } }; context.removeLifecycleEventListener(this); super.invalidate() }
+}

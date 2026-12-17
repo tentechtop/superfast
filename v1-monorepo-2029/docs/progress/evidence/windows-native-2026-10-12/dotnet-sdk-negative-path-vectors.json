@@ -1,0 +1,40 @@
+{
+  "scope": "Pure ZIP path validator negative vectors; fixtures are not official SDKs and were not extracted/executed",
+  "cases": [
+    {
+      "vector": "../outside.exe",
+      "rejected": true,
+      "error": "Unsafe ZIP path segment: ../outside.exe"
+    },
+    {
+      "vector": "/absolute.exe",
+      "rejected": true,
+      "error": "Invalid ZIP entry path: /absolute.exe"
+    },
+    {
+      "vector": "C:/outside.exe",
+      "rejected": true,
+      "error": "Invalid ZIP entry path: C:/outside.exe"
+    },
+    {
+      "vector": "sdk/stream:payload",
+      "rejected": true,
+      "error": "Invalid ZIP entry path: sdk/stream:payload"
+    },
+    {
+      "vector": "sdk/ending.",
+      "rejected": true,
+      "error": "Unsafe ZIP path segment: sdk/ending."
+    },
+    {
+      "vector": "sdk/CON",
+      "rejected": true,
+      "error": "Unsafe ZIP path segment: sdk/CON"
+    },
+    {
+      "vector": "SDK/10.0.401/dotnet.dll",
+      "rejected": true,
+      "error": "Duplicate or case-alias ZIP entry: SDK/10.0.401/dotnet.dll"
+    }
+  ]
+}

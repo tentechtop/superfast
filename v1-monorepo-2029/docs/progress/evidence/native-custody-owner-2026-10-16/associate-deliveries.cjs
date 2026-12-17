@@ -1,0 +1,20 @@
+const fs=require('node:fs'),crypto=require('node:crypto');
+const folder='docs/progress/evidence/native-custody-owner-2026-10-16',read=p=>JSON.parse(fs.readFileSync(p)),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+function verify(entries,select=x=>x.path){return entries.map(x=>{const path=select(x),expected=x.rawSha256??x.sha256,actual=sha(path);if(actual!==expected)throw Error('drift '+path);return{path,sha256:actual};});}
+const review='docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016';
+const rm=read(review+'/source-manifest.json');
+if(sha(review+'/source-manifest.json')!=='530d1378c9f69d7478c9571c8819d84fdccb7b3fb5bac2a753aec97068a9b1b8')throw Error('review manifest');
+const rv=read(review+'/review-result.json');if(rv.candidateDisposition!=='needs_changes')throw Error('old disposition changed');
+const race='docs/progress/collaboration/node-infra/batches/linux-race-20261016',m=read(race+'/source-manifest.json');
+if(sha(race+'/source-manifest.json')!=='8a112450f64f362de6eb2e97fe5c14e102dd109d827ac562f02d46744384a028')throw Error('race manifest');
+const raw=m.binaries.flatMap(b=>[{path:b.execution.stdout,sha256:b.execution.stdoutRawSha256},{path:b.execution.stderr,sha256:b.execution.stderrRawSha256}]);
+let tests=0;for(const b of m.binaries){if(b.execution.exitCode!==0)throw Error('race status');const text=fs.readFileSync(b.execution.stdout,'utf8');tests+=(text.match(/^--- PASS:/gm)||[]).length;if(/WARNING: DATA RACE|FAIL/.test(text))throw Error('race raw failure');}
+if(tests!==6)throw Error('race coverage');
+const ci=fs.readFileSync('.github/workflows/foundation.yml','utf8');
+if((ci.match(/name: Race-check selected signed journal consumers/g)||[]).length!==1||!ci.includes('^Test(SignedSameNonceCompetitionAndSharedClose|SignedGuardFailurePoisonsCopiesWithoutASecondWrite)$'))throw Error('CI selector');
+const result={at:new Date().toISOString(),scope:'Exact read-only association and finite source/evidence review; no producer tests rerun',
+ previous005:{manifest:{path:review+'/source-manifest.json',sha256:sha(review+'/source-manifest.json')},lockedSource:verify(rm.reviewedSource,x=>x.lockedPath),oldArtifacts:verify(rm.associatedOriginalArtifacts),probeSource:verify(rm.probeSources),delivery:verify(rm.delivery),result:rv,originalProbeStdout:{path:review+'/probe-execute.stdout.raw.txt',sha256:sha(review+'/probe-execute.stdout.raw.txt')},disposition:'needs_changes F001 retained for exact0.63.0',currentFix:'0.64.0 self-tested4 groups18checks, current controller five-JNI fixture only; independent re-review pending; old probe/evidence not edited'},
+ linuxRace:{manifest:{path:race+'/source-manifest.json',sha256:sha(race+'/source-manifest.json')},local:verify(m.localSource),staged:verify(m.localSource,x=>x.staged),binaries:verify(m.binaries),raw:verify(raw),delivery:verify(m.delivery),validation:read(race+'/validation.json'),actualTopLevelTests:tests,sourceReview:'Read six named consumers/selection: storage/boot concurrent closes, terminal fault shared copies, enrollment Begin exclusion, signed nonce competition; signed guard poison is serial instrumented control. No C/whole-chain/all-schedule absence claim.',ci:'Only requested two signed-journal race consumers added to foundation. Existing storage/runtime race steps unchanged; format/selector checked, remote CI not_run.'},
+ oldProtectedManifestRefreshed:false,professional:'not_run',currentOwnerAndroidRuntime:'not_run',productionFundingEnabled:false,milestoneCompleted:false};
+fs.writeFileSync(folder+'/external-association.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({oldReview:{source:result.previous005.lockedSource.length,artifacts:result.previous005.oldArtifacts.length,probeSources:result.previous005.probeSource.length,delivery:result.previous005.delivery.length,disposition:'needs_changes'},race:{local:result.linuxRace.local.length,staged:result.linuxRace.staged.length,binaries:result.linuxRace.binaries.length,raw:result.linuxRace.raw.length,delivery:result.linuxRace.delivery.length,tests}}));

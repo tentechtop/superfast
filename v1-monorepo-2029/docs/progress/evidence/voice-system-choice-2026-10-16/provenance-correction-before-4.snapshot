@@ -1,0 +1,135 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  AppState,
+  BackHandler,
+  NativeModules,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { agentColors as c } from './agentTheme';
+import { WalletIcon } from './WalletIcon';
+import { Button } from './Button';
+
+type Status = 'checking' | 'available' | 'missing' | 'error';
+
+/** Only observes the current system service; never reads or changes API credentials. */
+export function VoiceSettings({ onClose }: { onClose(): void }) {
+  const [status, setStatus] = useState<Status>('checking');
+  const [help, setHelp] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => setRevision((value) => value + 1), []);
+  useEffect(() => {
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    const state = AppState.addEventListener('change', (next) => {
+      if (next === 'active') refresh();
+    });
+    return () => {
+      back.remove();
+      state.remove();
+    };
+  }, [onClose, refresh]);
+  useEffect(() => {
+    let live = true;
+    setStatus('checking');
+    void Promise.resolve()
+      .then(() => {
+        const port = NativeModules.SuperfastWalletSpeech as
+          { available(): Promise<boolean> } | undefined;
+        if (Platform.OS !== 'android' || typeof port?.available !== 'function') throw Error();
+        return port.available();
+      })
+      .then((available) => {
+        if (live) setStatus(available ? 'available' : 'missing');
+      })
+      .catch(() => {
+        if (live) setStatus('error');
+      });
+    return () => {
+      live = false;
+    };
+  }, [revision]);
+  const message = {
+    checking: '正在检查…',
+    available: '系统识别服务可用',
+    missing: '手机未安装可用的系统语音识别服务',
+    error: '暂时无法检查系统识别服务',
+  }[status];
+  return (
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.header}>
+        <Pressable
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="返回"
+          style={styles.back}
+        >
+          <WalletIcon name="back" />
+        </Pressable>
+        <Text style={styles.title}>语音服务</Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.body}>
+        <View style={styles.card}>
+          <WalletIcon name="microphone" color={c.accent} />
+          <Text style={styles.label}>系统语音识别</Text>
+        </View>
+        <Text accessibilityLiveRegion="polite" style={styles.note}>
+          {message}
+        </Text>
+        <Button
+          appearance="agent"
+          label="重新检查"
+          disabled={status === 'checking'}
+          onPress={refresh}
+        />
+        <Pressable
+          onPress={() => setHelp(!help)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: help }}
+          style={styles.help}
+        >
+          <Text style={styles.note}>{help ? '收起帮助' : '使用帮助'}</Text>
+          <WalletIcon name="right" color={c.secondaryText} size={18} />
+        </Pressable>
+        {help && (
+          <Text style={styles.note}>
+            安装并启用支持中文的系统语音识别服务后重新检查。键盘上的语音按钮不代表 App
+            能调用该服务。按住说话，松开转成可编辑草稿，上滑取消。联网与离线能力由系统服务决定。
+          </Text>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: c.background },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 },
+  back: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  title: { color: c.text, fontSize: 22, fontWeight: '700' },
+  body: { gap: 14, padding: 20, paddingBottom: 40 },
+  card: {
+    flexDirection: 'row',
+    gap: 12,
+    alignItems: 'center',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: c.accent,
+    backgroundColor: c.surface,
+  },
+  label: { color: c.text, fontSize: 16 },
+  note: { color: c.secondaryText, fontSize: 13, lineHeight: 20 },
+  help: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+});

@@ -1,0 +1,213 @@
+=== RUN   TestFixedIndependentReportFacts
+=== RUN   TestFixedIndependentReportFacts/all-zero-none
+=== RUN   TestFixedIndependentReportFacts/all-zero-some-zero
+=== RUN   TestFixedIndependentReportFacts/distinct-none
+=== RUN   TestFixedIndependentReportFacts/distinct-some
+=== RUN   TestFixedIndependentReportFacts/all-fields-maximum-some
+=== RUN   TestFixedIndependentReportFacts/chainID-highest-bit
+=== RUN   TestFixedIndependentReportFacts/price-highest-bit
+=== RUN   TestFixedIndependentReportFacts/syntactic-zero-price-255-decimals-reversed-validity
+--- PASS: TestFixedIndependentReportFacts (0.01s)
+    --- PASS: TestFixedIndependentReportFacts/all-zero-none (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/all-zero-some-zero (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/distinct-none (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/distinct-some (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/all-fields-maximum-some (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/chainID-highest-bit (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/price-highest-bit (0.00s)
+    --- PASS: TestFixedIndependentReportFacts/syntactic-zero-price-255-decimals-reversed-validity (0.00s)
+=== RUN   TestFixedIndependentRejectFacts
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-0
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-1
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-7
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-8
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-9
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-10
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-11
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-106
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-170
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-202
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-410
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-411
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-443
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-475
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-507
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-508
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-509
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-516
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-524
+=== RUN   TestFixedIndependentRejectFacts/decode/none-truncated-532
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-534
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-535
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-536
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-537
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-538
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-539
+=== RUN   TestFixedIndependentRejectFacts/decode/noncandidate-length-540
+=== RUN   TestFixedIndependentRejectFacts/decode/domain-byte
+=== RUN   TestFixedIndependentRejectFacts/decode/keyidentity-domain
+=== RUN   TestFixedIndependentRejectFacts/decode/consensus-domain
+=== RUN   TestFixedIndependentRejectFacts/decode/format-zero
+=== RUN   TestFixedIndependentRejectFacts/decode/format-high-byte
+=== RUN   TestFixedIndependentRejectFacts/decode/purpose-zero
+=== RUN   TestFixedIndependentRejectFacts/decode/purpose-unknown
+=== RUN   TestFixedIndependentRejectFacts/decode/none-unknown-option
+=== RUN   TestFixedIndependentRejectFacts/decode/some-unknown-option
+=== RUN   TestFixedIndependentRejectFacts/decode/none-length-with-some-tag
+=== RUN   TestFixedIndependentRejectFacts/decode/some-length-with-none-tag
+=== RUN   TestFixedIndependentRejectFacts/decode/some-appended-byte-over-cap
+=== RUN   TestFixedIndependentRejectFacts/decode/none-single-trailing-byte
+=== RUN   TestFixedIndependentRejectFacts/decode/bad-tag-at-invalid-length
+=== RUN   TestFixedIndependentRejectFacts/decode/domain-before-short-payload
+=== RUN   TestFixedIndependentRejectFacts/decode/version-before-purpose
+=== RUN   TestFixedIndependentRejectFacts/decode/purpose-before-short-payload
+=== RUN   TestFixedIndependentRejectFacts/decode/config-zero-input
+=== RUN   TestFixedIndependentRejectFacts/decode/config-zero-output
+=== RUN   TestFixedIndependentRejectFacts/decode/config-input-over-hard-cap
+=== RUN   TestFixedIndependentRejectFacts/decode/config-output-over-hard-cap
+=== RUN   TestFixedIndependentRejectFacts/decode/config-before-input
+=== RUN   TestFixedIndependentRejectFacts/decode/input-before-domain
+=== RUN   TestFixedIndependentRejectFacts/decode/none-input-exact-limit
+=== RUN   TestFixedIndependentRejectFacts/decode/some-input-exact-limit
+=== RUN   TestFixedIndependentRejectFacts/decode/some-one-byte-under-input-limit
+=== RUN   TestFixedIndependentRejectFacts/encode/none-exact-output-budget
+=== RUN   TestFixedIndependentRejectFacts/encode/some-exact-output-budget
+=== RUN   TestFixedIndependentRejectFacts/encode/none-output-one-byte-short
+=== RUN   TestFixedIndependentRejectFacts/encode/some-output-one-byte-short
+=== RUN   TestFixedIndependentRejectFacts/encode/config-zero-input
+=== RUN   TestFixedIndependentRejectFacts/encode/config-zero-output
+=== RUN   TestFixedIndependentRejectFacts/encode/config-input-over-cap
+=== RUN   TestFixedIndependentRejectFacts/encode/config-output-over-cap
+=== RUN   TestFixedIndependentRejectFacts/encode/none-host-nonzero-value
+=== RUN   TestFixedIndependentRejectFacts/encode/unknown-version
+=== RUN   TestFixedIndependentRejectFacts/encode/output-before-version-and-option
+=== RUN   TestFixedIndependentRejectFacts/encode/config-before-output-version-option
+--- PASS: TestFixedIndependentRejectFacts (0.01s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-0 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-1 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-7 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-8 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-9 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-10 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-11 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-106 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-170 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-202 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-410 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-411 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-443 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-475 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-507 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-508 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-509 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-516 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-524 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-truncated-532 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-534 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-535 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-536 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-537 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-538 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-539 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/noncandidate-length-540 (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/domain-byte (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/keyidentity-domain (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/consensus-domain (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/format-zero (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/format-high-byte (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/purpose-zero (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/purpose-unknown (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-unknown-option (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/some-unknown-option (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-length-with-some-tag (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/some-length-with-none-tag (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/some-appended-byte-over-cap (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-single-trailing-byte (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/bad-tag-at-invalid-length (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/domain-before-short-payload (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/version-before-purpose (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/purpose-before-short-payload (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/config-zero-input (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/config-zero-output (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/config-input-over-hard-cap (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/config-output-over-hard-cap (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/config-before-input (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/input-before-domain (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/none-input-exact-limit (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/some-input-exact-limit (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/decode/some-one-byte-under-input-limit (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/none-exact-output-budget (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/some-exact-output-budget (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/none-output-one-byte-short (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/some-output-one-byte-short (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/config-zero-input (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/config-zero-output (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/config-input-over-cap (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/config-output-over-cap (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/none-host-nonzero-value (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/unknown-version (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/output-before-version-and-option (0.00s)
+    --- PASS: TestFixedIndependentRejectFacts/encode/config-before-output-version-option (0.00s)
+=== RUN   TestAllDeclaredFieldsBindReportBytes
+=== RUN   TestAllDeclaredFieldsBindReportBytes/Network.NetworkID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/Network.ChainIDLE
+=== RUN   TestAllDeclaredFieldsBindReportBytes/Network.GenesisHash
+=== RUN   TestAllDeclaredFieldsBindReportBytes/RulesDigest
+=== RUN   TestAllDeclaredFieldsBindReportBytes/MarketID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/MarketEpoch
+=== RUN   TestAllDeclaredFieldsBindReportBytes/Round
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ReportNonce
+=== RUN   TestAllDeclaredFieldsBindReportBytes/StakeSnapshotHeight
+=== RUN   TestAllDeclaredFieldsBindReportBytes/StakeSnapshotDigest
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ValidatorID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ReporterKeyID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ReporterKeyVersion
+=== RUN   TestAllDeclaredFieldsBindReportBytes/SourceID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/SourceEpoch
+=== RUN   TestAllDeclaredFieldsBindReportBytes/SourceInstrumentID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/PriceUnitID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/PriceDecimals
+=== RUN   TestAllDeclaredFieldsBindReportBytes/PriceLE
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ObservationScopeID
+=== RUN   TestAllDeclaredFieldsBindReportBytes/ObservationCommitment
+=== RUN   TestAllDeclaredFieldsBindReportBytes/SourcePublishTime.Present
+=== RUN   TestAllDeclaredFieldsBindReportBytes/SourcePublishTime.Value
+=== RUN   TestAllDeclaredFieldsBindReportBytes/DeclaredCollectedAtUnixMillis
+=== RUN   TestAllDeclaredFieldsBindReportBytes/DeclaredValidFromHeight
+=== RUN   TestAllDeclaredFieldsBindReportBytes/DeclaredValidThroughHeight
+--- PASS: TestAllDeclaredFieldsBindReportBytes (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/Network.NetworkID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/Network.ChainIDLE (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/Network.GenesisHash (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/RulesDigest (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/MarketID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/MarketEpoch (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/Round (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ReportNonce (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/StakeSnapshotHeight (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/StakeSnapshotDigest (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ValidatorID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ReporterKeyID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ReporterKeyVersion (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/SourceID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/SourceEpoch (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/SourceInstrumentID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/PriceUnitID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/PriceDecimals (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/PriceLE (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ObservationScopeID (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/ObservationCommitment (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/SourcePublishTime.Present (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/SourcePublishTime.Value (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/DeclaredCollectedAtUnixMillis (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/DeclaredValidFromHeight (0.00s)
+    --- PASS: TestAllDeclaredFieldsBindReportBytes/DeclaredValidThroughHeight (0.00s)
+=== RUN   TestEveryPrefixAndStrictTrailer
+--- PASS: TestEveryPrefixAndStrictTrailer (0.00s)
+=== RUN   TestSourceTimeAndUnsignedSemanticBoundary
+--- PASS: TestSourceTimeAndUnsignedSemanticBoundary (0.00s)
+=== RUN   TestBudgetAndRejectionOrder
+--- PASS: TestBudgetAndRejectionOrder (0.00s)
+=== RUN   TestInputOutputIsolation
+--- PASS: TestInputOutputIsolation (0.00s)
+PASS

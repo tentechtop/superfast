@@ -1,0 +1,227 @@
+{
+  "reviewedAt": "2026-10-11T16:37:23.3218996Z",
+  "reviewer": "/root/nuget_metadata",
+  "result": "no_must_fix_findings",
+  "scope": "Independent engineering review of current shared bundle input tracking, status bar platform branching and preview source freshness gate; not professional security/platform/release approval",
+  "files": [
+    {
+      "path": "superfast-wallet/android/app/build.gradle",
+      "sha256": "d5e20ff6c859c17e03b611dcc10ffad714c74e1a22c1bed3d2714465f8e875de"
+    },
+    {
+      "path": "superfast-admin/android/app/build.gradle",
+      "sha256": "6de5627d47f934687577f7d23cb82661005fe4960e101f7f138b58465da3cae9"
+    },
+    {
+      "path": "packages/wallet-ui/src/AppFrame.tsx",
+      "sha256": "16c4c7cf87b79a32b2f919af2c059c759c2cda874f173e264482297bee81e00b"
+    },
+    {
+      "path": "scripts/verify-bundle-sources.mjs",
+      "sha256": "d8fa46f1a0ca066f342f0318509b706204069c846d9424602836dd854b145b03"
+    },
+    {
+      "path": "scripts/verify-android-preview.ps1",
+      "sha256": "522041c5cbf87e8da8b7a70a58b9b00d8e27e7cf1e5ea9d25c42ae6bbec6681d"
+    },
+    {
+      "path": "scripts/build-android-preview.ps1",
+      "sha256": "89d373132f5dac2a87a67f1c8645f1d57bf3bb7b87760909d96d87748a6978ab"
+    },
+    {
+      "path": "scripts/prepare-dotnet-sdk.ps1",
+      "sha256": "b74900b6e484038f586e38b3c7ddc9df65d755cfd0b93986a8869e34d0dc695a"
+    }
+  ],
+  "findings": [],
+  "gradle": {
+    "pathResolution": "Both app-relative ../../../ paths resolve to workspace packages/design-system/package.json/package-lock.json",
+    "inputSemantics": "Additional named input collection retains the RN BundleHermesCTask existing sources and output definitions; relative sensitivity avoids machine-path cache invalidation",
+    "coverage": "Shared source/manifest/assets plus root manifest/lock are tracked; current workspace packages point to source entries",
+    "excluded": "node_modules/build/dist/.cxx/.gradle/.cache/coverage",
+    "cacheOrFileOverwrites": "New block declares inputs only and does not modify files or task outputs"
+  },
+  "statusBar": {
+    "windows": "AppFrame returns before mounting StatusBar; locked RNW supplies registered no-op StatusBarManager so imported component is available",
+    "android": "dark-content maps to native light-status-bar appearance flag for dark icons; background color supplied only below API35, safe area retains light background",
+    "ios": "Both project Info.plist set UIViewControllerBasedStatusBarAppearance=false, as required by locked RCTStatusBarManager.setStyle",
+    "runtimeAcceptance": "not_run_by_this_reviewer"
+  },
+  "freshness": {
+    "sourceChecks": "All embedded workspace source text is compared with current normalized LF text; malformed content/path, duplicates, absent required app/AppFrame/theme source are rejected",
+    "apkBinding": "RequireSourceFreshness compares generated bundle SHA256 to the embedded APK Hermes bundle SHA256 after structure/header verification",
+    "mandatoryBuildGate": "build-android-preview invokes verifier with RequireSourceFreshness before release copy/receipt and aborts on verification failure",
+    "sourceMapPairingLimit": "This gate relies on the composed map produced by the trusted local Gradle/Hermes build; it is not independent binary-to-source proof",
+    "assetsAndDependencies": "Separate from text freshness and explicitly scoped as separate checks",
+    "positiveCurrentGeneratedOutputs": [
+      {
+        "result": "passed",
+        "product": "wallet",
+        "sourceMapSha256": "d2da81e73510f04704ed45a7c750d45509a6c533ccbcd34c8dc812821f57fd62",
+        "generatedBundleSha256": "94fc582ea86362f246d0b0ee5e69c0e873cce97fe24a1d7c3dbfa3fa8f75edb4",
+        "workspaceSources": [
+          {
+            "path": "design-system/studio-material.ts",
+            "sha256": "fddf74cc9062babc795199814ea3f51b3932f8a3aed4266640b1be4263851bad"
+          },
+          {
+            "path": "packages/node-client/src/generated/runtime.ts",
+            "sha256": "94fbaa72630c0c642060d392d410f0a167064ff85d373feb9272845ace732d2a"
+          },
+          {
+            "path": "packages/node-client/src/index.ts",
+            "sha256": "a803d46b3db3b0f139589fb2ae7bfcb26307d3d216a56517256e4da7aa2d5032"
+          },
+          {
+            "path": "packages/node-client/src/schema.ts",
+            "sha256": "56f1589408da11d8bfc6d0090cf770d248f5891154b217b562cb5d57552d8425"
+          },
+          {
+            "path": "packages/wallet-ui/src/AppFrame.tsx",
+            "sha256": "16c4c7cf87b79a32b2f919af2c059c759c2cda874f173e264482297bee81e00b"
+          },
+          {
+            "path": "packages/wallet-ui/src/Button.tsx",
+            "sha256": "6d0b08941ae46938787227fe29b87395e4bf353fc7b462628ab2ffc470aa9e90"
+          },
+          {
+            "path": "packages/wallet-ui/src/ConnectionPanel.tsx",
+            "sha256": "0af57b33eb11f9052540b6617b3deb0e8304d376474b271b33e8b96ba8b02a1c"
+          },
+          {
+            "path": "packages/wallet-ui/src/theme.ts",
+            "sha256": "3928081909deb5dec0f82c95f7eb71a20f6ee7213351976e07c6ac8a3fc5fdd8"
+          },
+          {
+            "path": "packages/wallet-ui/src/WalletHome.tsx",
+            "sha256": "45477487c7093797bd8ec2e267f94376ebba50e5d05f99b22967ef3d8a63ae38"
+          },
+          {
+            "path": "superfast-wallet/App.tsx",
+            "sha256": "39c3eba86b2879d345d3a97e343a3f8f343ee50b116d33f77c8f8ee3f26f71d3"
+          },
+          {
+            "path": "superfast-wallet/index.js",
+            "sha256": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd"
+          }
+        ],
+        "scope": "Current bundled workspace source text against composed source map; assets and dependency contents are separate checks"
+      },
+      {
+        "result": "passed",
+        "product": "admin",
+        "sourceMapSha256": "b0320c2b1057294b156478e05a301142c3b84706b5bbb9ea77f5a90b8571d3b7",
+        "generatedBundleSha256": "19f9bc52641c6146a69c6784210b488c5e555c5f8ca53f7653bff277867c57ee",
+        "workspaceSources": [
+          {
+            "path": "design-system/studio-material.ts",
+            "sha256": "fddf74cc9062babc795199814ea3f51b3932f8a3aed4266640b1be4263851bad"
+          },
+          {
+            "path": "packages/node-client/src/generated/runtime.ts",
+            "sha256": "94fbaa72630c0c642060d392d410f0a167064ff85d373feb9272845ace732d2a"
+          },
+          {
+            "path": "packages/node-client/src/index.ts",
+            "sha256": "a803d46b3db3b0f139589fb2ae7bfcb26307d3d216a56517256e4da7aa2d5032"
+          },
+          {
+            "path": "packages/node-client/src/schema.ts",
+            "sha256": "56f1589408da11d8bfc6d0090cf770d248f5891154b217b562cb5d57552d8425"
+          },
+          {
+            "path": "packages/wallet-ui/src/AppFrame.tsx",
+            "sha256": "16c4c7cf87b79a32b2f919af2c059c759c2cda874f173e264482297bee81e00b"
+          },
+          {
+            "path": "packages/wallet-ui/src/Button.tsx",
+            "sha256": "6d0b08941ae46938787227fe29b87395e4bf353fc7b462628ab2ffc470aa9e90"
+          },
+          {
+            "path": "packages/wallet-ui/src/ConnectionPanel.tsx",
+            "sha256": "0af57b33eb11f9052540b6617b3deb0e8304d376474b271b33e8b96ba8b02a1c"
+          },
+          {
+            "path": "packages/wallet-ui/src/theme.ts",
+            "sha256": "3928081909deb5dec0f82c95f7eb71a20f6ee7213351976e07c6ac8a3fc5fdd8"
+          },
+          {
+            "path": "packages/wallet-ui/src/WalletHome.tsx",
+            "sha256": "45477487c7093797bd8ec2e267f94376ebba50e5d05f99b22967ef3d8a63ae38"
+          },
+          {
+            "path": "superfast-admin/App.tsx",
+            "sha256": "2d35e77bba4d3aa4ea6b9089da3fbadc674e960c377d52e1a8a62fceafda5373"
+          },
+          {
+            "path": "superfast-admin/index.js",
+            "sha256": "923f6db3c2996730bcab029422c7b4fe80b3060e5321bba97b7816b783015ddd"
+          }
+        ],
+        "scope": "Current bundled workspace source text against composed source map; assets and dependency contents are separate checks"
+      }
+    ],
+    "negativeCaseEvidence": "bundle-review-negative-cases.json",
+    "negativeCases": [
+      {
+        "scenario": "stale-appframe",
+        "expected": "reject",
+        "exitCode": 1,
+        "rejected": true,
+        "error": "Error: Stale bundled source: packages/wallet-ui/src/AppFrame.tsx\r",
+        "fixture": "bundle-review-fixture-stale-appframe.json"
+      },
+      {
+        "scenario": "missing-required",
+        "expected": "reject",
+        "exitCode": 1,
+        "rejected": true,
+        "error": "Error: Missing required bundled workspace source: packages/wallet-ui/src/AppFrame.tsx\r",
+        "fixture": "bundle-review-fixture-missing-required.json"
+      },
+      {
+        "scenario": "duplicate-appframe",
+        "expected": "reject",
+        "exitCode": 1,
+        "rejected": true,
+        "error": "Error: Duplicate workspace source: packages/wallet-ui/src/AppFrame.tsx\r",
+        "fixture": "bundle-review-fixture-duplicate-appframe.json"
+      },
+      {
+        "scenario": "invalid-source-content",
+        "expected": "reject",
+        "exitCode": 1,
+        "rejected": true,
+        "error": "Error: Missing source content: packages/wallet-ui/src/AppFrame.tsx\r",
+        "fixture": "bundle-review-fixture-invalid-source-content.json"
+      },
+      {
+        "scenario": "invalid-source-root",
+        "expected": "reject",
+        "exitCode": 1,
+        "rejected": true,
+        "error": "Error: Expected composed source map with embedded original sources.\r",
+        "fixture": "bundle-review-fixture-invalid-source-root.json"
+      }
+    ],
+    "syntax": {
+      "nodeCheck": "passed",
+      "verifyAndroidPreviewPowerShellParseErrors": 0,
+      "buildAndroidPreviewPowerShellParseErrors": 0
+    }
+  },
+  "privateSdkFinalSourceReview": {
+    "previousFinding": "Main catch could retain passed report status after receipt write error",
+    "resolution": "Main catch starts by resetting status=failed",
+    "finalOrder": "Whole archive and extracted tree are verified before moving a contained new staging directory to the fixed private SDK target; runtime validation executes after move; existing targets remain preserved",
+    "mustFixFindings": [],
+    "sdkExecutionByReviewer": "not_run",
+    "authorRuntimeEvidence": "Author reported actual private preparation/reuse/verify-only passed after retained initial Windows relocation failure"
+  },
+  "limitations": [
+    "No native Windows compile or installer validation",
+    "No iOS build or device acceptance by this reviewer",
+    "No professional license/security/funds review",
+    "Positive Node helper checks concern current generated outputs; full APK acceptance is independently reported by the build verifier and device evidence"
+  ]
+}

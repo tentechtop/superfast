@@ -1,0 +1,18 @@
+# 第一版钱包地址与恢复方案
+
+2026-10-13，M0.04/F8，版本0.1.0，待用户选择。第一版要把助记词、派生路径、公钥和地址组合固定下来；同一助记词用不同路径会控制不同地址，不能在产品导入时临时决定。根 AGENTS 的主要资金方向确认规则与完整冻结要求适用。此前账户序列方案A已确认，本次不再讨论它。
+
+| 方案      | 地址/恢复行为                                                                                           | 成本与限制                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A（建议） | BIP39英文助记词、BIP32 secp256k1，固定 m/44'/60'/0'/0/index；公开key65byte及legacy Keccak最后20byte地址 | 相同助记词、附加口令与索引可得到常见Ethereum路径的同一地址；不是读取Ethereum余额或执行其交易。已有公开恢复与Android签名资料可复用 |
+| B         | 同样保留secp256k1/EVM地址格式，采用Superfast专用派生路径                                                | 相同助记词将产生独立地址；专用coin type及分配/注册还须明确，不自行编造已注册编号。当前60路径资料不能证明B的地址                   |
+
+推荐A并默认创建全新的随机助记词。兼容恢复不意味着应该复用已有资金助记词；用户自行决定导入哪些控制权。任意附加口令都可能得到合法新地址，无法仅靠checksum判断是否输错。原生确认页显示实际路径、索引和完整地址，不能静默切路径或搜到任意有余额地址便宣称恢复成功。
+
+两方案共同约束：创建使用32byte系统CSPRNG熵/24英文词，导入校验12/15/18/21/24词；纯Unicode15 NFKD/2048次PBKDF2-HMAC-SHA512/64byte seed、精确BIP32路径及无效子key固定拒绝。index<2^31、account=0/change=0；附加口令与APP/设备解锁凭据分开。网络/创世/规则、共同nonce/代际和逐笔签入依既有A方案绑定，不从地址兼容推定裸Ethereum raw扣款权限。
+
+生产签名拟复用已验证的recoverable low-s/RFC6979候选及原生libsecp provider；套件编号、全操作wire、native恢复/保护、原生确认与专业批准仍须完整冻结。用户选择这里只确定恢复与控制地址的大方向，不表示这些项通过。
+
+依据：[BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki)、[BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki)、[BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki)、[SLIP44](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)。60为Ethereum用途；选择A不表示Superfast注册了独立coin type。
+
+完整设备保管与未完成原生入口见 [custody候选](wallet-native-custody-candidate.md)，决策记录见 [ADR0006](../architecture-decisions/0006-wallet-key-profile-and-native-custody.md)。本文件不能发放资金签名权限。

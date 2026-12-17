@@ -1,0 +1,53 @@
+{
+  "format": "superfast.f8.native-signature-provider-cmake-revision-observations.v1",
+  "batch": "F8-NATIVE-SIGNATURE-PROVIDER-20261013",
+  "source": "tests/native/secp256k1-provider/CMakeLists.txt",
+  "previousSha256": "ae7d6abcba7b1bd2eb61040635a569efa59ed58417dcbf1c44724700dddb026b",
+  "rootReportedFailure": {
+    "stage": "actual first x86_64 configure",
+    "exitCode": 1,
+    "buildRun": false,
+    "ADBRun": false,
+    "note": "Root preserves original configure streams and native-validation.json. Author did not execute configure."
+  },
+  "primarySource": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake",
+  "observedPrimarySource": {
+    "line38": "set(CMAKE_SYSTEM_VERSION 1)",
+    "line198": "ANDROID_PLATFORM_LEVEL from ANDROID_PLATFORM",
+    "line669": "set(ANDROID_NATIVE_API_LEVEL ${ANDROID_PLATFORM_LEVEL})"
+  },
+  "change": "Use exact ANDROID_NATIVE_API_LEVEL=24 and ANDROID_ABI=x86_64 or arm64-v8a emitted by the selected official NDK legacy toolchain. Keep Android-system requirement and all fixed API/ABI budgets; no other-toolchain fallback.",
+  "unchangedFiles": [
+    {
+      "path": "tests/native/secp256k1-provider/provider.h",
+      "sha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.c",
+      "sha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider_test.c",
+      "sha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/README.md",
+      "sha256": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5"
+    }
+  ],
+  "originalAuthorObservation": {
+    "path": "docs/progress/evidence/native-signature-provider-2026-10-13/code-author-observations.json",
+    "sha256": "1fc4d8a97d1ff61511958c86558fafe8d4b4e2ae3a15b476cc2d61f51c303a82"
+  },
+  "authorNotRun": [
+    "format",
+    "CMake configure",
+    "compilation/link",
+    "C functions/tests",
+    "ADB",
+    "old suites"
+  ],
+  "authorObservationRawStreamsSaved": false,
+  "formalAffectedConfigureBuildOwner": "root",
+  "sha256": "09aea1bb61fc9663333aef89b9ec72a95eacfd891701501d51bf0929aa4d3d75"
+}

@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const root = 'F:/workSpace2029/superfast';
+const evidence = path.join(root, 'docs/progress/evidence/pacemaker-window-2026-10-14');
+const original = path.join(evidence, 'reference-corpus.json.snapshot');
+const current = path.join(root, 'tests/vectors/consensus/pacemaker-window-v0.1.json');
+const bind = file => { const raw = fs.readFileSync(file); return {path:file,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex')}; };
+assert.deepStrictEqual(JSON.parse(fs.readFileSync(original,'utf8')),JSON.parse(fs.readFileSync(current,'utf8')));
+fs.copyFileSync(current,path.join(evidence,'reference-formatted-corpus.json.snapshot'),fs.constants.COPYFILE_EXCL);
+const result = {format:'superfast.f1.pacemaker-window-format-bridge.v1',atUtc:new Date().toISOString(),original:bind(original),current:bind(current),parsedJSONDeepEqual:true,mathOrExpectedFactsChanged:false,pythonOrWindowOrOldModelsExecutedAgain:false};
+fs.writeFileSync(path.join(evidence,'reference-format-bridge.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+process.stdout.write(JSON.stringify({status:'format-only-equivalence-verified',currentSha256:result.current.sha256})+'\n');

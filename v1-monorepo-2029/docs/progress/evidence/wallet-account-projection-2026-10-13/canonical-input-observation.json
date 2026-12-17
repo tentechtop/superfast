@@ -1,0 +1,58 @@
+{
+  "atUtc": "2026-10-13T04:51:32.215Z",
+  "format": "superfast.wallet-account-projection.canonical-input-correction.v1",
+  "result": "review_false_positive_disproved",
+  "originalCompiledModule": {
+    "source": "packages/wallet-ui/src/accountProjection.ts",
+    "path": "F:\\workSpace2029\\superfast\\.build\\wap-runtime-1791866403049\\accountProjection.js",
+    "bytes": 11872,
+    "rawSha256": "827bde8b8b63a0d636de780926ff6a0d4a2a7608b0d9202b9958b71075aae63d"
+  },
+  "originalArtifactHashMatched": true,
+  "rawStreams": {
+    "stdout": {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "bytes": 3723,
+      "rawSha256": "dda3ce9cd50bca683a4189a17d3fcf0b2067860c3334c52d89476fca830e9847"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "originalModuleNewBoundaryCases": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "originalTestProcessActualExitCode": 0,
+  "helperExpectedTestExitCode": 1,
+  "helperActualExitCode": 1,
+  "helperFailure": "Assertion 0 !== 1 after preserving original subprocess raw streams; no regression-first.json produced. Earlier helper expected a defect which actual execution disproved.",
+  "processExitEvidence": "Observed subprocess status reported in helper assertion; raw TAP confirms 29 pass and zero failures.",
+  "helper": {
+    "path": ".build/wap-regression-probe.cjs",
+    "rawSha256": "3f0a922c00e0fb63b02cf24ee318db522049d42877d5236c60befa9939e20b07"
+  },
+  "primitiveProbe": {
+    "runtime": "v24.16.0",
+    "observations": {
+      "hexNonMultiline": false,
+      "u64NonMultiline": false,
+      "hexMultilineControl": true
+    }
+  },
+  "specification": {
+    "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-compileassertion",
+    "section": "22.2.2.4 Assertion :: $",
+    "observation": "EndIndex must equal full input length unless Multiline is true and the following input character is a line terminator.",
+    "verifiedAtUtc": "2026-10-13T04:51:32.216Z"
+  },
+  "conclusion": "Withdraw initial reviewer/root vulnerability claim. Explicit character checks are a refactor plus added boundary coverage; no preexisting acceptance of terminal line terminators was observed.",
+  "functionalRerun": false,
+  "professionalApproval": false
+}

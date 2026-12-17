@@ -1,0 +1,6076 @@
+{
+  "format": "superfast.f1.pacemaker-window-vectors.v1",
+  "version": "0.1.0",
+  "generatedAtUtc": "2026-10-14T03:09:36.477Z",
+  "sourceInputs": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\pacemaker-window-analysis.md",
+      "bytes": 11489,
+      "sha256": "7887243528a857929a0240f85615c5e4d30b636bd3100da6acacd93102b7f154"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\configs.json",
+      "bytes": 349,
+      "sha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\consensus-state-machine.md",
+      "bytes": 20552,
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\consensus-source-map.md",
+      "bytes": 11851,
+      "sha256": "a7aa975fa8ea96b409961d8b958702acd0a778c3ae21a359690638cf1812da7f"
+    }
+  ],
+  "cases": [
+    {
+      "id": "common-b-equals-delta-late-decide",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "responsive-quorum-with-offline-honest-denominator",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "7",
+            "offlineHonest": "2",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": false
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote1Weight": "7",
+            "vote2Weight": "7",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-two-thirds-responsive-not-strict",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "2"
+          },
+          {
+            "id": "n2",
+            "weight": "2"
+          },
+          {
+            "id": "n3",
+            "weight": "1"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "6",
+            "byzantine": "1",
+            "responsiveHonest": "4",
+            "offlineHonest": "1",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": false,
+            "allHonestResponsive": false
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote1Weight": "4",
+            "vote2Weight": "4",
+            "vote1StrictQuorum": false,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": false,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fault-weight-exact-one-third-outside-premise",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "2"
+          },
+          {
+            "id": "n2",
+            "weight": "2"
+          },
+          {
+            "id": "n3",
+            "weight": "1"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n3",
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": false,
+        "errorCode": "FAULT_BOUND",
+        "report": null
+      }
+    },
+    {
+      "id": "leader-qc2-exact-deadline-no-friendly-tie",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "2"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "2",
+            "entryOffset": "-2",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "601",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": false
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "-2",
+              "timeoutDuration": "603",
+              "deadline": "601",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": false,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "leader-entry-age-one-unit-still-strict",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "1"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "1",
+            "entryOffset": "-1",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "602",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "-1",
+              "timeoutDuration": "603",
+              "deadline": "602",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "leader-already-expired-no-timer-reset",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "604"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "604",
+            "entryOffset": "-604",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "-1",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": false
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "-604",
+              "timeoutDuration": "603",
+              "deadline": "-1",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": false,
+              "vote1BeforeDeadline": false,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "5",
+            "vote2Weight": "5",
+            "vote1StrictQuorum": false,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": false,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": false,
+            "allResponsiveVote2Timely": false,
+            "leaderQC2BeforeDeadline": false,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "common-budget-below-effective-delay",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "50",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "50",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "50",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "50",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "101",
+            "timeoutDuration": "303",
+            "deadline": "303",
+            "qc2UpperBound": "501",
+            "qc2BeforeDeadline": false
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "101",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "101",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "201",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "50",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "303",
+              "deadline": "303",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "201",
+              "vote2SignUpperBound": "401",
+              "decideUpperBound": "601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "50",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "303",
+              "deadline": "403",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "201",
+              "vote2SignUpperBound": "401",
+              "decideUpperBound": "601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": false,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "50",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "303",
+              "deadline": "303",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "201",
+              "vote2SignUpperBound": "401",
+              "decideUpperBound": "601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n2"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "3",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": false,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": false,
+            "leaderQC2BeforeDeadline": false,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": false,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "high-weight-local-expiry-loses-timely-quorum",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "50",
+            "epsilon": "1",
+            "entryOffset": "0"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "50",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "303",
+              "deadline": "303",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "6",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": false,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": false,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "low-weight-local-expiry-quorum-remains-strong-window-insufficient",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "50",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "50",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "303",
+              "deadline": "303",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "7",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": false,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": false,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "status-at-exact-slow-gate-insufficient-ordering",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "98",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "98",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "101"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "201",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "201",
+              "statusEmissionConservativeUpper": "201",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": false,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "101",
+              "statusEmissionConservativeUpper": "101",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": false,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": false,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "vote2-at-exact-local-deadline-insufficient-ordering",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "83",
+            "epsilon": "1",
+            "entryOffset": "0"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "83",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "501",
+              "deadline": "501",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": false,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "6",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": false,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": false,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "early-local-entry-budget-not-reset-by-broadcast",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "-100"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "-100",
+              "timeoutDuration": "603",
+              "deadline": "503",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "long-decide-leg-does-not-prevent-qc2-window",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          },
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "997",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "997",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "1000"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "1601",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "1601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "1601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "1601",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "late-hidden-qc-and-recovery-not-certified-or-credited",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "100"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": [
+          {
+            "kind": "qc1_disclosure",
+            "memberID": "n4",
+            "atOffset": "202"
+          },
+          {
+            "kind": "honest_recovery",
+            "memberID": "n3",
+            "atOffset": "1000"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "7",
+            "offlineHonest": "2",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": false
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "200",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "100",
+              "timeoutDuration": "603",
+              "deadline": "703",
+              "statusUpperBound": "200",
+              "statusEmissionConservativeUpper": "200",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2"
+            ],
+            "vote1Weight": "7",
+            "vote2Weight": "7",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [
+            {
+              "kind": "qc1_disclosure",
+              "memberID": "n4",
+              "atOffset": "202",
+              "source": "byzantine",
+              "notBeforeSlowGate": true,
+              "notBeforeQC2Bound": false,
+              "creditedToResponsiveWeight": false,
+              "certificateVerified": false,
+              "effectOnSafe1Analysed": false
+            },
+            {
+              "kind": "honest_recovery",
+              "memberID": "n3",
+              "atOffset": "1000",
+              "source": "offline_honest",
+              "notBeforeSlowGate": true,
+              "notBeforeQC2Bound": true,
+              "creditedToResponsiveWeight": false,
+              "certificateVerified": false,
+              "effectOnSafe1Analysed": false
+            }
+          ],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "weights-and-time-beyond-u64-exact",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "73786976294838206464"
+          },
+          {
+            "id": "n2",
+            "weight": "55340232221128654848"
+          },
+          {
+            "id": "n3",
+            "weight": "36893488147419103232"
+          },
+          {
+            "id": "n4",
+            "weight": "18446744073709551616"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "18446744073709551616",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "18446744073709551616",
+            "epsilon": "1",
+            "entryOffset": "18446744073709551616"
+          },
+          {
+            "id": "n3",
+            "budget": "18446744073709551616",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "18446744073709551613",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "184467440737095516160",
+            "byzantine": "18446744073709551616",
+            "responsiveHonest": "166020696663385964544",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "18446744073709551616",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "36893488147419103233",
+            "timeoutDuration": "110680464442257309699",
+            "deadline": "110680464442257309699",
+            "qc2UpperBound": "110680464442257309697",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "statusReturn": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "proposeToVoter": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "vote1Return": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "qc1ToVoter": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "vote2Return": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            },
+            "decideToVoter": {
+              "transport": "18446744073709551613",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "18446744073709551616"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "18446744073709551616",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "36893488147419103232",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "36893488147419103233",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "36893488147419103233",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "55340232221128654849",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "73786976294838206465",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "73786976294838206465",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "92233720368547758081",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "110680464442257309697",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "110680464442257309697",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "129127208515966861313",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "73786976294838206464",
+              "budget": "18446744073709551616",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "110680464442257309699",
+              "deadline": "110680464442257309699",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "55340232221128654849",
+              "vote2SignUpperBound": "92233720368547758081",
+              "decideUpperBound": "129127208515966861313",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n2",
+              "weight": "55340232221128654848",
+              "budget": "18446744073709551616",
+              "epsilon": "1",
+              "entryOffset": "18446744073709551616",
+              "timeoutDuration": "110680464442257309699",
+              "deadline": "129127208515966861315",
+              "statusUpperBound": "36893488147419103232",
+              "statusEmissionConservativeUpper": "36893488147419103232",
+              "vote1SignUpperBound": "55340232221128654849",
+              "vote2SignUpperBound": "92233720368547758081",
+              "decideUpperBound": "129127208515966861313",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "36893488147419103232",
+              "budget": "18446744073709551616",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "110680464442257309699",
+              "deadline": "110680464442257309699",
+              "statusUpperBound": "18446744073709551616",
+              "statusEmissionConservativeUpper": "18446744073709551616",
+              "vote1SignUpperBound": "55340232221128654849",
+              "vote2SignUpperBound": "92233720368547758081",
+              "decideUpperBound": "129127208515966861313",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "166020696663385964544",
+            "vote2Weight": "166020696663385964544",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-leg-mathematical-boundary-not-a-measurement",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n1",
+          "budget": "1",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n2",
+            "budget": "1",
+            "epsilon": "1",
+            "entryOffset": "0"
+          },
+          {
+            "id": "n3",
+            "budget": "1",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "statusReturn": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "proposeToVoter": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "vote1Return": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "qc1ToVoter": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "vote2Return": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          },
+          "decideToVoter": {
+            "transport": "0",
+            "verify": "0",
+            "persist": "0",
+            "process": "0"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "9",
+            "offlineHonest": "0",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": true,
+            "allHonestResponsive": true
+          },
+          "leader": {
+            "id": "n1",
+            "budget": "1",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "3",
+            "timeoutDuration": "9",
+            "deadline": "9",
+            "qc2UpperBound": "3",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "statusReturn": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "proposeToVoter": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "vote1Return": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "qc1ToVoter": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "vote2Return": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            },
+            "decideToVoter": {
+              "transport": "0",
+              "verify": "0",
+              "persist": "0",
+              "process": "0",
+              "effectiveDelta": "0"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "0",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "0",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "3",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "3",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "3",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n1",
+              "weight": "4",
+              "budget": "1",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "9",
+              "deadline": "9",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "3",
+              "vote2SignUpperBound": "3",
+              "decideUpperBound": "3",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "1",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "9",
+              "deadline": "9",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "3",
+              "vote2SignUpperBound": "3",
+              "decideUpperBound": "3",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "1",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "9",
+              "deadline": "9",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "3",
+              "vote2SignUpperBound": "3",
+              "decideUpperBound": "3",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": false
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "9",
+            "vote2Weight": "9",
+            "vote1StrictQuorum": true,
+            "vote2StrictQuorum": true
+          },
+          "window": {
+            "responsiveQuorum": true,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": true,
+            "timingSufficient": true,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "honest-member-majority-with-insufficient-stake",
+      "input": {
+        "members": [
+          {
+            "id": "n1",
+            "weight": "4"
+          },
+          {
+            "id": "n2",
+            "weight": "3"
+          },
+          {
+            "id": "n3",
+            "weight": "2"
+          },
+          {
+            "id": "n4",
+            "weight": "1"
+          }
+        ],
+        "byzantine": [
+          "n4"
+        ],
+        "responsiveHonest": [
+          "n2",
+          "n3"
+        ],
+        "leader": {
+          "id": "n2",
+          "budget": "100",
+          "epsilon": "1",
+          "entryAge": "0"
+        },
+        "responsiveLocals": [
+          {
+            "id": "n3",
+            "budget": "100",
+            "epsilon": "1",
+            "entryOffset": "0"
+          }
+        ],
+        "stages": {
+          "tcEntry": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "statusReturn": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "proposeToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote1Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "qc1ToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "vote2Return": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          },
+          "decideToVoter": {
+            "transport": "97",
+            "verify": "1",
+            "persist": "1",
+            "process": "1"
+          }
+        },
+        "premises": {
+          "tc": "authenticated_tc_assumed",
+          "leader": "honest_stable_window_assumed",
+          "reports": "responsive_status_contents_valid_assumed",
+          "voteSafety": "safe1_admissible_for_responsive_votes_assumed"
+        },
+        "disclosures": []
+      },
+      "expected": {
+        "ok": true,
+        "errorCode": null,
+        "report": {
+          "version": "0.1.0",
+          "meaning": "finite_pacemaker_window_analysis",
+          "authority": "none",
+          "weights": {
+            "total": "10",
+            "byzantine": "1",
+            "responsiveHonest": "5",
+            "offlineHonest": "4",
+            "strictFaultBound": true,
+            "strictResponsiveQuorum": false,
+            "allHonestResponsive": false
+          },
+          "leader": {
+            "id": "n2",
+            "budget": "100",
+            "epsilon": "1",
+            "entryAge": "0",
+            "entryOffset": "0",
+            "slowGate": "201",
+            "timeoutDuration": "603",
+            "deadline": "603",
+            "qc2UpperBound": "601",
+            "qc2BeforeDeadline": true
+          },
+          "stages": {
+            "tcEntry": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "statusReturn": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "proposeToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote1Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "qc1ToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "vote2Return": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            },
+            "decideToVoter": {
+              "transport": "97",
+              "verify": "1",
+              "persist": "1",
+              "process": "1",
+              "effectiveDelta": "100"
+            }
+          },
+          "events": [
+            {
+              "name": "TC_BROADCAST",
+              "atOffset": "0",
+              "nature": "given_origin"
+            },
+            {
+              "name": "RESPONSIVE_ENTRY_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "STATUS_RETURN_BOUND",
+              "atOffset": "100",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "SLOW_GATE",
+              "atOffset": "201",
+              "nature": "timer_bound"
+            },
+            {
+              "name": "PROPOSE_BROADCAST",
+              "atOffset": "201",
+              "nature": "conditional_on_model_premises"
+            },
+            {
+              "name": "VOTE1_SIGN_BOUND",
+              "atOffset": "301",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE1_RETURN_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC1_BROADCAST_BOUND",
+              "atOffset": "401",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_SIGN_BOUND",
+              "atOffset": "501",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "VOTE2_RETURN_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "QC2_FORMATION_BOUND",
+              "atOffset": "601",
+              "nature": "upper_bound"
+            },
+            {
+              "name": "DECIDE_RETURN_BOUND",
+              "atOffset": "701",
+              "nature": "upper_bound"
+            }
+          ],
+          "responsive": [
+            {
+              "id": "n2",
+              "weight": "3",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "0",
+              "statusEmissionConservativeUpper": "0",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            },
+            {
+              "id": "n3",
+              "weight": "2",
+              "budget": "100",
+              "epsilon": "1",
+              "entryOffset": "0",
+              "timeoutDuration": "603",
+              "deadline": "603",
+              "statusUpperBound": "100",
+              "statusEmissionConservativeUpper": "100",
+              "vote1SignUpperBound": "301",
+              "vote2SignUpperBound": "501",
+              "decideUpperBound": "701",
+              "entryBeforeProposal": true,
+              "statusBeforeSlowGate": true,
+              "statusEmissionBeforeDeadline": true,
+              "vote1BeforeDeadline": true,
+              "vote2BeforeDeadline": true,
+              "decideCouldArriveAtOrAfterDeadline": true
+            }
+          ],
+          "timelyWeights": {
+            "vote1IDs": [
+              "n2",
+              "n3"
+            ],
+            "vote2IDs": [
+              "n2",
+              "n3"
+            ],
+            "vote1Weight": "5",
+            "vote2Weight": "5",
+            "vote1StrictQuorum": false,
+            "vote2StrictQuorum": false
+          },
+          "window": {
+            "responsiveQuorum": false,
+            "allResponsiveReportsByGate": true,
+            "allResponsiveStatusEmissionTimely": true,
+            "allResponsiveEnteredBeforeProposal": true,
+            "allResponsiveVote1Timely": true,
+            "allResponsiveVote2Timely": true,
+            "leaderQC2BeforeDeadline": true,
+            "commonBudgets": true,
+            "commonBudgetDominatesEffectiveDelta": true,
+            "commonSufficientPremises": false,
+            "timingSufficient": false,
+            "decideRequiredBeforeTimeout": false,
+            "protocolLivenessProved": false,
+            "authenticationVerified": false,
+            "lateProofsRejectedByAnalysis": false
+          },
+          "disclosures": [],
+          "limits": {
+            "modelOnly": true,
+            "inputsAreMeasured": false,
+            "fullSetAuthenticated": false,
+            "tcStatusSignaturesVerified": false,
+            "safe1Evaluated": false,
+            "allHonestLockReportsGuaranteed": false,
+            "hiddenQCAbsenceProved": false,
+            "lateRecoveryIncludedAutomatically": false,
+            "budgetGrowthAndGSTDetectionModelled": false,
+            "clockSkewModelled": false,
+            "insufficientBoundIsProtocolFailure": false,
+            "validFinalProofMayBeAcceptedAfterExit": true
+          }
+        }
+      }
+    }
+  ]
+}

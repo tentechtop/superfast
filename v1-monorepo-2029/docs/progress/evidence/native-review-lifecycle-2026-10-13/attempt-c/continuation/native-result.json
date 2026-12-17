@@ -1,0 +1,160 @@
+{
+  "format": "superfast.f8.android-review-lifecycle-result.v1",
+  "meaning": "actual native lifecycle review diagnostic; no trusted state, signing or submission",
+  "result": "passed",
+  "engine": {
+    "hermesInternalPresent": true,
+    "nativePerformanceNowPresent": true,
+    "runtimeProperties": {
+      "Bytecode Version": 98,
+      "Static Hermes": true,
+      "Builtins Frozen": false,
+      "VM Experiments": 0,
+      "Build": "Release",
+      "GC": "hades (concurrent)",
+      "OSS Release Version": "250829098.0.9",
+      "Debugger Enabled": false,
+      "CommonJS Modules": "None"
+    }
+  },
+  "clockSamples": [
+    7221501.5724,
+    7221593.5909,
+    7221810.8446,
+    7223241.8813,
+    7223534.4757,
+    7223577.8048,
+    7224012.1493,
+    7224046.8489,
+    7224206.8743,
+    7224344.6863,
+    7225141.3237,
+    7243904.1613,
+    7285303.7302,
+    7285394.0673,
+    7286371.8622
+  ],
+  "counts": {
+    "assertions": 117,
+    "events": 13,
+    "rawFacts": 1
+  },
+  "stages": [
+    {
+      "name": "actual-native-hook-and-controller-installed",
+      "result": "passed"
+    },
+    {
+      "name": "real-startup-event-revokes-probe",
+      "result": "passed"
+    },
+    {
+      "name": "real-startup-event-revokes-probe",
+      "result": "passed"
+    },
+    {
+      "name": "real-native-clock-expiry",
+      "result": "passed"
+    },
+    {
+      "name": "real-background-revokes-live-handle",
+      "result": "passed"
+    },
+    {
+      "name": "real-active-does-not-restore-old-and-permits-new-review",
+      "result": "passed"
+    },
+    {
+      "name": "real-android-blur-revokes-interaction-review",
+      "result": "passed"
+    },
+    {
+      "name": "real-android-focus-permits-new-only",
+      "result": "passed"
+    },
+    {
+      "name": "real-android-blur-revokes-interaction-review",
+      "result": "passed"
+    },
+    {
+      "name": "real-android-focus-permits-new-only",
+      "result": "passed"
+    },
+    {
+      "name": "actual-touch-dispose-all-methods-refused-and-idempotent",
+      "result": "passed"
+    },
+    {
+      "name": "real-post-dispose-background-and-active-no-revival",
+      "result": "passed"
+    }
+  ],
+  "nativeEventObservations": [
+    {
+      "event": "change",
+      "state": "active",
+      "phase": "waiting-real-expiry"
+    },
+    {
+      "event": "focus",
+      "state": null,
+      "phase": "waiting-real-expiry"
+    },
+    {
+      "event": "change",
+      "state": "background",
+      "phase": "ready"
+    },
+    {
+      "event": "blur",
+      "state": null,
+      "phase": "background-observed"
+    },
+    {
+      "event": "change",
+      "state": "active",
+      "phase": "background-observed"
+    },
+    {
+      "event": "focus",
+      "state": null,
+      "phase": "awaiting-resume-focus"
+    },
+    {
+      "event": "blur",
+      "state": null,
+      "phase": "resumed"
+    },
+    {
+      "event": "focus",
+      "state": null,
+      "phase": "interaction-blur-observed"
+    },
+    {
+      "event": "blur",
+      "state": null,
+      "phase": "interaction-focus-observed"
+    },
+    {
+      "event": "focus",
+      "state": null,
+      "phase": "interaction-blur-observed"
+    },
+    {
+      "event": "change",
+      "state": "background",
+      "phase": "disposed"
+    },
+    {
+      "event": "blur",
+      "state": null,
+      "phase": "disposed-background-observed"
+    },
+    {
+      "event": "change",
+      "state": "active",
+      "phase": "disposed-background-observed"
+    }
+  ],
+  "errors": []
+}

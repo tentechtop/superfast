@@ -1,0 +1,24 @@
+# 完整签名账户日志：独立工程证据关联
+
+结论 `passed_scoped_evidence_association`，未发现本范围尚未解决的工程问题；审查者 `/root/freeze_account_decision_scope` 与实现作者不同。professionalApproval=false。
+
+已核对 root 的15条实际0退出命令、对应双流、12项源码前后、ELF及真实 Linux 执行。原流29 PASS／0 FAIL／0 SKIP，7个顶层包含6个行为测试和1个正常空运行的child helper；实际ACK后SIGKILL子进程PID 41。这不是物理断电或全I/O失败验证。
+
+- **FINAL-CONSUMER**：Read the separate external consumer in full: strict JSON EOF/unknown-field rejection, exact required Scope/Parameters keys, explicit nullable booleans/category/presence, canonical hex/u64, complete 19-field receipt/replay and 14-field state equality. No old unsigned RawID or SignatureVerified schema remains.
+- **NEW-ACTUAL-RUN**：All 15 recorded command exits and every stdout/stderr hash were independently associated to actual stored bytes. The actual test stream contains 29 PASS, no FAIL/SKIP, seven top-level names comprising six behavioral tests and one normally empty child helper. These counts are not 29 distinct top-level behaviors.
+- **BINARY-PLATFORM**：Rehashed the 6868996-byte ELF, checked ELF64/little-endian/x86-64 header, matched the actual Linux sha256sum text and Go1.24.6 Linux/amd64/CGO0 metadata. The actual WSL Ubuntu22.04 kernel, UID0 and ef53 rootfs records agree with consumer logs; source/corpus are on the host mount while journal files use private Linux rootfs.
+- **FULL-FACTS**：Actual complete file/state/view comparisons cover two histories/five signed operations plus two valid same-nonce alternatives. Duplicate inputs never debit or append twice; ownership mutation probes, copy-wrapper publication and close/reopen identity are included. Candidate TxID is full-envelope identity, not the unsigned journal hash.
+- **REPLAY-REFUSALS**：Twelve self-consistent real-file refusal cases test signed-domain/version/length/tail/revision/ID mismatch, bad signature, duplicate/stale input, old unsigned journal header and incomplete tail. Actual nil Store/file preservation checks prevent exposing a replay prefix or silently repairing data.
+- **BUDGET-AND-POISON**：Actual payload/record/file budget refusal preserves state/file and usable smaller close where possible. A real permission-guard violation returns no live receipt and latches shared poison despite restoring the mode; old actual ACK views remain historical. This is not a write/sync fault injection.
+- **PROCESS-RECOVERY**：Read the child implementation and actual log: child receipt equality precedes its ACK, parent observes revision/TxID, sends Process.Kill and requires Linux SIGKILL status. Actual child PID 41 is recorded; exact file, full signed identities and permanent sequence state reappear on complete reopen. Physical power loss and all IO cuts remain untested.
+- **NORMALIZATION-BRIDGE**：Independently compared both parsed corpora: only bootstrapCases[same-state-different-order].initialState.accounts order changed; reversed caller input, complete account records, signed inputs, IDs, bootstrap domains, payloads, frames and transitions are identical. Python source changes only state_view deep-copy sorting. Original generation/raw artifacts and old static review stay preserved.
+- **TARGETED-REFERENCE**：Original once-only framing run is actual0 with seven copied signed state facts/five bootstrap/twelve refusal/four literal anchors. Corrected state_view has a separate actual0 one-case full detached-view check; the revised reference main/framing model was not rerun. Old proof/curve/Keccak algorithms were not executed by that reference; new SHA256 framing was executed and separately clarified.
+- **SOURCE-PROTECTION**：All twelve current/new source bindings match both validation boundaries. Rehashed all331 root-start protected artifacts,949 selected provider metadata named files and three observed Go/gofmt/WSL binaries; recorded before/after data agree. Provider metadata is not a compiler-read trace or proof every listed source compiled.
+- **CI-SCOPE**：Only the declared Linux signedjournal step was inserted relative to workflow-before.snapshot. Root actual YAML structure observation passed; remote CI was not run, and existing prior workflow tasks are not claimed as this batch executions.
+- **CLAIM-BOUNDARY**：Obsolete-envelope runtime probe rejects combined stale nonce/generation; a generation-only acceptance counterexample was not run and is not claimed. Public matching and local ACK/replay do not prove trusted initial funds/history, per-user signing authority, complete recovery, finality, production acceptance or mainnet safety.
+
+原source-review的10项绑定中8项保持，2项经书面排序修订桥关联到新版本：Python仅补独立StateView账户排序，语料仅改变该view的账户次序。原一次生成0、原源码/语料/双流保留；新state_view单例实际0单列，未把新reference main说成已执行，也未编造旧suite失败。
+
+本次关联重核331项旧受保护artifact、949项selected metadata文件、3项Go/gofmt/WSL工具原始hash；metadata不是编译读取追踪。原有CI仅新增Linux一步，结构检查0，远程CI未运行。
+
+可信初态、生产入口、共识最终性、用户设备逐笔签名与FundsAuthorized均未建立。详见JSON中的notRun和边界；此审查不完成链或钱包，不替代专业批准。

@@ -1,0 +1,68 @@
+{
+  "commands": [
+    {
+      "name": "lint",
+      "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/eslint/bin/eslint.js",
+        "packages/wallet-ui/src/CustodyObservationScreen.tsx",
+        "packages/wallet-ui/src/AgentWalletApp.tsx",
+        "packages/wallet-ui/src/index.ts"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "exitCode": 0
+    },
+    {
+      "name": "metro",
+      "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "F:\\workSpace2029\\superfast\\node_modules\\react-native\\cli.js",
+        "bundle",
+        "--platform",
+        "android",
+        "--dev",
+        "false",
+        "--entry-file",
+        "index.js",
+        "--bundle-output",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-observation-integration-2026-10-16/index.android.bundle",
+        "--sourcemap-output",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-observation-integration-2026-10-16/index.android.bundle.map",
+        "--assets-dest",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-observation-integration-2026-10-16/assets",
+        "--max-workers",
+        "2"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfast-wallet",
+      "exitCode": 0
+    },
+    {
+      "name": "hermes",
+      "program": "F:\\workSpace2029\\superfast\\node_modules\\hermes-compiler\\hermesc\\win64-bin\\hermesc.exe",
+      "args": [
+        "-O",
+        "-emit-binary",
+        "-out",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-observation-integration-2026-10-16/index.android.hbc",
+        "F:\\workSpace2029\\superfast\\.build\\wallet-observation-integration-2026-10-16/index.android.bundle"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "exitCode": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/wallet-ui/src/CustodyObservationScreen.tsx",
+      "sha256": "011a2d7aaae2426bfcc83e961e2327ec039ee18fc5e0881f3427bb14b23b94ae"
+    },
+    {
+      "path": "packages/wallet-ui/src/AgentWalletApp.tsx",
+      "sha256": "49740c8225fd9097c3bdfe8306575cfd0af5e26c9b14bb79d5749c8db109d643"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256": "ae3d4c012e639aa8a208c84d3c6622ecd5da668511a0f93f1877231ed5143ce2"
+    }
+  ],
+  "scope": "new readonly page/route JS bundle and static Hermes compilation,not Android running/APK;initial tsc --noEmit passed in tool history before these unchanged sources"
+}

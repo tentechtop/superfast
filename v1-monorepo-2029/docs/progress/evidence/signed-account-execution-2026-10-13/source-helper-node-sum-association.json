@@ -1,0 +1,14 @@
+{
+  "scope": "Reviewer file-only helper correction",
+  "actualExitCode": 1,
+  "toolChunk": "71ee0c",
+  "durableRawArchived": false,
+  "error": "ENOENT: superfas-node/go.sum",
+  "reason": "Node module has no go.sum; reviewer incorrectly assumed one. Isolated proof/execution modules own their sums. No product defect or functional execution.",
+  "snapshot": {
+    "path": "docs/progress/evidence/signed-account-execution-2026-10-13/source-helper-before-node-sum-association.cjs",
+    "bytes": 15791,
+    "rawSha256": "206a0360a3a0c2681b1ca8c2e647bdcc05a3bb73e706edcf263ebb3d3d5fba60"
+  },
+  "correction": "Remove nonexistent node sum from reviewed bindings; retain node go.mod and actual isolated module sums"
+}

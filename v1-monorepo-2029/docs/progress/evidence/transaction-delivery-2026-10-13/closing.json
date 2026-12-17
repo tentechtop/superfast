@@ -1,0 +1,115 @@
+{
+  "at": "2026-10-13T13:33:09.285Z",
+  "commands": [
+    {
+      "name": "scoped-metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/progress/evidence/transaction-delivery-2026-10-13.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-0-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-0-stderr.txt"
+    },
+    {
+      "name": "scoped-metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/progress/evidence/transaction-delivery-2026-10-13.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-1-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-1-stderr.txt"
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-2-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-2-stderr.txt"
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "exitCode": 1,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-3-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-3-stderr.txt"
+    },
+    {
+      "name": "scoped-dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const c=require('node:child_process').spawnSync('git',['status','--short'],{encoding:'utf8',windowsHide:true});process.stdout.write(c.stdout);process.stderr.write(c.stderr);process.exit(c.status??1)"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-4-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-4-stderr.txt"
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-5-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-5-stderr.txt"
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "exitCode": 0,
+      "error": null,
+      "stdout": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-6-stdout.txt",
+      "stderr": "docs/progress/evidence/transaction-delivery-2026-10-13/closing-6-stderr.txt"
+    }
+  ],
+  "result": "passed",
+  "sourceSnapshot": {
+    "entries": 503,
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+    "sourceDigest": "a6bb2aad85a8646488a4176b1855b08c8eb0a4b16d96fa15fdb7fc2c42f91a74"
+  },
+  "softwareVersion": "0.0.1",
+  "milestoneCompleted": false,
+  "metadataCorrection": {
+    "at": "2026-10-13T13:34:32.437Z",
+    "detail": "Original closing helper read absent snapshot.digest and omitted the digest field; preserved original report and populated actual sourceDigest, matched against existing handoff-check raw. No behavior or handoff commands replayed."
+  }
+}

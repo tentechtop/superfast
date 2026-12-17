@@ -1,0 +1,41 @@
+{
+  "commands": [
+    {
+      "name": "workspace",
+      "args": [
+        "mktemp",
+        "-d",
+        "/tmp/superfast-custody-owner-XXXXXX"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-owner-2026-10-16/x86_64/custody_owner_test",
+        "/tmp/superfast-custody-owner-IL4MCQ/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-custody-owner-IL4MCQ/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime",
+      "args": [
+        "/tmp/superfast-custody-owner-IL4MCQ/test",
+        "/tmp/superfast-custody-owner-IL4MCQ/data"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-custody-owner-IL4MCQ",
+  "scope": "New protected native owner/format/import/backup-gated publication combinations only; WSL static NDK Bionic, not Android AppUID/real auth or human backup"
+}

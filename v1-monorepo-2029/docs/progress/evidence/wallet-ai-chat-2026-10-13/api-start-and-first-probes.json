@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-10-13T06:25:22.089Z",
+  "scope": "Credential-free outcome metadata from actual local CLIProxyAPI requests; authenticated response bodies and credentials were not recorded.",
+  "hostEndpoint": "http://127.0.0.1:18317",
+  "emulatorEndpoint": "http://127.0.0.1:8317",
+  "emulatorReverse": "tcp:8317 -> tcp:18317",
+  "portFix": {
+    "original": 8317,
+    "reservedRange": [
+      8312,
+      8411
+    ],
+    "alsoExcluded8517": [
+      8496,
+      8595
+    ],
+    "selected": 18317
+  },
+  "server": {
+    "pid": 35300,
+    "unauthenticatedModelsStatus": 401,
+    "authenticatedModelsStatus": 200,
+    "modelIDs": [
+      "gpt-6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.1-sol",
+      "gpt-5.5",
+      "codex-auto-review",
+      "gpt-5.6-sol",
+      "gpt-6-astra",
+      "gpt-5.6-luna",
+      "gpt-6-luna",
+      "gpt-image-2"
+    ]
+  },
+  "requests": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "status": 500,
+      "textReceived": false,
+      "elapsedMs": 21116
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "default",
+      "status": 500,
+      "textReceived": false,
+      "classification": "UPSTREAM_NETWORK"
+    }
+  ],
+  "harness": {
+    "initialTwoChatAttempts": "ReferenceError in in-memory REPL scope; no HTTP request; corrected by top-level credential binding"
+  },
+  "credentialInEvidence": false,
+  "result": "upstream_chat_failed"
+}

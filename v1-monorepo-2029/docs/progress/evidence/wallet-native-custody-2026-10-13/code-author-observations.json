@@ -1,0 +1,116 @@
+{
+  "format": "superfast.f8.vault-envelope.code-author-observations.v1",
+  "batch": "F8-WALLET-NATIVE-CUSTODY-20261013",
+  "date": "2026-10-13",
+  "ownedSourceFiles": [
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "bytes": 2213,
+      "sha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "bytes": 6672,
+      "sha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault_test.c",
+      "bytes": 15682,
+      "sha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+    },
+    {
+      "path": "tests/native/vault-envelope/CMakeLists.txt",
+      "bytes": 1604,
+      "sha256": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998"
+    },
+    {
+      "path": "tests/native/vault-envelope/README.md",
+      "bytes": 2647,
+      "sha256": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800"
+    }
+  ],
+  "readOnlySourceBindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "bytes": 7235,
+      "sha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    },
+    {
+      "path": "tests/vectors/wallet/vault-envelope-v0.1.json",
+      "bytes": 106501,
+      "sha256": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4"
+    }
+  ],
+  "interface": {
+    "defaultLimits": "vault_default_limits",
+    "encode": "vault_encode(const vault_metadata*,const uint8_t*,size_t,vault_limits,vault_blob*)",
+    "decode": "vault_decode(const uint8_t*,size_t,vault_limits,vault_record*)",
+    "fixedCodes": "vault_code_name",
+    "blobBytes": 4277,
+    "aadBytes": 165,
+    "ciphertextBytes": 4112,
+    "successMeaning": "unverified_ciphertext",
+    "formatParsed": "structural success only",
+    "authenticated": false,
+    "secretsAvailable": false,
+    "fundsAuthorized": false,
+    "productionProfileChoice": null
+  },
+  "authorCommandObservations": [
+    {
+      "cmd": "& 'F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-format.exe' --style=LLVM -i vault.h vault.c vault_test.c",
+      "workdir": "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope",
+      "result": {
+        "chunk_id": "3813be",
+        "wall_time_seconds": 0.2669203,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "rawStreamLimitations": {
+    "formatterCombinedToolOutput": "Exact returned tool output retained in authorCommandObservations; empty output and exit 0.",
+    "originalSeparatedStdoutStderrFilesSaved": false,
+    "noRetroactiveRawStreams": "No separate raw stdout/stderr files were captured for the author formatter invocation."
+  },
+  "staticCorrections": [
+    {
+      "finding": "The first C test safe_id accepted lowercase only, while six existing independent fact IDs contain uppercase B/C.",
+      "observedBy": "Independent source reviewer; no C runtime failure occurred or is claimed.",
+      "beforeSnapshot": "docs/progress/evidence/wallet-native-custody-2026-10-13/code-author-test-before-id-case.raw",
+      "beforeBytes": 15028,
+      "beforeSha256": "7705a39329b116d94c9657dca13bc47f601f2a4457a134c3f152cec0e36d70ca",
+      "change": "Allow ASCII A-Z alongside the existing ID characters, preserving all 47 existing facts."
+    },
+    {
+      "finding": "Root checker output schema was finalized after the initial C consumer source.",
+      "change": "Print actualCode; refusal outputs are null; success metadata, ciphertext, AAD, meaning and all flags come from actual owned codec outputs."
+    }
+  ],
+  "sourceConsumer": {
+    "vectors": 47,
+    "encodeFacts": 15,
+    "decodeFacts": 32,
+    "expectedSuccesses": 8,
+    "expectedRefusals": 39,
+    "metadataOnlyCounts": "These are frozen corpus/contract expectations, not an author test result.",
+    "actualRawInputCapacity": 4278,
+    "actualCiphertextInputCapacity": 4113,
+    "unsignedNegativeBudget": "Root header represents negative JSON budget facts as (size_t)-1, which is an oversized unsigned configuration value, not a native negative value.",
+    "tests": "Full value/code comparisons; whole-struct zero on refusal; encode/decode paths; input stability and independent value copies; no authority flags."
+  },
+  "authorDidNotRun": [
+    "C or CMake compilation/configuration",
+    "native codec functions or functional tests",
+    "ADB/device installation/execution",
+    "dependency installation",
+    "old provider, Go, client or native suites"
+  ],
+  "scopeLimitations": [
+    "Pure public ciphertext-container syntax only; no AEAD authentication, encryption, key storage, secrets, network or funds authorization.",
+    "Production recovery profile A/B has not been chosen and is not assumed.",
+    "Actual Android builds and runtime validation are owned by root; arm64 runtime remains unclaimed."
+  ],
+  "frozen": true
+}

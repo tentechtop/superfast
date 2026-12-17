@@ -1,0 +1,48 @@
+diff --git a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java
+index 37d8709..2f78569 100644
+--- a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java
++++ b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java
+@@ -132,6 +132,8 @@ public final class ProtectedCustodyActivity extends Activity implements NativeCu
+       case "SAVING": text = "正在保存"; break;
+       case "BACKUP_MISMATCH": text = "备份不匹配，本次已取消"; break;
+       case "INDEX": text = "请输入 0–2147483647 的索引"; break;
++      case "INPUT_TOO_LONG": text = "输入过长"; break;
++      case "INVALID_CHARACTER": text = "字符无效"; break;
+       case "OUTCOME_REVIEW_REQUIRED": text = "保存结果待核查，请勿重试"; break;
+       case "CANCELLED": case "LOCKED": case "EXPIRED": text = "本次已取消，请重新进入"; break;
+       default: text = "本次未完成 · " + code;
+@@ -198,21 +200,31 @@ public final class ProtectedCustodyActivity extends Activity implements NativeCu
+     for (int i = 0; i < alphabet.length(); ++i) {
+       if (i % 7 == 0) { row = new LinearLayout(this); keys.addView(row); }
+       final char key = alphabet.charAt(i); Button button = button(Character.toString(key));
+-      button.setOnClickListener(v -> { if (active != null && hasWindowFocus()) { active.buffer.append(key); active.refresh(); } });
++      button.setOnClickListener(v -> { if (hasWindowFocus()) appendActive(key); });
+       row.addView(button, new LinearLayout.LayoutParams(0, dp(48), 1));
+     }
+     LinearLayout control = new LinearLayout(this); keys.addView(control);
+-    keyAction(control, "空格", () -> { if (active != null && !active.numeric) active.buffer.append(' '); });
++    keyAction(control, "空格", () -> { if (active != null) { if (active.numeric) status("INVALID_CHARACTER"); else appendActive(' '); } });
+     keyAction(control, "⌫", () -> { if (active != null) active.buffer.backspace(); });
+     if (active == passphrase || unicodeMode) {
+       keyAction(control, "Aa", () -> keyboard("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+[]{}:;,.?/\\'\"`~|<>"));
+       keyAction(control, "U+", () -> {
+         if (unicode == null) { unicode = field(true, false); unicode.readOnly = true; }
+         unicode.buffer.clear(); active = unicode; unicodeMode = true; keyboard("0123456789abcdef");
+-        keyAction(keys, "插入字符", () -> { long code = unicode.buffer.unsignedNumber(16, 0x10ffff); if (code >= 0 && passphrase.buffer.append((int) code)) { unicode.buffer.clear(); active = passphrase; unicodeMode = false; keyboard("abcdefghijklmnopqrstuvwxyz"); } });
++        keyAction(keys, "插入字符", () -> {
++          long code = unicode.buffer.unsignedNumber(16, 0x10ffff);
++          if (code < 0 || code >= 0xd800 && code <= 0xdfff) { status("INVALID_CHARACTER"); return; }
++          if (!passphrase.buffer.append((int) code)) { status("INPUT_TOO_LONG"); return; }
++          unicode.buffer.clear(); active = passphrase; unicodeMode = false; keyboard("abcdefghijklmnopqrstuvwxyz");
++        });
+       });
+     }
+   }
++  private void appendActive(int codePoint) {
++    if (active == null) return;
++    if (!active.buffer.append(codePoint)) { status("INPUT_TOO_LONG"); return; }
++    active.refresh();
++  }
+   private void keyAction(LinearLayout parent, String text, Runnable run) { Button button = button(text); button.setOnClickListener(v -> { if (hasWindowFocus()) { run.run(); if (active != null) active.refresh(); } }); parent.addView(button, parent.getOrientation() == LinearLayout.HORIZONTAL ? new LinearLayout.LayoutParams(0, dp(48), 1) : new LinearLayout.LayoutParams(-1, dp(48))); }
+   private static String hex(byte[] bytes, int start, int count) { char[] chars = new char[count * 2]; final char[] digits = "0123456789abcdef".toCharArray(); for (int i = 0; i < count; ++i) { int b = bytes[start + i] & 255; chars[i * 2] = digits[b >>> 4]; chars[i * 2 + 1] = digits[b & 15]; } return new String(chars); } // public identity only.
+   private static final class SecretField extends View {

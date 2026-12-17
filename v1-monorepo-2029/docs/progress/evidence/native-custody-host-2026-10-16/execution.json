@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {
+      "name": "workspace",
+      "args": [
+        "mktemp",
+        "-d",
+        "/tmp/superfast-custody-host-XXXXXX"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-test",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-host-2026-10-16/x86_64/custody_host_test",
+        "/tmp/superfast-custody-host-L2TSXy/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-fixtures",
+      "args": [
+        "cp",
+        "-r",
+        "/mnt/f/workSpace2029/superfast/.build/native-custody-host-2026-10-16/fixtures",
+        "/tmp/superfast-custody-host-L2TSXy/fixtures"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-custody-host-L2TSXy/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime",
+      "args": [
+        "/tmp/superfast-custody-host-L2TSXy/test",
+        "/tmp/superfast-custody-host-L2TSXy/fixtures",
+        "/tmp/superfast-custody-host-L2TSXy/appdata"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-custody-host-L2TSXy",
+  "scope": "static Android NDK Bionic consumer on WSL Linux kernel, public fixtures/ephemeral test-generated material; not Android runtime, KeyStore/auth or APP UID"
+}

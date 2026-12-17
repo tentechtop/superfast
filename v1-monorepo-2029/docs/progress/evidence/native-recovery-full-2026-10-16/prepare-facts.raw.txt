@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "F:\workSpace2029\superfast\tests\native\recovery-full\prepare.py", line 40, in <module>
+    rows.append("{"+json.dumps(case["id"])+",%d,%d,%d,%d,UINT32_C(%d),%s,%s,NRF_%s,"%(mo,len(mnemonic),po,len(phrase),case["index"],size(case["maxMnemonicBytes"]),size(case["maxPassphraseBytes"]),case["expectedCode"])+cbytes(bytes.fromhex(expected.get("publicKeyHex","00"*65)))+","+cbytes(bytes.fromhex(expected.get("addressHex","00"*20)))+",%s,%d},"%(size(no),len(normalized)))
+AttributeError: 'NoneType' object has no attribute 'get'

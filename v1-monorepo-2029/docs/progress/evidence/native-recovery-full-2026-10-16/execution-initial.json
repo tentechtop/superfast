@@ -1,0 +1,50 @@
+{
+  "commands": [
+    {
+      "name": "workspace",
+      "args": [
+        "mktemp",
+        "-d",
+        "/tmp/superfast-recovery-full-XXXXXX"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-binary",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-recovery-full-2026-10-16/x86-static/recovery_full_test",
+        "/tmp/superfast-recovery-full-hy4er2/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "stage-facts",
+      "args": [
+        "cp",
+        "/mnt/f/workSpace2029/superfast/.build/native-recovery-full-2026-10-16/vectors/normalization.bin",
+        "/tmp/superfast-recovery-full-hy4er2/normalization.bin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "chmod",
+      "args": [
+        "chmod",
+        "700",
+        "/tmp/superfast-recovery-full-hy4er2/test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime",
+      "args": [
+        "/tmp/superfast-recovery-full-hy4er2/test",
+        "/tmp/superfast-recovery-full-hy4er2/normalization.bin"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/tmp/superfast-recovery-full-hy4er2",
+  "scope": "WSL Linux kernel with static NDK Bionic public native consumer, not Android runtime/APP UID; no real secrets"
+}

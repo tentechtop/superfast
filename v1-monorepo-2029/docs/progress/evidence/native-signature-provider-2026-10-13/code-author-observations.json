@@ -1,0 +1,90 @@
+{
+  "format": "superfast.f8.native-signature-provider-code-author-observations.v1",
+  "batch": "F8-NATIVE-SIGNATURE-PROVIDER-20261013",
+  "scope": "Five new isolated C consumer sources only; root provider-lock/acquisition/header/facts and old product/node files are not edited.",
+  "originalRawStreamFilesSaved": false,
+  "observedCommands": [
+    {
+      "cwd": "tests/native/secp256k1-provider",
+      "command": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-format.exe --style=LLVM -i provider.h provider.c provider_test.c",
+      "exitCode": 0,
+      "combinedToolOutput": "",
+      "note": "This is the only author format invocation. Empty combined tool output is an observed result, not a saved original stdout/stderr stream file."
+    }
+  ],
+  "provider": {
+    "name": "bitcoin-core/libsecp256k1",
+    "tag": "v0.8.0",
+    "commit": "6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+    "sourceDirectory": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d"
+  },
+  "cmakeInterface": {
+    "sourceVariable": "SECP256K1_SOURCE_DIR",
+    "headerVariable": "NSP_VECTORS_INCLUDE_DIR",
+    "executable": "nsp_provider_test",
+    "staticLibrary": "superfast_nsp",
+    "androidAPI": 24,
+    "ABIs": [
+      "x86_64",
+      "arm64-v8a"
+    ],
+    "maxPageSize": 16384,
+    "download": false,
+    "onlyRecoveryModule": true
+  },
+  "api": "Opaque scalar/context signer; create copied scalar32/blind32, public65 value, exact digest32 to signature65 value, destroy owning slot, fixed error names. No external callback/nonce/secret-output/JS/Agent permission API.",
+  "pointerBoundary": "Only live module-created signer, actual valid buffers, disjoint input/output and synchronized lifetime. No forged-pointer/UAF/magic registry claim. Every normally returned error clears provided fixed outputs; fatal provider-integrity faults abort without provider text.",
+  "implementation": "Privately calloc preallocated provider context; randomize once with owned blind; paired preallocated destroy before volatile wipe/free. Default RFC6979/no extra nonce data. Inspect low-s without normalization, reject recovery IDs 2/3 without truncation.",
+  "consumer": "Root nsp_vectors.h nine independent public facts; all public/signature bytes, input copies, repeated determinism, different blinds, bits2octets 0/N/N+1, scalar/length/NULL refusal whole-zero outputs and owning-slot destruction.",
+  "rareBranches": "High-s and recovery-ID 2/3 have static rejection and fixed-name checks only; the public cases do not dynamically force these extreme branches.",
+  "notRunByAuthor": [
+    "CMake configure",
+    "compilation/link",
+    "C crypto/consumer functions",
+    "emulator/ADB",
+    "arm64 runtime",
+    "provider tests/benchmarks",
+    "old suites",
+    "user secrets or APIs"
+  ],
+  "limitations": [
+    "Candidate only",
+    "No RN/product integration",
+    "No real wallet keys",
+    "No Keystore or per-user authentication",
+    "No user-per-transaction permission",
+    "No professional or side-channel/complete-erasure approval"
+  ],
+  "formalValidationOwner": "root",
+  "sources": [
+    {
+      "path": "tests/native/secp256k1-provider/provider.h",
+      "bytes": 1872,
+      "sha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.c",
+      "bytes": 7400,
+      "sha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider_test.c",
+      "bytes": 11701,
+      "sha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/CMakeLists.txt",
+      "bytes": 3009,
+      "sha256": "ae7d6abcba7b1bd2eb61040635a569efa59ed58417dcbf1c44724700dddb026b"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/README.md",
+      "bytes": 3220,
+      "sha256": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5"
+    }
+  ],
+  "contract": {
+    "path": "docs/protocol-freeze/native-signature-provider-candidate.md",
+    "sha256": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335"
+  }
+}

@@ -1,0 +1,9 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const dir='docs/progress/evidence/transaction-delivery-2026-10-13',p=dir+'/public-test-first-command.json';
+const cmd=JSON.parse(fs.readFileSync(p));assert.equal(cmd.actualExitCode,0);assert.equal(cmd.sourceStable,true);assert.deepEqual(cmd.sourceBindingsAfter,cmd.sourceBindingsBefore);
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+for(const b of cmd.sourceBindingsAfter)assert.equal(sha(b.path),b.sha256,b.path);
+const stdout=dir+'/public-test-first.stdout.raw',stderr=dir+'/public-test-first.stderr.raw';assert.equal(sha(stdout),cmd.stdoutSha256);assert.equal(sha(stderr),cmd.stderrSha256);
+const text=fs.readFileSync(stdout,'utf8');assert.match(text,/# tests 66\r?\n/);assert.match(text,/# pass 66\r?\n/);assert.match(text,/# fail 0\r?\n/);assert.match(text,/# skipped 0\r?\n/);
+fs.writeFileSync(dir+'/consumer-validation.json',JSON.stringify({format:'superfast.transaction-delivery-consumer-validation.v1',result:'passed',at:new Date().toISOString(),actualCommand:p,stdout,stderr,counts:{tests:66,passed:66,failed:0,topLevel:21,subtests:45},sourceStable:true,sourceBindings:cmd.sourceBindingsAfter,independentTestAuthor:'/root/native_review_lifecycle_tests',testPlan:dir+'/public-test-plan.json',testPlanStatus:'not_run original plan; actual command separate',realHostFileCloseReopen:true,actualCrossProcessCrash:false,actualPowerLoss:false,actualAndroidDurability:false,actualNetwork:false,actualSignatureVerification:false,actualFinalityProof:false,actualRpcTimeout:false,oldBehaviorSuitesReplayed:false,productAgentCompleted:false,professionalApproval:false},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({result:'passed',tests:66,oldSuitesReplayed:false}));

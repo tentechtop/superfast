@@ -1,0 +1,456 @@
+{
+  "format": "superfast.task-journal-hardlink-probe-validation.v1",
+  "startedAt": "2026-10-13T14:26:16.420Z",
+  "result": "blocked",
+  "commands": [
+    {
+      "id": "compile",
+      "command": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe",
+      "args": [
+        "--target=x86_64-none-linux-android24",
+        "--sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIE",
+        "-pie",
+        "-Wl,-z,max-page-size=16384",
+        "-IF:\\workSpace2029\\superfast\\native\\wallet-task-journal",
+        "F:\\workSpace2029\\superfast\\tests\\native\\task-journal\\hardlink_probe.c",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64\\libsuperfast_task_journal.a",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-probe-1791901576423\\hardlink_probe"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-compile.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-compile.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf",
+      "command": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-probe-1791901576423\\hardlink_probe"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-readelf.stdout.raw",
+        "bytes": 2849,
+        "sha256": "34aa98e3fb12f52cb9bfaa3f016831a8afc6b78c346976f65869c29f8cb6fd9f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-readelf.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "foreground-before",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-foreground-before.stdout.raw",
+        "bytes": 37728,
+        "sha256": "8883d0d13b9363ce6343efec68ccfbd1e8865bdc5c0b5014985cdb4b7d329b80"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-foreground-before.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "push",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\task-journal-probe-1791901576423\\hardlink_probe",
+        "/data/local/tmp/superfast-journal-probe-1791901577084"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-push.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-push.stderr.raw",
+        "bytes": 145,
+        "sha256": "c1c7b3dc10a8783766b71afeec1154d753360b709196ab6f955a16a04a97fcbf"
+      }
+    },
+    {
+      "id": "mode",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "chmod",
+        "700",
+        "/data/local/tmp/superfast-journal-probe-1791901577084"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-mode.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-mode.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "hash",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-journal-probe-1791901577084"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-hash.stdout.raw",
+        "bytes": 121,
+        "sha256": "b4377091ea46cbe9e1fd2dd2a840db69e0acdc23d6b2cadf52a45497ae67ccbe"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-hash.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "directory",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "mkdir",
+        "-m",
+        "700",
+        "/data/local/tmp/superfast-journal-probe-1791901577084-data"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-directory.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-directory.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "run",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "/data/local/tmp/superfast-journal-probe-1791901577084",
+        "/data/local/tmp/superfast-journal-probe-1791901577084-data"
+      ],
+      "actualExitCode": 2,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-run.stdout.raw",
+        "bytes": 2374,
+        "sha256": "3af2033e811a091eea4df79eeade69b62f8be05fbfcfb59b612aafbf212edc0e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-run.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "foreground-after",
+      "command": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "args": [
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-foreground-after.stdout.raw",
+        "bytes": 37728,
+        "sha256": "e240b2bb484b876aba724c28dedc40b90b114a9ced4a3eae0c04995ca211d505"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-foreground-after.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "reusedCoreLibrary": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\task-journal-1791900776059\\build-x86_64\\libsuperfast_task_journal.a",
+    "bytes": 60664,
+    "sha256": "24cd203204e3434a7382d8b7f7e74161c8be94a21d401faa454ef7319138a4f1",
+    "scope": "Unchanged core source and first actual x86 archive, no core rebuild or old behaviors replayed"
+  },
+  "sourceBindings": [
+    {
+      "path": "tests/native/task-journal/hardlink_probe.c",
+      "bytes": 11568,
+      "sha256": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e",
+      "sha256LF": "a34d9023c88de595539eda09a25487f225cec7b90bfc55b90f716e454a19a64e"
+    },
+    {
+      "path": "tests/native/task-journal/hardlink-probe.README.md",
+      "bytes": 1873,
+      "sha256": "a9ad1ddf42634e322b392b14206e37ff5650eb7b4e9a97258e6b5fdfe395de4e",
+      "sha256LF": "a9ad1ddf42634e322b392b14206e37ff5650eb7b4e9a97258e6b5fdfe395de4e"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "sha256LF": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "sha256LF": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/README.md",
+      "bytes": 6259,
+      "sha256": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000",
+      "sha256LF": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000"
+    },
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "sha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528",
+      "sha256LF": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    }
+  ],
+  "observedHardlinkGuardAcceptance": "not_run",
+  "fullNativeSuitePassed": false,
+  "binary": {
+    "path": ".build/task-journal-probe-1791901576423/hardlink_probe",
+    "bytes": 53592,
+    "sha256": "e7822665c089d965bb6d3eb64508c97009c6ef2bd45b9a7267fbe4176414b9ae"
+  },
+  "remoteBinary": "/data/local/tmp/superfast-journal-probe-1791901577084",
+  "remotePrivateRoot": "/data/local/tmp/superfast-journal-probe-1791901577084-data",
+  "foregroundBefore": [
+    "    topResumedActivity=ActivityRecord{244840322 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t19}"
+  ],
+  "nativeResult": {
+    "format": "superfast.f8.task-journal-hardlink-probe-result.v1",
+    "result": "blocked",
+    "environment": {
+      "pid": 8806,
+      "uid": 2000,
+      "filesystemObserved": true,
+      "filesystemTypeHex": "0000ef53",
+      "rootOpenErrno": 0,
+      "rootOpenErrnoCode": "NONE",
+      "rootStat": {
+        "attempted": true,
+        "observed": true,
+        "errno": 0,
+        "errnoCode": "NONE",
+        "exists": true,
+        "uid": 2000,
+        "modeOctal": "0700",
+        "nlink": 2,
+        "regular": false
+      }
+    },
+    "sourceSetup": {
+      "created": true,
+      "stage": "complete",
+      "errno": 0,
+      "errnoCode": "NONE",
+      "initialStat": {
+        "attempted": true,
+        "observed": true,
+        "errno": 0,
+        "errnoCode": "NONE",
+        "exists": true,
+        "uid": 2000,
+        "modeOctal": "0600",
+        "nlink": 1,
+        "regular": true
+      }
+    },
+    "counts": {
+      "cases": 3,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 3,
+      "notRun": 3
+    },
+    "cases": [
+      {
+        "role": "regular-record",
+        "status": "blocked",
+        "link": {
+          "attempted": true,
+          "returnValue": -1,
+          "errno": 13,
+          "errnoCode": "EACCES"
+        },
+        "sourceStat": {
+          "attempted": true,
+          "observed": true,
+          "errno": 0,
+          "errnoCode": "NONE",
+          "exists": true,
+          "uid": 2000,
+          "modeOctal": "0600",
+          "nlink": 1,
+          "regular": true
+        },
+        "targetStat": {
+          "attempted": true,
+          "observed": false,
+          "errno": 2,
+          "errnoCode": "ENOENT",
+          "exists": false
+        },
+        "actualHardlinkConstructed": false,
+        "guard": {
+          "status": "not_run",
+          "actualCode": null,
+          "expectedCode": "FILE_POLICY",
+          "wholeOutputZero": null
+        }
+      },
+      {
+        "role": "persistent-lock",
+        "status": "blocked",
+        "link": {
+          "attempted": true,
+          "returnValue": -1,
+          "errno": 13,
+          "errnoCode": "EACCES"
+        },
+        "sourceStat": {
+          "attempted": true,
+          "observed": true,
+          "errno": 0,
+          "errnoCode": "NONE",
+          "exists": true,
+          "uid": 2000,
+          "modeOctal": "0600",
+          "nlink": 1,
+          "regular": true
+        },
+        "targetStat": {
+          "attempted": true,
+          "observed": false,
+          "errno": 2,
+          "errnoCode": "ENOENT",
+          "exists": false
+        },
+        "actualHardlinkConstructed": false,
+        "guard": {
+          "status": "not_run",
+          "actualCode": null,
+          "expectedCode": "FILE_POLICY",
+          "wholeOutputZero": null
+        }
+      },
+      {
+        "role": "stale-pending",
+        "status": "blocked",
+        "link": {
+          "attempted": true,
+          "returnValue": -1,
+          "errno": 13,
+          "errnoCode": "EACCES"
+        },
+        "sourceStat": {
+          "attempted": true,
+          "observed": true,
+          "errno": 0,
+          "errnoCode": "NONE",
+          "exists": true,
+          "uid": 2000,
+          "modeOctal": "0600",
+          "nlink": 1,
+          "regular": true
+        },
+        "targetStat": {
+          "attempted": true,
+          "observed": false,
+          "errno": 2,
+          "errnoCode": "ENOENT",
+          "exists": false
+        },
+        "actualHardlinkConstructed": false,
+        "guard": {
+          "status": "not_run",
+          "actualCode": null,
+          "expectedCode": "FILE_POLICY",
+          "wholeOutputZero": null
+        }
+      }
+    ],
+    "flags": {
+      "publicTestDataOnly": true,
+      "originalFailureCauseMeasured": false,
+      "originalSuiteReplayed": false,
+      "realAppUIDRun": false,
+      "fundsAuthorized": false,
+      "professionalReview": false
+    }
+  },
+  "foregroundAfter": [
+    "    topResumedActivity=ActivityRecord{244840322 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t19}"
+  ],
+  "foregroundUnchanged": true,
+  "sourceStable": true,
+  "actualProbeExit": 2,
+  "professionalApproval": false,
+  "fundsAuthorized": false,
+  "former120CasesReplayed": false,
+  "entire126SuiteReplayed": false,
+  "originalFirstFailureCauseBackfilled": false,
+  "finishedAt": "2026-10-13T14:26:17.751Z"
+}

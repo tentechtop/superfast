@@ -1,0 +1,179 @@
+{
+  "at": "2026-10-14T02:44:34.143Z",
+  "commands": [
+    {
+      "name": "metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/wallet-transfer-integration.md",
+        "docs/progress/evidence/signed-account-journal-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-0-stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-0-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/wallet-transfer-integration.md",
+        "docs/progress/evidence/signed-account-journal-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-1-stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-1-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-2-stdout.raw",
+        "bytes": 57033,
+        "rawSha256": "f025072605b058a7a7dc15c7940b1760ea436a166754fc896f7bb88f44cc1451"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-2-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-3-stdout.raw",
+        "bytes": 57033,
+        "rawSha256": "f025072605b058a7a7dc15c7940b1760ea436a166754fc896f7bb88f44cc1451"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-3-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const r=require('node:child_process').spawnSync('git',['status','--short'],{windowsHide:true});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1)"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-4-stdout.raw",
+        "bytes": 13919,
+        "rawSha256": "28689d9f5233668413bd3168f8a458b5fec838508dcc7f4c8750782fd24fce42"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-4-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-5-stdout.raw",
+        "bytes": 143,
+        "rawSha256": "c5fa55cee9729a4e5c32485ee7a3a541f3328aeb33b2f34f3f176794d5cf0645"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-5-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-6-stdout.raw",
+        "bytes": 202,
+        "rawSha256": "e42eb817b6dcb72968e8706ff4d87d44bd9bd918a9153e5a18f691081367cefe"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14/closing-6-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": "passed_metadata_closure_only",
+  "sourceSnapshot": {
+    "entries": 532,
+    "sourceDigest": "a6a00a570556030c310b8f1966262e1d74df5d506bf6341d91ead47bc20f01da",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "candidate": "0.45.0",
+  "artifacts": 343,
+  "pendingFreeze": 42,
+  "sourceAndOld331BindingsUnchanged": true,
+  "scopedIndependentEngineeringReview": "passed",
+  "professionalApproval": false,
+  "behaviorSuitesReplayedAtClosure": false,
+  "remoteCI": "not_run",
+  "productionEntryConnected": false,
+  "walletTransferClosed": false,
+  "milestoneCompleted": false,
+  "softwareVersion": "0.0.1"
+}

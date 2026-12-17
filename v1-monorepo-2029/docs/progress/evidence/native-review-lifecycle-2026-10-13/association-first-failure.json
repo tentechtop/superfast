@@ -1,0 +1,12 @@
+{
+  "format": "superfast.f8.native-review-lifecycle-association-failure.v1",
+  "result": "failed",
+  "command": "node .build/nrl-audit.cjs",
+  "observedActualExitCode": 1,
+  "observedFailure": "assert(i >= 0) at nrl-audit.cjs:56:3",
+  "cause": "The review helper searched raw Windows map source strings using the normalized forward-slash spelling recorded by the build helper.",
+  "correction": "Normalize each map source separator, still require exactly one matching source and exact LF source contents.",
+  "affectedImplementation": "Review helper only; lifecycle core, native adapter, diagnostic runner and APK were unchanged.",
+  "subsequentResult": "engineering-review.json records the actual corrected audit success; no functional or native rerun was needed.",
+  "rawOutputPersisted": false
+}

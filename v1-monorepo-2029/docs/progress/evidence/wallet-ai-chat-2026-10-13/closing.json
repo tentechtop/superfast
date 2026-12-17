@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-10-13T07:06:11.053Z",
+  "result": "passed",
+  "scope": "Current documentation/handoff consistency and unchanged software/protocol/artifact boundaries; no business or native re-test.",
+  "commands": [
+    {
+      "id": "docs-format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "docs/module-map.md",
+        "docs/development-plan.md",
+        "docs/progress/evidence/wallet-ai-chat-2026-10-13.md",
+        "docs/progress/current.json"
+      ],
+      "startedAt": "2026-10-13T07:06:11.055Z",
+      "finishedAt": "2026-10-13T07:06:11.695Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-docs-format.stdout.raw",
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-docs-format.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "startedAt": "2026-10-13T07:06:11.698Z",
+      "finishedAt": "2026-10-13T07:06:12.294Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-handoff-sync.stdout.raw",
+        "rawSha256": "2c4fe36ece2c8dadf303aa55f22de9da778924d86666f09e39efe3df42ff5a05",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-handoff-sync.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "startedAt": "2026-10-13T07:06:12.295Z",
+      "finishedAt": "2026-10-13T07:06:12.756Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-handoff-check.stdout.raw",
+        "rawSha256": "07f214c0b091044e0479f156cdd7dd93fc842304739be00466618e735b774fc7",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/closing-handoff-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "priorDocumentationFormat": {
+    "result": "failed",
+    "actualExitCode": 1,
+    "reason": "current.json code style after registration; tool output observed; corrected with explicit empty ignore path. Earlier default prettier writes ignored progress JSON."
+  },
+  "sourceSnapshot": {
+    "entries": 451,
+    "digest": "78172afd2cd331c372a8a182a962627f3447fbc6ebeecd08d4a72f8ed455775b",
+    "head": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+    "dirty": true
+  },
+  "boundaries": {
+    "active": null,
+    "next": "M0.04",
+    "M0_03": "in_progress",
+    "M0_04": "in_progress",
+    "software": "0.0.1",
+    "candidate": "0.33.0",
+    "protocolSources": 5,
+    "openItems": 14,
+    "milestoneTagCreated": false,
+    "remotePushed": false,
+    "windowsDeliveryResumed": false
+  },
+  "historicalWalletPreview": {
+    "path": ".build/releases/superfast-wallet-0.0.1-preview-x86_64.apk",
+    "sha256": "72c1a40b83d1fdd81610b5084d084acdd630253c48844b42f5fa250f29121a5e"
+  },
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T07:06:12.773Z"
+}

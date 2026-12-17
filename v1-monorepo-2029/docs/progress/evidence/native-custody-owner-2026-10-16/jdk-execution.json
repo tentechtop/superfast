@@ -1,0 +1,102 @@
+{
+  "commands": [
+    {
+      "name": "java-final-compile",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+      "args": [
+        "-J-Duser.language=en",
+        "-J-Dfile.encoding=UTF-8",
+        "--release",
+        "17",
+        "-cp",
+        "F:/DependencyLibrary/AndroidSdk/platforms/android-36/android.jar",
+        "-d",
+        ".build/native-custody-owner-2026-10-16/java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeCustodyOwner.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/ProtectedCustodyActivity.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jdk-owner-compile",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+      "args": [
+        "--release",
+        "17",
+        "-d",
+        ".build/native-custody-owner-2026-10-16/jdk",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/SecretBuffer.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyOwnerState.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+        "tests/native/custody-owner/OwnerPublicTest.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jdk-owner-run",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "-cp",
+        ".build/native-custody-owner-2026-10-16/jdk",
+        "com.superfast.walletcustody.OwnerPublicTest"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jdk-stop-compile",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+      "args": [
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "-d",
+        ".build/native-custody-owner-2026-10-16/stop",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/Context.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/content/pm/ApplicationInfo.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/hardware/biometrics/BiometricPrompt.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Looper.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/android/os/Process.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultAead.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/AndroidVaultKeys.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/com/superfast/walletcustody/VaultAeadOperation.java",
+        "docs/progress/collaboration/node-infra/reviews/custody-publication-cross-author-20261016/probe-sources/TransformNativeBoundary.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultPublicationResult.java",
+        "tests/native/custody-owner/PublicationStopTest.java",
+        "tests/native/custody-owner/Boundary.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jdk-stop-transform",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "-cp",
+        ".build/native-custody-owner-2026-10-16/stop",
+        "TransformNativeBoundary",
+        ".build/native-custody-owner-2026-10-16/stop/com/superfast/walletcustody/NativeVaultHost.class"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jdk-stop-run",
+      "program": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+      "args": [
+        "-cp",
+        ".build/native-custody-owner-2026-10-16/stop",
+        "com.superfast.walletcustody.PublicationStopTest",
+        "F:\\workSpace2029\\superfast\\.build\\native-custody-owner-2026-10-16\\public-context"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "scope": "Public JDK buffer/epoch and real production controller with five original JNI declarations replaced by the existing cross-author ASM fixture; Android keys/context/auth/disk are stubs"
+}

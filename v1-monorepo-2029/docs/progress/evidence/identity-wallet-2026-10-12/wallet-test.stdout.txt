@@ -1,0 +1,284 @@
+TAP version 13
+# Subtest: requires trusted foreground and releases exactly one copied preparation per confirmation
+ok 1 - requires trusted foreground and releases exactly one copied preparation per confirmation
+  ---
+  duration_ms: 2.4959
+  type: 'test'
+  ...
+# Subtest: boolean, AI-shaped, cloned, serialized, prototype-derived and cross-instance handles grant nothing
+ok 2 - boolean, AI-shaped, cloned, serialized, prototype-derived and cross-instance handles grant nothing
+  ---
+  duration_ms: 0.482
+  type: 'test'
+  ...
+# Subtest: confirmation binds every raw carrier, both evidence references, revision and expiry
+    # Subtest: unsigned
+    ok 1 - unsigned
+      ---
+      duration_ms: 0.2097
+      type: 'test'
+      ...
+    # Subtest: network
+    ok 2 - network
+      ---
+      duration_ms: 0.1354
+      type: 'test'
+      ...
+    # Subtest: genesis
+    ok 3 - genesis
+      ---
+      duration_ms: 0.0972
+      type: 'test'
+      ...
+    # Subtest: chain
+    ok 4 - chain
+      ---
+      duration_ms: 0.1173
+      type: 'test'
+      ...
+    # Subtest: rules
+    ok 5 - rules
+      ---
+      duration_ms: 0.131
+      type: 'test'
+      ...
+    # Subtest: account
+    ok 6 - account
+      ---
+      duration_ms: 0.1127
+      type: 'test'
+      ...
+    # Subtest: display
+    ok 7 - display
+      ---
+      duration_ms: 0.13
+      type: 'test'
+      ...
+    # Subtest: simulation
+    ok 8 - simulation
+      ---
+      duration_ms: 0.6166
+      type: 'test'
+      ...
+    # Subtest: revision
+    ok 9 - revision
+      ---
+      duration_ms: 0.0935
+      type: 'test'
+      ...
+    # Subtest: expiry
+    ok 10 - expiry
+      ---
+      duration_ms: 0.079
+      type: 'test'
+      ...
+    1..10
+ok 3 - confirmation binds every raw carrier, both evidence references, revision and expiry
+  ---
+  duration_ms: 2.298
+  type: 'test'
+  ...
+# Subtest: input and inspection mutations cannot rewrite stored review content
+ok 4 - input and inspection mutations cannot rewrite stored review content
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: changed bytes at consumption burn the permit and cannot authorize retries or the next transaction
+ok 5 - changed bytes at consumption burn the permit and cannot authorize retries or the next transaction
+  ---
+  duration_ms: 0.1962
+  type: 'test'
+  ...
+# Subtest: every explicit cancellation/change/reset invalidates both review and permit authority
+    # Subtest: preparation-changed
+    ok 1 - preparation-changed
+      ---
+      duration_ms: 0.1608
+      type: 'test'
+      ...
+    # Subtest: account-changed
+    ok 2 - account-changed
+      ---
+      duration_ms: 0.0607
+      type: 'test'
+      ...
+    # Subtest: network-changed
+    ok 3 - network-changed
+      ---
+      duration_ms: 0.0783
+      type: 'test'
+      ...
+    # Subtest: cancelled
+    ok 4 - cancelled
+      ---
+      duration_ms: 0.0602
+      type: 'test'
+      ...
+    # Subtest: background
+    ok 5 - background
+      ---
+      duration_ms: 0.0846
+      type: 'test'
+      ...
+    # Subtest: reset
+    ok 6 - reset
+      ---
+      duration_ms: 0.0571
+      type: 'test'
+      ...
+    1..6
+ok 6 - every explicit cancellation/change/reset invalidates both review and permit authority
+  ---
+  duration_ms: 0.7282
+  type: 'test'
+  ...
+# Subtest: background, superseding reviews, malformed replacements and unknown invalidations never revive old handles
+ok 7 - background, superseding reviews, malformed replacements and unknown invalidations never revive old handles
+  ---
+  duration_ms: 0.1913
+  type: 'test'
+  ...
+# Subtest: expiry is inclusive and expired reviews or permits require fresh confirmation
+ok 8 - expiry is inclusive and expired reviews or permits require fresh confirmation
+  ---
+  duration_ms: 0.1332
+  type: 'test'
+  ...
+# Subtest: clock rollback permanently closes the instance and cannot resurrect expired authority
+ok 9 - clock rollback permanently closes the instance and cannot resurrect expired authority
+  ---
+  duration_ms: 0.1102
+  type: 'test'
+  ...
+# Subtest: non-finite, fractional, negative, unsafe and throwing clocks close the instance without leaking errors
+    # Subtest: NaN
+    ok 1 - NaN
+      ---
+      duration_ms: 0.1141
+      type: 'test'
+      ...
+    # Subtest: Infinity
+    ok 2 - Infinity
+      ---
+      duration_ms: 0.0721
+      type: 'test'
+      ...
+    # Subtest: -1
+    ok 3 - -1
+      ---
+      duration_ms: 0.0582
+      type: 'test'
+      ...
+    # Subtest: 1.5
+    ok 4 - 1.5
+      ---
+      duration_ms: 0.0684
+      type: 'test'
+      ...
+    # Subtest: 9007199254740992
+    ok 5 - 9007199254740992
+      ---
+      duration_ms: 0.0606
+      type: 'test'
+      ...
+    # Subtest: 1000
+    ok 6 - 1000
+      ---
+      duration_ms: 0.053
+      type: 'test'
+      ...
+    # Subtest: null
+    ok 7 - null
+      ---
+      duration_ms: 0.0539
+      type: 'test'
+      ...
+    # Subtest: throwing clock
+    ok 8 - throwing clock
+      ---
+      duration_ms: 0.0903
+      type: 'test'
+      ...
+    1..8
+ok 10 - non-finite, fractional, negative, unsafe and throwing clocks close the instance without leaking errors
+  ---
+  duration_ms: 0.8078
+  type: 'test'
+  ...
+# Subtest: local budgets only tighten, are copied, and reject illegal/oversized carriers before approval
+    # Subtest: empty unsignedBytes
+    ok 1 - empty unsignedBytes
+      ---
+      duration_ms: 0.1074
+      type: 'test'
+      ...
+    # Subtest: empty displayBindingBytes
+    ok 2 - empty displayBindingBytes
+      ---
+      duration_ms: 0.0467
+      type: 'test'
+      ...
+    # Subtest: empty simulationBindingBytes
+    ok 3 - empty simulationBindingBytes
+      ---
+      duration_ms: 0.0417
+      type: 'test'
+      ...
+    # Subtest: width networkID
+    ok 4 - width networkID
+      ---
+      duration_ms: 0.061
+      type: 'test'
+      ...
+    # Subtest: width genesisHash
+    ok 5 - width genesisHash
+      ---
+      duration_ms: 0.0511
+      type: 'test'
+      ...
+    # Subtest: width chainID
+    ok 6 - width chainID
+      ---
+      duration_ms: 0.0387
+      type: 'test'
+      ...
+    # Subtest: width rulesHash
+    ok 7 - width rulesHash
+      ---
+      duration_ms: 0.4887
+      type: 'test'
+      ...
+    1..7
+ok 11 - local budgets only tighten, are copied, and reject illegal/oversized carriers before approval
+  ---
+  duration_ms: 1.834
+  type: 'test'
+  ...
+# Subtest: own length spoofing, shared/resizable buffers, detached buffers and input access exceptions fail closed
+ok 12 - own length spoofing, shared/resizable buffers, detached buffers and input access exceptions fail closed
+  ---
+  duration_ms: 0.4427
+  type: 'test'
+  ...
+# Subtest: reentrant lifecycle or preparation changes during clock/input callbacks cannot create authority
+ok 13 - reentrant lifecycle or preparation changes during clock/input callbacks cannot create authority
+  ---
+  duration_ms: 0.2386
+  type: 'test'
+  ...
+# Subtest: expiry reached while copying current evidence or clock reentry burns authority
+ok 14 - expiry reached while copying current evidence or clock reentry burns authority
+  ---
+  duration_ms: 0.3788
+  type: 'test'
+  ...
+1..14
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.6597

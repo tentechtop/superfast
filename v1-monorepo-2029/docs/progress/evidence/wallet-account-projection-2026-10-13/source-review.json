@@ -1,0 +1,683 @@
+{
+  "format": "superfast.wallet-account-projection.source-review.v1",
+  "atUtc": "2026-10-13T04:49:31.834Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "reviewKind": "independent_static_source_and_read_only_evidence_association",
+  "scope": "New declaration-state wallet projection and exact arithmetic; old Plan, codec and independent facts read-only. This is source-only engineering acceptance, not professional, native or production acceptance.",
+  "professionalApproval": false,
+  "fullProtocolFreeze": false,
+  "productionAcceptance": false,
+  "milestoneComplete": false,
+  "unresolvedFindings": [],
+  "resolvedFindings": [],
+  "observations": [
+    {
+      "id": "HOST",
+      "status": "passed_source_review",
+      "detail": "Exact own enumerable data properties, plain/null-prototype records, no symbols/extras/accessors/coercion. Width and complete character checks precede arithmetic; canonical decimal u64 strings remain <= maximum."
+    },
+    {
+      "id": "OWNED_RAW_AND_VALUES",
+      "status": "passed_source_review",
+      "detail": "Validate and copy parameters first. Old strict decoder owns the raw intent; re-encoding that owned intent establishes rawHex before reading any given-state descriptor. Scope/accounts/parameters/results are copied primitives in frozen plain records; caller raw is not read again."
+    },
+    {
+      "id": "EXACT_ARITHMETIC",
+      "status": "passed_source_review",
+      "detail": "Internal normalized little-endian base-256 arrays retain carry/borrow. Per-step additions <=511, decimal conversion <=2559, multiplication <=65535. LE256*u64 retains up to 320 bits; fee/debit/recipient overflow is compared before bounded output, and combined-account conservation uses wider sums. No BigInt, Buffer, external arithmetic dependency or whole large Number in the two product modules."
+    },
+    {
+      "id": "SEQUENCE_AND_METADATA",
+      "status": "passed_source_review",
+      "detail": "NeverOpened/Open/Tombstone metadata validation follows old Plan. Inclusive validity checks cannot subtract reversed bounds. Sender nonce maximum and close generation maximum reject before increment; close advances both and retains permanent sequences, positive tombstone credit restores Open without resetting recipient sequences."
+    },
+    {
+      "id": "SEMANTIC_ORDER",
+      "status": "passed_source_review",
+      "detail": "Parameters, strict raw, copied account metadata, complete eight-field identity/sequence binding, validity, self/zero, sender openness/M/sequence, resource/unit price/fee overflow/max fee, debit/sender M, recipient overflow/activation and wide conservation match read-only Go Plan."
+    },
+    {
+      "id": "ERROR_BOUNDARY",
+      "status": "passed_source_review",
+      "detail": "RAW translation accepts only imported AccountIntentError and an own data code from the fixed 13-code whitelist. Unknown/foreign/getter code becomes RAW_INTERNAL; message/name are regenerated from fixed consumer codes. VM tests stub only the new consumer decoder dependency and cannot confer authority."
+    },
+    {
+      "id": "UNVERIFIED_CANDIDATE",
+      "status": "passed_source_review",
+      "detail": "meaning=candidate_plan, trust=unverified_given_state, applied=false and signatureVerified=false are constants. No production UI import, state store, network/RPC, signer, Apply/Commit, trusted simulation or funds permission is added. Internal math helpers are not exported from the shared public index."
+    },
+    {
+      "id": "NODE_AND_NATIVE_DIAGNOSTICS",
+      "status": "passed_source_review",
+      "detail": "New consumer fully compares all 75 old plan facts (16 successes/59 refusals) and 16 classifications. New strict-host, frozen/copy, fixed-error, wide independent BigInt oracle and refusal-order cases augment rather than rerun old suites. Revised native runner designs 100 cases using the actual calculator; entry runs all and explicitly omits successful case names from final log to fit Android limits, preserving engine/counts/errors/boundaries and failure names."
+    }
+  ],
+  "withdrawnFindings": [
+    {
+      "id": "REVIEW_CORRECTION_NON_MULTILINE_END_ANCHOR",
+      "status": "withdrawn",
+      "originalClaim": "Reviewer incorrectly inferred that the old JavaScript non-multiline end anchors admitted final line terminators.",
+      "correction": "Producer ran the 28 new terminator counterexamples plus parent against the preserved original RN-Babel module. Raw TAP is 29/29 passed, fail=0. It disproves the claimed defect for these cases. The explicit character-set rewrite and added regressions are retained as an input-check refactor, not a demonstrated vulnerability fix.",
+      "originalCoreBinding": {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-source/accountProjection.ts",
+        "bytes": 14441,
+        "bytesLF": 14441,
+        "rawSha256": "e6586e12eb1d68498c495992b30f9b4d90bf9084b90ec641e977b9108a5e8536",
+        "sha256LF": "e6586e12eb1d68498c495992b30f9b4d90bf9084b90ec641e977b9108a5e8536"
+      },
+      "originalCompiledModuleBinding": {
+        "path": "F:/workSpace2029/superfast/.build/wap-runtime-1791866403049/accountProjection.js",
+        "bytes": 11872,
+        "bytesLF": 11872,
+        "rawSha256": "827bde8b8b63a0d636de780926ff6a0d4a2a7608b0d9202b9958b71075aae63d",
+        "sha256LF": "827bde8b8b63a0d636de780926ff6a0d4a2a7608b0d9202b9958b71075aae63d"
+      },
+      "currentCoreBinding": {
+        "path": "packages/wallet-ui/src/accountProjection.ts",
+        "bytes": 14498,
+        "bytesLF": 14498,
+        "rawSha256": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7",
+        "sha256LF": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7"
+      },
+      "probeHelper": ".build/wap-regression-probe.cjs",
+      "rawReport": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "probeMetadata": "Helper expected process exit 1 and asserted before writing regression-first.json. Original consumer tests actually passed; the expectation assertion is a host orchestration failure, not a wallet failure. No expected_original_defect_observed claim is accepted."
+    }
+  ],
+  "observedProducerValidation": {
+    "original": {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/final-validation.json",
+      "tests": {
+        "tests": 173,
+        "pass": 173,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "commands": [
+        {
+          "id": "format-write",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "packages/wallet-ui/src/accountProjection.ts",
+            "packages/wallet-ui/src/accountAmounts.ts",
+            "tests/wallet-account-projection.test.cjs",
+            "tests/native/wallet-account-projection/runner.ts",
+            "tests/native/wallet-account-projection/index.js",
+            "docs/protocol-freeze/wallet-account-projection-candidate.md",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "format-check",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "packages/wallet-ui/src/accountProjection.ts",
+            "packages/wallet-ui/src/accountAmounts.ts",
+            "tests/wallet-account-projection.test.cjs",
+            "tests/native/wallet-account-projection/runner.ts",
+            "tests/native/wallet-account-projection/index.js",
+            "docs/protocol-freeze/wallet-account-projection-candidate.md",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-shared",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-product",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-native-runner",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--target",
+            "ES2022",
+            "--module",
+            "CommonJS",
+            "--moduleResolution",
+            "Node",
+            "--resolveJsonModule",
+            "--esModuleInterop",
+            "--strict",
+            "--noUncheckedIndexedAccess",
+            "--exactOptionalPropertyTypes",
+            "--skipLibCheck",
+            "tests/native/wallet-account-projection/runner.ts"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "rn-babel-consumer",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/wallet-account-projection.test.cjs"
+          ],
+          "actualExitCode": 0
+        }
+      ],
+      "scope": "Actual first source result; no newly added terminator cases at that time. Not treated as revised source validation."
+    },
+    "revised": {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/revised-validation.json",
+      "tests": {
+        "tests": 202,
+        "pass": 202,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "commands": [
+        {
+          "id": "format-write",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--write",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "packages/wallet-ui/src/accountProjection.ts",
+            "packages/wallet-ui/src/accountAmounts.ts",
+            "tests/wallet-account-projection.test.cjs",
+            "tests/native/wallet-account-projection/runner.ts",
+            "tests/native/wallet-account-projection/index.js",
+            "docs/protocol-freeze/wallet-account-projection-candidate.md",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "format-check",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "packages/wallet-ui/src/accountProjection.ts",
+            "packages/wallet-ui/src/accountAmounts.ts",
+            "tests/wallet-account-projection.test.cjs",
+            "tests/native/wallet-account-projection/runner.ts",
+            "tests/native/wallet-account-projection/index.js",
+            "docs/protocol-freeze/wallet-account-projection-candidate.md",
+            "packages/wallet-ui/src/index.ts",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-shared",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.shared.json"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-product",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "--noEmit"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "types-native-runner",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--target",
+            "ES2022",
+            "--module",
+            "CommonJS",
+            "--moduleResolution",
+            "Node",
+            "--resolveJsonModule",
+            "--esModuleInterop",
+            "--strict",
+            "--noUncheckedIndexedAccess",
+            "--exactOptionalPropertyTypes",
+            "--skipLibCheck",
+            "tests/native/wallet-account-projection/runner.ts"
+          ],
+          "actualExitCode": 0
+        },
+        {
+          "id": "rn-babel-consumer",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/wallet-account-projection.test.cjs"
+          ],
+          "actualExitCode": 0
+        }
+      ],
+      "currentProducerBindingsVerified": 15,
+      "rawStreamsHashVerified": 12
+    },
+    "originalTerminatorProbe": {
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "rawReport": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "scope": "Root actual original compiled module selected by environment variable; reviewed helper and test loader, not independently executed."
+    },
+    "native": {
+      "status": "not_reviewed_as_actual_in_this_source_report",
+      "designedCases": 100,
+      "scope": "Source and root type-check only at this report observation. APK/Hermes maps/installed process/log must be accepted separately; Node pass does not substitute for native execution."
+    }
+  },
+  "reviewerExecution": {
+    "productFunctions": "not_run",
+    "functionalTests": "not_run",
+    "Go": "not_run",
+    "Python": "not_run",
+    "nativeBuild": "not_run",
+    "ADB": "not_run",
+    "oldSuites": "not_run",
+    "fileIOAndHashesOnly": true
+  },
+  "preservation": {
+    "changedProducerSources": [
+      "packages/wallet-ui/src/accountProjection.ts",
+      "tests/wallet-account-projection.test.cjs",
+      "tests/native/wallet-account-projection/runner.ts"
+    ],
+    "unchangedProducerBindings": 12,
+    "firstSourceObservations": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-source-observations.json",
+    "originalTestBytesUnavailable": [
+      "tests/wallet-account-projection.test.cjs",
+      "tests/native/wallet-account-projection/runner.ts"
+    ],
+    "note": "Original raw reports/digests remain. Missing original test source bytes are explicitly recorded; revised tests are not represented as original bytes. No old 235 registered artifact, global handoff, manifest or owned source is modified by the reviewer."
+  },
+  "limitations": [
+    "Give-state calculation does not authenticate a ledger, history, signature, parameter source, fee beneficiary or funds execution.",
+    "This bounded source review and new consumer tests do not prove all u256/u64 inputs, full protocol freeze, professional security review, production or complete chain/wallet acceptance.",
+    "Native acceptance requires a separately correlated actual Hermes packet; this report makes no native runtime success claim."
+  ],
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/accountProjection.ts",
+      "bytes": 14498,
+      "bytesLF": 14498,
+      "rawSha256": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7",
+      "sha256LF": "ac1192b787ef5b353014c8cbabd067a14925ee1594fed1cdaf410b8a0306e6b7"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountAmounts.ts",
+      "bytes": 5286,
+      "bytesLF": 5286,
+      "rawSha256": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb",
+      "sha256LF": "127fd756e972f7fe865316ff517cde9896311f48b7d23d6bdbc66d8cc503cfcb"
+    },
+    {
+      "path": "tests/wallet-account-projection.test.cjs",
+      "bytes": 19354,
+      "bytesLF": 19354,
+      "rawSha256": "48b8fdd973e05406770919ba8da66ceca083dc886dd3c8dd3247c1bcae282baa",
+      "sha256LF": "48b8fdd973e05406770919ba8da66ceca083dc886dd3c8dd3247c1bcae282baa"
+    },
+    {
+      "path": "tests/native/wallet-account-projection/runner.ts",
+      "bytes": 10807,
+      "bytesLF": 10807,
+      "rawSha256": "661e546cf2e1c8d6a619bf4fe2ada47f1a9b3924bb26fc956a5ac20382237cc4",
+      "sha256LF": "661e546cf2e1c8d6a619bf4fe2ada47f1a9b3924bb26fc956a5ac20382237cc4"
+    },
+    {
+      "path": "tests/native/wallet-account-projection/index.js",
+      "bytes": 2626,
+      "bytesLF": 2626,
+      "rawSha256": "239d0c0982c3a18397f55c9f8484ddd80bc71cce510f034d3de7b96320a69bcf",
+      "sha256LF": "239d0c0982c3a18397f55c9f8484ddd80bc71cce510f034d3de7b96320a69bcf"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-account-projection-candidate.md",
+      "bytes": 5187,
+      "bytesLF": 5187,
+      "rawSha256": "f7042c546ddaf18a83a9110d84ef3b67d3a18fb344d8381c995ae50ef2073804",
+      "sha256LF": "f7042c546ddaf18a83a9110d84ef3b67d3a18fb344d8381c995ae50ef2073804"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "bytes": 12714,
+      "bytesLF": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "bytes": 1465,
+      "bytesLF": 1465,
+      "rawSha256": "086326fffeb3c859a4768d376480e39fa0d6e16588ae22a4b434324ed48f0808",
+      "sha256LF": "086326fffeb3c859a4768d376480e39fa0d6e16588ae22a4b434324ed48f0808"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "bytes": 570,
+      "bytesLF": 570,
+      "rawSha256": "02c06d80d82e723a34d8cbb49b1c33572d53c6f2df14de96b2b238fe18fc66c0",
+      "sha256LF": "02c06d80d82e723a34d8cbb49b1c33572d53c6f2df14de96b2b238fe18fc66c0"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 568,
+      "bytesLF": 568,
+      "rawSha256": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": "package.json",
+      "bytes": 4426,
+      "bytesLF": 4426,
+      "rawSha256": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 371918,
+      "bytesLF": 371918,
+      "rawSha256": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    },
+    {
+      "path": "superfast-wallet/babel.config.js",
+      "bytes": 72,
+      "bytesLF": 72,
+      "rawSha256": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292",
+      "sha256LF": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292"
+    },
+    {
+      "path": "tests/vectors/transactions/account-plan-v0.1.json",
+      "bytes": 221115,
+      "bytesLF": 221115,
+      "rawSha256": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2",
+      "sha256LF": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan.go",
+      "bytes": 10578,
+      "bytesLF": 10578,
+      "rawSha256": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "sha256LF": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567"
+    },
+    {
+      "path": "docs/protocol-freeze/account-plan-candidate.md",
+      "bytes": 6650,
+      "bytesLF": 6650,
+      "rawSha256": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0",
+      "sha256LF": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0"
+    },
+    {
+      "path": "tests/vectors/transactions/account_plan_reference.py",
+      "bytes": 26426,
+      "bytesLF": 26426,
+      "rawSha256": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "sha256LF": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1"
+    }
+  ],
+  "producerSourceBindingCount": 15,
+  "additionalReadOnlyReferenceBindingCount": 2,
+  "sourceBindingDigestSha256": "0bb787644ea2fd9e8cbfbecdba100617708ce59b7bf4722819e837bc91a90861",
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/final-validation.json",
+      "bytes": 11978,
+      "bytesLF": 11978,
+      "rawSha256": "c7908698bc12bd965d2eee3672f95f7a53f1343ae271aeb4f5b316660ef7e66f",
+      "sha256LF": "c7908698bc12bd965d2eee3672f95f7a53f1343ae271aeb4f5b316660ef7e66f"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/revised-validation.json",
+      "bytes": 12074,
+      "bytesLF": 12074,
+      "rawSha256": "9d4b157def4e7a177d5019e5fde162f4635b3dedcfb4d4057e97e54bc390077f",
+      "sha256LF": "9d4b157def4e7a177d5019e5fde162f4635b3dedcfb4d4057e97e54bc390077f"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/first-source-observations.json",
+      "bytes": 5061,
+      "bytesLF": 5061,
+      "rawSha256": "ae32aaf4f7d5338a3e6707430180ce1899a72231dcde73616e7ff1bb7961ea8d",
+      "sha256LF": "ae32aaf4f7d5338a3e6707430180ce1899a72231dcde73616e7ff1bb7961ea8d"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/host-helper-failures.json",
+      "bytes": 711,
+      "bytesLF": 711,
+      "rawSha256": "14f79fc35c4d19877978259eb595316f4de03350c0a026ef753d38ec6f866fcb",
+      "sha256LF": "14f79fc35c4d19877978259eb595316f4de03350c0a026ef753d38ec6f866fcb"
+    },
+    {
+      "path": ".build/wap-regression-probe.cjs",
+      "bytes": 1944,
+      "bytesLF": 1944,
+      "rawSha256": "3f0a922c00e0fb63b02cf24ee318db522049d42877d5236c60befa9939e20b07",
+      "sha256LF": "3f0a922c00e0fb63b02cf24ee318db522049d42877d5236c60befa9939e20b07"
+    }
+  ],
+  "rawEvidenceBindings": [
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-format-write.stdout.raw",
+      "bytes": 470,
+      "bytesLF": 470,
+      "rawSha256": "9f4e2e73a57a399ecbb4e988e078f8536b976771dd606ea4ee7404f9f0d2e9c4",
+      "sha256LF": "9f4e2e73a57a399ecbb4e988e078f8536b976771dd606ea4ee7404f9f0d2e9c4"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-format-write.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-format-check.stdout.raw",
+      "bytes": 66,
+      "bytesLF": 66,
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "sha256LF": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-format-check.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-shared.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-shared.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-product.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-product.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-native-runner.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-types-native-runner.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-rn-babel-consumer.stdout.raw",
+      "bytes": 25225,
+      "bytesLF": 25225,
+      "rawSha256": "8f3583387994877916549789fb2e04e21e9985b93ebfda8760486d68af00b970",
+      "sha256LF": "8f3583387994877916549789fb2e04e21e9985b93ebfda8760486d68af00b970"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-rn-babel-consumer.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stdout.raw",
+      "bytes": 470,
+      "bytesLF": 470,
+      "rawSha256": "9b3d97f97a0268e9896dc3cca2379975d4d2b4b265c60e2658f031df059c88be",
+      "sha256LF": "9b3d97f97a0268e9896dc3cca2379975d4d2b4b265c60e2658f031df059c88be"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-write.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stdout.raw",
+      "bytes": 66,
+      "bytesLF": 66,
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "sha256LF": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-format-check.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-shared.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-product.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stdout.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-types-native-runner.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stdout.raw",
+      "bytes": 28843,
+      "bytesLF": 28843,
+      "rawSha256": "c97e242cf9aa2b13f74eef8489c48fdf4c18013b55a164afb36d66ad60c9b656",
+      "sha256LF": "c97e242cf9aa2b13f74eef8489c48fdf4c18013b55a164afb36d66ad60c9b656"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/validation-revised-rn-babel-consumer.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "bytes": 3723,
+      "bytesLF": 3723,
+      "rawSha256": "dda3ce9cd50bca683a4189a17d3fcf0b2067860c3334c52d89476fca830e9847",
+      "sha256LF": "dda3ce9cd50bca683a4189a17d3fcf0b2067860c3334c52d89476fca830e9847"
+    },
+    {
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stderr.raw",
+      "bytes": 0,
+      "bytesLF": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

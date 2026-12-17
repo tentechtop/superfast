@@ -1,0 +1,203 @@
+{
+  "format": "superfast.f8.native-task-journal-source-review.v1",
+  "status": "passed",
+  "reviewedAtUtc": "2026-10-13T14:12:27.362Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "professionalApproval": false,
+  "scope": "Independent static review of ten finalized candidate sources and bounded association of existing reference/format evidence; no native execution by reviewer.",
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "sha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528",
+      "sha256LF": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "sha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51",
+      "sha256LF": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "sha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa",
+      "sha256LF": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/CMakeLists.txt",
+      "bytes": 2052,
+      "sha256": "f82580bfa80446b83410bc04324ec7f95c9373553a870c4cfc0cf3f355717da5",
+      "sha256LF": "f82580bfa80446b83410bc04324ec7f95c9373553a870c4cfc0cf3f355717da5"
+    },
+    {
+      "path": "native/wallet-task-journal/README.md",
+      "bytes": 6259,
+      "sha256": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000",
+      "sha256LF": "09af80dd760ae49f77559ab335372512d77c983d483f59349af10580eaa7d000"
+    },
+    {
+      "path": "tests/native/task-journal/task_journal_test.c",
+      "bytes": 27876,
+      "sha256": "e3b7f1636c12c2bb053d2d15e71855bbc131fb91558df9258ce7dc672b034e49",
+      "sha256LF": "e3b7f1636c12c2bb053d2d15e71855bbc131fb91558df9258ce7dc672b034e49"
+    },
+    {
+      "path": "tests/native/task-journal/README.md",
+      "bytes": 2853,
+      "sha256": "574c4ebd87d940ba5473fa882e52b802850b8ae44c9652b849b5ad2a9225a96c",
+      "sha256LF": "574c4ebd87d940ba5473fa882e52b802850b8ae44c9652b849b5ad2a9225a96c"
+    },
+    {
+      "path": "tests/native/task-journal/fixtures.cjs",
+      "bytes": 2557,
+      "sha256": "82be6e73e8b76868060c0bdab7e309a17caca8ab9b94073e9f8cfdf68fb6bd4a",
+      "sha256LF": "82be6e73e8b76868060c0bdab7e309a17caca8ab9b94073e9f8cfdf68fb6bd4a"
+    },
+    {
+      "path": "tests/vectors/wallet/task_journal_reference.py",
+      "bytes": 9624,
+      "sha256": "23e3399fe0f480438a33f3ab9c99075d4d7aa18962126cfb9c722066ac117c2d",
+      "sha256LF": "23e3399fe0f480438a33f3ab9c99075d4d7aa18962126cfb9c722066ac117c2d"
+    },
+    {
+      "path": "tests/vectors/wallet/task-journal-v0.1.json",
+      "bytes": 848181,
+      "sha256": "139d70dfbe7046acbf278d05f163175e52624bdde24f1cf5c2e37edb22e9a4dd",
+      "sha256LF": "139d70dfbe7046acbf278d05f163175e52624bdde24f1cf5c2e37edb22e9a4dd"
+    }
+  ],
+  "sourceStable": true,
+  "unresolvedFindings": [],
+  "findings": [
+    {
+      "id": "TJ-LOCK",
+      "status": "passed-source",
+      "detail": "Every operation opens a fresh lock open-file description, validates own-UID regular single-link exact-0600 inode, uses LOCK_EX|LOCK_NB and keeps the lock leaf persistent. Lock inode plus directory are fsynced under the acquired lock even for an existing inode. Advisory-lock and external same-UID/FD mutation limits remain explicit."
+    },
+    {
+      "id": "TJ-FILE",
+      "status": "passed-source",
+      "detail": "The live directory is checked for own UID, directory type, exact0700 and selected filesystem magic. Existing leaves receive pre-open nofollow metadata checks, NONBLOCK/CLOEXEC/NOFOLLOW open, then fstat identity/type/mode/UID/nlink checks. The shared 0xef53 family cannot distinguish ext4; current policy says ext2/3/4 family or F2FS."
+    },
+    {
+      "id": "TJ-CAS",
+      "status": "passed-source",
+      "detail": "Bounded ID/payload are owned before IO; complete current bytes and CRC are checked before presence/revision CAS. Safe-integer maximum refuses increment. Conflict does not alter the record or clean pending. A valid expected revision is ignored only for expected absence, as explicitly documented."
+    },
+    {
+      "id": "TJ-PUBLISH",
+      "status": "passed-source",
+      "detail": "Only the fixed same-ID safe pending leaf is removed after CAS succeeds. New O_EXCL pending gets full header/payload, file fsync and checked close, same-directory renameat, directory fsync, then checked unlock/close. Only complete success fills durable=1 output. Normal errors clear the whole supplied output; ambiguous post-rename failures require reopening. Missing load is zero; present load is durable=0."
+    },
+    {
+      "id": "TJ-CONSUMER",
+      "status": "passed-source",
+      "detail": "Independent full-file vectors compare complete produced bytes and complete loaded payload/revision. Two fork children call the core using fresh lock descriptions; actual BUSY and CONFLICT remain distinct. One winner and its whole final payload are required. A separate child exposes its actual durable revision1 ACK before SIGKILL; parent checks signal9 and closes/reopens its directory descriptor."
+    },
+    {
+      "id": "TJ-CAPACITY",
+      "status": "passed-source",
+      "detail": "Static normal successful-path estimate is 126 reported cases against a 128-entry array. This estimate is not an actual native count. Overflow increments failure count rather than silently reporting success."
+    },
+    {
+      "id": "TJ-FACTS",
+      "status": "passed-source",
+      "detail": "The Python source uses struct/zlib and synthetic public payloads; it does not read candidate C/Go or old outputs. The C-header serializer transcribes stored golden bytes without recalculating CRC; zero-length backing arrays preserve actual carrier length. No financial schema, cryptographic authenticity or freshness is inferred."
+    }
+  ],
+  "existingActualEvidence": {
+    "referenceCommand": {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/reference-generate-command.json",
+      "bytes": 2287,
+      "sha256": "90d5a8f4115164485bcb5ab883abafa4c100d1db1765bd9053c3a42391ed55eb",
+      "sha256LF": "90d5a8f4115164485bcb5ab883abafa4c100d1db1765bd9053c3a42391ed55eb",
+      "actualExitCode": 0
+    },
+    "referenceReport": {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/reference-generate.json",
+      "bytes": 19464,
+      "sha256": "0a2b6c77a8652b4d1540e0b3c2cbed05b4c39baa476a8c6942194e18046928c1",
+      "sha256LF": "0a2b6c77a8652b4d1540e0b3c2cbed05b4c39baa476a8c6942194e18046928c1"
+    },
+    "referenceCounts": {
+      "fullFileFacts": 16,
+      "positive": 4,
+      "refused": 12,
+      "literalAssertions": 5
+    },
+    "rawStreamsChecked": [
+      {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/reference-generate.stdout.raw",
+        "bytes": 536,
+        "sha256": "9980e1424fd9b32298758ace52d629eca82cd7ac00046c455c7b848a20ec7748",
+        "sha256LF": "a725e38e1942436ee962715b960c09240c50ff5b4467e67359248ba55b6347f4"
+      },
+      {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13/reference-generate.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "referenceHistoricContractBinding": {
+      "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\native-task-journal-candidate.md",
+      "bytes": 4540,
+      "sha256": "1be13e463e7b8ce6f2f7cc31f120e14b7628835cddd4cd7949874d9256ff6267"
+    },
+    "referenceCurrentContractDiff": "The recorded reference command used the earlier contract bytes. Current filesystem-family wording is clarified; file layout, CRC and facts remain unchanged. No claim that the current document hash was present during that command.",
+    "currentCorpusEqualsReferenceSnapshotParsed": true,
+    "scopedFormat": {
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/scoped-format.json",
+      "bytes": 2529,
+      "sha256": "768d01de9a89af12337af7791e45afd9e4151ace5378000c3177dbffeb5e93c3",
+      "sha256LF": "768d01de9a89af12337af7791e45afd9e4151ace5378000c3177dbffeb5e93c3"
+    },
+    "scopedFormatExitCode": 0,
+    "scopedFormatChangedSources": [],
+    "wholeFactsParsedEqual": true,
+    "authorNativeCompileAndRuntime": "not_run at this source-review point"
+  },
+  "reviewExecution": {
+    "fileReadsHashingAndJSONAssociationOnly": true,
+    "executedCandidateOrReferenceFunctions": false,
+    "cCompile": false,
+    "pythonReplay": false,
+    "goReplay": false,
+    "oldSuiteReplay": false,
+    "adb": false,
+    "device": false,
+    "build": false,
+    "helper": {
+      "path": ".build/task-journal-source-review.cjs",
+      "bytes": 12147,
+      "sha256": "2235bc705aa7546c6c922b36aa02157e5065af4cb0ee55688c9caeeca6b08bd0",
+      "sha256LF": "2235bc705aa7546c6c922b36aa02157e5065af4cb0ee55688c9caeeca6b08bd0"
+    }
+  },
+  "primaryDocumentation": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/flock.2.html",
+      "supports": "flock open-file-description association, independent opens and advisory/nonblocking scope"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+      "supports": "file synchronization does not replace directory-entry synchronization"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "supports": "open-file descriptions and NOFOLLOW/CLOEXEC/NONBLOCK limits, including ordinary disk IO latency"
+    }
+  ],
+  "limitations": [
+    "No C configure/build/runtime, Android binary/device/ARM runtime or actual 126-case result is certified by this static report.",
+    "CRC is accidental-corruption detection, not authentication, freshness, anti-rollback or authority. Payload is opaque and may contain only non-secret already-signed/public task data; DeliveryRecord JSON/revision bridge enforcement remains unfinished.",
+    "The nonblocking lock does not bound regular-file IO/fsync latency. Locks are advisory; malicious pointers, unstable/overlapping buffers, root, external same-UID lock deletion/writes and mutable caller directory FD are outside the contract.",
+    "The two-fork start gate does not force critical-section overlap; actual BUSY observation requires future raw evidence. The SIGKILL scenario covers only the durable-ACK-complete cut, not every write/rename/IO failure, reboot or power loss.",
+    "Foreign-owner negative, IO injection, all crash cuts, APP UID/noBackup/backup exclusion, production bridge/network/finality integration, iOS and full mobile/storage matrix remain not_run or unfinished.",
+    "No funds authorization, real wallet secret custody, signing, RPC, accepted chain receipt, full protocol freeze, professional approval, completed wallet/chain or software release follows from this bounded review."
+  ],
+  "productionAccepted": false,
+  "fundsAuthorized": false,
+  "trustedFinancialReceipt": false
+}

@@ -1,0 +1,1459 @@
+{
+  "review": "bounded cross-author integration source/evidence check; not named professional approval",
+  "scope": [
+    "anchor binds first identity, root/log inode and exact header/baseline; existing anchor missing log refused, unanchored old log not migrated",
+    "replay intent remains unresolved until exact target and same-run clean completion",
+    "HALT and any existing/unreadable fault marker refuse before logical boot/checkpoint/clean mutation",
+    "observed boot/clean/HALT errors stop handle and attempt O_EXCL fixed marker before release",
+    "marker cannot save and error-before-marker SIGKILL gaps retained; no all-IO/external freshness/physical EIO guarantee"
+  ],
+  "reports": [
+    {
+      "batch": "replay-enabled-anchor-20261015",
+      "exactArchive": "docs/progress/evidence/node-recovery-review-2026-10-16/exact-replay-enabled-anchor-20261015",
+      "commands": [
+        {
+          "name": "format",
+          "exitCode": 0
+        },
+        {
+          "name": "independent-anchor-reference",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-vet",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-boot",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-recovery",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-host",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-cli",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-metadata",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-workspace",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-stage",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-environment",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-boot-new-and-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-recovery-new-and-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-host-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-process-replay-anchor",
+          "exitCode": 0
+        }
+      ],
+      "allExitZero": true,
+      "groups": {
+        "boot": {
+          "top": 17,
+          "includingSubtests": 119,
+          "failed": 0
+        },
+        "recovery": {
+          "top": 6,
+          "includingSubtests": 31,
+          "failed": 0
+        },
+        "host": {
+          "top": 4,
+          "includingSubtests": 9,
+          "failed": 0
+        }
+      },
+      "producerProcessEvidence": {
+        "result": "passed",
+        "cuts": [
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_before_enable",
+            "imagesBeforeReopen": {},
+            "result": "complete_image_resynchronized_without_checkpoint"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_log_header",
+            "imagesBeforeReopen": {
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30037,
+                "sha256": "1244da365ecb64a5a604a921a7eca16e7a58bcc47b1588751287cca2d385c28c"
+              }
+            },
+            "result": "refused_without_startup_ack"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_anchor_opened",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 0,
+                "dev": 2096,
+                "ino": 30053,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30052,
+                "sha256": "130ae261a2145130cea76374e7a3c9c532dc26513995950d3a54e766537d743a"
+              }
+            },
+            "result": "refused_without_startup_ack"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_anchor_written",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30069,
+                "sha256": "50e71611ea17c7c6ebb9b702ffdd5814b6cac3bfb79381636b15aeabcc016be8"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30068,
+                "sha256": "2d8c5afde1f80f92e2ac773346238ccd36296044da83d5800cae46dc8c88e5bd"
+              }
+            },
+            "result": "complete_image_resynchronized_without_checkpoint"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_anchor_synced",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30086,
+                "sha256": "633a8c68ee83f800a598204a352c4365ce317dc4d69a5dd48be2f506e2df556b"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30085,
+                "sha256": "1862d7815fd2f559530a7ebe29e9d01af7aef5945d2eaa8a19bbbc938a90c4e6"
+              }
+            },
+            "result": "complete_image_resynchronized_without_checkpoint"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_intent_ack",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30103,
+                "sha256": "6411126e9bfb6f2b3630790426c2f49e3d25ba165146c83bbf03f67f9d837ae9"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 854,
+                "dev": 2096,
+                "ino": 30102,
+                "sha256": "3dcc717d06b4c4023723398acd7f3edd1c23203b9bf11aa947f6f33a5dac08d2"
+              }
+            },
+            "result": "refused_without_startup_ack"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_db_ack",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30119,
+                "sha256": "006afdc679f7629dd0c6f8c24f351a52c9a071a5f344e23b3be501fc5b93734d"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 854,
+                "dev": 2096,
+                "ino": 30118,
+                "sha256": "28996ef954d63a9130c780802eff4db3b3d20414707681e7e3cca02c41d701a1"
+              }
+            },
+            "result": "refused_without_startup_ack"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_success_ack",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30135,
+                "sha256": "da946d0bb41f61b43d7e475915338d0f8e62899a5863d60c43dffe93b4904fe4"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 854,
+                "dev": 2096,
+                "ino": 30134,
+                "sha256": "72756f08a8782d4ded7b52b6d3a876537ec757a794471decd3e640b60311dfdb"
+              }
+            },
+            "result": "refused_without_startup_ack"
+          },
+          {
+            "event": "replay_write_cut",
+            "revision": 2,
+            "stage": "replay_clean_closed",
+            "imagesBeforeReopen": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30151,
+                "sha256": "70bcfaa57a5f380866d2750dae4f9de4e8fc260556aca1f950e5f0c1aa08267c"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 854,
+                "dev": 2096,
+                "ino": 30150,
+                "sha256": "bd7cfe0e3b179489ff0ba19aba36c33f937d44c130beb0730f68f19da2e78247"
+              }
+            },
+            "result": "exact_clean_then_read_only_unclean_restart"
+          }
+        ],
+        "negativeImages": [
+          {
+            "kind": "missing",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30169,
+                "sha256": "2c37bc544479aadeeed20f670f886ccffe2845afc9ebfbd41429f93957c7b4c5"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30168,
+                "sha256": "7eae7d0ba58e995287bccc38664056f25ac4da3e63e9bc2049058c6872343149"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30169,
+                "sha256": "2c37bc544479aadeeed20f670f886ccffe2845afc9ebfbd41429f93957c7b4c5"
+              }
+            }
+          },
+          {
+            "kind": "identical_copy",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30185,
+                "sha256": "a2e00ed0a251e6bd26d2e42aa20bb7180c9290628b7fe36429baae785208d48f"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30184,
+                "sha256": "4393167ea113ea5b9fcf1dc02dd59cfd9c210bfcdaf409b1953d76cf67f4803d"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30185,
+                "sha256": "a2e00ed0a251e6bd26d2e42aa20bb7180c9290628b7fe36429baae785208d48f"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30186,
+                "sha256": "4393167ea113ea5b9fcf1dc02dd59cfd9c210bfcdaf409b1953d76cf67f4803d"
+              }
+            }
+          },
+          {
+            "kind": "new_empty_header",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30202,
+                "sha256": "17572eefd3509174275f78cc2f522c2fbfbff1ca75af140c10d2cc32385a179f"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30201,
+                "sha256": "b7c11a5fe46a14f295629be9fda9ba82d5b9c025cbed09c310db515f069f45c7"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30202,
+                "sha256": "17572eefd3509174275f78cc2f522c2fbfbff1ca75af140c10d2cc32385a179f"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30203,
+                "sha256": "b7c11a5fe46a14f295629be9fda9ba82d5b9c025cbed09c310db515f069f45c7"
+              }
+            }
+          },
+          {
+            "kind": "same_inode_wrong_header",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30219,
+                "sha256": "4d5fb2a157fca78638f3acac2be6aa4fefa71b85c29f91c9d25305705e25f096"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30218,
+                "sha256": "c1efcdd030eedd32987a22199eaea52a630cf68bb0599fcff545eca5a4b0ba22"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30219,
+                "sha256": "4d5fb2a157fca78638f3acac2be6aa4fefa71b85c29f91c9d25305705e25f096"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30218,
+                "sha256": "03004ff802aa8418eeb8647781758b2b21be2564961b819e48df06f97cad7710"
+              }
+            }
+          },
+          {
+            "kind": "wrong_baseline",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30235,
+                "sha256": "06fed60a97be93a2776752279999c5f1b7e6bfcb3c2fe2ca0f0903b2066b9134"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30234,
+                "sha256": "c50fcdf6aa9ee288c8b485305a36245f92351f43258cf0d8b1c5f52b9317c6b0"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30235,
+                "sha256": "d69bbbae9cc8a795d620cf235981a2e09bf8ac05f57804942cb45fcb1ef7fc76"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30234,
+                "sha256": "c50fcdf6aa9ee288c8b485305a36245f92351f43258cf0d8b1c5f52b9317c6b0"
+              }
+            }
+          },
+          {
+            "kind": "wrong_root_inode",
+            "original": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30251,
+                "sha256": "3e766c7a5f7e3830b465e5d15365ae070ee21550183bcf48f9e165648e34357e"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30250,
+                "sha256": "ab04baedb30fc6e9b2bdcb0172960106c3a3240064b3d04e09265d176fed92a8"
+              }
+            },
+            "altered": {
+              "infra-replay-enabled-v1": {
+                "bytes": 610,
+                "dev": 2096,
+                "ino": 30251,
+                "sha256": "bd9cbcd4de77f5d19a9ecbbb54ca9a8b9a2dcc1abc0309f01ee0ef8cb4d680fa"
+              },
+              "infra-replay-writes-v1.log": {
+                "bytes": 138,
+                "dev": 2096,
+                "ino": 30250,
+                "sha256": "ab04baedb30fc6e9b2bdcb0172960106c3a3240064b3d04e09265d176fed92a8"
+              }
+            }
+          }
+        ],
+        "actualSIGKILLs": 16,
+        "actualStartupAcks": 5,
+        "actualRefusals": 22,
+        "events": [
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:35181",
+            "instanceId": "68afc7c5d5c7ec6c3129ed840bbda8c43bccb7399d0e91617c6adf25895e6734",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "ccff773ff93bbba7902099d697350c74f09d820678f9117bcc22bde01953044f",
+              "runId": "d849afe8ad0e0fe6f72750feb993580a02a07757ab393f5c757c48b96c7d4fcd",
+              "bootSequence": "2",
+              "recovery": "unclean_restart",
+              "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+              "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+              "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "chainInitialized": false
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:42833",
+            "instanceId": "94c8d85cf0187137a35662dc5b3521d67b86d09956af9cd413cdc3dbc2fcc1e0",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "d32212929cc17ae44ad62dd56ee79fbc4a2bf514465b88798c3931b35c05ac27",
+              "runId": "3fb5928e9b0f4add2a12ebb8ab481e34824b8eb72c18c7c1025738f1d9c578cd",
+              "bootSequence": "2",
+              "recovery": "unclean_restart",
+              "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+              "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+              "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "chainInitialized": false
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:35121",
+            "instanceId": "d1b32f9177efcdeb9387cf13b09546dc46054fe5a9bccbc54d00c5541c33f395",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "e24704fb5dd0db8150b360373aea9cdc12b768bb6fc82a171c1f9d3b2b5e86f7",
+              "runId": "b6bb6ae11be8f37f8518f37913ec084ae0fd0cfe40f58438ec21f8e1dfe9d79c",
+              "bootSequence": "2",
+              "recovery": "unclean_restart",
+              "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+              "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+              "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "chainInitialized": false
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:38651",
+            "instanceId": "3e5b47e19695988f253df3d47c26cb6b788dd64220e7d347e0ce06bae0fc9cae",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "6d3bd77c85eacde70c14e1ad4fed499a118096dcf28e6efbd024fa5ea17b9a74",
+              "runId": "701ead0d6656236c42bc428c0fdad58423ccfadcdcaa8652ddd91bf391baa30e",
+              "bootSequence": "2",
+              "recovery": "clean_restart",
+              "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+              "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+              "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "chainInitialized": false,
+            "developmentRecovery": {
+              "meaning": "development_signed_state_recovery",
+              "trust": "unverified_development_state",
+              "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+              "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+              "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+              "revision": "2",
+              "accountCount": 2,
+              "fileBytes": "1222",
+              "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+              "recovery": "replayed_same_prefix",
+              "localDurable": true,
+              "finalized": false,
+              "productionAccepted": false,
+              "fundsAuthorized": false
+            }
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:39327",
+            "instanceId": "fcac8cf04298a37d472d64eff0a626ee603849748ca4406f2d7fca6cd45d08a9",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "6d3bd77c85eacde70c14e1ad4fed499a118096dcf28e6efbd024fa5ea17b9a74",
+              "runId": "2292a8553be7a419a117e462e3e4826c999a53daa8e54090232430772ea6a229",
+              "bootSequence": "3",
+              "recovery": "unclean_restart",
+              "configuredNetworkId": "1111111111111111111111111111111111111111111111111111111111111111",
+              "configuredChainIdLE": "2222222222222222222222222222222222222222222222222222222222222222",
+              "configuredGenesisHash": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "chainInitialized": false,
+            "developmentRecovery": {
+              "meaning": "development_signed_state_recovery",
+              "trust": "unverified_development_state",
+              "journalId": "4ef35f7e6ca22656dd47ee4cc8f196f6b2f486430ed70c643c3970e62ae27fa3",
+              "bootstrapId": "05b68feb24c93fa9fd6cb0e3dc706467902efc3f94f4edd9cb21b3ba3336074b",
+              "localStateId": "cfecd7c3956b1e5d2ed8a12539cde90ca84c2a933146225f88c7cc014086e803",
+              "revision": "2",
+              "accountCount": 2,
+              "fileBytes": "1222",
+              "fileHash": "51df7edcf4da19ec0e83febd8f2355d7a6780f9687916ea67b36697e35a13548",
+              "recovery": "replayed_same_prefix",
+              "localDurable": true,
+              "finalized": false,
+              "productionAccepted": false,
+              "fundsAuthorized": false
+            }
+          }
+        ],
+        "refusals": [
+          {
+            "reason": "replay_log_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:21 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_log_header/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat replay_log_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:21 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_log_header/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "replay_anchor_opened",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:21 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_anchor_opened/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat replay_anchor_opened",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:21 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_anchor_opened/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "replay_intent_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_intent_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\nkey not found\n"
+          },
+          {
+            "reason": "repeat replay_intent_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_intent_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\nkey not found\n"
+          },
+          {
+            "reason": "replay_db_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_db_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 753; replayed 3 keys in 2 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+          },
+          {
+            "reason": "repeat replay_db_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_db_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+          },
+          {
+            "reason": "replay_success_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_success_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 753; replayed 3 keys in 2 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+          },
+          {
+            "reason": "repeat replay_success_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/replay_success_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: unresolved or invalid checkpoint write intent; no automatic reset\n"
+          },
+          {
+            "reason": "missing",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:22 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-missing/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat missing",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-missing/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "identical_copy",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-identical_copy/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat identical_copy",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-identical_copy/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "new_empty_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-new_empty_header/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat new_empty_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-new_empty_header/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "same_inode_wrong_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-same_inode_wrong_header/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat same_inode_wrong_header",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-same_inode_wrong_header/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "wrong_baseline",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-wrong_baseline/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat wrong_baseline",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-wrong_baseline/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "wrong_root_inode",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-wrong_root_inode/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 503; replayed 2 keys in 1 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          },
+          {
+            "reason": "repeat wrong_root_inode",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:25:23 [JOB 1] WAL file /tmp/superfast-replay-enabled-anchor-20261015-ka8v8Q/enabled-wrong_root_inode/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: missing or mismatched replay enable anchor; no automatic adoption\n"
+          }
+        ],
+        "physicalPowerLossTested": false
+      },
+      "sourceManifestSha256": "e0b8ef1c1616448b9afeb15313584fc796ae929bb8d397cd3ff1d1fa156320a5"
+    },
+    {
+      "batch": "terminal-fault-latch-20261016",
+      "exactArchive": "docs/progress/evidence/node-recovery-review-2026-10-16/exact-terminal-fault-latch-20261016",
+      "commands": [
+        {
+          "name": "format",
+          "exitCode": 0
+        },
+        {
+          "name": "independent-fault-reference",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-vet",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-boot",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-recovery",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-host",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-cli",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-build-metadata",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-workspace",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-stage",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-environment",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-boot-new-and-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-recovery-new-and-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-host-affected",
+          "exitCode": 0
+        },
+        {
+          "name": "linux-process-terminal-fault",
+          "exitCode": 0
+        }
+      ],
+      "allExitZero": true,
+      "groups": {
+        "boot": {
+          "top": 18,
+          "includingSubtests": 72,
+          "failed": 0
+        },
+        "recovery": {
+          "top": 6,
+          "includingSubtests": 31,
+          "failed": 0
+        },
+        "host": {
+          "top": 4,
+          "includingSubtests": 9,
+          "failed": 0
+        }
+      },
+      "producerProcessEvidence": {
+        "result": "passed",
+        "cases": [
+          {
+            "label": "boot-not-written",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "boot",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": false
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30270,
+              "sha256": "f093c5fc19ab5592464873838fb3d182afe28e2c2b9d146d8deda62dca153468"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "boot-written-error",
+            "event": {
+              "diskClean": false,
+              "event": "terminal_fault_cut",
+              "kind": "boot",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30281,
+              "sha256": "8fff285f5272e805d833e6e57d3914723698676561c85224f408ecce294c3ceb"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "clean-not-written",
+            "event": {
+              "diskClean": false,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": false
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30294,
+              "sha256": "279ec656ae0c7212333f906cd55528e6d014bc8dcc78e51604db8a6ff19fab19"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "clean-written-error",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30307,
+              "sha256": "1f65bc171edca2af200e2c1906291ae8e502c93a688c0348e457e4e7924770e7"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "halt-not-written",
+            "event": {
+              "diskClean": false,
+              "event": "terminal_fault_cut",
+              "kind": "halt",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": false
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30320,
+              "sha256": "4d31241920c339c1957ce2e8922ddec3c4dfc74c7f2db9a4a80ede6b5d2b4dba"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "halt-written-error",
+            "event": {
+              "diskClean": false,
+              "event": "terminal_fault_cut",
+              "kind": "halt",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30333,
+              "sha256": "79949d2ef2f1a8a42c86029b1483f54cc88b5f96a3950cb22ef6ebbe98c42117"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_opened",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_opened",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 0,
+              "dev": 2096,
+              "ino": 30346,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_written",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_written",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30359,
+              "sha256": "a816b49f8239f9bf57cdd018beae6de6795600415f63ef5805c07e3b7529b07d"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_file_synced",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_file_synced",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30372,
+              "sha256": "1be80c26b330d3f355d77dee70ef08794a891867eda1afbb928acb4757551ec1"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_directory_synced",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_directory_synced",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30385,
+              "sha256": "5908c5650aea3cebad5417cf921bb67b5cdc42f387472d1783101e16f0174045"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_closed",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_closed",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30398,
+              "sha256": "4339dda71afc15eb741355aec86145d4042ed364c1fecad4b8577a6b01a4aeea"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "fault_ack",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_ack",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30411,
+              "sha256": "94b1ae29547157979ee972e308b00685df76d3edc681903e37a8328907205615"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-open",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "open",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": false
+            },
+            "result": "uncovered_absent_marker"
+          },
+          {
+            "label": "marker-zero",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "zero",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 0,
+              "dev": 2096,
+              "ino": 30437,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-partial",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "partial",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 17,
+              "dev": 2096,
+              "ino": 30450,
+              "sha256": "959d73eec8aad4b2cd5891060222fd807ec749dd61d9f042ecd01678b39d9b9c"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-short_nil",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "short_nil",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 17,
+              "dev": 2096,
+              "ino": 30463,
+              "sha256": "959d73eec8aad4b2cd5891060222fd807ec749dd61d9f042ecd01678b39d9b9c"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-full_error",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "full_error",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30476,
+              "sha256": "142c4ddbbf95cb0eefa000eff8a11801ae387188b816bbbfa8fcd9dc32f595ae"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-sync_before",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "sync_before",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30489,
+              "sha256": "b087c61dec3fba948ca885e5323031250f99a145e55a0934bfeefe57ac213c0b"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-sync_after",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "sync_after",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30502,
+              "sha256": "3978d5453cea8f12b3413404c3924eca3cddbae05e78e6bfd92411ce039aa576"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-directory_sync",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "directory_sync",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30515,
+              "sha256": "922287150f8c9461c83b21d4472190e0fdff35277a5d536ca9615d1f0806c4c7"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "marker-close",
+            "event": {
+              "diskClean": true,
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "close",
+              "observedStateError": true,
+              "stage": "fault_returned",
+              "written": true
+            },
+            "marker": {
+              "exists": true,
+              "bytes": 481,
+              "dev": 2096,
+              "ino": 30528,
+              "sha256": "582a7cf2b0a4cef4e936493c44320a9a0851882091e4d5f2ea94761c8cc96684"
+            },
+            "result": "refuse"
+          },
+          {
+            "label": "error-before-marker-kill",
+            "event": {
+              "event": "terminal_fault_cut",
+              "kind": "clean",
+              "markerMode": "",
+              "observedStateError": true,
+              "stage": "fault_before_open",
+              "written": true
+            },
+            "marker": {
+              "exists": false
+            },
+            "result": "uncovered_pre_marker_kill"
+          }
+        ],
+        "normalR03": {
+          "event": "initialization_cut",
+          "stage": "boot_synced"
+        },
+        "actualSIGKILLs": 23,
+        "actualStartupAcks": 3,
+        "actualRefusals": 40,
+        "events": [
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:36211",
+            "instanceId": "7359155ce4fd8b53ffad9632427a067a16745808377031ccafce41bb9140e3d5",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "4f2702ecb36733ff041cdabbe23596425dd9c6a6dfccf549f984446eda357f3d",
+              "runId": "9ccc9f4e87e9498a1b5e2784ad7cdbe05d6f659449757b5e59a0062e192cd0d3",
+              "bootSequence": "2",
+              "recovery": "clean_restart",
+              "configuredNetworkId": "0100000000000000000000000000000000000000000000000000000000000000",
+              "configuredChainIdLE": "0200000000000000000000000000000000000000000000000000000000000000",
+              "configuredGenesisHash": "0300000000000000000000000000000000000000000000000000000000000000"
+            },
+            "chainInitialized": false
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:39111",
+            "instanceId": "4adb4be1f9fadd0150537a1afe7b44cae71543da1f3821fcca649b41215ad262",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "11a0f2f53390523b81532bad6a625f2406117d5e236a4b0f723f1e1c2f1363e4",
+              "runId": "b37ee5c05f4496cc8169daa55ee1927184085e8a9caf475d79704e9ebf7655df",
+              "bootSequence": "2",
+              "recovery": "clean_restart",
+              "configuredNetworkId": "0100000000000000000000000000000000000000000000000000000000000000",
+              "configuredChainIdLE": "0200000000000000000000000000000000000000000000000000000000000000",
+              "configuredGenesisHash": "0300000000000000000000000000000000000000000000000000000000000000"
+            },
+            "chainInitialized": false
+          },
+          {
+            "event": "infra_started",
+            "endpoint": "http://127.0.0.1:42559",
+            "instanceId": "62c89f2bbe0b8a4975e6c3777287423a0df62e17b6090d049c9697de387a0f95",
+            "storage": {
+              "schemaVersion": "superfast.infra.storage.v1",
+              "storageId": "2afde8ed3433dbd5f1ded3607585b0e69982e2ee2fae66aa7284f51a7036c3ec",
+              "runId": "208de6f5c9cebc0ac17412eec75d11816b9639e7095d4e4ac54d6a30162183e6",
+              "bootSequence": "1",
+              "recovery": "initialization_recovered",
+              "configuredNetworkId": "0100000000000000000000000000000000000000000000000000000000000000",
+              "configuredChainIdLE": "0200000000000000000000000000000000000000000000000000000000000000",
+              "configuredGenesisHash": "0300000000000000000000000000000000000000000000000000000000000000"
+            },
+            "chainInitialized": false
+          }
+        ],
+        "refusals": [
+          {
+            "reason": "boot-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:57 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/boot-not-written/infra-kv-v1/000004.log with log number 000004 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat boot-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:57 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/boot-not-written/infra-kv-v1/000007.log with log number 000007 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "boot-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/boot-written-error/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat boot-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/boot-written-error/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "clean-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/clean-not-written/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat clean-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/clean-not-written/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "clean-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/clean-written-error/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat clean-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/clean-written-error/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "halt-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/halt-not-written/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat halt-not-written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/halt-not-written/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "halt-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/halt-written-error/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: halted recovery history; no automatic reset\n"
+          },
+          {
+            "reason": "repeat halt-written-error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:58 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/halt-written-error/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: halted recovery history; no automatic reset\n"
+          },
+          {
+            "reason": "fault_opened",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_opened/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_opened",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_opened/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "fault_written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_written/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_written",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_written/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "fault_file_synced",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_file_synced/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_file_synced",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_file_synced/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "fault_directory_synced",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_directory_synced/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_directory_synced",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_directory_synced/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "fault_closed",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_closed/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_closed",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_closed/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "fault_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_ack/infra-kv-v1/000002.log with log number 000002 stopped reading at offset: 764; replayed 3 keys in 2 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat fault_ack",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:36:59 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/fault_ack/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-zero",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-zero/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-zero",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-zero/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-partial",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-partial/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-partial",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-partial/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-short_nil",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-short_nil/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-short_nil",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-short_nil/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-full_error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-full_error/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-full_error",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-full_error/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-sync_before",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-sync_before/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-sync_before",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:00 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-sync_before/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-sync_after",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-sync_after/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-sync_after",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-sync_after/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-directory_sync",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-directory_sync/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-directory_sync",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-directory_sync/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "marker-close",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-close/infra-kv-v1/000005.log with log number 000005 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          },
+          {
+            "reason": "repeat marker-close",
+            "exitCode": 1,
+            "stderr": "2026/10/16 08:37:01 [JOB 1] WAL file /tmp/superfast-terminal-fault-latch-20261016-jc64Hl/marker-close/infra-kv-v1/000008.log with log number 000008 stopped reading at offset: 0; replayed 0 keys in 0 batches\ninfra: terminal persistence fault latched; no automatic reset\n"
+          }
+        ],
+        "injectedStateWriteErrors": true,
+        "physicalDeviceEIOTested": false,
+        "physicalPowerLossTested": false
+      },
+      "sourceManifestSha256": "e7fbf72e1dde86271c281895004d50b51b9120d5205bb5dc33870fb4578a9819"
+    }
+  ],
+  "noTestsRerun": true,
+  "newIntentAnchorCloseWipApproved": false,
+  "ci": {
+    "syntaxAndPlan": "passed",
+    "actualLinuxGate": "not_run",
+    "race": "not_run",
+    "remote": "not_run"
+  }
+}

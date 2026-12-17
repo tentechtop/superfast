@@ -1,0 +1,166 @@
+=== RUN   TestIndependentTimeoutBootstrapFacts
+=== RUN   TestIndependentTimeoutBootstrapFacts/base
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutBootstrapFacts/same-state-different-order
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutBootstrapFacts/changed-weight
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutBootstrapFacts/changed-key-binding
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutBootstrapFacts/changed-given-rules-profile
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutBootstrapFacts/exact-two-thirds-denominator
+    journal_linux_test.go:464: timeoutjournal: LOG_PATH
+=== NAME  TestIndependentTimeoutBootstrapFacts
+    journal_linux_test.go:479: 6 new bootstrap/domain facts
+--- FAIL: TestIndependentTimeoutBootstrapFacts (0.05s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/base (0.01s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/same-state-different-order (0.01s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/changed-weight (0.01s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/changed-key-binding (0.01s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/changed-given-rules-profile (0.01s)
+    --- FAIL: TestIndependentTimeoutBootstrapFacts/exact-two-thirds-denominator (0.01s)
+=== RUN   TestIndependentTimeoutHistoryFacts
+=== RUN   TestIndependentTimeoutHistoryFacts/advance-one-two-max
+    journal_linux_test.go:491: timeoutjournal: LOG_PATH
+=== NAME  TestIndependentTimeoutHistoryFacts
+    journal_linux_test.go:549: new exact TC1/TC2/MaxUint64 history, crypto replay and actual file facts
+--- FAIL: TestIndependentTimeoutHistoryFacts (0.02s)
+    --- FAIL: TestIndependentTimeoutHistoryFacts/advance-one-two-max (0.01s)
+=== RUN   TestIndependentTimeoutRefusalsNoWrite
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-networkID
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-chainIDLE
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-genesisHash
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-height
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-rulesDigest
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-setDigest
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/context-parentHash
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/wrong-certificate-kind
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/noncanonical-bitmap-padding
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/trailing-certificate-byte
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/valid-point-wrong-exit-signature
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/exact-two-thirds-full-denominator
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/sparse-signers-offline-weight-retained
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/same-target-after-two-acks
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/late-lower-target-after-two-acks
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/max-target-cannot-advance-again
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== RUN   TestIndependentTimeoutRefusalsNoWrite/record-budget-no-write
+    journal_linux_test.go:560: timeoutjournal: LOG_PATH
+=== NAME  TestIndependentTimeoutRefusalsNoWrite
+    journal_linux_test.go:584: 17 fixed new append refusals, each zero receipt/no state/no file change
+--- FAIL: TestIndependentTimeoutRefusalsNoWrite (0.12s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-networkID (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-chainIDLE (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-genesisHash (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-height (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-rulesDigest (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-setDigest (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/context-parentHash (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/wrong-certificate-kind (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/noncanonical-bitmap-padding (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/trailing-certificate-byte (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/valid-point-wrong-exit-signature (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/exact-two-thirds-full-denominator (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/sparse-signers-offline-weight-retained (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/same-target-after-two-acks (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/late-lower-target-after-two-acks (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/max-target-cannot-advance-again (0.01s)
+    --- FAIL: TestIndependentTimeoutRefusalsNoWrite/record-budget-no-write (0.01s)
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/complete-file-truncated-tail
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want LOG_CORRUPT
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/different-bootstrap-header
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want LOG_HEADER
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-bad-frame-domain
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_FRAME
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-target-mismatch
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_TARGET
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-bad-signature
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_BLS_VERIFY
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-context-mismatch
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_TC_CONTEXT
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-non-increasing-target
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_NO_ADVANCE
+=== RUN   TestIndependentTimeoutBadReplayPreservesFile/self-consistent-wrong-kind
+    journal_linux_test.go:598: error got timeoutjournal: LOG_PATH want REPLAY_TC_KIND
+=== NAME  TestIndependentTimeoutBadReplayPreservesFile
+    journal_linux_test.go:607: 8 new complete-file replay refusals
+--- FAIL: TestIndependentTimeoutBadReplayPreservesFile (0.07s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/complete-file-truncated-tail (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/different-bootstrap-header (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-bad-frame-domain (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-target-mismatch (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-bad-signature (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-context-mismatch (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-non-increasing-target (0.01s)
+    --- FAIL: TestIndependentTimeoutBadReplayPreservesFile/self-consistent-wrong-kind (0.01s)
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/namespace
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/empty-members
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/member-cap
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/nil-weight
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/zero-weight
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/wide-weight
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-id
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-key-id
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-pk-new-key-id
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/bad-pk
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/bad-pop
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/unselected-member-bad-pop
+=== RUN   TestTimeoutBootstrapRejectsAliasesAndBadPoP/replay-record-cap
+--- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP (0.02s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/namespace (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/empty-members (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/member-cap (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/nil-weight (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/zero-weight (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/wide-weight (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-id (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-key-id (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/duplicate-pk-new-key-id (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/bad-pk (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/bad-pop (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/unselected-member-bad-pop (0.00s)
+    --- PASS: TestTimeoutBootstrapRejectsAliasesAndBadPoP/replay-record-cap (0.00s)
+=== RUN   TestTimeoutDetachedViewsSharedCloseAndConcurrentNoAdvance
+    journal_linux_test.go:665: timeoutjournal: LOG_PATH
+--- FAIL: TestTimeoutDetachedViewsSharedCloseAndConcurrentNoAdvance (0.02s)
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/exact-preio-limit
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/mixed-limit-io
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/unknown
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/invalid-ack
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/actual-foreign-header-receipt
+    journal_linux_test.go:823: timeoutjournal: LOG_PATH
+=== RUN   TestTimeoutUnknownAppendAndReceiptPoison/actual-directory-guard
+    journal_linux_test.go:854: timeoutjournal: LOG_PATH
+--- FAIL: TestTimeoutUnknownAppendAndReceiptPoison (0.07s)
+    --- PASS: TestTimeoutUnknownAppendAndReceiptPoison/exact-preio-limit (0.01s)
+    --- PASS: TestTimeoutUnknownAppendAndReceiptPoison/mixed-limit-io (0.01s)
+    --- PASS: TestTimeoutUnknownAppendAndReceiptPoison/unknown (0.01s)
+    --- PASS: TestTimeoutUnknownAppendAndReceiptPoison/invalid-ack (0.01s)
+    --- FAIL: TestTimeoutUnknownAppendAndReceiptPoison/actual-foreign-header-receipt (0.01s)
+    --- FAIL: TestTimeoutUnknownAppendAndReceiptPoison/actual-directory-guard (0.01s)
+=== RUN   TestTimeoutJournalKillHelper
+    journal_linux_test.go:877: subprocess-only helper; not an acceptance pass
+--- SKIP: TestTimeoutJournalKillHelper (0.00s)
+=== RUN   TestTimeoutActualDurableACKSIGKILLReopen
+    journal_linux_test.go:956: invalid character '-' in numeric literal
+--- FAIL: TestTimeoutActualDurableACKSIGKILLReopen (0.03s)
+FAIL

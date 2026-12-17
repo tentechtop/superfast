@@ -1,0 +1,149 @@
+{
+  "format": "superfast.f6.quote-report-cross-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-12T08:33:01.560Z",
+  "reviewer": "/root/quote_wire_owner",
+  "reviewKind": "cross-author read-only static review of test, independent reference and fixed corpus",
+  "status": "passed_scoped_static_review",
+  "testsRunByReviewer": false,
+  "goOrPythonExecutedByReviewer": false,
+  "ownProductionImplementationReviewed": false,
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/protocol/quotewire/wire_test.go",
+      "bytes": 12776,
+      "rawSha256": "ec0599b7e15339cc045f86956e76680008b79f26b48b62fa515d6f4313569fac",
+      "lfSha256": "ec0599b7e15339cc045f86956e76680008b79f26b48b62fa515d6f4313569fac"
+    },
+    {
+      "path": "tests/vectors/oracle/quote_report_reference.py",
+      "bytes": 15694,
+      "rawSha256": "ab07c6f8b5a1cbdf05613695b874fba9b945d03ae4ffa19884fa08c232f9eb10",
+      "lfSha256": "ab07c6f8b5a1cbdf05613695b874fba9b945d03ae4ffa19884fa08c232f9eb10"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-report-v0.1.json",
+      "bytes": 100263,
+      "rawSha256": "84667a2089aa7864fbb1fd64e71c1447e12ff205052db53b0297be0b684ddc32",
+      "lfSha256": "84667a2089aa7864fbb1fd64e71c1447e12ff205052db53b0297be0b684ddc32"
+    }
+  ],
+  "consumption": {
+    "totalFixedFacts": 73,
+    "allFixedFactsConsumedByGoControlFlow": true,
+    "vectors": {
+      "count": 8,
+      "goTest": "TestFixedIndependentReportFacts",
+      "ids": [
+        "all-zero-none",
+        "all-zero-some-zero",
+        "distinct-none",
+        "distinct-some",
+        "all-fields-maximum-some",
+        "chainID-highest-bit",
+        "price-highest-bit",
+        "syntactic-zero-price-255-decimals-reversed-validity"
+      ]
+    },
+    "decodeCases": {
+      "count": 53,
+      "accepted": 2,
+      "rejected": 51,
+      "goTest": "TestFixedIndependentRejectFacts",
+      "ids": [
+        "none-truncated-0",
+        "none-truncated-1",
+        "none-truncated-7",
+        "none-truncated-8",
+        "none-truncated-9",
+        "none-truncated-10",
+        "none-truncated-11",
+        "none-truncated-106",
+        "none-truncated-170",
+        "none-truncated-202",
+        "none-truncated-410",
+        "none-truncated-411",
+        "none-truncated-443",
+        "none-truncated-475",
+        "none-truncated-507",
+        "none-truncated-508",
+        "none-truncated-509",
+        "none-truncated-516",
+        "none-truncated-524",
+        "none-truncated-532",
+        "noncandidate-length-534",
+        "noncandidate-length-535",
+        "noncandidate-length-536",
+        "noncandidate-length-537",
+        "noncandidate-length-538",
+        "noncandidate-length-539",
+        "noncandidate-length-540",
+        "domain-byte",
+        "keyidentity-domain",
+        "consensus-domain",
+        "format-zero",
+        "format-high-byte",
+        "purpose-zero",
+        "purpose-unknown",
+        "none-unknown-option",
+        "some-unknown-option",
+        "none-length-with-some-tag",
+        "some-length-with-none-tag",
+        "some-appended-byte-over-cap",
+        "none-single-trailing-byte",
+        "bad-tag-at-invalid-length",
+        "domain-before-short-payload",
+        "version-before-purpose",
+        "purpose-before-short-payload",
+        "config-zero-input",
+        "config-zero-output",
+        "config-input-over-hard-cap",
+        "config-output-over-hard-cap",
+        "config-before-input",
+        "input-before-domain",
+        "none-input-exact-limit",
+        "some-input-exact-limit",
+        "some-one-byte-under-input-limit"
+      ]
+    },
+    "encodeCases": {
+      "count": 12,
+      "accepted": 2,
+      "rejected": 10,
+      "goTest": "TestFixedIndependentRejectFacts",
+      "ids": [
+        "none-exact-output-budget",
+        "some-exact-output-budget",
+        "none-output-one-byte-short",
+        "some-output-one-byte-short",
+        "config-zero-input",
+        "config-zero-output",
+        "config-input-over-cap",
+        "config-output-over-cap",
+        "none-host-nonzero-value",
+        "unknown-version",
+        "output-before-version-and-option",
+        "config-before-output-version-option"
+      ]
+    },
+    "uniqueIDsRequiredWithinEachFamily": true,
+    "nullErrorExplicitlyHandledAsAcceptance": true,
+    "completeLayoutAndScopeChecked": true
+  },
+  "additionalStaticRanges": {
+    "declaredLeafFieldBindingSubtests": 26,
+    "strictPrefixIterations": 1074,
+    "prefixCalculation": "533 + 541",
+    "countsAreStaticControlFlowNotActualPassResults": true
+  },
+  "findings": [],
+  "unclosedFindings": 0,
+  "notCovered": [
+    "Execution, builds, Go/Python actual outcomes or native ELF/provider association",
+    "Review of the reviewer-authored production wire.go implementation",
+    "Signing suite/envelope, reporter or market eligibility, historical nonce/key authority",
+    "Authenticated snapshot/unique-position weight, coverage, half-weight choice or freshness",
+    "Source proof/data availability, real network path, chain confirmation or risk application",
+    "Wallet funds, Android/iOS/race, remote CI, named professional review or complete protocol freeze"
+  ]
+}

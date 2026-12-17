@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-10-11T16:12:57.869Z",
+  "scope": "Current batch checks only; no new Go/SDK business tests or safety/native acceptance",
+  "checks": {
+    "windowsPrerequisites": {
+      "exitCode": 1,
+      "result": "failed",
+      "evidence": "prerequisites-host.json"
+    },
+    "windowsV145Build": {
+      "exitCode": 1,
+      "result": "failed",
+      "evidence": "v145-build-failed.log"
+    },
+    "powershellParse": {
+      "result": "passed",
+      "errors": 0
+    },
+    "outputPathRejection": {
+      "result": "passed",
+      "packageJsonChanged": false
+    },
+    "format": {
+      "result": "passed",
+      "exitCode": 0
+    },
+    "sourceBoundary": {
+      "result": "passed",
+      "exitCode": 0
+    },
+    "diffWhitespace": {
+      "result": "passed",
+      "exitCode": 0
+    },
+    "localDocumentLinks": {
+      "result": "passed",
+      "count": 52
+    },
+    "handoffSync": {
+      "result": "passed",
+      "sourceFiles": 207,
+      "sourceSha256": "008915e96ce663d524564b8d1962de429e9629846984b4be516e9bb0ec304305"
+    },
+    "handoffCheck": {
+      "result": "passed",
+      "sourceDrift": false
+    },
+    "runtimeNuget": {
+      "result": "passed",
+      "wholeFileVerification": "download-observation.json"
+    },
+    "aiModelDiscovery": {
+      "result": "passed",
+      "scope": "GET models only, no inference"
+    }
+  },
+  "notRun": [
+    "adminNativeSuccessfulBuild",
+    "WindowsInstaller",
+    "iOSNative",
+    "AIInferenceReasoningToolsAndSettings"
+  ],
+  "unchangedBlockers": [
+    "dependencySecurity",
+    "completeProtocolFreeze",
+    "professionalReview",
+    "fullMobileAcceptance"
+  ]
+}

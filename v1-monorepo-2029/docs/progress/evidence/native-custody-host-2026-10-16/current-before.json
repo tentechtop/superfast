@@ -1,0 +1,3581 @@
+{
+  "schemaVersion": 1,
+  "planVersion": 1,
+  "updatedAt": "2026-10-16T01:14:33.950Z",
+  "summary": {
+    "stage": "M0",
+    "deliveryStatus": "not_release_ready",
+    "implemented": [
+      "Go 本机只读进程运行 API，无链，ready=503",
+      "单一 runtime schema、生成 Go/TS 与共享 SDK",
+      "RN 钱包及 RN/RNW 管理端模板、共用原生页面实底壳",
+      "本机基础门禁及真实节点/SDK 测试；远程 CI 仅配置",
+      "F1 待审文档：逐消息候选、模型任务、ADR 和 F1–F8 冻结清单",
+      "Windows x64 节点便携预览 ZIP，实际进程 runtime/live=200、ready=503；非桌面安装器",
+      "Android两端四份最新preview构建/源码新鲜度及Android16 ARM两端安装/首屏/admin默认tab语义通过；钱包x86模拟器只读连接另有本批证据，实体手机新包连接仍未验收",
+      "Windows 私有 .NET10.0.401 完整ZIP/逐文件/执行/复用验证通过；前置SDK分项通过，VS/v145/DesktopBridge仍不合格",
+      "共享只读运行查询的迟到响应/取消/快照过期/后台及工作区隔离；完整SDK/真实HTTP回归19/19，原生生命周期实操另待验收",
+      "F1独立SafetyCore/算术/反例工具：单view528929状态完整，三view各100000状态预算中断；v0.1.1前置澄清、17模型回归/8冻结拒绝回归及作者映射/独立AI工程审查，非完整共识或专业批准",
+      "F1独立单key Recovery模型/契约：28回归、68见证/48崩溃切点、7变体/4假设负探针，view0两个有限范围穷尽；view0/1各100000状态中断，真实磁盘/组合/专业审查未通过",
+      "F1独立两高度Handoff资格模型/契约：31回归、4个指定有限图完整、35见证/15崩溃切点、8错误变体反例、268输入与50源码绑定/独立事实重放；非真实签票/完整共识组合或专业冻结",
+      "Android16 x86_64模拟器钱包preview真实安装/同源摘要、readonly连接/过期/手动刷新/前后台/清除/取消/错误与空状态字号1.3分项通过；无账户/签名/转账/AI业务",
+      "F2离线Borsh原语参考代码/严格资源与host边界，Node137tests/127固定字节、Python独立127/235派生对照及独立工程审查；未接入Go/RN或真实通信，F2仍draft",
+      "F2 Go有界Borsh原生类型候选；Linux amd64三个ELF实际WSL运行/vet/原生单测，固定127资料124符合+3精确JS宿主不适用、Python235字节核对及独立工程探针通过；未接入节点运行入口/P2P/资金。",
+      "F2三命题preimage/context独立draft Go包复用Borsh，显式chainID容器与域/版本/用途/严格长度；Linux ELF原生6顶层/10固定独立向量与Python10字节事实通过；未计算hash/签名/证书、未接入运行入口，独立/专业审查not_run。",
+      "F2三命题SHA256 ID及COMMIT→PREPARE精确字段/ID关联的独立draft Go包，复用contextwire；Linux ELF实际7顶层/33PASS、Python10hash+4link事实及两个错误变体拒绝；无签名/证书/链或资金，独立/专业审查not_run。",
+      "F2规范signer位图/复制历史集合上下文与完整分母精确3Y>2W的draft Go组件；Linux ELF实际7顶层34PASS、Python15固定字节/整数事实及两个故意错误变体拒绝；不认证集合/权益/KeyID/BLS/QC，不接入运行链/钱包，独立专业审查not_run。",
+      "历史F2-BLS阶段材料：MinPK/PoP与QC1/QC2/TC布局及48未执行完整验收案例，材料门禁通过；后续实际密码学/字节分项由新增F2-CORE记录，不自动通过该全域契约。",
+      "F2独立Go测试模块严格G1/G2非identity压缩点候选，gnark v0.19.2锁定校验/许可证、28Python数学事实与Linux实际5顶层/33PASS；不选生产依赖，不实现PoP/验签/证书，专业未审。",
+      "节点contextstream代码参考sol的有界帧/完整IO/读写隔离，复用既有contextwire/Borsh；Linux实际net.Pipe固定字节/短IO/并发/半包取消等10顶层/21PASS；无已认证P2P监听器或链运行入口。",
+      "F2真实MinPK/POP候选：隔离Go包严格PoP生成opaque已验证key/同raw消息聚合验签，重复key/identity拒绝；独立py_ecc固定5key/32cases与Linux6顶层58PASS，通过独立工程审查，生产provider/专业未选未审。",
+      "节点certwire完整QC1/QC2/TC字节与严格inline/linkage，Unverified输出；独立Python15cases/隔离test快照全分母/PoP/两阶段组合，Linuxcert6/21与interop4/34PASS，旧77源/节点依赖保持；无历史权威/最终性/运行链资金。",
+      "网络域分离keyidentity指纹/声明签名与严格公开点候选，Linux8/45；唯一stakeview共识/治理分开计权/完整分母/承诺，Linux7/42；独立四声明/9cases组合Linux3/38，全部未认证历史。",
+      "钱包共享authorization.ts逐笔原始字节/context/修订/显示与模拟绑定、一次消费/后台/过期/clockfailclosed，TS/Node14/45及另一作者工程审查通过；未接真实UI/Hermes/安全存储/签名。",
+      "Linux-only durablelog真实同步append候选：每Open file/dir同步、同inode flock/无symlink/hardlink/严格mode/type、复制handle共享状态/poison；rootfs0xef53实际17功能top+1helper/80PASS、ACK后SIGKILL与26独立/478prefix；无生产DB/完整Recovery/antirollback/签名权限。",
+      "F7 safetyrecord/safetylog严格完整Bind/Intent/Halt与固定key/七字段Context、同phase/view重复/冲突拒绝、EXIT记录floor、成功显式Halt重开保留；实际Linux24功能top+1helper/145PASS、3 child ACK后SIGKILL与独立36/26/5/1610字节语义资料及工程审查分项。非Safe1/完整恢复/防回滚或签名权限。",
+      "F3账户交易/费用、F4PoS生命周期/准入/经济、F5治理/升级集中draft与跨域衔接：25资料状态/32转换/43参数/37不变量、37业务验收not_run/24blocking。新增严格材料gate首轮28/修订30metadata tests及三个跨作者静态审查，不执行账本或授签。",
+      "F6 quotemedian纯算术候选：唯一本金/validator委托合并与报告唯一、精确超256权重、fullsupplied/reporting分开、半数返回中位区间；独立Py19(9+/10-)/8anchors、实际Linux7top/32PASS。没有scope/资格认证/coverage/时效/链确认或风险应用。",
+      "F6市场/现货永续/Oracle与SuperEVM、F8钱包管理Agent集中draft与integration：44资料状态/32描述转换/26参数/28不变量，27业务验收not_run/26blocking；严格材料gate和独立cross/source审查分项，不是完整业务/冻结。",
+      "F6 Hyperliquid oraclePx只读HTTP/TLS采集与strict精确positive量化：Linux当前15top108PASS/独立Python22case，完整source/raw/ELF/provider及工程审查。签名报告/资格/coverage/时效/链确认/风险与钱包资金未接入。",
+      "F6 quotewire完整unsigned Borsh声明/独立SHA256 ReportID候选：533/541 Option、网络/市场/轮次/nonce/key/snapshot/unit/source/time全部绑定，Linux7top106PASS/独立73字节事实/工程审查。无签名suite或报价资格/价格生效权限。",
+      "F6独立quote-proof模块真实singlekey MinPK/POP完整raw验签与SFQKEY01网络/版本专用KeyID，opaque Match/失败零值；Linux5top77PASS、独立64cases8names2PoPs/实际provider与工程审查。无生产suite或报价历史资格/ValidPrice、未改node依赖。",
+      "F6隔离quote-set模块将真实raw签名Match与显式市场轮次/快照/key/source/资格声明匹配、唯一权益计权，三given总量/规范报告引用/中位区间；Linux6top78PASS、独立60cases9raw2PoP/12anchors、25source及工程审查。声明表未认证，不是AcceptedReport/ValidPrice或真实链钱包资金。",
+      "F2/F3 accountwire完整原生转账/关闭未签声明：网络/规则/20byte主体/代际nonce/有效高度/全部费用预算/目标金额固定317/285byte，关闭隐藏金额拒绝；Linux4top107PASS、独立87cases4full6anchors/12source及工程审查。无签名/TxID/账户费用执行或钱包资金。",
+      "F8钱包/admin共用accountIntent严格unsigned codec：完整16字段317/285byte、5u64规范字符串/LE256精确格式、hostintrinsic复制；RNBabel实际Node7top302PASS、160新host事实/旧87验证新TS、HermesHBC98编译dump分项。未执行Hermes/设备、无签名/资金业务，新src未打APK。",
+      "F8独立Android16 x86_64/Hermes Release账户codec诊断实际327/327PASS、24190断言/251资料/1204prefix/0错误，5不支持特性不计通过；17MB独立APK、真实安装字节/PID日志及sourceMap/工程审查绑定。无生产APP资金签名/账本/Agent，ARM与iOS另待。",
+      "F2/F3隔离account-proof真实secp256k1 low-s恢复与完整raw sender20byte匹配，专用digest/envelope/候选ID、opaqueMatch/失败零/复制；Linux7top85PASS/13cmd0/15bindings，独立70facts7正63拒/4full/16tamper/6anchors及1528prefix。无Sign/生产node依赖/账户有效性或钱包资金设备签名。",
+      "F8共享accountReview完整raw→17精确详情/三domain完整raw+source绑定与七scope核对，复用旧authorizationreview/inspect/epoch失效，无confirm/consume/签名资金；RNBabelNode76/76/21top，真实Android16x86_64Hermes14/14/275assertions/4fullfacts及APK/map/PID同源。产品页面/可信账户模拟/逐笔签名未接。",
+      "F3 accountplan纯给定-state转账/关闭预计算，完整raw/scope/height/nonce代际/资源费用/M/目标溢出校验、宽整数守恒、关闭墓碑和receiver序列保留/opaque复制/失败零；Linux4top111PASS/13cmd0/11bindings，独立75plan16正59拒+16分类/9anchors。无Apply/Commit/签名/可信模拟或真实账本，生产依赖及入口不变。",
+      "F3/F6/F8账户序列比较材料保留历史8场景not_run；用户2026-10-13实际选择A共同永久序列+owner本链代际封装，关闭使旧代际未执行封装失效、EVM提交工具适配；方向等待已解除，完整规则/执行/专业与生产资金仍未完成。",
+      "双对话协作文件所有权保持：本对话钱包/Android/全局集成，新对话隔离节点账户状态；钱包生命周期分项已完成，节点专属交付尚未观察到，生产依赖不变。",
+      "F8共享RN原生声明核对生命周期：固定AppState/Androidblur-focus/JSI单调TTL/清理销毁；Node65/65，实际Android16x86_64Hermes同PID117断言/13真实事件/0错误，三失败修复保留；无可信状态/设备签名资金。",
+      "F3 accountledger隔离开发store复用Plan、opaque句柄/revision/raw重算和一次内存发布、费用/永久nonce代际/关闭重开；节点交付Windows13top46/Linux46/Py13sc43facts经独立源码与raw/ELF复核，候选登记。race/并发Snapshot实际取样保证/耐久/可信状态与真实链资金仍未完成。",
+      "F8共享accountProjection精确费用/余额/M/关闭nonce代际给定状态计算，Node202/202和实际Android16x86_64Hermes100/100/10529断言，同源APK/maps/安装/PID及独立工程审查通过；正则误判由原模块29/29否定并纠正。无可信账户模拟/设备签名/真实资金。",
+      "F8共享accountProjectionReview将完整raw/source/592byte精确给定投影与native核对失效组合，955/923完整三domain carrier/固定错误/opaque句柄；Node110、actualAndroidHermes78/2797assertions具体过期拒绝与同源artifact审查。无可信模拟/用户签名许可，新组合真实HOME/blur未实测。",
+      "WALLET-AI-CHAT产品批次：两端Android16 x86_64实际设置/10模型/思考low/保存/中文文本，wallet冷PID恢复与adminworkspace/cancel分项；共享nativeAPI凭据与no-redirectHTTP。无创建/导入、钱包签名、交易工具、资金或长期记忆，未测native边界及iOS另待。",
+      "F8共享accountEnvelope严格398/366bytes及未认证输出；真实TS→隔离LinuxGo stdin60packets22client编码38保留原拒绝资料，5密码学匹配55拒绝，独立source/raw/provider/ELF关联。没有创建导入/设备签名/可信账户模拟/生产提交或回执，新源码未打APK。",
+      "F8隔离walletrecovery固定英文BIP39/纯Unicode15NFKD/BIP32 exact path与20byte公开地址；修复stream-safe自动CGJ语义，独立101公开facts66正35拒/13rel/24seed锚、实际Linux9top160PASS及独立关联。只是创建导入算法前置，无设备秘密/签名/产品恢复或资金回执。",
+      "F3隔离完整签名到账户提交组合前置：实际共享TS6编码→Linux密码学Match/完整计算→owned accountledger重算/一次内存发布及10完整开发回执；8cmd0/7top46PASS、独立公开31场景70操作与工程审查。未接产品/RPC，给定状态无权威，非耐久/最终确认/资金。",
+      "F8原生内部签名provider前置：官方libsecpv0.8锁定/189源、C opaque signer与严格32byte RFC6979 low-s输出；实际Androidx86_64公开9vectors156assertions0fail，6签名经旧shared和Linux恢复器完整匹配。ARM64仅构建，无产品秘密/Keystore/用户授权或资金。",
+      "F8本地密文容器结构前置：固定165AAD/182..4277blob、严格完整C值/固定拒绝/失败零；独立47公开合成事实和实际Androidx86_64 47cases224assertions0fail，ARM64仅构建。恢复地址方案当时待答，现已实际选择A，原生安全保管/用户签名与完整钱包业务仍未完成。",
+      "F8Android系统包装钥匙内部适配：真实Keyguard/固定walletIDalias、每操作认证AES256/GCM与KeyInfo/CryptoObject准备。actualAPI36shellUID旧21拒绝复用、新6检查0fail，无安全锁且无key；用户暂不设锁，生成/认证/AEAD/真实APP仍未通过。",
+      "F8共享transactionDelivery已签任务步骤提交/查询/恢复候选：先CAS耐久再发送、未知先查同ID、ACK非final、同字节有界重试、proof重验、取消与队列背压；独立Node消费者及host文件重开分项。生产journal/可信网络最终回执/APP Agent与逐笔签名仍未接。",
+      "F8 Android C任务日志/CAS候选：固定ID/严格UIDmode单链接/独立flock/完整文件及目录同步与重开；独立16文件事实，actual shellUID126中120通过/6硬链接样本相关失败，新增probe3EACCES/guardnot_run。真实APP/JNI/可信payload/最终回执资金未接，最终probe有限独立证据审查已于2026-10-14补齐；真实guard/APP仍未完成。",
+      "F8 strict deliveryJournal共享日志适配：复用原记录校验，规范ASCII JSON/task-step/native修订完整绑定、CAS前当前任务核对/不可替换签名原字节/取消与终态保持/坏ACK停止；新脚本61与新增停止计数回归修复1通过。未接JNI/APP/C真实端口，范围内独立审查已补齐，真实原生及链钱包闭环未完成。",
+      "节点accountjournal新实际Linux文件提交/重开恢复：固定完整bootstrap/namespace与scope，shadow完整账务校验和新层预分配→真实追加→一次发布，重复原raw不重复扣款/写入，未知IO停止和坏重放拒绝。新独立事实与实际文件/竞争/强杀恢复通过并审；仍给定未签名开发状态，没有生产运行接口、可信链、共识、质押或钱包资金闭环。",
+      "完整已签envelope到账户真实单日志衔接：原proof和私有executor shadow完整验签/账务→实际Append→一次publish，记录完整候选TxID/原字节并重开再验签/重放。新Linux完整state/query/竞争/强杀恢复实际通过并独立审查，旧331artifact保持；仍给定开发状态，没有正式main/RPC、可信链/最终性或设备签名和质押业务。",
+      "F1新增纯pacemaker单轮响应窗口整数分析：固定全分母/声明R、leader已耗时与每人deadline、两阶段及时票权/强allR条件、第四leg形成QC2/第五leg迟DECIDE；独立18完整资料及新Node23消费者关联通过。只是给定未认证前提的条件算术，旧协议/模型保持，完整活性/隐藏锁/真实共识与资金未完成。",
+      "当前F1 v0.1.2与F2明确完整七字段/LE256chainID；新Go contextbinding仅对PREPARE/COMMIT/EXIT给定域逐字段相等、完整COMMIT关联与既有ID做严格绑定。独立新事实与Linux新消费者/工程关联通过，旧模型/密码学不重跑或升级覆盖；给定上下文未认证，无签票/QC/finality/真实链钱包权限。",
+      "F1/F7新增TC原字节PoP/共同BLS聚合/全给定集合严格权重→真实单日志→单调floor，以及全重放再验和ACK后SIGKILL恢复候选。独立新资料与Linux实际消费者/工程关联通过，旧358源与旧套件保持；历史集合未认证、无本机EXIT签票/锁/完整viewentry/共识/钱包或PoS权限。",
+      "F1/F7新增同文件TC本地floor＋QC1最高观察＋已接受view双证明冲突耐久halt，重开逐条真实BLS/全给定集合/原字节再验及ACK后强杀恢复候选。独立事实、新Linux过滤行为及工程关联通过，旧369源和旧同版行为保持。没有协议锁/Safe1/历史或区块认证/完整共识/钱包资金权限。",
+      "F8新增真实Android Java/JNI任务日志宿主，trusted credential noBackup固定0700 child/父目录sync，真实旧C load/CAS与完整raw ACK/未知写停用。既有SDK双ABI编译及独立APPUID10224新16组/真实ACK强杀重开范围内通过，原foreground审计失败与已有流关联纠正保留；旧377源/旧同版suite保持。严格金融记录/RN产品/密钥逐笔签名/可信链资金未接。",
+      "F8新增共用有界异步RN日志module和精确five→four传输，复用旧strict DeliveryRecord/Java/JNI/C，钱包/admin Android两端登记同一包并实际offline x86_64构建、APK/DEX/同源Hermes factory关联。新Node45/45仅scripted；真实RN/product UID、原生金融再验/未知写恢复、资金业务未验收。旧388候选raw/objects/LF保护，原metadata审计失败/格式时序不覆盖。",
+      "新增同产品真实RN/Hermes有界公开消费者、临时-I构建与独立CI/tsconfig，保留正常App UI/原产品源。实际钱包UID10222初10组9通过，精确失败inputs证明NUL经String JNI截断成A；完整ACK核对停止。原失败与正常APK恢复均留证，RN完整验收/强杀重开/admin/资金未通过。",
+      "修复RN实际NUL截断：protocol2仅数字数组ID/payload，原生完整校验并拥有副本后IO，无String/v1回退。受影响50PASS，两Android x86产品UID各2/10/4有限组及完整ACK后强杀/新PID读回通过；当前v2正常包/原UID/钱包前台恢复。旧v1失败保存，原生金融/秘密/可信链资金仍未通过。",
+      "2026-10-15采用用户指定荧光绿S钱包图标：原图保留，Android普通/圆形/自适应及iOS资源补齐。Android normal x86 preview实际构建/同UID10222覆盖安装/launcher可见，钱包前台；iOS原生构建未运行。",
+      "实体Android ARM64钱包同UID10209新Agent首页、用户原素材及统一13图标，短提示/可折叠帮助；有限导航/AI设置/草稿和当前包视觉通过，无完整Agent或资金。",
+      "钱包Android应用级Clash HTTP代理：原生AI和RN节点请求实际公开HEAD路由、保存重开及关闭直连通过；HTTPS目标ENOTFOUND与负路径/专业覆盖保持未通过。",
+      "独立native/node-storage Pebble1.1.5工程复用，读取复制/完整批次同步原子提交/未知写停止；Linux与实体Android shell有限组含ACK强杀重开通过，生产节点入口及共识不变。",
+      "2026-10-15原生VaultAeadOperation/AndroidVaultAead一次完整AAD/nonce/长度与同Cipher完成、失效和缓冲清理前置；JDK/实体11785d69 shell软件Cipher各14组通过，真实安全锁缺失create/open拒绝。AppUID测试安装被设备拒绝，原生认证/秘密创建导入/可信链资金未通过。",
+      "2026-10-15原生密文容器create/load复用原codec与atomic journal，实体ARM64 shell新增9组103断言；输入/供应商/系统语音与统一钱包设置源码及ARM64最终包通过，最终设备布局验收未完成。",
+      "2026-10-15 用户再次明确要求手机更新后，另一对话复用070c08d8包实际install-r成功、UID10209及安装后base.apk SHA一致；简洁输入首页和深色AI设置视觉分项通过，交互因ADB offline未全部验收。",
+      "2026-10-15固定原生恢复材料/profile，Android双ABI编译/物理与模拟器shell7份公开检查；AI移除固定大小拒收、分块接收/模型分页/长文分段，115项与JDK/Android公开reader通过，真实手机同UID安装590f8195并读OpenAI141模型、3页完整导航。",
+      "Agent非金融本地工具/确认式记忆/工作续接与OpenAI带来源搜索、原生API语音前置已编码；12/9/14公开分项及5db25b4f ARM64包当前新鲜度通过，实体USB未授权，真实服务/AppUID/UI未验。",
+      "固定64byte种子的native BIP32精确路径/secret scalar取向原语→公钥/地址最小段，独立72身份/2有效rare seam与WSL静态分项、双ABI编译/生产无测试入口；非完整恢复/Android秘密/AppUID或资金。",
+      "原生完整恢复算法前置：熵/英文BIP39/原口令pure NFKD15/PBKDF2→旧精确BIP32；95370官方对照、101固定/24官方锚与真实后置期限清零、两ABI编译分项通过；无真实秘密/JNI/认证创建导入或资金。",
+      "2026-10-16语音来源纠正：系统回复是10/15旧question答案，较新直接人类消息要求API；已按原始ID/到达时间恢复3份精确API源和既有5db包方向，旧3da及误判记录保留，无重复打包/设备/凭据操作。"
+    ],
+    "notImplemented": [
+      "生产链数据库接线、P2P、创世链、共识及所有资金业务（隔离存储基座已新增）",
+      "钱包创建/导入、设备钱包密钥与逐笔签名、管理绑定登录、可信账户/模拟、资金提交/回执与Agent交易工具、长期记忆/备份业务；AI设置和文字对话已有单独有限产品证据",
+      "完整原生材质/移动全项验收、iOS 原生验收及手机节点宿主；Windows 桌面安装器未完成，用户已取消当前 Windows 交付",
+      "完整F1–F8协议冻结、模型全矩阵/专业审查与发行验收；已通过局部分项不代替完整门槛",
+      "旧UI分项仍待最终键盘/语音交互；系统语音服务缺失。新AI模型读取已真机通过，沿用用户已存配置，没有重新录入key；聊天/长回复真机/各模型能力、原生真实秘密/认证资金仍未验收。"
+    ]
+  },
+  "session": {
+    "activeWorkPackage": "M0.04",
+    "lastLogEntry": "VOICE-PROVENANCE-CORRECTION-20261016",
+    "runtimeResources": "最近实体11785d69 ADB offline，无本批设备操作。当前API语音源码精确恢复5db25b4f既有包方向，包未装；旧3da系统包/590已装及UID10209配置数据均保持。native full公开消费者已退出，无秘密/PIN/工具链/新后台进程。"
+  },
+  "resume": {
+    "nextWorkPackage": "M0.04",
+    "step": "语音来源核对完成：旧question系统回复10/15 20:00:55早于直接API要求21:25:50，10/16无新human，已纠正误判并恢复3份原API源/5db包方向，无重复打包。native完整恢复公开分项已过，下一补CSPRNG/秘密lifetime/JNI/noBackup/AEAD身份与认证创建导入；设备offline/真实服务/资金和节点enrollment后继仍未验。",
+    "reason": "用户已确认Agent为主且界面少解释。下一重点是让钱包与节点业务跑通，主页或聊天不能充当完成任务；当前不宣称共识/出块/质押和资金已可用。",
+    "firstActions": [
+      "先读voice-system-choice-2026-10-16/provenance-correction.json及restoration.json；不要把旧question call_84c7b62...回复当10/16新授权。当前按较新原人类01a13fbd...要求API语音，复用精确5db已验证源/包，无重打包；3da只保留历史。先核ADB再设备操作，不读取凭据/清数据/重复询问USB。",
+      "读native-recovery-full-2026-10-16.md/closure/handoff；95370/101/24与后置期限/容量/双ABI已过不重复，不把WSL静态当Android/AppUID。下一复用现有payload/store/provider，补真实熵和原生秘密宿主/JNI/noBackup/AEAD认证身份；真实创建导入和资金仍受完整冻结及安全前置约束。",
+      "读node-recovery-review-2026-10-16/resource-review.json及ci-resource-race-plan.json；49精确源有限审阅、根CI只语法/plan，真实wrapper/race/remote未跑。后继enrollment-resume由节点owner交付ready_for_review，先精确归档/审阅再接线，不拿49旧源批准新实现。",
+      "读ai-model-list-2026-10-15.md/closure：最终590f8195已实际安装、现有配置真实读取141项和全部3页，用户最新取消AI固定大小拒收；不再回到128/4096项或1MiB方案。115项/reader11与真实141通过不重复；长聊天真机/iOS/实际每模型能力及专业仍待验。",
+      "读native-recovery-payload-2026-10-15.md、native-recovery-payload-candidate.md：7份独立字节资料、物理ARM64与模拟器x86 shell通过；下一实现恒定时间BIP39/32秘密provider与可信noBackup/JNI宿主，不把codec/profile匹配当AEAD身份或资金许可。"
+    ],
+    "requiredReads": [
+      {
+        "path": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction.json",
+        "focus": "原始人类/内部message ID、question ID及真实到达时间、处理轮无新human；系统选择误判已纠正，较新API方向恢复"
+      },
+      {
+        "path": "docs/progress/evidence/voice-system-choice-2026-10-16.md",
+        "focus": "系统候选历史误判记录已追加顶部纠错；3da不安装，当前按provenance恢复API源/5db包"
+      },
+      {
+        "path": "docs/progress/evidence/native-recovery-full-2026-10-16.md",
+        "focus": "准确源和公开执行/容量修订/两ABI；秘密宿主、原生认证创建导入与资金仍缺"
+      },
+      {
+        "path": "docs/progress/evidence/native-recovery-provider-2026-10-15.md",
+        "focus": "真实最小C段/依赖pin/独立公开事实/WSL与手机边界，纯NFKD和创建导入尚缺"
+      },
+      {
+        "path": "docs/progress/evidence/agent-api-voice-2026-10-15.md",
+        "focus": "当前恢复的准确API语音/Agent源及5db包有限验证，真实设备/API/工具/AppUID/专业仍未验；旧系统回复更早不覆盖其授权"
+      },
+      {
+        "path": "docs/progress/evidence/ai-model-list-2026-10-15.md",
+        "focus": "用户无大小拒收决定、完整数据/分页、真机141与最新已安装590包、隐私范围"
+      },
+      {
+        "path": "docs/progress/evidence/native-recovery-payload-2026-10-15.md",
+        "focus": "原生固定熵/原始口令payload，物理/模拟器公开分项；真实秘密派生/认证/宿主仍未完成"
+      },
+      {
+        "path": "docs/progress/evidence/node-recovery-review-2026-10-15.md",
+        "focus": "精确旧归档审阅/后继HALT差异、Linux CI接线与新INIT身份批次未审"
+      },
+      {
+        "path": "docs/progress/evidence/agent-input-2026-10-15.md",
+        "focus": "最终包已实际安装，同hash/UID；首页与设置视觉有限通过，设备offline，键盘/语音切换/提供商交互与key聊天未完成。"
+      },
+      {
+        "path": "docs/progress/evidence/vault-store-2026-10-15.md",
+        "focus": "仅原生密文容器create/load，9组公开shell事实；AppUID/noBackup/恢复秘密/认证/专业未闭合"
+      },
+      {
+        "path": "docs/progress/evidence/custody-device-2026-10-15.md",
+        "focus": "新原生一次AEAD/源码同源/真实锁缺失拒绝/测试安装失败，APP UID/Keystore认证秘密与专业仍未通过；不要重跑相同套件。"
+      },
+      {
+        "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14.md",
+        "focus": "8明确artifact修订/407未改，protocol2真实两UID/完整ACK强杀重开/currentnormalscope与其余opencoverage。"
+      },
+      {
+        "path": "docs/protocol-freeze/android-rn-journal-bytes-candidate.md",
+        "focus": "数字数组native全量拒绝/ownedsnapshot/no String fallback、资源/unknown/金融边界。"
+      },
+      {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14.md",
+        "focus": "实际9/10 failed、affected inputs2/1/1/NUL截断与完整publicCRC/正常恢复；build与capture0不等于业务通过。"
+      },
+      {
+        "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+        "focus": "同产品临时test entry、真实port/URI/inputs定位、unknown停止、完整ACK及恢复范围。"
+      },
+      {
+        "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14.md",
+        "focus": "18源/两端actual offline build/APK/新factory map与scripted45，原reporter失败和format桥、actualRN/UID/native金融恢复未验收。"
+      },
+      {
+        "path": "docs/protocol-freeze/android-delivery-journal-bridge-candidate.md",
+        "focus": "bounded worker/生命周期未知写、five→four与旧strict shared记录，same-module STOPPED无reset；真实钱包资金门槛保持。"
+      },
+      {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14.md",
+        "focus": "实际Java/JNI/noBackup/独立APPUID16组、双ABI build、ACK强杀重开与原metadata失败关联纠正；完整产品/金融/专业未完成。"
+      },
+      {
+        "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+        "focus": "trusted credential Context/固定700子目录/父sync/有界ownedJNI、immutable5字段与未知CAS停用；严格金融5→4/RN与wallet/admin UID未接。"
+      },
+      {
+        "path": "docs/progress/evidence/consensus-proof-image-2026-10-14.md",
+        "focus": "新同文件TC/QC1/已保存view冲突terminal、原始证明/ACK和Linux强杀实际证据及权限边界。"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+        "focus": "最高observed不降/TC不清、已接受view首proof、logical ID与附件、精准digest ACK与全replay，未实现Safe1/签票/历史认证。"
+      },
+      {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14.md",
+        "focus": "真实TC/全W/PoP→本地floor单日志/重开再验与child强杀，原流hash/覆盖范围，不是历史权威或完整共识。"
+      },
+      {
+        "path": "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+        "focus": "候选全bootstrap namespace、TC raw/strict targets/receipt poison/replay、局部预算与签票/锁/历史信任未完成。"
+      },
+      {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14.md",
+        "focus": "七字段chainID协调与独立事实/Linuxconsumer；给定相等不认证，全消息/真实共识/专业未完成。"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-context-binding.md",
+        "focus": "完整expected tuple/strict decode双context/MatchCommit/copy-onlyprojection，无认证签票权；旧模型与新当前候选区分。"
+      },
+      {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14.md",
+        "focus": "新23仅条件性模型，精确R分母/leaderage/局部截止和lateDECIDE，source与actual及格式桥；原稿/完整活性/真实链门槛仍未完成。"
+      },
+      {
+        "path": "docs/protocol-freeze/pacemaker-window-analysis.md",
+        "focus": "固定前提字符串/authority none；充分上界与及时quorum、allR分开，事件非实际发生，不以此投票/最终确认。"
+      },
+      {
+        "path": "docs/progress/evidence/signed-account-journal-2026-10-14.md",
+        "focus": "实际已签字节与本地持久状态闭合、一次新Linux29/child41和原reference排序限定纠错；仍非生产链/设备资金。"
+      },
+      {
+        "path": "docs/protocol-freeze/signed-account-journal-candidate.md",
+        "focus": "完整envelope+CandidateID、suite隔离bootstrap域、shadow-before-Append/publish及strict再验签重放；固定给定scope无高度治理/最终性权限。"
+      },
+      {
+        "path": "docs/progress/evidence/account-journal-2026-10-14.md",
+        "focus": "真实Linux账户持久提交/严格恢复与独立事实/原WSL参数失败，仍未签名给定开发状态；生产入口/可信链/PoS资金保持未完成。"
+      },
+      {
+        "path": "docs/protocol-freeze/account-journal-candidate.md",
+        "focus": "固定完整bootstrap/namespace与scope、shadow-before-append/publish和localReceipt/Replay界限；不知道的IO停止，没有全栈无分配/反回滚/共识批准。"
+      },
+      {
+        "path": "docs/progress/evidence/journal-integration-review-2026-10-14/review.md",
+        "focus": "历史shared adapter/C证据独立审查；新Android内部opaque JNI宿主证据另见android-journal-host，严格金融RN/实际产品及hardlink guard仍未完成。"
+      },
+      {
+        "path": "docs/wallet-transfer-integration.md",
+        "focus": "用户最新指出未闭环；实际node启动/隔离store/钱包原生签名与最终回执缺项，以同一功能六步实际验收，阶段和安全前置保持。"
+      },
+      {
+        "path": "docs/protocol-freeze/delivery-journal-adapter-candidate.md",
+        "focus": "strict共享身份/修订/原字节/停止次数已范围内独立审查；实际JNI/APP/native资金未通过，旧同版消费者不重跑。"
+      },
+      {
+        "path": "docs/progress/evidence/native-task-journal-2026-10-13.md",
+        "focus": "历史原126/120passed/6failed与3hardlink guardnot_run保持；本批2026-10-14独立APPUID/JNI opaque host已通过新16，但真实hardlink/严格金融RN/wallet产品UID及专业仍未完成。"
+      },
+      {
+        "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+        "focus": "固定C journal/CAS契约、opaque公开payload、APP目录和严格宿主修订绑定义务；CRC不是认证或反回滚。"
+      },
+      {
+        "path": "docs/protocol-freeze/transaction-delivery-candidate.md",
+        "focus": "共享已签任务步骤编排和明确宿主adapter义务；没有签名权限/原生journal/可信最终回执/产品Agent，不扩大Node消费者证据。"
+      },
+      {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13.md",
+        "focus": "真实native包装钥匙候选/三失败保留/8class复用/UIDshell无锁拒绝，用户暂不设置安全锁；不降低认证，继续独立开发而不是重跑publicCLI"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13.md",
+        "focus": "实际用户回答A和原话/ADR0006，解除恢复路径等待；只是方向决定，无native安全保管/完整签入/可信链资金验收，不重复问A/B"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13.md",
+        "focus": "历史容器批次仅结构非AEAD/Keystore/sign；当时待恢复路径答案，随后用户已选择A，以最新user-decision/ADR0006为准。"
+      },
+      {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13.md",
+        "focus": "官方nativeprovider/真实Android签名与新Linux输入，首NDKgate失败及修訂、ARM运行not_run、native秘密/资金仍未完成边界"
+      },
+      {
+        "path": "docs/progress/evidence/signed-account-execution-2026-10-13.md",
+        "focus": "真实shared6packet到Linux owned store组合与完整开发回执/独立31场景、全封装逐字节绑定、并发界限；没有可信状态/设备签名/RPC/finality资金"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13.md",
+        "focus": "创建导入算法前置、pureNFKD/CGJ真实源码风险与增量反例、实际Linux/独立资料关联及Native/生产profile/资金仍未完成边界"
+      },
+      {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13.md",
+        "focus": "已实现共享完整封装及真实TS→Linux恢复衔接；22编码/38原拒绝、5匹配55拒、Node缺raw与checker词修订，设备签名/可信状态/真实资金回执仍未完成"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13.md",
+        "focus": "实际两端AI产品能力、旧失败/修订、API改端口/代理、仍未完成的钱包资金核心及真实native覆盖边界"
+      },
+      {
+        "path": "docs/progress/evidence/account-projection-review-2026-10-13.md",
+        "focus": "完整给定计算→原生核对的同源绑定、Node110/actualHermes78、类型漂移单点补验与严格TTL修订；无可信模拟/逐笔签名"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-account-projection-2026-10-13.md",
+        "focus": "精确TS给定-state计算、Node202/实际Hermes100、初版原模块29通过和误判纠正、source/APK/maps/PID关联及可信/资金未完成"
+      },
+      {
+        "path": "docs/progress/evidence/account-ledger-integration-2026-10-13.md",
+        "focus": "已审隔离store/一次内存发布/永久序列和实际46/43事实关联，Snapshot采样/race/耐久与生产未覆盖"
+      },
+      {
+        "path": "docs/collaboration-plan.md",
+        "focus": "双对话文件所有权/首批accountledger代码任务/全局交接和版本单写/新对话启动指令"
+      },
+      {
+        "path": "docs/architecture-decisions/0005-account-sequence-and-evm-envelope.md",
+        "focus": "用户已选择A的实际依据，共同永久序列/本链代际封装与未完成完整规则"
+      },
+      {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13.md",
+        "focus": "Node65/65、真实Android同PID117断言/13事件、三失败修复与同进程接续；源码/APK/maps/安装字节/日志及资金未完成边界"
+      },
+      {
+        "path": "docs/protocol-freeze/native-account-review-lifecycle.md",
+        "focus": "已验证的共享固定RN时钟/AppState/TTL/dispose只读适配；实际结果看native-review-lifecycle证据，不重复同版本检查"
+      },
+      {
+        "path": "docs/protocol-freeze/account-sequence-choices.md",
+        "focus": "历史A/B比较资料；当时未选null保留，最新实际选择A由ADR0005和current确认，不重复询问"
+      },
+      {
+        "path": "docs/progress/evidence/account-plan-2026-10-13.md",
+        "focus": "完整给定-state预计算/费用M/关闭nonce代际与守恒、独立75+16事实/9anchors/实际Linux4top111与不适用prod/可信/持久资金边界"
+      },
+      {
+        "path": "docs/progress/evidence/account-declaration-review-2026-10-13.md",
+        "focus": "共享raw→17精确详情/完整carrier/核对失效，Node76/76/Android14/14真实同源及首次probe与map检查失败修复；无真实状态模拟/SignPermission/资金"
+      },
+      {
+        "path": "docs/progress/evidence/account-proof-2026-10-12.md",
+        "focus": "完整候选envelope/lowS真实恢复/sender Match、70独立facts/13cmd0/Linux7top85/15bindings、初校验网络失败和中断接续；非SignPermission/真实账户或设备资金"
+      },
+      {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12.md",
+        "focus": "真实Android16/Hermes327通过、已授权同AVD安装/PID/log/APK/map关联；A/B/C失败与检查修订保留，非钱包签名资金。"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-account-codec-2026-10-12.md",
+        "focus": "实际RNBabelNode302/160host/15bindings、HBC98仅编译、旧87只验证新TS；未接UI/Hermesdevice/授权资金"
+      },
+      {
+        "path": "docs/progress/evidence/account-wire-2026-10-12.md",
+        "focus": "完整unsigned317/285及87facts/4top107/12bindings；初始参考源与pre-Go锚修订保留，无签名/TxID/资金执行"
+      },
+      {
+        "path": "docs/progress/evidence/quote-set-2026-10-12.md",
+        "focus": "显式假设scope/key/source/资格关联及唯一计权、60case/6top78/25bindings；无权威历史/接受价格"
+      },
+      {
+        "path": "docs/progress/evidence/quote-proof-2026-10-12.md",
+        "focus": "真实raw POP匹配/专用KeyID与初63+仅1补充/final64、20source/provider/ELF关联，不授予资格/有效价格"
+      },
+      {
+        "path": "docs/progress/evidence/quote-report-2026-10-12.md",
+        "focus": "完整unsigned声明/ID、73独立字节事实与actual Linux7top106，不认证资格/时效/有效价"
+      },
+      {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12.md",
+        "focus": "真实三阶段失败/修复后HTTP与复用decimal/Python、源码/provider/ELF关联及未认证价格边界"
+      },
+      {
+        "path": "docs/progress/evidence/f6-f8-2026-10-12.md",
+        "focus": "format范围真实失败、实际纯math事实与未认证/未运行边界"
+      },
+      {
+        "path": "docs/protocol-freeze/execution-wallet-integration.md",
+        "focus": "报价半数与供risk前置、全执行/客户端范围"
+      },
+      {
+        "path": "docs/protocol-freeze/ledger-domain-integration.md",
+        "focus": "六类重大本金/升级/退款/时序冲突"
+      },
+      {
+        "path": "docs/protocol-freeze/manifest.json",
+        "focus": "candidate0.53/416draft，8修订+1newdoc，旧415before保留；RN bytes及有限组合passed不代替完整F1-F8/资金原生/专业。"
+      },
+      {
+        "path": "docs/protocol-v1.md",
+        "focus": "集中规则/全部产品/阶段和用户已定方向"
+      },
+      {
+        "path": "docs/milestone-versioning.md",
+        "focus": "每个实际完成里程碑的本地版本记录；candidateVersion不是产品软件版本"
+      }
+    ],
+    "plannedOutputs": [
+      "可审的创建/导入、逐笔签名、可信账户/模拟、节点验证提交/回执和余额历史的统一原生币转账契约；明确未闭合前置，不新增独立诊断APP或将AI消息当业务成功。",
+      "全域未定规则的集中可审选项、精确wire/身份/交易及实际开发网络参数",
+      "改变路径独立事实/风险相配模型及工程审查，真实native/prof明确区分",
+      "状态/证据/失败/日志/handoff一致，不将数学/资料通过当链和钱包完成"
+    ],
+    "batchAcceptance": [
+      "按完整产品范围推进核心依赖；每个模型/规则批次有真实命令、固定源码、非空/错误变体、完整/中断覆盖边界和独立工程审查。",
+      "不将有界安全、存在性见证或代数引理当全协议/活性/真实磁盘/专业审查批准；当前freeze:ready必须继续拒绝。",
+      "F1–F8集中冻结和安全/原生/逐笔资金授权门槛不降低；新反例先修规范与向量，不偷偷改共识、资金或治理方向。",
+      "Windows交付保持取消、历史保存；不重画批准UI/重复打包、不触碰旧真实密钥/旧网；收尾证据/日志/handoff一致。"
+    ],
+    "doNotRepeat": [
+      "未经用户新的明确指示，不恢复Windows构建、打包、预取或相关工具链安装；历史Windows文档不能覆盖最新取消决定。",
+      "不重画已批准首页，不混入旧设计和演示数据。",
+      "不重问用户已定方向，不为了解上下文扫描全部代码。",
+      "不把 npm run check、交接检查或 JS bundle 当原生/链/资金验收。",
+      "不启动 sol 旧网络、读取/复制真实密钥或继承旧部署配置。",
+      "不重跑这版本已通过的生命周期Node/Android诊断；只有新改动、失败或未解决问题才扩大验证。诊断数据不接产品首页或签名流程。"
+    ]
+  },
+  "blockers": [
+    {
+      "id": "B-SEC",
+      "workPackage": "M0.02",
+      "detail": "本批 Babel 7.29.7、xmldom 0.8.15、fast-xml-parser 5.7.0 修复及清洁安装已完成；官方 audit 仍 30 high/5 moderate，叶子为未修复 braces/sprintf-js，安全不通过。",
+      "unblock": "逐项可达性/兼容修复、重新扫描和行为/平台验证，无高风险阻断。",
+      "evidence": [
+        "E-SEC",
+        "E-NATIVE-PREVIEW"
+      ]
+    },
+    {
+      "id": "B-WIN",
+      "workPackage": "M0.03",
+      "detail": "历史Windows原生/GUI/安装器/托盘未验收；用户2026-10-12取消当前Windows交付，停止构建/打包/预取及工具链安装。私有SDK、19包Restore、未执行bootstrapper及源码保留；这些缺项不是当前Android工作的前置动作。",
+      "unblock": "当前不安排恢复；仅在用户新的明确指示后重评支持工具链与完整原生/安装验收。不得因取消或旧依赖通过而标完成。",
+      "evidence": [
+        "E-WIN",
+        "E-WIN-PREREQ",
+        "E-WIN-NUGET-SOURCES",
+        "E-WIN-RUNTIME-NUGET",
+        "E-WIN-PRIVATE-SDK",
+        "E-WIN-PREREQ-PRIVATE-SDK",
+        "E-WIN-DEPENDENCY-CACHE",
+        "E-WIN-RESTORE",
+        "E-WIN-DELIVERY-STOP"
+      ]
+    },
+    {
+      "id": "B-MOBILE",
+      "workPackage": "M0.03",
+      "detail": "四preview构建及Android16 ARM两端安装/首屏、SDK19回归与Android16 x86_64钱包模拟器只读安装/连接/刷新/过期/清除/前后台/取消/错误/空页字号1.3分项通过。实体手机新包交互、admin模拟器/切工作区、完整软键盘、TalkBack朗读、其他Android/iOS、手机节点宿主、完整材质与资金业务仍未验收；旧人工连接仅旧包。 新shared账户codec已在独立diagnosticApp实际Android16 x86_64/Hermes327通过；两端产品APK尚未集成账户资金/签名业务，旧preview仍仅其原始版本，Android ARM及iOS另外验收。 F8-NRL共享核对真实Android16x86_64/Hermes原生时钟/AppState/通知栏焦点/触摸销毁和返回不复活分项通过；无可信账户或设备资金签名，完整平台/协议/专业仍未闭合。 2026-10-15新增实体11785d69钱包Agent首页/图标/HTTP代理有限原生操作通过，详见新证据；不覆盖完整资金/节点宿主/iOS或全部移动验收。",
+      "unblock": "对应环境、编译/安装/真机连接及移动宿主可行性证据；不能用 bundle 代替。",
+      "evidence": [
+        "E-ANDROID",
+        "E-IOS",
+        "E-ANDROID-STATUSBAR",
+        "E-ANDROID-BUNDLE-FRESHNESS",
+        "E-RUNTIME-CONNECTION",
+        "E-MOBILE-CONNECTION-PACKAGES",
+        "E-MOBILE-CONNECTION-DEVICE",
+        "E-WALLET-EMULATOR",
+        "E-WALLET-EMULATOR-REVIEW",
+        "E-F8-NAC-BUILD",
+        "E-F8-NAC-RUNTIME",
+        "E-F8-NAC-ENGINEERING-REVIEW",
+        "E-F8-NRL-NODE",
+        "E-F8-NRL-NATIVE",
+        "E-F8-NRL-REVIEW",
+        "E-AGENT-HOME-ICONS-20261015",
+        "E-WALLET-PROXY-HTTP-20261015",
+        "E-WALLET-PROXY-HTTPS-20261015"
+      ]
+    },
+    {
+      "id": "B-CI",
+      "workPackage": "M0.02",
+      "detail": "无远程提交/CI；新增原生工作流仅 YAML 核对。WSL Linux 实际只读节点运行/退出/重启通过；Linux 环境缺 Go/C 编译器，race 未执行，本机 Windows CGO 仍未启用。",
+      "unblock": "受控 Linux 实际运行/race；远程 CI 适用时记录真实运行，不伪造保护配置。",
+      "evidence": [
+        "E-CI",
+        "E-RACE"
+      ]
+    },
+    {
+      "id": "B-FREEZE",
+      "workPackage": "M0.04",
+      "detail": "F1有限SafetyCore/Recovery/Handoff与F2 Node/Python/Go有界原语/Linux ELF分项已通过；跨轮/模型组合/Pacemaker/无限历史/完整F2身份编码及F3–F8、真实收发/RN/手机与具名专业审查未闭合。原PDF403保留，Go运行入口仍只读；真实链/账户/钱包签名未实现。 F2语义目录CI-01–12均open，F1 C_H的chainID绑定与消息映射须集中闭合；目录无完整wire schema，独立审查未运行。 新增严格点解析与contextstream的Linux同进程真实流分项，完整PoP/验签/证书、已认证P2P与所有资金/链依赖仍未闭合。 F2-CORE真实PoP/聚合验签、完整证书字节与假设test快照两阶段组合分项及独立工程审查通过；完整历史keyID/唯一权益/所有消息/全48契约/专业和运行链仍未闭合。 F2-IDENTITY-WALLET候选113draft：声明签名/规范keyID/唯一本金与共识治理分别计权/两阶段组合/volatile钱包逐笔确认分项已过；历史生效/所有权/可信锚/账户/全部规则、专业原生与资金闭环仍未完成。 F7-DURABLELOG候选122draft：真实Linux同步文件/目录边界、严格重放、排他锁与进程kill分项已过；payload仍opaque，完整Recovery/HALTED/antirollback/fencing/物理断电及移动/专业未完成。 F7-SAFETYLOG候选132draft：完整拟签消息/唯一slot/退出floor/成功显式Halt重开保留分项已过；已知故障持久化、全局fencing/可信新鲜性、锁/outbox/完整跨高度Recovery/真实签名仍未完成。 F3-F5-RULES候选141draft：账户/质押/治理集中草案与目录已创建；37业务验收not_run/24blocking，旧快照已释放本金锁/并行升级冲突/费用经济/wire/完整模型原生专业仍未闭合。 F6-F8候选154draft：全八域已有草案；报价纯算术区间和集中市场/EVM/钱包规则分项已过，27业务not_run/26blocking，完整wire/参数/模型/可信恢复/资金原生专业与重要经济/安全方向未完成。 F6-HL候选163draft：oraclePx取数与正价格精确量化、本机Linux15top108PASS/22独立事实通过；完整报价签名资格快照coverage/half/时效/确认risk与全部资金原生专业仍未闭合。 F6-QUOTE候选169draft：完整未认证报告字节/ID与73独立facts/真实Linux7top106PASS分项完成；suite/真实签名/历史资格与最终价格、全链钱包资金门槛未闭合。 F6-QPROOF候选177draft：隔离完整raw签名匹配/专用KeyID分项通过、生产节点依赖不变；历史资格/nonce/coverage时效/有效行情/全部链钱包原生专业仍未闭合。 F6-QSET声明集合分析分项通过；给定表没有历史资格/完整本金快照认证，覆盖时效与有效价/真实链钱包资金仍未闭合。 F2/F3-ACCOUNT-WIRE完整未签账户字节分项已过；实际签名/TxID/账户最低余额与nonce/费用/关闭执行/原生资金及完整冻结未闭合。 F8-WAC共享完整未签codec分项已过；Node/Hermescompiler不授设备/资金许可，签名套件、账户执行/可信模拟/全协议专业仍未闭合。 F8-NAC独立Android16 Hermes unsigned诊断327通过；这不补齐钱包私钥、安全存储/签名、可信模拟或账户资金原子执行，完整冻结和专业仍未完成。 F2F3-ACCOUNT-PROOF完整隔离签名恢复/地址控制分项已过；仍不选择生产suite/派生/原生EVM序列或授予设备本笔签名，可信账户与费用关闭执行/全协议专业未闭合。 F8-ACCOUNT-DECLARATION-REVIEW完整raw详情/本地carrier核对及实际Hermes分项已过；仍无可信账户/模拟或本笔签名权限，真实执行/秘密/专业与完整冻结未闭合。 F3-ACCOUNT-PLAN给定状态/参数完整预计算、nonce代际/M/费用和宽守恒分项已过；不认证历史/余额/规则、不持久提交或签名，真实账本/可信模拟和专业/全部冻结未完成。 F8-NRL共享核对真实Android16x86_64/Hermes原生时钟/AppState/通知栏焦点/触摸销毁和返回不复活分项通过；无可信账户或设备资金签名，完整平台/协议/专业仍未闭合。 F3-ACCOUNT-LEDGER仅隔离内存原子提交候选46/43事实及源码复核通过；快照并发取样保证、race/持久恢复、可信状态和真实链资金仍未完成。 F8-ACCOUNT-ENVELOPE-CLIENT仅共享完整签名候选与实际Linux恢复器衔接分项通过；未建立设备签名输出、可信账户/模拟、持久提交与真实回执，完整链和钱包业务仍未跑通。 F8-WALLET-RECOVERY-PROFILE隔离公开恢复算法分项通过，pureNFKD修正已审；生产profile、恒定时间原生秘密宿主、产品创建导入/本笔签名与可信链资金仍未完成。",
+      "unblock": "F1–F8 集中完成并按规范复核，重大共识/资金审查有真实记录。",
+      "evidence": [
+        "E-FREEZE",
+        "E-F1-SPEC",
+        "E-F1-SAFETYCORE",
+        "E-F1-MULTIVIEW",
+        "E-F1-SOURCE-MAP",
+        "E-F1-MANUSCRIPT",
+        "E-F1-ENGINEERING-REVIEW",
+        "E-F1-RECOVERY",
+        "E-F1-RECOVERY-MULTIVIEW",
+        "E-F1-RECOVERY-REVIEW",
+        "E-F1-HANDOFF",
+        "E-F1-HANDOFF-BOUNDED",
+        "E-F1-HANDOFF-REVIEW",
+        "E-F2-CODEC",
+        "E-F2-REFERENCE",
+        "E-F2-ENGINEERING-REVIEW",
+        "E-F2-GO",
+        "E-F2-GO-REFERENCE",
+        "E-F2-GO-ENGINEERING-REVIEW",
+        "E-F2-CATALOG",
+        "E-F2-CATALOG-REVIEW",
+        "E-F2-LAYOUT",
+        "E-F2-LAYOUT-REFERENCE",
+        "E-F2-LAYOUT-REVIEW",
+        "E-F2-IDS",
+        "E-F2-IDS-REFERENCE",
+        "E-F2-IDS-MUTATIONS",
+        "E-F2-IDS-REVIEW",
+        "E-F2-BITMAP",
+        "E-F2-BITMAP-REFERENCE",
+        "E-F2-BITMAP-MUTATIONS",
+        "E-F2-BITMAP-REVIEW",
+        "E-F2-BLS-MATERIAL",
+        "E-F2-BLS-CRYPTO",
+        "E-F2-BLS-REVIEW",
+        "E-F2-POINT",
+        "E-F2-POINT-REFERENCE",
+        "E-F2-STREAM",
+        "E-F2-POINT-REVIEW",
+        "E-F2-CORE-NATIVE",
+        "E-F2-CORE-REFERENCE",
+        "E-F2-CORE-REVIEW",
+        "E-IDENTITY-KEY-NATIVE",
+        "E-IDENTITY-STAKE-NATIVE",
+        "E-IDENTITY-INTEROP-NATIVE",
+        "E-IDENTITY-INTEROP-REFERENCE",
+        "E-WALLET-AUTHORIZATION-CANDIDATE",
+        "E-IDENTITY-WALLET-ENGINEERING-REVIEW",
+        "E-F7-DURABLELOG-NATIVE",
+        "E-F7-DURABLELOG-REFERENCE",
+        "E-F7-DURABLELOG-ENGINEERING-REVIEW",
+        "E-F7-SAFETYLOG-NATIVE",
+        "E-F7-SAFETYLOG-REFERENCE",
+        "E-F7-SAFETYLOG-ENGINEERING-REVIEW",
+        "E-F3-F5-RULE-CANDIDATES",
+        "E-F3-F5-MATERIAL-GATE",
+        "E-F3-F5-CROSS-REVIEW",
+        "E-F6-F8-INITIAL-FORMAT",
+        "E-F6-MEDIAN-NATIVE",
+        "E-F6-MEDIAN-REFERENCE",
+        "E-F6-F8-MATERIALS",
+        "E-F6-F8-ENGINEERING-REVIEW",
+        "E-F6-HL-INITIAL-FORMAT",
+        "E-F6-HL-PROVENANCE-FAILURE",
+        "E-F6-HL-INITIAL-RUNTIME",
+        "E-F6-HL-NATIVE",
+        "E-F6-HL-REFERENCE",
+        "E-F6-HL-PRIMARY",
+        "E-F6-HL-ENGINEERING-REVIEW",
+        "E-F6-QUOTE-NATIVE",
+        "E-F6-QUOTE-REFERENCE",
+        "E-F6-QUOTE-ENGINEERING-REVIEW",
+        "E-F6-QPROOF-NATIVE",
+        "E-F6-QPROOF-REFERENCE",
+        "E-F6-QPROOF-ENGINEERING-REVIEW",
+        "E-F6-QSET-NATIVE",
+        "E-F6-QSET-REFERENCE",
+        "E-F6-QSET-ENGINEERING-REVIEW",
+        "E-F2F3-ACCOUNT-WIRE-NATIVE",
+        "E-F2F3-ACCOUNT-WIRE-REFERENCE",
+        "E-F2F3-ACCOUNT-WIRE-ENGINEERING-REVIEW",
+        "E-F8-WAC-RUNTIME",
+        "E-F8-WAC-REFERENCE",
+        "E-F8-WAC-ENGINEERING-REVIEW",
+        "E-F8-NAC-BUILD",
+        "E-F8-NAC-RUNTIME",
+        "E-F8-NAC-ENGINEERING-REVIEW",
+        "E-F8-NAC-INITIAL-BUILDS",
+        "E-F2F3-ACCOUNT-PROOF-NATIVE",
+        "E-F2F3-ACCOUNT-PROOF-REFERENCE",
+        "E-F2F3-ACCOUNT-PROOF-ENGINEERING-REVIEW",
+        "E-F2F3-ACCOUNT-PROOF-DEPENDENCY-FAILURE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-NODE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-NATIVE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-AI",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-FIRST-FAILURE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-MAP-FAILURE",
+        "E-F3-ACCOUNT-PLAN-NATIVE",
+        "E-F3-ACCOUNT-PLAN-REFERENCE",
+        "E-F3-ACCOUNT-PLAN-AI-REVIEW",
+        "E-F8-NRL-NODE",
+        "E-F8-NRL-NATIVE",
+        "E-F8-NRL-REVIEW",
+        "E-F3-ACCOUNT-LEDGER-PRODUCER",
+        "E-F3-ACCOUNT-LEDGER-SOURCE-REVIEW",
+        "E-F3-ACCOUNT-LEDGER-EVIDENCE",
+        "E-F8-WAP-NODE",
+        "E-F8-WAP-NATIVE",
+        "E-F8-WAP-REVIEW",
+        "E-F8-WAP-CORRECTION",
+        "E-F8-APR-NODE",
+        "E-F8-APR-NATIVE",
+        "E-F8-APR-REVIEW",
+        "E-F8-APR-REVISION",
+        "E-F8-AEC-NODE-OBSERVATION",
+        "E-F8-AEC-FORMAL",
+        "E-F8-AEC-LINUX",
+        "E-F8-AEC-SOURCE-REVIEW",
+        "E-F8-AEC-ENGINEERING-REVIEW",
+        "E-F8-AEC-CHECKER-FIRST",
+        "E-F8-WRP-SOURCES",
+        "E-F8-WRP-REFERENCE",
+        "E-F8-WRP-NORMALIZATION",
+        "E-F8-WRP-STARTERS",
+        "E-F8-WRP-LINUX",
+        "E-F8-WRP-REVIEW",
+        "E-F8-WRP-REFERENCE-FIRST",
+        "E-F8-WRP-CAPTURE-LIMIT"
+      ]
+    },
+    {
+      "id": "B-ANDROID-CUSTODY-DEVICE",
+      "workPackage": "M0.04",
+      "detail": "实际AndroidAPI36 shellUID native isDeviceSecure=false，包装钥匙创建/打开DEVICE_LOCK_REQUIRED，alias保持不存在。用户真实回复暂不设置、先继续其他开发；正创建/KeyInfo/认证/AEAD/真实APP UID保持not_run，认证要求不降低。 此旧暂缓记录针对模拟器；新增实体手机的安全锁和App UID原生保管正路径尚未核对，不把旧模拟器结果推定为真机状态。 2026-10-15实体11785d69/API36当前user0实际shellUID观测isDeviceSecure=false，新create/open均DEVICE_LOCK_REQUIRED。独立AppUID安装被设备拒绝，仍not_run；软件AEAD14组不替代Keystore认证。",
+      "unblock": "不重复催设置或代设PIN；继续不依赖安全锁的开发。用户以后主动完成安全锁后才接续实际APP/原生认证与密钥正路径，完整专业/冻结和资金门槛保持。",
+      "evidence": [
+        "E-F8-AVK-NATIVE",
+        "E-F8-AVK-LOCK",
+        "E-F8-CUSTODY-PHYSICAL-CAPABILITY",
+        "E-F8-CUSTODY-APP-INSTALL"
+      ],
+      "userActionStatus": "deferred_by_user",
+      "physicalDeviceUserDecision": "not_requested_no_settings_changed"
+    },
+    {
+      "id": "B-NATIVE-TASK-JOURNAL-HARDLINK",
+      "workPackage": "M0.04",
+      "detail": "原native suite126/120passed/6failed与三linkat EACCES/目标不存在保持，三个真实hardlink guard仍not_run。新Java/JNI独立APPUID opaque host16组范围通过，未执行hardlink cases，不回填旧errno或批准严格金融/RN/产品/完整原生验收。",
+      "unblock": "在实际APP UID/noBackup或已授权能构造hardlink的同ABI环境验证三个拒绝路径，再完成实际产品原生接线及对应审查；不提权或改SELinux/伪造nlink。复用当前独立审查，不重跑同版旧suite或催PIN。",
+      "evidence": [
+        "E-F8-NTJ-FIRST",
+        "E-F8-NTJ-PROBE",
+        "E-F8-NTJ-CONTINUATION",
+        "E-F8-JI-REVIEW",
+        "E-F8-AJH-APP",
+        "E-F8-AJH-REVIEW"
+      ]
+    },
+    {
+      "id": "B-F8-JOURNAL-NATIVE-INTEGRATION",
+      "workPackage": "M0.04",
+      "detail": "protocol2 numeric ID/payload数组原生完整拒绝/ownedtuple、50scripted与两x86产品UID32实际组通过；NUL/字符串元素/预算等25拒绝+1不存在load/组，完整strict record/race/CAS ACK/公开CRC/ACK后SIGKILL新PID读回通过。当前v2正常两APK已安装、同UID、walletfront；旧v1失败保留。原生金融JSON/身份修订独立再验、全局STOPPED未知故障、hardlink/掉电/其他平台、秘密/逐笔签名/可信链和专业未验收。",
+      "unblock": "复用v2 numeric bridge/已过32组合，不重复同版；直接闭合原生金融完整记录独立再验与设备内秘密/逐笔授权必要前置，再可信账户/模拟/提交/回执。未知故障恢复/hardlink、完整F1-F8及专业门槛保持，安全锁用户暂缓不再代设或降级。",
+      "evidence": [
+        "E-F8-DJA-REVIEW",
+        "E-F8-DJA-CONSUMER",
+        "E-F8-DJA-CANCEL",
+        "E-F8-JI-REVIEW",
+        "E-F8-AJH-SOURCE",
+        "E-F8-AJH-BUILD",
+        "E-F8-AJH-APP",
+        "E-F8-AJH-REVIEW",
+        "E-F8-RNJ-SOURCE",
+        "E-F8-RNJ-CONSUMER",
+        "E-F8-RNJ-BUILD",
+        "E-F8-RNJ-APK",
+        "E-F8-RNJ-REVIEW",
+        "E-F8-RNRT-DEVICE",
+        "E-F8-RNRT-TRACE",
+        "E-F8-RNRT-REVIEW",
+        "E-F8-RNB-DEVICE",
+        "E-F8-RNB-REVIEW"
+      ]
+    },
+    {
+      "id": "B-ANDROID-CUSTODY-APP-INSTALL",
+      "workPackage": "M0.04",
+      "detail": "实体手机安装test-only instrumentation被INSTALL_FAILED_USER_RESTRICTED拒绝；没有再次安装。真实产品UID安全能力与认证路径not_run，shell不代替APP。",
+      "unblock": "用户自行处理设备对获授权测试安装的限制后，再接续真实UID验证；不改安全设置或代设PIN，继续独立原生前置。",
+      "evidence": [
+        "E-F8-CUSTODY-APP-INSTALL"
+      ]
+    },
+    {
+      "id": "B-WALLET-INPUT-FINAL-DEVICE",
+      "workPackage": "M0.03",
+      "detail": "旧安装/key组合动作拒绝历史保留。最新590f8195已同UID覆盖安装，现有用户配置实际读取141项/3页，未读或输入key。原键盘/语音完整交互和系统识别服务仍未闭合，不能把模型列表成功扩大为真实聊天/资金通过。",
+      "unblock": "仅续未完成交互/真实聊天及系统服务正路径；不重复本批读141或公开115/reader/payload组。核心原生恢复/密文宿主可继续。",
+      "evidence": [
+        "E-AGENT-INPUT-APPROVAL-20261015"
+      ]
+    },
+    {
+      "id": "B-AGENT-API-DEVICE",
+      "workPackage": "M0.04",
+      "detail": "实体11785d69最近ADB offline，5db API包未安装，真实麦克风/API转写/所选模型搜索/AppUID持久化及最终键盘底栏未验。来源核对已纠正：system-only旧question答复早于较新直接API决定，3da系统包仅保留历史。无本批设备/凭据/PIN操作，旧590及UID10209数据保持。",
+      "unblock": "由用户在实体手机允许USB调试后先核ADB，再用正常App与现有配置验证，不读取密钥或清数据。",
+      "evidence": [
+        "E-AGENT-WORK-API-20261015",
+        "E-AGENT-WORK-DEVICE-20261015",
+        "E-VOICE-SYSTEM-DEVICE-20261016",
+        "E-VOICE-PROVENANCE-CORRECTION-20261016"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-LOCAL-GIT",
+      "result": "passed",
+      "path": "docs/progress/evidence/local-git-2026-10-11.md",
+      "scope": "仅本地 Git 忽略/换行规则、已配置作者、初始暂存清单与交接一致性核对；未运行远程 CI、业务测试或原生构建，历史空白告警保留。"
+    },
+    {
+      "id": "E-AGENT-PROCESS",
+      "result": "passed",
+      "path": "docs/progress/SESSION_LOG.md",
+      "scope": "AGENT-PROCESS-20261011：仅根 AGENTS 第 7.1 节七条工序约束、内容与本地链接及既有 Borsh 基线一致性核对；没有实现 P2P 或新增 CI 门禁，不推进业务/平台/安全验收。"
+    },
+    {
+      "id": "E-BASE",
+      "result": "passed",
+      "path": "docs/progress/evidence/handoff-2026-10-11.md",
+      "scope": "本批重新通过运行基座/SDK 基础门禁；工程模板已存在，JS bundle 为旧验证范围而非本批原生结果。M0.01 窄范围，非链/金融。",
+      "source": "docs/progress/evidence/handoff-source-2026-10-11.json"
+    },
+    {
+      "id": "E-SEC",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11/npm-audit-after-startup-fix.json",
+      "scope": "safe-area 5.7.0 锁更新后的官方 npm audit 实际 exit1：30 high/5 moderate，无豁免安全门禁；原生传递许可/完整专业审查仍未闭合。"
+    },
+    {
+      "id": "E-WIN",
+      "result": "failed",
+      "path": "docs/progress/evidence/windows-native-2026-10-11.md",
+      "scope": "原有DesktopBridge错误和Restore中断保留；新VS2026/v145实际Build exit1/MSB4019缺VC props，未生成原生客户端/安装器。"
+    },
+    {
+      "id": "E-ANDROID",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11.md",
+      "scope": "早期 TLS/Hermes/Manifest 构建失败及真实 safe-area 首屏崩溃均保留；修复后两端安装/首屏、钱包 USB 连接通过，完整移动故障/工作区/大字号等尚未闭合，分项见 E-ANDROID-PACKAGE/E-ANDROID-DEVICE。"
+    },
+    {
+      "id": "E-IOS",
+      "result": "not_run",
+      "path": "docs/foundation-verification-2026-10-11.md",
+      "scope": "Xcode/iOS 原生编译与真机；JS bundle 不覆盖。"
+    },
+    {
+      "id": "E-CI",
+      "result": "not_run",
+      "path": "docs/foundation-verification-2026-10-11.md",
+      "scope": "远程 workflow/保护未运行或设置。"
+    },
+    {
+      "id": "E-RACE",
+      "result": "not_run",
+      "path": "docs/foundation-verification-2026-10-11.md",
+      "scope": "Windows 因 CGO 拒绝；WSL 缺 Go/C 编译器未运行。实际 WSL 节点 smoke 另有结果，不代替 race。"
+    },
+    {
+      "id": "E-FREEZE",
+      "result": "not_run",
+      "path": "docs/protocol-freeze/manifest.json",
+      "scope": "完整F1–F8冻结not_run：F1/F2 draft，F3–F8 planned；F1有限三模型、F2原语跨runtime分项不代替完整矩阵/组合/身份与密码学/真实持久化和通信/原生平台/专业审查。"
+    },
+    {
+      "id": "E-F1-SPEC",
+      "result": "passed",
+      "path": "docs/progress/evidence/f1-spec-2026-10-11.md",
+      "scope": "仅 F1 首批文档一致性：8 域/14 未决、3 产物摘要、26 本地链接和状态门槛核对；不代表共识、模型、专业审查或平台通过。",
+      "source": "docs/progress/evidence/f1-spec-check-2026-10-11.json"
+    },
+    {
+      "id": "E-HANDOFF",
+      "result": "passed",
+      "path": "docs/progress/evidence/handoff-2026-10-11.md",
+      "scope": "本次交接结构/生成/源码漂移、7 个实际 CLI 失效或换行场景和基础门禁；不关闭原生/安全/冻结阻断。",
+      "source": "docs/progress/evidence/handoff-source-2026-10-11.json"
+    },
+    {
+      "id": "E-NATIVE-PREVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11.md",
+      "scope": "节点便携 ZIP/实际 Windows 与 WSL HTTP、清洁 npm 安装、XML CLI、JS bundle、完整预取/正负校验、Android 包分项通过；设备详细结果独立记录，不代表 Windows GUI/安装器/iOS/链/资金验收。"
+    },
+    {
+      "id": "E-LINUX-RUNTIME",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11/linux-runtime-smoke.json",
+      "scope": "当前源码交叉构建后，WSL2 Ubuntu 实际 Linux amd64 子进程 13 项 HTTP/监听/停启检查；不含 Linux 本地编译/race/独立发行。"
+    },
+    {
+      "id": "E-ANDROID-PACKAGE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11.md",
+      "scope": "两端 arm64-v8a/x86_64 preview 实际构建/包内容/公开签名/ABI/内置字节码/严格回环网络核对；首屏失败历史保留，安装不由包检查推定。"
+    },
+    {
+      "id": "E-ANDROID-DEVICE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-preview-2026-10-11/android-device-smoke.json",
+      "scope": "仅 Xiaomi Android16/arm64：两端更新安装、可见首屏、进程存活，用户手动输入/点击后两端 UI 的 PID 匹配 Windows 实际 runtime。断线/恢复、工作区、可访问性等仍 not_run；状态栏对比度缺项保留。"
+    },
+    {
+      "id": "E-WIN-PREREQ",
+      "result": "failed",
+      "path": "docs/progress/evidence/windows-native-2026-10-11/prerequisites-host.json",
+      "scope": "实际npm前置入口exit1，VS/C++、DesktopBridge、.NETSDK不合格；SDK和包装工具passed。PS7解析/拒绝覆盖源码负例通过，不代表原生或安装验收。"
+    },
+    {
+      "id": "E-WIN-NUGET-SOURCES",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-11/nuget-source-metadata.json",
+      "scope": "仅三个精确WindowsAppSDK包的官方registration/catalog size/packageHash与独立SHA512转换、清单逐字段核对通过；整包下载/还原不是由元数据推定。"
+    },
+    {
+      "id": "E-AI-MODEL-DISCOVERY",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-11/ai-model-discovery.json",
+      "scope": "仅用户指定本机AI服务GET/v1/models HTTP200/10标识，秘密仅请求内使用；未验证推理/思考参数/工具或APP设置界面，不授权资金操作。"
+    },
+    {
+      "id": "E-WIN-RUNTIME-NUGET",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-11/download-observation.json",
+      "scope": "仅新增WindowsAppSDK Runtime150757509字节，预取器和根代理独立全文件官方SHA512一致；ML/WinUI仍not_run/下载中，不代表正常NuGet还原、C++或安装通过。"
+    },
+    {
+      "id": "E-ANDROID-STATUSBAR",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-statusbar-2026-10-12/device-statusbar-smoke.json",
+      "scope": "仅新ARM包Android16两端安装/已装摘要/首屏/深色系统栏；新包连接及其他移动项not_run。"
+    },
+    {
+      "id": "E-ANDROID-BUNDLE-FRESHNESS",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-statusbar-2026-10-12/README.md",
+      "scope": "四包正常构建、Gradle共享输入失效/复用、11工作区源码与实际HBC/包绑定；真实旧源码/HBC负例拒绝，不证明依赖/资产/全平台。"
+    },
+    {
+      "id": "E-WIN-PRIVATE-SDK",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-12/dotnet-10.0.401-win-x64.receipt.json",
+      "scope": "完整官方ZIP、5577文件逐项/SDK执行/复用/VerifyOnly与环境不变；首次Move失败保留，不是VS/编译/安装通过。"
+    },
+    {
+      "id": "E-WIN-PREREQ-PRIVATE-SDK",
+      "result": "failed",
+      "path": "docs/progress/evidence/windows-native-2026-10-12/prerequisites-private-sdk.json",
+      "scope": "私有SDK进程PATH实际exit1；dotnet-sdk分项passed，VS/v145/DesktopBridge仍failed，SDK22621/包装工具passed。"
+    },
+    {
+      "id": "E-WIN-DEPENDENCY-CACHE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-runtime-preparation-2026-10-12.md",
+      "scope": "Runtime/ML/WinUI/Interactive官方大小和全文件SHA512已核对；正常Restore首轮中断历史保留，完整依赖图另记。"
+    },
+    {
+      "id": "E-WIN-RESTORE",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-12/nuget-restore-retry-summary.json",
+      "scope": "正常NuGet/t:Restore actual exit0/19包/0警告错误、签名检查未关闭，生成锁文件已原样核对19内容及8官方整包；v143只依赖诊断、不含受支持原生Build/安装或专业安全批准。"
+    },
+    {
+      "id": "E-NATIVE-RUNTIME-CHECKS",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-native-2026-10-12/final-checks.json",
+      "scope": "Applicable foundation gates, Android package/cache/source/device narrow checks, private SDK and restore; Windows native build/installer, full mobile/security/freeze/funds remain incomplete"
+    },
+    {
+      "id": "E-WIN-TOOLCHAIN-DISCOVERY",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-toolchain-2026-10-12/README.md",
+      "scope": "取消前只读查证：官方18.10.3、通用bootstrapper大小/SHA256/签名、主机权限、RNW源码及实际Windows Hermes HBC99；未执行安装器，不证明原生编译/部署/安装。"
+    },
+    {
+      "id": "E-WIN-CATALOG",
+      "result": "failed",
+      "path": "docs/progress/evidence/windows-toolchain-2026-10-12/toolchain-update-review.json",
+      "scope": "官方channel预期catalog大小/SHA256与两次CDN实际内容不符，原因未知；未信任或使用，无安装执行。"
+    },
+    {
+      "id": "E-WIN-BUILD-DRAFT",
+      "result": "interrupted",
+      "path": "scripts/build-admin-windows-preview.ps1",
+      "scope": "用户取消Windows交付后保留未验收初稿，未执行/未接入npm或CI；收尾/目录/receipt细节尚未闭合，不继续修补。"
+    },
+    {
+      "id": "E-WIN-DELIVERY-STOP",
+      "result": "passed",
+      "path": "docs/progress/evidence/windows-delivery-stopped-2026-10-12.md",
+      "scope": "仅最新范围与计划/自动接续/CI停用、语法和交接一致性核对；没有Windows构建/安装或新增Android业务验收。"
+    },
+    {
+      "id": "E-RUNTIME-CONNECTION",
+      "result": "passed",
+      "path": "docs/progress/evidence/mobile-connection-2026-10-12/runtime-connection-results.json",
+      "scope": "仅共享查询会话：15新增竞态/过期/失效/隔离测试加既有4，共19/19；真实HTTP/已有EXE停服同址重启，不含RN原生生命周期或身份/资金授权。"
+    },
+    {
+      "id": "E-MOBILE-CONNECTION-PACKAGES",
+      "result": "passed",
+      "path": "docs/progress/evidence/mobile-connection-2026-10-12/package-results.json",
+      "scope": "最新两端ARM/x86四preview正常构建，严格包/签名/Hermes98/ABI/回环网络及11源码/HBC对应；设备业务操作不由包校验推定。"
+    },
+    {
+      "id": "E-MOBILE-CONNECTION-DEVICE",
+      "result": "passed",
+      "path": "docs/progress/evidence/mobile-connection-2026-10-12.md",
+      "scope": "仅Android16 ARM两端安装/已装摘要/own首屏、admin默认tab选中和隐藏wallet无UI节点；没有手机输入/连接/切页/后台或读屏验收。"
+    },
+    {
+      "id": "E-PRICE-SOURCE-PLAN",
+      "result": "passed",
+      "path": "docs/architecture-decisions/0004-market-price-sources.md",
+      "scope": "仅价格源计划/ADR/规范同步、格式、59 本地引用和 M8.01 锚点/依赖/状态核对通过；自建来源节点为待验证备选。没有行情服务、接收器、价格状态机或资金验收；冻结清单检查失败另记。"
+    },
+    {
+      "id": "E-FREEZE-PRICE-PLAN-CHECK",
+      "result": "failed",
+      "path": "docs/progress/SESSION_LOG.md",
+      "scope": "PRICE-SOURCE-PLAN-20261012 收尾 freeze:check 报 Artifact drift: docs/protocol-freeze/cross-view-safety-argument.md；该 F1 文件和 manifest 未由本批修改，需核对既有候选变动与证据，完整冻结仍未通过。"
+    },
+    {
+      "id": "E-F1-SAFETYCORE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "scope": "仅v0.1.1有限SafetyCore单view528929状态/17回归/六变体与非空轨迹、加权1364向量/8冻结拒绝回归；不代表完整F1或实际链/资金。"
+    },
+    {
+      "id": "E-F1-MULTIVIEW",
+      "result": "interrupted",
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json",
+      "scope": "H1/view0..2，C01/C02/C04各100000state预算中断、exit2，未穷尽，不能标passed。"
+    },
+    {
+      "id": "E-F1-SOURCE-MAP",
+      "result": "passed",
+      "path": "docs/progress/evidence/consensus-source-map-2026-10-12/source-map-validation.json",
+      "scope": "仅10份来源响应长度/hash/时间瞬间、链接/JSON及作者16项初稿映射核对；原PDF未读，v0.1.1顺序澄清另由本批审查验证。"
+    },
+    {
+      "id": "E-F1-MANUSCRIPT",
+      "result": "failed",
+      "path": "docs/progress/evidence/consensus-source-map-2026-10-12/source-index.json",
+      "scope": "官方论文PDF与修订目录实际HTTP403，未获得完整原文或论文摘要；作者说明不替代全文，F1-01仍open。"
+    },
+    {
+      "id": "E-F1-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "scope": "仅独立AI工程审查：数学/模型源码/固定输入摘要/轨迹重放与拒绝边界；不是具名专业共识/密码学审查，F1-07 not_run。"
+    },
+    {
+      "id": "E-F1-RECOVERY",
+      "result": "passed",
+      "path": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "scope": "仅单key原子映像有限Recovery：28回归/68见证含48crash切点/7变体/4负探针；view0 prepare A/B各2600、allphase send1各49468状态穷尽，非真实磁盘/完整共识。"
+    },
+    {
+      "id": "E-F1-RECOVERY-MULTIVIEW",
+      "result": "interrupted",
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+      "scope": "H1一key/view0..1/crash1/send2，A/B各100000state预算中断、exit2，未穷尽。"
+    },
+    {
+      "id": "E-F1-RECOVERY-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/review.md",
+      "scope": "仅独立AI工程审查：28回归/10直接事实场景族/79轨迹840转换/60源摘要核对；不是专业共识/密码学、真实存储或完整T07/T15批准。"
+    },
+    {
+      "id": "E-VALIDATOR-MEDIAN-PLAN",
+      "result": "passed",
+      "path": "docs/progress/evidence/validator-median-plan-2026-10-12.md",
+      "scope": "仅用户已确认验证者有效质押加权中位数的计划/ADR/规范同步；五文档格式/59本地引用/旧路径移除与M8.01锚点依赖检查通过。F6覆盖/快照/半数边界/时效等尚未冻结，没有报价状态机、来源适配或资金验收。"
+    },
+    {
+      "id": "E-F1-HANDOFF",
+      "result": "passed",
+      "path": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "scope": "独立H0-H1-H2资格模型的4个明确有限图、31回归/35见证/8反例/268typed输入/50摘要和独立工程审查；完整T12-T14/F1组合/真实签票/持久化/长程及专业冻结未通过"
+    },
+    {
+      "id": "E-F1-HANDOFF-BOUNDED",
+      "result": "passed",
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-explore.json",
+      "scope": "C06/OVERLAP/BOUNDARY newcomer/view0..1/all QC子集/crash1/完整可信数据/R2支持，共180657状态/357567边/depth21完整；其他角色/缺数据/不支持规则仅存在性见证"
+    },
+    {
+      "id": "E-F1-HANDOFF-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/review.md",
+      "scope": "独立AI工程审查实际31回归、43轨迹/505启用动作与268输入/50摘要；窄范围无未报告必修项，非具名专业共识批准"
+    },
+    {
+      "id": "E-WALLET-EMULATOR",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-emulator-2026-10-12.md",
+      "scope": "仅用户授权Android16 x86_64 emulator-5554钱包preview安装与11源/13XML、真实readonly连接/过期/刷新/清除/前后台/取消/错误/空页字号；资金/AI/管理端/完整移动验收未完成",
+      "source": "docs/progress/evidence/wallet-emulator-2026-10-12/verification.json"
+    },
+    {
+      "id": "E-WALLET-EMULATOR-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-emulator-2026-10-12/review.md",
+      "scope": "独立只读工程核对实际已装摘要/11源/13XML/118模拟器ADB命令/真实host/fixture关闭及范围；非专业安全或全移动/资金批准"
+    },
+    {
+      "id": "E-F2-CODEC",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-codec-2026-10-12.md",
+      "scope": "仅F2 v0.1离线原语草案/Node严格编码与137/137 tests、42合法85拒绝固定向量/六源摘要；不代表完整F2、实际Go/RN/P2P/链/身份/签名或专业审查。"
+    },
+    {
+      "id": "E-F2-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-codec-2026-10-12/final-interop.json",
+      "scope": "Python3.12.14标准库独立固定127向量及235派生字节事实由Node24实际核对，八/九LF绑定；同Windows主机跨runtime，非原生跨平台、不映射Node错误code/特殊host。"
+    },
+    {
+      "id": "E-F2-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-codec-2026-10-12/review.md",
+      "scope": "独立AI工程审查：55直接literal/host/limit/copy、4Node报告路径拒绝、7Python事实、2Python/interop报告拒绝及26源绑定实际符合；初期3源码失败/metadata失败保留。完整协议/密码学及具名专业审查not_run。",
+      "source": "docs/progress/evidence/f2-codec-2026-10-12/final-review-probe.json"
+    },
+    {
+      "id": "E-F2-GO",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-go-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-go-2026-10-12/final-native.json",
+      "scope": "仅Go有界原语/原生宿主/字节/资源与离线fixture；三个Linux amd64 ELF在WSL实际执行，12固定源码；不代表运行链/完整F2/移动/race。"
+    },
+    {
+      "id": "E-F2-GO-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-go-2026-10-12/final-go-derived.json",
+      "scope": "Go原生codec对旧42合法精确字节与Python235独立派生事实直接encode/decode核对；85非法资料分别47native拒绝35适配拒绝3精确UTF16宿主不适用，不等同Node错误码或网络验收。"
+    },
+    {
+      "id": "E-F2-GO-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-go-2026-10-12/review.md",
+      "source": "docs/progress/evidence/f2-go-2026-10-12/final-review-probe.json",
+      "scope": "独立AI工程审查与Linux独立探针，两项fixture旧源false-pass实际复现后修复复验；非完整协议/密码学/具名专业批准。"
+    },
+    {
+      "id": "E-F2-CATALOG",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-catalog-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-catalog-2026-10-12/final-catalog-check.json",
+      "scope": "仅语义材料/primary原文、30/9名称、12open/0wire、10LF绑定/格式/引用核对。无代码/密码学/byte/原生/通信验收；不推进完整F2/业务。"
+    },
+    {
+      "id": "E-F2-CATALOG-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-catalog-2026-10-12/self-review.md",
+      "scope": "作者来源核对不算独立审查；独立工程及具名专业协议/密码学审查均未运行，候选保持draft。"
+    },
+    {
+      "id": "E-F2-LAYOUT",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-layout-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-layout-2026-10-12/wip-first-native.json",
+      "scope": "仅未验收draft的3preimage/context字段/字节/拒绝/ownership行为。实际Go Linux ELF/vet/6顶层与7LF绑定，非sign/hash/QC/vote/完整F2/真实通信或funds。"
+    },
+    {
+      "id": "E-F2-LAYOUT-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-layout-2026-10-12/final-context-python.json",
+      "scope": "Python3.12.14标准库独立10正向byte/decode与4LF绑定；Go手工literal/offset另检查，不是独立审查者批准。"
+    },
+    {
+      "id": "E-F2-LAYOUT-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-layout-2026-10-12/self-review.md",
+      "scope": "仅作者规范/行为核对；独立工程和具名专业协议/密码学审查均未完成，不接受候选或关闭冻结门槛。"
+    },
+    {
+      "id": "E-F2-IDS",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-ids-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-ids-2026-10-12/wip-first-native.json",
+      "scope": "仅未验收draft的3SHA256 ID/COMMIT关联，实际Go Linux ELF/vet/7顶层33PASS/13LF；非sign/QC/quorum/finality/完整F2/实际通信或资金。"
+    },
+    {
+      "id": "E-F2-IDS-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-ids-2026-10-12/final-ids-python.json",
+      "scope": "Python3.12.14独立实现10hash/4link事实6LF绑定，固定期望先于Go执行；同作者，不是独立审查。"
+    },
+    {
+      "id": "E-F2-IDS-MUTATIONS",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutations.json",
+      "scope": "两个故意错误源经真实Linux编译/WSL测试exit1拒绝，正常源未改；作者测试敏感性，不代替协议安全证明/独立审查。"
+    },
+    {
+      "id": "E-F2-IDS-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-ids-2026-10-12/self-review.md",
+      "scope": "仅作者需求/代码/证据核对；独立工程及具名专业协议/密码学审查未完成，候选仍draft。"
+    },
+    {
+      "id": "E-F2-BITMAP",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-bitmap-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-bitmap-2026-10-12/wip-first-native.json",
+      "scope": "仅未验收draft的canonical位图/输入上下文/full-set精确阈值；实际Linux ELF/vet/7顶层34PASS/12LF。不是认证快照/权益/签名/QC/finality或真实通信/资金。"
+    },
+    {
+      "id": "E-F2-BITMAP-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-bitmap-python.json",
+      "scope": "Python3.12.14独立实现15bitmap/整数事实5LF；同作者，不是独立审查批准。"
+    },
+    {
+      "id": "E-F2-BITMAP-MUTATIONS",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutations.json",
+      "scope": "非严格阈值/参与者分母两个故意错误Go源经真实Linux编译/WSL测试exit1拒绝，正常源未改；作者测试敏感性，不代替完整安全证明/独立审查。"
+    },
+    {
+      "id": "E-F2-BITMAP-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-bitmap-2026-10-12/self-review.md",
+      "scope": "仅作者需求/源/证据核对；独立工程及具名专业协议/密码学审查未完成，仍draft。"
+    },
+    {
+      "id": "E-F2-BLS-MATERIAL",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-bls-2026-10-12/final-material.json",
+      "scope": "仅套件/证书契约材料及7primary/5LF/28实际文档门禁；无BLS/byte/native/cert运行结果。48真实案例not_run，不关闭F2/完整冻结。"
+    },
+    {
+      "id": "E-F2-BLS-CRYPTO",
+      "result": "not_run",
+      "path": "docs/protocol-freeze/certificate-validation-contract.json",
+      "scope": "历史F2-BLS阶段的48完整验收契约仍not_run；后续点与PoP/聚合/完整字节局部分项由E-F2-POINT/E-F2-CORE单独记录，不自动完成历史注册/唯一权益/全消息/原生/专业的完整契约。"
+    },
+    {
+      "id": "E-F2-BLS-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/self-review.md",
+      "scope": "仅作者规范/来源/状态核对；独立工程及具名专业协议/密码学未审，不接受候选。"
+    },
+    {
+      "id": "E-F2-POINT",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-point-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-point-2026-10-12/wip-first-native.json",
+      "scope": "严格G1/G2压缩点载体/独立测试模块，Linux实际5顶层33PASS；没有PoP/验签/注册/QC或生产依赖批准。"
+    },
+    {
+      "id": "E-F2-POINT-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-point-2026-10-12/final-point-python.json",
+      "scope": "28固定点的stdlib数学/字节事实，四LF绑定，同作者独立实现而非独立审查。"
+    },
+    {
+      "id": "E-F2-STREAM",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-point-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-point-2026-10-12/final-stream-native.json",
+      "scope": "节点有界三命题流代码、实际net.Pipe收发，Linux10顶层21PASS；未认证/未接运行P2P或链，无移动/公网验收。"
+    },
+    {
+      "id": "E-F2-POINT-REVIEW",
+      "result": "not_run",
+      "path": "docs/progress/evidence/f2-point-2026-10-12/self-review.md",
+      "scope": "已完成作者要求/源/证据核对，独立工程和具名专业协议/密码学审查未运行。"
+    },
+    {
+      "id": "E-F2-CORE-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-core-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-core-2026-10-12/final-native.json",
+      "scope": "隔离POP crypto6/58、节点certwire6/21、test快照组合4/34，实际Linux/WSL15cmd0/19源；无trusted历史/全域/专业/资金运行。"
+    },
+    {
+      "id": "E-F2-CORE-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-core-2026-10-12/final-verify-python.json",
+      "source": "docs/progress/evidence/f2-core-2026-10-12/final-certificate-python.json",
+      "scope": "固定独立py_ecc8.0.0五TEST key/32crypto与15byte/weight/cert事实，来源/DST和源绑定；非生产KeyGen/专业批准。"
+    },
+    {
+      "id": "E-F2-CORE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f2-core-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/f2-core-2026-10-12/engineering-review.json",
+      "scope": "仅独立AI工程静态/源与raw runtime关联核对通过，professional/full48/history/mobile/race/runtime/fullfreeze均未完成。"
+    },
+    {
+      "id": "E-IDENTITY-KEY-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-identity-wallet-2026-10-12/keyidentity-native.json",
+      "scope": "keyidentity isolated declaration/fingerprint/signature and strict point candidate; Linux8top45PASS, untrusted history."
+    },
+    {
+      "id": "E-IDENTITY-STAKE-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12.md",
+      "source": "docs/progress/evidence/f2-identity-wallet-2026-10-12/stake-native.json",
+      "scope": "Unique supplied positions and independent consensus/governance eligibility/weights; Linux7top42PASS, no real economic lifecycle."
+    },
+    {
+      "id": "E-IDENTITY-INTEROP-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12.md",
+      "source": "docs/progress/evidence/identity-wallet-2026-10-12/interop-native.json",
+      "scope": "Explicit declaration/PoP/keyID/unique stake/cert composition; Linux3top38PASS/17binding; no historical authority."
+    },
+    {
+      "id": "E-IDENTITY-INTEROP-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/final-interop-python.json",
+      "source": "tests/vectors/cryptography/bls/identity-stake-v0.1.json",
+      "scope": "Independent 9cases/4 TEST declarer proofs, fixed backend/source; candidate supplied rights only."
+    },
+    {
+      "id": "E-WALLET-AUTHORIZATION-CANDIDATE",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12.md",
+      "source": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-native.json",
+      "scope": "Shared TypeScript/Node14top45PASS exact per-transaction volatile confirmation; no UI/Hermes/device signing."
+    },
+    {
+      "id": "E-IDENTITY-WALLET-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/identity-wallet-2026-10-12/engineering-review-core.md",
+      "source": "docs/progress/evidence/identity-wallet-2026-10-12/wallet-engineering-review.md",
+      "scope": "Two independent agent engineering reviews/source raw association, not named professional/fullfreeze/native approval."
+    },
+    {
+      "id": "E-F7-DURABLELOG-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-durable-2026-10-12.md",
+      "source": "docs/progress/evidence/f7-durable-2026-10-12/final-native.json",
+      "scope": "Real Linux rootfs bounded append/sync/reopen/flock/ACK-SIGKILL; 17functionaltop+1helper/80PASS, 8cmd0; no powerloss/antirollback/signer authority."
+    },
+    {
+      "id": "E-F7-DURABLELOG-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-durable-2026-10-12/final-python.json",
+      "source": "tests/vectors/storage/durable-log-v0.1.json",
+      "scope": "Independent stdlib26fixed/478prefixfacts; source/providers fixed, early generation raw/source snapshots not separately preserved."
+    },
+    {
+      "id": "E-F7-DURABLELOG-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-durable-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/f7-durable-2026-10-12/engineering-review.json",
+      "scope": "Independent static/raw/source/ELF/provider and syscall/public-sol reference association, not named professional/completeRecovery approval."
+    },
+    {
+      "id": "E-F7-SAFETYLOG-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-safetylog-2026-10-12.md",
+      "source": "docs/progress/evidence/f7-safetylog-2026-10-12/final-native.json",
+      "scope": "New strict complete-intent record/store: Linux rootfs24functional+1helper/145PASS,3 actual child ACK then SIGKILL,10 commands0; explicit persistent Halt only, not full Recovery/freshness/fencing/signing."
+    },
+    {
+      "id": "E-F7-SAFETYLOG-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-python.json",
+      "source": "tests/vectors/storage/safety-record-v0.1.json",
+      "scope": "Independent stdlib11fixed/36codec/26semantic/5prefix/1610short-prefix and5-frame facts; pre-Go generation raw/source snapshots preserved; no authenticated authority."
+    },
+    {
+      "id": "E-F7-SAFETYLOG-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f7-safetylog-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/f7-safetylog-2026-10-12/engineering-review.json",
+      "scope": "Independent engineering static/raw/source/provider/ELF association, full Recovery/native/professional not_run."
+    },
+    {
+      "id": "E-F3-F5-RULE-CANDIDATES",
+      "result": "passed",
+      "path": "docs/progress/evidence/f3-f5-rules-2026-10-12.md",
+      "source": "docs/protocol-freeze/ledger-domain-integration.md",
+      "scope": "Concentrated draft rule materials only; account/stake/governance financial and upgrade conflicts explicitly blocked, no runtime/wire/model/native approval."
+    },
+    {
+      "id": "E-F3-F5-MATERIAL-GATE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revised-material-checks.json",
+      "source": "scripts/check-ledger-rule-candidates.mjs",
+      "scope": "Current16sources stable/3cmd0/30metadata tests; first3cmd0/28 retained with declared scope and3 changed sources. ready/businessAllowed false."
+    },
+    {
+      "id": "E-F3-F5-CROSS-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/f5-review-f3-gate.md",
+      "source": "docs/progress/evidence/f3-f5-rules-2026-10-12/f5-review-f3-gate.json",
+      "scope": "F3→F4,F4→F5,F5→F3+gate independent static/raw/source association; pre-first and post-first findings repaired, full model/native/funds/professional not_run."
+    },
+    {
+      "id": "E-F6-F8-INITIAL-FORMAT",
+      "result": "failed",
+      "path": "docs/progress/evidence/f6-f8-2026-10-12/final-native.json",
+      "source": "docs/progress/evidence/f6-f8-2026-10-12/final-format.stderr.txt",
+      "scope": "Only1formatcmd1: helper accidentally included unchanged AGENTS; no new Go/Python execution, raw retained, revised helper changes only own format scope."
+    },
+    {
+      "id": "E-F6-MEDIAN-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f6-f8-2026-10-12.md",
+      "source": "docs/progress/evidence/f6-f8-2026-10-12/revised-native.json",
+      "scope": "New unverified pure weighted median interval only: Linux7top/32PASS/10cmd0/19stablebindings, no eligibility/price authority/policy/chain/funds/mobile."
+    },
+    {
+      "id": "E-F6-MEDIAN-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/f6-f8-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/f6-f8-2026-10-12/final-python-runtime.json",
+      "scope": "Independent stdlib19cases9positive10negative/8anchors, before-Go generation raw/fullsnapshots retained; same replay actual runtime/providers bound."
+    },
+    {
+      "id": "E-F6-F8-MATERIALS",
+      "result": "passed",
+      "path": "docs/protocol-freeze/execution-wallet-integration.md",
+      "source": "docs/progress/evidence/f6-f8-2026-10-12/revised-native.json",
+      "scope": "Concentrated grouped rules only,27business not_run/26blocking; no production EVM/market/Agent/authenticated admin/device signing."
+    },
+    {
+      "id": "E-F6-F8-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/f6-f8-2026-10-12/market-cross-review.md",
+      "source": "docs/progress/evidence/f6-f8-2026-10-12/market-cross-review.json",
+      "scope": "Independent cross/static/raw/source/ELF/provider association; self-authored contexts excluded, named professional/full model/native/funds not_run."
+    },
+    {
+      "id": "E-F6-HL-INITIAL-FORMAT",
+      "result": "failed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-native.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-format.stderr.txt",
+      "scope": "First1formatcmd1 for new unformatted corpus only; no Python/Go run. Pure format/deep semantic comparison preserved old corpus."
+    },
+    {
+      "id": "E-F6-HL-PROVENANCE-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/revised-native.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-python.json",
+      "scope": "Format/Python actual0 and22cases passed, wrapper successful SystemExit prevented provenance; ENOENT before Go. Distinct completed output fixes affected Python step, retained failure."
+    },
+    {
+      "id": "E-F6-HL-INITIAL-RUNTIME",
+      "result": "failed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-native.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/complete-hyperliquid-runtime.stdout.txt",
+      "scope": "Actual11commands: pricequantum6top67PASS; HTTP fixture httptest.Close blocked after deadline assertion, runtime90s timeout exit2. Full source/ELF/raw preserved; only test cleanup repaired."
+    },
+    {
+      "id": "E-F6-HL-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12.md",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repaired-native.json",
+      "scope": "Changed Hyperliquid actual4cmd0/9top41PASS plus reused unchanged decimal6top67PASS/Python22, current15top108PASS/11stablebindings. Real local sockets/TLS only, no liveapi/report/chain/native funds."
+    },
+    {
+      "id": "E-F6-HL-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python-runtime.json",
+      "scope": "Independent22fixed cases exact positive integer conversion, initialactual generation/raw/full snapshots before Go, final same-exec CPython/provider files; no HTTP or price authority."
+    },
+    {
+      "id": "E-F6-HL-PRIMARY",
+      "result": "passed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/primary-sources.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/hyperliquid-perpetuals.md.raw",
+      "scope": "Actual official docs200/32182bytes/raw binding only; no liveapi/source timestamp/authenticated market evidence."
+    },
+    {
+      "id": "E-F6-HL-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/engineering-review.json",
+      "scope": "Independent cross/source/raw/ELF/Python/provider/failure association, self-written math excluded from its static independent scope, no tests rerun; named professional/full freeze/mobile/funds not_run."
+    },
+    {
+      "id": "E-F6-HL-CLOSING-FORMAT",
+      "result": "failed",
+      "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/final-closing.json",
+      "source": "docs/progress/evidence/hyperliquid-collector-2026-10-12/closing-changed-config-format.stderr.txt",
+      "scope": "Closure initial3commands, progress formats0 then changed development-plan version-policy paragraph format1. Original failed closing/raw saved; format only changed plan, no Go/Python rerun or frozen artifact change."
+    },
+    {
+      "id": "E-F6-QUOTE-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-report-2026-10-12.md",
+      "source": "docs/progress/evidence/quote-report-2026-10-12/final-native.json",
+      "scope": "Only new unsigned declaration Borsh/ID Linux7top106PASS/10cmd0/12stable source/config, includes26field binding and1074prefix loop, no old tests/signature/chain/mobile funds."
+    },
+    {
+      "id": "E-F6-QUOTE-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-report-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/quote-report-2026-10-12/final-python-runtime.json",
+      "scope": "Independent stdlib73facts=8report/53decode/12encode, initial actual0/raw/full2snapshot before Go; finalsameexec CPython/provider. No signature/qualification/DA/freshness."
+    },
+    {
+      "id": "E-F6-QUOTE-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-report-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/quote-report-2026-10-12/engineering-review.json",
+      "scope": "Independent source/raw/ELF/provider/current facts and separate author cross-test/Python review, pre-run accepted-case/familyID errors corrected; no reruns or professional approval."
+    },
+    {
+      "id": "E-F6-QUOTE-CLOSING-ASSOCIATION",
+      "result": "failed",
+      "path": "docs/progress/evidence/quote-report-2026-10-12/final-closing.json",
+      "source": "docs/progress/evidence/quote-report-2026-10-12/cross-review.json",
+      "scope": "Initial closure2formatcmd0, helper expected open-findings array but independent cross-review uses literal numeric0. Corrected helper accepts only explicit0 or empty array; source/Go/Python/reviews unchanged, no functional rerun."
+    },
+    {
+      "id": "E-F6-QPROOF-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-proof-2026-10-12.md",
+      "source": "docs/progress/evidence/quote-proof-2026-10-12/final-native.json",
+      "scope": "Isolated new singlekey raw POP crypto matching only, Linux5top77PASS/11cmd0/20stable bindings/modverify, no old functional tests or production node/provider change."
+    },
+    {
+      "id": "E-F6-QPROOF-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/quote-proof-2026-10-12/final-python-runtime.json",
+      "scope": "Independent final64cases6+/58-,8names2PoPs/130actual loaded provider files11dist; initial63gen and only1supp raw/full snapshots retained. No actual signer/history/funds."
+    },
+    {
+      "id": "E-F6-QPROOF-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/quote-proof-2026-10-12/engineering-review.json",
+      "scope": "Independent exact source/raw/ELF/Python/provider/stage association with cross-author test/ref review; no feature tests repeated or named professional/complete protocol approval."
+    },
+    {
+      "id": "E-F6-QSET-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-set-2026-10-12.md",
+      "source": "docs/progress/evidence/quote-set-2026-10-12/final-native.json",
+      "scope": "Isolated declared quote-set only, Linux6top78PASS/11cmd0/25stablebindings, modverify/vet; no old tests or production node dependencies changed."
+    },
+    {
+      "id": "E-F6-QSET-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-set-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/quote-set-2026-10-12/generation-command.json",
+      "scope": "Independent60cases13+/47-,9complete signed raw matches,2PoPs12anchors;130actual provider files11dist plus runtime/executable. No historical authority/real keys/funds."
+    },
+    {
+      "id": "E-F6-QSET-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/quote-set-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/quote-set-2026-10-12/engineering-review.json",
+      "scope": "Independent current source/raw/ELF/provider/stage and test drafts association, separate cross-author static test/ref review. Not professional or full protocol/native approval."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-WIRE-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-wire-2026-10-12.md",
+      "source": "docs/progress/evidence/account-wire-2026-10-12/final-native.json",
+      "scope": "New accountwire-only targeted Linux vet/build/4top107PASS,10cmd0/12sourcebindings; no old functional reruns or production node dependency/entry changes."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-WIRE-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/account-wire-2026-10-12/reference-revision.json",
+      "scope": "Independent87facts63decode24encode12+/75-,4complete6literalanchors;62actual runtime/exe including startup providers, initial generation/revisedsource preserved. Algorithm stdlib, no signing/TxID."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-WIRE-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-wire-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/account-wire-2026-10-12/engineering-review.json",
+      "scope": "Independent source/raw/ELF/runtime and generation→pre-formal revision→formal association plus cross-author static test/reference review; no professional/full/native funds approval."
+    },
+    {
+      "id": "E-F8-WAC-RUNTIME",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12.md",
+      "source": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-runtime.json",
+      "scope": "New shared codec only,12cmd0/15stablebindings/RNBabelNode302PASS;HBC98compile+dump only, no Hermes/device/funds."
+    },
+    {
+      "id": "E-F8-WAC-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/wallet-account-codec-2026-10-12/reference-revision.json",
+      "scope": "Independent160JSONhostfacts107encode30decode23amount29+/131-/3anchors, actual61runtime/exe;initial+revisedsource retained, no nativeJSobject proof or old functional replay."
+    },
+    {
+      "id": "E-F8-WAC-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/wallet-account-codec-2026-10-12/engineering-review.json",
+      "scope": "Independent current/source/raw/tool/494Babel18Nodeactual-loaded/compiled/HBC/Python stage/oldGo association and cross-author review; not professional/native/full product approval."
+    },
+    {
+      "id": "E-F8-NAC-BUILD",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12.md",
+      "source": "docs/progress/evidence/android-account-codec-2026-10-12/completed-build.json",
+      "scope": "Isolated D offline APK build7cmd0/10bindings after retained A/B/C bundle failures; no product replacement/Windows/key/funds."
+    },
+    {
+      "id": "E-F8-NAC-RUNTIME",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/actual-native-run.json",
+      "source": "docs/progress/evidence/android-account-codec-2026-10-12/actual-native-result.json",
+      "scope": "Actual Android16/x86_64/Hermes Release327PASS/251fixtures/1204prefix/24190assertions,5unsupportedexcluded,exactinstalledAPK+PID/log; unsigned only."
+    },
+    {
+      "id": "E-F8-NAC-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/android-account-codec-2026-10-12/engineering-review.json",
+      "scope": "Cross-author static and independent actual source/raw/APK/maps/device/PID/failed-stage association, no replay or professional acceptance."
+    },
+    {
+      "id": "E-F8-NAC-INITIAL-BUILDS",
+      "result": "failed",
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/build.json",
+      "source": "docs/progress/evidence/android-account-codec-2026-10-12/final-build.json",
+      "scope": "Historical A/B/C real Gradle exit1 after preflight checks; raw+source stages preserved, final D passed separately."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-PROOF-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-proof-2026-10-12.md",
+      "source": "docs/progress/evidence/account-proof-2026-10-12/final-native.json",
+      "scope": "New isolated full envelope recovery/control only;13cmd0/Linux7top85/15bindings/70fixed/1528prefix, no production funds/keys."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-PROOF-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-proof-2026-10-12/final-python.json",
+      "source": "docs/progress/evidence/account-proof-2026-10-12/generation-command.json",
+      "scope": "Unique independent generation then fixed replay:60verify10digest7+/63-/4full/16tamper/6anchors,127actualruntime/exe raw hashes; no Go implementation read or production signing."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-PROOF-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-proof-2026-10-12/engineering-review.md",
+      "source": "docs/progress/evidence/account-proof-2026-10-12/engineering-review.json",
+      "scope": "Independent code/config source and actual source/raw/provider/ELF/generation-stage associations; not professional/full protocol/native funds approval."
+    },
+    {
+      "id": "E-F2F3-ACCOUNT-PROOF-DEPENDENCY-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/account-proof-2026-10-12/dependencies.json",
+      "source": "docs/progress/evidence/account-proof-2026-10-12/revised-dependencies.json",
+      "scope": "Initial SumDB EOF/actual1 retained; repaired transport relay keeps checksum trust name, three modules0 and offline modverify/native validation separately passed."
+    },
+    {
+      "id": "E-F8-ACCOUNT-DECLARATION-REVIEW-NODE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-declaration-review-2026-10-13.md",
+      "source": "docs/progress/evidence/account-declaration-review-2026-10-13/revised-validation.json",
+      "scope": "New shared consumer only:21top76/76RNBabel,14bindings/3unchangedtypechecks reused; unverified exact details/carriers andinvalidation, no sign/state."
+    },
+    {
+      "id": "E-F8-ACCOUNT-DECLARATION-REVIEW-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-declaration-review-2026-10-13/native-run.json",
+      "source": "docs/progress/evidence/account-declaration-review-2026-10-13/completed-native-build.json",
+      "scope": "ActualAndroid16x86_64Hermes98Release14/14/275assertions/4fullfacts; freshindependentAPK/HBC98exact/map5source/current/PID4075, no productfunds or AppState binding."
+    },
+    {
+      "id": "E-F8-ACCOUNT-DECLARATION-REVIEW-AI",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-declaration-review-2026-10-13/engineering-review.md",
+      "source": "docs/progress/evidence/account-declaration-review-2026-10-13/engineering-review.json",
+      "scope": "Independent source andactualevidence association review; not professionalapproval."
+    },
+    {
+      "id": "E-F8-ACCOUNT-DECLARATION-REVIEW-FIRST-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/account-declaration-review-2026-10-13/final-validation.json",
+      "source": "docs/progress/evidence/account-declaration-review-2026-10-13/revised-validation.json",
+      "scope": "First75/74/1 retained; globalrealmtypedarraylengthtamper shouldrefuse, correctedprobe strengthensiterator/details +lengthfailclosed; oldcode unchanged."
+    },
+    {
+      "id": "E-F8-ACCOUNT-DECLARATION-REVIEW-MAP-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/account-declaration-review-2026-10-13/native-build.json",
+      "source": "docs/progress/evidence/account-declaration-review-2026-10-13/completed-native-build.json",
+      "scope": "Actual6build/packagecommands0 buthelperlookedinwronggeneratedmapdir; correctedactualintermediatesassociation withoutrecompile, oldfailure retained."
+    },
+    {
+      "id": "E-F3-ACCOUNT-PLAN-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-plan-2026-10-13.md",
+      "source": "docs/progress/evidence/account-plan-2026-10-13/final-native.json",
+      "scope": "Pure given-account plan only;13cmd0/actualLinux4top111/11stablebindings/75plan16class, no persistent state or funds."
+    },
+    {
+      "id": "E-F3-ACCOUNT-PLAN-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-plan-2026-10-13/final-python.json",
+      "source": "docs/progress/evidence/account-plan-2026-10-13/generation-command.json",
+      "scope": "Unique independent stdlib generation then fixedreplay:75plan16+/59refused+16class,9literal91immutability; no newGo read or real node/key."
+    },
+    {
+      "id": "E-F3-ACCOUNT-PLAN-AI-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-plan-2026-10-13/engineering-review.md",
+      "source": "docs/progress/evidence/account-plan-2026-10-13/engineering-review.json",
+      "scope": "Independent AI source/fullfacts andactualraw/SDK/ELF/refstage association; notprofessional acceptance."
+    },
+    {
+      "id": "E-F3F6-ACCOUNT-SEQUENCE-MATERIALS",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-sequence-choices-2026-10-13.md",
+      "source": "docs/progress/evidence/account-sequence-choices-2026-10-13/source-review.json",
+      "scope": "Two reviewableunselecteddirectionoptions/6source14staticproperties only;8scenariosnot_run, no protocol/funds/userdecision/nativeapproval."
+    },
+    {
+      "id": "E-F3F6-ACCOUNT-SEQUENCE-DECISION",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-sequence-choices-2026-10-13/user-decision.json",
+      "source": "docs/architecture-decisions/0005-account-sequence-and-evm-envelope.md",
+      "scope": "Actual human direction A recorded; direction decision only, not executable protocol/funds/native/professional approval."
+    },
+    {
+      "id": "E-COLLABORATION-PLAN",
+      "result": "passed",
+      "path": "docs/progress/evidence/collaboration-plan-2026-10-13.md",
+      "source": "docs/collaboration-plan.md",
+      "scope": "Two-conversation plan/ownership/startup instruction, independent static review and closing document/handoff checks; additional conversation not started, no account ledger or native lifecycle execution claimed."
+    },
+    {
+      "id": "E-F8-NRL-NODE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13.md",
+      "source": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/final-validation.json",
+      "scope": "New lifecycle consumer/fixed RN factory only; five actual commands exit0, RN-Babel Node65/65, shared/product/runner types. No old codec/crypto replay."
+    },
+    {
+      "id": "E-F8-NRL-BUILD",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-build.json",
+      "scope": "Six actual build/package commands exit0; independent AppId/HBC98/seven source maps/current bindings/product config preserved. Not native execution by build alone."
+    },
+    {
+      "id": "E-F8-NRL-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-run.json",
+      "source": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-result.json",
+      "scope": "Actual Android16x86_64 Hermes native clock/AppState/notification focus/touch dispose/postdispose samePID5614;117assertions/13events/0errors.45 ADB commands including one explicitly expected absent-package exit1. No signing/ledger/funds."
+    },
+    {
+      "id": "E-F8-NRL-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/engineering-review.json",
+      "scope": "Coordinator checked218rawstreams/current16bindings/maps/installedAPK/PID andold222 preservation. Existing cross-author core review reused only with exact hashes; revised diagnostic self-reviewed, professionalfalse."
+    },
+    {
+      "id": "E-F8-NRL-INITIAL-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/native-run.json",
+      "scope": "Real startup active had revoked TTL probe; diagnostic wrong expiry error expectation, fixed with distinct event revocation and fresh TTL. Original source/APK/report preserved."
+    },
+    {
+      "id": "E-F8-NRL-DEFERRED-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/native-run.json",
+      "scope": "Deferred startup active/focus diagnostic observations confused new handle timing; fixed synchronous observer after controller, strict EXPIRED required. Original source/APK/report preserved."
+    },
+    {
+      "id": "E-F8-NRL-HIERARCHY-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-run.json",
+      "scope": "Host locator captured SystemUI during notification collapse animation, refused missing target button. SamePID continuation waited for actual visible diagnostic and completed touch/disposal. Failure preserved."
+    },
+    {
+      "id": "E-F8-NRL-INDEPENDENT-ENGINEERING",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/engineering-review-independent.json",
+      "source": "docs/progress/evidence/native-review-lifecycle-2026-10-13/engineering-review-independent.md",
+      "scope": "Independent current-source/APK/HBC/maps/installedbytes/samePID raw/continuation/firstfailures association; 117 assertions/13 real events, no functional reruns, professional/fullfreeze/production false."
+    },
+    {
+      "id": "E-F3-ACCOUNT-LEDGER-PRODUCER",
+      "result": "passed",
+      "path": "docs/progress/collaboration/node-ledger/validation.json",
+      "source": "superfas-node/internal/protocol/accountledger/store.go",
+      "scope": "Only isolated candidate Windows13top46/Linux46/Python13sc43facts; no durable/trusted state/production funding/race or guaranteed snapshot sampling."
+    },
+    {
+      "id": "E-F3-ACCOUNT-LEDGER-SOURCE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-ledger-integration-2026-10-13/source-review.json",
+      "source": "docs/protocol-freeze/account-ledger-candidate.md",
+      "scope": "Independent AI static owner/raw/replan/atomic publication/refusal/copy review only; not professional/fullfreeze/production approval."
+    },
+    {
+      "id": "E-F3-ACCOUNT-LEDGER-EVIDENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-ledger-integration-2026-10-13.md",
+      "source": "docs/progress/evidence/account-ledger-integration-2026-10-13/evidence-review.json",
+      "scope": "Coordinator source/raw/facts/ELF build-info association, no functional rerun; finite candidate integration only."
+    },
+    {
+      "id": "E-F8-WAP-NODE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/revised-validation.json",
+      "source": "packages/wallet-ui/src/accountProjection.ts",
+      "scope": "New given-state calculator RN-Babel202/202, six exit0 commands,15 current bindings; no old Go/codec/crypto/lifecycle rerun or funds."
+    },
+    {
+      "id": "E-F8-WAP-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/native-run.json",
+      "source": "tests/native/wallet-account-projection/runner.ts",
+      "scope": "Actual Android16x86_64/Hermes100/100/10529 assertions/PID6190 and installed bytes; 14exit0 plus expected preexisting exit1. No phone/network/signing/trusted state/funds."
+    },
+    {
+      "id": "E-F8-WAP-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/engineering-review.json",
+      "source": "docs/progress/evidence/wallet-account-projection-2026-10-13/source-review.json",
+      "scope": "Separate AI source and raw/APK/HBC/maps/installed/PID association; professional false, finite calculator candidate only."
+    },
+    {
+      "id": "E-F8-WAP-CORRECTION",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-account-projection-2026-10-13/canonical-input-observation.json",
+      "source": "docs/progress/evidence/wallet-account-projection-2026-10-13/regression-first.stdout.raw",
+      "scope": "Original module new29/29 disproves review end-anchor defect claim. Helper expected1 got0; public correction and equivalent explicit-format refactor retained."
+    },
+    {
+      "id": "E-F8-APR-NODE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-projection-review-2026-10-13/final-validation.json",
+      "source": "packages/wallet-ui/src/accountProjectionReview.ts",
+      "scope": "Only new complete projection-review consumer Node110 and9cmd0/21current bindings; initial type drift association failure retained, unaffected Node results inherited without replay."
+    },
+    {
+      "id": "E-F8-APR-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-projection-review-2026-10-13/native-run.json",
+      "source": "tests/native/account-projection-review/runner.ts",
+      "scope": "Actual isolatedbAppId Android16x86_64/Hermes78/2797assertions/fullcarrier/budget/specificEXPIRED/PID6452,installed bytes exact. Manual HOME/blur new path not exercised; no trusted state/signing/funds."
+    },
+    {
+      "id": "E-F8-APR-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-projection-review-2026-10-13/engineering-review.json",
+      "source": "docs/progress/evidence/account-projection-review-2026-10-13/source-review.json",
+      "scope": "Independent source and actualraw/APK/HBC/maps/installedPID/firstrevision association;professionalfalse,no functional rerun or complete chain acceptance."
+    },
+    {
+      "id": "E-F8-APR-REVISION",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-projection-review-2026-10-13/validation-before-ttl-tightening.json",
+      "source": "docs/progress/evidence/account-projection-review-2026-10-13/native-runner-before-ttl-tightening.ts",
+      "scope": "Initial native type association repaired; originalbroadTTL observation retained then precisely tightened, firstbuild preserved/notinstalled; product core unchanged."
+    },
+    {
+      "id": "E-WALLET-PREVIEW-VISIBLE-20261013",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-preview-visible-2026-10-13/installation.json",
+      "source": ".build/releases/superfast-wallet-0.0.1-preview-x86_64.apk.json",
+      "scope": "Existing historical preview package exactsha/actual install/pull and foreground PID6616 wallet empty-home screenshot verified. No rebuild/current bundle freshness/full wallet funds claim or phone operation."
+    },
+    {
+      "id": "E-WALLET-AI-STATIC",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-validation.json",
+      "scope": "4独立types product/shared/lint/format实际0，inline修订20源稳定；不是原生/资金许可"
+    },
+    {
+      "id": "E-WALLET-AI-CLIENT",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/client-targeted-fourth.json",
+      "scope": "新client109/109，只此源码；首次VM误用与RN IPv6实际反例保留"
+    },
+    {
+      "id": "E-WALLET-AI-SOURCE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/source-review-ui-revision.json",
+      "scope": "29当前源/参考独立静态复核，professional false；不是设备/资金批准"
+    },
+    {
+      "id": "E-WALLET-AI-WALLET-BUILD",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/wallet-d-build.json",
+      "scope": "实际Gradle与嵌入newUI/aiClient/aiNative源新鲜度，17841313B x86_64 HBC98；预览签名"
+    },
+    {
+      "id": "E-WALLET-AI-ADMIN-BUILD",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/admin-b-build.json",
+      "scope": "实际Gradle与嵌入newUI/aiClient/aiNative源新鲜度，17843477B x86_64 HBC98；预览签名"
+    },
+    {
+      "id": "E-WALLET-AI-PRODUCT-RUNTIME",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/product-runtime-packet.json",
+      "scope": "Android16两端实际设置/10模型/低思考/中文文本，wallet冷重启与admin切工作区/取消5s分项；秘密/签名/资金及未测平台不通过"
+    },
+    {
+      "id": "E-WALLET-AI-NATIVE-PRIVATE-INSPECTION",
+      "result": "not_run",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/native-private-file-inspection-unavailable.json",
+      "scope": "emulator adbd不能root，密文私有文件检查未执行；实际保存/冷启动另有证据，不宣称硬件安全"
+    },
+    {
+      "id": "E-WALLET-AI-PRODUCT-EVIDENCE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/product-evidence-review.json",
+      "scope": "Independent read-only actual APK/base/HBC/maps/raw/XML/PNG/visibleflow association; modelviewport10/8/corrections and not_run intact, professionalfalse; no tests rerun"
+    },
+    {
+      "id": "E-F8-AEC-NODE-OBSERVATION",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/node-first-observation.json",
+      "scope": "Tool-observed new122/122 Node tests/0fail/skip. No archived TAP and no separate first tsc exit; limitation explicit. Same frozen suite not repeated."
+    },
+    {
+      "id": "E-F8-AEC-FORMAL",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/formal-validation.json",
+      "scope": "Five standalone actualexit0 checks;new shared codec,14stablebindings and60actual packets22encoded38syntax-refused originals. No existing suite replay."
+    },
+    {
+      "id": "E-F8-AEC-LINUX",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/linux-interop.json",
+      "scope": "Actual Linux stdin recovery integration13cmd9zero4expected1;60packets5public cryptographic matches55refusals. No production node/ledger/RPC/signing/receipt."
+    },
+    {
+      "id": "E-F8-AEC-SOURCE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/source-review.json",
+      "scope": "Separate read-only strict host/copy/budget/scalar/error/byte-contract source review;professionalfalse."
+    },
+    {
+      "id": "E-F8-AEC-ENGINEERING-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/engineering-review.json",
+      "scope": "Separate15+2source/36raw/loaded Go provider/ELF/publicfacts association. Review helper raw-vs-formatted JSON assumption corrected and retained;no functional reruns/professional approval."
+    },
+    {
+      "id": "E-F8-AEC-CHECKER-FIRST",
+      "result": "failed",
+      "path": "docs/progress/evidence/account-envelope-client-2026-10-13/check-go-first-observation.json",
+      "scope": "New checker incorrectly used not_run instead of actual not_attempted;actual1,snapshot retained. Corrected only label, subsequent tool0/60/22/5/55 observed without raw;Go/Node not rerun."
+    },
+    {
+      "id": "E-F8-WRP-SOURCES",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/public-source-download.json",
+      "scope": "5verified-TLS public source downloads with lockedcommit/hash;fullvectors/API raw bodies not archived, source observations explicit. Wordlist and license original bytes retained;no real secrets."
+    },
+    {
+      "id": "E-F8-WRP-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-revised-verify.json",
+      "scope": "Original88public facts53positive35refusals24seedanchors6relations;independent Python15, no Go output oracle."
+    },
+    {
+      "id": "E-F8-WRP-NORMALIZATION",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-normalization.json",
+      "scope": "Only10new pureNFKD facts/5relations;old88/6/24objects preserved, no old recomputation. Directnorm provider source risk corrected before formal Go run."
+    },
+    {
+      "id": "E-F8-WRP-STARTERS",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-starter.json",
+      "scope": "Only3new public Hangul/starter facts/2relations;old98/11/24objects preserved. Python0/raw pass, EEXIST capture limitation retained and metadata repaired without rerun."
+    },
+    {
+      "id": "E-F8-WRP-LINUX",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/linux-validation.json",
+      "scope": "7actualcmd0,real Linux9top160PASS/final101case66positive35refusals/24seedanchors13relations and rare private seam/value copies. No product wallet/Sign/device secrets or chain receipt."
+    },
+    {
+      "id": "E-F8-WRP-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/engineering-review.json",
+      "scope": "Separate source and actual Go/Python/source/provider/ELF/raw/facts association;professionalfalse,fullUnicode/native/prod profile/real funds remain incomplete."
+    },
+    {
+      "id": "E-F8-WRP-REFERENCE-FIRST",
+      "result": "failed",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-generate.json",
+      "scope": "U2473 normalizes20(2bytes), reference mistaken budget expected;actual1 preserved;U2167 corrected only fixture."
+    },
+    {
+      "id": "E-F8-WRP-CAPTURE-LIMIT",
+      "result": "not_run",
+      "path": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-starter.json",
+      "scope": "Outer capture attempted existingwx snapshot after innerPython0/EEXIST;original capture start timestamp not serialized. Raw and pre98 snapshot reconstruct only known metadata, no invented timestamp/functional rerun."
+    },
+    {
+      "id": "E-F3-SAE-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/reference-generate.json",
+      "scope": "New independent PUBLIC_TEST-only signed-to-development-state composition:6 lawful envelopes/3 givens/31 scenarios/70 operations/10 complete local receipts/12 literal assertions. No trusted history, production suite, secret signing, funds or old suite replay."
+    },
+    {
+      "id": "E-F3-SAE-CLIENT",
+      "result": "passed",
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/client-validation.json",
+      "scope": "Actual unchanged shared TS codec6 encodings/12decodes,exact six fixed signed fixture bytes. Reused previously compiled JS with same source/raw hashes; no new compilation or old122 replay."
+    },
+    {
+      "id": "E-F3-SAE-LINUX",
+      "result": "passed",
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/linux-validation.json",
+      "scope": "Actual shared TS six encodings supplied via env to new isolated Linux consumer:8 commands0,7top46PASS/0fail/skip. Complete bytes/proof/plan/owned store recheck/atomic memory publication and developer receipts only. Race/native/RPC/durable/finality/funds incomplete."
+    },
+    {
+      "id": "E-F3-SAE-SOURCE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/source-review.json",
+      "scope": "Separate static source review,26 stable bindings and full signed/plan/store ownership checks;professionalfalse. Actual Linux proof recorded separately."
+    },
+    {
+      "id": "E-F3-SAE-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/signed-account-execution-2026-10-13/engineering-review.json",
+      "scope": "Separate source and actual client/independent facts/provider/licenses/ELF/raw/full-result association. Professional approval false; all receipts unverified development state, non-durable/non-finalized/non-production/non-funds."
+    },
+    {
+      "id": "E-F8-NSP-PROVIDER",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/provider-acquisition.json",
+      "scope": "Official TLS ref/tag/archive acquisition with complete raw bodies/189sources,localGPGfalse,productionApprovedfalse."
+    },
+    {
+      "id": "E-F8-NSP-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/reference-generate.json",
+      "scope": "9 fresh independent PUBLIC_TEST RFC6979 full key/signature/recovery facts:6 protocol envelopes/IDs plus0/N/N+1 reduction;no C outputs as oracle or old suite replay. Native secret/production profile/funds incomplete."
+    },
+    {
+      "id": "E-F8-NSP-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/native-validation.json",
+      "scope": "After preserved real first CMake API-gate failure,18 changed configuration/build/new interop commands0,reuse2passed header/format. Actual Android x86_64 9vectors156assertions0fail and6 native signatures/shared encodings/Linux cryptographic matches. ARM64build-only/not_run;no APP/Keystore/real secrets/authority/finality/funds."
+    },
+    {
+      "id": "E-F8-NSP-SOURCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/source-review-revised.json",
+      "scope": "Source original/revised retained;real API-gate1 fixed via official NDK API variable,ABI failure not observed. No lowered24/ABIrequirement or math replay."
+    },
+    {
+      "id": "E-F8-NSP-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/engineering-review.json",
+      "scope": "Separate source/revision/official archive189 files/license/NDK/build-cache/loaded inputs/ELFs/actual emulator and Linux public output association only. Professionalfalse;constant-time only upstream design,rare signature/allocator/integrity faults/sidechannel/native secrets not dynamically established."
+    },
+    {
+      "id": "E-F8-NSP-FIRST-FAILURE",
+      "result": "failed",
+      "path": "docs/progress/evidence/native-signature-provider-2026-10-13/native-validation-first.json",
+      "scope": "Actual header/format0 then NDK CMake API-gate1;original raw/helper/26source and exact-reconstructed first CMake retained;not a native functional pass."
+    },
+    {
+      "id": "E-F8-WNC-MATERIAL",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/custody-material-review.json",
+      "scope": "Recovery address A/B and native custody contract material only; recommendationA not human choice, no product recovery/profile selection or professional approval."
+    },
+    {
+      "id": "E-F8-WNC-REFERENCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/reference-generate.json",
+      "scope": "One independent generation47 synthetic ciphertext syntax cases8positive39exactrefusals,6literalchecks/fullownedvalues. Original raw/formatted corpus deep equal retained; no AEAD/randomness/production profile/funds or old math replay."
+    },
+    {
+      "id": "E-F8-WNC-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/native-validation.json",
+      "scope": "18 new commands0;actualAndroidAPI36 x86_64 structural codec47cases224assertions0fail,8fullblob/AAD/field matches39refusals. API24 ARM64build-only/runtime not_run;negative reference budget→SIZE_MAX explicit. No product/AEAD/Keystore/secrets/authority/funds."
+    },
+    {
+      "id": "E-F8-WNC-SOURCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/source-review.json",
+      "scope": "Separate current12-source structural codec/independent fact/header checker review,not custody/crypto approval;case ID static repair before actualC,original sources retained."
+    },
+    {
+      "id": "E-F8-WNC-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/engineering-review.json",
+      "scope": "Separate exact12sources/independentmath/corpusformat/header47/NDKtwoABIcache-loadedinputs/ELFs/devicehash/full47actualoutputs association. Professionalfalse; native secure wrapping/auth/import/signing/trusted chain/durable receipts incomplete."
+    },
+    {
+      "id": "E-F8-WNC-CHOICE",
+      "result": "not_run",
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/question-dispatch.json",
+      "scope": "Required D-WALLET-KEY-PROFILE choice questionacceptedtrue;no user answer,selectednull. Product recovery direction pending,not fullfreeze or funds authorization."
+    },
+    {
+      "id": "E-F8-WKPD-DECISION",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13/user-decision.json",
+      "scope": "Direct human reply selects recovery address directionA/BIP39English/BIP32secp/m44/60/account0/change0/index. Actual answer only;no profileDigest registration,production native secret/crypto suite/professional/fullfreeze/funds approval."
+    },
+    {
+      "id": "E-F8-WKPD-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13/source-review.json",
+      "scope": "Separate six-current-source/real user answer/previous snapshots/state/unchanged seven-native-fact-source association. Five documentation artifacts revised,292other objects/LF preserved;no old behavior suite or device replay."
+    },
+    {
+      "id": "E-F8-AVK-SDK",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk-source-observation.json",
+      "scope": "Installed SDK source expression observation;not actual deviceKeyInfo or framework binary provenance."
+    },
+    {
+      "id": "E-F8-AVK-SOURCE",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/review-bootstrap.json",
+      "scope": "Separate currentfive-source key-policy/SDK peruse0or-1/authrequired+exacttype/source and public-test bootstrap review only;no professional or production permission."
+    },
+    {
+      "id": "E-F8-AVK-NATIVE",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-completed.json",
+      "scope": "After three preserved actual failures,targeted9cmd0;8unchanged adapterclasses reuse,newpublic DEX hashmatches device. Actual API36 shellUID2000 securefalse/aliasabsent/create-open DEVICE_LOCK_REQUIRED/6assertions0fail;21earlierinputguards skipped. No key creation/KeyInfo/auth/AEAD/realAPP/professional/funds positive coverage."
+    },
+    {
+      "id": "E-F8-AVK-REVIEW",
+      "result": "passed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/engineering-review.json",
+      "scope": "Separate5sources/SDKs/toolclasspath/classes/DEX/devicehash/threefailures/old21+current6/skip/foreground and userdeferral association only. No professional/native custody/fullwallet/chain acceptance."
+    },
+    {
+      "id": "E-F8-AVK-FIRST",
+      "result": "failed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation.json",
+      "scope": "Actual Java8 obsolete-options warning under JDK21/Werror;first4tool/format commands0,compile1;original raw retained."
+    },
+    {
+      "id": "E-F8-AVK-BOOTSTRAP",
+      "result": "failed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-revised.json",
+      "scope": "Actual compile/D8/device bytes0 then first public shell Context genericabort;no actualKeyguard/keys,exactcause unrecorded."
+    },
+    {
+      "id": "E-F8-AVK-PROVIDER",
+      "result": "failed",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-final.json",
+      "scope": "Actual21inputguards+freshKeyguard22passed,securefalse then alias-query genericabort;original exceptionclass unrecorded,not full runpass."
+    },
+    {
+      "id": "E-F8-AVK-LOCK",
+      "result": "not_run",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/device-lock-user-reply.json",
+      "scope": "Actualsecurefalse/userexplicitlydefers setting lock. Realkey/auth/AEADpositive/APP not_run,noauthfallback/no repeatprompt."
+    },
+    {
+      "id": "E-F8-TD-SOURCE",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/source-review.json",
+      "result": "passed",
+      "scope": "Separate shared delivery-source/schema/CAS/unknown/identity/receipt-revalidation/backpressure/owned-input review. No production native journal, finality or professional approval."
+    },
+    {
+      "id": "E-F8-TD-CONSUMER",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/consumer-validation.json",
+      "result": "passed",
+      "scope": "New independent Node consumer cases and host file recovery only; scripted signature/network/finality ports are not real node or proof acceptance. Old codec/crypto behavior suites not replayed."
+    },
+    {
+      "id": "E-F8-TD-TIMEOUT",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/consumer-timeout-validation.json",
+      "result": "passed",
+      "scope": "Actual new15second RPC timeout/sendAbort and lateACK ignored; one new Node consumer only, old66 reused/no rerun, scripted transport not real chain."
+    },
+    {
+      "id": "E-F8-TD-REVIEW",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/engineering-review.json",
+      "result": "passed",
+      "scope": "Separate current source/test/tool-output association only; production/native/trusted-chain/full-wallet/professional acceptance remains not_run."
+    },
+    {
+      "id": "E-F8-TD-TYPES",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/compile-bounded.json",
+      "result": "passed",
+      "scope": "Actual changed source wholeworkspace strict type check/shared compilation only; no platform or old behavior replay."
+    },
+    {
+      "id": "E-F8-TD-FIRST",
+      "path": "docs/progress/evidence/transaction-delivery-2026-10-13/first.json",
+      "result": "failed",
+      "scope": "First actual wholeworkspace types TS2366 in new rpc catch/finally; fixed explicit throw, historical raw/source retained."
+    },
+    {
+      "id": "E-F8-NTJ-SOURCE",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/source-review.json",
+      "result": "passed",
+      "scope": "Separate static C journal/contract/consumer review; no professional or product approval."
+    },
+    {
+      "id": "E-F8-NTJ-REFERENCE",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/reference-generate.json",
+      "result": "passed",
+      "scope": "One independent public 16-file/5-anchor reference generation; original facts not recomputed."
+    },
+    {
+      "id": "E-F8-NTJ-FIRST",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/native-first-observation.json",
+      "result": "failed",
+      "scope": "Actual whole Android shell UID suite126/120passed/6failed; hardlink fixture setup failed, original errno unknown. ARM64 build only."
+    },
+    {
+      "id": "E-F8-NTJ-ASSOCIATION",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/first-association.json",
+      "result": "passed",
+      "scope": "Separate first-run source/ELF/generated-header/raw association only. Native acceptance remains failed; dependency hashes are review-time observations."
+    },
+    {
+      "id": "E-F8-NTJ-PROBE-SOURCE",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/probe-source-review.json",
+      "result": "passed",
+      "scope": "Separate static hardlink-probe review: only actual constructed links run guards."
+    },
+    {
+      "id": "E-F8-NTJ-PROBE",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/hardlink-probe-validation.json",
+      "result": "not_run",
+      "scope": "New actual probe exit2/blocked: three linkat EACCES and absent targets; all three guards not_run. No original error backfill or old suite replay."
+    },
+    {
+      "id": "E-F8-NTJ-CONTINUATION",
+      "path": "docs/progress/evidence/native-task-journal-2026-10-13/continuation-association.json",
+      "result": "passed",
+      "scope": "Coordinator current file/raw association only; final independent probe-evidence review not_run, professional false."
+    },
+    {
+      "id": "E-F8-DJA-CONSUMER",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/validation-first.json",
+      "result": "passed",
+      "scope": "Five changed-path commands0 and one new scripted-port consumer61/61 before stop-count guard tightening. No native/real-chain/independent review; old67/C/codec/crypto not replayed."
+    },
+    {
+      "id": "E-F8-DJA-FIRST-CANCEL",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/cancellation-first.json",
+      "result": "failed",
+      "scope": "Only new persisted-stop attempt-count regression actually failed with missing expected rejection; original source/compiled snapshot/raw retained."
+    },
+    {
+      "id": "E-F8-DJA-CANCEL",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/cancellation-fixed.json",
+      "result": "passed",
+      "scope": "New1/1 regression after only one stop-count condition tightened; current compiled snapshot saved before test, previous61 not rerun."
+    },
+    {
+      "id": "E-F8-DJA-INCREMENTAL",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-validation.json",
+      "result": "passed",
+      "scope": "Affected format/shared compile/single-filelint/new cancellation regression; no Android or old behavior replay."
+    },
+    {
+      "id": "E-F8-DJA-ASSOCIATION",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/coordinator-association.json",
+      "result": "passed",
+      "scope": "Coordinator file/output/current8sources association only; same author is not independent reviewer."
+    },
+    {
+      "id": "E-F8-DJA-REVIEW",
+      "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/review-pending.json",
+      "result": "not_run",
+      "scope": "Independent engineering and professional review of new adapter/test outputs not_run. Prior independent C review does not approve this adapter."
+    },
+    {
+      "id": "E-WALLET-TRANSFER-INTEGRATION-STATUS",
+      "path": "docs/wallet-transfer-integration.md",
+      "result": "not_run",
+      "scope": "Current source/evidence mapping: node main is runtime-only, account store is isolated memory/no RPC; wallet native signatures and actual finalized receipt flow absent. Full Android transfer acceptance not_run."
+    },
+    {
+      "id": "E-F3-AJ-SOURCE",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent scoped static review; precise mixed-limit error hardening and strict fixture addendum before first execution. Private scripted negative separately disclosed; professional false."
+    },
+    {
+      "id": "E-F3-AJ-REFERENCE",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "One independent Python generation/check:8 complete raw/state facts,21 bootstrap variants,14 replay refusal facts,5 literal anchors. Old functions reused without old suite replay or new Go output as oracle."
+    },
+    {
+      "id": "E-F3-AJ-FIRST",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/native-first.json",
+      "result": "failed",
+      "scope": "Seven preparation commands0; wrong WSL distribution Ubuntu actual4294967295/WSL_E_DISTRO_NOT_FOUND, original UTF16LE raw saved. New consumer had not executed; host parameter error, not source-suite failure."
+    },
+    {
+      "id": "E-F3-AJ-LINUX",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/linux-validation.json",
+      "result": "passed",
+      "scope": "Correct Ubuntu-22.04 eight commands0 using same raw ELF.53PASS/0FAIL/0SKIP includes1empty helper;7real-file behavior+1private scripted negative, actual child40 ACK then SIGKILL/reopen. UID0/ef53 family; not physical power loss/race/mobile/full IO faults/signing/finality/funds."
+    },
+    {
+      "id": "E-F3-AJ-REVIEW",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent file/raw/9source/13protected/provider-metadata/rawELF/fullfacts association only.1410 selected metadata files not all actual compiler inputs or old suite run. Professional and production false."
+    },
+    {
+      "id": "E-F3-AJ-ADDENDUM",
+      "path": "docs/progress/evidence/account-journal-2026-10-14/review-fixture-addendum.json",
+      "result": "passed",
+      "scope": "Read-only reviewer correction for EOF/exact field checks before first consumer run. Original review retained; no preceding executed failure invented."
+    },
+    {
+      "id": "E-F8-JI-REVIEW",
+      "path": "docs/progress/evidence/journal-integration-review-2026-10-14/review.json",
+      "result": "passed",
+      "scope": "Independent engineering source and actual evidence association only; historical adapter review not_run retained, C native failures and actual hardlink guard not_run/JNI/APP/chain/funds not approved."
+    },
+    {
+      "id": "E-F3-SAJ-SOURCE",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent scoped static review of initial10bindings; later fixed corpus/Python/test full association separately recorded. Fixed suite binding resolved before generation; professional false."
+    },
+    {
+      "id": "E-F3-SAJ-REFERENCE",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "Original one stdlib generation/check:7 public signed state facts/5bootstrap/12replay/4anchors; old fixed signatures/expected state copied, old crypto/models not run. Original pre-order-fix source/corpus snapshots retained."
+    },
+    {
+      "id": "E-F3-SAJ-NORMALIZATION",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/reference-affected-normalization.json",
+      "result": "passed",
+      "scope": "Before first Go suite, one reverse-bootstrap StateView expected account order corrected and Python state_view sorted. Only affected ordering changed; no Go failure invented or full model regenerated."
+    },
+    {
+      "id": "E-F3-SAJ-SORTED-VIEW",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/reference-sorted-view-command.json",
+      "result": "passed",
+      "scope": "Only changed new Python state_view one-case targeted check actual0, not a new full generation/model/crypto run."
+    },
+    {
+      "id": "E-F3-SAJ-LINUX",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/validation-first.json",
+      "result": "passed",
+      "scope": "Actual15commands0/new Linux29PASS/0FAIL/0SKIP;7top includes1emptyhelper/6realfile behavior. Full signed frames/state/queries/nonce+generation preservation,resource/competition/guard/child41ACK→SIGKILL/reopen; UID0/ef53family,IOfaultcuts/race/mobile/finality/funds not_run."
+    },
+    {
+      "id": "E-F3-SAJ-REVIEW",
+      "path": "docs/progress/evidence/signed-account-journal-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent source/raw/reference-original→one-order-correction→one-targeted-sort/new29-output/tool/provider-metadata/rawELF/old331-protection association only; professional false."
+    },
+    {
+      "id": "E-F1-PW-SOURCE",
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent scoped exact-input/full-W/leader-age/phase-deadline/late-proof limitation static review only. No authenticated TC/Safe1/full liveness or professional approval."
+    },
+    {
+      "id": "E-F1-PW-REFERENCE",
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "One independent stdlib18facts/17complete reports/1fault premise refusal/9literal anchors, old C02/C04 weight JSON read only. NewJS/old models or suites not executed."
+    },
+    {
+      "id": "E-F1-PW-FORMAT",
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/reference-format-bridge.json",
+      "result": "passed",
+      "scope": "Original142db corpus and current4de550 formatting versions parsedJSON deepEqual actual0; no math/expected change or Python replay."
+    },
+    {
+      "id": "E-F1-PW-NODE",
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/validation-first.json",
+      "result": "passed",
+      "scope": "Actual5commands0/newNode23PASS=5top+18nested, complete detached frozen outputs and host guards. Node24.16 Windows host pure model, no product Windows work, real clocks/messages/QC/finality/network/old model execution or full liveness."
+    },
+    {
+      "id": "E-F1-PW-REVIEW",
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent source/raw/unique reference/original→format bridge/current full reports/actual23/tool/old343 protection association only; professional false/F1-02 remains open."
+    },
+    {
+      "id": "E-F1F2-CB-SOURCE",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent scoped seven-field/full chainID/context equality/commit linkage/immutable projection and current-vs-legacy specification review only."
+    },
+    {
+      "id": "E-F1F2-CB-REFERENCE",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "One independent stdlib generation of new canonical binding packets, complete public projections and refusal codes; no new Go implementation or old suites executed."
+    },
+    {
+      "id": "E-F1F2-CB-LINUX",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/validation-resume.json",
+      "result": "passed",
+      "scope": "First material dependency gate1 retained; explicit existing stale dependency correction then affected checks and only new package vet/Linux ELF consumer. Given context not authenticated, no signatures/QC/TC/locks/network/finality/funds."
+    },
+    {
+      "id": "E-F1F2-CB-REVIEW",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent source/unique reference/actual stream/ELF/tool/dependency revision association. Professional false; full CI01/11/current consensus composition and all product gates remain open."
+    },
+    {
+      "id": "E-F1F2-CB-FIRST",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/validation-first.json",
+      "result": "failed",
+      "scope": "Historical current material dependency gate1 before any Go behavior, preserved actual first3passed/1failed."
+    },
+    {
+      "id": "E-F1F2-CB-FIX",
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/stale-dependency-fix.json",
+      "result": "passed",
+      "scope": "Explicit two current dependency metadata corrections only; no protocol-v1/BLS/case/layout or old implementation changes, original failure retained."
+    },
+    {
+      "id": "E-F1F7-TJ-SOURCE",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent source review of complete TC/PoP/full denominator/bootstrap/floor/journal failure and scope only; original consumer hash retained and fixture repair bridge separate."
+    },
+    {
+      "id": "E-F1F7-TJ-REFERENCE",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "One independent public TEST-scalar py_ecc generation, exact new complete TC/journal/history facts. No new Go implementation or old suite execution."
+    },
+    {
+      "id": "E-F1F7-TJ-LINUX",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/validation-affected.json",
+      "result": "passed",
+      "scope": "Original default cache1 and native18PASS/41FAIL/1helperSKIP retained. Test-only owned0700 dir fix, affected six tops38+two poison subcases3 freshPASS; previous18passes reused, not repeated/current full59suite. Real TC/raw/fullW/local floor, crypto replay/ACK SIGKILL only, not historical authority/signing/complete view entry or real consensus."
+    },
+    {
+      "id": "E-F1F7-TJ-REVIEW",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent fixed source/reference/provider/ELF/actual streams/current state association only; professional false and full F1/F7 recovery/fencing/locks/finality/chain/wallet gates remain open."
+    },
+    {
+      "id": "E-F1F7-TJ-CACHE-FIRST",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/validation-first.json",
+      "result": "failed",
+      "scope": "Historical default cache/proxyoff dependency selection1 before vet/build/test."
+    },
+    {
+      "id": "E-F1F7-TJ-NATIVE-FIRST",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/validation-resume.json",
+      "result": "failed",
+      "scope": "Historical native18PASS/41FAIL/1helperSKIP with LOG_PATH/preACK child failure."
+    },
+    {
+      "id": "E-F1F7-TJ-REPAIR",
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/consumer-fixture-static-review.json",
+      "result": "passed",
+      "scope": "Only owned0700 test fixture/observedmode UID/child nonJSON diagnostics changed; old guard/core/spec/facts/expectations preserved."
+    },
+    {
+      "id": "E-F1F7-PI-SOURCE",
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent scoped source review of full given set/PoP/QC1 proposition versus attachment identity, bounded archived-view conflict, exact ACK digest, same-image floor and full replay only."
+    },
+    {
+      "id": "E-F1F7-PI-REFERENCE",
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-generation.json",
+      "result": "passed",
+      "scope": "One independent public TEST py_ecc generation of new QC1 and same-file image facts; prior TC facts reused, no old suites or new Go implementation execution."
+    },
+    {
+      "id": "E-F1F7-PI-LINUX",
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/validation-first.json",
+      "result": "passed",
+      "scope": "New filtered TestProofJournal native behaviors only: real full raw proofs, preserved observation across TC, archived same-view conflict terminal, exact ACK/full replay and ACK SIGKILL recovery. Not authenticated historical state, block validity, own votes, Safe1 or production consensus."
+    },
+    {
+      "id": "E-F1F7-PI-REVIEW",
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent fixed source/reference/provider/ELF/actual-stream association; scoped engineering, professional false and complete F1/F7 recovery/fencing/sign-before-recheck/finality/chain/wallet gates remain open."
+    },
+    {
+      "id": "E-F8-AJH-SOURCE",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/source-review-completion.json",
+      "result": "passed",
+      "scope": "Independent finite static review of 11 new host/probe/build/CI sources. Trusted credential Context, framework0771/search-only/user0alias correction, fixed0700 child, owned bounded JNI inputs and old C only; no native financial validation or RN product integration."
+    },
+    {
+      "id": "E-F8-AJH-BUILD",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/build-association-first.json",
+      "result": "passed",
+      "scope": "One actual existing-SDK Android API24 x86_64/arm64 build, 20 commands exit0, raw before/after source/tool/core bindings, ELF/APK. ARM runtime and remote CI not_run; 117 reported compiler headers observed after build only."
+    },
+    {
+      "id": "E-F8-AJH-APP",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-associated.json",
+      "result": "passed",
+      "scope": "Saved actual independent APPUID10224 Java/JNI host: 14 new suite groups plus ACK SIGKILL prepare/reopen, all16 passed; full68byte image preserved, load is not ACK, race1ACK+1BUSY. Uses original actual24 commands, not wallet/admin UID or strict DeliveryRecord."
+    },
+    {
+      "id": "E-F8-AJH-AUDIT-FIRST",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-first.json",
+      "result": "failed",
+      "scope": "Original root runtime audit exit1 preserved: all24 commands matched expected and native16 groups passed; final full dumpsys dynamic-field comparison failed. No native case failure or behavior re-run."
+    },
+    {
+      "id": "E-F8-AJH-AUDIT-CORRECTION",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/foreground-association-correction.json",
+      "result": "passed",
+      "scope": "Metadata-only association correction from existing filtered foreground raw, original full dump and unchanged wallet PID3975; no new device call, source/acceptance change or behavior replay."
+    },
+    {
+      "id": "E-F8-AJH-REVIEW",
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent source/provider/actual-stream/ELF/APK association, protected377 old raw and all11 new sources. Scoped engineering only, professional false; original root and reviewer metadata parser failures preserved."
+    },
+    {
+      "id": "E-F8-RNJ-SOURCE",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/source-review.json",
+      "result": "passed",
+      "scope": "Independent finite static review of 18 current files, unchanged388 artifacts, worker queue/lifecycle/unknown-write boundary, five-to-four transport and both Android package wiring. Native financial validation/runtime/funds and professional approval are not passed."
+    },
+    {
+      "id": "E-F8-RNJ-FIRST",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/validation-first.json",
+      "result": "failed",
+      "scope": "Original root overall audit failed after all four actual new format/lint/typecheck/consumer commands exited0, because a TAP regex was used against actual Node24 spec footer. No product build ran in this original phase; no actual case failure."
+    },
+    {
+      "id": "E-F8-RNJ-CONSUMER",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/consumer-association-correction.json",
+      "result": "passed",
+      "scope": "Saved spec footer and45 named passed cases independently associated without re-running the consumer or changing source/expectations. Scripted RN packet boundary and old strict shared code as dependencies, not actual Java/JNI/product UID."
+    },
+    {
+      "id": "E-F8-RNJ-BUILD",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/build-continuation-first.json",
+      "result": "passed",
+      "scope": "Only four still-unrun existing SDK offline wallet/admin Gradle builds and package verification commands, all0. Current-source Hermes98 maps/APKs and old core stable; no installation or RN method/runtime execution."
+    },
+    {
+      "id": "E-F8-RNJ-APK",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/apk-association.json",
+      "result": "passed",
+      "scope": "Both saved APKs contain the same JNI18200byte stripped ELF, module/package/old-host DEX descriptors and new factory in paired Hermes maps. This is byte/source presence association only, not loading, UID or runtime/funds acceptance."
+    },
+    {
+      "id": "E-F8-RNJ-FORMAT",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/shared-wiring-format-association.json",
+      "result": "passed",
+      "scope": "Preserve recorded1003byte pre-format tsconfig after tuple; no independent raw snapshot exists for it. Current/first-executed995byte source is stable and differs from before JSON only by the required include; metadata association only."
+    },
+    {
+      "id": "E-F8-RNJ-REVIEW",
+      "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent source/provider/actual-stream/APK/ELF/Hermes association, actual8 checks/builds plus1 APK metadata0, original root and reviewer metadata failures retained. Scoped engineering only; native runtime, same-module recovery, complete F8 and professional gates remain open."
+    },
+    {
+      "id": "E-F8-RNRT-BUILD",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/product-build-sixth.json",
+      "result": "passed",
+      "scope": "Affected public inputs diagnostic typecheck/format and both temporary same-product x86_64 APK builds, signatures/Hermes98/current source maps/unchanged JNI. No complete device or funds acceptance."
+    },
+    {
+      "id": "E-F8-RNRT-FIRST-TYPE",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/product-build-first.json",
+      "result": "failed",
+      "scope": "First actual scoped typecheck8 errors; original raw and9 before source snapshots retained. Explicit narrowing fixed, root strict unchanged."
+    },
+    {
+      "id": "E-F8-RNRT-BUILD-HISTORY",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/product-build-fourth.json",
+      "result": "failed",
+      "scope": "Original included-build scope, native Debug header/release AAR mismatch and unrelated debugOptimized offline dependency failures all retained in second/third/fourth reports. Temporary init fixes do not alter products/dependencies."
+    },
+    {
+      "id": "E-F8-RNRT-AVD",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/device-first.json",
+      "result": "failed",
+      "scope": "First two read-only commands rejected actual CRCRLF AVD output. No targetVerified, install, kill or restore occurred; separate line-ending association retains exact AVD identity."
+    },
+    {
+      "id": "E-F8-RNRT-DEVICE",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/device-second.json",
+      "result": "failed",
+      "scope": "Real wallet UID10222/Hermes98 initial10 groups:9 passed, last invalid inputs WRITE_UNKNOWN, no report ACK or SIGKILL/reopen. Both normal APKs restored and wallet foreground."
+    },
+    {
+      "id": "E-F8-RNRT-TRACE",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/device-trace.json",
+      "result": "failed",
+      "scope": "Affected inputs only,2 groups1pass1fail. Actual NUL request A\\0B receives one-byte durable ACK, public45byte SFTASK file contains A with valid CRC/owner/mode. Full ACK mismatch stops consumer; report not written, no retry/reset. Capture driver0 is not runtime pass."
+    },
+    {
+      "id": "E-F8-RNRT-REVIEW",
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent finite source/history/actual failure/complete public file/CRC/UID/APK restore association. Actual RN input boundary still failed; admin, kill/reopen, native finance, signing/chain and professional remain incomplete."
+    },
+    {
+      "id": "E-F8-RNB-SOURCE",
+      "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent scoped v2 numeric array/owned tuple, exact output/unknown/lifecycle preservation,415 before snapshots and407 unchanged artifacts. Native financial/signing/professional remain incomplete."
+    },
+    {
+      "id": "E-F8-RNB-BUILD",
+      "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14/build-first.json",
+      "result": "passed",
+      "scope": "Affected50/50 consumer + typecheck/format + two temporary and two current default v2 x86 APKs,19 commands0. Actual native calls proved separately."
+    },
+    {
+      "id": "E-F8-RNB-AFFECTED",
+      "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14/build-second.json",
+      "result": "passed",
+      "scope": "Only runtime ID256/Boolean observations changed; scoped typecheck/format and two temporary test APKs10 commands0. Normal paired APKs and50 consumer inherited without replay."
+    },
+    {
+      "id": "E-F8-RNB-DEVICE",
+      "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14/device-first.json",
+      "result": "passed",
+      "scope": "Both existing App UIDs/Hermes98,32 finite event groups across inputs/create/reopen. Per invalid group26 observations=25 fixed rejection packets+1 missing load; NUL leaves no record, full strict record/CAS ACK and report ACK precede own verifiedPID SIGKILL/newPID complete raw CRC load. Current v2 normal APKs restored, sameUID/walletfront."
+    },
+    {
+      "id": "E-F8-RNB-REVIEW",
+      "path": "docs/progress/evidence/android-rn-journal-bytes-2026-10-14/engineering-review.json",
+      "result": "passed",
+      "scope": "Independent actual stream/source/sixAPK/Hermes/unchangedJNI/full public record CRC/UID/PID/restart/current normal restoration association. Professional and complete wallet false."
+    },
+    {
+      "id": "E-WALLET-ICON-20261015",
+      "path": "docs/progress/evidence/wallet-app-icon-2026-10-15.md",
+      "result": "passed",
+      "scope": "用户原图钱包launcher；Android五档/自适应，normal x86 preview实际构建/同UID覆盖安装/launcher截图；iOS目录资源检查，无Xcode构建，不涉及资金或共识。"
+    },
+    {
+      "id": "E-SOL-NODE-REUSE-20261015",
+      "path": "docs/sol-reuse-review.md",
+      "result": "passed",
+      "scope": "只读核对参考现成节点运行/提交/质押/奖励调用链与工程复用边界，24文件原字节绑定；没有启动旧链/迁移代码/运行测试或通过本链最终性。"
+    },
+    {
+      "id": "E-REALPHONE-STORAGE-20261015",
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15.md",
+      "result": "passed",
+      "scope": "Physical normal ARM64 wallet install/update and isolated Pebble Linux/Android shell 3 behavior groups, module verify/vet; not App UID node, consensus, race or reviewed production storage."
+    },
+    {
+      "id": "E-AGENT-HOME-ICONS-20261015",
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15.md",
+      "result": "passed",
+      "scope": "User Agent-first original artwork, 13 coherent icons, concise UI, actual phone navigation/settings and final visual/update; no complete Agent task or wallet funds."
+    },
+    {
+      "id": "E-WALLET-PROXY-HTTP-20261015",
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/proxy-phone-third.json",
+      "result": "passed",
+      "scope": "Actual public HEAD through native/RN HTTP proxy, cold saved route, disabled/direct; native bad proxy stops before RN negative path."
+    },
+    {
+      "id": "E-WALLET-PROXY-HTTPS-20261015",
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/proxy-details.json",
+      "result": "failed",
+      "scope": "CONNECT issued to example.com, no successful HTTPS result. Separate host TLS probe ENOTFOUND; UI error/validation/cleanup passed, full HTTPS not accepted."
+    },
+    {
+      "id": "E-AGENT-HOME-REVIEW-20261015",
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/closure.json",
+      "result": "not_run",
+      "scope": "Independent engineering and professional review of new UI/proxy/storage not run; self review and finite actual tests do not substitute."
+    },
+    {
+      "id": "E-F8-VAULT-AEAD-RUNTIME",
+      "path": "docs/progress/evidence/custody-device-2026-10-15/refusal.json",
+      "result": "passed",
+      "scope": "New public synthetic one-attempt AEAD only: JDK and physical11785d69/API36 shell software Cipher14groups7663assertions each; three Node/OpenSSL references. Current Java5sources unchanged; actual device securefalse/create-open refusal. Not APP UID/Keystore authentication/native secrets/full custody or funds. Duplicate14groups in refusal continuation are not added coverage."
+    },
+    {
+      "id": "E-F8-CUSTODY-PHYSICAL-CAPABILITY",
+      "path": "docs/progress/evidence/custody-device-2026-10-15/capability-only.json",
+      "result": "passed",
+      "scope": "Physical11785d69/API36 currentuser0 shellUID2000 securefalse/create-open DEVICE_LOCK_REQUIRED. No keys generated; software AEAD groups explicitly skipped in final capability-only continuation. Not APP UID or authenticated custody."
+    },
+    {
+      "id": "E-F8-CUSTODY-APP-INSTALL",
+      "path": "docs/progress/evidence/custody-device-2026-10-15/installation-failure.json",
+      "result": "failed",
+      "scope": "Single adb install command incremental/automatic streamed both INSTALL_FAILED_USER_RESTRICTED; no further install attempt. Target APP UID capability remains not_run."
+    },
+    {
+      "id": "E-F8-VAULT-AEAD-REVIEW",
+      "path": "docs/progress/evidence/custody-device-2026-10-15/source-association.json",
+      "result": "not_run",
+      "scope": "Five Java runtime sources and three complete fixture outputs self-associated; independent engineering/professional review not_run. No production custody/funds approval."
+    },
+    {
+      "id": "E-AGENT-INPUT-CODE-20261015",
+      "path": "docs/progress/evidence/agent-input-2026-10-15/closure.json",
+      "result": "passed",
+      "scope": "受影响源码/类型静态/8行为检查及ARM64包有限通过；最终真机/鉴权/专业未通过。"
+    },
+    {
+      "id": "E-AGENT-INPUT-APPROVAL-20261015",
+      "path": "docs/progress/evidence/agent-input-2026-10-15/approval-rejection.json",
+      "result": "failed",
+      "scope": "自动审批拒绝组合覆盖安装与打开OpenAI密钥字段，blocked by policy；无后续安装/凭据重试。"
+    },
+    {
+      "id": "E-VAULT-STORE-20261015",
+      "path": "docs/progress/evidence/vault-store-2026-10-15/source-association.json",
+      "result": "passed",
+      "scope": "仅新create/load公开消费者，真实ARM64 shell9组103断言；旧原实现未改/套件未重跑。非AppUID/秘密/认证/资金。"
+    },
+    {
+      "id": "E-VAULT-STORE-REVIEW-20261015",
+      "path": "docs/progress/evidence/vault-store-2026-10-15/source-association.json",
+      "result": "not_run",
+      "scope": "源码自评和来源核对已做，独立工程/专业、CI、真实宿主与恢复秘密仍未通过。"
+    },
+    {
+      "id": "E-WALLET-DEVICE-UPDATE-20261015",
+      "path": "docs/progress/evidence/agent-input-2026-10-15/device-update-integration.json",
+      "result": "passed",
+      "scope": "仅用户新授权普通覆盖安装/同包hash和UID/首页与深色设置视觉；切换inconclusive、键盘/提供商not_run、ADB offline，key和资金未验收。"
+    },
+    {
+      "id": "E-AI-CONTENT-20261015",
+      "path": "docs/progress/evidence/ai-model-list-2026-10-15/closure.json",
+      "result": "passed",
+      "scope": "完整AI接收/公开115项与reader，最终包/真机141项3页；无密钥读写，无真实聊天或资金授权。"
+    },
+    {
+      "id": "E-NATIVE-RECOVERY-PAYLOAD-20261015",
+      "path": "docs/progress/evidence/native-recovery-payload-2026-10-15/association.json",
+      "result": "passed",
+      "scope": "仅固定原生secret材料codec，7公开完整事实/双ABI编译/新物理与模拟器shell；无秘密provider/认证/宿主或资金。"
+    },
+    {
+      "id": "E-NODE-RECOVERY-REVIEW-20261015",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-15/review.json",
+      "result": "passed",
+      "scope": "协调者精确归档源码/生产者执行证据有限审阅；旧25/后继26，16/14命令记录；不重跑、不批准新INIT或专业/完整F7。"
+    },
+    {
+      "id": "E-NODE-INFRA-CI-20261015",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-15/ci-current-init-race-plan.json",
+      "result": "not_run",
+      "scope": "Linux/root/race接线与语法/plan，仅配置检查。新INIT-IDENTITY出现后选择匹配的固定公开CLI消费者，生产者新实现及新gate实际/远程CI/race未通过；旧known-HALT审阅绑定归档。"
+    },
+    {
+      "id": "E-AGENT-WORK-API-20261015",
+      "path": "docs/progress/evidence/agent-api-voice-2026-10-15/closure.json",
+      "result": "passed",
+      "scope": "12公开Agent/9手势/14 JDK multipart分项及当前ARM64包编译/签名/JS新鲜度，非真实API/麦克风/设备验收；独立专业not_run。"
+    },
+    {
+      "id": "E-AGENT-WORK-DEVICE-20261015",
+      "path": "docs/progress/evidence/agent-api-voice-2026-10-15/handoff.json",
+      "result": "not_run",
+      "scope": "11785d69当前unauthorized，待用户USB调试授权；新5db25b4f未安装，实际录音/云转写/联网工具/AppUID存储重启和最终UI仍未验，旧590包保留。"
+    },
+    {
+      "id": "E-NODE-INIT-REPLAY-REVIEW-20261015",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-15/init-and-replay-review.json",
+      "result": "passed",
+      "scope": "精确归档INIT28/REPLAY-WRITE-INTENT35及生产者15命令/22主99子/6切点有限审阅，未重跑；不批准新enabled-anchor WIP或完整F7/专业。"
+    },
+    {
+      "id": "E-NODE-REPLAY-CI-20261015",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-15/ci-replay-intent-race-plan.json",
+      "result": "not_run",
+      "scope": "根Linux gate按实际checkpoint意图语义选择匹配进程消费者，语法和plan通过；真实wrapper/远程CI/race未运行。"
+    },
+    {
+      "id": "E-NATIVE-RECOVERY-MINIMUM-20261016",
+      "path": "docs/progress/evidence/native-recovery-provider-2026-10-15/closure.json",
+      "result": "passed",
+      "scope": "固定64-byte seed→精确BIP32路径→public identity最小C段；72独立公开身份/2 rare-valid seam、WSL静态4391多数为bytezero断言，两Android API24 ABI编译和生产无test seam符号。非Android运行/秘密宿主/完整恢复/资金。"
+    },
+    {
+      "id": "E-NATIVE-RECOVERY-MOBILE-20261016",
+      "path": "docs/progress/evidence/native-recovery-provider-2026-10-15/handoff.json",
+      "result": "not_run",
+      "scope": "最新ADB11785d69 offline；先前unauthorized的USB问题仍待用户，实体/AppUID/真实秘密/安全宿主、独立专业/侧信道及新remote CI未验。"
+    },
+    {
+      "id": "E-NODE-ANCHOR-FAULT-REVIEW-20261016",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-16/review.json",
+      "result": "passed",
+      "scope": "39/45精确归档与受影响源码/生产者各15命令有限跨作者工程核对；27/159与28/112、marker缺失/错误后marker前kill缺口保留；不重跑、不批准新Close扩展WIP或完整F7/专业。"
+    },
+    {
+      "id": "E-NODE-ANCHOR-FAULT-CI-20261016",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-16/ci-anchor-fault-race-plan.json",
+      "result": "not_run",
+      "scope": "匹配anchor/fault独立字节资料和不同参数的真实进程消费者已接线，仅语法/plan通过；真实wrapper/remote/race未运行。"
+    },
+    {
+      "id": "E-NATIVE-RECOVERY-FULL-20261016",
+      "path": "docs/progress/evidence/native-recovery-full-2026-10-16/closure.json",
+      "result": "passed",
+      "scope": "隔离完整C恢复前置；官方19074行/95370归一化对照、固定101/24官方熵种子地址、取消/容量/实际KDF后及地址后期限清零；双ABI编译。WSL静态非Android/AppUID/真实秘密；独立专业未验。"
+    },
+    {
+      "id": "E-NATIVE-RECOVERY-FULL-HOST-20261016",
+      "path": "docs/progress/evidence/native-recovery-full-2026-10-16/handoff.json",
+      "result": "not_run",
+      "scope": "真实CSPRNG/秘密生命周期宿主、JNI/noBackup/AEAD认证身份、真实设备恢复及认证创建导入/本笔签名与资金未完成；产品入口未开放。"
+    },
+    {
+      "id": "E-NODE-RESOURCE-FAULT-REVIEW-20261016",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-16/resource-review.json",
+      "result": "passed",
+      "scope": "49份精确归档有限跨作者续审；v1/v2分类、先停止再一次锁存、constructor/intent/clean后DB.Close错误顺序；生产者15命令25主115含子/24kill/44拒绝原raw核对，不重跑。后继enrollment及完整F7/专业未批准。"
+    },
+    {
+      "id": "E-NODE-RESOURCE-FAULT-CI-20261016",
+      "path": "docs/progress/evidence/node-recovery-review-2026-10-16/ci-resource-race-plan.json",
+      "result": "not_run",
+      "scope": "独立resource参考及3参数实际进程consumer按生产者范围接线，仅语法/plan；真实wrapper/race/remote CI未运行。"
+    },
+    {
+      "id": "E-VOICE-SYSTEM-CHOICE-20261016",
+      "path": "docs/progress/evidence/voice-system-choice-2026-10-16/closure.json",
+      "result": "failed",
+      "scope": "历史代码/包构建分项通过，但“10/16最新直接用户决定”来源前提误判，不能作已授权方向验收。原证据保留，原人类ID/时间纠错及API恢复见E-VOICE-PROVENANCE-CORRECTION-20261016/E-VOICE-API-SOURCE-RESTORED-20261016。"
+    },
+    {
+      "id": "E-VOICE-SYSTEM-DEVICE-20261016",
+      "path": "docs/progress/evidence/voice-system-choice-2026-10-16/handoff.json",
+      "result": "not_run",
+      "scope": "历史3da系统包未安装的记录保留，不作为当前验收包；实际11785d69最近核实offline。当前恢复5db API包，真实麦克风/API/最终UI和AppUID均未验，无设备/配置操作。"
+    },
+    {
+      "id": "E-VOICE-PROVENANCE-CORRECTION-20261016",
+      "path": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction.json",
+      "result": "passed",
+      "scope": "read_thread原人类ID/question与原始rollout到达时间核对：system旧回复10/15 20:00:55.428，较新API直接消息21:25:50.020；10/16处理轮无新human。旧答案误当新授权已纠正，非新增人类授权。"
+    },
+    {
+      "id": "E-VOICE-API-SOURCE-RESTORED-20261016",
+      "path": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction-restoration.json",
+      "result": "passed",
+      "scope": "3份API语音TS/Kotlin源码精确恢复，匹配旧5db批次原SHA；API包hash核对保持，复用其既有适用验证，不重跑同版检查或打包。旧3da系统包/源码/错误历史保留，设备/真实API仍未验。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "工程基座与完整协议冻结"
+    },
+    {
+      "id": "M1",
+      "title": "存储与安全 P2P"
+    },
+    {
+      "id": "M2",
+      "title": "确定性链、同步与管理身份"
+    },
+    {
+      "id": "M3",
+      "title": "账户、资产与 AI 转账"
+    },
+    {
+      "id": "M4",
+      "title": "PoS 经济"
+    },
+    {
+      "id": "M5",
+      "title": "治理与高度升级"
+    },
+    {
+      "id": "M6",
+      "title": "SuperEVM"
+    },
+    {
+      "id": "M7",
+      "title": "SuperCore 现货与跨层资产"
+    },
+    {
+      "id": "M8",
+      "title": "SuperCore 永续"
+    },
+    {
+      "id": "M9",
+      "title": "完整 Agent/记忆与测试网发行"
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "M0.01",
+      "milestone": "M0",
+      "title": "只读服务/契约/模板窄范围基座",
+      "status": "completed",
+      "dependsOn": [],
+      "evidence": [
+        "E-BASE"
+      ],
+      "note": "只确认计划 M0.01 范围，不含安装运行/钱包/管理/链。"
+    },
+    {
+      "id": "M0.02",
+      "milestone": "M0",
+      "title": "依赖安全/工具链/门禁",
+      "status": "in_progress",
+      "dependsOn": [
+        "M0.01"
+      ],
+      "evidence": [
+        "E-SEC",
+        "E-CI",
+        "E-RACE",
+        "E-LOCAL-GIT"
+      ]
+    },
+    {
+      "id": "M0.03",
+      "milestone": "M0",
+      "title": "原生运行/共同视觉基座",
+      "status": "in_progress",
+      "dependsOn": [
+        "M0.01"
+      ],
+      "evidence": [
+        "E-WIN",
+        "E-ANDROID",
+        "E-IOS",
+        "E-NATIVE-PREVIEW",
+        "E-LINUX-RUNTIME",
+        "E-ANDROID-PACKAGE",
+        "E-ANDROID-DEVICE",
+        "E-WIN-PREREQ",
+        "E-WIN-NUGET-SOURCES",
+        "E-AI-MODEL-DISCOVERY",
+        "E-WIN-RUNTIME-NUGET",
+        "E-ANDROID-STATUSBAR",
+        "E-ANDROID-BUNDLE-FRESHNESS",
+        "E-WIN-PRIVATE-SDK",
+        "E-WIN-PREREQ-PRIVATE-SDK",
+        "E-WIN-DEPENDENCY-CACHE",
+        "E-WIN-RESTORE",
+        "E-NATIVE-RUNTIME-CHECKS",
+        "E-WIN-TOOLCHAIN-DISCOVERY",
+        "E-WIN-CATALOG",
+        "E-WIN-BUILD-DRAFT",
+        "E-WIN-DELIVERY-STOP",
+        "E-RUNTIME-CONNECTION",
+        "E-MOBILE-CONNECTION-PACKAGES",
+        "E-MOBILE-CONNECTION-DEVICE",
+        "E-WALLET-EMULATOR",
+        "E-WALLET-EMULATOR-REVIEW",
+        "E-WALLET-PREVIEW-VISIBLE-20261013",
+        "E-WALLET-AI-STATIC",
+        "E-WALLET-AI-CLIENT",
+        "E-WALLET-AI-SOURCE-REVIEW",
+        "E-WALLET-AI-WALLET-BUILD",
+        "E-WALLET-AI-ADMIN-BUILD",
+        "E-WALLET-AI-PRODUCT-RUNTIME",
+        "E-WALLET-AI-NATIVE-PRIVATE-INSPECTION",
+        "E-WALLET-AI-PRODUCT-EVIDENCE-REVIEW",
+        "E-AGENT-HOME-ICONS-20261015",
+        "E-WALLET-PROXY-HTTP-20261015",
+        "E-WALLET-PROXY-HTTPS-20261015",
+        "E-AGENT-HOME-REVIEW-20261015",
+        "E-AGENT-INPUT-CODE-20261015",
+        "E-AGENT-INPUT-APPROVAL-20261015",
+        "E-VAULT-STORE-20261015",
+        "E-VAULT-STORE-REVIEW-20261015",
+        "E-WALLET-DEVICE-UPDATE-20261015",
+        "E-AI-CONTENT-20261015",
+        "E-NATIVE-RECOVERY-PAYLOAD-20261015",
+        "E-NODE-RECOVERY-REVIEW-20261015",
+        "E-NODE-INFRA-CI-20261015"
+      ],
+      "note": "WALLET-EMULATOR-20261012：Android16 x86_64钱包只读原生安装与连接/生命周期/错误/空页字号有限通过，独立证据；实体手机/admin全项/读屏/完整键盘/iOS/移动宿主等未闭合。Windows取消保留，无资金或完整产品验收。 WALLET-AI-CHAT-20261013新产品实际AI文本分项通过，首轮offline/Kotlin O_DIRECTORY/Modal失焦失败与修复保留；M0完整原生/安全仍未完成。 2026-10-15 实体11785d69/UID10209当前Agent新首页、13精修图标/短提示及HTTP代理两通道真机分项通过；HTTPS目标host ENOTFOUND、独立审查/iOS/资金等仍未完成，非完整Agent。 2026-10-15输入/供应商/系统语音与密文持久化前置有限代码/包通过；最终设备布局、key鉴权/系统识别正路径、AppUID/noBackup/真实秘密与资金闭环未完成。candidate0.56/438draft，430旧对象LF保持，未完成里程碑。 2026-10-15 candidate0.57/452draft：3显式修订+14登记，435旧对象LF保持。AI实际141项/3页及native恢复材料有限通过，完整秘密恢复/认证/资金/专业仍未完成。 CI适配显式patch0.57.1：entry0.1.1/452，前一0.57源码及manifest保留；新INIT实现不自动通过。"
+    },
+    {
+      "id": "M0.04",
+      "milestone": "M0",
+      "title": "F1–F8 完整协议集中冻结",
+      "status": "in_progress",
+      "dependsOn": [],
+      "evidence": [
+        "E-FREEZE",
+        "E-F1-SPEC",
+        "E-FREEZE-PRICE-PLAN-CHECK",
+        "E-F1-SAFETYCORE",
+        "E-F1-MULTIVIEW",
+        "E-F1-SOURCE-MAP",
+        "E-F1-MANUSCRIPT",
+        "E-F1-ENGINEERING-REVIEW",
+        "E-F1-RECOVERY",
+        "E-F1-RECOVERY-MULTIVIEW",
+        "E-F1-RECOVERY-REVIEW",
+        "E-F1-HANDOFF",
+        "E-F1-HANDOFF-BOUNDED",
+        "E-F1-HANDOFF-REVIEW",
+        "E-F2-CODEC",
+        "E-F2-REFERENCE",
+        "E-F2-ENGINEERING-REVIEW",
+        "E-F2-GO",
+        "E-F2-GO-REFERENCE",
+        "E-F2-GO-ENGINEERING-REVIEW",
+        "E-F2-CATALOG",
+        "E-F2-CATALOG-REVIEW",
+        "E-F2-LAYOUT",
+        "E-F2-LAYOUT-REFERENCE",
+        "E-F2-LAYOUT-REVIEW",
+        "E-F2-IDS",
+        "E-F2-IDS-REFERENCE",
+        "E-F2-IDS-MUTATIONS",
+        "E-F2-IDS-REVIEW",
+        "E-F2-BITMAP",
+        "E-F2-BITMAP-REFERENCE",
+        "E-F2-BITMAP-MUTATIONS",
+        "E-F2-BITMAP-REVIEW",
+        "E-F2-BLS-MATERIAL",
+        "E-F2-BLS-CRYPTO",
+        "E-F2-BLS-REVIEW",
+        "E-F2-POINT",
+        "E-F2-POINT-REFERENCE",
+        "E-F2-STREAM",
+        "E-F2-POINT-REVIEW",
+        "E-F2-CORE-NATIVE",
+        "E-F2-CORE-REFERENCE",
+        "E-F2-CORE-REVIEW",
+        "E-IDENTITY-KEY-NATIVE",
+        "E-IDENTITY-STAKE-NATIVE",
+        "E-IDENTITY-INTEROP-NATIVE",
+        "E-IDENTITY-INTEROP-REFERENCE",
+        "E-WALLET-AUTHORIZATION-CANDIDATE",
+        "E-IDENTITY-WALLET-ENGINEERING-REVIEW",
+        "E-F7-DURABLELOG-NATIVE",
+        "E-F7-DURABLELOG-REFERENCE",
+        "E-F7-DURABLELOG-ENGINEERING-REVIEW",
+        "E-F7-SAFETYLOG-NATIVE",
+        "E-F7-SAFETYLOG-REFERENCE",
+        "E-F7-SAFETYLOG-ENGINEERING-REVIEW",
+        "E-F3-F5-RULE-CANDIDATES",
+        "E-F3-F5-MATERIAL-GATE",
+        "E-F3-F5-CROSS-REVIEW",
+        "E-F6-F8-INITIAL-FORMAT",
+        "E-F6-MEDIAN-NATIVE",
+        "E-F6-MEDIAN-REFERENCE",
+        "E-F6-F8-MATERIALS",
+        "E-F6-F8-ENGINEERING-REVIEW",
+        "E-F6-HL-INITIAL-FORMAT",
+        "E-F6-HL-PROVENANCE-FAILURE",
+        "E-F6-HL-INITIAL-RUNTIME",
+        "E-F6-HL-NATIVE",
+        "E-F6-HL-REFERENCE",
+        "E-F6-HL-PRIMARY",
+        "E-F6-HL-ENGINEERING-REVIEW",
+        "E-F6-HL-CLOSING-FORMAT",
+        "E-F6-QUOTE-NATIVE",
+        "E-F6-QUOTE-REFERENCE",
+        "E-F6-QUOTE-ENGINEERING-REVIEW",
+        "E-F6-QUOTE-CLOSING-ASSOCIATION",
+        "E-F6-QPROOF-NATIVE",
+        "E-F6-QPROOF-REFERENCE",
+        "E-F6-QPROOF-ENGINEERING-REVIEW",
+        "E-F6-QSET-NATIVE",
+        "E-F6-QSET-REFERENCE",
+        "E-F6-QSET-ENGINEERING-REVIEW",
+        "E-F2F3-ACCOUNT-WIRE-NATIVE",
+        "E-F2F3-ACCOUNT-WIRE-REFERENCE",
+        "E-F2F3-ACCOUNT-WIRE-ENGINEERING-REVIEW",
+        "E-F8-WAC-RUNTIME",
+        "E-F8-WAC-REFERENCE",
+        "E-F8-WAC-ENGINEERING-REVIEW",
+        "E-F8-NAC-BUILD",
+        "E-F8-NAC-RUNTIME",
+        "E-F8-NAC-ENGINEERING-REVIEW",
+        "E-F8-NAC-INITIAL-BUILDS",
+        "E-F2F3-ACCOUNT-PROOF-NATIVE",
+        "E-F2F3-ACCOUNT-PROOF-REFERENCE",
+        "E-F2F3-ACCOUNT-PROOF-ENGINEERING-REVIEW",
+        "E-F2F3-ACCOUNT-PROOF-DEPENDENCY-FAILURE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-NODE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-NATIVE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-AI",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-FIRST-FAILURE",
+        "E-F8-ACCOUNT-DECLARATION-REVIEW-MAP-FAILURE",
+        "E-F3-ACCOUNT-PLAN-NATIVE",
+        "E-F3-ACCOUNT-PLAN-REFERENCE",
+        "E-F3-ACCOUNT-PLAN-AI-REVIEW",
+        "E-F3F6-ACCOUNT-SEQUENCE-MATERIALS",
+        "E-F3F6-ACCOUNT-SEQUENCE-DECISION",
+        "E-COLLABORATION-PLAN",
+        "E-F8-NRL-NODE",
+        "E-F8-NRL-BUILD",
+        "E-F8-NRL-NATIVE",
+        "E-F8-NRL-REVIEW",
+        "E-F8-NRL-INITIAL-FAILURE",
+        "E-F8-NRL-DEFERRED-FAILURE",
+        "E-F8-NRL-HIERARCHY-FAILURE",
+        "E-F8-NRL-INDEPENDENT-ENGINEERING",
+        "E-F3-ACCOUNT-LEDGER-PRODUCER",
+        "E-F3-ACCOUNT-LEDGER-SOURCE-REVIEW",
+        "E-F3-ACCOUNT-LEDGER-EVIDENCE",
+        "E-F8-WAP-NODE",
+        "E-F8-WAP-NATIVE",
+        "E-F8-WAP-REVIEW",
+        "E-F8-WAP-CORRECTION",
+        "E-F8-APR-NODE",
+        "E-F8-APR-NATIVE",
+        "E-F8-APR-REVIEW",
+        "E-F8-APR-REVISION",
+        "E-F8-AEC-NODE-OBSERVATION",
+        "E-F8-AEC-FORMAL",
+        "E-F8-AEC-LINUX",
+        "E-F8-AEC-SOURCE-REVIEW",
+        "E-F8-AEC-ENGINEERING-REVIEW",
+        "E-F8-AEC-CHECKER-FIRST",
+        "E-F8-WRP-SOURCES",
+        "E-F8-WRP-REFERENCE",
+        "E-F8-WRP-NORMALIZATION",
+        "E-F8-WRP-STARTERS",
+        "E-F8-WRP-LINUX",
+        "E-F8-WRP-REVIEW",
+        "E-F8-WRP-REFERENCE-FIRST",
+        "E-F8-WRP-CAPTURE-LIMIT",
+        "E-F3-SAE-REFERENCE",
+        "E-F3-SAE-CLIENT",
+        "E-F3-SAE-LINUX",
+        "E-F3-SAE-SOURCE-REVIEW",
+        "E-F3-SAE-REVIEW",
+        "E-F8-NSP-PROVIDER",
+        "E-F8-NSP-REFERENCE",
+        "E-F8-NSP-NATIVE",
+        "E-F8-NSP-SOURCE",
+        "E-F8-NSP-REVIEW",
+        "E-F8-NSP-FIRST-FAILURE",
+        "E-F8-WNC-MATERIAL",
+        "E-F8-WNC-REFERENCE",
+        "E-F8-WNC-NATIVE",
+        "E-F8-WNC-SOURCE",
+        "E-F8-WNC-REVIEW",
+        "E-F8-WNC-CHOICE",
+        "E-F8-WKPD-DECISION",
+        "E-F8-WKPD-REVIEW",
+        "E-F8-AVK-SDK",
+        "E-F8-AVK-SOURCE",
+        "E-F8-AVK-NATIVE",
+        "E-F8-AVK-REVIEW",
+        "E-F8-AVK-FIRST",
+        "E-F8-AVK-BOOTSTRAP",
+        "E-F8-AVK-PROVIDER",
+        "E-F8-AVK-LOCK",
+        "E-F8-TD-SOURCE",
+        "E-F8-TD-CONSUMER",
+        "E-F8-TD-TIMEOUT",
+        "E-F8-TD-REVIEW",
+        "E-F8-TD-TYPES",
+        "E-F8-TD-FIRST",
+        "E-F8-NTJ-SOURCE",
+        "E-F8-NTJ-REFERENCE",
+        "E-F8-NTJ-FIRST",
+        "E-F8-NTJ-ASSOCIATION",
+        "E-F8-NTJ-PROBE-SOURCE",
+        "E-F8-NTJ-PROBE",
+        "E-F8-NTJ-CONTINUATION",
+        "E-F8-DJA-CONSUMER",
+        "E-F8-DJA-FIRST-CANCEL",
+        "E-F8-DJA-CANCEL",
+        "E-F8-DJA-INCREMENTAL",
+        "E-F8-DJA-ASSOCIATION",
+        "E-F8-DJA-REVIEW",
+        "E-WALLET-TRANSFER-INTEGRATION-STATUS",
+        "E-F3-AJ-SOURCE",
+        "E-F3-AJ-REFERENCE",
+        "E-F3-AJ-FIRST",
+        "E-F3-AJ-LINUX",
+        "E-F3-AJ-REVIEW",
+        "E-F3-AJ-ADDENDUM",
+        "E-F8-JI-REVIEW",
+        "E-F3-SAJ-SOURCE",
+        "E-F3-SAJ-REFERENCE",
+        "E-F3-SAJ-NORMALIZATION",
+        "E-F3-SAJ-SORTED-VIEW",
+        "E-F3-SAJ-LINUX",
+        "E-F3-SAJ-REVIEW",
+        "E-F1-PW-SOURCE",
+        "E-F1-PW-REFERENCE",
+        "E-F1-PW-FORMAT",
+        "E-F1-PW-NODE",
+        "E-F1-PW-REVIEW",
+        "E-F1F2-CB-SOURCE",
+        "E-F1F2-CB-REFERENCE",
+        "E-F1F2-CB-LINUX",
+        "E-F1F2-CB-REVIEW",
+        "E-F1F2-CB-FIRST",
+        "E-F1F2-CB-FIX",
+        "E-F1F7-TJ-SOURCE",
+        "E-F1F7-TJ-REFERENCE",
+        "E-F1F7-TJ-LINUX",
+        "E-F1F7-TJ-REVIEW",
+        "E-F1F7-TJ-CACHE-FIRST",
+        "E-F1F7-TJ-NATIVE-FIRST",
+        "E-F1F7-TJ-REPAIR",
+        "E-F1F7-PI-SOURCE",
+        "E-F1F7-PI-REFERENCE",
+        "E-F1F7-PI-LINUX",
+        "E-F1F7-PI-REVIEW",
+        "E-F8-AJH-SOURCE",
+        "E-F8-AJH-BUILD",
+        "E-F8-AJH-APP",
+        "E-F8-AJH-AUDIT-FIRST",
+        "E-F8-AJH-AUDIT-CORRECTION",
+        "E-F8-AJH-REVIEW",
+        "E-F8-RNJ-SOURCE",
+        "E-F8-RNJ-FIRST",
+        "E-F8-RNJ-CONSUMER",
+        "E-F8-RNJ-BUILD",
+        "E-F8-RNJ-APK",
+        "E-F8-RNJ-FORMAT",
+        "E-F8-RNJ-REVIEW",
+        "E-F8-RNRT-BUILD",
+        "E-F8-RNRT-FIRST-TYPE",
+        "E-F8-RNRT-BUILD-HISTORY",
+        "E-F8-RNRT-AVD",
+        "E-F8-RNRT-DEVICE",
+        "E-F8-RNRT-TRACE",
+        "E-F8-RNRT-REVIEW",
+        "E-F8-RNB-SOURCE",
+        "E-F8-RNB-BUILD",
+        "E-F8-RNB-AFFECTED",
+        "E-F8-RNB-DEVICE",
+        "E-F8-RNB-REVIEW",
+        "E-WALLET-ICON-20261015",
+        "E-SOL-NODE-REUSE-20261015",
+        "E-REALPHONE-STORAGE-20261015",
+        "E-AGENT-HOME-REVIEW-20261015",
+        "E-F8-VAULT-AEAD-RUNTIME",
+        "E-F8-CUSTODY-PHYSICAL-CAPABILITY",
+        "E-F8-CUSTODY-APP-INSTALL",
+        "E-F8-VAULT-AEAD-REVIEW",
+        "E-AGENT-INPUT-CODE-20261015",
+        "E-AGENT-INPUT-APPROVAL-20261015",
+        "E-VAULT-STORE-20261015",
+        "E-VAULT-STORE-REVIEW-20261015",
+        "E-WALLET-DEVICE-UPDATE-20261015",
+        "E-AI-CONTENT-20261015",
+        "E-NATIVE-RECOVERY-PAYLOAD-20261015",
+        "E-NODE-RECOVERY-REVIEW-20261015",
+        "E-NODE-INFRA-CI-20261015",
+        "E-AGENT-WORK-API-20261015",
+        "E-AGENT-WORK-DEVICE-20261015",
+        "E-NODE-INIT-REPLAY-REVIEW-20261015",
+        "E-NODE-REPLAY-CI-20261015",
+        "E-NATIVE-RECOVERY-MINIMUM-20261016",
+        "E-NATIVE-RECOVERY-MOBILE-20261016",
+        "E-NODE-ANCHOR-FAULT-REVIEW-20261016",
+        "E-NODE-ANCHOR-FAULT-CI-20261016",
+        "E-NATIVE-RECOVERY-FULL-20261016",
+        "E-NATIVE-RECOVERY-FULL-HOST-20261016",
+        "E-NODE-RESOURCE-FAULT-REVIEW-20261016",
+        "E-NODE-RESOURCE-FAULT-CI-20261016",
+        "E-VOICE-SYSTEM-CHOICE-20261016",
+        "E-VOICE-SYSTEM-DEVICE-20261016",
+        "E-VOICE-PROVENANCE-CORRECTION-20261016",
+        "E-VOICE-API-SOURCE-RESTORED-20261016"
+      ],
+      "note": "candidate0.53/416draft，8明确修订+1新bytes doc，415before原源/objects保留，407未改raw/LF。当前v2 normal/test六APK关联，受影响50/50，两x86 UID32有限组/25拒绝+1load每invalid组/完整ACK强杀重开通过；非掉电/unknown故障/原生金融或完整钱包。M0.04in_progress/software0.0.1，无完成milestone/tag。 2026-10-15 candidate0.54/422draft：3旧条目显式0.2修订、6新存储源，413旧对象及LF保持。Pebble隔离基座Linux/真机Android shell三个行为组通过；race/独立/专业/生产接线未验收，软件0.0.1无完成tag。 2026-10-15 candidate0.55/432draft：4显式修订+10登记，418旧对象LF保持；真机shell锁缺失拒绝及软件AEAD14组分项通过，AppUID安装拒绝/认证秘密原生专业完整冻结未完成。 2026-10-15输入/供应商/系统语音与密文持久化前置有限代码/包通过；最终设备布局、key鉴权/系统识别正路径、AppUID/noBackup/真实秘密与资金闭环未完成。candidate0.56/438draft，430旧对象LF保持，未完成里程碑。 2026-10-15 candidate0.57/452draft：3显式修订+14登记，435旧对象LF保持。AI实际141项/3页及native恢复材料有限通过，完整秘密恢复/认证/资金/专业仍未完成。 CI适配显式patch0.57.1：entry0.1.1/452，前一0.57源码及manifest保留；新INIT实现不自动通过。 2026-10-16完整native BIP39/NFKD15/PBKDF2→exact BIP32公开前置分项通过，真实秘密宿主/认证创建导入和资金仍未完成；node resource49有限续审/CI仅plan，enrollment后继未审。用户最新直接回复语音仅系统、key仅聊天，已恢复入口并保存3da16362新包，设备offline未安装。candidate0.61/493draft，软件0.0.1，无完成里程碑。 2026-10-16来源纠正：同question旧10/15回复被误认新授权，真实后继API消息更晚；已还原3份精确API源/5db包方向并保留3da历史，不重复构建。candidate0.61.1/493draft，4项patch/489不动；资金/完整冻结/专业与设备仍未完成。"
+    },
+    {
+      "id": "M1.01",
+      "milestone": "M1",
+      "title": "参考源码/引擎验证",
+      "status": "planned",
+      "dependsOn": [
+        "M0.01",
+        "M0.02",
+        "M0.03",
+        "M0.04"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M1.02",
+      "milestone": "M1",
+      "title": "原子持久化/恢复",
+      "status": "planned",
+      "dependsOn": [
+        "M1.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M1.03",
+      "milestone": "M1",
+      "title": "有界认证 P2P",
+      "status": "planned",
+      "dependsOn": [
+        "M1.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2.01",
+      "milestone": "M2",
+      "title": "加权 HotStuff-2/统一提交",
+      "status": "planned",
+      "dependsOn": [
+        "M1.03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2.02",
+      "milestone": "M2",
+      "title": "可信同步/证明/裁剪",
+      "status": "planned",
+      "dependsOn": [
+        "M2.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M2.03",
+      "milestone": "M2",
+      "title": "共用密钥/绑定/管理登录",
+      "status": "planned",
+      "dependsOn": [
+        "M2.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M3.01",
+      "milestone": "M3",
+      "title": "账户/整数账本/逐笔授权",
+      "status": "planned",
+      "dependsOn": [
+        "M2.03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M3.02",
+      "milestone": "M3",
+      "title": "APP Agent 首个转账闭环",
+      "status": "planned",
+      "dependsOn": [
+        "M3.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M4.01",
+      "milestone": "M4",
+      "title": "质押/委托/准入/退出",
+      "status": "planned",
+      "dependsOn": [
+        "M3.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M4.02",
+      "milestone": "M4",
+      "title": "增发/奖励/离线/罚没",
+      "status": "planned",
+      "dependsOn": [
+        "M4.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M5.01",
+      "milestone": "M5",
+      "title": "提案/快照/投票/退款",
+      "status": "planned",
+      "dependsOn": [
+        "M4.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M5.02",
+      "milestone": "M5",
+      "title": "规则/代码/参数高度升级",
+      "status": "planned",
+      "dependsOn": [
+        "M5.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M6.01",
+      "milestone": "M6",
+      "title": "EVM 执行器/兼容接口",
+      "status": "planned",
+      "dependsOn": [
+        "M5.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M6.02",
+      "milestone": "M6",
+      "title": "合约钱包/Agent/浏览",
+      "status": "planned",
+      "dependsOn": [
+        "M6.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M7.01",
+      "milestone": "M7",
+      "title": "市场/订单/撮合/结算",
+      "status": "planned",
+      "dependsOn": [
+        "M6.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M7.02",
+      "milestone": "M7",
+      "title": "跨层资产映射/转移",
+      "status": "planned",
+      "dependsOn": [
+        "M7.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M8.01",
+      "milestone": "M8",
+      "title": "报价/风险输入",
+      "status": "planned",
+      "dependsOn": [
+        "M7.02"
+      ],
+      "evidence": [
+        "E-PRICE-SOURCE-PLAN",
+        "E-VALIDATOR-MEDIAN-PLAN"
+      ],
+      "note": "2026-10-12 用户已确认价格源路线及验证者有效质押加权中位数，见计划/ADR 0004；报告资格/覆盖门槛/质押快照/半数边界/时效及生效顺序待 F6 冻结，采集/签名/聚合/三端业务未实现。仍 planned，不越过 M7.02 依赖。"
+    },
+    {
+      "id": "M8.02",
+      "milestone": "M8",
+      "title": "保证金/仓位/清算偿付",
+      "status": "planned",
+      "dependsOn": [
+        "M8.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M9.01",
+      "milestone": "M9",
+      "title": "完整 Agent/记忆/备份/页面",
+      "status": "planned",
+      "dependsOn": [
+        "M8.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M9.02",
+      "milestone": "M9",
+      "title": "测试网 1 功能/开发体验",
+      "status": "planned",
+      "dependsOn": [
+        "M9.01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M9.03",
+      "milestone": "M9",
+      "title": "测试网 2 分布式/规模/手机",
+      "status": "planned",
+      "dependsOn": [
+        "M9.02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M9.04",
+      "milestone": "M9",
+      "title": "测试网 3 候选/升级演练",
+      "status": "planned",
+      "dependsOn": [
+        "M9.03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "M9.05",
+      "milestone": "M9",
+      "title": "主网启动/运行交接",
+      "status": "planned",
+      "dependsOn": [
+        "M9.04"
+      ],
+      "evidence": []
+    }
+  ],
+  "pendingDecisions": [
+    {
+      "id": "D-ACCOUNT-SEQUENCE",
+      "status": "confirmed",
+      "title": "Core/EVM资金提交序列与普通关闭后未执行预签交易",
+      "material": "docs/protocol-freeze/account-sequence-choices.md",
+      "inventory": "docs/protocol-freeze/account-sequence-choices.inventory.json",
+      "options": [
+        "A",
+        "B"
+      ],
+      "recommendedOption": "A",
+      "selectedOption": "A",
+      "humanDecision": {
+        "recordedAtUtc": "2026-10-13T03:21:52.539Z",
+        "exactAnswer": "A：本链签名封装＋共同序列（推荐）。关闭使旧代际未执行的本链交易失效，EVM 提交工具需适配。",
+        "evidence": "docs/progress/evidence/account-sequence-choices-2026-10-13/user-decision.json"
+      },
+      "questionDelivery": {
+        "status": "answered",
+        "requestedAtUtc": "2026-10-13T02:47:24.188Z",
+        "dispatchEvidence": "docs/progress/evidence/account-sequence-choices-2026-10-13/question-dispatch.json",
+        "observedToolAcceptance": true,
+        "userAnswerReceived": true,
+        "answerEvidence": "docs/progress/evidence/account-sequence-choices-2026-10-13/user-decision.json"
+      },
+      "evidence": [
+        "E-F3F6-ACCOUNT-SEQUENCE-MATERIALS",
+        "E-F3F6-ACCOUNT-SEQUENCE-DECISION"
+      ],
+      "dependentPaths": [
+        "production_evm_funding_entry",
+        "native_evm_sequence_mapping",
+        "ordinary_reopen_acceptance_of_raw_presignatures",
+        "final_wallet_signature_carrier_and_create_nonce_mapping"
+      ],
+      "independentWork": [
+        "trusted_state_commitment_and_account_proof_prerequisites",
+        "complete_recovery_and_fencing_prerequisites",
+        "readonly_query_and_simulation_context_prerequisites",
+        "shared_native_review_lifecycle_integration"
+      ],
+      "productionFundingEnabled": false,
+      "implementationStatus": "not_completed"
+    },
+    {
+      "id": "D-WALLET-KEY-PROFILE",
+      "status": "confirmed",
+      "title": "生产钱包恢复路径与控制地址",
+      "material": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "inventory": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "adr": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "options": [
+        "A",
+        "B"
+      ],
+      "recommendedOption": "A",
+      "selectedOption": "A",
+      "humanDecision": {
+        "recordedAtUtc": "2026-10-13T11:23:01.093Z",
+        "exactAnswer": "A：兼容 Ethereum 常见恢复路径（推荐）。使用同一助记词、附加口令和索引恢复常见路径的地址；本链交易仍需单独签名确认。",
+        "evidence": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13/user-decision.json"
+      },
+      "questionDelivery": {
+        "status": "answered",
+        "observedAtUtc": "2026-10-13T10:58:34.841Z",
+        "dispatchEvidence": "docs/progress/evidence/wallet-native-custody-2026-10-13/question-dispatch.json",
+        "observedToolAcceptance": true,
+        "userAnswerReceived": true,
+        "answerEvidence": "docs/progress/evidence/wallet-key-profile-decision-2026-10-13/user-decision.json",
+        "answerRecordedAtUtc": "2026-10-13T11:23:01.093Z"
+      },
+      "dependentPaths": [
+        "production_wallet_recovery_profile",
+        "product_mnemonic_import_address_selection"
+      ],
+      "independentWork": [
+        "local_ciphertext_container_codec",
+        "native_custody_contract",
+        "trusted_account_and_durable_chain_prerequisites"
+      ],
+      "productionFundingEnabled": false,
+      "implementationStatus": "not_completed",
+      "evidence": [
+        "E-F8-WNC-MATERIAL",
+        "E-F8-WNC-CHOICE",
+        "E-F8-WKPD-DECISION",
+        "E-F8-WKPD-REVIEW"
+      ]
+    }
+  ],
+  "collaboration": {
+    "plan": "docs/collaboration-plan.md",
+    "coordinator": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+    "sharedWorkspace": "F:/workSpace2029/superfast",
+    "additionalConversation": {
+      "status": "candidate_reviewed",
+      "role": "node_account_ledger_owner",
+      "workBatch": "F3-ACCOUNT-LEDGER-CANDIDATE-20261013",
+      "deliveryDirectory": "docs/progress/collaboration/node-ledger/",
+      "globalHandoffWriter": false,
+      "threadId": "01a13353-fb8e-7d60-a28a-7c5aaa4a421c",
+      "title": "维护协作计划任务",
+      "userNotified": true,
+      "lastCheckedAtUtc": "2026-10-13T03:47:13.34Z",
+      "roleConfirmed": true,
+      "statusEvidence": "docs/progress/collaboration/node-ledger/status.json",
+      "integration": {
+        "batch": "F3-ACCOUNT-LEDGER-INTEGRATION-20261013",
+        "status": "registered_isolated_candidate",
+        "evidence": "docs/progress/evidence/account-ledger-integration-2026-10-13.md",
+        "sourceManifest": "docs/progress/collaboration/node-ledger/source-manifest.json",
+        "sourceVersion": "0.1.0",
+        "productionIntegrated": false
+      }
+    },
+    "coordinatorThread": {
+      "id": "01a13f4c-176f-7152-b95d-2e78c43219cb",
+      "title": "继续实现钱包资金闭环",
+      "role": "wallet_android_and_integration"
+    },
+    "coordinatorBatch": {
+      "id": "VOICE-PROVENANCE-CORRECTION-20261016",
+      "status": "provenance_verified_old_reply_misclassification_corrected_api_sources_restored",
+      "evidence": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction.json",
+      "sourceRestoration": "docs/progress/evidence/voice-system-choice-2026-10-16/provenance-correction-restoration.json",
+      "nativeEvidence": "docs/progress/evidence/native-recovery-full-2026-10-16/closure.json",
+      "milestoneCompleted": false,
+      "productFundingEnabled": false
+    },
+    "nodeInfrastructureObservation": {
+      "threadId": "01a13f65-045e-7c52-8b21-c46469c0deb6",
+      "reviewedBatches": [
+        "NODE-INFRA-SIGNED-STATE-RECOVERY-20261015",
+        "NODE-INFRA-KNOWN-HALT-20261015",
+        "NODE-INFRA-REPLAY-ENABLED-ANCHOR-20261015",
+        "NODE-INFRA-TERMINAL-FAULT-LATCH-20261016",
+        "NODE-INFRA-RESOURCE-FAULT-LATCH-20261016"
+      ],
+      "review": "docs/progress/evidence/node-recovery-review-2026-10-16/resource-review.json",
+      "linuxCiWired": true,
+      "ciExecution": "not_run",
+      "currentOwnerBatch": "NODE-INFRA-ENROLLMENT-RESUME-20261016",
+      "currentOwnerStage": "ready_for_review",
+      "newOwnerCodeApproved": false
+    },
+    "walletDeviceUpdate": {
+      "deliveryDirectory": "docs/progress/collaboration/wallet-device-update/2026-10-15T12-29-23-193Z",
+      "installedApkSha256": "070c08d8984ee6a89fa43dc2b5e2c3cbb5d38a899b3049409241d0d1be9bb554",
+      "uid": 10209,
+      "installation": "passed",
+      "ui": "partial",
+      "device": "offline",
+      "globalFilesChangedByInstaller": false
+    },
+    "historicalCoordinators": [
+      {
+        "id": "01a12b45-3064-7fc1-a764-7ae0f0d32da1",
+        "title": "继续执行 NEXT_TASK",
+        "role": "wallet_android_and_integration"
+      }
+    ],
+    "projectManager": {
+      "id": "01a13f8f-704f-7042-b108-d9c5f898ed79",
+      "role": "project_manager",
+      "plan": "docs/progress/collaboration/project-manager/README.md",
+      "globalWriter": false
+    }
+  }
+}

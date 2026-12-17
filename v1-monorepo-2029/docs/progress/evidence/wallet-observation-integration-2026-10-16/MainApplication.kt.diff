@@ -1,0 +1,20 @@
+diff --git a/docs/progress/evidence/wallet-observation-integration-2026-10-16/MainApplication.kt.before b/superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt
+index c3c8f98..778b71d 100644
+--- a/docs/progress/evidence/wallet-observation-integration-2026-10-16/MainApplication.kt.before
++++ b/superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt
+@@ -10,6 +10,7 @@ import com.superfast.aiaccess.SuperfastAiAccessPackage
+ import com.superfast.aiaccess.WalletHttpProxy
+ import com.superfast.aiaccess.SuperfastSpeechPackage
+ import com.superfast.delivery.SuperfastTaskJournalPackage
++import com.superfast.walletobservation.CustodyObservationPackage
+ 
+ class MainApplication : Application(), ReactApplication {
+ 
+@@ -21,6 +22,7 @@ class MainApplication : Application(), ReactApplication {
+           add(SuperfastAiAccessPackage())
+           add(SuperfastSpeechPackage())
+           add(SuperfastTaskJournalPackage())
++          add(CustodyObservationPackage())
+           // Packages that cannot be autolinked yet can be added manually here, for example:
+           // add(MyReactNativePackage())
+         },

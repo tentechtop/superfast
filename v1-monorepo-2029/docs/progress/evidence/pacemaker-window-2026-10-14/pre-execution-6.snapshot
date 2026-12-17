@@ -1,0 +1,31 @@
+name: Pacemaker conditional window analysis
+
+on:
+  push:
+    paths:
+      - 'tests/models/consensus/pacemaker/**'
+      - 'tests/vectors/consensus/**'
+      - 'docs/protocol-freeze/pacemaker-window-analysis.md'
+      - '.github/workflows/pacemaker-window.yml'
+  pull_request:
+    paths:
+      - 'tests/models/consensus/pacemaker/**'
+      - 'tests/vectors/consensus/**'
+      - 'docs/protocol-freeze/pacemaker-window-analysis.md'
+      - '.github/workflows/pacemaker-window.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  conditional-window:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+      - name: Check new model syntax
+        run: node --check tests/models/consensus/pacemaker/window.mjs
+      - name: Check fixed conditional window facts
+        run: node --test --test-reporter=tap tests/models/consensus/pacemaker/window.test.mjs

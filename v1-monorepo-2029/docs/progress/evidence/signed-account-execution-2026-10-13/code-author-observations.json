@@ -1,0 +1,70 @@
+{
+  "format": "superfast.f3.signed-account-execution-code-author-observations.v1",
+  "batch": "F3-SIGNED-ACCOUNT-EXECUTION-20261013",
+  "scope": "Only five new isolated account-execution module files. Node-owner and existing proof/plan/store/wire sources remain read-only.",
+  "originalRawStreamFilesSaved": false,
+  "note": "These are recorded actual tool observations, not reconstructed original stdout/stderr stream files.",
+  "observedCommands": [
+    {
+      "cwd": "tests/protocol/account-execution-candidate",
+      "command": "gofmt -w execution.go execution_test.go",
+      "exitCode": 0,
+      "combinedToolOutput": ""
+    },
+    {
+      "cwd": "tests/protocol/account-execution-candidate",
+      "command": "$env:GOPROXY = 'off'; $env:GOSUMDB = 'off'; go mod tidy",
+      "exitCode": 0,
+      "combinedToolOutput": ""
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/protocol/account-execution-candidate/execution.go",
+      "sha256": "02343ae76e086b811734410773f55204775999a1082819550dbb902374ba2182"
+    },
+    {
+      "path": "tests/protocol/account-execution-candidate/execution_test.go",
+      "sha256": "dbcd36fe44b62099f1ac8dadcb16cde206f65ce2b466680f7cde15728cf3f942"
+    },
+    {
+      "path": "tests/protocol/account-execution-candidate/go.mod",
+      "sha256": "5769b20cb8ddeb8d76e0c9ade0c421b4c18ad96c07659ada19d71fcc24580927"
+    },
+    {
+      "path": "tests/protocol/account-execution-candidate/go.sum",
+      "sha256": "cb1d13b9852fb207459751f0d5fd5894ce722a983d390ee70c75f68a8239a285"
+    },
+    {
+      "path": "tests/protocol/account-execution-candidate/README.md",
+      "sha256": "40dfddf377e44fb4ae46cab5b2af5b30266a6bab389873294b52f860046219e1"
+    }
+  ],
+  "metadataNote": "Offline tidy retains the already locked secp256k1 v4.4.0 upstream-declared blake256 v1.1.0 checksum entries. No new runtime import or production dependency edit. ECDSA references occur in its upstream test files; no provider tests were run by this author.",
+  "implementation": "Opaque executor owns new store; real old proof before owned raw store.Prepare; owner/used/full-envelope match; live scope/parameters inspected before preallocating receipt; old store recomputes and publishes; afterwards only public value copies and private used flag.",
+  "consumer": "Complete independent 6 signed facts, 31 scenarios/70 operations/10 receipts plus new wrapper boundaries; optional actual shared-client packet file strictly matches all 6 fixtures and supplies bytes actually passed to Prepare/Commit. CLIENT_PACKET_USED emitted for each real fixture preparation.",
+  "notRunByAuthor": [
+    "Go functions/consumer suite",
+    "go vet",
+    "compilation",
+    "Linux execution",
+    "module verify",
+    "old suites",
+    "race",
+    "Windows product build",
+    "ADB",
+    "user secrets or APIs"
+  ],
+  "limitations": [
+    "Unverified development state only",
+    "Local volatile commit only",
+    "No user-per-transaction permission",
+    "No durable/finalized/production receipt",
+    "No signing, secret, network or disk API in library"
+  ],
+  "formalValidationOwner": "root",
+  "contract": {
+    "path": "docs/protocol-freeze/signed-account-execution-candidate.md",
+    "sha256": "764b39b0e313dd4231d52316e5f40ebb7546da1ee7a2304ba38312ed0d75b22d"
+  }
+}

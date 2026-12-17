@@ -1,0 +1,406 @@
+TAP version 13
+# Subtest: native lifecycle API is frozen, opaque, and has no caller foreground or signing methods
+ok 1 - native lifecycle API is frozen, opaque, and has no caller foreground or signing methods
+  ---
+  duration_ms: 4.4822
+  type: 'test'
+  ...
+# Subtest: TTL is derived in native clock coordinates and remains valid only before exact expiry
+ok 2 - TTL is derived in native clock coordinates and remains valid only before exact expiry
+  ---
+  duration_ms: 2.8486
+  type: 'test'
+  ...
+# Subtest: invalid TTL replacements revoke the old handle and preserve exact local cap
+    # Subtest: 0
+    ok 1 - 0
+      ---
+      duration_ms: 0.8224
+      type: 'test'
+      ...
+    # Subtest: -1
+    ok 2 - -1
+      ---
+      duration_ms: 0.781
+      type: 'test'
+      ...
+    # Subtest: 1.5
+    ok 3 - 1.5
+      ---
+      duration_ms: 0.7003
+      type: 'test'
+      ...
+    # Subtest: NaN
+    ok 4 - NaN
+      ---
+      duration_ms: 0.6989
+      type: 'test'
+      ...
+    # Subtest: Infinity
+    ok 5 - Infinity
+      ---
+      duration_ms: 0.7256
+      type: 'test'
+      ...
+    # Subtest: 120001
+    ok 6 - 120001
+      ---
+      duration_ms: 0.782
+      type: 'test'
+      ...
+    # Subtest: 9007199254740991
+    ok 7 - 9007199254740991
+      ---
+      duration_ms: 0.6948
+      type: 'test'
+      ...
+    # Subtest: 500
+    ok 8 - 500
+      ---
+      duration_ms: 0.7051
+      type: 'test'
+      ...
+    # Subtest: null
+    ok 9 - null
+      ---
+      duration_ms: 0.5662
+      type: 'test'
+      ...
+    1..9
+ok 3 - invalid TTL replacements revoke the old handle and preserve exact local cap
+  ---
+  duration_ms: 7.8489
+  type: 'test'
+  ...
+# Subtest: caller absolute expiry, getters, inherited fields, symbols, and extra input are rejected
+    # Subtest: absoluteExpiry
+    ok 1 - absoluteExpiry
+      ---
+      duration_ms: 0.5995
+      type: 'test'
+      ...
+    # Subtest: bothExpiry
+    ok 2 - bothExpiry
+      ---
+      duration_ms: 0.5276
+      type: 'test'
+      ...
+    # Subtest: extra
+    ok 3 - extra
+      ---
+      duration_ms: 0.8751
+      type: 'test'
+      ...
+    # Subtest: symbol
+    ok 4 - symbol
+      ---
+      duration_ms: 0.5487
+      type: 'test'
+      ...
+    # Subtest: inherited
+    ok 5 - inherited
+      ---
+      duration_ms: 0.5333
+      type: 'test'
+      ...
+    # Subtest: getter
+    ok 6 - getter
+      ---
+      duration_ms: 0.5476
+      type: 'test'
+      ...
+    # Subtest: hidden
+    ok 7 - hidden
+      ---
+      duration_ms: 0.5872
+      type: 'test'
+      ...
+    1..7
+ok 4 - caller absolute expiry, getters, inherited fields, symbols, and extra input are rejected
+  ---
+  duration_ms: 5.9176
+  type: 'test'
+  ...
+# Subtest: malformed replacement raw and expectation leave no old or partially prepared review
+ok 5 - malformed replacement raw and expectation leave no old or partially prepared review
+  ---
+  duration_ms: 1.8466
+  type: 'test'
+  ...
+# Subtest: sub-millisecond raw clock rollback permanently closes review even after recovery
+ok 6 - sub-millisecond raw clock rollback permanently closes review even after recovery
+  ---
+  duration_ms: 0.789
+  type: 'test'
+  ...
+# Subtest: invalid native clock readings and exceptions are latched without leaking native text
+    # Subtest: -0.1
+    ok 1 - -0.1
+      ---
+      duration_ms: 0.7717
+      type: 'test'
+      ...
+    # Subtest: NaN
+    ok 2 - NaN
+      ---
+      duration_ms: 0.8967
+      type: 'test'
+      ...
+    # Subtest: Infinity
+    ok 3 - Infinity
+      ---
+      duration_ms: 0.4335
+      type: 'test'
+      ...
+    # Subtest: -Infinity
+    ok 4 - -Infinity
+      ---
+      duration_ms: 0.4306
+      type: 'test'
+      ...
+    # Subtest: 9007199254740992
+    ok 5 - 9007199254740992
+      ---
+      duration_ms: 0.4022
+      type: 'test'
+      ...
+    # Subtest: 1000
+    ok 6 - 1000
+      ---
+      duration_ms: 0.456
+      type: 'test'
+      ...
+    # Subtest: null
+    ok 7 - null
+      ---
+      duration_ms: 0.5155
+      type: 'test'
+      ...
+    1..7
+ok 7 - invalid native clock readings and exceptions are latched without leaking native text
+  ---
+  duration_ms: 5.0116
+  type: 'test'
+  ...
+# Subtest: expiry addition overflow is rejected before exposing a handle
+ok 8 - expiry addition overflow is rejected before exposing a handle
+  ---
+  duration_ms: 0.2762
+  type: 'test'
+  ...
+# Subtest: known non-active current states block review and never restore old handles
+    # Subtest: background
+    ok 1 - background
+      ---
+      duration_ms: 0.8092
+      type: 'test'
+      ...
+    # Subtest: inactive
+    ok 2 - inactive
+      ---
+      duration_ms: 0.7309
+      type: 'test'
+      ...
+    # Subtest: unknown
+    ok 3 - unknown
+      ---
+      duration_ms: 0.758
+      type: 'test'
+      ...
+    # Subtest: extension
+    ok 4 - extension
+      ---
+      duration_ms: 1.4128
+      type: 'test'
+      ...
+    # Subtest: null
+    ok 5 - null
+      ---
+      duration_ms: 0.7563
+      type: 'test'
+      ...
+    1..5
+ok 9 - known non-active current states block review and never restore old handles
+  ---
+  duration_ms: 4.7228
+  type: 'test'
+  ...
+# Subtest: unknown lifecycle values fail closed and cannot be repaired by active events
+ok 10 - unknown lifecycle values fail closed and cannot be repaired by active events
+  ---
+  duration_ms: 0.4898
+  type: 'test'
+  ...
+# Subtest: Android blur revokes interaction, focus permits only a new review
+ok 11 - Android blur revokes interaction, focus permits only a new review
+  ---
+  duration_ms: 0.796
+  type: 'test'
+  ...
+# Subtest: Android active before focus remains blocked until a real focus event
+ok 12 - Android active before focus remains blocked until a real focus event
+  ---
+  duration_ms: 0.858
+  type: 'test'
+  ...
+# Subtest: non-Android runtime does not subscribe to interaction focus ports
+ok 13 - non-Android runtime does not subscribe to interaction focus ports
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: unavailable lifecycle and initial clock fail before a usable controller exists
+ok 14 - unavailable lifecycle and initial clock fail before a usable controller exists
+  ---
+  duration_ms: 0.1985
+  type: 'test'
+  ...
+# Subtest: partial subscribe failure attempts to remove every prior acquired listener
+    # Subtest: blur
+    ok 1 - blur
+      ---
+      duration_ms: 0.2164
+      type: 'test'
+      ...
+    # Subtest: focus
+    ok 2 - focus
+      ---
+      duration_ms: 0.1044
+      type: 'test'
+      ...
+    1..2
+ok 15 - partial subscribe failure attempts to remove every prior acquired listener
+  ---
+  duration_ms: 0.4767
+  type: 'test'
+  ...
+# Subtest: initial current-state read failure removes all acquired listeners
+ok 16 - initial current-state read failure removes all acquired listeners
+  ---
+  duration_ms: 0.1299
+  type: 'test'
+  ...
+# Subtest: remove getter failure includes the current handle in attempted initialization cleanup
+ok 17 - remove getter failure includes the current handle in attempted initialization cleanup
+  ---
+  duration_ms: 0.1297
+  type: 'test'
+  ...
+# Subtest: runtime failures cannot inject externally created or previously returned mutable error codes
+ok 18 - runtime failures cannot inject externally created or previously returned mutable error codes
+  ---
+  duration_ms: 0.2641
+  type: 'test'
+  ...
+# Subtest: a mutated internally returned error cannot leak its writable code or message through initialization
+ok 19 - a mutated internally returned error cannot leak its writable code or message through initialization
+  ---
+  duration_ms: 0.1451
+  type: 'test'
+  ...
+# Subtest: lifecycle read failures after initialization permanently close and remove the controller
+ok 20 - lifecycle read failures after initialization permanently close and remove the controller
+  ---
+  duration_ms: 0.5112
+  type: 'test'
+  ...
+# Subtest: dispose invalidates first, removes all listeners despite exceptions, and cannot be revived
+ok 21 - dispose invalidates first, removes all listeners despite exceptions, and cannot be revived
+  ---
+  duration_ms: 0.7102
+  type: 'test'
+  ...
+# Subtest: invalid limits own descriptor shape cannot obtain lifecycle resources
+    # Subtest: extra
+    ok 1 - extra
+      ---
+      duration_ms: 0.1117
+      type: 'test'
+      ...
+    # Subtest: inherit
+    ok 2 - inherit
+      ---
+      duration_ms: 0.0789
+      type: 'test'
+      ...
+    # Subtest: getter
+    ok 3 - getter
+      ---
+      duration_ms: 0.0833
+      type: 'test'
+      ...
+    1..3
+ok 22 - invalid limits own descriptor shape cannot obtain lifecycle resources
+  ---
+  duration_ms: 0.4883
+  type: 'test'
+  ...
+# Subtest: lifecycle event reentry from input descriptors invalidates the outer preparation
+ok 23 - lifecycle event reentry from input descriptors invalidates the outer preparation
+  ---
+  duration_ms: 0.8723
+  type: 'test'
+  ...
+# Subtest: inner review reentry cannot issue either nested or outer handles when its error is caught
+ok 24 - inner review reentry cannot issue either nested or outer handles when its error is caught
+  ---
+  duration_ms: 0.8484
+  type: 'test'
+  ...
+# Subtest: clock callback lifecycle reentry invalidates the in-flight inspect and old handle
+ok 25 - clock callback lifecycle reentry invalidates the in-flight inspect and old handle
+  ---
+  duration_ms: 0.8198
+  type: 'test'
+  ...
+# Subtest: dispose reentry during input descriptor evaluation prevents outer completion
+ok 26 - dispose reentry during input descriptor evaluation prevents outer completion
+  ---
+  duration_ms: 0.4899
+  type: 'test'
+  ...
+# Subtest: fixed RN factory uses captured native hook and captured real lifecycle ports
+ok 27 - fixed RN factory uses captured native hook and captured real lifecycle ports
+  ---
+  duration_ms: 2.5749
+  type: 'test'
+  ...
+# Subtest: fixed RN factory refuses caller ports or foreground switches as extra arguments
+ok 28 - fixed RN factory refuses caller ports or foreground switches as extra arguments
+  ---
+  duration_ms: 0.8427
+  type: 'test'
+  ...
+# Subtest: missing native hook fails without Date.now or performance.now fallback
+ok 29 - missing native hook fails without Date.now or performance.now fallback
+  ---
+  duration_ms: 0.7269
+  type: 'test'
+  ...
+# Subtest: native hook accessor failure stays fixed and cannot fall back to wall time
+ok 30 - native hook accessor failure stays fixed and cannot fall back to wall time
+  ---
+  duration_ms: 0.718
+  type: 'test'
+  ...
+# Subtest: fixed RN factory requires AppState availability and does not treat unknown initial state as active
+ok 31 - fixed RN factory requires AppState availability and does not treat unknown initial state as active
+  ---
+  duration_ms: 1.4299
+  type: 'test'
+  ...
+# Subtest: fixed RN factory on iOS omits Android-only blur and focus subscriptions
+ok 32 - fixed RN factory on iOS omits Android-only blur and focus subscriptions
+  ---
+  duration_ms: 1.1344
+  type: 'test'
+  ...
+1..32
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.6463

@@ -1,0 +1,798 @@
+{
+  "actualExit": 1,
+  "nativeResult": {
+    "format": "superfast.f8.native-task-journal-result.v1",
+    "result": "failed",
+    "environment": {
+      "pid": 8658,
+      "uid": 2000,
+      "filesystemTypeHex": "0000ef53"
+    },
+    "counts": {
+      "cases": 126,
+      "passed": 120,
+      "failed": 6,
+      "wholeFailureZeroChecks": 36,
+      "independentFileFacts": 16
+    },
+    "observations": {
+      "twoForkProcessesRun": true,
+      "raceBusyObserved": true,
+      "sigkillAfterDurableAckRun": true,
+      "unsupportedFilesystemNegativeRun": false
+    },
+    "flags": {
+      "publicTestDataOnly": true,
+      "realAppUIDRun": false,
+      "powerLossRun": false,
+      "authenticated": false,
+      "freshnessProved": false,
+      "financialPayloadValidated": false,
+      "foreignOwnerNegativeRun": false,
+      "ioFaultInjectionRun": false,
+      "allCrashCutPointsRun": false,
+      "fundsAuthorized": false,
+      "professionalReview": false
+    },
+    "cases": [
+      {
+        "id": "owned-root-opened",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "owned-root-uid-and-0700",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "actual-filesystem-type-read",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "load-null-id",
+        "status": "passed",
+        "actualCode": "NULL",
+        "expectedCode": "NULL"
+      },
+      {
+        "id": "load-zero-id",
+        "status": "passed",
+        "actualCode": "JOURNAL_ID",
+        "expectedCode": "JOURNAL_ID"
+      },
+      {
+        "id": "load-null-output",
+        "status": "passed",
+        "actualCode": "NULL",
+        "expectedCode": "NULL"
+      },
+      {
+        "id": "cas-null-id",
+        "status": "passed",
+        "actualCode": "NULL",
+        "expectedCode": "NULL"
+      },
+      {
+        "id": "cas-zero-id",
+        "status": "passed",
+        "actualCode": "JOURNAL_ID",
+        "expectedCode": "JOURNAL_ID"
+      },
+      {
+        "id": "cas-null-payload",
+        "status": "passed",
+        "actualCode": "NULL",
+        "expectedCode": "NULL"
+      },
+      {
+        "id": "cas-zero-payload",
+        "status": "passed",
+        "actualCode": "PAYLOAD_LENGTH",
+        "expectedCode": "PAYLOAD_LENGTH"
+      },
+      {
+        "id": "cas-over-payload",
+        "status": "passed",
+        "actualCode": "PAYLOAD_LENGTH",
+        "expectedCode": "PAYLOAD_LENGTH"
+      },
+      {
+        "id": "cas-invalid-presence",
+        "status": "passed",
+        "actualCode": "EXPECTED",
+        "expectedCode": "EXPECTED"
+      },
+      {
+        "id": "cas-invalid-revision",
+        "status": "passed",
+        "actualCode": "EXPECTED",
+        "expectedCode": "EXPECTED"
+      },
+      {
+        "id": "cas-null-output",
+        "status": "passed",
+        "actualCode": "NULL",
+        "expectedCode": "NULL"
+      },
+      {
+        "id": "fixture-cas-minimum-one-byte",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-cas-fullbytes-minimum-one-byte",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-minimum-one-byte",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-write-opaque-public-task",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-opaque-public-task",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-write-maximum-safe-revision",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-maximum-safe-revision",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "revision-max-no-wrap",
+        "status": "passed",
+        "actualCode": "REVISION_EXHAUSTED",
+        "expectedCode": "REVISION_EXHAUSTED"
+      },
+      {
+        "id": "revision-max-file-unchanged",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-cas-maximum-payload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-cas-fullbytes-maximum-payload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-maximum-payload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-write-bad-magic",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-bad-magic",
+        "status": "passed",
+        "actualCode": "MAGIC",
+        "expectedCode": "MAGIC"
+      },
+      {
+        "id": "fixture-write-bad-version",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-bad-version",
+        "status": "passed",
+        "actualCode": "VERSION",
+        "expectedCode": "VERSION"
+      },
+      {
+        "id": "fixture-write-bad-reserved",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-bad-reserved",
+        "status": "passed",
+        "actualCode": "RESERVED",
+        "expectedCode": "RESERVED"
+      },
+      {
+        "id": "fixture-write-zero-file-id",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-zero-file-id",
+        "status": "passed",
+        "actualCode": "JOURNAL_ID",
+        "expectedCode": "JOURNAL_ID"
+      },
+      {
+        "id": "fixture-write-different-file-id",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-different-file-id",
+        "status": "passed",
+        "actualCode": "JOURNAL_ID",
+        "expectedCode": "JOURNAL_ID"
+      },
+      {
+        "id": "fixture-write-revision-above-safe",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-revision-above-safe",
+        "status": "passed",
+        "actualCode": "REVISION",
+        "expectedCode": "REVISION"
+      },
+      {
+        "id": "fixture-write-zero-payload-length",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-zero-payload-length",
+        "status": "passed",
+        "actualCode": "PAYLOAD_LENGTH",
+        "expectedCode": "PAYLOAD_LENGTH"
+      },
+      {
+        "id": "fixture-write-payload-length-over-cap",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-payload-length-over-cap",
+        "status": "passed",
+        "actualCode": "PAYLOAD_LENGTH",
+        "expectedCode": "PAYLOAD_LENGTH"
+      },
+      {
+        "id": "fixture-write-bad-crc",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-bad-crc",
+        "status": "passed",
+        "actualCode": "CRC",
+        "expectedCode": "CRC"
+      },
+      {
+        "id": "fixture-write-short-header",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-short-header",
+        "status": "passed",
+        "actualCode": "TRUNCATED",
+        "expectedCode": "TRUNCATED"
+      },
+      {
+        "id": "fixture-write-short-payload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-short-payload",
+        "status": "passed",
+        "actualCode": "TRUNCATED",
+        "expectedCode": "TRUNCATED"
+      },
+      {
+        "id": "fixture-write-trailing-byte",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fixture-load-trailing-byte",
+        "status": "passed",
+        "actualCode": "TRAILING",
+        "expectedCode": "TRAILING"
+      },
+      {
+        "id": "missing-load",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "missing-load-whole-zero",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "create-absent-ignores-valid-expected-revision",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "create-revision-zero-durable",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "cas-output-owned-after-input-mutation",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "reopen-directory",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "reopen-load",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "reopen-owned-fullpayload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "create-existing-conflict",
+        "status": "passed",
+        "actualCode": "CONFLICT",
+        "expectedCode": "CONFLICT"
+      },
+      {
+        "id": "update-wrong-revision",
+        "status": "passed",
+        "actualCode": "CONFLICT",
+        "expectedCode": "CONFLICT"
+      },
+      {
+        "id": "update-revision-one",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "update-durable-fullpayload",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "update-consumed-revision",
+        "status": "passed",
+        "actualCode": "CONFLICT",
+        "expectedCode": "CONFLICT"
+      },
+      {
+        "id": "load-after-conflicts",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "conflicts-retain-published-value",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "test-mode0755-directory-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "test-mode0755-directory-opened",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "test-mode0755-directory-permission-set",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "nonprivate-directory-refused",
+        "status": "passed",
+        "actualCode": "DIRECTORY_POLICY",
+        "expectedCode": "DIRECTORY_POLICY"
+      },
+      {
+        "id": "public-wrongmode-file-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "wrongmode-file-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "public-symlink-file-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "symlink-file-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "symlink-not-replaced",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "public-hardlink-target-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "public-hardlink-file-created",
+        "status": "failed",
+        "actualCode": "PUBLIC_ASSERTION",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "hardlink-file-refused",
+        "status": "failed",
+        "actualCode": "OK",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "oversize-file-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "oversize-file-hard-budget-set",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "file-budget-before-header",
+        "status": "passed",
+        "actualCode": "LIMIT_INPUT",
+        "expectedCode": "LIMIT_INPUT"
+      },
+      {
+        "id": "wrongmode-lock-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "wrongmode-lock-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "symlink-lock-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "symlink-lock-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "hardlink-lock-created",
+        "status": "failed",
+        "actualCode": "PUBLIC_ASSERTION",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "hardlink-lock-refused",
+        "status": "failed",
+        "actualCode": "OK",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "stale-own-pending-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "load-ignores-pending",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "pending-is-not-formal-record",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unrelated-public-file-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "cas-cleans-only-own-stale-pending",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "stale-pending-cleaned-unrelated-retained",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "conflict-pending-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "conflict-does-not-clean-pending",
+        "status": "passed",
+        "actualCode": "CONFLICT",
+        "expectedCode": "CONFLICT"
+      },
+      {
+        "id": "conflict-pending-retained",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unsafe-symlink-pending-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unsafe-symlink-pending-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "unsafe-symlink-pending-retained",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unsafe-hardlink-pending-created",
+        "status": "failed",
+        "actualCode": "PUBLIC_ASSERTION",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unsafe-hardlink-pending-refused",
+        "status": "failed",
+        "actualCode": "OK",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "unsafe-mode-pending-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "unsafe-mode-pending-refused",
+        "status": "passed",
+        "actualCode": "FILE_POLICY",
+        "expectedCode": "FILE_POLICY"
+      },
+      {
+        "id": "busy-prime-load",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "busy-lock-acquired",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "busy-is-not-conflict",
+        "status": "passed",
+        "actualCode": "BUSY",
+        "expectedCode": "BUSY"
+      },
+      {
+        "id": "busy-released-can-create",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-initial-record",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-two-starts",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-read-two-results",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-children-exited",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-one-durable-publish",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-observation-first-arrival",
+        "status": "passed",
+        "actualCode": "BUSY",
+        "expectedCode": "OK_OR_BUSY_OR_CONFLICT_ACTUAL"
+      },
+      {
+        "id": "fork-race-observation-second-arrival",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK_OR_BUSY_OR_CONFLICT_ACTUAL"
+      },
+      {
+        "id": "fork-loser-after-winner-is-conflict",
+        "status": "passed",
+        "actualCode": "CONFLICT",
+        "expectedCode": "CONFLICT"
+      },
+      {
+        "id": "fork-race-final-load",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "fork-race-final-one-whole-value",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-initial-record",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-child-created",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-received",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-only-after-durable-ack",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-sigkill-issued",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-child-signaled",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-old-directory-closed",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-reopen",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-reopen-load",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      },
+      {
+        "id": "kill-ack-retains-full-new-value",
+        "status": "passed",
+        "actualCode": "OK",
+        "expectedCode": "OK"
+      }
+    ]
+  },
+  "scope": "First19commands:18passed,newAndroidCLI126cases120pass6hardlinksetup/refusal failures;errno originally notcaptured. No retrospective exactcause.",
+  "source": "actual-device-run.stdout.raw"
+}

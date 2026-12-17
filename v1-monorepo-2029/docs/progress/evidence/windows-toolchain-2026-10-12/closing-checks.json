@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-10-11T17:06:51.5995373Z",
+  "batch": "WINDOWS-DELIVERY-STOPPED-20261012",
+  "powershell": "7.6.5",
+  "syntax": [
+    {
+      "scope": "Static PowerShell syntax only; script not executed",
+      "path": "scripts/check-windows-prerequisites.ps1",
+      "result": "passed"
+    },
+    {
+      "scope": "Static PowerShell syntax only; script not executed",
+      "path": "scripts/build-admin-windows-preview.ps1",
+      "result": "passed"
+    }
+  ],
+  "metadataJson": "parsed; candidate not used for installation",
+  "ownedHistoricalRestorePidsActive": 0,
+  "installerOrMsbuildProcessesObserved": [],
+  "agentReport": "Windows build agent stopped; no owned active subprocesses; draft not executed",
+  "scope": "Read-only preservation checks, no native prerequisite execution/build/restore/install/device input",
+  "scopeVerificationAt": "2026-10-12T01:08:09.941949+08:00",
+  "workflow": {
+    "result": "passed",
+    "windowsJob": "disabled by literal false expression",
+    "androidProducts": [
+      "wallet",
+      "admin"
+    ],
+    "remoteRun": "not_run"
+  },
+  "automation": {
+    "result": "passed",
+    "id": "superfast",
+    "kind": "heartbeat",
+    "status": "ACTIVE",
+    "schedule": "unchanged 30 minutes",
+    "scope": "Windows excluded; Android and node continue"
+  },
+  "stateScope": "passed; Windows historical unfinished scope retained; M0.03 in_progress",
+  "localLinks": {
+    "result": "passed",
+    "count": 51
+  },
+  "independentReview": {
+    "agent": "android_statusbar",
+    "result": "passed after mixed-prefetch documentation clarification; generated views checked by final handoff",
+    "scope": "Engineering review of cancellation and preserved incomplete state, no professional protocol approval"
+  },
+  "formatCheck": {
+    "command": "npm run format:check",
+    "exitCode": 0,
+    "result": "passed"
+  },
+  "verificationAttempts": [
+    {
+      "result": "failed",
+      "reason": "Existing Python has no stdlib tomllib; initial verification stopped before checks. No dependencies installed."
+    },
+    {
+      "result": "passed",
+      "scope": "YAML parsed with existing PyYAML; flat automation strings/integers decoded with restricted reader"
+    }
+  ],
+  "sourceCheck": {
+    "result": "passed",
+    "command": "node scripts/source-check.mjs",
+    "exitCode": 0
+  },
+  "diffCheck": {
+    "note": "Existing CRLF-to-LF informational warnings retained",
+    "result": "passed",
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "handoff": {
+    "result": "passed",
+    "syncExitCode": 0,
+    "sourceFiles": 212,
+    "checkExitCode": 0,
+    "initialCheck": "failed: generated views stale before closing sync",
+    "scope": "Consistency only; no platform/security/business promotion",
+    "sourceDigest": "269d3d1c9964faba84c51c39677d2ff267e45f9434c7e16595eaded321b86e8f"
+  }
+}

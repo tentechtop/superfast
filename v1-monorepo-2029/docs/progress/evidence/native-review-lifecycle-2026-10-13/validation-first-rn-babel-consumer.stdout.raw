@@ -1,0 +1,97 @@
+✔ native lifecycle API is frozen, opaque, and has no caller foreground or signing methods (5.4274ms)
+✔ TTL is derived in native clock coordinates and remains valid only before exact expiry (2.7668ms)
+▶ invalid TTL replacements revoke the old handle and preserve exact local cap
+  ✔ 0 (0.7244ms)
+  ✔ -1 (0.631ms)
+  ✔ 1.5 (0.775ms)
+  ✔ NaN (0.7635ms)
+  ✔ Infinity (0.8166ms)
+  ✔ 120001 (0.8742ms)
+  ✔ 9007199254740991 (0.7222ms)
+  ✔ 500 (0.759ms)
+  ✔ null (0.6308ms)
+✔ invalid TTL replacements revoke the old handle and preserve exact local cap (8.0665ms)
+▶ caller absolute expiry, getters, inherited fields, symbols, and extra input are rejected
+  ✔ absoluteExpiry (0.6634ms)
+  ✔ bothExpiry (0.555ms)
+  ✔ extra (1.1993ms)
+  ✔ symbol (0.6775ms)
+  ✔ inherited (0.6699ms)
+  ✔ getter (0.6364ms)
+  ✔ hidden (0.5568ms)
+✔ caller absolute expiry, getters, inherited fields, symbols, and extra input are rejected (6.4441ms)
+✔ malformed replacement raw and expectation leave no old or partially prepared review (2.1371ms)
+✔ sub-millisecond raw clock rollback permanently closes review even after recovery (0.8062ms)
+▶ invalid native clock readings and exceptions are latched without leaking native text
+  ✔ -0.1 (0.8854ms)
+  ✔ NaN (1.4841ms)
+  ✔ Infinity (0.5141ms)
+  ✔ -Infinity (0.4805ms)
+  ✔ 9007199254740992 (0.458ms)
+  ✔ 1000 (0.5574ms)
+  ✔ null (0.5135ms)
+✔ invalid native clock readings and exceptions are latched without leaking native text (5.8423ms)
+✔ expiry addition overflow is rejected before exposing a handle (0.2073ms)
+▶ known non-active current states block review and never restore old handles
+  ✔ background (1.1805ms)
+  ✔ inactive (0.9026ms)
+  ✔ unknown (0.8927ms)
+  ✔ extension (0.8952ms)
+  ✔ null (1.2151ms)
+✔ known non-active current states block review and never restore old handles (5.4788ms)
+✔ unknown lifecycle values fail closed and cannot be repaired by active events (0.5455ms)
+✔ Android blur revokes interaction, focus permits only a new review (0.8811ms)
+✔ Android active before focus remains blocked until a real focus event (1.0832ms)
+✔ non-Android runtime does not subscribe to interaction focus ports (0.5241ms)
+✔ unavailable lifecycle and initial clock fail before a usable controller exists (0.1883ms)
+▶ partial subscribe failure attempts to remove every prior acquired listener
+  ✔ blur (0.1647ms)
+  ✔ focus (0.095ms)
+✔ partial subscribe failure attempts to remove every prior acquired listener (0.4338ms)
+✔ initial current-state read failure removes all acquired listeners (0.1317ms)
+✔ remove getter failure includes the current handle in attempted initialization cleanup (0.1447ms)
+✔ runtime failures cannot inject externally created or previously returned mutable error codes (0.2834ms)
+✔ a mutated internally returned error cannot leak its writable code or message through initialization (0.1772ms)
+✔ lifecycle read failures after initialization permanently close and remove the controller (0.5704ms)
+✔ dispose invalidates first, removes all listeners despite exceptions, and cannot be revived (0.7165ms)
+▶ invalid limits own descriptor shape cannot obtain lifecycle resources
+  ✔ extra (0.1165ms)
+  ✔ inherit (0.0917ms)
+  ✔ getter (0.0899ms)
+✔ invalid limits own descriptor shape cannot obtain lifecycle resources (0.497ms)
+✔ lifecycle event reentry from input descriptors invalidates the outer preparation (1.0062ms)
+✔ inner review reentry cannot issue either nested or outer handles when its error is caught (0.9583ms)
+✖ clock callback lifecycle reentry invalidates the in-flight inspect and old handle (1.0175ms)
+✔ dispose reentry during input descriptor evaluation prevents outer completion (0.5235ms)
+✔ fixed RN factory uses captured native hook and captured real lifecycle ports (3.1823ms)
+✔ fixed RN factory refuses caller ports or foreground switches as extra arguments (0.9411ms)
+✔ missing native hook fails without Date.now or performance.now fallback (0.7434ms)
+✔ native hook accessor failure stays fixed and cannot fall back to wall time (0.7173ms)
+✔ fixed RN factory requires AppState availability and does not treat unknown initial state as active (1.5312ms)
+✔ fixed RN factory on iOS omits Android-only blur and focus subscriptions (1.1054ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 64
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 408.5501
+
+✖ failing tests:
+
+test at tests\wallet-account-review-lifecycle.test.cjs:542:1
+✖ clock callback lifecycle reentry invalidates the in-flight inspect and old handle (1.0175ms)
+  Error [NativeAccountReviewError]: CLOCK_INVALID
+      at fail (F:\workSpace2029\superfast\.build\nrl-runtime-first-1791862287908\accountReviewLifecycle.js:1:2032)
+      at requireOpen (F:\workSpace2029\superfast\.build\nrl-runtime-first-1791862287908\accountReviewLifecycle.js:1:3717)
+      at Object.review (F:\workSpace2029\superfast\.build\nrl-runtime-first-1791862287908\accountReviewLifecycle.js:1:7428)
+      at healthy (F:\workSpace2029\superfast\tests\wallet-account-review-lifecycle.test.cjs:107:29)
+      at TestContext.<anonymous> (F:\workSpace2029\superfast\tests\wallet-account-review-lifecycle.test.cjs:554:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12) {
+    code: 'CLOCK_INVALID'
+  }

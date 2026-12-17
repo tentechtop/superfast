@@ -1,0 +1,42 @@
+diff --git a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/jni/custody_host_jni.c b/native/wallet-custody/android/jni/custody_host_jni.c
+index 9801ca5..ad449da 100644
+--- a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/jni/custody_host_jni.c
++++ b/native/wallet-custody/android/jni/custody_host_jni.c
+@@ -7,6 +7,7 @@
+ #define JNI_FN(name) Java_com_superfast_walletcustody_NativeVaultHost_##name
+ _Static_assert(NH_CANCELLED==6 && NH_USED==15 && NH_CONFLICT==16 && NH_WRITE_UNKNOWN==17 && NH_STORAGE==18,"JAVA_PUBLICATION_ABI");
+ _Static_assert(NP_DURABLE==1 && NP_WRITE_UNKNOWN==3 && NP_DURABLE_REVOKED==4,"JAVA_PUBLICATION_OUTCOMES");
++_Static_assert(NH_HANDLE==4 && NH_EXPIRED==7 && NH_CLOCK==8,"JAVA_OWNER_CHECK_CODES");
+ static void fail(JNIEnv *env,const char *code) {
+   if((*env)->ExceptionCheck(env))return;
+   jclass type=(*env)->FindClass(env,"java/io/IOException");
+@@ -255,14 +256,23 @@ JNIEXPORT jbyteArray JNICALL OWNER_FN(nativeImport)(JNIEnv *env,jclass type,jlon
+   if(code!=NH_OK&&id>0)(void)nh_cancel((uint64_t)id);
+   wipe_java(env,words);wipe_java(env,pass);vr_clear(m,sizeof(m));vr_clear(p,sizeof(p));return owner_plan(env,code,&info);
+ }
+-typedef struct{JNIEnv *env;jobject owner;jlong id;} owner_display;
++typedef struct{JNIEnv *env;jobject owner;jlong id;const char *error;} owner_display;
+ static int present_words(void *context,const uint8_t *words,size_t length) {
+-  owner_display *d=context;JNIEnv *env=d->env;int valid=0;jbyteArray text=bytes(env,words,length);jclass type=(*env)->GetObjectClass(env,d->owner);
+-  if(text&&type){jmethodID accept=(*env)->GetMethodID(env,type,"acceptBackup","(J[B)Z");if(accept)valid=(*env)->CallBooleanMethod(env,d->owner,accept,d->id,text);}
+-  wipe_java(env,text);if(text)(*env)->DeleteLocalRef(env,text);if(type)(*env)->DeleteLocalRef(env,type);
+-  return valid&&!(*env)->ExceptionCheck(env);
++  owner_display *d=context;JNIEnv *env=d->env;int valid=0;jbyteArray text=NULL;jclass type=NULL;
++  text=bytes(env,words,length);if(!text||(*env)->ExceptionCheck(env))goto done;
++  type=(*env)->GetObjectClass(env,d->owner);if(!type||(*env)->ExceptionCheck(env))goto done;
++  jmethodID accept=(*env)->GetMethodID(env,type,"acceptBackup","(J[B)Z");if(!accept)goto done;
++  valid=(*env)->CallBooleanMethod(env,d->owner,accept,d->id,text);
++done:
++  if((*env)->ExceptionCheck(env))valid=0;
++  collect_exception(env,&d->error); // Clear callback exception before any cleanup JNI call.
++  wipe_java(env,text);
++  if((*env)->ExceptionCheck(env))valid=0;
++  collect_exception(env,&d->error); // Cleanup failure also cannot become success.
++  if(text)(*env)->DeleteLocalRef(env,text);if(type)(*env)->DeleteLocalRef(env,type);
++  return valid&&!d->error&&!(*env)->ExceptionCheck(env);
+ }
+-JNIEXPORT jint JNICALL OWNER_FN(nativeShow)(JNIEnv *env,jobject owner,jlong id){owner_display d={env,owner,id};return nh_owner_show_backup((uint64_t)id,present_words,&d);}
++JNIEXPORT jint JNICALL OWNER_FN(nativeShow)(JNIEnv *env,jobject owner,jlong id){owner_display d={env,owner,id,NULL};nh_code code=nh_owner_show_backup((uint64_t)id,present_words,&d);return d.error&&code==NH_INPUT?NH_MEMORY:code;}
+ JNIEXPORT jintArray JNICALL OWNER_FN(nativeHide)(JNIEnv *env,jclass type,jlong id){
+   (void)type;unsigned positions[3]={0};nh_code code=nh_owner_hide_backup((uint64_t)id,positions);if(code!=NH_OK){fail(env,nh_code_name(code));return NULL;}
+   jint values[3]={(jint)positions[0]+1,(jint)positions[1]+1,(jint)positions[2]+1};jintArray out=(*env)->NewIntArray(env,3);if(out)(*env)->SetIntArrayRegion(env,out,0,3,values);return out;

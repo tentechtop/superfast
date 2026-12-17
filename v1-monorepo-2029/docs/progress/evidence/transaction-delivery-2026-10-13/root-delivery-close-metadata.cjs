@@ -1,0 +1,12 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const dir='docs/progress/evidence/transaction-delivery-2026-10-13',p=dir+'/closing.json';
+fs.copyFileSync(p,dir+'/closing-before-digest-field.json',fs.constants.COPYFILE_EXCL);
+const report=JSON.parse(fs.readFileSync(p)),snap=JSON.parse(fs.readFileSync('docs/progress/source-snapshot.json'));
+assert.equal(report.sourceSnapshot.entries,503);assert.equal(snap.entries.length,503);assert.equal(report.sourceSnapshot.gitHead,snap.gitHead);assert.equal(typeof snap.sourceDigest,'string');
+const raw=fs.readFileSync(dir+'/closing-6-stdout.txt','utf8');assert(raw.includes(snap.sourceDigest));
+report.sourceSnapshot.sourceDigest=snap.sourceDigest;report.metadataCorrection={at:new Date().toISOString(),detail:'Original closing helper read absent snapshot.digest and omitted the digest field; preserved original report and populated actual sourceDigest, matched against existing handoff-check raw. No behavior or handoff commands replayed.'};
+fs.writeFileSync(p,JSON.stringify(report,null,2)+'\n');
+const original='.build/delivery-close-metadata.cjs',target=dir+'/root-delivery-close-metadata.cjs';fs.copyFileSync(original,target,fs.constants.COPYFILE_EXCL);
+fs.writeFileSync(dir+'/root-metadata-helper-archive.json',JSON.stringify({original,target,sha256:crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')},null,2)+'\n',{flag:'wx'});
+fs.appendFileSync('docs/progress/SESSION_LOG.md','\n- 收尾证据字段纠正：首closing helper读不存在的snapshot.digest，JSON遗漏digest；原report另WX保留，改补真实sourceDigest并匹配已运行handoff-check原流。仅metadata，未重跑功能/交接；最终503源摘要'+snap.sourceDigest+'，HEAD保持。\n');
+console.log(JSON.stringify({result:'passed',sourceDigest:snap.sourceDigest,entries:snap.entries.length,checksReplayed:false}));

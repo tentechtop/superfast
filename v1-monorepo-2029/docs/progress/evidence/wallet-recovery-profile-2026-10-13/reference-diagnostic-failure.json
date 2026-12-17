@@ -1,0 +1,9 @@
+{
+  "format": "superfast.f8.wallet-recovery-reference-diagnostic-note.v1",
+  "command": ["C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe", "-B", "tests/vectors/wallet/wallet_recovery_reference.py", "--generate"],
+  "provenance": "Fixed public diagnostic stdout copied from the functions.exec exec_command.output returned during source-owned diagnosis. This note is not presented as a raw stream file or a new command capture.",
+  "stdout": {"result":"failed","code":"REFERENCE_CASE_ORDER","publicTestDataOnly":true,"details":{"caseID":"normalized-mnemonic-before-format","actualCode":"MNEMONIC_FORMAT","expectedCode":"LIMIT_NORMALIZED"}},
+  "corpusCreated": false,
+  "sourceSnapshot": "docs/progress/evidence/wallet-recovery-profile-2026-10-13/reference-diagnostic-source.py",
+  "resolution": "U+2473 normalizes to two ASCII bytes and did not exceed budget 3. The new fixture input is U+2167, which normalizes to four ASCII bytes before mnemonic-format validation. No Go output or user secret was used."
+}

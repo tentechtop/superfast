@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-16T03:43:18.813Z",
+  "batch": "NATIVE-REPAIR-NODE016-CI-CLOSE-20261016",
+  "stateLastLogEntry": "NATIVE-REPAIR-NODE016-CI-CLOSE-20261016",
+  "sourceCount": 826,
+  "sourceDigest": "5d4064d95e6f0c5931c04cb3e4ffe2eeb9647023011483d4198d5fe6e015e5ef",
+  "sync": {
+    "chunk_id": "89c9ab",
+    "wall_time_seconds": 1.8286459000000002,
+    "exit_code": 0,
+    "original_token_count": 91,
+    "output": "npm warn Unknown user config \"home\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> superfast-workspace@0.0.1 handoff:sync\n> node scripts/handoff.mjs sync\n\n交接视图已生成，源码 826 文件，SHA256 5d4064d95e6f0c5931c04cb3e4ffe2eeb9647023011483d4198d5fe6e015e5ef。未运行业务测试。\n"
+  },
+  "check": {
+    "chunk_id": "a779b8",
+    "wall_time_seconds": 1.7055313,
+    "exit_code": 0,
+    "original_token_count": 106,
+    "output": "npm warn Unknown user config \"home\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> superfast-workspace@0.0.1 handoff:check\n> node scripts/handoff.mjs check\n\n交接一致性通过: 10 里程碑/27 工作包；826 源文件未漂移。\n源摘要 5d4064d95e6f0c5931c04cb3e4ffe2eeb9647023011483d4198d5fe6e015e5ef；业务/平台/安全状态没有自动提升。\n"
+  },
+  "setupCorrection": {
+    "initialFinishAttempt": "metadata guard failed before current/log mutation: source classifier had interpreted binary snapshot entries as text",
+    "correction": "use exact bytes for binary or invalid UTF-8/NUL; LF normalization only valid UTF-8 text",
+    "preserved": "original failure remains in tool history; no program/test execution or runtime permission/environment change",
+    "preliminarySync": "a shell sequence had run sync/check after initial failed metadata finish; those passing results did not finalize CI semantic state",
+    "final": "finish state/log saved, then the two final commands above ran sequentially and passed"
+  },
+  "candidate": "0.65.2",
+  "artifactCount": 535,
+  "softwareVersion": "0.0.1",
+  "milestoneCompleted": false,
+  "independentRuntime": "platform-blocked/not_run as manager reported; original rejection payload unavailable; no retry",
+  "fundsLoop": "unfinished",
+  "configAndData": "no changes in this closing batch"
+}

@@ -1,0 +1,33 @@
+{
+  "batch": "NATIVE-RECOVERY-FULL-20261016",
+  "closure": "docs/progress/evidence/native-recovery-full-2026-10-16/closure.json",
+  "status": "bounded_code_and_public_validation_saved",
+  "passed": {
+    "unicode15Rows": 19074,
+    "normalizationComparisons": 95370,
+    "fixedCorpusCases": 101,
+    "officialEntropySeedAddress": 24,
+    "postKdfAndIdentityExpiry": "passed complete output then rejection/zero",
+    "capacityPreflight": "passed oversize decomposition refusal",
+    "androidAbiCompile": [
+      "x86_64 static",
+      "arm64-v8a"
+    ],
+    "productionNoTestSymbols": "passed both"
+  },
+  "runtimeScope": "WSL Linux kernel with static NDK Bionic public native consumer, not Android runtime/APP UID; no real secrets",
+  "notRun": [
+    "real secrets/custody/CSPRNG",
+    "mobile runtime/AppUID",
+    "native product create/import/JNI/AEAD authorization",
+    "independent/professional/side-channel",
+    "remote CI"
+  ],
+  "next": [
+    "native CSPRNG/secret lifetime host with fixed noBackup/JNI bytes",
+    "authenticate AEAD container then compare derived identity; never treat plaintext payload as authority",
+    "native authenticated create/import and per-transaction signing remain gated",
+    "follow newest direct user voice choice; preserve config/data; verify ADB before physical work"
+  ],
+  "noCommitOrMilestoneTag": true
+}

@@ -1,0 +1,52 @@
+import hashlib, importlib.metadata, importlib.util, json, sys
+from datetime import datetime, timezone
+from pathlib import Path
+root=Path.cwd()
+lib=(root/'.build/f2-core-py-ecc').resolve()
+sys.path.insert(0,str(lib))
+import py_ecc
+from py_ecc.bls import G2ProofOfPossession as bls
+assert importlib.metadata.version('py-ecc')=='8.0.0'
+assert Path(py_ecc.__file__).resolve().is_relative_to(lib)
+script=root/'tests/vectors/oracle/quote_proof_reference.py'
+spec=importlib.util.spec_from_file_location('quote_new_reference',script)
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+dir=root/'docs/progress/evidence/quote-proof-2026-10-12'
+corpus=root/'tests/vectors/oracle/quote-proof-v0.1.json'
+report_path=dir/'supplement-python.json'
+assert not report_path.exists()
+before=corpus.read_bytes();doc=json.loads(before)
+assert len(doc['cases'])==63
+assert len({c['caseId'] for c in doc['cases']})==63
+base=next(c for c in doc['cases'] if c['caseId']=='complete-none-positive')
+from copy import deepcopy
+row=deepcopy(base)
+row['caseId']='zero-price-max-decimals-syntax-positive'
+raw=bytearray.fromhex(row['rawHex']);raw[411]=255;raw[412:444]=bytes(32)
+assert len(raw)==533 and raw[508]==0
+assert int.from_bytes(raw[517:525],'little')>int.from_bytes(raw[525:533],'little')
+row['rawHex']=raw.hex();row['signatureHex']=bytes(bls.Sign(1,bytes(raw))).hex()
+key=next(k for k in doc['keys'] if k['id']=='one')
+assert module.quote_result(row,key,bls) is None
+assert bls.Verify(bytes.fromhex(key['publicKeyHex']),bytes(raw),bytes.fromhex(row['signatureHex']))
+old=deepcopy(doc['cases']);doc['cases'].append(row)
+assert doc['cases'][:-1]==old
+new=(json.dumps(doc,indent=2)+'\n').encode()
+for name,content in [('supplement-input-corpus.json.snapshot',before),('supplement-quote-proof-reference.py.snapshot',script.read_bytes()),('supplement-output-corpus.json.snapshot',new)]:
+    with (dir/name).open('xb') as out:out.write(content)
+# New, not-yet-registered corpus receives one genuine additive fact; initial
+# complete raw snapshot is retained. No original case is regenerated/replayed.
+corpus.write_bytes(new)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+loaded={}
+for name,m in tuple(sys.modules.items()):
+    f=getattr(m,'__file__',None)
+    if f:
+        p=Path(f).resolve()
+        if p.is_file() and p.is_relative_to(lib):loaded[str(p)]={'module':name,'path':str(p),'rawSha256':sha(p.read_bytes())}
+dists=[]
+for d in importlib.metadata.distributions(path=[str(lib)]):
+    meta=Path(d._path)/'METADATA';dists.append({'name':d.metadata['Name'],'version':d.version,'metadataPath':str(meta),'metadataRawSha256':sha(meta.read_bytes())})
+report={'format':'superfast.f6.quote-proof-supplement-result.v1','result':'passed','actualExitCode':0,'atUtc':datetime.now(timezone.utc).isoformat(),'runtime':sys.version,'executable':sys.executable,'command':sys.argv,'provider':'py-ecc==8.0.0','libraryRoot':str(lib),'providerFiles':sorted(loaded.values(),key=lambda x:x['path']),'distributions':sorted(dists,key=lambda x:x['name']),'inputCorpusRawSha256':sha(before),'outputCorpusRawSha256':sha(new),'sourceRawSha256':sha(script.read_bytes()),'newCasesExecuted':1,'oldCasesRetainedWithoutReplay':63,'row':row,'scope':'Independent signature and public verification of only one genuinely new zero-price/max-decimals syntax fact; initial63 remain unchanged and were not regenerated or replayed.'}
+with report_path.open('x',encoding='utf-8',newline='\n') as out:json.dump(report,out,indent=2);out.write('\n')
+print(json.dumps({'result':'passed','newCasesExecuted':1,'retainedWithoutReplay':63,'totalCases':64,'loadedProviderFiles':len(loaded)}))

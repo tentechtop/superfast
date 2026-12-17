@@ -1,0 +1,2442 @@
+{
+  "format": "superfast.wallet-native-custody.engineering-review.v1",
+  "reviewedAt": "2026-10-13T11:16:43.032Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "scope": "New public synthetic local ciphertext-format consumer on Androidx86_64 plusARM64build; no AEAD/authentication/secret-host/product/profile authority",
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "kind": "new_source",
+      "bytes": 3282,
+      "rawSha256": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c",
+      "sha256LF": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c"
+    },
+    {
+      "path": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "kind": "new_source",
+      "bytes": 2180,
+      "rawSha256": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666",
+      "sha256LF": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "kind": "new_source",
+      "bytes": 2894,
+      "rawSha256": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163",
+      "sha256LF": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "kind": "new_source",
+      "bytes": 7235,
+      "rawSha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af",
+      "sha256LF": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "kind": "new_source",
+      "bytes": 2213,
+      "rawSha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254",
+      "sha256LF": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "kind": "new_source",
+      "bytes": 6672,
+      "rawSha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526",
+      "sha256LF": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault_test.c",
+      "kind": "new_source",
+      "bytes": 15682,
+      "rawSha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398",
+      "sha256LF": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+    },
+    {
+      "path": "tests/native/vault-envelope/CMakeLists.txt",
+      "kind": "new_source",
+      "bytes": 1604,
+      "rawSha256": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998",
+      "sha256LF": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998"
+    },
+    {
+      "path": "tests/native/vault-envelope/README.md",
+      "kind": "new_source",
+      "bytes": 2647,
+      "rawSha256": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800",
+      "sha256LF": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800"
+    },
+    {
+      "path": "tests/native/vault-envelope/fixtures.cjs",
+      "kind": "new_source",
+      "bytes": 6366,
+      "rawSha256": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a",
+      "sha256LF": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a"
+    },
+    {
+      "path": "tests/vectors/wallet/vault_envelope_reference.py",
+      "kind": "new_source",
+      "bytes": 17994,
+      "rawSha256": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6",
+      "sha256LF": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6"
+    },
+    {
+      "path": "tests/vectors/wallet/vault-envelope-v0.1.json",
+      "kind": "new_source",
+      "bytes": 106501,
+      "rawSha256": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4",
+      "sha256LF": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.md",
+      "kind": "new_source",
+      "bytes": 3282,
+      "rawSha256": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c",
+      "sha256LF": "9f8cc28836d5712ec0e7246167d6db625a4815492917578dc4f9b3df328d5e3c"
+    },
+    {
+      "path": "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+      "kind": "new_source",
+      "bytes": 2180,
+      "rawSha256": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666",
+      "sha256LF": "d0c7d6c3cd8f6b79f2463d2adcbed5bdd433c091554ce6b97074b282cbd1e666"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+      "kind": "new_source",
+      "bytes": 2894,
+      "rawSha256": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163",
+      "sha256LF": "f6f342853b1b56fc6b1a077adefa4686b7a72ae223af1f76e23cc8afda8dd163"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-native-custody-candidate.md",
+      "kind": "new_source",
+      "bytes": 7235,
+      "rawSha256": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af",
+      "sha256LF": "5a4ba52a67bb46b35db7d6a175701980930f3a7d35b7109456334e8af9b0f4af"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.h",
+      "kind": "new_source",
+      "bytes": 2213,
+      "rawSha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254",
+      "sha256LF": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault.c",
+      "kind": "new_source",
+      "bytes": 6672,
+      "rawSha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526",
+      "sha256LF": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+    },
+    {
+      "path": "tests/native/vault-envelope/vault_test.c",
+      "kind": "new_source",
+      "bytes": 15682,
+      "rawSha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398",
+      "sha256LF": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+    },
+    {
+      "path": "tests/native/vault-envelope/CMakeLists.txt",
+      "kind": "new_source",
+      "bytes": 1604,
+      "rawSha256": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998",
+      "sha256LF": "df7e5ea0441403475fce25717f4508ca86a77eb7ff6c7d4de14046d8f5d22998"
+    },
+    {
+      "path": "tests/native/vault-envelope/README.md",
+      "kind": "new_source",
+      "bytes": 2647,
+      "rawSha256": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800",
+      "sha256LF": "ec754357c707e5df5e3358b3660bbfa3b86360459cb65e348f442a11951df800"
+    },
+    {
+      "path": "tests/native/vault-envelope/fixtures.cjs",
+      "kind": "new_source",
+      "bytes": 6366,
+      "rawSha256": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a",
+      "sha256LF": "66d84740b1585af040967d893e32cad57c7d07e1979bf32f941da4b597b09d7a"
+    },
+    {
+      "path": "tests/vectors/wallet/vault_envelope_reference.py",
+      "kind": "new_source",
+      "bytes": 17994,
+      "rawSha256": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6",
+      "sha256LF": "c2a2e436bbcd5a663ebe73b6f5786761ce4e95fd3e7c13cf8f877a848e3f9ed6"
+    },
+    {
+      "path": "tests/vectors/wallet/vault-envelope-v0.1.json",
+      "kind": "new_source",
+      "bytes": 106501,
+      "rawSha256": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4",
+      "sha256LF": "961111c1d89412d319134e91fb6c21d4e5b288fa0f737a353775ce4fc52ff4c4"
+    }
+  ],
+  "sha256LFBindingDigest": "e25ff7f661e94a3ff4546264b3acf5454f5b711d49f125c17c1c96f945930844",
+  "sourceStable": true,
+  "sourceReview": {
+    "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/source-review.json",
+    "kind": "immutable_source_review",
+    "bytes": 19867,
+    "rawSha256": "e5a9275d697139d89a928eae5febe2282085e235e926e12efea5c5cfb493a547"
+  },
+  "materialReview": {
+    "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/custody-material-review.json",
+    "kind": "immutable_pending_human_direction_review",
+    "bytes": 8978,
+    "rawSha256": "354960270e2c4f2c69a9895d81cfa7e85357d456ceb52321766cd8032c7613de"
+  },
+  "actualRecord": {
+    "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/native-validation.json",
+    "kind": "actual_native_validation",
+    "bytes": 28878,
+    "rawSha256": "44e3a900b9f85b1c7a982515831327b6f2b2e46c81bf5ca2958df353b5762aaa"
+  },
+  "actualRootHelper": {
+    "path": ".build/vault-build.cjs",
+    "kind": "actual_root_command_capture_helper",
+    "bytes": 6019,
+    "rawSha256": "98dcddd93b70d9c09c2530625f444a1b2510395d51c0b254c223cdb458994c02"
+  },
+  "actualCommands": [
+    {
+      "id": "header",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "--header",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors/vault_vectors.h"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stdout.raw",
+        "bytes": 210,
+        "rawSha256": "f34e41ecdd4c3fcf78315130900e92526e3340e31083b1fdc354c8bb5a1afaf4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/wallet-key-profile-choices.md",
+        "docs/architecture-decisions/0006-wallet-key-profile-and-native-custody.md",
+        "docs/protocol-freeze/wallet-key-profile-choices.inventory.json",
+        "docs/protocol-freeze/wallet-native-custody-candidate.md",
+        "tests/native/vault-envelope/README.md",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "tests/vectors/wallet/vault-envelope-v0.1.json"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DVAULT_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "bytes": 483,
+        "rawSha256": "5a2069a0ad2b84fabf9c4c04d67d9de343c7a06921a4cf4e3dece6059f08ba08"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "--target",
+        "vault_envelope_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stdout.raw",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "bytes": 10730,
+        "rawSha256": "d796cff52767654fad4e6c00819c02906f0eb2c3f0a83750aa4919d53c5fbb01"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64/vault_envelope_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "bytes": 2784,
+        "rawSha256": "26a4d0f072983b2fa96926bfeac0f7b567f1ecea871d8d8cc9950e855af44c29"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=arm64-v8a",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DVAULT_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\vectors"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stdout.raw",
+        "bytes": 486,
+        "rawSha256": "1e4c5f02d719424c95b12f043768c795426e9cd4204fda510eeea04bb0738a1e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "--target",
+        "vault_envelope_test",
+        "--parallel",
+        "4"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a",
+        "-t",
+        "deps"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "bytes": 10422,
+        "rawSha256": "fe04e1ab927983929291d145f351ce097792fd81c04932dfd824fdfc484668bb"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-arm64-v8a",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "-h",
+        "-l",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-arm64-v8a/vault_envelope_test"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "bytes": 2762,
+        "rawSha256": "8b41b7c1c1c8d22bc9f6aba0a5a05d47d36762873243d68227086ac599d79473"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-state",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "get-state"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-abi",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-api",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-push",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\vault-1791889852746\\build-x86_64\\vault_envelope_test",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stderr.raw",
+        "bytes": 151,
+        "rawSha256": "562f894a4baefd16794dadace4fb293d02e38c3e13aba413fc24db204300c241"
+      }
+    },
+    {
+      "id": "device-mode",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "chmod",
+        "700",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-hash",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stdout.raw",
+        "bytes": 113,
+        "rawSha256": "0a7c7979bb2c37a4e34ce88e516446592ab30188cedffb99073e77a60fdc8280"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "device-run",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "/data/local/tmp/superfast-vault-1791889858559"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stdout.raw",
+        "bytes": 49472,
+        "rawSha256": "f2cbd486e944279867e2bd482e6921e6a30256d8b0d251c77eef35240742f9a5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/vault-envelope/fixtures.cjs",
+        "--check",
+        "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stdout.raw"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stdout.raw",
+        "bytes": 146,
+        "rawSha256": "1d861280aa19417ee9c0faba1280a9c57d73bb5daac29ec32a3aab786cf40189"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "actualCommandCount": 18,
+  "allActualExitZero": true,
+  "rawGroups": {
+    "native": [
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 210,
+        "rawSha256": "f34e41ecdd4c3fcf78315130900e92526e3340e31083b1fdc354c8bb5a1afaf4"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-header.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-format.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 483,
+        "rawSha256": "5a2069a0ad2b84fabf9c4c04d67d9de343c7a06921a4cf4e3dece6059f08ba08"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 10730,
+        "rawSha256": "d796cff52767654fad4e6c00819c02906f0eb2c3f0a83750aa4919d53c5fbb01"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2784,
+        "rawSha256": "26a4d0f072983b2fa96926bfeac0f7b567f1ecea871d8d8cc9950e855af44c29"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-x86_64.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 486,
+        "rawSha256": "1e4c5f02d719424c95b12f043768c795426e9cd4204fda510eeea04bb0738a1e"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-configure-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 260,
+        "rawSha256": "5e83cc72b6692198e17c896ac9f182d30467084e0cfc6e897959394cdb5d1c79"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-build-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 10422,
+        "rawSha256": "fe04e1ab927983929291d145f351ce097792fd81c04932dfd824fdfc484668bb"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-dependencies-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 2762,
+        "rawSha256": "8b41b7c1c1c8d22bc9f6aba0a5a05d47d36762873243d68227086ac599d79473"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-readelf-arm64-v8a.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-state.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-abi.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-api.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-push.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 151,
+        "rawSha256": "562f894a4baefd16794dadace4fb293d02e38c3e13aba413fc24db204300c241"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-mode.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 113,
+        "rawSha256": "0a7c7979bb2c37a4e34ce88e516446592ab30188cedffb99073e77a60fdc8280"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-hash.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 49472,
+        "rawSha256": "f2cbd486e944279867e2bd482e6921e6a30256d8b0d251c77eef35240742f9a5"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-device-run.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 146,
+        "rawSha256": "1d861280aa19417ee9c0faba1280a9c57d73bb5daac29ec32a3aab786cf40189"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/actual-check.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reference": [
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/reference-generate.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 784,
+        "rawSha256": "8931ec69dec91c52c90dfd93feab19c0b6a946ca9932be166e70969844267d5d"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/reference-generate.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "preFormat": [
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/pre-format.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 338,
+        "rawSha256": "ef2332fc51c11f42df440b72701a6038429bd269801663dc21b33db639e89402"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/pre-format.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "fixturesFormat": [
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/fixtures-format.stdout.raw",
+        "kind": "associated_file",
+        "bytes": 46,
+        "rawSha256": "8528cccbe8e66a0827fd68fcbe957be9c4ef396e8f977361985664c74a392481"
+      },
+      {
+        "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/fixtures-format.stderr.raw",
+        "kind": "associated_file",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "rawStreamCount": 42,
+  "actualHeader": {
+    "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/generated-vault_vectors.h",
+    "compilerPath": ".build/vault-1791889852746/vectors/vault_vectors.h",
+    "bytes": 88945,
+    "rawSha256": "0881818c3b004e59a4375addbb700ff60f0ba5f99fad3afc772be6e7813045ab",
+    "compilerCopyExact": true,
+    "all47RowsInputsExpectedBytesMetadataAndFlagsExact": true,
+    "metadataDeclarations": 15,
+    "successFieldsDeclarations": 8,
+    "unsignedNegativeBudgets": {
+      "referenceFacts": 2,
+      "generatedExpression": "(size_t)-1",
+      "actualRefusal": "LIMIT_CONFIG",
+      "nativeNegativeIntegerClaim": false
+    }
+  },
+  "build": {
+    "androidAPI": 24,
+    "ndk": {
+      "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/source.properties",
+      "kind": "existing_ndk_metadata",
+      "bytes": 108,
+      "rawSha256": "e9b907b9c90bc2f0aaa87049580cc0c3ee0bb6aff50b58e4d1a8876ba3aeb026"
+    },
+    "officialToolchainBindings": [
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "kind": "official_existing_toolchain_source",
+        "bytes": 10343,
+        "rawSha256": "22c1f80acd4a272be56b108b97320197046f407412757d3651c098327ea59a60",
+        "sha256LF": "22c1f80acd4a272be56b108b97320197046f407412757d3651c098327ea59a60"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake",
+        "kind": "official_existing_toolchain_source",
+        "bytes": 29775,
+        "rawSha256": "517fefa5c8f0d12075d771df4c84d42e3a9ee62141859443d932214cfe9b6403",
+        "sha256LF": "517fefa5c8f0d12075d771df4c84d42e3a9ee62141859443d932214cfe9b6403"
+      }
+    ],
+    "tools": [
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 9819992,
+        "rawSha256": "41d609bae2a65a9a8e2060bb222d6e031d33c0546054d354137eb490933cb8ac"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 554840,
+        "rawSha256": "d5d6705439aac3162ff6cfb1509246cdbbecaf9d10d7c846713af2c07d8d7ee8"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 126673512,
+        "rawSha256": "047dfde05acc6fcce5af669e25cd8d40b4f509b8842d151d6d8a43a1c6a35fd6"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 8252008,
+        "rawSha256": "5bb69ac14e2e14d26516249f84ab94bf520812c156ae30618e0b094208d79a39"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "kind": "actual_tool_path_current_bytes",
+        "bytes": 6641760,
+        "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+      }
+    ],
+    "licenses": [
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/NOTICE",
+        "kind": "existing_ndk_license_notice",
+        "bytes": 522923,
+        "rawSha256": "4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/NOTICE.toolchain",
+        "kind": "existing_compiler_license_notice",
+        "bytes": 806124,
+        "rawSha256": "cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e"
+      }
+    ],
+    "compilerObservation": "Both configure actualstdout identifiesClang18.0.2; each two translation units targetAndroid24/C99/-Werror",
+    "binaries": [
+      {
+        "path": ".build/vault-1791889852746/build-x86_64/vault_envelope_test",
+        "kind": "actual_android_binary",
+        "bytes": 123776,
+        "rawSha256": "edab6a3db0a5dbe16f6fe572d0b8acd364bae4bedfcadb01d980cebec0c8ad6c",
+        "elfClass": "ELF64-LE",
+        "machine": 62,
+        "elfType": "DYN-PIE",
+        "segments": [
+          {
+            "type": 6,
+            "flags": 4,
+            "offset": 64,
+            "virtualAddress": 64,
+            "fileSize": 560,
+            "alignment": 8
+          },
+          {
+            "type": 3,
+            "flags": 4,
+            "offset": 624,
+            "virtualAddress": 624,
+            "fileSize": 21,
+            "alignment": 1
+          },
+          {
+            "type": 1,
+            "flags": 5,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 62064,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 62064,
+            "virtualAddress": 78448,
+            "fileSize": 6008,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 68080,
+            "virtualAddress": 100848,
+            "fileSize": 24,
+            "alignment": 16384
+          },
+          {
+            "type": 2,
+            "flags": 6,
+            "offset": 67552,
+            "virtualAddress": 83936,
+            "fileSize": 368,
+            "alignment": 8
+          },
+          {
+            "type": 1685382482,
+            "flags": 4,
+            "offset": 62064,
+            "virtualAddress": 78448,
+            "fileSize": 6008,
+            "alignment": 1
+          },
+          {
+            "type": 1685382480,
+            "flags": 4,
+            "offset": 49028,
+            "virtualAddress": 49028,
+            "fileSize": 100,
+            "alignment": 4
+          },
+          {
+            "type": 1685382481,
+            "flags": 6,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 0,
+            "alignment": 0
+          },
+          {
+            "type": 4,
+            "flags": 4,
+            "offset": 648,
+            "virtualAddress": 648,
+            "fileSize": 188,
+            "alignment": 4
+          }
+        ],
+        "interpreter": "/system/bin/linker64",
+        "allLoadAlignmentsAtLeast16384": true,
+        "nonExecutableStack": true,
+        "abi": "x86_64",
+        "actualRun": "passed",
+        "buildSnapshots": [
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-CMakeCache.txt.snapshot",
+            "bytes": 14832,
+            "rawSha256": "2230661b53c2de2fb1e771be4f4be4fdba1abddbd1f36feb984b20179a5e9bd4"
+          },
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-build.ninja.snapshot",
+            "bytes": 26093,
+            "rawSha256": "a38d22d103f32c8a239ec747b592f61f86f7cf16dc6607d2b61463d9491b3767"
+          },
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/x86_64-compile_commands.json.snapshot",
+            "bytes": 1783,
+            "rawSha256": "5b2d5d553d3102172d402faa1f542fa099d4104c712593106cd2c6a56fe70c8e"
+          }
+        ],
+        "compileCommands": [
+          {
+            "directory": "F:/workSpace2029/superfast/.build/vault-1791889852746/build-x86_64",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/tests/native/vault-envelope -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIC -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\superfast_vault_envelope.dir\\vault.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault.c",
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault.c"
+          },
+          {
+            "directory": "F:/workSpace2029/superfast/.build/vault-1791889852746/build-x86_64",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=x86_64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/.build/vault-1791889852746/vectors -IF:/workSpace2029/superfast/tests/native/vault-envelope -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIE -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\vault_envelope_test.dir\\vault_test.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault_test.c",
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault_test.c"
+          }
+        ]
+      },
+      {
+        "path": ".build/vault-1791889852746/build-arm64-v8a/vault_envelope_test",
+        "kind": "actual_android_binary",
+        "bytes": 133904,
+        "rawSha256": "e9e4d6299a3e95e00e10f6ea1dd6227663603875e499d05d20ede02bca4c9f67",
+        "elfClass": "ELF64-LE",
+        "machine": 183,
+        "elfType": "DYN-PIE",
+        "segments": [
+          {
+            "type": 6,
+            "flags": 4,
+            "offset": 64,
+            "virtualAddress": 64,
+            "fileSize": 560,
+            "alignment": 8
+          },
+          {
+            "type": 3,
+            "flags": 4,
+            "offset": 624,
+            "virtualAddress": 624,
+            "fileSize": 21,
+            "alignment": 1
+          },
+          {
+            "type": 1,
+            "flags": 5,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 62480,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 62480,
+            "virtualAddress": 78864,
+            "fileSize": 6024,
+            "alignment": 16384
+          },
+          {
+            "type": 1,
+            "flags": 6,
+            "offset": 68504,
+            "virtualAddress": 101272,
+            "fileSize": 24,
+            "alignment": 16384
+          },
+          {
+            "type": 2,
+            "flags": 6,
+            "offset": 67968,
+            "virtualAddress": 84352,
+            "fileSize": 368,
+            "alignment": 8
+          },
+          {
+            "type": 1685382482,
+            "flags": 4,
+            "offset": 62480,
+            "virtualAddress": 78864,
+            "fileSize": 6024,
+            "alignment": 1
+          },
+          {
+            "type": 1685382480,
+            "flags": 4,
+            "offset": 49024,
+            "virtualAddress": 49024,
+            "fileSize": 100,
+            "alignment": 4
+          },
+          {
+            "type": 1685382481,
+            "flags": 6,
+            "offset": 0,
+            "virtualAddress": 0,
+            "fileSize": 0,
+            "alignment": 0
+          },
+          {
+            "type": 4,
+            "flags": 4,
+            "offset": 648,
+            "virtualAddress": 648,
+            "fileSize": 188,
+            "alignment": 4
+          }
+        ],
+        "interpreter": "/system/bin/linker64",
+        "allLoadAlignmentsAtLeast16384": true,
+        "nonExecutableStack": true,
+        "abi": "arm64-v8a",
+        "actualRun": "not_run",
+        "buildSnapshots": [
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-CMakeCache.txt.snapshot",
+            "bytes": 14844,
+            "rawSha256": "905329658f765afecdcf8778fdc792b6a83e57ea45f7f5e1d529ed9f26283aaf"
+          },
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-build.ninja.snapshot",
+            "bytes": 26108,
+            "rawSha256": "f876c59be17c30ab1740e997faa2c98ad0375c077b1676d02afb244f3ea71d31"
+          },
+          {
+            "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/arm64-v8a-compile_commands.json.snapshot",
+            "bytes": 1791,
+            "rawSha256": "01b545ea1b644cd28aa974385d78c02e82f664e187f1caa81d1ed2a19c5a919c"
+          }
+        ],
+        "compileCommands": [
+          {
+            "directory": "F:/workSpace2029/superfast/.build/vault-1791889852746/build-arm64-v8a",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/tests/native/vault-envelope -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIC -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\superfast_vault_envelope.dir\\vault.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault.c",
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault.c"
+          },
+          {
+            "directory": "F:/workSpace2029/superfast/.build/vault-1791889852746/build-arm64-v8a",
+            "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=aarch64-none-linux-android24 --sysroot=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot -IF:/workSpace2029/superfast/.build/vault-1791889852746/vectors -IF:/workSpace2029/superfast/tests/native/vault-envelope -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -DNDEBUG  -fPIE -Wall -Wextra -Werror -std=c99 -o CMakeFiles\\vault_envelope_test.dir\\vault_test.c.o -c F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault_test.c",
+            "file": "F:\\workSpace2029\\superfast\\tests\\native\\vault-envelope\\vault_test.c"
+          }
+        ]
+      }
+    ],
+    "actualNinjaDependencies": [
+      {
+        "abi": "x86_64",
+        "objectBlocks": [
+          {
+            "object": "CMakeFiles/superfast_vault_envelope.dir/vault.c.o",
+            "count": 35
+          },
+          {
+            "object": "CMakeFiles/vault_envelope_test.dir/vault_test.c.o",
+            "count": 45
+          }
+        ],
+        "uniqueLoadedFiles": 46,
+        "files": [
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault.c",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6672,
+            "rawSha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2213,
+            "rawSha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stddef.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4727,
+            "rawSha256": "23b9e2c5d397e05164b24bb46466bf14d951b8caec2d8e1a67a95b14f9a38625"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_ptrdiff_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 455,
+            "rawSha256": "f8ed1e1bc21e4b2c847efed8801ea0811a51d9d07e0abbdc11abd94296050ad7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_size_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 443,
+            "rawSha256": "038312bb5b077de77fd44c733fce9d19f125382d8138305a53d622134e2cc52f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_wchar_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 589,
+            "rawSha256": "fa7a422398852ff3190a79e98d0dc2377f43784530fd8c31da942a2f50c4bf13"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_null.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 863,
+            "rawSha256": "033fa6c5d016c99455de6f8d1d193d88948bcfc51c2094cb1b66db7985b1df45"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_offsetof.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 444,
+            "rawSha256": "0646eef92cb53ec8a75b8f972b7cc44baf35df535439f5249a0c9039de6cb8d9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdint.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 30946,
+            "rawSha256": "7ce5540d5fb6e8da9760928e76cbdd5ebef329d701ad598d30d8e6f9d5d78b34"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdint.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6679,
+            "rawSha256": "b0468a437b15cdc6f8dfae4bd415ff0f6404a464d884206ecda3445529d46f19"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wchar_limits.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1828,
+            "rawSha256": "52b3b385044a1074a5f80791f394c32e676e76e4547fa74f188368e960cb34da"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/cdefs.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 12911,
+            "rawSha256": "da25177815aa245fd9e8ea9aa362352c968745bfc731d639133b88bf49402abb"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/versioning.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4382,
+            "rawSha256": "ec615c330dbabfb69ff45f6781c4aa7db57b521f0503dbfc390fb465ce62121d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/api-level.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 8050,
+            "rawSha256": "54fdb30d96bdce02f112c69000430707914b8cf2ac73fd1a71b543344e66cabe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/get_device_api_level_inlines.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2026,
+            "rawSha256": "0da6d124387c34fa3b780c746ebcc6aa26e9734c1adf576d0931c94a5dc3cf5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/ndk-version.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 710,
+            "rawSha256": "39df3805b36930e49f701c5abe5d3487814236267ca020ab17afeb1739eaf5c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/string.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 12209,
+            "rawSha256": "031b6a8769facdab6f38f04dc6b436a3c9ff72257ceb11defbe212468e31635c"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/xlocale.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1959,
+            "rawSha256": "3223f187323107c76cb208bf14dceda3b642ec73578ae279d5b10cb4e42ee3fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/strcasecmp.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2949,
+            "rawSha256": "bb14e7d2d52c588602c2251302517d64f0768a54170def122a9b79fdec112248"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4656,
+            "rawSha256": "a3023546ebc6e9bddff757cccca8cf3992b1cf25b84884648639f949aaf01c90"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 992,
+            "rawSha256": "8e20bd6ad75ba12e73a54c35f61b04b6ba6574c3dfb65a5c0cb3edc2a1200c5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 204,
+            "rawSha256": "4b8d02254d1d5ee1b7eb6ee962a63a935330799c14eaf07f93698c2cf8e59e2a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 282,
+            "rawSha256": "f676ab1191fcad85565228eb0e4cf53edc98e5fb0b4dba9ae3ebf1855e9ada96"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/int-ll64.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 686,
+            "rawSha256": "a34ebb4aa0604ff54f78922f50bb7dc82d9587cfc426aa4f0c1ef0c74b051dbe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/bitsperlong.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 395,
+            "rawSha256": "e343383ddabdc6ebd93054b2d758efc6247daf8ec5e1e0769f0dfa9f9e63be84"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/bitsperlong.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 444,
+            "rawSha256": "f24a8dda9daa2edb383b4a5fb5fd29c2747407f2fc98bdb08e24f3f96dbd7229"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 537,
+            "rawSha256": "b4dfa3505ea263b2867e7305c6ca1274415cde7236496cf524556ce0ce59099d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/stddef.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 688,
+            "rawSha256": "48205e6addfba20a92489a44faff1d560fa13f45dfd77629695683d4fd3895f9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 265,
+            "rawSha256": "8a815cacf2f9a05fe591cbb9d5ae593bac7b3d36f71184ee723de979802e5aed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 258,
+            "rawSha256": "3b257afbda9f2900ec061e0a3351fa19d66b5495cee169900de3f640be0210ba"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 324,
+            "rawSha256": "1248ea8b090d92a712b85cb0e4a71464404b100e7c85e90b4edb19a66198c30a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/x86_64-linux-android/asm/posix_types_64.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 505,
+            "rawSha256": "daba3320e459d498913ce51af77fc820f1edcfcb64e551170259c82a2ac99e1b"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1995,
+            "rawSha256": "07903723d5a5ec855cfcbf0e00f50a80a6b076ff7bacc94fa675171851513f53"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/pthread_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2599,
+            "rawSha256": "17f36210483e362e6d3f59193613e790b1a181ad07b568ced1c128e742d4453f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/string.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 10514,
+            "rawSha256": "335db657f2d35890084a819c9cf6ac70504c1b8d76abf4b8ea1d655de1f0891e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault_test.c",
+            "kind": "actual_compiler_dependency",
+            "bytes": 15682,
+            "rawSha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/vault-1791889852746/vectors/vault_vectors.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 88945,
+            "rawSha256": "0881818c3b004e59a4375addbb700ff60f0ba5f99fad3afc772be6e7813045ab"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdio.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 15277,
+            "rawSha256": "9b2b32cfe32beba6fcb6fc6a191118ae49dbaee48dea50f7383993b26c486e24"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdarg.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 3058,
+            "rawSha256": "b47104b4497b3906f3a2784d547fbe4f01f47f8df80d2288cbba3e8153bbd2f8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___gnuc_va_list.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 467,
+            "rawSha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_list.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 448,
+            "rawSha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_arg.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 793,
+            "rawSha256": "db0cca3b7768cf07807553fb88ea74e00cba4503e08a5f5504989fb3cc3e4cf1"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___va_copy.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 445,
+            "rawSha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_copy.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 451,
+            "rawSha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/seek_constants.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2111,
+            "rawSha256": "12e2e51b6f2b1c12765932779b8bc3c8a17afb6df32dffcfcc82f05bf5a737ed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdio.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6320,
+            "rawSha256": "17ed477955135de60db93a190ff09a4e8b82bdb8a6d13e1930f64b3806c23d00"
+          }
+        ]
+      },
+      {
+        "abi": "arm64-v8a",
+        "objectBlocks": [
+          {
+            "object": "CMakeFiles/superfast_vault_envelope.dir/vault.c.o",
+            "count": 34
+          },
+          {
+            "object": "CMakeFiles/vault_envelope_test.dir/vault_test.c.o",
+            "count": 44
+          }
+        ],
+        "uniqueLoadedFiles": 45,
+        "files": [
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault.c",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6672,
+            "rawSha256": "6eedfcc04a9f4c201621d02671e8f112982d85ef198dbf5714dff2a2f385b526"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2213,
+            "rawSha256": "0a2611d9c3db9695df136dd99b4e0dd35e8b547eb1ff68ce2b50058db5a40254"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stddef.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4727,
+            "rawSha256": "23b9e2c5d397e05164b24bb46466bf14d951b8caec2d8e1a67a95b14f9a38625"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_ptrdiff_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 455,
+            "rawSha256": "f8ed1e1bc21e4b2c847efed8801ea0811a51d9d07e0abbdc11abd94296050ad7"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_size_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 443,
+            "rawSha256": "038312bb5b077de77fd44c733fce9d19f125382d8138305a53d622134e2cc52f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_wchar_t.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 589,
+            "rawSha256": "fa7a422398852ff3190a79e98d0dc2377f43784530fd8c31da942a2f50c4bf13"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_null.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 863,
+            "rawSha256": "033fa6c5d016c99455de6f8d1d193d88948bcfc51c2094cb1b66db7985b1df45"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stddef_offsetof.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 444,
+            "rawSha256": "0646eef92cb53ec8a75b8f972b7cc44baf35df535439f5249a0c9039de6cb8d9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdint.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 30946,
+            "rawSha256": "7ce5540d5fb6e8da9760928e76cbdd5ebef329d701ad598d30d8e6f9d5d78b34"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdint.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6679,
+            "rawSha256": "b0468a437b15cdc6f8dfae4bd415ff0f6404a464d884206ecda3445529d46f19"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/wchar_limits.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1828,
+            "rawSha256": "52b3b385044a1074a5f80791f394c32e676e76e4547fa74f188368e960cb34da"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/cdefs.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 12911,
+            "rawSha256": "da25177815aa245fd9e8ea9aa362352c968745bfc731d639133b88bf49402abb"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/versioning.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4382,
+            "rawSha256": "ec615c330dbabfb69ff45f6781c4aa7db57b521f0503dbfc390fb465ce62121d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/api-level.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 8050,
+            "rawSha256": "54fdb30d96bdce02f112c69000430707914b8cf2ac73fd1a71b543344e66cabe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/get_device_api_level_inlines.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2026,
+            "rawSha256": "0da6d124387c34fa3b780c746ebcc6aa26e9734c1adf576d0931c94a5dc3cf5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/android/ndk-version.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 710,
+            "rawSha256": "39df3805b36930e49f701c5abe5d3487814236267ca020ab17afeb1739eaf5c3"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/string.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 12209,
+            "rawSha256": "031b6a8769facdab6f38f04dc6b436a3c9ff72257ceb11defbe212468e31635c"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/xlocale.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1959,
+            "rawSha256": "3223f187323107c76cb208bf14dceda3b642ec73578ae279d5b10cb4e42ee3fc"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/strcasecmp.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2949,
+            "rawSha256": "bb14e7d2d52c588602c2251302517d64f0768a54170def122a9b79fdec112248"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/sys/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 4656,
+            "rawSha256": "a3023546ebc6e9bddff757cccca8cf3992b1cf25b84884648639f949aaf01c90"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 992,
+            "rawSha256": "8e20bd6ad75ba12e73a54c35f61b04b6ba6574c3dfb65a5c0cb3edc2a1200c5a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 204,
+            "rawSha256": "4b8d02254d1d5ee1b7eb6ee962a63a935330799c14eaf07f93698c2cf8e59e2a"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 282,
+            "rawSha256": "f676ab1191fcad85565228eb0e4cf53edc98e5fb0b4dba9ae3ebf1855e9ada96"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/int-ll64.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 686,
+            "rawSha256": "a34ebb4aa0604ff54f78922f50bb7dc82d9587cfc426aa4f0c1ef0c74b051dbe"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/bitsperlong.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 300,
+            "rawSha256": "e17e530bc6dc93aa7fe66ec8c176e86487b8eb14e80255531c04cc9808513053"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/bitsperlong.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 444,
+            "rawSha256": "f24a8dda9daa2edb383b4a5fb5fd29c2747407f2fc98bdb08e24f3f96dbd7229"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 537,
+            "rawSha256": "b4dfa3505ea263b2867e7305c6ca1274415cde7236496cf524556ce0ce59099d"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/stddef.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 688,
+            "rawSha256": "48205e6addfba20a92489a44faff1d560fa13f45dfd77629695683d4fd3895f9"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 265,
+            "rawSha256": "8a815cacf2f9a05fe591cbb9d5ae593bac7b3d36f71184ee723de979802e5aed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/linux/compiler.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 258,
+            "rawSha256": "3b257afbda9f2900ec061e0a3351fa19d66b5495cee169900de3f640be0210ba"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android/asm/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 405,
+            "rawSha256": "54c9c13ed0a1894336d70abb439bcd182a19c04396a05e379f217f0ff5eb132f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/asm-generic/posix_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 1995,
+            "rawSha256": "07903723d5a5ec855cfcbf0e00f50a80a6b076ff7bacc94fa675171851513f53"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/pthread_types.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2599,
+            "rawSha256": "17f36210483e362e6d3f59193613e790b1a181ad07b568ced1c128e742d4453f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/string.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 10514,
+            "rawSha256": "335db657f2d35890084a819c9cf6ac70504c1b8d76abf4b8ea1d655de1f0891e"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/tests/native/vault-envelope/vault_test.c",
+            "kind": "actual_compiler_dependency",
+            "bytes": 15682,
+            "rawSha256": "0c360ccc676533f6c7439b3e30c539b88486631b52bb36781e7b23daa7e3a398"
+          },
+          {
+            "path": "F:/workSpace2029/superfast/.build/vault-1791889852746/vectors/vault_vectors.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 88945,
+            "rawSha256": "0881818c3b004e59a4375addbb700ff60f0ba5f99fad3afc772be6e7813045ab"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/stdio.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 15277,
+            "rawSha256": "9b2b32cfe32beba6fcb6fc6a191118ae49dbaee48dea50f7383993b26c486e24"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/stdarg.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 3058,
+            "rawSha256": "b47104b4497b3906f3a2784d547fbe4f01f47f8df80d2288cbba3e8153bbd2f8"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___gnuc_va_list.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 467,
+            "rawSha256": "feca975bfdfb254d17458a8e3d51f8ad6d9bdc9fd6287727f0f8b2fb81fcb0b0"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_list.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 448,
+            "rawSha256": "81c3055f7033e26e7f53705653bc9d69b5202f25c2692e03b3a4f77ff44a7d76"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_arg.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 793,
+            "rawSha256": "db0cca3b7768cf07807553fb88ea74e00cba4503e08a5f5504989fb3cc3e4cf1"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg___va_copy.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 445,
+            "rawSha256": "f0a8d3c963338173f2d57b2cbc209dde38c90536107b15eb0cf78166d4caee1f"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include/__stdarg_va_copy.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 451,
+            "rawSha256": "bb195f56cb08d4cee6a60bd9f62f34466e8ac4f89f6fed043b044cb2f7ead010"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/seek_constants.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 2111,
+            "rawSha256": "12e2e51b6f2b1c12765932779b8bc3c8a17afb6df32dffcfcc82f05bf5a737ed"
+          },
+          {
+            "path": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/bits/fortify/stdio.h",
+            "kind": "actual_compiler_dependency",
+            "bytes": 6320,
+            "rawSha256": "17ed477955135de60db93a190ff09a4e8b82bdb8a6d13e1930f64b3806c23d00"
+          }
+        ]
+      }
+    ],
+    "noCryptoProviderLinked": true,
+    "ownCodecLinkedStaticallyWithAndroidSystemDynamicRuntime": true
+  },
+  "actualDevice": {
+    "device": "emulator-5554",
+    "deviceState": "device",
+    "abi": "x86_64",
+    "androidAPI": 36,
+    "remoteBinaryPath": "/data/local/tmp/superfast-vault-1791889858559",
+    "pushedBinarySHAExact": true,
+    "summary": {
+      "result": "passed",
+      "cases": 47,
+      "successes": 8,
+      "refusals": 39,
+      "assertions": 224,
+      "failures": 0
+    },
+    "publicRows": [
+      {
+        "id": "encode-minimum-zero-nonce",
+        "mode": "encode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333311000000000000000000000000000000000102030405060708090a0b0c0d0e0f10",
+        "aadHex": "53465641554c543101000100111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333311000000000000000000000000000000",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "11111111111111111111111111111111",
+          "profileDigestHex": "2222222222222222222222222222222222222222222222222222222222222222",
+          "accountIndex": 0,
+          "publicKeyHex": "0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "addressHex": "3333333333333333333333333333333333333333",
+          "nonceHex": "000000000000000000000000",
+          "ciphertextAndTagHex": "000102030405060708090a0b0c0d0e0f10",
+          "ciphertextLength": 17,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "decode-minimum-zero-nonce",
+        "mode": "decode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333311000000000000000000000000000000000102030405060708090a0b0c0d0e0f10",
+        "aadHex": "53465641554c543101000100111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333311000000000000000000000000000000",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "11111111111111111111111111111111",
+          "profileDigestHex": "2222222222222222222222222222222222222222222222222222222222222222",
+          "accountIndex": 0,
+          "publicKeyHex": "0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "addressHex": "3333333333333333333333333333333333333333",
+          "nonceHex": "000000000000000000000000",
+          "ciphertextAndTagHex": "000102030405060708090a0b0c0d0e0f10",
+          "ciphertextLength": 17,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "encode-nominal",
+        "mode": "encode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0100000004000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f444444444444444444444444444444444444444430000000555555555555555555555555092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4",
+        "aadHex": "53465641554c543101000100000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0100000004000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f444444444444444444444444444444444444444430000000555555555555555555555555",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "000102030405060708090a0b0c0d0e0f",
+          "profileDigestHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "accountIndex": 1,
+          "publicKeyHex": "04000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+          "addressHex": "4444444444444444444444444444444444444444",
+          "nonceHex": "555555555555555555555555",
+          "ciphertextAndTagHex": "092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4",
+          "ciphertextLength": 48,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "decode-nominal",
+        "mode": "decode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0100000004000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f444444444444444444444444444444444444444430000000555555555555555555555555092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4",
+        "aadHex": "53465641554c543101000100000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0100000004000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f444444444444444444444444444444444444444430000000555555555555555555555555",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "000102030405060708090a0b0c0d0e0f",
+          "profileDigestHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "accountIndex": 1,
+          "publicKeyHex": "04000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+          "addressHex": "4444444444444444444444444444444444444444",
+          "nonceHex": "555555555555555555555555",
+          "ciphertextAndTagHex": "092e53789dc2e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4",
+          "ciphertextLength": 48,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "encode-max-ciphertext-and-index",
+        "mode": "encode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100ababababababababababababababababcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdffffff7f04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000010100000ffffffffffffffffffffffff031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102",
+        "aadHex": "53465641554c543101000100ababababababababababababababababcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdffffff7f04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000010100000ffffffffffffffffffffffff",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "abababababababababababababababab",
+          "profileDigestHex": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "accountIndex": 2147483647,
+          "publicKeyHex": "04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "addressHex": "0000000000000000000000000000000000000000",
+          "nonceHex": "ffffffffffffffffffffffff",
+          "ciphertextAndTagHex": "031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102",
+          "ciphertextLength": 4112,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "decode-max-ciphertext-and-index",
+        "mode": "decode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100ababababababababababababababababcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdffffff7f04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000010100000ffffffffffffffffffffffff031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102",
+        "aadHex": "53465641554c543101000100ababababababababababababababababcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdffffff7f04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000010100000ffffffffffffffffffffffff",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "abababababababababababababababab",
+          "profileDigestHex": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "accountIndex": 2147483647,
+          "publicKeyHex": "04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "addressHex": "0000000000000000000000000000000000000000",
+          "nonceHex": "ffffffffffffffffffffffff",
+          "ciphertextAndTagHex": "031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102",
+          "ciphertextLength": 4112,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "encode-sparse-identifiers",
+        "mode": "encode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100010000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000110000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333321000000010101010101010101010101000b16212c37424d58636e79848f9aa5b0bbc6d1dce7f2fd08131e29343f4a5560",
+        "aadHex": "53465641554c543101000100010000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000110000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333321000000010101010101010101010101",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "01000000000000000000000000000000",
+          "profileDigestHex": "0100000000000000000000000000000000000000000000000000000000000000",
+          "accountIndex": 17,
+          "publicKeyHex": "0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "addressHex": "3333333333333333333333333333333333333333",
+          "nonceHex": "010101010101010101010101",
+          "ciphertextAndTagHex": "000b16212c37424d58636e79848f9aa5b0bbc6d1dce7f2fd08131e29343f4a5560",
+          "ciphertextLength": 33,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "decode-sparse-identifiers",
+        "mode": "decode",
+        "actualCode": "OK",
+        "blobHex": "53465641554c543101000100010000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000110000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333321000000010101010101010101010101000b16212c37424d58636e79848f9aa5b0bbc6d1dce7f2fd08131e29343f4a5560",
+        "aadHex": "53465641554c543101000100010000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000110000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333333333333333333333333333321000000010101010101010101010101",
+        "fields": {
+          "containerVersion": 1,
+          "localAEADSuite": 1,
+          "walletIDHex": "01000000000000000000000000000000",
+          "profileDigestHex": "0100000000000000000000000000000000000000000000000000000000000000",
+          "accountIndex": 17,
+          "publicKeyHex": "0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "addressHex": "3333333333333333333333333333333333333333",
+          "nonceHex": "010101010101010101010101",
+          "ciphertextAndTagHex": "000b16212c37424d58636e79848f9aa5b0bbc6d1dce7f2fd08131e29343f4a5560",
+          "ciphertextLength": 33,
+          "meaning": "unverified_ciphertext",
+          "formatParsed": true,
+          "authenticated": false,
+          "secretsAvailable": false,
+          "fundsAuthorized": false
+        }
+      },
+      {
+        "id": "decode-magic",
+        "mode": "decode",
+        "actualCode": "MAGIC",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-version",
+        "mode": "decode",
+        "actualCode": "VERSION",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-suite",
+        "mode": "decode",
+        "actualCode": "SUITE",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-wallet-zero",
+        "mode": "decode",
+        "actualCode": "WALLET_ID",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-profile-zero",
+        "mode": "decode",
+        "actualCode": "PROFILE",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-hardened-index",
+        "mode": "decode",
+        "actualCode": "INDEX",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-public-prefix",
+        "mode": "decode",
+        "actualCode": "PUBLIC_PREFIX",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-zero",
+        "mode": "decode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-tag-only",
+        "mode": "decode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-over-cap",
+        "mode": "decode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-u32-max",
+        "mode": "decode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-header-short",
+        "mode": "decode",
+        "actualCode": "TRUNCATED",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-one-short",
+        "mode": "decode",
+        "actualCode": "TRUNCATED",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-trailing",
+        "mode": "decode",
+        "actualCode": "TRAILING",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxBlobBytes-0",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxBlobBytes--1",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxBlobBytes-4278",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxCiphertextBytes-0",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxCiphertextBytes--1",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-config-maxCiphertextBytes-4113",
+        "mode": "decode",
+        "actualCode": "LIMIT_CONFIG",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-blob-budget",
+        "mode": "decode",
+        "actualCode": "LIMIT_INPUT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-ciphertext-budget",
+        "mode": "decode",
+        "actualCode": "LIMIT_CIPHERTEXT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-budget-before-magic",
+        "mode": "decode",
+        "actualCode": "LIMIT_INPUT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-magic-before-version",
+        "mode": "decode",
+        "actualCode": "MAGIC",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-wallet-before-profile",
+        "mode": "decode",
+        "actualCode": "WALLET_ID",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-index-before-public-prefix",
+        "mode": "decode",
+        "actualCode": "INDEX",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-length-before-body-truncation",
+        "mode": "decode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "decode-cipher-budget-before-body-truncation",
+        "mode": "decode",
+        "actualCode": "LIMIT_CIPHERTEXT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-version",
+        "mode": "encode",
+        "actualCode": "VERSION",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-suite",
+        "mode": "encode",
+        "actualCode": "SUITE",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-wallet-zero",
+        "mode": "encode",
+        "actualCode": "WALLET_ID",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-profile-zero",
+        "mode": "encode",
+        "actualCode": "PROFILE",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-hardened-index",
+        "mode": "encode",
+        "actualCode": "INDEX",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-public-prefix",
+        "mode": "encode",
+        "actualCode": "PUBLIC_PREFIX",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-ciphertext-empty",
+        "mode": "encode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-ciphertext-tag-only",
+        "mode": "encode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-ciphertext-over-cap",
+        "mode": "encode",
+        "actualCode": "CIPHERTEXT_LENGTH",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-ciphertext-budget",
+        "mode": "encode",
+        "actualCode": "LIMIT_CIPHERTEXT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      },
+      {
+        "id": "encode-blob-budget",
+        "mode": "encode",
+        "actualCode": "LIMIT_OUTPUT",
+        "blobHex": null,
+        "aadHex": null,
+        "fields": null
+      }
+    ],
+    "completeCaseComparisons": 47,
+    "fullBlobAADMetadataCiphertextMeaningFlagsComparisons": 8,
+    "exactNullRefusals": 39,
+    "wholeStructZeroBackedByNativeChecksAndZeroFailureSummary": true,
+    "rawMemoryDumpOfZeroOutputs": false,
+    "structuralSuccessOnly": true,
+    "arm64Run": "not_run",
+    "recordedForegroundOrUIOperations": false,
+    "recordedProductAppInstallOrDataOperations": false,
+    "onlyTemporaryCliPushMode700AndExecution": true,
+    "foregroundBeforeAfterMeasured": false
+  },
+  "sourceIssue": {
+    "snapshot": {
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/code-author-test-before-id-case.raw",
+      "kind": "actual_pre_correction_source",
+      "bytes": 15028,
+      "rawSha256": "7705a39329b116d94c9657dca13bc47f601f2a4457a134c3f152cec0e36d70ca"
+    },
+    "rawSHA": "7705a39329b116d94c9657dca13bc47f601f2a4457a134c3f152cec0e36d70ca",
+    "initialStaticCaseIDs": [
+      "decode-config-maxBlobBytes-0",
+      "decode-config-maxBlobBytes--1",
+      "decode-config-maxBlobBytes-4278",
+      "decode-config-maxCiphertextBytes-0",
+      "decode-config-maxCiphertextBytes--1",
+      "decode-config-maxCiphertextBytes-4113"
+    ],
+    "all6UppercaseIDsActuallyExercisedNow": true,
+    "observedPriorCCompileOrRuntimeFailure": false,
+    "revisionScope": "SafeASCIIuppercase ID guard and root actualCode/null/owned-fields output schema; independent facts/core unchanged"
+  },
+  "independentReference": {
+    "record": {
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/reference-generate.json",
+      "kind": "once_struct_only_reference",
+      "bytes": 25287,
+      "rawSha256": "55849dd6af73e625894973c96879536ad2aab0b7f0ea19e26de37e31ce53fcbc"
+    },
+    "command": {
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/reference-generate-command.json",
+      "kind": "actual_once_reference_command",
+      "bytes": 2460,
+      "rawSha256": "920ebb279dab2f28e19f63db37a30e23074edbc330ef6af15c8f472e3d7b5c03"
+    },
+    "counts": {
+      "cases": 47,
+      "positive": 8,
+      "refused": 39,
+      "validMetadata": 4,
+      "encode": 15,
+      "decode": 32,
+      "literalByteAssertions": 6,
+      "inputImmutabilityChecks": 47
+    },
+    "loadedPythonFileCount": 60,
+    "loadedPythonFilesAndExecutableRawVerified": true,
+    "sourceSnapshotExact": true,
+    "originalCorpusSnapshotExactPreFormat": true,
+    "currentCorpusCompleteParsedEqual": true,
+    "formatRecord": {
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/pre-format.json",
+      "kind": "actual_format_only",
+      "bytes": 3514,
+      "rawSha256": "7e9fbb49ba66f2459ed8e951db7da5f95a49c2d3226e71d9d1ac0607c372212b"
+    },
+    "headerToolFormat": {
+      "path": "docs/progress/evidence/wallet-native-custody-2026-10-13/fixtures-format.json",
+      "kind": "actual_tool_format",
+      "bytes": 741,
+      "rawSha256": "cd45417a733f212d80c9e615bece37e9167516d18f065b271817993c3825d3e6"
+    },
+    "oldProvider9OrRecovery101TestsRepeated": false,
+    "mathRepeated": false
+  },
+  "limitations": [
+    "All cases use public synthetic metadata/ciphertext/tag; no encryption/decryption/tag authentication, RNG/profile registry or real key/seed/user data was accessed.",
+    "Format success means only parseable syntax. Prefix04 is not curve validity; address/profile/nonce/tag/key ownership/freshness are not verified. Authenticated/SecretsAvailable/FundsAuthorized remainfalse in actual outputs.",
+    "ARM64 was cross-built andELF/headers/deps/config bound, not run onARM. x86CLI is not product-native integration or secret custody acceptance.",
+    "Normal NULL/config/budget/width/metadata/trailing/input/output copy and wholezero refusals were exercised in this compiled public consumer. Invalidpointer/UAF/concurrent mutation, sanitizer/race/sidechannel/crash recovery/complete memory erasure were not measured.",
+    "Two reference -1 budgets are native(size_t)-1 oversized configuration values, as generated header and actual LIMIT_CONFIG results prove; not negative native integers.",
+    "Original lowercase-only consumer-ID issue was caught statically and preserved beforeexecution, not mislabeled an actual C failure. New actual48JSON lines include all47exactIDs plusterminal224assertions/0fail.",
+    "The recorded18commands only operate a unique temporary/data/local/tmp CLI on emulator-5554 and queryABI/API/hash. No recorded foreground/input/install/app data operation; foreground before/after is not measured and concurrent user activity is not excluded.",
+    "Per-command wallclock timestamps were not captured by the root helper; overall started/finished are saved. Currenttool fingerprints are associations, not maintainerGPG/toolchain supply-chain or all hostDLL attestations.",
+    "DirectionA remains recommendation and real user choice is pending in these bound materials. Complete native creation/import/secret UI/Keystore/Keychain/biometric protection/trusted simulation/durable signing tasks/real chain final receipts and professional/freeze gates remain unimplemented or unverified."
+  ],
+  "directionSelected": false,
+  "authenticated": false,
+  "secretsAvailable": false,
+  "fundsAuthorized": false,
+  "AEADImplemented": false,
+  "KeyStoreCustodyImplemented": false,
+  "addressOwnershipVerified": false,
+  "perTransactionPermissionImplemented": false,
+  "productionNativeSecretsImplemented": false,
+  "productionAccepted": false,
+  "fullWalletComplete": false,
+  "fullChainComplete": false,
+  "fullProtocolFrozen": false,
+  "milestoneAcceptance": false,
+  "reviewerExecutedCodecOrMathBuildOrDevice": false
+}

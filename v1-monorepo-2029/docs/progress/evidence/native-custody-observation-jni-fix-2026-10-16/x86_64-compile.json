@@ -1,0 +1,57 @@
+{
+  "commands": [
+    {
+      "name": "configure",
+      "program": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "-S",
+        "docs/progress/evidence/native-custody-observation-jni-fix-2026-10-16",
+        "-B",
+        ".build/native-custody-observation-jni-fix-2026-10-16/x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DSUPERFAST_ROOT=F:/workSpace2029/superfast",
+        "-DORIGINAL_ABI_DIR=F:/workSpace2029/superfast/.build/native-custody-observation-2026-10-16/x86_64"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "jni",
+      "program": "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+      "args": [
+        "--build",
+        ".build/native-custody-observation-jni-fix-2026-10-16/x86_64",
+        "--target",
+        "superfast_custody_observation",
+        "-j",
+        "2"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "symbols",
+      "program": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-nm.exe",
+      "args": [
+        "-g",
+        "--defined-only",
+        ".build/native-custody-observation-jni-fix-2026-10-16/x86_64/libsuperfast_custody_observation.so"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "elf",
+      "program": "F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        ".build/native-custody-observation-jni-fix-2026-10-16/x86_64/libsuperfast_custody_observation.so"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "scope": "ordinary JNI compilation/static inspection only; no runtime,tests,Java/binding/device/environment changes"
+}

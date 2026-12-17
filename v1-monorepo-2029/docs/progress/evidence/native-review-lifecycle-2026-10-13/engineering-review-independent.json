@@ -1,0 +1,2446 @@
+{
+  "format": "superfast.f8.native-account-review-lifecycle-independent-engineering-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T03:50:09.043Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "scope": "Independent read-only association of current candidate source and snapshots, saved validation/build/ADB command streams, actual c APK/HBC/maps/installed bytes, same-PID continuation result and screenshots. Reviewer parsed and hashed these files and recomposed source-map data only; did not run a wallet function, functional suite, native runtime, build, ADB command or change global progress/source. No review of unrelated historical dependency suites.",
+  "provenance": {
+    "producerThreadId": "01a13353-fb8e-7d60-a28a-7c5aaa4a421c",
+    "basis": "Coordinator identified the thread from trusted app task inspection; artifact filenames alone do not establish authorship.",
+    "otherAuthorEngineeringReportPreserved": true,
+    "globalWriter": "/root only after producer thread closing; reviewer does not change current/registry/log",
+    "sourceAndDeviceAuthorship": "The other user dialogue authored b/c harness revisions and executed the saved actual device attempts; this reviewer did neither."
+  },
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-account-review-lifecycle.md",
+      "bytes": 5353,
+      "rawSha256": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "sha256LF": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+      "bytes": 12710,
+      "rawSha256": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "sha256LF": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewNative.ts",
+      "bytes": 2119,
+      "rawSha256": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "sha256LF": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "bytes": 1112,
+      "rawSha256": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "sha256LF": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "historicalMatched": true
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "bytes": 471,
+      "rawSha256": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "sha256LF": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "historicalMatched": true
+    },
+    {
+      "path": "tests/wallet-account-review-lifecycle.test.cjs",
+      "bytes": 23329,
+      "rawSha256": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "sha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "historicalMatched": false
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+      "bytes": 14823,
+      "rawSha256": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+      "sha256LF": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+      "historicalMatched": false
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/index.js",
+      "bytes": 2966,
+      "rawSha256": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "sha256LF": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReview.ts",
+      "bytes": 15479,
+      "rawSha256": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "sha256LF": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "bytes": 15459,
+      "rawSha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "historicalMatched": true
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "bytes": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "historicalMatched": true
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "bytes": 84368,
+      "rawSha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/package.json",
+      "bytes": 6328,
+      "rawSha256": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "sha256LF": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/Libraries/AppState/AppState.js",
+      "bytes": 6006,
+      "rawSha256": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "sha256LF": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/Libraries/Core/setUpPerformance.js",
+      "bytes": 993,
+      "rawSha256": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "sha256LF": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/jsitooling/react/runtime/JSRuntimeBindings.cpp",
+      "bytes": 1664,
+      "rawSha256": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "sha256LF": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/react/timing/primitives.h",
+      "bytes": 10163,
+      "rawSha256": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "sha256LF": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "historicalMatched": true
+    },
+    {
+      "path": "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/appstate/AppStateModule.kt",
+      "bytes": 3205,
+      "rawSha256": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "sha256LF": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "historicalMatched": true
+    },
+    {
+      "path": ".build/nrl-old-manifest.json",
+      "bytes": 107951,
+      "rawSha256": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "sha256LF": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "historicalMatched": true
+    },
+    {
+      "path": "docs/architecture-decisions/0005-account-sequence-and-evm-envelope.md",
+      "bytes": 2140,
+      "rawSha256": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "sha256LF": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "historicalMatched": true
+    }
+  ],
+  "currentPacketSourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-account-review-lifecycle.md",
+      "sha256LF": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "rawSha256": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "bytes": 5353,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/00-native-account-review-lifecycle.md"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+      "sha256LF": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "rawSha256": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "bytes": 12710,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/01-accountReviewLifecycle.ts"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewNative.ts",
+      "sha256LF": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "rawSha256": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "bytes": 2119,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/02-accountReviewNative.ts"
+    },
+    {
+      "path": "tests/wallet-account-review-lifecycle.test.cjs",
+      "sha256LF": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "rawSha256": "9b876b7535a4a52582f5d48f342126513dc2f1396d3896f618806b20da2d1b5e",
+      "bytes": 23329,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/03-wallet-account-review-lifecycle.test.cjs"
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+      "sha256LF": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+      "rawSha256": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+      "bytes": 14823,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/04-runner.ts"
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/index.js",
+      "sha256LF": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "rawSha256": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "bytes": 2966,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/05-index.js"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "bytes": 12714,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/06-accountIntent.ts"
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "rawSha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "bytes": 15459,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/07-authorization.ts"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReview.ts",
+      "sha256LF": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "rawSha256": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "bytes": 15479,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/08-accountReview.ts"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "rawSha256": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "bytes": 1112,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/09-index.ts"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "rawSha256": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "bytes": 471,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/10-tsconfig.shared.json"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "rawSha256": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff",
+      "bytes": 568,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/11-tsconfig.json"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032",
+      "rawSha256": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032",
+      "bytes": 4426,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/12-package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+      "rawSha256": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+      "bytes": 371918,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/13-package-lock.json"
+    },
+    {
+      "path": "superfast-wallet/babel.config.js",
+      "sha256LF": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292",
+      "rawSha256": "d76a3a8625b204efa0f42c4bdd220f484211798f88a56f2e784bc082231cc292",
+      "bytes": 72,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/14-babel.config.js"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "rawSha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "bytes": 84368,
+      "snapshot": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-source/15-account-wire-v0.1.json"
+    }
+  ],
+  "historicalSourceReviewSupplementForC": {
+    "originalReview": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/source-review.json",
+      "bytes": 13937,
+      "rawSha256": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774",
+      "sha256LF": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774"
+    },
+    "priorSupplement": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/source-review-supplement.json",
+      "bytes": 10494,
+      "rawSha256": "2e1550a5a2c20e4c59ef27cacabab0816bb2252010893b7c5bb3b82027679b2f",
+      "sha256LF": "2e1550a5a2c20e4c59ef27cacabab0816bb2252010893b7c5bb3b82027679b2f"
+    },
+    "original20Unchanged": 18,
+    "original20Changed": [
+      "tests/wallet-account-review-lifecycle.test.cjs",
+      "tests/native/wallet-account-review-lifecycle/runner.ts"
+    ],
+    "priorSupplement20Unchanged": 19,
+    "changedSinceSupplement": [
+      "tests/native/wallet-account-review-lifecycle/runner.ts"
+    ],
+    "runnerBefore": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/validation-first-source/04-runner.ts",
+      "bytes": 13719,
+      "rawSha256": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd",
+      "sha256LF": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd"
+    },
+    "runnerB": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/validation-device-revision-source/04-runner.ts",
+      "bytes": 14782,
+      "rawSha256": "7e1ed589fee758feac0b012f4871bccaaae3f3715e28152721cbea09832faef6",
+      "sha256LF": "7e1ed589fee758feac0b012f4871bccaaae3f3715e28152721cbea09832faef6"
+    },
+    "runnerC": {
+      "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+      "bytes": 14823,
+      "rawSha256": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+      "sha256LF": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b"
+    },
+    "meaning": "Historical source-review and supplement retain their observed versions. This report independently supplements c: startup revocation is separate from new TTL, actual native observation is synchronous after the controller listener, and expiry requires DECL_AUTH_EXPIRED only. Core/native algorithms and product entry are unchanged."
+  },
+  "validation": {
+    "commands": 5,
+    "allExitZero": true,
+    "tests": {
+      "tests": 65,
+      "pass": 65,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "meaning": "New Node/VM consumer and types observed from saved actual outputs; synthetic ports are not the actual Android result."
+  },
+  "build": {
+    "commands": 6,
+    "allExitZero": true,
+    "apk": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+      "bytes": 17391645,
+      "rawSha256": "89a4c258946b20b4a7067e2c37268ea9ebfd41955394dff47ca0441727a67e05"
+    },
+    "installedApk": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\installed-base.apk",
+      "bytes": 17391645,
+      "rawSha256": "89a4c258946b20b4a7067e2c37268ea9ebfd41955394dff47ca0441727a67e05"
+    },
+    "bundle": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle",
+      "bytes": 1167988,
+      "rawSha256": "d675ba19e5a7fb0fee13e909d38a486bbacde133b39a1dac4abe065897c89fd5"
+    },
+    "zipEntries": 478,
+    "hermesNativeLibraryPresent": true,
+    "packagedHbcExact": true,
+    "bytecodeVersion": 98,
+    "sourceMaps": [
+      {
+        "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\intermediates\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.packager.map",
+        "bytes": 5412876,
+        "rawSha256": "c52c519f13bd20353d1a56a3798f9afce1afdae6d9526c0de9a0b2e0e6cae45c"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\intermediates\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.compiler.map",
+        "bytes": 868752,
+        "rawSha256": "e85bce5a29677257c20330f50932c2c01e36ee706e0ec851e2c0db334ebaaf89"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\generated\\sourcemaps\\react\\codecDiagnostic\\index.android.bundle.map",
+        "bytes": 4060188,
+        "rawSha256": "49fbcc856a9012440629a9252542740b0fcfb3cf9ee1170ec36cc79afeb9e632"
+      }
+    ],
+    "independentComposedMapExact": true,
+    "mapSources": [
+      {
+        "path": "packages/wallet-ui/src/accountIntent.ts",
+        "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountIntent.ts",
+        "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/authorization.ts",
+        "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/authorization.ts",
+        "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/accountReview.ts",
+        "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountReview.ts",
+        "sha256LF": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+        "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountReviewLifecycle.ts",
+        "sha256LF": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "packages/wallet-ui/src/accountReviewNative.ts",
+        "mapSource": "F:/workSpace2029/superfast/packages/wallet-ui/src/accountReviewNative.ts",
+        "sha256LF": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+        "mapSource": "F:/workSpace2029/superfast/tests/native/wallet-account-review-lifecycle/runner.ts",
+        "sha256LF": "acfb833e1adca663f9e90189ac4b7be5cc5d915a5f4b939bfaa5ece42652e72b",
+        "exactCurrentSourceContent": true
+      },
+      {
+        "path": "tests/native/wallet-account-review-lifecycle/index.js",
+        "mapSource": "F:/workSpace2029/superfast/tests/native/wallet-account-review-lifecycle/index.js",
+        "sha256LF": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+        "exactCurrentSourceContent": true
+      }
+    ],
+    "publicWireSourceExactInPackagerMap": true,
+    "sourceStable16": true
+  },
+  "native": {
+    "serial": "emulator-5554",
+    "avd": "superfast-m0-preview",
+    "applicationId": "com.superfastwallet.lifecyclediagnosticc",
+    "device": {
+      "abi": "x86_64",
+      "sdk": "36",
+      "release": "16"
+    },
+    "pid": "5614",
+    "continuationOrigin": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-run.json",
+    "originReportStatusRemains": "failed",
+    "continuationStatus": "passed",
+    "originalCommands": 29,
+    "continuationCommands": 16,
+    "expectedPackageAbsenceExitCode": 1,
+    "otherCommandsExitZero": true,
+    "pidObservations": [
+      {
+        "packet": "origin",
+        "id": "pid",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "origin",
+        "id": "pid-after-home",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-home.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "origin",
+        "id": "pid-after-resume",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-resume.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "origin",
+        "id": "pid-after-focus",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-focus.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "continuation",
+        "id": "continuation-pid",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-continuation-pid.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "continuation",
+        "id": "pid-before-touch",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-before-touch.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "continuation",
+        "id": "pid-disposed-background",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-disposed-background.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      },
+      {
+        "packet": "continuation",
+        "id": "final-pid",
+        "value": "5614",
+        "source": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-final-pid.stdout.raw",
+          "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+          "bytes": 6
+        }
+      }
+    ],
+    "elapsedHostMs": 70151,
+    "elapsedNativeMs": 64870.28980000038,
+    "counts": {
+      "assertions": 117,
+      "events": 13,
+      "rawFacts": 1
+    },
+    "stages": [
+      {
+        "name": "actual-native-hook-and-controller-installed",
+        "result": "passed"
+      },
+      {
+        "name": "real-startup-event-revokes-probe",
+        "result": "passed"
+      },
+      {
+        "name": "real-startup-event-revokes-probe",
+        "result": "passed"
+      },
+      {
+        "name": "real-native-clock-expiry",
+        "result": "passed"
+      },
+      {
+        "name": "real-background-revokes-live-handle",
+        "result": "passed"
+      },
+      {
+        "name": "real-active-does-not-restore-old-and-permits-new-review",
+        "result": "passed"
+      },
+      {
+        "name": "real-android-blur-revokes-interaction-review",
+        "result": "passed"
+      },
+      {
+        "name": "real-android-focus-permits-new-only",
+        "result": "passed"
+      },
+      {
+        "name": "real-android-blur-revokes-interaction-review",
+        "result": "passed"
+      },
+      {
+        "name": "real-android-focus-permits-new-only",
+        "result": "passed"
+      },
+      {
+        "name": "actual-touch-dispose-all-methods-refused-and-idempotent",
+        "result": "passed"
+      },
+      {
+        "name": "real-post-dispose-background-and-active-no-revival",
+        "result": "passed"
+      }
+    ],
+    "eventObservations": [
+      {
+        "event": "change",
+        "state": "active",
+        "phase": "waiting-real-expiry"
+      },
+      {
+        "event": "focus",
+        "state": null,
+        "phase": "waiting-real-expiry"
+      },
+      {
+        "event": "change",
+        "state": "background",
+        "phase": "ready"
+      },
+      {
+        "event": "blur",
+        "state": null,
+        "phase": "background-observed"
+      },
+      {
+        "event": "change",
+        "state": "active",
+        "phase": "background-observed"
+      },
+      {
+        "event": "focus",
+        "state": null,
+        "phase": "awaiting-resume-focus"
+      },
+      {
+        "event": "blur",
+        "state": null,
+        "phase": "resumed"
+      },
+      {
+        "event": "focus",
+        "state": null,
+        "phase": "interaction-blur-observed"
+      },
+      {
+        "event": "blur",
+        "state": null,
+        "phase": "interaction-focus-observed"
+      },
+      {
+        "event": "focus",
+        "state": null,
+        "phase": "interaction-blur-observed"
+      },
+      {
+        "event": "change",
+        "state": "background",
+        "phase": "disposed"
+      },
+      {
+        "event": "blur",
+        "state": null,
+        "phase": "disposed-background-observed"
+      },
+      {
+        "event": "change",
+        "state": "active",
+        "phase": "disposed-background-observed"
+      }
+    ],
+    "errorCount": 0,
+    "resultExactFromPidRaw": true,
+    "engine": {
+      "hermesInternalPresent": true,
+      "nativePerformanceNowPresent": true,
+      "runtimeProperties": {
+        "Bytecode Version": 98,
+        "Static Hermes": true,
+        "Builtins Frozen": false,
+        "VM Experiments": 0,
+        "Build": "Release",
+        "GC": "hades (concurrent)",
+        "OSS Release Version": "250829098.0.9",
+        "Debugger Enabled": false,
+        "CommonJS Modules": "None"
+      }
+    },
+    "phaseObservations": [
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "waiting-real-expiry"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "waiting-real-expiry"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "waiting-real-expiry"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "ready"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "background-observed",
+        "event": "change",
+        "state": "background"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "background-observed",
+        "event": "blur",
+        "state": null
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "awaiting-resume-focus",
+        "event": "change",
+        "state": "active"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "resumed",
+        "event": "focus",
+        "state": "active"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "interaction-blur-observed",
+        "event": "blur"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "interaction-focus-observed",
+        "event": "focus"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "interaction-blur-observed",
+        "event": "blur"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "interaction-focus-observed",
+        "event": "focus"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "disposed"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "disposed-background-observed",
+        "event": "change",
+        "state": "background"
+      },
+      {
+        "format": "superfast.f8.android-review-lifecycle-event.v1",
+        "phase": "final"
+      }
+    ],
+    "disposeButton": {
+      "bounds": [
+        63,
+        757,
+        1017,
+        907
+      ],
+      "center": [
+        540,
+        832
+      ],
+      "actualPackage": "com.superfastwallet.lifecyclediagnosticc"
+    },
+    "touchCommand": [
+      "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "input",
+      "tap",
+      "540",
+      "832"
+    ],
+    "physicalPhoneOperated": false
+  },
+  "visualObservation": {
+    "inspectedByReviewer": true,
+    "before": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/before-dispose.png",
+      "rawSha256": "1ac3687be2effd5ce1aa3106a7b6639b7ad4cfea8f5ffca909397a79ef0dc79b",
+      "bytes": 158131
+    },
+    "beforeObserved": "The standalone diagnostic visibly shows interaction-focus-observed, waiting for real events, and the orange dispose control.",
+    "final": {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/diagnostic-screen.png",
+      "rawSha256": "e6a3768e555ec578cc1be3a146ace3c2a4827a06152212ae0ae4f7486655086f",
+      "bytes": 355141
+    },
+    "finalObserved": "The same standalone diagnostic visibly shows phase final/result passed and its native JSON report. Both files were viewed from local disk; screenshot UI does not substitute for raw command/PID/result checks."
+  },
+  "preservedFailures": {
+    "attempts": [
+      {
+        "report": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/native-run.json",
+          "bytes": 25931,
+          "rawSha256": "8018cc6b60a63b54d43773a9f51b316c763109210b675a5688a0169d408ce036",
+          "sha256LF": "8018cc6b60a63b54d43773a9f51b316c763109210b675a5688a0169d408ce036"
+        },
+        "result": "failed",
+        "actualExitCode": 1,
+        "error": "AssertionError [ERR_ASSERTION]: [{\"stage\":\"actual-expiry\",\"code\":\"ERROR_CODE\"}]\n\n'failed' !== 'passed'\n\n    at logs (F:\\workSpace2029\\superfast\\.build\\nrl-native.cjs:8:814)\n    at phase (F:\\workSpace2029\\superfast\\.build\\nrl-native.cjs:9:68)\n    at async F:\\workSpace2029\\superfast\\.build\\nrl-native.cjs:22:2",
+        "applicationId": "com.superfastwallet.lifecyclediagnostic",
+        "pid": "5259"
+      },
+      {
+        "report": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/native-run.json",
+          "bytes": 24270,
+          "rawSha256": "ce80b5b28af7a701d9bb46b45dddccebe0164acefa9c2fe1cf58c60386533371",
+          "sha256LF": "ce80b5b28af7a701d9bb46b45dddccebe0164acefa9c2fe1cf58c60386533371"
+        },
+        "result": "failed",
+        "actualExitCode": 1,
+        "error": "AssertionError [ERR_ASSERTION]: [{\"stage\":\"native-focus\",\"code\":\"EXPECTED_REFUSAL\"}]\n\n'failed' !== 'passed'\n\n    at logs (F:\\workSpace2029\\superfast\\.build\\nrl-native-b.cjs:8:814)\n    at phase (F:\\workSpace2029\\superfast\\.build\\nrl-native-b.cjs:9:68)\n    at F:\\workSpace2029\\superfast\\.build\\nrl-native-b.cjs:22:8\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\nrl-native-b.cjs:42:330)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
+        "applicationId": "com.superfastwallet.lifecyclediagnosticb",
+        "pid": "5462"
+      },
+      {
+        "report": {
+          "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-run.json",
+          "bytes": 38136,
+          "rawSha256": "81d5807d6ba84f5ac84839e7d93765e4a8cfb7e748a263d366b1945ce2659545",
+          "sha256LF": "81d5807d6ba84f5ac84839e7d93765e4a8cfb7e748a263d366b1945ce2659545"
+        },
+        "result": "failed",
+        "actualExitCode": 1,
+        "error": "AssertionError [ERR_ASSERTION]: Actual dispose button missing/ambiguous\n\n0 !== 1\n\n    at F:\\workSpace2029\\superfast\\.build\\nrl-native-c.cjs:29:202",
+        "applicationId": "com.superfastwallet.lifecyclediagnosticc",
+        "pid": "5614"
+      }
+    ],
+    "aNativeError": [
+      {
+        "stage": "actual-expiry",
+        "code": "ERROR_CODE"
+      }
+    ],
+    "aMeaning": "Startup active invalidated the original TTL handle; the diagnostic wrongly expected only expiry. Failure remains failed.",
+    "bNativeError": [
+      {
+        "stage": "native-focus",
+        "code": "EXPECTED_REFUSAL"
+      }
+    ],
+    "bMeaning": "Deferred consecutive native startup observations confused a newly recreated TTL handle with a prior event. Failure remains failed.",
+    "cMeaning": "The first c driver stopped because its actual UIAutomator dump still contained the system notification panel and no unambiguous app dispose button. The same controller/PID was later continued; origin is not relabelled passed.",
+    "expectedAbsenceIsNotFailure": true
+  },
+  "checkedProperties": [
+    "Current 16 producer bindings/snapshots and independent 20 current-source bindings link to exact c map source text.",
+    "Actual APK and pulled installed APK have identical complete SHA256 and size; packaged HBC equals the standalone generated bytes, version 98.",
+    "Seven relevant JS/TS map sources and public wire JSON match current text; complete source-map composition was independently recomputed.",
+    "Actual same-PID raw log contains one full final result identical to continuation/native-result JSON, with 117 assertions, 13 real events, 12 passed stages and no errors.",
+    "Real ready→HOME/background→active/focus→notification blur/focus→actual tap/disposed→HOME/background/active→final sequence is present, with active-before-focus explicitly handled.",
+    "The initial c driver failure and subsequent continuation are distinguished, with no reinstall/force-stop/new PID in continuation and completion within the original 180-second timeout.",
+    "One additional blur/focus pair is retained as an actual observation; it is not labelled as another independent suite or proof of a particular unrecorded user action.",
+    "All saved related commands have verified raw stream hashes; only expected first package-absence query has exit 1. Reviewer performed no device operation.",
+    "Historical a/b runtime failures and first Node clock-fixture failure remain preserved; subsequent passes do not rewrite their outcomes.",
+    "This is an isolated Android emulator diagnostic with no network, signing, trusted state, ledger submission or funds authorization; iOS/real phone/product UI integration and named professional review remain incomplete."
+  ],
+  "producerCommands": [
+    {
+      "packet": "c-validation",
+      "id": "format-check",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/protocol-freeze/native-account-review-lifecycle.md",
+        "packages/wallet-ui/src/accountReviewLifecycle.ts",
+        "packages/wallet-ui/src/accountReviewNative.ts",
+        "tests/wallet-account-review-lifecycle.test.cjs",
+        "tests/native/wallet-account-review-lifecycle/runner.ts",
+        "tests/native/wallet-account-review-lifecycle/index.js",
+        "packages/wallet-ui/src/index.ts",
+        "tsconfig.shared.json"
+      ],
+      "startedAt": "2026-10-13T03:40:01.138Z",
+      "finishedAt": "2026-10-13T03:40:01.783Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-format-check.stdout.raw",
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-format-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-validation",
+      "id": "types-shared",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.shared.json"
+      ],
+      "startedAt": "2026-10-13T03:40:01.784Z",
+      "finishedAt": "2026-10-13T03:40:03.440Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-shared.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-shared.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-validation",
+      "id": "types-product",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-13T03:40:03.441Z",
+      "finishedAt": "2026-10-13T03:40:05.005Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-product.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-product.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-validation",
+      "id": "types-native-runner",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--target",
+        "ES2022",
+        "--module",
+        "CommonJS",
+        "--moduleResolution",
+        "Node",
+        "--resolveJsonModule",
+        "--esModuleInterop",
+        "--strict",
+        "--noUncheckedIndexedAccess",
+        "--exactOptionalPropertyTypes",
+        "--skipLibCheck",
+        "tests/native/wallet-account-review-lifecycle/runner.ts"
+      ],
+      "startedAt": "2026-10-13T03:40:05.006Z",
+      "finishedAt": "2026-10-13T03:40:06.417Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-native-runner.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-types-native-runner.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-validation",
+      "id": "rn-babel-consumer",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/wallet-account-review-lifecycle.test.cjs"
+      ],
+      "startedAt": "2026-10-13T03:40:07.376Z",
+      "finishedAt": "2026-10-13T03:40:08.017Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-rn-babel-consumer.stdout.raw",
+        "rawSha256": "90d353b43edc87120be28a8efcc8b056078a1c1d14ee3a70a6a6d2417654a64c",
+        "bytes": 10943
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/validation-device-event-order-rn-babel-consumer.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "autolink",
+      "actualExitCode": 0,
+      "command": [
+        "D:\\SoftwareSpace\\nvmspace\\nvm\\v24.16.0\\node.exe",
+        "F:\\workSpace2029\\superfast\\node_modules\\@react-native-community\\cli\\build\\bin.js",
+        "config"
+      ],
+      "startedAt": "2026-10-13T03:40:11.811Z",
+      "finishedAt": "2026-10-13T03:40:13.070Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-autolink.stdout.raw",
+        "rawSha256": "0adc84d999535e2d6a22d297edc530a0a8d2d32b79d1569314dadd7cc5b4f21b",
+        "bytes": 17127
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-autolink.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "gradle",
+      "actualExitCode": 0,
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "F:\\workSpace2029\\superfast\\.build\\nrl-gradle-c.ps1",
+        "-Preparation",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\lifecycle-preparation.json"
+      ],
+      "startedAt": "2026-10-13T03:40:13.071Z",
+      "finishedAt": "2026-10-13T03:41:44.246Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-gradle.stdout.raw",
+        "rawSha256": "fdccda4b59cbd6a5689c7f05f4ae22b2c509453045fa660429eb3e0ab9d76321",
+        "bytes": 10261
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-gradle.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "apk-inspection",
+      "actualExitCode": 0,
+      "command": [
+        "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "-B",
+        ".build/nac-apk-inspect.py",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle"
+      ],
+      "startedAt": "2026-10-13T03:41:44.267Z",
+      "finishedAt": "2026-10-13T03:41:44.594Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-apk-inspection.stdout.raw",
+        "rawSha256": "1cc9a61e7e71e5a106140de297b46e2c4c7663473ab629650dc8f501b9c7f0f4",
+        "bytes": 18425
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-apk-inspection.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "aapt-badging",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "badging",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-13T03:41:44.596Z",
+      "finishedAt": "2026-10-13T03:41:44.671Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-aapt-badging.stdout.raw",
+        "rawSha256": "26a10d1c689b81af7537ed3b13d89f207737361cb771c1ede593925c1baafc6d",
+        "bytes": 6925
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-aapt-badging.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "aapt-permissions",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "permissions",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-13T03:41:44.672Z",
+      "finishedAt": "2026-10-13T03:41:44.732Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-aapt-permissions.stdout.raw",
+        "rawSha256": "971a8196431a711cfde0a099c5e78c3fda2bb24c95235b3764ca367363c96405",
+        "bytes": 253
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-aapt-permissions.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-build",
+      "id": "apksigner",
+      "actualExitCode": 0,
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        ".build/nac-apksigner.ps1",
+        "-Apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-13T03:41:44.734Z",
+      "finishedAt": "2026-10-13T03:41:46.317Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-apksigner.stdout.raw",
+        "rawSha256": "8a333bbbc68d6087974497380c0bc256b60ddb220c217dbb3055a5069856141e",
+        "bytes": 1007
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/build-apksigner.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "inventory",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "devices",
+        "-l"
+      ],
+      "startedAt": "2026-10-13T03:42:03.012Z",
+      "finishedAt": "2026-10-13T03:42:03.158Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-inventory.stdout.raw",
+        "rawSha256": "993cdc05f7f67f3a2046478581e0c4e13289756381c5c5b68bff7547afb483ef",
+        "bytes": 229
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-inventory.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "avd-name",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "startedAt": "2026-10-13T03:42:03.159Z",
+      "finishedAt": "2026-10-13T03:42:03.293Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-avd-name.stdout.raw",
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4",
+        "bytes": 28
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-avd-name.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "boot",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "startedAt": "2026-10-13T03:42:03.294Z",
+      "finishedAt": "2026-10-13T03:42:03.402Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-boot.stdout.raw",
+        "rawSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "bytes": 3
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-boot.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "abi",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "startedAt": "2026-10-13T03:42:03.403Z",
+      "finishedAt": "2026-10-13T03:42:03.490Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-abi.stdout.raw",
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243",
+        "bytes": 8
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-abi.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "sdk",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "startedAt": "2026-10-13T03:42:03.490Z",
+      "finishedAt": "2026-10-13T03:42:03.619Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-sdk.stdout.raw",
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5",
+        "bytes": 4
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-sdk.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "release",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.release"
+      ],
+      "startedAt": "2026-10-13T03:42:03.620Z",
+      "finishedAt": "2026-10-13T03:42:03.752Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-release.stdout.raw",
+        "rawSha256": "b7a33ec2d3fa6748259d5a72ed976b7308fa7355fd99818bc0dc12fece595277",
+        "bytes": 4
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-release.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "preexisting",
+      "actualExitCode": 1,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:03.754Z",
+      "finishedAt": "2026-10-13T03:42:03.901Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-preexisting.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-preexisting.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "install",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "install",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-13T03:42:03.902Z",
+      "finishedAt": "2026-10-13T03:42:05.518Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-install.stdout.raw",
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+        "bytes": 38
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-install.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "package-path",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:05.519Z",
+      "finishedAt": "2026-10-13T03:42:05.673Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-package-path.stdout.raw",
+        "rawSha256": "ac19716e9730b588af44b796ace9e80e0ef632cc38c0457870f9f12f435f87ea",
+        "bytes": 121
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-package-path.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "pull-installed",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "pull",
+        "/data/app/~~IH8H9GWNzVqRGQ5RDiZakg==/com.superfastwallet.lifecyclediagnosticc-u4kv8nNV69f9puI09rL9ag==/base.apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\native-review-lifecycle-20261013-c\\installed-base.apk"
+      ],
+      "startedAt": "2026-10-13T03:42:05.674Z",
+      "finishedAt": "2026-10-13T03:42:06.227Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pull-installed.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pull-installed.stderr.raw",
+        "rawSha256": "bc91c08fc5576cf3429f1cc5f36ffbfd7024c8d15d4f8ab1fdb8ff1cb6fe1898",
+        "bytes": 177
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "package-details",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "package",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:06.245Z",
+      "finishedAt": "2026-10-13T03:42:06.433Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-package-details.stdout.raw",
+        "rawSha256": "2bd9911f24488ae71fdebd0d3a42553c28793ba643efd60131d23ebe90f00195",
+        "bytes": 6195
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-package-details.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "launch",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.lifecyclediagnosticc/com.superfastwallet.MainActivity"
+      ],
+      "startedAt": "2026-10-13T03:42:06.434Z",
+      "finishedAt": "2026-10-13T03:42:07.339Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-launch.stdout.raw",
+        "rawSha256": "0cc7500b9c3b9a92137b2ceecab02d773326136967d115ed196f45067d3e353e",
+        "bytes": 257
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-launch.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "pid",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:07.340Z",
+      "finishedAt": "2026-10-13T03:42:07.477Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-0",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:07.479Z",
+      "finishedAt": "2026-10-13T03:42:07.635Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-0.stdout.raw",
+        "rawSha256": "58937dadac5ac6017ae428d9a58e7ba1c6c8d0c7d8b05ce3916b8ebe2e8ef32c",
+        "bytes": 448
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-0.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-1",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:08.245Z",
+      "finishedAt": "2026-10-13T03:42:08.363Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-1.stdout.raw",
+        "rawSha256": "f732a6e3d7b282db57fed8fabed599119bb6f7a401c5226305b0adac9e48170a",
+        "bytes": 620
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-1.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-2",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:08.966Z",
+      "finishedAt": "2026-10-13T03:42:09.156Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-2.stdout.raw",
+        "rawSha256": "6cf06a43092b65f9a72e894de51c1431875a95bd2ddd37d96e57f63ae596b357",
+        "bytes": 778
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-2.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "home",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "input",
+        "keyevent",
+        "KEYCODE_HOME"
+      ],
+      "startedAt": "2026-10-13T03:42:09.158Z",
+      "finishedAt": "2026-10-13T03:42:09.355Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-home.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-home.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-3",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:09.356Z",
+      "finishedAt": "2026-10-13T03:42:09.487Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-3.stdout.raw",
+        "rawSha256": "ca91d1d70863f524d46cce594d442ba22b117088b2dc99dd46a9ac96dd2ce7a7",
+        "bytes": 1188
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-3.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "pid-after-home",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:09.488Z",
+      "finishedAt": "2026-10-13T03:42:09.600Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-home.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-home.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "resume",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.lifecyclediagnosticc/com.superfastwallet.MainActivity"
+      ],
+      "startedAt": "2026-10-13T03:42:09.601Z",
+      "finishedAt": "2026-10-13T03:42:09.886Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-resume.stdout.raw",
+        "rawSha256": "4952125a07983486374c65b1ddd4e5e5a1b9f51ef75e1080f014731e417a1834",
+        "bytes": 327
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-resume.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-4",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:09.887Z",
+      "finishedAt": "2026-10-13T03:42:10.098Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-4.stdout.raw",
+        "rawSha256": "9ecbe3c6de07fe6601747219a0ed795c35ed692f3c017fcb3dedc4e97c06de08",
+        "bytes": 1782
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-4.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "pid-after-resume",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:10.100Z",
+      "finishedAt": "2026-10-13T03:42:10.363Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-resume.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-resume.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "expand-notifications",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "cmd",
+        "statusbar",
+        "expand-notifications"
+      ],
+      "startedAt": "2026-10-13T03:42:10.365Z",
+      "finishedAt": "2026-10-13T03:42:10.594Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-expand-notifications.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-expand-notifications.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-5",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:10.594Z",
+      "finishedAt": "2026-10-13T03:42:10.696Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-5.stdout.raw",
+        "rawSha256": "d8fc628f89e7e7fdf1f10871dd5ef976b61d2845f42e8a90cb858df531a9c3bf",
+        "bytes": 1977
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-5.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "collapse-notifications",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "cmd",
+        "statusbar",
+        "collapse"
+      ],
+      "startedAt": "2026-10-13T03:42:10.697Z",
+      "finishedAt": "2026-10-13T03:42:10.817Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-collapse-notifications.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-collapse-notifications.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "logcat-6",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:42:10.817Z",
+      "finishedAt": "2026-10-13T03:42:10.972Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-6.stdout.raw",
+        "rawSha256": "d8fc628f89e7e7fdf1f10871dd5ef976b61d2845f42e8a90cb858df531a9c3bf",
+        "bytes": 1977
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-logcat-6.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "pid-after-focus",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:10.973Z",
+      "finishedAt": "2026-10-13T03:42:11.113Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-focus.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-pid-after-focus.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "uiautomator-dump",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "uiautomator",
+        "dump",
+        "/sdcard/superfast-lifecycle-diagnostic.xml"
+      ],
+      "startedAt": "2026-10-13T03:42:11.113Z",
+      "finishedAt": "2026-10-13T03:42:14.449Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-uiautomator-dump.stdout.raw",
+        "rawSha256": "19ad56d3f834180843f55a43ed0f27ad1cc5d9945315675d2f5cdfebc8835be9",
+        "bytes": 68
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-uiautomator-dump.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-origin",
+      "id": "uiautomator-xml",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "cat",
+        "/sdcard/superfast-lifecycle-diagnostic.xml"
+      ],
+      "startedAt": "2026-10-13T03:42:14.450Z",
+      "finishedAt": "2026-10-13T03:42:14.550Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-uiautomator-xml.stdout.raw",
+        "rawSha256": "6d05310252a744b71bfe3be6094a92271a170ea0bde2487e987046dce7201e12",
+        "bytes": 23464
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-uiautomator-xml.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "continuation-pid",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:42:53.382Z",
+      "finishedAt": "2026-10-13T03:42:53.468Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-continuation-pid.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-continuation-pid.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "settle-collapse",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "cmd",
+        "statusbar",
+        "collapse"
+      ],
+      "startedAt": "2026-10-13T03:42:53.469Z",
+      "finishedAt": "2026-10-13T03:42:53.588Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-settle-collapse.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-settle-collapse.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "uiautomator-dump",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "uiautomator",
+        "dump",
+        "/sdcard/superfast-lifecycle-diagnostic.xml"
+      ],
+      "startedAt": "2026-10-13T03:42:54.403Z",
+      "finishedAt": "2026-10-13T03:42:56.627Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-uiautomator-dump.stdout.raw",
+        "rawSha256": "19ad56d3f834180843f55a43ed0f27ad1cc5d9945315675d2f5cdfebc8835be9",
+        "bytes": 68
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-uiautomator-dump.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "uiautomator-xml",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "cat",
+        "/sdcard/superfast-lifecycle-diagnostic.xml"
+      ],
+      "startedAt": "2026-10-13T03:42:56.629Z",
+      "finishedAt": "2026-10-13T03:42:56.748Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-uiautomator-xml.stdout.raw",
+        "rawSha256": "580fae34254c0120860aa34edd13002e1af25004825c5a6ae4ddad51b1f31edd",
+        "bytes": 6249
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-uiautomator-xml.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "before-dispose-screen",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "startedAt": "2026-10-13T03:42:56.750Z",
+      "finishedAt": "2026-10-13T03:42:57.146Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-before-dispose-screen.stdout.raw",
+        "rawSha256": "1ac3687be2effd5ce1aa3106a7b6639b7ad4cfea8f5ffca909397a79ef0dc79b",
+        "bytes": 158131
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-before-dispose-screen.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "pid-before-touch",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:43:10.193Z",
+      "finishedAt": "2026-10-13T03:43:10.337Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-before-touch.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-before-touch.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "activity-before-touch",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "startedAt": "2026-10-13T03:43:10.339Z",
+      "finishedAt": "2026-10-13T03:43:10.486Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-activity-before-touch.stdout.raw",
+        "rawSha256": "5a44dfb64a52c56a51d19b5534e550e19608ea7bf670d2e6bc56d21df522cff3",
+        "bytes": 48687
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-activity-before-touch.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "dispose-touch",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "input",
+        "tap",
+        "540",
+        "832"
+      ],
+      "startedAt": "2026-10-13T03:43:10.488Z",
+      "finishedAt": "2026-10-13T03:43:10.612Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-dispose-touch.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-dispose-touch.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "logcat-0",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:43:10.613Z",
+      "finishedAt": "2026-10-13T03:43:10.733Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-0.stdout.raw",
+        "rawSha256": "5204a6099dad824c934bbc81bdae44d40f6115bc03f3443f0b0e137fce3d198d",
+        "bytes": 2526
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-0.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "disposed-home",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "input",
+        "keyevent",
+        "KEYCODE_HOME"
+      ],
+      "startedAt": "2026-10-13T03:43:10.734Z",
+      "finishedAt": "2026-10-13T03:43:11.433Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-disposed-home.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-disposed-home.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "logcat-1",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:43:11.435Z",
+      "finishedAt": "2026-10-13T03:43:11.743Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-1.stdout.raw",
+        "rawSha256": "f7acc45c4825675ed449a056ffa6fa3c9b53eb5472a443e5a4e57afc177de542",
+        "bytes": 2745
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-1.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "pid-disposed-background",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:43:11.745Z",
+      "finishedAt": "2026-10-13T03:43:11.967Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-disposed-background.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-pid-disposed-background.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "disposed-resume",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.lifecyclediagnosticc/com.superfastwallet.MainActivity"
+      ],
+      "startedAt": "2026-10-13T03:43:11.969Z",
+      "finishedAt": "2026-10-13T03:43:12.199Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-disposed-resume.stdout.raw",
+        "rawSha256": "f0e943b79a6b46ef6d7a0d9a7c1edb83afd4df7139dfd45a163349d7e8ff8c30",
+        "bytes": 326
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-disposed-resume.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "logcat-2",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "logcat",
+        "-d",
+        "--pid=5614",
+        "-v",
+        "threadtime",
+        "ReactNativeJS:V",
+        "ReactNative:V",
+        "AndroidRuntime:E",
+        "*:S"
+      ],
+      "startedAt": "2026-10-13T03:43:12.201Z",
+      "finishedAt": "2026-10-13T03:43:12.617Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-2.stdout.raw",
+        "rawSha256": "6d4dc6efb556dce02e307cc4f7cc76182e631c1dcd060802da05ed42e248d44f",
+        "bytes": 5460
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-logcat-2.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "final-pid",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pidof",
+        "com.superfastwallet.lifecyclediagnosticc"
+      ],
+      "startedAt": "2026-10-13T03:43:12.619Z",
+      "finishedAt": "2026-10-13T03:43:12.802Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-final-pid.stdout.raw",
+        "rawSha256": "4fa84c660451a641cdfdbbfbb03f05554efe97952a3c2f42003c635142488825",
+        "bytes": 6
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-final-pid.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "packet": "c-device-continuation",
+      "id": "final-screen",
+      "actualExitCode": 0,
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "startedAt": "2026-10-13T03:43:12.803Z",
+      "finishedAt": "2026-10-13T03:43:13.123Z",
+      "stdout": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-final-screen.stdout.raw",
+        "rawSha256": "e6a3768e555ec578cc1be3a146ace3c2a4827a06152212ae0ae4f7486655086f",
+        "bytes": 355141
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-final-screen.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/source-review.json",
+      "bytes": 13937,
+      "rawSha256": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774",
+      "sha256LF": "de1e5ea5b307993a571e8c9a9f0603bd2b02e294bb2a9f32f0a64e69e72b0774"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/source-review-supplement.json",
+      "bytes": 10494,
+      "rawSha256": "2e1550a5a2c20e4c59ef27cacabab0816bb2252010893b7c5bb3b82027679b2f",
+      "sha256LF": "2e1550a5a2c20e4c59ef27cacabab0816bb2252010893b7c5bb3b82027679b2f"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-validation.json",
+      "bytes": 16443,
+      "rawSha256": "b8d61e4a4dd9abe2a2288e3158a188313bfe46f54cb69eec3a41ca0b025f51a7",
+      "sha256LF": "b8d61e4a4dd9abe2a2288e3158a188313bfe46f54cb69eec3a41ca0b025f51a7"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/first-validation-analysis.json",
+      "bytes": 2537,
+      "rawSha256": "e64aba442f946956e316388d4b23779e172135f5c175a641a2af9a05c8228d43",
+      "sha256LF": "e64aba442f946956e316388d4b23779e172135f5c175a641a2af9a05c8228d43"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/final-validation.json",
+      "bytes": 130456,
+      "rawSha256": "aa69e6a9e93a322fdb0318c370927ccd6f98c0e06ed45be1cd5b255c3c8ba0d6",
+      "sha256LF": "aa69e6a9e93a322fdb0318c370927ccd6f98c0e06ed45be1cd5b255c3c8ba0d6"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/preparation.json",
+      "bytes": 48656,
+      "rawSha256": "8852f01e1f908b7bc6e4e16f7e99849279d72f7cdb925aca2b68d886946cdc46",
+      "sha256LF": "8852f01e1f908b7bc6e4e16f7e99849279d72f7cdb925aca2b68d886946cdc46"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/native-build.json",
+      "bytes": 69434,
+      "rawSha256": "cc2b4c265efe6a849a79ea0037add839a4d845dbce1d602e10fdbb31e1bf139f",
+      "sha256LF": "cc2b4c265efe6a849a79ea0037add839a4d845dbce1d602e10fdbb31e1bf139f"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/native-run.json",
+      "bytes": 25931,
+      "rawSha256": "8018cc6b60a63b54d43773a9f51b316c763109210b675a5688a0169d408ce036",
+      "sha256LF": "8018cc6b60a63b54d43773a9f51b316c763109210b675a5688a0169d408ce036"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/native-result.json",
+      "bytes": 1169,
+      "rawSha256": "f54980198e8463f3b6d63af5345f10ac6958b260f0ce95950890eb275329109f",
+      "sha256LF": "f54980198e8463f3b6d63af5345f10ac6958b260f0ce95950890eb275329109f"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/final-validation.json",
+      "bytes": 131008,
+      "rawSha256": "a72d41a9d69a0111931e996d92ff7e6b9e81e54cac72ce8afee603f586fe835c",
+      "sha256LF": "a72d41a9d69a0111931e996d92ff7e6b9e81e54cac72ce8afee603f586fe835c"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/native-build.json",
+      "bytes": 69937,
+      "rawSha256": "3f2e168599db8ca4316ca6d5058ab459d0f54f834e07a06aece2773efb62b0e9",
+      "sha256LF": "3f2e168599db8ca4316ca6d5058ab459d0f54f834e07a06aece2773efb62b0e9"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/native-run.json",
+      "bytes": 24270,
+      "rawSha256": "ce80b5b28af7a701d9bb46b45dddccebe0164acefa9c2fe1cf58c60386533371",
+      "sha256LF": "ce80b5b28af7a701d9bb46b45dddccebe0164acefa9c2fe1cf58c60386533371"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-b/native-result.json",
+      "bytes": 1356,
+      "rawSha256": "3431021de6bae188c0e799178b170de27c4cab58a3af07cdb6d837ed3427e9dc",
+      "sha256LF": "3431021de6bae188c0e799178b170de27c4cab58a3af07cdb6d837ed3427e9dc"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/preparation.json",
+      "bytes": 48795,
+      "rawSha256": "a2a78bc48b7e3fcd346c91efe5caa6c1d1e5361bcec8229ecd7e3cec9c08286f",
+      "sha256LF": "a2a78bc48b7e3fcd346c91efe5caa6c1d1e5361bcec8229ecd7e3cec9c08286f"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/final-validation.json",
+      "bytes": 131116,
+      "rawSha256": "b533ed8ff733398b7d09e0541cf22d1c74cf4661db574b335f3f213ec2df3568",
+      "sha256LF": "b533ed8ff733398b7d09e0541cf22d1c74cf4661db574b335f3f213ec2df3568"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-build.json",
+      "bytes": 69985,
+      "rawSha256": "9989c46581ead520139e7aaa4f0b9df35952c39c4934389f5eefdbb68d2726c5",
+      "sha256LF": "9989c46581ead520139e7aaa4f0b9df35952c39c4934389f5eefdbb68d2726c5"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/native-run.json",
+      "bytes": 38136,
+      "rawSha256": "81d5807d6ba84f5ac84839e7d93765e4a8cfb7e748a263d366b1945ce2659545",
+      "sha256LF": "81d5807d6ba84f5ac84839e7d93765e4a8cfb7e748a263d366b1945ce2659545"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-run.json",
+      "bytes": 31043,
+      "rawSha256": "b72047d4a371040fdc15a3fbbdaf4f5b3499a142229816345f182a8360b57b3b",
+      "sha256LF": "b72047d4a371040fdc15a3fbbdaf4f5b3499a142229816345f182a8360b57b3b"
+    },
+    {
+      "path": "docs/progress/evidence/native-review-lifecycle-2026-10-13/attempt-c/continuation/native-result.json",
+      "bytes": 3468,
+      "rawSha256": "676fbadd9e82984297645165a87474332941c79dd72d7ece4c3e883a45eb46de",
+      "sha256LF": "676fbadd9e82984297645165a87474332941c79dd72d7ece4c3e883a45eb46de"
+    }
+  ],
+  "findings": [],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "productionAcceptance": false,
+  "fullProtocolFreezeApproval": false,
+  "reviewerExecutedTests": false,
+  "reviewerOperatedDevice": false,
+  "windowsDeliveryPerformed": false
+}

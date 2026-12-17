@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: 18 independent fixed inputs compare every report field or premise refusal
+    # Subtest: common-b-equals-delta-late-decide
+    ok 1 - common-b-equals-delta-late-decide
+      ---
+      duration_ms: 2.739
+      type: 'test'
+      ...
+    # Subtest: responsive-quorum-with-offline-honest-denominator
+    ok 2 - responsive-quorum-with-offline-honest-denominator
+      ---
+      duration_ms: 1.0861
+      type: 'test'
+      ...
+    # Subtest: exact-two-thirds-responsive-not-strict
+    ok 3 - exact-two-thirds-responsive-not-strict
+      ---
+      duration_ms: 0.4228
+      type: 'test'
+      ...
+    # Subtest: fault-weight-exact-one-third-outside-premise
+    ok 4 - fault-weight-exact-one-third-outside-premise
+      ---
+      duration_ms: 0.5893
+      type: 'test'
+      ...
+    # Subtest: leader-qc2-exact-deadline-no-friendly-tie
+    ok 5 - leader-qc2-exact-deadline-no-friendly-tie
+      ---
+      duration_ms: 0.4656
+      type: 'test'
+      ...
+    # Subtest: leader-entry-age-one-unit-still-strict
+    ok 6 - leader-entry-age-one-unit-still-strict
+      ---
+      duration_ms: 0.3735
+      type: 'test'
+      ...
+    # Subtest: leader-already-expired-no-timer-reset
+    ok 7 - leader-already-expired-no-timer-reset
+      ---
+      duration_ms: 0.3299
+      type: 'test'
+      ...
+    # Subtest: common-budget-below-effective-delay
+    ok 8 - common-budget-below-effective-delay
+      ---
+      duration_ms: 0.4689
+      type: 'test'
+      ...
+    # Subtest: high-weight-local-expiry-loses-timely-quorum
+    ok 9 - high-weight-local-expiry-loses-timely-quorum
+      ---
+      duration_ms: 0.4281
+      type: 'test'
+      ...
+    # Subtest: low-weight-local-expiry-quorum-remains-strong-window-insufficient
+    ok 10 - low-weight-local-expiry-quorum-remains-strong-window-insufficient
+      ---
+      duration_ms: 0.4795
+      type: 'test'
+      ...
+    # Subtest: status-at-exact-slow-gate-insufficient-ordering
+    ok 11 - status-at-exact-slow-gate-insufficient-ordering
+      ---
+      duration_ms: 0.348
+      type: 'test'
+      ...
+    # Subtest: vote2-at-exact-local-deadline-insufficient-ordering
+    ok 12 - vote2-at-exact-local-deadline-insufficient-ordering
+      ---
+      duration_ms: 0.5298
+      type: 'test'
+      ...
+    # Subtest: early-local-entry-budget-not-reset-by-broadcast
+    ok 13 - early-local-entry-budget-not-reset-by-broadcast
+      ---
+      duration_ms: 0.5001
+      type: 'test'
+      ...
+    # Subtest: long-decide-leg-does-not-prevent-qc2-window
+    ok 14 - long-decide-leg-does-not-prevent-qc2-window
+      ---
+      duration_ms: 1.8051
+      type: 'test'
+      ...
+    # Subtest: late-hidden-qc-and-recovery-not-certified-or-credited
+    ok 15 - late-hidden-qc-and-recovery-not-certified-or-credited
+      ---
+      duration_ms: 0.6219
+      type: 'test'
+      ...
+    # Subtest: weights-and-time-beyond-u64-exact
+    ok 16 - weights-and-time-beyond-u64-exact
+      ---
+      duration_ms: 0.5384
+      type: 'test'
+      ...
+    # Subtest: zero-leg-mathematical-boundary-not-a-measurement
+    ok 17 - zero-leg-mathematical-boundary-not-a-measurement
+      ---
+      duration_ms: 0.3881
+      type: 'test'
+      ...
+    # Subtest: honest-member-majority-with-insufficient-stake
+    ok 18 - honest-member-majority-with-insufficient-stake
+      ---
+      duration_ms: 0.3856
+      type: 'test'
+      ...
+    1..18
+ok 1 - 18 independent fixed inputs compare every report field or premise refusal
+  ---
+  duration_ms: 14.7141
+  type: 'test'
+  ...
+# Subtest: QC2 can fit while DECIDE upper bound exceeds an early local deadline
+ok 2 - QC2 can fit while DECIDE upper bound exceeds an early local deadline
+  ---
+  duration_ms: 0.5678
+  type: 'test'
+  ...
+# Subtest: offline weight and timely-quorum facts do not imply all-lock coverage or liveness
+ok 3 - offline weight and timely-quorum facts do not imply all-lock coverage or liveness
+  ---
+  duration_ms: 0.8169
+  type: 'test'
+  ...
+# Subtest: report data is detached, recursively frozen and independent of member order
+ok 4 - report data is detached, recursively frozen and independent of member order
+  ---
+  duration_ms: 1.0212
+  type: 'test'
+  ...
+# Subtest: host guards refuse malformed data without reading an accessor or leaking values
+ok 5 - host guards refuse malformed data without reading an accessor or leaking values
+  ---
+  duration_ms: 0.9517
+  type: 'test'
+  ...
+1..5
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190.0861

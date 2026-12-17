@@ -1,0 +1,20 @@
+{
+  "format": "superfast.f8.transaction-delivery-public-test-plan.v1",
+  "version": "0.1.0",
+  "status": "not_run",
+  "consumer": "tests/wallet-transaction-delivery.test.cjs",
+  "module": ".build/shared/wallet-ui/src/transactionDelivery.js",
+  "publicFixture": "tests/vectors/transactions/account-proof-v0.1.json#fixtures/wide-transfer",
+  "fixtureUse": "existing public envelope/txID/raw network fields only; old codec/crypto suites are not rerun",
+  "assumptions": {
+    "checkSigned": "independent scripted lookup of a fixed public fixture, not real signature verification",
+    "network": "scripted public identity, not authenticated production RPC",
+    "verifyFinalized": "scripted receipt facts, not HotStuff/history verification",
+    "memoryJournal": "single-host test CAS/write acknowledgment",
+    "fileJournal": "real temporary host fs write/fsync/rename and close/reopen; same-process CAS; no Android persistence, cross-process locking, power-loss or directory-fsync claim"
+  },
+  "coverage": ["signed_durable before send", "broadcast_unknown intention before send", "failed/ambiguous write means no further send", "ACK is not final", "restart queries same txID", "real host file close/reopen", "unknown/not_found preserve exact transaction", "same-byte retries capped at three", "wrong network including CAS wait", "current policy refusal", "scripted final success/failure and terminal re-verification", "fake/mismatched/malformed receipt refusal", "stop during policy/CAS/send", "two-controller CAS competition", "sixteen ordinary operations plus one reserved stop and QUEUE_FULL", "invocation-time stage strings resist caller mutation", "strict record/input/response shapes and fixed errors", "load/revision failure"],
+  "actualCommands": "captured separately when the new consumer is run; first failures are retained",
+  "prohibited": ["old suites", "new signatures", "real funds", "user PIN", "device/APP/API operations", "global handoff changes", "production source changes"],
+  "flags": {"productionSignedInputAuthority": false, "realNetwork": false, "realFinalityProof": false, "androidDurability": false, "fundsAuthorized": false, "professionalReview": false}
+}

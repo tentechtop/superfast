@@ -1,0 +1,210 @@
+{
+  "startedAt": "2026-10-12T07:42:10.058Z",
+  "result": "passed",
+  "scope": "Only changed Hyperliquid test fixture cleanup rebuilt and rerun; unchanged pricequantum6top67PASS/Python22 replay/providers reused from retained completed-native.json. Production client unchanged, no old tests or Python repeated.",
+  "priorReport": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-native.json",
+  "commands": [
+    {
+      "id": "gofmt",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "-l",
+        "superfas-node/internal/sources/hyperliquid/client_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-gofmt.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-gofmt.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "./internal/sources/hyperliquid"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\hl-repaired-1791790931135.test",
+        "./internal/sources/hyperliquid"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_PRICE_QUANTUM_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/oracle/price-quantum-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/hl-repaired-1791790931135.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=90s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-runtime.stdout.txt",
+        "sha256": "5b36a9728a65f63f135a3e1ba0d5aeceb757b7dfad952b6671385ce52c6be8df",
+        "bytes": 5171
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/repair-runtime.stderr.txt",
+        "sha256": "b06c2443edd902556ca1477af31a23c29cc918c0124c78762ab79cf7b5a459f3",
+        "bytes": 235
+      }
+    }
+  ],
+  "changedSource": "superfas-node/internal/sources/hyperliquid/client_test.go",
+  "failedTestSnapshot": {
+    "path": "docs/progress/evidence/hyperliquid-collector-2026-10-12/failed-runtime-client-test.go.snapshot",
+    "rawSha256": "9ec965fc55edfb428e817af8c4ce4f9f75023f3e03c84ce7a72e09bff7a33032"
+  },
+  "failedBinary": {
+    "path": ".build/f68-1791790636711/hyperliquid.test",
+    "sha256": "9099f2e2ea2cd1ced31b52bc0ecc926b8e1afaba5b4b4fab0b9e6b0a69db8006",
+    "bytes": 11030683
+  },
+  "sourceHashes": [
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "d15c33c2a764b9894da3616bd3694c21d2e2b5b4bfc2d2aca2ed43669a89e2a9"
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/decimal_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "66260f5a570f94425570335af598cc1de4abb89c3ba79f91877af2178d877181"
+    },
+    {
+      "path": "superfas-node/internal/sources/pricequantum/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "59045011fda67246fcaf5318afa1b13ccd4fc16f0571409ddca1539a77599297"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "174022f2b5be05dbe00f05ddd2e6bcaac1d5b704454ab63b4d04d6dd0b6c85bd"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/client_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "74758f3bae770278139eeeca3afa05ea7ea339eaf98f0c86c2bb6ebb1773a8f5"
+    },
+    {
+      "path": "superfas-node/internal/sources/hyperliquid/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "861ef7e9c5c44ff6ff4f9eae1130950dd17775c265b1cfbab06dae410fc844fd"
+    },
+    {
+      "path": "tests/vectors/oracle/price-quantum-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "a74eebbbf82a56e730bfed11ce802181dca59045f5416e9378a078fec94b3c99"
+    },
+    {
+      "path": "tests/vectors/oracle/price_quantum_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3f4a68a6ee2fc9fd1512d2d0259d85ce6ea55f48103e504499f271625e2d9ff0"
+    },
+    {
+      "path": "docs/protocol-freeze/hyperliquid-collector-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "88668741009a757c180fae148c887969907907850e625de8921e3f2dbd188a6f"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quotemedian/median.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0f9bcd7722e3961a32d71fd9777cee26c31af6305b0dfeec4f922f2466f474d3"
+    }
+  ],
+  "binary": {
+    "path": ".build/hl-repaired-1791790931135.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 11027699,
+    "sha256": "364ff1b93d335b3aaa97c9b70aa97360295ba7c249e508a9893946972d348ad7"
+  },
+  "tests": {
+    "topLevel": 9,
+    "passNames": 41
+  },
+  "reused": {
+    "pricequantum": {
+      "package": "pricequantum",
+      "binary": {
+        "path": ".build/f68-1791790636711/pricequantum.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 4835434,
+        "sha256": "c03bc1cfc8a83d795dd3ef77cf8eae11f30cc803e95bcb5bd57515c11feb78a2"
+      },
+      "tests": {
+        "topLevel": 6,
+        "passNames": 67
+      }
+    },
+    "pythonReport": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python.json",
+    "pythonRuntime": "docs/progress/evidence/hyperliquid-collector-2026-10-12/completed-python-runtime.json",
+    "reason": "No corresponding source changes or unresolved concerns; no repeat runs."
+  },
+  "currentTotals": {
+    "topLevel": 15,
+    "passNames": 108
+  },
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T07:42:14.831Z"
+}

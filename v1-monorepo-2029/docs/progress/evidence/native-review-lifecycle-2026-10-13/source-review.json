@@ -1,0 +1,187 @@
+{
+  "format": "superfast.f8.native-account-review-lifecycle-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T03:21:41.380Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "kind": "Independent AI engineering static source review; not named professional protocol, funds, key or authorization approval",
+  "scope": "Review of the new read-only lifecycle contract, controller, fixed React Native adapter, shared exports/type inclusion, new consumer tests and standalone actual-native diagnostic source. Existing declaration/authorization/codec APIs and locked RN platform implementation were read for integration semantics. No wallet function, business suite, build, ADB, device, process or product operation was performed by this reviewer; source preservation checks and hashes are file inspection only.",
+  "findings": [],
+  "unresolvedFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "SOURCE-RESUME-FOCUS-ORDER",
+      "originalConcern": "The first native runner attempted a fresh review immediately after the Home-return active callback. Android onHostResume can precede window focus, so a correctly still-blurred controller could cause a false diagnostic failure.",
+      "resolution": "completeResumeWhenInteractive records active, checks that the old handle remains invalid, and waits only on DECL_AUTH_NOT_FOREGROUND for the real focus event. This Home-return focus cannot satisfy the later notification-bar blur/focus stage.",
+      "validationKind": "Independent static re-read of the corrected runner and active-before-focus consumer regression; no runtime claim by reviewer"
+    },
+    {
+      "id": "SOURCE-MUTABLE-ERROR-CODE",
+      "originalConcern": "Private WeakSet identity branding alone trusted the writable error.code property when an injected port rethrew an earlier internally created error after mutation.",
+      "resolution": "A private WeakMap retains the original fixed code, and translation/initialization create a fresh error from that stored code. Externally created errors and native text are normalized; original errors cannot change the stored code by mutation.",
+      "validationKind": "Independent static re-read of corrected controller and mutable-code consumer regression; no runtime claim by reviewer"
+    }
+  ],
+  "checkedProperties": [
+    "The new public native factory accepts exactly one limits argument and no caller clock, AppState, foreground switch or runtime port. The internal port factory is absent from the shared index. Existing read-only candidate APIs remain unchanged.",
+    "The returned controller is frozen and exposes exactly review, inspect, invalidate and dispose. Opaque handle/snapshot integration stays in the existing private declaration session; no confirmation, consume, Sign, permit, broadcasting or trusted-state capability is added.",
+    "Input is an exact plain/null-prototype own enumerable data record. It accepts validForMs, not caller absolute expiry. Every new review clears the old handle before descriptor, TTL, foreground, raw or expectation validation; malformed replacements cannot retain old state.",
+    "TTL must be a positive safe integer within the copied limits cap. Expiry is generated from the native monotonic coordinate, and addition is refused before unsafe integer overflow. The existing session performs a second elapsed/remaining-lifetime check during actual raw preparation.",
+    "The adapter captures the installed nativePerformanceNow once and directly calls it. No Date.now, performance.now or alternate clock fallback is present. Missing or throwing hook access is a fixed CLOCK_UNAVAILABLE error.",
+    "The locked RN0.84.1 source binds nativePerformanceNow to HighResTimeStamp::now, whose release implementation uses std::chrono::steady_clock. RN legacy performance setup can fall back to Date.now, explaining why the direct hook is required. Source inspection alone does not assert device execution.",
+    "Every raw native sample is checked as finite nonnegative number no larger than MAX_SAFE_INTEGER, compared against the prior original floating sample before floor, and then converted to integer milliseconds. Fractional rollback and clock exceptions permanently latch closure and clear old reviews.",
+    "Initialization validates availability and clock, acquires subscriptions before reading currentState, and owns each acquired handle before reading its remove member. Failure attempts all acquired cleanup, including a current handle whose remove getter threw, and returns no partial controller.",
+    "Only active plus unblurred permits preparation. Known non-active states clear the live review; unrecognized values, unavailable lifecycle or throwing state reads close permanently. Android additionally listens to real blur/focus; active/focus never restores an old handle.",
+    "Every event clears the epoch before changing lifecycle state. Busy/epoch checks prevent descriptor-trap, caught nested-call and clock-callback reentry from returning an outer or nested handle, including active/focus reentry.",
+    "dispose marks the controller closed before invalidation and subscription removal. All removals are attempted despite exceptions; queued callbacks observe disposed/terminal guards and cannot revive state. Repeated dispose is idempotent, while subsequent review/inspect/invalidate fail DISPOSED.",
+    "Fixed error codes/messages do not include injected/native exception text. Internal original codes are stored separately from writable public Error properties; malformed host records are normalized. Trusted port injection is explicitly not claimed as a same-realm security sandbox.",
+    "The Node suite tests only this new consumer, using one prior public raw fact. Synthetic ports/VM factory observations are plainly distinct from actual native lifecycle evidence. Cases cover precise expiry, local cap, fractional rollback, host replacement, init cleanup, known/unknown state, Android focus order, terminal failure, disposal, queued callbacks and caught reentry.",
+    "The standalone Android runner accepts no alternate clock or lifecycle ports. It requires Android, Hermes and the native hook; real expiry and actual AppState change/blur/focus callbacks drive the state machine. The diagnostic touch button disposes the controller; final success requires another real background/active cycle with all disposed methods still refused.",
+    "Diagnostic observers are registered after the controller and defer assertions to let native listeners process events. Actual active-before-focus is handled without substituting fake AppState or treating the Home-return focus as the notification-bar test. Timeout or any diagnostic assertion failure produces failed, not a fabricated passed result.",
+    "The React effect owns a new diagnostic instance per setup and cleans up that same instance, timers and observers. Static fixture data belongs only to the independent diagnostic; neither product APP imports the entry or gains fake asset/transaction data.",
+    "This package does not implement or select an account-sequence direction, complete protocol freeze, trusted chain/account/simulation context, device signing, funds authorization or ledger execution. The user decision record is maintained separately by the parent; the read-only module scope is independent of that direction."
+  ],
+  "priorArtifactPreservation": {
+    "priorManifest": ".build/nrl-old-manifest.json",
+    "count": 222,
+    "sourceHashesUnchanged": true,
+    "registeredMetadataUnchanged": true,
+    "meaning": "Static LF-normalized source/hash and existing artifact-object comparison at this observation, not functional replay or approval"
+  },
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-account-review-lifecycle.md",
+      "sha256LF": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "rawSha256": "79318a2dd0ba4dbfc5bd6fd669df1c25aedc9e169c53898ef7614defbe4bff55",
+      "bytes": 5353
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewLifecycle.ts",
+      "sha256LF": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "rawSha256": "9a15fb3e096d3723e82342d3a635d70736a07d6c5b84d4121d134ffbeac567a9",
+      "bytes": 12710
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReviewNative.ts",
+      "sha256LF": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "rawSha256": "a733e5034ccadb08f3ead63acb723322c3da3fdfc6ab7eefe5d416b8fc05430c",
+      "bytes": 2119
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "rawSha256": "f1afe3b28f6b9f502d11a27cb2526eb9a646c364518939d6e33c4be12890fe2c",
+      "bytes": 1112
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "rawSha256": "91d2f2de9295f86363efc8770f6cf4e3ffa63db87fa433ae0f38a22bfdff307f",
+      "bytes": 471
+    },
+    {
+      "path": "tests/wallet-account-review-lifecycle.test.cjs",
+      "sha256LF": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+      "rawSha256": "2c791fd7feb3e5d07873dde8ccbcae7c81e00cb28d4647b8a8449485f5c5db6f",
+      "bytes": 23302
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/runner.ts",
+      "sha256LF": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd",
+      "rawSha256": "1dd05d509ef4f06c92b015a0cc388f4f5fa5d1be9f50591aad26d939c6f560fd",
+      "bytes": 13719
+    },
+    {
+      "path": "tests/native/wallet-account-review-lifecycle/index.js",
+      "sha256LF": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "rawSha256": "ddd9a6a2c9730bfbcf8a4bf5596a71ec98cb402db06609f85417b0485b0a6b89",
+      "bytes": 2966
+    },
+    {
+      "path": "packages/wallet-ui/src/accountReview.ts",
+      "sha256LF": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "rawSha256": "078ad2be7fa60ee05e306a46706e7f385482d96427dd310e673ff72a6a59d981",
+      "bytes": 15479
+    },
+    {
+      "path": "packages/wallet-ui/src/authorization.ts",
+      "sha256LF": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "rawSha256": "e3d309f549c19d95afb380c0804db559b34459687feeab479c3e38f44b201b67",
+      "bytes": 15459
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "bytes": 12714
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "rawSha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "bytes": 84368
+    },
+    {
+      "path": "node_modules/react-native/package.json",
+      "sha256LF": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "rawSha256": "ea6d2cafb0ffc8c05e5ef85a78bc13d527d6a6f1c343be4cb963aaf8f3b51e63",
+      "bytes": 6328
+    },
+    {
+      "path": "node_modules/react-native/Libraries/AppState/AppState.js",
+      "sha256LF": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "rawSha256": "9fa0ecd4a9bbc8c2a120f90c5f929d8b6673c493eb5c0f311f607f14d897516f",
+      "bytes": 6006
+    },
+    {
+      "path": "node_modules/react-native/Libraries/Core/setUpPerformance.js",
+      "sha256LF": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "rawSha256": "fafaa470214c52cc32b657c2c5c36d66132186c89c4f9d5dd03daf2426ef8d97",
+      "bytes": 993
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/jsitooling/react/runtime/JSRuntimeBindings.cpp",
+      "sha256LF": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "rawSha256": "d88b1047024bc7ca9c7b3574b2ee04deeab4cb2e24ecfdee8af8aa40c396d6e5",
+      "bytes": 1664
+    },
+    {
+      "path": "node_modules/react-native/ReactCommon/react/timing/primitives.h",
+      "sha256LF": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "rawSha256": "5ec49fcf03292a627e2e4d8ab7df03de746b9cd976a56c511a7268cc76f73f8d",
+      "bytes": 10163
+    },
+    {
+      "path": "node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/appstate/AppStateModule.kt",
+      "sha256LF": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "rawSha256": "0c138c2fadf87c3e27c64dd8ead2df8d90d0cd001fc01a9ecd393074857822c9",
+      "bytes": 3205
+    },
+    {
+      "path": ".build/nrl-old-manifest.json",
+      "sha256LF": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "rawSha256": "b938c9b6745fc7eccac397e1b51535fd5c996d08baa13687a32f3c66fc4e8103",
+      "bytes": 107951
+    },
+    {
+      "path": "docs/architecture-decisions/0005-account-sequence-and-evm-envelope.md",
+      "sha256LF": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "rawSha256": "891d99b15ca29289e05abb10aac694c700da93dc4bf2b65986ab7dd14244c9be",
+      "bytes": 2140
+    }
+  ],
+  "sourceBindingDigest": "f178a3627295db8c958d0132bdfe5c4e6c850990c0e710dd3eea328dd3065c05",
+  "runtimeExecutionByReviewer": false,
+  "functionalRerunsByReviewer": false,
+  "currentBatchExecutionObserved": {
+    "sharedTypeCompilation": "not_run",
+    "newNodeConsumerFunctional": "not_run",
+    "reactNativeBabel": "not_run",
+    "androidBuildAndPackage": "not_run",
+    "actualNativeLifecycle": "not_run",
+    "meaning": "Parent confirmed this batch is saved as implementation WIP before types, functional or native validation. Static source passed does not change these not_run states."
+  },
+  "professionalApproval": false,
+  "productionAcceptance": false,
+  "windowsDeliveryPerformed": false
+}

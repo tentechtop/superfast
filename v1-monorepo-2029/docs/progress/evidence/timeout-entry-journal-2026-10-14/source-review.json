@@ -1,0 +1,261 @@
+{
+  "id": "F1-F7-TIMEOUT-JOURNAL-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T04:31:53.346Z",
+  "status": "passed_scoped_static_review",
+  "reviewerRole": "Independent AI engineering reviewer, not implementation/reference/consumer author",
+  "method": "Read-only source/schema review and saved JSON/raw metadata association; no new/old models, suites, generation, compilation or behavior executed by reviewer.",
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal.go",
+      "bytes": 16393,
+      "rawSha256": "0d0dbdb3116bc8cbadeb5e6abb11191fb7ef00ae482ae5dd29b206c5acd7390e"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/codec.go",
+      "bytes": 3384,
+      "rawSha256": "c0f66981c6124ef36b801f23769ee0eaa7d7d07ff851fb894630af6608af155a"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+      "bytes": 36408,
+      "rawSha256": "5eb8307387247f58e0c70ca73a576284fbbab4e2b4679da683219bd28fd16c96"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.mod",
+      "bytes": 445,
+      "rawSha256": "bb4984499d33244966ed99083e9389aab0ff234dc039050ae5bf3b15907a2cca"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/go.sum",
+      "bytes": 1527,
+      "rawSha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/README.md",
+      "bytes": 1247,
+      "rawSha256": "67e3f8e764dc368ec1b984c1f6fe9d89257fda0f006b223a9b2fa10b0db86f90"
+    },
+    {
+      "path": "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+      "bytes": 9318,
+      "rawSha256": "d5ab3b8359dabdeffce6b61951598aaa75abf6e3d8f28a8b0f8619a762f3dd4b"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout_journal_reference.py",
+      "bytes": 21888,
+      "rawSha256": "e9abb09b17b17e3387e1959d0051f68667795fc5a4b05e12ec5f9a4f0d2a6d7e"
+    },
+    {
+      "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+      "bytes": 155396,
+      "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+    },
+    {
+      "path": "tests/native/timeout-journal/README.md",
+      "bytes": 6499,
+      "rawSha256": "e8616c58cdde71ff9532534b3c209d249160c99003f2a38cc473067430744ada"
+    },
+    {
+      "path": ".github/workflows/timeout-entry-journal.yml",
+      "bytes": 686,
+      "rawSha256": "be0110ada327a79313c6f12e671dc11d50939a12224b00500a9400ba77349571"
+    }
+  ],
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/start.json",
+      "bytes": 90879,
+      "rawSha256": "8dc464940b9251642decbfe843ac5a51ae7d653726fef7ed6b9bcf468deaa921"
+    },
+    "registeredBaselineCount": 358,
+    "unchangedCount": 358,
+    "revisedOldSourceCount": 0,
+    "allRawChecked": true,
+    "listDigest": "13e0e2cb1e830c7599371ae20b96743b981b4d03f57651137c90f8746fa11ed9"
+  },
+  "resolvedPreExecutionFindings": [
+    {
+      "record": {
+        "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/pre-execution-association-finding.json",
+        "bytes": 1490,
+        "rawSha256": "14e36bccc0a77e6af436e5e0953f7cfe9eabd431a64f67e242b7112fe84d6b82"
+      },
+      "origin": "root static reading; reviewer confirmed narrower draft condition",
+      "originalSources": [
+        {
+          "sourcePath": "tests/protocol/timeout-journal-candidate/journal.go",
+          "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/before-digest-guard-journal.go.snapshot",
+          "bytes": 16163,
+          "rawSha256": "ed384840a92c963cfa72e62f71d872916dc8aaee9a0714f1d7e7469394199064"
+        },
+        {
+          "sourcePath": "tests/protocol/timeout-journal-candidate/codec.go",
+          "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/before-digest-guard-codec.go.snapshot",
+          "bytes": 2362,
+          "rawSha256": "c7e60c22863fa5aa327ee5043eb8a94148d6fd0aefe008a20df1531696d9a68f"
+        }
+      ],
+      "finalSources": [
+        {
+          "path": "tests/protocol/timeout-journal-candidate/journal.go",
+          "bytes": 16393,
+          "rawSha256": "0d0dbdb3116bc8cbadeb5e6abb11191fb7ef00ae482ae5dd29b206c5acd7390e"
+        },
+        {
+          "path": "tests/protocol/timeout-journal-candidate/codec.go",
+          "bytes": 3384,
+          "rawSha256": "c0f66981c6124ef36b801f23769ee0eaa7d7d07ff851fb894630af6608af155a"
+        },
+        {
+          "path": "tests/protocol/timeout-journal-candidate/journal_linux_test.go",
+          "bytes": 36408,
+          "rawSha256": "5eb8307387247f58e0c70ca73a576284fbbab4e2b4679da683219bd28fd16c96"
+        }
+      ],
+      "resolution": "Complete expected header/previous/sequence/frame record digest before Append and exact ACK comparison",
+      "contract": {
+        "path": "docs/protocol-freeze/timeout-entry-journal-candidate.md",
+        "bytes": 9318,
+        "rawSha256": "d5ab3b8359dabdeffce6b61951598aaa75abf6e3d8f28a8b0f8619a762f3dd4b"
+      },
+      "expectedFacts": {
+        "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+        "bytes": 155396,
+        "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+      },
+      "fixedBeforeFirstGoBehavior": true,
+      "actualFunctionalFailureBeforeFix": false,
+      "scriptedNegativeIsRealIOFailure": false
+    }
+  ],
+  "referenceAssociation": {
+    "command": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/reference-command.json",
+      "bytes": 7642,
+      "rawSha256": "df2785c94b7555abbcf9ef17b00a2da133d2980cf082ee5869410a55f7727318"
+    },
+    "report": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/reference-generation.json",
+      "bytes": 4486,
+      "rawSha256": "f1d77d82c28571faf74299fb0b1eba0441a85e27d7806f5b62d531b49f887a01"
+    },
+    "stdout": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/reference-stdout.raw",
+      "bytes": 97,
+      "rawSha256": "63d2322f39e841abedfc44e534b5d5f570e68d6c44baee08991a6f2683fd7ed8"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/reference-stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corpus": {
+      "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+      "bytes": 155396,
+      "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+    },
+    "originalCorpus": {
+      "path": "docs/progress/evidence/timeout-entry-journal-2026-10-14/generated-corpus-original.snapshot",
+      "bytes": 155396,
+      "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+    },
+    "facts": 32,
+    "bootstrapCases": 6,
+    "histories": 1,
+    "historySteps": 3,
+    "appendRefusals": 17,
+    "replayRefusals": 8,
+    "newPublicTestSignatures": 6,
+    "givenBootstrapPoPsChecked": 4,
+    "oldSuitesExecuted": false,
+    "newGoReadByReference": false,
+    "selectedProviderFilesOnly": 4,
+    "fullProviderOrBytecodeTrace": false
+  },
+  "checks": [
+    {
+      "id": "given-full-bootstrap-domain",
+      "finding": "Nonzero namespace, entire seven-field fixed Context (including all LE256 chainID bits), 1..4096 members with positive <=256-bit copied weights. Member IDs, supplied opaque KeyIDs and canonical public keys are separately unique; no identity count extra weight.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "all-pop-and-full-weight",
+      "finding": "Every member, including nonselected members, is standard-PoP verified before any real file open. Sorted whole-member snapshot determines bitmap and W; no online flag or certificate subset shrinks denominator. Given IDs/key mappings/weights/history remain unauthenticated.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "canonical-identity-and-frames",
+      "finding": "SFCTBOOT/u16 format1/u16 suite1/namespace32/old Context200/u32 count/sorted member240 yields 248+240N, SHA256 JournalID and complete durable Header138. SFCTAPP1/version/target-u64/TC length/full raw TC yields 22+TC; same complete TC target must strictly increase from floor0, no u64 increment/wrap.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "raw-phase-specific-crypto",
+      "finding": "Bounded copied complete old TC decode precedes original EXIT219 BindExit/full-context/ID, canonical bitmap full-W strict 3Y>2W and precise selected PoP keys FastAggregateVerify over original complete EXIT bytes. No prehash/new signing domain/STATUS substitution/external verified bool or verifier.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "single-log-prepared-publication",
+      "finding": "One private real durablelog is the only default provider. New TC entry/frame/records/state and expected digest are constructed before one Append; only exact successful sequence/payload/digest association publishes next pointer. Old durablelog and Receipt.Payload still allocate after sync; new-layer preparation is not a whole-stack zero-allocation/OOM guarantee.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "root-preexecution-digest-finding-closed",
+      "finding": "Root discovered draft only checked Digest getter success. Independent reviewer confirmed that narrower draft condition. Original snapshots retained; fixed Header138 SHA and old SFDREC01/version/sequence/previous/len/frame SHA are precomputed before Append (initial prev=headerSHA, later=lastDigest), then exact digest comparison is mandatory. Fixed corpus/contract unchanged and no functional failure/build existed before correction.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "unknown-completion-poison",
+      "finding": "Only exact ErrLimits from fixed old provider is known pre-IO. Other/mixed/unknown errors and receipt mismatch poison shared state; zero receipt/no floor publication; Snapshot/ReplayRecords/Advance refuse through copied wrappers. Close still releases, old ACK receipt remains historical fact. Private scripted seam grants no external Store/Prepared/permission API.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "complete-replay-before-handle",
+      "finding": "Open validates complete outer log/sequence then every frame shape, complete TC context/quorum/crypto, exact frame target and strictly growing target. It constructs one private state only after all records succeed; no prefix selection/truncation/repair or replay-generated Append ACK. Complete reopening does not discharge prior HALT/rollback/fencing doubts.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "private-copied-values",
+      "finding": "Inputs/member weights copied; private state and sorted keys are not exported. Journal copies share mutex/closed/poison. Each receipt/state/replay view returns separately copied raw slices and array/value fields; zero receipt rejects. Replayed views use a separate type and Meaning.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "complete-fixed-consumer",
+      "finding": "Fixture parser requires root/nested exact field names, unknown fields/EOF, canonical hex/u64/weights, UTC metadata and exact 32 facts. Complete 17-field State and 20-field Entry/Replay plus all seven context fields are compared. Six bootstrap identities, three-step full file history, 17 no-write/zero-receipt refusals and eight no-prefix/no-repair replay refusals are source-reviewed, not behavior claimed here.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "bounded-native-probes",
+      "finding": "New source contains alias/invalid PoP/local-budget refusals, copies/shared close/16 ordinary duplicate callers, scripted exact-limit/mixed/unknown/zero ACK tests, real chmod guard failure and real foreign-header same-seq/payload different-digest receipt negative. Foreign opener is scripted association evidence, not a real I/O fault. Child has 20s ACK wait, full receipt comparison, genuine SIGKILL wait-status and full reopened state/replay/file comparison; main helper is explicitly SKIP, not an acceptance pass.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "independent-public-reference",
+      "finding": "Root once-generated saved Python facts use written old layouts/fixed context/public keys, four given PoP checks and six public TEST signatures for three new EXIT messages. It never reads new Go or replays old suites. All file bytes/projections/refusals are independent; sorted bootstrap source and original 155396-byte corpus are preserved. Replay order prose was clarified before generation, not an executed failure or expectation change.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "limits-and-ci",
+      "finding": "4096 members/256 records/844-byte TC are finite local budgets, not consensus validator caps. New Ubuntu-only workflow runs vet/test only new module with supplied fixture and readonly/local settings. Remote CI and other platforms unexecuted; old Go sources/module/suites/workflows remain protected and Windows deliverables stay cancelled.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "scope-not-full-entry",
+      "finding": "LocalDurable/CryptographicMatch concern local synced file and given-set signature equation only. HistoryAuthenticated/SigningAuthorized/Finalized/FundsAuthorized remain false. TC floor is not own EXIT intent, complete view entry, lock/Safe1/vote/key-fencing/history/height advancement/production consensus or funds.",
+      "status": "reviewed_no_unresolved_finding"
+    }
+  ],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "historyAuthenticated": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "localExitIntentImplemented": false,
+  "productionEntryConnected": false,
+  "wholeConsensusImplemented": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "oldSuitesReplayed": false,
+  "remoteCIExecuted": false,
+  "remaining": "F1/F7 remain incomplete: authenticated history and unique effective stake ownership, full view entry/own EXIT/lock/Safe1/recovery/signing/fencing/rollback handling, timers/network/live chain/wallet funds, other platforms, race/physical power/all I/O cut points and professional approval are not established."
+}

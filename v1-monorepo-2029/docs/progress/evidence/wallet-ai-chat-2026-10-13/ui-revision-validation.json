@@ -1,0 +1,194 @@
+{
+  "startedAt": "2026-10-13T06:33:48.178Z",
+  "result": "passed",
+  "scope": "Formal new AI feature static validation with per-command exits; does not re-run old protocol suites or establish native/runtime/funds acceptance.",
+  "commands": [
+    {
+      "id": "product-types",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-13T06:33:48.182Z",
+      "finishedAt": "2026-10-13T06:33:49.514Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-product-types.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-product-types.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "shared-types",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.shared.json",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-13T06:33:49.514Z",
+      "finishedAt": "2026-10-13T06:33:50.824Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-shared-types.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-shared-types.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "lint",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/eslint/bin/eslint.js",
+        "packages/wallet-ui/src/aiClient.ts",
+        "packages/wallet-ui/src/aiNative.ts",
+        "packages/wallet-ui/src/AiChatPanel.tsx",
+        "packages/wallet-ui/src/WalletHome.tsx"
+      ],
+      "startedAt": "2026-10-13T06:33:50.825Z",
+      "finishedAt": "2026-10-13T06:33:52.285Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-lint.stdout.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-lint.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "packages/wallet-ui/src/aiClient.ts",
+        "packages/wallet-ui/src/aiNative.ts",
+        "packages/wallet-ui/src/AiChatPanel.tsx",
+        "packages/wallet-ui/src/WalletHome.tsx",
+        "packages/wallet-ui/src/index.ts",
+        "tsconfig.shared.json",
+        "docs/ai-chat-implementation.md"
+      ],
+      "startedAt": "2026-10-13T06:33:52.286Z",
+      "finishedAt": "2026-10-13T06:33:52.827Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-format.stdout.raw",
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/wallet-ai-chat-2026-10-13/ui-revision-format.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "packages/wallet-ui/src/aiClient.ts",
+      "sha256LF": "90fc19be05bed58bf81278ea8bdc732426f79c7fcc45513281f1449aba5b7b1b"
+    },
+    {
+      "path": "packages/wallet-ui/src/aiNative.ts",
+      "sha256LF": "b7b23f728730784c721eab6cb486b26cbc75f7d8672727605b4c0e14195c5550"
+    },
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "sha256LF": "09addf90784395cec0e5ba0bee779185aa785bce6b76368e7c7fb8b43a1e41ea"
+    },
+    {
+      "path": "packages/wallet-ui/src/WalletHome.tsx",
+      "sha256LF": "7f2f5e341b8e75969ef4d7860ca84fd7b7f9ddef80d1cbe501dbb7d12d090b0e"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "324ec833b71b96566d4ea0129f18221a8029e0e55df46865711af65b6664ed12"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "860c4afaf29df8c12ff00d1b2a1d2a1a93e85cdd1be4e24bbd30067c8eb704dd"
+    },
+    {
+      "path": "tests/wallet-ai-client.test.cjs",
+      "sha256LF": "2835fdf583c6e6e807b627063edc41af61d35034e0008d1be5f0d940f528adfe"
+    },
+    {
+      "path": "docs/ai-chat-implementation.md",
+      "sha256LF": "9393206b83dbbb9963c939bd429cfd5c60781b2ec38c6a7b7b09a06985bbf4ac"
+    },
+    {
+      "path": "superfast-wallet/android/settings.gradle",
+      "sha256LF": "4264f71a423a0339482ab4d6b695e1e5c5437addc637836688ba7e97d23db852"
+    },
+    {
+      "path": "superfast-wallet/android/app/build.gradle",
+      "sha256LF": "18aad71b24abff919a56f8e0036c94681e851c6e863534106c83eb51ce40d3f4"
+    },
+    {
+      "path": "superfast-wallet/android/app/src/main/java/com/superfastwallet/MainApplication.kt",
+      "sha256LF": "2dec55ec466265b7c87b641a249bb815de9d31c14e4fe0e43aaabbe5850fdc79"
+    },
+    {
+      "path": "superfast-admin/android/settings.gradle",
+      "sha256LF": "926ca5cecd008e71091c9ea01bbf0932af16864a77b0c4c5486ae035cedc3b5f"
+    },
+    {
+      "path": "superfast-admin/android/app/build.gradle",
+      "sha256LF": "ac7918465683383c7800d67a28a25ddc07b94ee7aaec88bdf7c4ca31a7b40113"
+    },
+    {
+      "path": "superfast-admin/android/app/src/main/java/com/superfastadmin/MainApplication.kt",
+      "sha256LF": "0e0bec990a050f933f38f7993e383d5dffd8a1307b3f42f618c5fcd43e867a91"
+    },
+    {
+      "path": "native/ai-access/android/build.gradle",
+      "sha256LF": "f4fcbf8badda66eee0a000cefe9f4c320c282da63122f1a6b9caf479b09613a2"
+    },
+    {
+      "path": "native/ai-access/android/src/main/AndroidManifest.xml",
+      "sha256LF": "678647a824ef7ab16066708585790ab265135d32fdf84bcd918a4b050f8891b9"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiPolicy.kt",
+      "sha256LF": "c92555f8e3f6eac5ad2bf2bd9251c9ac142439cf012d37fb2df2e6c56694decb"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/AiConfigVault.kt",
+      "sha256LF": "32267502703e868eeb14bcda366aeb5444a659a0d58cfa9e1910e4346b3072de"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessModule.kt",
+      "sha256LF": "53b02daca58c7686d01843933cbc843beab1e1989bf755d365b45b64350931d1"
+    },
+    {
+      "path": "native/ai-access/android/src/main/java/com/superfast/aiaccess/SuperfastAiAccessPackage.kt",
+      "sha256LF": "35531b856d24e80657c433acf7f2c00b6ad5495e866c47dff954be543231f050"
+    }
+  ],
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T06:33:52.831Z"
+}

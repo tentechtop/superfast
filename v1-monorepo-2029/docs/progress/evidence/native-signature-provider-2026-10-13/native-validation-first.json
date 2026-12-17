@@ -1,0 +1,301 @@
+{
+  "startedAt": "2026-10-13T10:08:28.211Z",
+  "result": "failed",
+  "scope": "Only new public native provider on selected emulator and ARM build, then native signatures via unchanged shared codec to reused real Linux proof verifier. No Windows product/native secrets/Keystore/user signing authority/APP install/phone/UI/API changes.",
+  "commands": [
+    {
+      "id": "header",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "--header",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\vectors/nsp_vectors.h"
+      ],
+      "startedAt": "2026-10-13T10:08:28.256Z",
+      "finishedAt": "2026-10-13T10:08:28.406Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stdout.raw",
+        "bytes": 62,
+        "rawSha256": "f1383ca082a34c7ed299397dcc2bf4a6e34d27b3ca76927f81bdf8d774d7ba0f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-header.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/protocol-freeze/native-signature-provider-candidate.md",
+        "tests/native/secp256k1-provider/interop.cjs",
+        "tests/native/secp256k1-provider/provider-lock.json",
+        "tests/native/secp256k1-provider/README.md",
+        "tests/vectors/wallet/native-signature-provider-v0.1.json"
+      ],
+      "startedAt": "2026-10-13T10:08:28.409Z",
+      "finishedAt": "2026-10-13T10:08:28.784Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-x86_64",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/cmake.exe",
+        "-S",
+        "F:\\workSpace2029\\superfast\\tests\\native\\secp256k1-provider",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\build-x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:/DependencyLibrary/AndroidSdk/cmake/3.22.1/bin/ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:/DependencyLibrary/AndroidSdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSECP256K1_SOURCE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
+        "-DNSP_VECTORS_INCLUDE_DIR=F:\\workSpace2029\\superfast\\.build\\native-signature-provider\\vectors"
+      ],
+      "startedAt": "2026-10-13T10:08:28.785Z",
+      "finishedAt": "2026-10-13T10:08:30.285Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-x86_64.stdout.raw",
+        "bytes": 496,
+        "rawSha256": "9189059685df2b99db7ec1529ded90a71edb6b76c019590215b5dd36f25c9851"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/native-signature-provider-2026-10-13/actual-configure-x86_64.stderr.raw",
+        "bytes": 75,
+        "rawSha256": "95ddd4923fcecd9ea9074695b3b5f801c3881c18bfc618d993f262d60215d3f8"
+      }
+    }
+  ],
+  "binaries": [],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/native-signature-provider-candidate.md",
+      "kind": "new_candidate_source",
+      "bytes": 5224,
+      "rawSha256": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335",
+      "sha256LF": "84ae0c5a32d34a5f3bd103754c8124a12295058707be314c4534662414868335"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.h",
+      "kind": "new_candidate_source",
+      "bytes": 1872,
+      "rawSha256": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602",
+      "sha256LF": "03b644ab5e6717339d742cb86be2b2af06d5b977692a67ab26bd379ffb3ad602"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider.c",
+      "kind": "new_candidate_source",
+      "bytes": 7400,
+      "rawSha256": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438",
+      "sha256LF": "d28e0ad3a1cedfb5f16f7df5a377e47872182e8ce789b06345b108ec9e71a438"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider_test.c",
+      "kind": "new_candidate_source",
+      "bytes": 11701,
+      "rawSha256": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb",
+      "sha256LF": "97629a4d02bd384574e8d645534724b0a3f47792ebaaff9fca9ee75f71fb8acb"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/CMakeLists.txt",
+      "kind": "new_candidate_source",
+      "bytes": 3009,
+      "rawSha256": "ae7d6abcba7b1bd2eb61040635a569efa59ed58417dcbf1c44724700dddb026b",
+      "sha256LF": "ae7d6abcba7b1bd2eb61040635a569efa59ed58417dcbf1c44724700dddb026b"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/README.md",
+      "kind": "new_candidate_source",
+      "bytes": 3220,
+      "rawSha256": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5",
+      "sha256LF": "5fc06514a662c52821bfe24d85201662de0ff8452c96716b96873def9807dfe5"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/provider-lock.json",
+      "kind": "new_candidate_source",
+      "bytes": 31072,
+      "rawSha256": "6ffe802770723500c48f239a3136f25f74bb202e16a671c2efa761df9164f63a",
+      "sha256LF": "6ffe802770723500c48f239a3136f25f74bb202e16a671c2efa761df9164f63a"
+    },
+    {
+      "path": "tests/native/secp256k1-provider/interop.cjs",
+      "kind": "new_candidate_source",
+      "bytes": 5392,
+      "rawSha256": "2c3703f8c4bfb419b2dbf257d1d13f9776a8d72b4ba47c4a2467625866801d90",
+      "sha256LF": "2c3703f8c4bfb419b2dbf257d1d13f9776a8d72b4ba47c4a2467625866801d90"
+    },
+    {
+      "path": "tests/vectors/wallet/native_signature_provider_reference.py",
+      "kind": "new_candidate_source",
+      "bytes": 13402,
+      "rawSha256": "2375b38edf8774b945d401a3f919db16dd614f021b68a0532f235d40082f04f1",
+      "sha256LF": "2375b38edf8774b945d401a3f919db16dd614f021b68a0532f235d40082f04f1"
+    },
+    {
+      "path": "tests/vectors/wallet/native-signature-provider-v0.1.json",
+      "kind": "new_candidate_source",
+      "bytes": 16770,
+      "rawSha256": "faea069af24ee1c0d91e85d740fbd51f920192b23e0c2b7446d17db2309a10fc",
+      "sha256LF": "faea069af24ee1c0d91e85d740fbd51f920192b23e0c2b7446d17db2309a10fc"
+    },
+    {
+      "path": "tests/vectors/transactions/signed-account-execution-v0.1.json",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 349951,
+      "rawSha256": "99adc37fa3a6033a01df9b9f9ffc10ebedade5ff0388d2ce469a7796fe48fd97",
+      "sha256LF": "99adc37fa3a6033a01df9b9f9ffc10ebedade5ff0388d2ce469a7796fe48fd97"
+    },
+    {
+      "path": "tests/vectors/transactions/account_proof_reference.py",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 22221,
+      "rawSha256": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e",
+      "sha256LF": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountEnvelope.ts",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 11382,
+      "rawSha256": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6",
+      "sha256LF": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 12714,
+      "rawSha256": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": ".build/shared/wallet-ui/src/accountEnvelope.js",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 10894,
+      "rawSha256": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57",
+      "sha256LF": "ff9c37f458b6c42a4a0b3164e25cba0860bfb40838493e1eefc2d295e89c8e57"
+    },
+    {
+      "path": ".build/shared/wallet-ui/src/accountIntent.js",
+      "kind": "readonly_existing_input_or_codec",
+      "bytes": 12365,
+      "rawSha256": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347",
+      "sha256LF": "e3561ecc523898283b14966da011cdbca72ba788ac035efcc956732c269ab347"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 44567,
+      "rawSha256": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830",
+      "sha256LF": "b20af3448985fa64e61b07cc9937f23f873e40e38a6cde169ad4ee4af55cd830"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_preallocated.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 5966,
+      "rawSha256": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85",
+      "sha256LF": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/include/secp256k1_recovery.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 5225,
+      "rawSha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622",
+      "sha256LF": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/secp256k1.c",
+      "kind": "readonly_acquired_provider",
+      "bytes": 30470,
+      "rawSha256": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a",
+      "sha256LF": "c9eff089d8cd7c5b3a843bf5ca1cc9d3fdac3a4a84b7d446e5a53e2bbd0d712a"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/ecdsa_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 10477,
+      "rawSha256": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee",
+      "sha256LF": "883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/hash_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 18679,
+      "rawSha256": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2",
+      "sha256LF": "e7d20d64807cda921dbb816fdc80085287272a718cc5f97c15720449317196d2"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/src/modules/recovery/main_impl.h",
+      "kind": "readonly_acquired_provider",
+      "bytes": 6135,
+      "rawSha256": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9",
+      "sha256LF": "fbec2358a560b669d85720108b0b1a8f653c91531a88ded0a1da339445266cc9"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/CMakeLists.txt",
+      "kind": "readonly_acquired_provider",
+      "bytes": 17737,
+      "rawSha256": "271f586387382ff1c970e159399d99bff14e1ac4d6e842cf60fd1bbb693a1db3",
+      "sha256LF": "271f586387382ff1c970e159399d99bff14e1ac4d6e842cf60fd1bbb693a1db3"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/README.md",
+      "kind": "readonly_acquired_provider",
+      "bytes": 9512,
+      "rawSha256": "2d0882a9f52806191befff14aa6a6794639cfdce71acaa6bf90fc8c02e2884a9",
+      "sha256LF": "2d0882a9f52806191befff14aa6a6794639cfdce71acaa6bf90fc8c02e2884a9"
+    },
+    {
+      "path": ".build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d/COPYING",
+      "kind": "readonly_acquired_provider",
+      "bytes": 1057,
+      "rawSha256": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f",
+      "sha256LF": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f"
+    }
+  ],
+  "providerAcquisition": "docs/progress/evidence/native-signature-provider-2026-10-13/provider-acquisition.json",
+  "reusedLinuxVerifier": {
+    "record": "docs/progress/evidence/account-envelope-client-2026-10-13/linux-interop.json",
+    "binary": {
+      "path": ".build/aec-1791876765445/account-envelope-interop",
+      "bytes": 5285412,
+      "rawSha256": "844a2d12973da9e97da34f61005617b2a410de112afe95014e707fc249fa978b",
+      "format": "ELF64-LE-x86_64"
+    },
+    "newInputOnly": true,
+    "recompiled": false,
+    "oldSuiteRepeated": false
+  },
+  "reusedCompiledCodec": "docs/progress/evidence/signed-account-execution-2026-10-13/client-validation.json",
+  "generatedHeader": {
+    "path": ".build/native-signature-provider/vectors/nsp_vectors.h",
+    "bytes": 4219,
+    "rawSha256": "93b6424f75de9afefdedbbe16512680da60429ce8910a6eb13fe35aa59ca5d2e",
+    "publicTestDataOnly": true
+  },
+  "error": "AssertionError [ERR_ASSERTION]: configure-x86_64\n\n1 !== 0\n\n    at run (F:\\workSpace2029\\superfast\\.build\\nsp-build.cjs:4:654)\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\nsp-build.cjs:14:3)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "actualExitCode": 1,
+  "finishedAt": "2026-10-13T10:08:30.288Z"
+}

@@ -1,0 +1,20 @@
+# Pacemaker 窗口：独立源码工程审查
+
+结论 `passed_scoped_static_review`，本有限分析范围未发现阻断源码问题。审查者 `/root/freeze_account_decision_scope` 与实现作者不同；professionalApproval=false。
+
+- **SCOPE**：The new analyzer imports no existing model, signer, storage, network, ledger or production node. It neither changes the old F1 rules nor generates authentication, vote permission, finality or funding authority.
+- **FULL-DENOMINATOR**：All unique positive declared member weights enter W, including offline honest members. Byzantine and responsive sets are unique known IDs without intersection; exact 3F<W is required. R below or equal to2W/3 remains a legal diagnostic rather than replacing the denominator.
+- **LOCAL-DEADLINES**：The leader has one deadline 6b+3epsilon-entryAge; its responsive row derives entryOffset=-entryAge, avoiding inconsistent duplicate clocks. Other exact R members use their own signed entryOffset/budget/epsilon; TC broadcast never resets a view timer.
+- **COMPLETE-LEGS**：Seven declared effective bounds include transport, verification, persistence and processing at necessary endpoints. STATUS collection overlaps the slow wait; it is not added again before D. The code accounts for PROPOSE,VOTE1-return,QC1-delivery,VOTE2-return before QC2, and a separate final DECIDE leg.
+- **COMMON-CONDITIONAL-ALGEBRA**：For common budgets, leader age0, nonnegative bounded follower entries and b covering the first six effective legs, the implementation commonSufficientPremises matches the written assumptions. D+4delta<=6b+epsilon<6b+3epsilon bounds on-time QC2; the extra DECIDE leg can exceed the local deadline. This is conditional arithmetic, not a HotStuff liveness theorem.
+- **TIMELY-WEIGHTS**：VOTE1 and VOTE2 timely IDs/weights are computed separately using entry-before-D and strict own-deadline bounds, then compared to full W. One slow participant does not automatically erase a timely weighted quorum. The stronger all-R sufficient predicate is separately labeled.
+- **EXACT-TIME-BOUNDARY**：Sign,report and QC2 conditions use strict-before comparisons; equality never receives favorable same-tick scheduling. Failure of these sufficient bounds is not a proof the protocol cannot succeed, or a runtime rejection rule for a later valid certificate.
+- **LATE-FINAL-PROOF**：DECIDE-before-timeout is expressly unnecessary for the sufficient QC2 window. No late-QC2 or late-DECIDE rejection branch exists; accepting valid older FinalProof after EXIT remains an old-protocol statement, without verifying a real proof here.
+- **PREMISES-AND-VISIBILITY**：TC,stable honest leader,valid responsive reports and Safe1-admissible responsive votes are fixed named model premises, never boolean permission or executed verification. Receiving those R reports does not establish every honest lock or absence of a hidden QC. F1-SRC-01/04 and the original manuscript access blocker remain open.
+- **DISCLOSURES**：Given QC1 disclosure/recovery offsets are copied as unverified markers only. Recovery is restricted to offline honest members; no disclosed/recovered member receives new R weight or certificate validity, and no lock propagation or Safe1 effect is silently evaluated.
+- **HOST-BOUNDARIES**：Exact own data record shapes, canonical ID/decimal strings,positive budgets/epsilon/weights,dense bounded arrays,unknown IDs,duplicate subsets and exact local set are checked. Accessors and inherited/extra/symbol fields are rejected via descriptors; error text is sanitized. Local4096/128/256-bit input budgets are not global protocol participant or timer limits.
+- **EXACT-OUTPUT**：BigInt arithmetic keeps complete sums/products and signed deadlines without truncation; output converts integer facts to decimal strings. Sorted responsive ID rows and freshly constructed stages/events/disclosures are recursively frozen. Model/measurement/authentication/full-liveness/hidden-QC flags remain explicitly limited.
+
+新公式只核对给定 TC／报告／Safe1／稳定 leader 前提下的充分整数窗口。QC2 第四条 leg 与 DECIDE 第五条 leg 分开，各自本地 deadline 没有被 leader timer 或 TC 广播覆盖。报告不足、局部超时或晚最终证明不能直接解释成协议失败或证书无效。
+
+旧 F1 协议与模型源六项原始摘要匹配 root 起点保护。独立资料、消费者和实际 Node/Python 流待另行关联；审查者没有运行功能套件或模型。F1-SRC-01/04、原稿全文及完整安全／活性／专业批准仍未闭合。

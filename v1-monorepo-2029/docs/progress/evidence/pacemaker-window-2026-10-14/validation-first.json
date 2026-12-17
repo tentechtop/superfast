@@ -1,0 +1,229 @@
+{
+  "startedAtUtc": "2026-10-14T03:15:04.320Z",
+  "result": "passed_scoped_conditional_window_analysis",
+  "commands": [
+    {
+      "id": "new-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "tests/models/consensus/pacemaker/window.mjs",
+        "tests/models/consensus/pacemaker/window.test.mjs",
+        "tests/models/consensus/pacemaker/README.md",
+        "docs/protocol-freeze/pacemaker-window-analysis.md",
+        "tests/vectors/consensus/pacemaker-window-v0.1.json",
+        ".github/workflows/pacemaker-window.yml"
+      ],
+      "startedAtUtc": "2026-10-14T03:15:04.398Z",
+      "completedAtUtc": "2026-10-14T03:15:04.829Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-core-syntax",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "--check",
+        "tests/models/consensus/pacemaker/window.mjs"
+      ],
+      "startedAtUtc": "2026-10-14T03:15:04.830Z",
+      "completedAtUtc": "2026-10-14T03:15:04.972Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-core-syntax.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-core-syntax.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-consumer-syntax",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "--check",
+        "tests/models/consensus/pacemaker/window.test.mjs"
+      ],
+      "startedAtUtc": "2026-10-14T03:15:04.973Z",
+      "completedAtUtc": "2026-10-14T03:15:05.114Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-consumer-syntax.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-consumer-syntax.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-linux-ci-structure",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const fs=require('node:fs'),yaml=require('yaml'),assert=require('node:assert/strict');const w=yaml.parse(fs.readFileSync('.github/workflows/pacemaker-window.yml','utf8'));assert.equal(w.jobs['conditional-window']['runs-on'],'ubuntu-latest');const steps=w.jobs['conditional-window'].steps;assert(steps.some(s=>s.run==='node --check tests/models/consensus/pacemaker/window.mjs'));assert(steps.some(s=>s.run==='node --test --test-reporter=tap tests/models/consensus/pacemaker/window.test.mjs'));assert.equal(w.permissions.contents,'read');console.log('new conditional Linux workflow structure verified; remote CI not run');"
+      ],
+      "startedAtUtc": "2026-10-14T03:15:05.115Z",
+      "completedAtUtc": "2026-10-14T03:15:05.314Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-linux-ci-structure.stdout.raw",
+        "bytes": 69,
+        "rawSha256": "e00c24b78ca3a409fd7cba0a4ea7f706030bf0bb6a1b955b4e6c108c6fd040bd"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-linux-ci-structure.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-node-consumer",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/models/consensus/pacemaker/window.test.mjs"
+      ],
+      "startedAtUtc": "2026-10-14T03:15:05.315Z",
+      "completedAtUtc": "2026-10-14T03:15:05.658Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-node-consumer.stdout.raw",
+        "bytes": 4492,
+        "rawSha256": "9db5af01ed52f8f276a2d85723fcc8874df867aeabd1f87426bf85efc56433de"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/pacemaker-window-2026-10-14/actual-new-node-consumer.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "sourceBindingsBefore": [
+    {
+      "path": "tests/models/consensus/pacemaker/window.mjs",
+      "bytes": 16110,
+      "rawSha256": "a495a8f5635aa534ef8e79a53f3a18c83c136e7021529d11fdada3a4ec3790ef"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/window.test.mjs",
+      "bytes": 6905,
+      "rawSha256": "1136fa58d85f0e0502ce6cfe8ec025af459b282e862c5c9b8310629ef44b6b87"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/README.md",
+      "bytes": 1137,
+      "rawSha256": "dadc15bf50522bc75b3653c0c489a9534f6cd4c9e917fc883e719cf49413d5ba"
+    },
+    {
+      "path": "docs/protocol-freeze/pacemaker-window-analysis.md",
+      "bytes": 11489,
+      "rawSha256": "7887243528a857929a0240f85615c5e4d30b636bd3100da6acacd93102b7f154"
+    },
+    {
+      "path": "tests/vectors/consensus/window_reference.py",
+      "bytes": 15201,
+      "rawSha256": "02383c564b5b66c017d231e6758780c1b65044e7377e6ddd83b8bf44b13b2aff"
+    },
+    {
+      "path": "tests/vectors/consensus/pacemaker-window-v0.1.json",
+      "bytes": 178634,
+      "rawSha256": "4de550cf47022f31cb8aeb675f54424bf5e26030f692f21fa0eea55ea8e6787f"
+    },
+    {
+      "path": ".github/workflows/pacemaker-window.yml",
+      "bytes": 945,
+      "rawSha256": "137492111976cdd251f3ef96f12714a37bfd1ad7fa322c37a5d0bb40960eadcd"
+    }
+  ],
+  "nodeToolBefore": {
+    "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "bytes": 92279112,
+    "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+  },
+  "platform": {
+    "nodeVersion": "v24.16.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "oldProtectedArtifacts": 343,
+  "scope": "New finite conditional exact time/weight analysis only; no old model/suite, real clocks/network/signatures/finality/funds or Windows build.",
+  "oldModelsReplayed": false,
+  "wholeProtocolSafetyProved": false,
+  "wholeProtocolLivenessProved": false,
+  "professionalApproval": false,
+  "fundsAuthorized": false,
+  "actualTestCounts": {
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceBindingsAfter": [
+    {
+      "path": "tests/models/consensus/pacemaker/window.mjs",
+      "bytes": 16110,
+      "rawSha256": "a495a8f5635aa534ef8e79a53f3a18c83c136e7021529d11fdada3a4ec3790ef"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/window.test.mjs",
+      "bytes": 6905,
+      "rawSha256": "1136fa58d85f0e0502ce6cfe8ec025af459b282e862c5c9b8310629ef44b6b87"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/README.md",
+      "bytes": 1137,
+      "rawSha256": "dadc15bf50522bc75b3653c0c489a9534f6cd4c9e917fc883e719cf49413d5ba"
+    },
+    {
+      "path": "docs/protocol-freeze/pacemaker-window-analysis.md",
+      "bytes": 11489,
+      "rawSha256": "7887243528a857929a0240f85615c5e4d30b636bd3100da6acacd93102b7f154"
+    },
+    {
+      "path": "tests/vectors/consensus/window_reference.py",
+      "bytes": 15201,
+      "rawSha256": "02383c564b5b66c017d231e6758780c1b65044e7377e6ddd83b8bf44b13b2aff"
+    },
+    {
+      "path": "tests/vectors/consensus/pacemaker-window-v0.1.json",
+      "bytes": 178634,
+      "rawSha256": "4de550cf47022f31cb8aeb675f54424bf5e26030f692f21fa0eea55ea8e6787f"
+    },
+    {
+      "path": ".github/workflows/pacemaker-window.yml",
+      "bytes": 945,
+      "rawSha256": "137492111976cdd251f3ef96f12714a37bfd1ad7fa322c37a5d0bb40960eadcd"
+    }
+  ],
+  "nodeToolAfter": {
+    "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "bytes": 92279112,
+    "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+  },
+  "sourceStable": true,
+  "protectedSourcesPreserved": true,
+  "finishedAtUtc": "2026-10-14T03:15:05.778Z"
+}

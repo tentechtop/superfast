@@ -1,0 +1,162 @@
+{
+  "format": "superfast.f1.pacemaker-window-source-review.v1",
+  "status": "passed_scoped_static_review",
+  "reviewedAtUtc": "2026-10-14T03:10:32.833Z",
+  "reviewer": "/root/freeze_account_decision_scope",
+  "independentOfImplementationAuthor": true,
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/pacemaker-window-analysis.md",
+      "bytes": 11489,
+      "rawSha256": "7887243528a857929a0240f85615c5e4d30b636bd3100da6acacd93102b7f154"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/window.mjs",
+      "bytes": 16110,
+      "rawSha256": "a495a8f5635aa534ef8e79a53f3a18c83c136e7021529d11fdada3a4ec3790ef"
+    },
+    {
+      "path": "tests/models/consensus/pacemaker/README.md",
+      "bytes": 1137,
+      "rawSha256": "dadc15bf50522bc75b3653c0c489a9534f6cd4c9e917fc883e719cf49413d5ba"
+    }
+  ],
+  "protectedBindings": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "bytes": 20552,
+      "rawSha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1",
+      "matchesRootStart": true
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-source-map.md",
+      "bytes": 11851,
+      "rawSha256": "a7aa975fa8ea96b409961d8b958702acd0a778c3ae21a359690638cf1812da7f",
+      "matchesRootStart": true
+    },
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "bytes": 20857,
+      "rawSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+      "matchesRootStart": true
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "bytes": 8903,
+      "rawSha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854",
+      "matchesRootStart": true
+    },
+    {
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "bytes": 15010,
+      "rawSha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+      "matchesRootStart": true
+    },
+    {
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "bytes": 21237,
+      "rawSha256": "a7669d656b26dc8297971c2949ef5c6ceb23f657842b9169e77d200da1522ab9",
+      "matchesRootStart": true
+    }
+  ],
+  "protectedSetObservation": {
+    "artifactCount": 343,
+    "rootStartBinding": {
+      "path": "docs/progress/evidence/pacemaker-window-2026-10-14/start.json",
+      "bytes": 87685,
+      "rawSha256": "6a52afb244a1c459376284d0658ce2e3fa7c08bbce8e567d9ca354c9aeb43a36"
+    },
+    "hashListRawDigest": "f5b9a03f4d06d106ec5aa6ee419b0d5606465b1ea59f19485e7bf14a420e00db",
+    "scope": "Root-start protection set observation plus six current reviewed F1 source matches; full current-set recheck belongs to root actual validation/evidence association."
+  },
+  "checks": [
+    {
+      "id": "SCOPE",
+      "result": "reviewed",
+      "judgement": "The new analyzer imports no existing model, signer, storage, network, ledger or production node. It neither changes the old F1 rules nor generates authentication, vote permission, finality or funding authority."
+    },
+    {
+      "id": "FULL-DENOMINATOR",
+      "result": "reviewed",
+      "judgement": "All unique positive declared member weights enter W, including offline honest members. Byzantine and responsive sets are unique known IDs without intersection; exact 3F<W is required. R below or equal to2W/3 remains a legal diagnostic rather than replacing the denominator."
+    },
+    {
+      "id": "LOCAL-DEADLINES",
+      "result": "reviewed",
+      "judgement": "The leader has one deadline 6b+3epsilon-entryAge; its responsive row derives entryOffset=-entryAge, avoiding inconsistent duplicate clocks. Other exact R members use their own signed entryOffset/budget/epsilon; TC broadcast never resets a view timer."
+    },
+    {
+      "id": "COMPLETE-LEGS",
+      "result": "reviewed",
+      "judgement": "Seven declared effective bounds include transport, verification, persistence and processing at necessary endpoints. STATUS collection overlaps the slow wait; it is not added again before D. The code accounts for PROPOSE,VOTE1-return,QC1-delivery,VOTE2-return before QC2, and a separate final DECIDE leg."
+    },
+    {
+      "id": "COMMON-CONDITIONAL-ALGEBRA",
+      "result": "reviewed",
+      "judgement": "For common budgets, leader age0, nonnegative bounded follower entries and b covering the first six effective legs, the implementation commonSufficientPremises matches the written assumptions. D+4delta<=6b+epsilon<6b+3epsilon bounds on-time QC2; the extra DECIDE leg can exceed the local deadline. This is conditional arithmetic, not a HotStuff liveness theorem."
+    },
+    {
+      "id": "TIMELY-WEIGHTS",
+      "result": "reviewed",
+      "judgement": "VOTE1 and VOTE2 timely IDs/weights are computed separately using entry-before-D and strict own-deadline bounds, then compared to full W. One slow participant does not automatically erase a timely weighted quorum. The stronger all-R sufficient predicate is separately labeled."
+    },
+    {
+      "id": "EXACT-TIME-BOUNDARY",
+      "result": "reviewed",
+      "judgement": "Sign,report and QC2 conditions use strict-before comparisons; equality never receives favorable same-tick scheduling. Failure of these sufficient bounds is not a proof the protocol cannot succeed, or a runtime rejection rule for a later valid certificate."
+    },
+    {
+      "id": "LATE-FINAL-PROOF",
+      "result": "reviewed",
+      "judgement": "DECIDE-before-timeout is expressly unnecessary for the sufficient QC2 window. No late-QC2 or late-DECIDE rejection branch exists; accepting valid older FinalProof after EXIT remains an old-protocol statement, without verifying a real proof here."
+    },
+    {
+      "id": "PREMISES-AND-VISIBILITY",
+      "result": "reviewed",
+      "judgement": "TC,stable honest leader,valid responsive reports and Safe1-admissible responsive votes are fixed named model premises, never boolean permission or executed verification. Receiving those R reports does not establish every honest lock or absence of a hidden QC. F1-SRC-01/04 and the original manuscript access blocker remain open."
+    },
+    {
+      "id": "DISCLOSURES",
+      "result": "reviewed",
+      "judgement": "Given QC1 disclosure/recovery offsets are copied as unverified markers only. Recovery is restricted to offline honest members; no disclosed/recovered member receives new R weight or certificate validity, and no lock propagation or Safe1 effect is silently evaluated."
+    },
+    {
+      "id": "HOST-BOUNDARIES",
+      "result": "reviewed",
+      "judgement": "Exact own data record shapes, canonical ID/decimal strings,positive budgets/epsilon/weights,dense bounded arrays,unknown IDs,duplicate subsets and exact local set are checked. Accessors and inherited/extra/symbol fields are rejected via descriptors; error text is sanitized. Local4096/128/256-bit input budgets are not global protocol participant or timer limits."
+    },
+    {
+      "id": "EXACT-OUTPUT",
+      "result": "reviewed",
+      "judgement": "BigInt arithmetic keeps complete sums/products and signed deadlines without truncation; output converts integer facts to decimal strings. Sorted responsive ID rows and freshly constructed stages/events/disclosures are recursively frozen. Model/measurement/authentication/full-liveness/hidden-QC flags remain explicitly limited."
+    }
+  ],
+  "closedDesignClarifications": [
+    {
+      "id": "PW-SCHEMA-01",
+      "summary": "Leader timer age and derived leader entryOffset avoid a TC-broadcast reset or two deadlines for one member; fixed before reference generation."
+    },
+    {
+      "id": "PW-SCOPE-01",
+      "summary": "Strict deadline analysis is a conditional sufficient window only; fourth-leg QC2 and fifth-leg late DECIDE do not modify old certificate/finality acceptance rules."
+    }
+  ],
+  "unresolvedFindings": [],
+  "limitations": [
+    "Independent fixture/consumer and root actual Node/Python executions have not yet been associated; a separate engineering report is required.",
+    "Reviewer executed no old or new suite,model,app,network build or device action.",
+    "No authenticated TC/STATUS/member state,Safe1 evaluation,hidden-QC analysis,clock drift,GST detection,budget growth or infinite execution was modeled.",
+    "F1-SRC-01/F1-SRC-04 and the primary manuscript/full-version access blocker remain unresolved; arithmetic cannot close F1-01/F1-02 or professional safety/liveness approval."
+  ],
+  "professionalApproval": false,
+  "protocolChanged": false,
+  "productionEntryConnected": false,
+  "authenticationVerified": false,
+  "finalityEstablished": false,
+  "fundsAuthorized": false,
+  "writerBinding": {
+    "path": ".build/pmw-independent-source-review.cjs",
+    "bytes": 8153,
+    "rawSha256": "ba6c8a01a9a7d33e9b4b27245f7451e6767839aeca4a9fcdb0cec8e9923d8487"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "environment": {
+    "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "distribution": "Ubuntu-22.04 WSL2",
+    "build": "Windows Go 1.24.6 cross compile linux/amd64"
+  },
+  "binarySha256": "e9795e25b7baa79ad10d2a92c8a8b05d7d4d989897f6d811bd810991bd42509f",
+  "checks": [
+    {
+      "name": "software version",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "actual runtime identity/platform/empty capabilities",
+      "result": "passed",
+      "details": {
+        "apiVersion": "superfast.runtime.v1",
+        "softwareVersion": "0.0.1-dev",
+        "instanceId": "354fcdca2cc977a00121565d9cc735b7dc1c43e84278131d4edd61e9b7d4555e",
+        "process": {
+          "pid": 21,
+          "startedAt": "2026-10-11T15:10:41.790499604Z",
+          "uptimeMs": "13",
+          "os": "linux",
+          "arch": "amd64"
+        },
+        "chain": null,
+        "capabilities": {
+          "ledger": false,
+          "consensus": false,
+          "transactions": false,
+          "admin": false
+        }
+      }
+    },
+    {
+      "name": "no-store",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "liveness",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "chain readiness correctly false",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "write methods rejected",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "untrusted Host rejected",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "unknown path rejected",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "SIGTERM shutdown",
+      "result": "passed",
+      "details": {
+        "returnCode": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "disconnected endpoint",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "restart generates new instance identity",
+      "result": "passed",
+      "details": null
+    },
+    {
+      "name": "remote bind rejected",
+      "result": "passed",
+      "details": {
+        "returnCode": 1,
+        "stderr": "only loopback IPs are allowed in M0"
+      }
+    },
+    {
+      "name": "DNS listen rejected",
+      "result": "passed",
+      "details": {
+        "returnCode": 1,
+        "stderr": "only loopback IPs are allowed in M0"
+      }
+    }
+  ],
+  "scope": "actual Linux process and HTTP; not Linux-native compilation/race or standalone Linux distribution acceptance",
+  "result": "passed",
+  "runtimeResources": "Only this test's child processes stopped; no running node retained."
+}

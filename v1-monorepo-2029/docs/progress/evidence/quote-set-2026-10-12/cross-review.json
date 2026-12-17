@@ -1,0 +1,51 @@
+{
+  "format": "superfast.f6.quote-set-cross-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-12T09:51:21.911Z",
+  "reviewer": "/root/quote_set_owner",
+  "status": "passed",
+  "reviewKind": "static cross-author review; no runtime or professional approval",
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/quote-set-candidate/set_test.go",
+      "sha256LF": "35d40dae5d6f05082da5ced966c8594b00539f4c06207c81ad6c04e9b2239ed2"
+    },
+    {
+      "path": "tests/vectors/oracle/quote_set_reference.py",
+      "sha256LF": "3605fd53527c8f891142e2148861c7951703d6b8ef75bb85961bee6bb663352d"
+    },
+    {
+      "path": "tests/vectors/oracle/quote-set-v0.1.json",
+      "sha256LF": "a4af39e2f798ae08b05bd47e10db3ba89e0fe741415b1f122f6514d07b0cc037"
+    },
+    {
+      "path": "docs/protocol-freeze/quote-set-candidate.md",
+      "sha256LF": "0b46d40e91caa4c4610724816a0def1ab9a603f9aa8e83b4f315d769bd392f0d"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "298ea04d940e194738a311762c43a62168bda3eb72872945f29deb690bb8fc50"
+    }
+  ],
+  "unresolvedFindings": [],
+  "checks": [
+    "Root typed test consumes all 25 report declaration fields, including nested Option publish time, constructs expected complete UnverifiedReport, then compares it with the getter from actual VerifyRaw; it never fabricates a match or signs in Go.",
+    "Root fixture cache verifies two public synthetic PoPs and nine complete raw signatures once; the 60 independent analysis cases run once, with 13 positive summaries and 47 typed failures/zero analyses.",
+    "Independent Python implements full SFQUOTE1 bytes and SFQKEY01 names from the text contract, validates synthetic public scalars/PoPs/signatures and fields/raw/IDs, uses exact unbounded integer arithmetic, and includes 12 literal arithmetic anchors.",
+    "Fixed corpus covers every one of the 12 supplied scope fields, absent qualified and unqualified principal, shared quote key without identity weight, distinct delegated positions, exact half interval, zero price disclosure, full-width asymmetric LE price, uint8 255 precision, over-256 aggregate weights, all error classes reached by valid matches and explicit precedence probes.",
+    "Candidate document distinguishes supplied full/qualified/reporting totals and opaque UnverifiedAnalysis from historical authority, real principal uniqueness, accepted reports, legal prices, freshness, coverage, tie choice, confirmation and risk use.",
+    "CI additions use the existing locked Python requirement set, explicit library root, unique run/attempt output, the independent quote-set module and a dedicated evidence upload; OS matrix remains Linux only. Configuration is not a remote CI pass."
+  ],
+  "scopeExclusions": [
+    "No self-review of owner-authored set.go, extra_test.go, README.md, go.mod or go.sum.",
+    "The owner-added two-source permutation lines in root set_test.go are bound as part of the stable file, but review credit covers the other-author typed loader/corpus/getter tests only; that addition and owner production are reviewed by another author.",
+    "No execution by this reviewer of Go/vet/ELF/Python/reference generation or replay; those are separately recorded by root/reference owners.",
+    "No professional protocol audit, complete F1-F8 freeze, trusted history, production provider selection, real chain/wallet funds, Android/iOS, race, live external API or Windows delivery validation."
+  ],
+  "preservation": {
+    "ownerRestorationSnapshot": "docs/progress/evidence/quote-set-2026-10-12/owner-test-restored.go.snapshot",
+    "ownerRestorationRawSha256": "04a5606d815dda272f4c274c9352081dee197d0695136cac2f1a18540b6ccf23",
+    "rootPremergeSnapshot": "docs/progress/evidence/quote-set-2026-10-12/root-test-before-merge.go.snapshot",
+    "note": "Two competing drafts were preserved before choosing one active typed loader plus two supplemental tests; this was pre-run orchestration, not a Go test failure."
+  }
+}

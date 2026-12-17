@@ -1,0 +1,61 @@
+diff --git a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java
+index 1727917..0e88d88 100644
+--- a/docs/progress/evidence/native-custody-source-repair-2026-10-16/source-before/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java
++++ b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/NativeVaultHost.java
+@@ -172,10 +172,9 @@ final class NativeVaultHost implements AutoCloseable {
+       CreateAttempt attempt = new CreateAttempt(handle); creations.add(attempt); return attempt;
+     }
+   }
+-  private void stopCreations(CreateAttempt observed) {
+-    // Publication entry and stop observation linearize here. Never hold this
+-    // lock across provider/IO or cancellation of another attempt.
+-    synchronized (creationGate) { creationStopped.set(true); }
++  private void cancelOtherCreations(CreateAttempt observed) {
++    // The shared stop has already been recorded at result finalization. Cleanup
++    // is outside both locks; success does not depend on iterator/cancel timing.
+     for (CreateAttempt other : creations) if (other != observed) other.cancel();
+   }
+   /** Only the protected native owner calls after its backup/review arm. Its ID
+@@ -246,8 +245,8 @@ final class NativeVaultHost implements AutoCloseable {
+             requireActive();
+             if (creationStopped.get()) throw new IOException("OUTCOME_REVIEW_REQUIRED");
+             prepared = operation;
+-            // Any subsequent stop/close also fast-revokes this native ID. If
+-            // native IO had not begun it cannot start; started IO keeps facts.
++            // This reserves publication entry, not physical IO. A stop can race
++            // an entered worker; finalization checks the shared stop separately.
+           }
+         }
+         try {
+@@ -257,11 +256,19 @@ final class NativeVaultHost implements AutoCloseable {
+           // A native/VM exception cannot prove that publication did not start.
+           status = VaultPublicationResult.packed(VaultPublicationResult.UNKNOWN, VaultPublicationResult.WRITE_UNKNOWN);
+         }
++        boolean stopObserved;
+         synchronized (publication) {
+-          if (cancelled.get() || closed.get()) status = VaultPublicationResult.ownerRevoked(status);
+-          result.finish(status);
++          synchronized (creationGate) {
++            if (cancelled.get() || closed.get() || creationStopped.get())
++              status = VaultPublicationResult.ownerRevoked(status);
++            result.finish(status);
++            stopObserved = result.requiresObservation();
++            if (stopObserved) creationStopped.set(true);
++            // Success and observation-stop linearize at this shared gate. A
++            // result finalized earlier is not retroactively called unwritten.
++          }
+         }
+-        if (result.requiresObservation()) stopCreations(this);
++        if (stopObserved) cancelOtherCreations(this);
+         return result;
+       } finally {
+         nativeCancel(handle);
+@@ -280,7 +287,7 @@ final class NativeVaultHost implements AutoCloseable {
+     @Override public void close() { cancel(); }
+   }
+   @Override public void close() {
+-    closed.set(true);
++    synchronized (creationGate) { closed.set(true); }
+     for (OpenAttempt attempt : attempts) attempt.cancel();
+     for (CreateAttempt attempt : creations) attempt.cancel();
+   }

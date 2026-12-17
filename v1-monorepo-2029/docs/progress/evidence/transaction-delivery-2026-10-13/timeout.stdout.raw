@@ -1,0 +1,17 @@
+TAP version 13
+# SUPERFAST_DELIVERY_TIMEOUT_OBSERVATION:{"actualElapsedMs":15004,"aborted":true,"attempts":1,"status":"broadcast_unknown","writesBeforeLate":2,"writesAfterLateAndRestart":2,"sendCalls":1,"restartSendCalls":0,"lookupCalls":2,"sameTxID":true,"sameEnvelope":true,"realTimer":true,"realNetwork":false,"nativeDurability":false,"fundsAuthorized":false}
+# Subtest: a real 15-second send timeout stays unknown; a late ACK cannot publish, and restart only queries the original transaction
+ok 1 - a real 15-second send timeout stays unknown; a late ACK cannot publish, and restart only queries the original transaction
+  ---
+  duration_ms: 15010.8723
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15170.6537

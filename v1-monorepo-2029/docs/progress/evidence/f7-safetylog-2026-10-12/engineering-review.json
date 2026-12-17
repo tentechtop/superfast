@@ -1,0 +1,531 @@
+{
+  "format": "superfast.f7.safety-log-engineering-review.v1",
+  "reviewedAt": "2026-10-12T05:47:09.725Z",
+  "reviewer": "/root/safety_vectors_review",
+  "result": "passed_with_scope_limits",
+  "kind": "independent_agent_engineering_review_not_professional_approval",
+  "testsRerun": false,
+  "reviewMethod": "Requirements-first independent fixed Python layout/transition construction before Go runtime; static review of Go author source and cross-author external tests; read-only current-source/raw-stream/ELF/provider association after the sole formal run. No Go or old tests rerun.",
+  "requirements": [
+    {
+      "id": "S01",
+      "requirement": "Strict complete Bind/Intent/Halt bytes; all seven Context fields, full chainID/keyID, tagged union, exact lengths/domain/version/phase, budgets and copies.",
+      "implementation": "safetyrecord/codec.go",
+      "evidence": "Independent 11 positive vectors/36 codec cases/1610 short prefixes plus 7 Go codec tests and external exact field/encode checks.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S02",
+      "requirement": "Persist exact unsigned preimage once per purpose/view in one fixed key/context; do not add a local PREPARE prerequisite to COMMIT.",
+      "implementation": "safetylog/store.go previewIntent/openJournal/AppendIntent",
+      "evidence": "Independent 26 semantic transcripts, exact/conflicting raw intent slot tests, standalone COMMIT and different-phase block syntax cases.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S03",
+      "requirement": "Maintain maximum EXIT target, reject new P/C below it, retain full original bytes and do not mint new receipt for old same intent.",
+      "implementation": "safetylog/store.go previewIntent/applyIntent",
+      "evidence": "Equal/lower/maximum u64 floor, repeat after exit, whole illegal replay rejection, and fixed transcript checks.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S04",
+      "requirement": "Apply local observations only after a successful associated sync receipt; current unknown result poisons shared handles.",
+      "implementation": "safetylog/store.go append/AppendIntent/Halt/shared storeState",
+      "evidence": "Real Linux appends and exact receipt/frame hashes; completed underlying append followed by injected error, stale receipt, budget, concurrent copied handles. These are wrapper ordering probes, not failed kernel fsync.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S05",
+      "requirement": "Explicit successfully persisted HALT is terminal after reopen, has no Reset, and input rejection does not automatically halt.",
+      "implementation": "safetylog/store.go Halt/openJournal",
+      "evidence": "Owner terminal/reopen/input tests, strict HALT-last transcript, and child HALT ACK at sequence5 then SIGKILL/reopen/new-intent rejection.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S06",
+      "requirement": "Observed prefix must match an existing sequence/digest before initialization; missing constrained files must not receive a new header.",
+      "implementation": "safetylog/store.go Open/openJournal",
+      "evidence": "Read-only existence preflight, missing-file/sequence0/header-only tests, independent five prefix cases, known missing last prefix refusal and unchanged bytes.",
+      "result": "passed_with_declared_scope"
+    },
+    {
+      "id": "S07",
+      "requirement": "No fresh/trusted-history, cross-device fencing, full Recovery, voting/finality/funds permission or native-platform approval from the component.",
+      "implementation": "Unverified names, private Log, README/safety-log-candidate scope; unchanged node runtime",
+      "evidence": "Nil/stale internally consistent prefix rollback accepted as explicit expected limitation; no signer/runtime integration; CI Ubuntu-only configuration remains not_run.",
+      "result": "scope_explicit_not_full_recovery_approval"
+    }
+  ],
+  "resolvedPreRunObservations": [
+    {
+      "id": "R01",
+      "discoveredBy": "Independent reviewer and root before formal runtime",
+      "issue": "Initial constrained Open called durablelog.Open before checking a missing file, which could create a header despite prefix failure.",
+      "observedIntermediateSourceToolChunk": "0eb132",
+      "resolution": "Final Open checks sequence>=1 and read-only Lstat existence before durablelog.Open; unit tests assert missing constrained file and sequence0 leave no file, existing header-only prefix rejection does not append Bind. Lstat retains the trusted stable-path premise and is not an atomic/global fencing mechanism."
+    }
+  ],
+  "unresolvedActionableFindings": [],
+  "verifiedAssociation": {
+    "sourceBindings": [
+      {
+        "path": "superfas-node/internal/protocol/safetyrecord/codec.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "628518f0142cd7d2f5881023e894ac002bb7519c913ca789191c058cc9ef355f",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetyrecord/codec_test.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "8d0445110174823646c7e1d41e52010eba0a54279def3526e1a3dc8eb02435cf",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetyrecord/README.md",
+        "mode": "sha256-utf8-LF",
+        "sha256": "3d728fb8ca37f878ea785d18b632c18247b2678fc5072a4396b5253ec4650839",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetylog/interop_linux_test.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "14ccb6c11db097e91466728bdc7447a17d1ef6cfb00d347436c9e8812b5d9adf",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetylog/README.md",
+        "mode": "sha256-utf8-LF",
+        "sha256": "e6d840910dc32bdd760ff4b9ec31f4adbfbee0e2463769df722e7eb321771f30",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetylog/store.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "a84a69cd4a2a11ad39f879ea4bfb9aa6854b8a09e0ecf99e6aec5eaff0bb0a45",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/safetylog/store_linux_test.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "07f2652d20f9fe71364519284e3d66a12f704e3ba1d2345b65b4f6d9e99e0c64",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/borsh/codec.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/contextwire/context.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/durablelog/log.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "291313ececc10247b36d3cb210a1c4bfcf1c6b307577c28e2078630e4b5ada88",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/durablelog/platform_linux.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "ac3bf60523a473c914622c7ddb57cb21a8f8a203a19f8c9f0d90fd0bd0a142bb",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/internal/protocol/durablelog/platform_unsupported.go",
+        "mode": "sha256-utf8-LF",
+        "sha256": "300ea90b1d660c4f89a3c2f8ded59c33e74b8ab01b7285e8257774d92264b40c",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "tests/vectors/storage/safety-record-v0.1.json",
+        "mode": "sha256-utf8-LF",
+        "sha256": "a968d1f433e0077c0d3576d850192d4068495986e4ba810872239aebfe2ad576",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "tests/vectors/storage/safety_record_reference.py",
+        "mode": "sha256-utf8-LF",
+        "sha256": "3dc8b670310362a8a891f3ce50eb4d5fe629c86c3c5c1f64716973c4c9178574",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "docs/protocol-freeze/safety-log-candidate.md",
+        "mode": "sha256-utf8-LF",
+        "sha256": "c2f278936a895945baffe343296994a015afb30f2d968cb2b88c8532f9e1c135",
+        "association": "matched_current_LF_source"
+      },
+      {
+        "path": "superfas-node/go.mod",
+        "mode": "sha256-utf8-LF",
+        "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+        "association": "matched_current_LF_source"
+      }
+    ],
+    "rawStreams": [
+      {
+        "commandId": "python",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-python.stdout.txt",
+        "sha256": "433a050d18a5bec681ab58eaedc04e77bd6962906b49a8c57e687fd22bc01dd6",
+        "bytes": 190,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "python",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-python.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "version",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-version.stdout.txt",
+        "sha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+        "bytes": 34,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "version",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-version.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "go-env",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-go-env.stdout.txt",
+        "sha256": "984443e4e8f364565772dbf4326f125c471b1cbbd4280d33715b5237c1379e79",
+        "bytes": 224,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "go-env",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-go-env.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "gofmt",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-gofmt.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "gofmt",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-gofmt.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "uname",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-uname.stdout.txt",
+        "sha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+        "bytes": 139,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "uname",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-uname.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "vet",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "vet",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetyrecord-build",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetyrecord-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetyrecord-build",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetyrecord-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetyrecord-runtime",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetyrecord-runtime.stdout.txt",
+        "sha256": "dbd1ee13e5e5383a1dd3b6e8c2709ba3f6827068d4227760f6fb9ac6f4b7ac44",
+        "bytes": 657,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetyrecord-runtime",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetyrecord-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetylog-build",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetylog-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetylog-build",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetylog-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetylog-runtime",
+        "channel": "stdout",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetylog-runtime.stdout.txt",
+        "sha256": "a88b2a91c8fb052c75aa6376d04a1751214cb7d1be191fb339b887e56c1d7f12",
+        "bytes": 24870,
+        "association": "matched_raw_bytes"
+      },
+      {
+        "commandId": "safetylog-runtime",
+        "channel": "stderr",
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-safetylog-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132,
+        "association": "matched_raw_bytes"
+      }
+    ],
+    "binaries": [
+      {
+        "path": ".build/f7-safety-1791783802055/safetyrecord.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 4314616,
+        "sha256": "56935f3ee95cf20d349f9804729062f0dec7b7323b7f8d22925aa1f0ddbd0cd4",
+        "association": "matched_ELF64_LE_x86_64_raw_bytes"
+      },
+      {
+        "path": ".build/f7-safety-1791783802055/safetylog.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 5242134,
+        "sha256": "51b6915d49f3df0a3f7b64a773bfbfc30df8219cf3675325be2d3fcf70445d56",
+        "association": "matched_ELF64_LE_x86_64_raw_bytes"
+      }
+    ],
+    "runtime": [
+      {
+        "package": "safetyrecord",
+        "topLevel": 7,
+        "passNames": 7,
+        "helperTopLevel": 0,
+        "functionalTopLevel": 7,
+        "association": "counts_recomputed_from_actual_raw_stdout"
+      },
+      {
+        "package": "safetylog",
+        "topLevel": 18,
+        "passNames": 138,
+        "helperTopLevel": 1,
+        "functionalTopLevel": 17,
+        "association": "counts_recomputed_from_actual_raw_stdout"
+      }
+    ],
+    "tests": {
+      "topLevel": 25,
+      "passNames": 145,
+      "helperTopLevel": 1,
+      "functionalTopLevel": 24,
+      "actualChildExecutions": 3,
+      "pythonCodecCases": 36,
+      "pythonTransitionCases": 26,
+      "pythonPrefixCases": 5,
+      "pythonShortPrefixChecks": 1610
+    },
+    "rootfsTypes": [
+      "0xef53"
+    ],
+    "python": {
+      "codecCaseCount": 36,
+      "transitionCaseCount": 26,
+      "prefixCaseCount": 5,
+      "shortPrefixChecks": 1610,
+      "journalRecords": 5,
+      "journalBytes": 1641,
+      "sources": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\safety_record_reference.py",
+          "sha256LF": "3dc8b670310362a8a891f3ce50eb4d5fe629c86c3c5c1f64716973c4c9178574",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\safety-record-v0.1.json",
+          "sha256LF": "a968d1f433e0077c0d3576d850192d4068495986e4ba810872239aebfe2ad576",
+          "association": "matched_current_LF_source"
+        }
+      ],
+      "providers": [
+        {
+          "name": "hashlib",
+          "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\hashlib.py",
+          "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab",
+          "association": "matched_current_raw_stdlib_provider"
+        },
+        {
+          "name": "json",
+          "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\json\\__init__.py",
+          "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+          "association": "matched_current_raw_stdlib_provider"
+        },
+        {
+          "name": "struct",
+          "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\struct.py",
+          "sha256": "9c231f9497caf513a22dee8f790b07f969b0e45854a0bdd6dd84b492e08c2856",
+          "association": "matched_current_raw_stdlib_provider"
+        },
+        {
+          "name": "_hashlib",
+          "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\DLLs\\_hashlib.pyd",
+          "sha256": "75f84c83b8590db1ea38e1eeaf9372ae517456300876a4702e7b13429193daa3",
+          "association": "matched_current_raw_stdlib_provider"
+        },
+        {
+          "name": "_json",
+          "path": null,
+          "sha256": null,
+          "association": "built_in_without_separate_file"
+        },
+        {
+          "name": "_struct",
+          "path": null,
+          "sha256": null,
+          "association": "built_in_without_separate_file"
+        }
+      ]
+    },
+    "generation": {
+      "command": {
+        "format": "superfast.f7.safety-record-generation-command.v1",
+        "startedUTC": "2026-10-12T05:30:18.2171237Z",
+        "endedUTC": "2026-10-12T05:30:18.3994698Z",
+        "command": [
+          "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+          "-B",
+          "tests/vectors/storage/safety_record_reference.py",
+          "--generate",
+          "--output",
+          "docs/progress/evidence/f7-safetylog-2026-10-12/generated-python.json"
+        ],
+        "actualExitCode": 0,
+        "beforeGoRuntime": true
+      },
+      "actualToolChunk": "c1629b",
+      "snapshots": [
+        {
+          "sourceAtGeneration": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\safety_record_reference.py",
+          "snapshot": "docs/progress/evidence/f7-safetylog-2026-10-12/generated-safety_record_reference.py.txt",
+          "sha256LF": "3dc8b670310362a8a891f3ce50eb4d5fe629c86c3c5c1f64716973c4c9178574",
+          "association": "matched_retained_before_Go_full_source_snapshot"
+        },
+        {
+          "sourceAtGeneration": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\safety-record-v0.1.json",
+          "snapshot": "docs/progress/evidence/f7-safetylog-2026-10-12/generated-safety-record-v0.1.json",
+          "sha256LF": "a968d1f433e0077c0d3576d850192d4068495986e4ba810872239aebfe2ad576",
+          "association": "matched_retained_before_Go_full_source_snapshot"
+        }
+      ]
+    },
+    "preservedOldArtifacts": {
+      "count": 122,
+      "sourceAndMetadataMatched": true,
+      "observedRegistryCandidateVersion": "0.15.0",
+      "freezeApproval": false
+    },
+    "bindingOnly": [
+      {
+        "path": ".github/workflows/foundation.yml",
+        "sha256LF": "246f512c0cc9b41849fbf56fe3092e79d58d5f61088444e8ac78202f735abbc5",
+        "association": "current_binding_only_not_remote_CI_execution"
+      },
+      {
+        "path": "scripts/check.mjs",
+        "sha256LF": "c2200a723b8acf24fa7221e865fde5063660177b541bdfe9353220b833972b4d",
+        "association": "current_binding_only_not_remote_CI_execution"
+      }
+    ],
+    "evidenceFiles": [
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-native.json",
+        "bytes": 25300,
+        "rawSha256": "945b16466234f048aa7908acbfb34f56fa9d8afb2ca3eb285433dd870fabfa72"
+      },
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/final-python.json",
+        "bytes": 8979,
+        "rawSha256": "f378da59e7a6ed17505888edd0c8af9a89a1da2fd01c66b17e8e1b19dc2ec6ee"
+      },
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/generated-python.json",
+        "bytes": 8979,
+        "rawSha256": "f378da59e7a6ed17505888edd0c8af9a89a1da2fd01c66b17e8e1b19dc2ec6ee"
+      },
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/generation-command.json",
+        "bytes": 524,
+        "rawSha256": "4a48ce6d42a6ce177a28c186ed32be77a85d3de1b674274c80a1aa0d8988e6ef"
+      },
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/generated-python.stdout.txt",
+        "bytes": 194,
+        "rawSha256": "72cbf3a68c297543ca2d88f0332c551e7c139e0963f80828ebe7bb4aa7aa4070"
+      },
+      {
+        "path": "docs/progress/evidence/f7-safetylog-2026-10-12/generated-python.stderr.txt",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "scopeLimits": [
+    "Single fixed-key, fixed-height Context local unsigned record adapter; no height advance, authenticated key/stake history, complete safety image, production KV choice or chain implementation.",
+    "COMMIT without local PREPARE and differing block hashes across phases are syntax/bookkeeping tests. QC1, lock, Safe1, entry and sign-time rechecks remain mandatory external work; no signature is authorized or generated.",
+    "Three actual child processes were killed only after observed synchronous Bind/Intent/Halt ACKs. No pre-sync/pre-ACK whole matrix, physical power loss, device/media error, actual disk-full or failed kernel fsync was run.",
+    "A successful explicit Halt is persisted. Arbitrary I/O/fencing failure facts cannot necessarily be persisted on the same failed storage; unknown completion poison is instance-local and Close/Open does not discharge host responsibility.",
+    "Caller observation is unverified prefix inclusion. Missing retained observations can detect known lost records; nil/stale observations accept a complete old prefix including lost Halt. Authenticated fresh monotonic anchors and antirollback remain incomplete.",
+    "Lstat/pathname/inode flock use trusted stable private-path and cooperative same-inode writer premises; malicious same UID, cloned files/directories/devices and global signing-key fencing remain outside acceptance.",
+    "Outbox, real sign history, final proof, commit intent, applied ledger/root/receipts/rules, atomic funds effects, publish consistency and full F1/F4/F5/F7/Handoff composition remain incomplete.",
+    "Only actual Linux amd64 CGO0 rootfs0xef53 execution is evidenced. Local race, Android/iOS storage/lifecycle, remote CI and named professional consensus/storage/cryptography review remain not_run; Windows cancellation remains in force.",
+    "Old 122 artifacts retained their exact version/status/metadata and LF sources. Partial passing evidence does not freeze F1-F8, resolve other dependency gates, or make wallet funds/runtime ready."
+  ]
+}

@@ -1,0 +1,568 @@
+package quoteset_test
+
+import (
+	"bytes"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"math/big"
+	"os"
+	"reflect"
+	"strconv"
+	"sync"
+	"testing"
+
+	"superfast.local/bls-point-candidate/verify"
+	"superfast.local/node/internal/protocol/keyidentity"
+	"superfast.local/node/internal/protocol/quotemedian"
+	"superfast.local/node/internal/protocol/quotewire"
+	quoteproof "superfast.local/node/quote-proof-candidate"
+	quoteset "superfast.local/node/quote-set-candidate"
+)
+
+type scopeFields struct {
+	NetworkIDHex        string `json:"networkIDHex"`
+	ChainIDLEHex        string `json:"chainIDLEHex"`
+	GenesisHashHex      string `json:"genesisHashHex"`
+	RulesDigestHex      string `json:"rulesDigestHex"`
+	MarketIDHex         string `json:"marketIDHex"`
+	MarketEpoch         string `json:"marketEpoch"`
+	Round               string `json:"round"`
+	StakeSnapshotHeight string `json:"stakeSnapshotHeight"`
+	StakeSnapshotDigest string `json:"stakeSnapshotDigestHex"`
+	PriceUnitIDHex      string `json:"priceUnitIDHex"`
+	PriceDecimals       uint8  `json:"priceDecimals"`
+	ObservationScopeID  string `json:"observationScopeIDHex"`
+}
+type keyFact struct {
+	ID           string `json:"id"`
+	Scalar       string `json:"publicTestScalarDecimal"`
+	PublicKeyHex string `json:"publicKeyHex"`
+	PoPHex       string `json:"popHex"`
+}
+type matchFact struct {
+	ID                  string                     `json:"id"`
+	KeyRef              string                     `json:"keyRef"`
+	ReportFields        map[string]json.RawMessage `json:"reportFields"`
+	RawHex              string                     `json:"rawHex"`
+	SignatureHex        string                     `json:"signatureHex"`
+	ExpectedReportIDHex string                     `json:"expectedReportIDHex"`
+	ExpectedQuoteKeyID  string                     `json:"expectedQuoteKeyIDHex"`
+}
+type positionFact struct {
+	IDHex          string `json:"idHex"`
+	ValidatorIDHex string `json:"validatorIDHex"`
+	AmountDecimal  string `json:"amountDecimal"`
+}
+type declarationFact struct {
+	ValidatorIDHex     string `json:"validatorIDHex"`
+	QuoteKeyIDHex      string `json:"quoteKeyIDHex"`
+	ReporterKeyVersion string `json:"reporterKeyVersion"`
+	Qualified          bool   `json:"qualified"`
+}
+type sourceFact struct {
+	SourceIDHex           string `json:"sourceIDHex"`
+	SourceEpoch           string `json:"sourceEpoch"`
+	SourceInstrumentIDHex string `json:"sourceInstrumentIDHex"`
+}
+type limitsFact struct {
+	MaxPositions  uint32 `json:"maxPositions"`
+	MaxValidators uint32 `json:"maxValidators"`
+	MaxSources    uint32 `json:"maxSources"`
+	MaxReports    uint32 `json:"maxReports"`
+}
+type weightFact struct {
+	ValidatorIDHex        string `json:"validatorIDHex"`
+	SuppliedWeightDecimal string `json:"suppliedWeightDecimal"`
+	QualifiedWeight       string `json:"qualifiedWeightDecimal"`
+	ReportingWeight       string `json:"reportingWeightDecimal"`
+}
+type reportFact struct {
+	ValidatorIDHex string `json:"validatorIDHex"`
+	ReportIDHex    string `json:"reportIDHex"`
+}
+type resultFact struct {
+	SuppliedWeightDecimal  string       `json:"suppliedWeightDecimal"`
+	QualifiedWeightDecimal string       `json:"qualifiedWeightDecimal"`
+	ReportingWeightDecimal string       `json:"reportingWeightDecimal"`
+	LowerDecimal           string       `json:"lowerDecimal"`
+	UpperDecimal           string       `json:"upperDecimal"`
+	RequiresTieRule        bool         `json:"requiresTieRule"`
+	HasZeroPrice           bool         `json:"hasZeroPrice"`
+	ValidatorWeights       []weightFact `json:"validatorWeights"`
+	Reports                []reportFact `json:"reports"`
+}
+type analysisFact struct {
+	ID                    string            `json:"id"`
+	Assumption            uint8             `json:"assumption"`
+	Scope                 scopeFields       `json:"scope"`
+	Positions             []positionFact    `json:"positions"`
+	ValidatorDeclarations []declarationFact `json:"validatorDeclarations"`
+	SourceDeclarations    []sourceFact      `json:"sourceDeclarations"`
+	MatchRefs             []*string         `json:"matchRefs"`
+	Limits                limitsFact        `json:"limits"`
+	ExpectedCode          string            `json:"expectedCode"`
+	Expected              *resultFact       `json:"expected"`
+}
+type corpus struct {
+	Format               string         `json:"format"`
+	Version              string         `json:"version"`
+	Contract             map[string]any `json:"contract"`
+	Keys                 []keyFact      `json:"keys"`
+	CryptographicMatches []matchFact    `json:"cryptographicMatches"`
+	Cases                []analysisFact `json:"cases"`
+}
+
+var once sync.Once
+var fixed corpus
+var matched map[string]quoteproof.CryptographicMatch
+var loadError error
+
+func data(t *testing.T) (corpus, map[string]quoteproof.CryptographicMatch) {
+	t.Helper()
+	once.Do(func() {
+		path := os.Getenv("SUPERFAST_QUOTE_SET_VECTORS")
+		if path == "" {
+			path = "../../vectors/oracle/quote-set-v0.1.json"
+		}
+		f, err := os.Open(path)
+		if err != nil {
+			loadError = err
+			return
+		}
+		defer f.Close()
+		const maxFixtureBytes = 4 << 20
+		b, err := io.ReadAll(io.LimitReader(f, maxFixtureBytes+1))
+		if err != nil || len(b) > maxFixtureBytes {
+			loadError = errors.New("fixture read/budget")
+			return
+		}
+		d := json.NewDecoder(bytes.NewReader(b))
+		d.DisallowUnknownFields()
+		if err := d.Decode(&fixed); err != nil {
+			loadError = err
+			return
+		}
+		if d.Decode(new(any)) != io.EOF {
+			loadError = errors.New("fixture trailer")
+			return
+		}
+		expectedContract := map[string]any{
+			"assumption": float64(1), "hardMaxEachCollection": float64(16384),
+			"scopeFields":       []any{"networkIDHex", "chainIDLEHex", "genesisHashHex", "rulesDigestHex", "marketIDHex", "marketEpoch", "round", "stakeSnapshotHeight", "stakeSnapshotDigestHex", "priceUnitIDHex", "priceDecimals", "observationScopeIDHex"},
+			"zeroPriceIsSyntax": true, "sharedQuoteKeyIDIsNotProhibited": true,
+			"signatureMessage": "complete canonical SFQUOTE1 raw bytes",
+			"signatureDST":     "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_",
+			"popDST":           "BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_",
+			"meaning":          "declared qualification/unique labels only; no historical authorization, coverage, tie choice or accepted price",
+		}
+		if fixed.Format != "superfast.f6.quote-set-vectors.v1" || fixed.Version != "0.1.0" || !reflect.DeepEqual(fixed.Contract, expectedContract) || len(fixed.Keys) != 2 || len(fixed.CryptographicMatches) != 9 || len(fixed.Cases) != 60 {
+			loadError = errors.New("fixture identity/empty")
+			return
+		}
+		v, err := verify.New(verify.DefaultLimits())
+		if err != nil {
+			loadError = err
+			return
+		}
+		keys := map[string]verify.VerifiedKey{}
+		for _, k := range fixed.Keys {
+			if k.ID == "" {
+				loadError = errors.New("empty key identifier")
+				return
+			}
+			if _, exists := keys[k.ID]; exists {
+				loadError = errors.New("duplicate key identifier")
+				return
+			}
+			pub, err := hex.DecodeString(k.PublicKeyHex)
+			if err != nil {
+				loadError = err
+				return
+			}
+			proof, err := hex.DecodeString(k.PoPHex)
+			if err != nil {
+				loadError = err
+				return
+			}
+			keys[k.ID], err = v.VerifyPoP(pub, proof)
+			if err != nil {
+				loadError = err
+				return
+			}
+		}
+		matched = make(map[string]quoteproof.CryptographicMatch, len(fixed.CryptographicMatches))
+		for _, m := range fixed.CryptographicMatches {
+			// Metadata keys only; complete fields/raw value linkage is checked by
+			// the independent Python oracle and the separate typed root harness.
+			fieldNames := []string{"networkIDHex", "chainIDLEHex", "genesisHashHex", "rulesDigestHex", "marketIDHex", "marketEpoch", "round", "reportNonce", "stakeSnapshotHeight", "stakeSnapshotDigestHex", "validatorIDHex", "reporterKeyIDHex", "reporterKeyVersion", "sourceIDHex", "sourceEpoch", "sourceInstrumentIDHex", "priceUnitIDHex", "priceDecimals", "priceLEHex", "observationScopeIDHex", "observationCommitmentHex", "sourcePublishTime", "declaredCollectedAtUnixMillis", "declaredValidFromHeight", "declaredValidThroughHeight"}
+			if len(m.ReportFields) != len(fieldNames) {
+				loadError = errors.New("report metadata fields differ")
+				return
+			}
+			for _, name := range fieldNames {
+				if _, found := m.ReportFields[name]; !found {
+					loadError = errors.New("report metadata field missing")
+					return
+				}
+			}
+			var timeFields map[string]json.RawMessage
+			if err := json.Unmarshal(m.ReportFields["sourcePublishTime"], &timeFields); err != nil || len(timeFields) != 2 || timeFields["present"] == nil || timeFields["value"] == nil {
+				loadError = errors.New("report time metadata fields differ")
+				return
+			}
+			if m.ID == "" {
+				loadError = errors.New("empty match identifier")
+				return
+			}
+			if _, exists := matched[m.ID]; exists {
+				loadError = errors.New("duplicate match identifier")
+				return
+			}
+			key, exists := keys[m.KeyRef]
+			if !exists {
+				loadError = errors.New("unknown key reference")
+				return
+			}
+			raw, err := hex.DecodeString(m.RawHex)
+			if err != nil {
+				loadError = err
+				return
+			}
+			signature, err := hex.DecodeString(m.SignatureHex)
+			if err != nil {
+				loadError = err
+				return
+			}
+			r, err := quotewire.DecodeReport(raw, quotewire.DefaultLimits())
+			if err != nil {
+				loadError = err
+				return
+			}
+			// These expectations remain declarations, not trusted anchors.
+			match, err := quoteproof.VerifyRaw(raw, r.Network, r.ReporterKeyVersion, key, signature, quoteproof.DefaultLimits())
+			if err != nil {
+				loadError = err
+				return
+			}
+			reportID, err := match.ReportID()
+			if err != nil || hex.EncodeToString(reportID[:]) != m.ExpectedReportIDHex {
+				loadError = errors.New("independent report ID differs")
+				return
+			}
+			keyID, err := match.QuoteKeyID()
+			if err != nil || hex.EncodeToString(keyID[:]) != m.ExpectedQuoteKeyID {
+				loadError = errors.New("independent key ID differs")
+				return
+			}
+			matched[m.ID] = match
+		}
+		seen := map[string]bool{}
+		positive, negative := 0, 0
+		for _, c := range fixed.Cases {
+			if c.ID == "" || seen[c.ID] {
+				loadError = errors.New("empty/duplicate case identifier")
+				return
+			}
+			seen[c.ID] = true
+			if c.ExpectedCode == "" {
+				if c.Expected == nil {
+					loadError = errors.New("positive expected summary missing")
+					return
+				}
+				positive++
+			} else {
+				if c.Expected != nil {
+					loadError = errors.New("negative summary must be absent")
+					return
+				}
+				negative++
+			}
+			for _, ref := range c.MatchRefs {
+				if ref != nil {
+					if _, exists := matched[*ref]; !exists {
+						loadError = errors.New("unknown match reference")
+						return
+					}
+				}
+			}
+		}
+		if positive != 13 || negative != 47 {
+			loadError = errors.New("fixed positive/negative coverage differs")
+		}
+	})
+	if loadError != nil {
+		t.Fatal(loadError)
+	}
+	return fixed, matched
+}
+
+func id(t *testing.T, text string) quoteset.ID {
+	t.Helper()
+	raw, err := hex.DecodeString(text)
+	if err != nil || len(raw) != 32 || hex.EncodeToString(raw) != text {
+		t.Fatal("canonical ID fixture syntax")
+	}
+	var out quoteset.ID
+	copy(out[:], raw)
+	return out
+}
+func number(t *testing.T, text string) uint64 {
+	t.Helper()
+	n, err := strconv.ParseUint(text, 10, 64)
+	if err != nil || strconv.FormatUint(n, 10) != text {
+		t.Fatal("canonical uint64 fixture syntax")
+	}
+	return n
+}
+func amount(t *testing.T, text string) quotemedian.Uint256 {
+	t.Helper()
+	n, ok := new(big.Int).SetString(text, 10)
+	if !ok || n.Sign() < 0 || n.BitLen() > 256 || n.String() != text {
+		t.Fatal("canonical uint256 fixture syntax")
+	}
+	var out quotemedian.Uint256
+	n.FillBytes(out[:])
+	return out
+}
+func input(t *testing.T, c analysisFact, matches map[string]quoteproof.CryptographicMatch) (quoteset.Input, quoteset.Limits) {
+	t.Helper()
+	s := c.Scope
+	in := quoteset.Input{Assumption: quoteset.Assumption(c.Assumption), Scope: quoteset.Scope{
+		Network:     keyidentity.NetworkContext{NetworkID: id(t, s.NetworkIDHex), ChainIDLE: id(t, s.ChainIDLEHex), GenesisHash: id(t, s.GenesisHashHex)},
+		RulesDigest: id(t, s.RulesDigestHex), MarketID: id(t, s.MarketIDHex), MarketEpoch: number(t, s.MarketEpoch), Round: number(t, s.Round),
+		StakeSnapshotHeight: number(t, s.StakeSnapshotHeight), StakeSnapshotDigest: id(t, s.StakeSnapshotDigest), PriceUnitID: id(t, s.PriceUnitIDHex), PriceDecimals: s.PriceDecimals, ObservationScopeID: id(t, s.ObservationScopeID),
+	}}
+	for _, p := range c.Positions {
+		in.Positions = append(in.Positions, quoteset.Position{ID: id(t, p.IDHex), ValidatorID: id(t, p.ValidatorIDHex), Amount: amount(t, p.AmountDecimal)})
+	}
+	for _, d := range c.ValidatorDeclarations {
+		in.ValidatorDeclarations = append(in.ValidatorDeclarations, quoteset.ValidatorDeclaration{ValidatorID: id(t, d.ValidatorIDHex), QuoteKeyID: id(t, d.QuoteKeyIDHex), ReporterKeyVersion: number(t, d.ReporterKeyVersion), Qualified: d.Qualified})
+	}
+	for _, s := range c.SourceDeclarations {
+		in.SourceDeclarations = append(in.SourceDeclarations, quoteset.SourceDeclaration{SourceID: id(t, s.SourceIDHex), SourceEpoch: number(t, s.SourceEpoch), SourceInstrumentID: id(t, s.SourceInstrumentIDHex)})
+	}
+	for _, ref := range c.MatchRefs {
+		if ref == nil {
+			in.Matches = append(in.Matches, quoteproof.CryptographicMatch{})
+		} else {
+			in.Matches = append(in.Matches, matches[*ref])
+		}
+	}
+	return in, quoteset.Limits{MaxPositions: c.Limits.MaxPositions, MaxValidators: c.Limits.MaxValidators, MaxSources: c.Limits.MaxSources, MaxReports: c.Limits.MaxReports}
+}
+func expected(t *testing.T, f *resultFact) quoteset.Summary {
+	t.Helper()
+	if f == nil {
+		t.Fatal("missing positive expected")
+	}
+	out := quoteset.Summary{SuppliedWeightDecimal: f.SuppliedWeightDecimal, QualifiedWeightDecimal: f.QualifiedWeightDecimal, ReportingWeightDecimal: f.ReportingWeightDecimal, LowerPrice: amount(t, f.LowerDecimal), UpperPrice: amount(t, f.UpperDecimal), RequiresTieRule: f.RequiresTieRule, HasZeroPrice: f.HasZeroPrice}
+	for _, w := range f.ValidatorWeights {
+		out.ValidatorWeights = append(out.ValidatorWeights, quoteset.UnverifiedValidatorWeight{ValidatorID: id(t, w.ValidatorIDHex), SuppliedWeightDecimal: w.SuppliedWeightDecimal, QualifiedWeightDecimal: w.QualifiedWeight, ReportingWeightDecimal: w.ReportingWeight})
+	}
+	for _, r := range f.Reports {
+		out.Reports = append(out.Reports, quoteset.UnverifiedReportRef{ValidatorID: id(t, r.ValidatorIDHex), ReportID: id(t, r.ReportIDHex)})
+	}
+	return out
+}
+func code(t *testing.T, err error, want string) {
+	t.Helper()
+	var e *quoteset.Error
+	if !errors.As(err, &e) || e.Code != want || e.Error() != "quoteset: "+want {
+		t.Fatalf("expected %s got %v", want, err)
+	}
+}
+func zero(t *testing.T, a quoteset.UnverifiedAnalysis) {
+	t.Helper()
+	if a != (quoteset.UnverifiedAnalysis{}) {
+		t.Fatal("failed analysis not zero")
+	}
+	s, err := a.Summary()
+	code(t, err, "UNINITIALIZED_ANALYSIS")
+	if !reflect.DeepEqual(s, quoteset.Summary{}) {
+		t.Fatal("failed analysis leaked summary")
+	}
+}
+func success(t *testing.T, c analysisFact, matches map[string]quoteproof.CryptographicMatch) (quoteset.Input, quoteset.UnverifiedAnalysis, quoteset.Summary) {
+	t.Helper()
+	in, l := input(t, c, matches)
+	a, err := quoteset.Analyze(in, l)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := a.Summary()
+	if err != nil || !reflect.DeepEqual(s, expected(t, c.Expected)) {
+		t.Fatalf("independent summary differs: got %+v err %v", s, err)
+	}
+	return in, a, s
+}
+func baseline(t *testing.T) (analysisFact, map[string]quoteproof.CryptographicMatch) {
+	t.Helper()
+	f, m := data(t)
+	for _, c := range f.Cases {
+		if c.ID == "shared-key-three-validators-unique-weight" {
+			if c.ExpectedCode != "" {
+				t.Fatal("baseline not positive")
+			}
+			return c, m
+		}
+	}
+	t.Fatal("independent baseline missing")
+	return analysisFact{}, nil
+}
+
+func TestIndependentAnalysisCorpus(t *testing.T) {
+	f, matches := data(t)
+	for _, c := range f.Cases {
+		t.Run(c.ID, func(t *testing.T) {
+			in, l := input(t, c, matches)
+			a, err := quoteset.Analyze(in, l)
+			if c.ExpectedCode != "" {
+				code(t, err, c.ExpectedCode)
+				zero(t, a)
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			s, err := a.Summary()
+			if err != nil || !reflect.DeepEqual(s, expected(t, c.Expected)) {
+				t.Fatalf("independent expected differs: got %+v err %v", s, err)
+			}
+		})
+	}
+}
+func TestCanonicalPermutationsAndCopiedState(t *testing.T) {
+	c, matches := baseline(t)
+	in, a, want := success(t, c, matches)
+	otherSource := in.SourceDeclarations[0]
+	otherSource.SourceEpoch++
+	in.SourceDeclarations = append(in.SourceDeclarations, otherSource)
+	reverse := func(n int, swap func(i, j int)) {
+		for i, j := 0, n-1; i < j; i, j = i+1, j-1 {
+			swap(i, j)
+		}
+	}
+	reverse(len(in.Positions), func(i, j int) { in.Positions[i], in.Positions[j] = in.Positions[j], in.Positions[i] })
+	reverse(len(in.ValidatorDeclarations), func(i, j int) {
+		in.ValidatorDeclarations[i], in.ValidatorDeclarations[j] = in.ValidatorDeclarations[j], in.ValidatorDeclarations[i]
+	})
+	reverse(len(in.SourceDeclarations), func(i, j int) {
+		in.SourceDeclarations[i], in.SourceDeclarations[j] = in.SourceDeclarations[j], in.SourceDeclarations[i]
+	})
+	reverse(len(in.Matches), func(i, j int) { in.Matches[i], in.Matches[j] = in.Matches[j], in.Matches[i] })
+	b, err := quoteset.Analyze(in, quoteset.DefaultLimits())
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := b.Summary()
+	if err != nil || !reflect.DeepEqual(got, want) {
+		t.Fatal("input permutation changed canonical output")
+	}
+	in.Scope = quoteset.Scope{}
+	in.Positions[0] = quoteset.Position{}
+	in.ValidatorDeclarations[0] = quoteset.ValidatorDeclaration{}
+	in.SourceDeclarations[0] = quoteset.SourceDeclaration{}
+	in.Matches[0] = quoteproof.CryptographicMatch{}
+	got.ValidatorWeights[0] = quoteset.UnverifiedValidatorWeight{}
+	got.Reports[0] = quoteset.UnverifiedReportRef{}
+	for _, retained := range []quoteset.UnverifiedAnalysis{a, b} {
+		s, err := retained.Summary()
+		if err != nil || !reflect.DeepEqual(s, want) {
+			t.Fatal("input/getter mutation changed private state")
+		}
+	}
+}
+func TestToolBudgetConfigurationAndCountEdges(t *testing.T) {
+	c, matches := baseline(t)
+	in, _, want := success(t, c, matches)
+	setters := []struct {
+		name string
+		set  func(*quoteset.Limits, uint32)
+	}{
+		{"positions", func(l *quoteset.Limits, n uint32) { l.MaxPositions = n }},
+		{"validators", func(l *quoteset.Limits, n uint32) { l.MaxValidators = n }},
+		{"sources", func(l *quoteset.Limits, n uint32) { l.MaxSources = n }},
+		{"reports", func(l *quoteset.Limits, n uint32) { l.MaxReports = n }},
+	}
+	for _, field := range setters {
+		for _, n := range []uint32{0, 16385} {
+			t.Run(field.name+"-config-"+strconv.FormatUint(uint64(n), 10), func(t *testing.T) {
+				l := quoteset.DefaultLimits()
+				field.set(&l, n)
+				a, err := quoteset.Analyze(in, l)
+				code(t, err, "LIMITS")
+				zero(t, a)
+			})
+		}
+	}
+	exact := quoteset.Limits{MaxPositions: uint32(len(in.Positions)), MaxValidators: uint32(len(in.ValidatorDeclarations)), MaxSources: uint32(len(in.SourceDeclarations)), MaxReports: uint32(len(in.Matches))}
+	a, err := quoteset.Analyze(in, exact)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := a.Summary()
+	if err != nil || !reflect.DeepEqual(s, want) {
+		t.Fatal("count equality did not preserve full result")
+	}
+	for _, field := range setters {
+		t.Run(field.name+"-count-plus-one", func(t *testing.T) {
+			more, _ := input(t, c, matches)
+			switch field.name {
+			case "positions":
+				more.Positions = append(more.Positions, more.Positions[0])
+			case "validators":
+				more.ValidatorDeclarations = append(more.ValidatorDeclarations, more.ValidatorDeclarations[0])
+			case "sources":
+				more.SourceDeclarations = append(more.SourceDeclarations, more.SourceDeclarations[0])
+			case "reports":
+				more.Matches = append(more.Matches, more.Matches[0])
+			}
+			a, err := quoteset.Analyze(more, exact)
+			code(t, err, "RESOURCE")
+			zero(t, a)
+		})
+	}
+}
+func TestOpaqueZeroAndRetainedMatchError(t *testing.T) {
+	zero(t, quoteset.UnverifiedAnalysis{})
+	c, matches := baseline(t)
+	in, _ := input(t, c, matches)
+	in.Matches = []quoteproof.CryptographicMatch{{}}
+	a, err := quoteset.Analyze(in, quoteset.DefaultLimits())
+	code(t, err, "MATCH")
+	zero(t, a)
+	var component *quoteproof.Error
+	if !errors.As(err, &component) || component.Code != "UNINITIALIZED_MATCH" {
+		t.Fatal("opaque match component error not retained")
+	}
+	if errors.Unwrap(err) == nil {
+		t.Fatal("missing component cause")
+	}
+}
+func TestConcurrentSummaryCopies(t *testing.T) {
+	c, matches := baseline(t)
+	_, a, want := success(t, c, matches)
+	var wg sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := 0; j < 8; j++ {
+				s, err := a.Summary()
+				if err != nil || !reflect.DeepEqual(s, want) {
+					t.Error("concurrent getter changed result")
+					return
+				}
+				s.ValidatorWeights[0].SuppliedWeightDecimal = "mutated copy"
+				s.Reports[0].ReportID[0] ^= 255
+			}
+		}()
+	}
+	wg.Wait()
+	s, err := a.Summary()
+	if err != nil || !reflect.DeepEqual(s, want) {
+		t.Fatal("concurrent caller mutation affected retained state")
+	}
+}
