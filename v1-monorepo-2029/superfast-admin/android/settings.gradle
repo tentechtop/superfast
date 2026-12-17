@@ -1,0 +1,12 @@
+pluginManagement { includeBuild("../../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'SuperfastAdmin'
+include ':app'
+include ':superfast-ai-access'
+project(':superfast-ai-access').projectDir = file('../../native/ai-access/android')
+include ':superfast-wallet-delivery'
+project(':superfast-wallet-delivery').projectDir = file('../../native/wallet-delivery/android')
+include ':superfast-wallet-observation'
+project(':superfast-wallet-observation').projectDir = file('../../native/wallet-observation/android')
+includeBuild('../../node_modules/@react-native/gradle-plugin')

@@ -1,0 +1,86 @@
+apply plugin: 'com.android.library'
+
+// Existing sources only. CMake verifies each provider tree against provider-lock.json.
+// Properties allow another checkout/cache layout without downloading or using old binaries.
+def repositoryRoot = file('../../..').canonicalFile
+def existingDirectory = { String propertyName, String relativePath ->
+    def configured = providers.gradleProperty(propertyName).orNull
+    def candidate = configured == null ? new File(repositoryRoot, relativePath) : new File(configured)
+    if (!candidate.isAbsolute()) candidate = new File(repositoryRoot, configured)
+    candidate = candidate.canonicalFile
+    if (!candidate.isDirectory()) {
+        throw new GradleException("Missing existing source directory for ${propertyName}")
+    }
+    candidate.path.replace('\\', '/')
+}
+def secpSource = existingDirectory('superfastObservationSecp256k1SourceDir',
+        '.build/native-signature-provider/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d')
+def mbedtlsSource = existingDirectory('superfastObservationMbedtlsSourceDir',
+        '.build/native-recovery-provider-2026-10-15/deps/source/mbedtls-3.6.7')
+def ethashSource = existingDirectory('superfastObservationEthashSourceDir',
+        '.build/native-recovery-provider-2026-10-15/deps/source/ethash-83bd5ad51acf7d7fdba215347cc805d51a194d2b')
+def utf8procSource = existingDirectory('superfastObservationUtf8procSourceDir',
+        '.build/native-recovery-full-2026-10-16/deps/source/utf8proc-1cb28a66ca79a0845e99433fd1056257456cef8b')
+// Required by the existing recovery CMake configure step; not a normal-target input.
+def publicVectors = existingDirectory('superfastObservationRecoveryVectorsDir',
+        '.build/native-recovery-full-2026-10-16/vectors')
+
+android {
+    namespace 'com.superfast.walletobservation'
+    compileSdk rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    ndkVersion rootProject.ext.ndkVersion
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+        externalNativeBuild {
+            cmake {
+                targets 'superfast_custody_observation'
+                arguments '-DANDROID_PLATFORM=android-24',
+                        "-DSECP256K1_SOURCE_DIR=${secpSource}",
+                        "-DMBEDTLS_SOURCE_DIR=${mbedtlsSource}",
+                        "-DETHASH_SOURCE_DIR=${ethashSource}",
+                        "-DUTF8PROC_SOURCE_DIR=${utf8procSource}",
+                        "-DNRF_VECTORS=${publicVectors}",
+                        '-DNH_BUILD_PUBLIC_TESTS=OFF',
+                        '-DNR_BUILD_MINIMUM_TEST=OFF',
+                        '-DNR_STATIC_PUBLIC_TEST=OFF'
+            }
+        }
+    }
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java', '../../wallet-custody/android/src/main/java']
+            // Real declarations required by the observer; never the write owner/Activity.
+            java.includes = [
+                    'com/superfast/walletobservation/CustodyObservationPackage.java',
+                    'com/superfast/walletobservation/CustodyObservationViewManager.java',
+                    'com/superfast/walletcustody/CustodyObservation.java',
+                    'com/superfast/walletcustody/CustodyObservationPanel.java',
+                    'com/superfast/walletcustody/CustodyObservationSummary.java',
+                    'com/superfast/walletcustody/CustodyObservationRequest.java',
+                    'com/superfast/walletcustody/AndroidVaultKeys.java',
+                    'com/superfast/walletcustody/AndroidVaultAead.java',
+                    'com/superfast/walletcustody/VaultAeadOperation.java'
+            ]
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path file('CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation('com.facebook.react:react-android')
+}

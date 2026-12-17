@@ -1,0 +1,319 @@
+<div id="sf-windows-design" aria-label="Superfast Windows 节点客户端设计">
+  <div class="sf-preview-label">Windows 桌面设计 <span>未接入节点 · 所有数据保持未连接状态</span></div>
+  <div class="sf-window">
+    <div class="sf-titlebar">
+      <div class="sf-title-brand"><span class="sf-logo-small"><i data-lucide="zap" aria-hidden="true"></i></span>Superfast Node</div>
+      <span class="sf-title-caption">节点控制台</span>
+      <div class="sf-window-symbols" aria-hidden="true"><i data-lucide="minus"></i><i data-lucide="square"></i><i data-lucide="x"></i></div>
+    </div>
+    <div class="sf-shell">
+      <aside class="sf-sidebar">
+        <div class="sf-brand"><span class="sf-logo"><i data-lucide="zap" aria-hidden="true"></i></span><div><strong>superfast</strong><span>节点管理</span></div></div>
+        <button class="sf-node-select cursor-interaction" data-route="nodes" type="button"><span class="sf-node-avatar"><i data-lucide="server" aria-hidden="true"></i></span><span><b data-current-node>未选择节点</b><small>添加或部署节点</small></span><i data-lucide="chevrons-up-down" aria-hidden="true"></i></button>
+        <nav aria-label="主导航" class="sf-nav">
+          <span class="sf-nav-label">节点运行</span>
+          <button class="sf-nav-item cursor-interaction" data-route="home" aria-current="page" type="button"><i data-lucide="layout-dashboard" aria-hidden="true"></i>首页</button>
+          <button class="sf-nav-item cursor-interaction" data-route="sync" type="button"><i data-lucide="refresh-cw" aria-hidden="true"></i>同步</button>
+          <button class="sf-nav-item cursor-interaction" data-route="network" type="button"><i data-lucide="network" aria-hidden="true"></i>网络</button>
+          <button class="sf-nav-item cursor-interaction" data-route="consensus" type="button"><i data-lucide="blocks" aria-hidden="true"></i>共识</button>
+          <button class="sf-nav-item cursor-interaction" data-route="validator" type="button"><i data-lucide="shield-check" aria-hidden="true"></i>验证者</button>
+          <span class="sf-nav-label">链上数据</span>
+          <button class="sf-nav-item cursor-interaction" data-route="explorer" type="button"><i data-lucide="scan-search" aria-hidden="true"></i>区块链</button>
+          <button class="sf-nav-item cursor-interaction" data-route="governance" type="button"><i data-lucide="vote" aria-hidden="true"></i>治理</button>
+          <span class="sf-nav-label">工作区</span>
+          <button class="sf-nav-item cursor-interaction" data-route="logs" type="button"><i data-lucide="file-text" aria-hidden="true"></i>日志</button>
+          <button class="sf-nav-item cursor-interaction" data-route="settings" type="button"><i data-lucide="settings-2" aria-hidden="true"></i>设置</button>
+        </nav>
+        <div class="sf-sidebar-foot"><span class="sf-status"><span class="sf-dot"></span>节点未连接</span><div class="sf-traffic"><span><i data-lucide="arrow-up" aria-hidden="true"></i>— <small>上传</small></span><span><i data-lucide="arrow-down" aria-hidden="true"></i>— <small>下载</small></span></div></div>
+      </aside>
+      <main class="sf-main">
+        <header class="sf-page-head">
+          <div><div class="sf-breadcrumb">工作区 <span>/</span> <span data-page-crumb>首页</span></div><h1 data-page-title>节点总览</h1></div>
+          <div class="sf-head-actions"><span class="sf-pill"><span class="sf-dot"></span>未连接</span><button class="sf-button sf-wallet-button cursor-interaction" data-route="login" type="button"><i data-lucide="wallet" aria-hidden="true"></i>钱包登录</button></div>
+        </header>
+        <div class="sf-page-body" data-page-body></div>
+        <footer class="sf-bottom"><span><i data-lucide="lock-keyhole" aria-hidden="true"></i>管理权限由绑定钱包确认</span><span>superfast-admin</span></footer>
+      </main>
+    </div>
+    <div class="sf-overlay" data-overlay hidden>
+      <section class="sf-dialog" role="dialog" aria-modal="true" aria-labelledby="sf-dialog-title">
+        <div class="sf-dialog-head"><div><span class="sf-eyebrow">节点连接</span><h2 id="sf-dialog-title">添加一个节点</h2></div><button class="sf-icon-button cursor-interaction" data-close-dialog aria-label="关闭" type="button"><i data-lucide="x" aria-hidden="true"></i></button></div>
+        <form data-node-form>
+          <label class="sf-field">节点名称<input name="connectionLabel" type="text" maxlength="48" required placeholder="为这个节点取个名称"></label>
+          <label class="sf-field">管理端点<input name="endpoint" type="url" maxlength="512" required placeholder="https://你的节点地址"></label>
+          <div class="sf-field-hint">连接目标需提供 Superfast 管理接口。</div>
+          <div class="sf-inline-note"><i data-lucide="wallet" aria-hidden="true"></i>添加连接后，用该节点绑定的钱包签名登录。</div>
+          <p class="sf-error" data-form-error role="alert" hidden></p>
+          <div class="sf-dialog-footer"><button class="sf-button cursor-interaction" data-close-dialog type="button">取消</button><button class="sf-button sf-primary cursor-interaction" type="submit">保存连接</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="sf-toast" data-toast role="status" hidden></div>
+  </div>
+</div>
+<style>
+#sf-windows-design{--sf-bg:#f4f6f9;--sf-panel:#fff;--sf-sidebar:#fafbfc;--sf-text:#1c2533;--sf-muted:#717c8e;--sf-border:#e6eaf0;--sf-blue:#2878eb;--sf-blue-soft:#eaf2ff;--sf-blue-text:#2064c9;--sf-radius:12px;--sf-pad:22px;--sf-gap:16px;--sf-nav-height:39px;color-scheme:light;font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--sf-text);font-size:14px;line-height:1.5;width:100%}
+#sf-windows-design *{box-sizing:border-box}
+#sf-windows-design [hidden]{display:none!important}
+#sf-windows-design button,#sf-windows-design input,#sf-windows-design select{font:inherit}
+#sf-windows-design button{color:inherit}
+#sf-windows-design button:disabled{opacity:.5;cursor:not-allowed}
+#sf-windows-design button:focus-visible,#sf-windows-design input:focus-visible,#sf-windows-design select:focus-visible{outline:3px solid #97bfff;outline-offset:3px}
+#sf-windows-design i,#sf-windows-design svg{width:18px;height:18px;flex-shrink:0}
+#sf-windows-design h1,#sf-windows-design h2,#sf-windows-design h3,#sf-windows-design p{margin:0}
+#sf-windows-design h1{font-size:23px;line-height:1.35;font-weight:650;letter-spacing:-.4px}
+#sf-windows-design h2{font-size:19px;font-weight:600}
+#sf-windows-design h3{font-size:14px;font-weight:600}
+#sf-windows-design .sf-preview-label{padding:0 2px 10px;color:var(--sf-muted);font-size:12px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#sf-windows-design .sf-window{position:relative;background:var(--sf-bg);border:1px solid #d8dee8;border-radius:12px;overflow:clip;min-height:768px;box-shadow:0 12px 45px #132c5010}
+#sf-windows-design .sf-titlebar{height:39px;display:flex;align-items:center;padding-left:15px;border-bottom:1px solid var(--sf-border);background:#fff;gap:16px;font-size:12px}
+#sf-windows-design .sf-title-brand{display:flex;gap:9px;align-items:center;font-weight:600}
+#sf-windows-design .sf-logo-small{display:grid;place-items:center;color:var(--sf-blue)}
+#sf-windows-design .sf-logo-small svg{width:15px;height:15px}
+#sf-windows-design .sf-title-caption{color:#919baa;flex:1}
+#sf-windows-design .sf-window-symbols{display:flex;align-items:center;gap:25px;padding:0 16px;color:#697586}
+#sf-windows-design .sf-window-symbols svg{width:12px;height:12px}
+#sf-windows-design .sf-shell{display:grid;grid-template-columns:204px minmax(0,1fr);min-height:728px}
+#sf-windows-design .sf-sidebar{background:var(--sf-sidebar);border-right:1px solid var(--sf-border);padding:24px 13px 16px;display:flex;flex-direction:column;min-width:0}
+#sf-windows-design .sf-brand{display:flex;align-items:center;gap:11px;padding:0 9px 24px}
+#sf-windows-design .sf-brand strong{display:block;font-size:21px;font-weight:650;letter-spacing:-.7px}
+#sf-windows-design .sf-brand span:not(.sf-logo){display:block;color:var(--sf-muted);font-size:12px;margin-top:1px}
+#sf-windows-design .sf-logo{background:var(--sf-blue);width:37px;height:37px;display:grid;place-items:center;border-radius:11px;color:#fff;box-shadow:0 4px 9px #2878eb25}
+#sf-windows-design .sf-logo svg{width:23px;height:23px}
+#sf-windows-design .sf-node-select{background:#fff;border:1px solid var(--sf-border);border-radius:10px;padding:11px 9px;display:flex;align-items:center;gap:8px;text-align:left;width:100%;margin-bottom:14px}
+#sf-windows-design .sf-node-select>span:nth-child(2){flex:1;min-width:0}
+#sf-windows-design .sf-node-select b{font-size:12px;font-weight:600;display:block;overflow-wrap:anywhere}
+#sf-windows-design .sf-node-select small{font-size:11px;color:var(--sf-muted);display:block;margin-top:2px}
+#sf-windows-design .sf-node-select>svg{width:13px;height:13px;color:#909bad}
+#sf-windows-design .sf-node-avatar{background:#f1f4f8;color:#78859a;width:28px;height:30px;display:grid;place-items:center;border-radius:7px;flex-shrink:0}
+#sf-windows-design .sf-node-avatar svg{width:16px;height:16px}
+#sf-windows-design .sf-nav{display:flex;flex-direction:column;gap:4px}
+#sf-windows-design .sf-nav-label{font-size:11px;color:#8a95a5;letter-spacing:.4px;padding:12px 13px 4px}
+#sf-windows-design .sf-nav-item{height:var(--sf-nav-height);display:flex;gap:12px;align-items:center;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#536073;text-align:left;font-size:13px}
+#sf-windows-design .sf-nav-item:hover{background:#f0f3f8}
+#sf-windows-design .sf-nav-item[aria-current="page"]{background:var(--sf-blue-soft);color:var(--sf-blue-text);font-weight:600}
+#sf-windows-design .sf-sidebar-foot{margin-top:auto;padding:25px 10px 0;color:var(--sf-muted);font-size:11px}
+#sf-windows-design .sf-status{display:flex;align-items:center;gap:7px}
+#sf-windows-design .sf-dot{width:6px;height:6px;background:#9aa7b7;border-radius:50%;flex-shrink:0;display:inline-block}
+#sf-windows-design .sf-traffic{display:flex;border-top:1px solid var(--sf-border);padding-top:13px;margin-top:12px;gap:22px}
+#sf-windows-design .sf-traffic>span{display:flex;align-items:center;gap:5px}
+#sf-windows-design .sf-traffic svg{width:12px;height:12px}
+#sf-windows-design .sf-traffic small{font-size:10px}
+#sf-windows-design .sf-main{display:flex;flex-direction:column;min-width:0}
+#sf-windows-design .sf-page-head{padding:24px var(--sf-pad) 21px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--sf-border)}
+#sf-windows-design .sf-breadcrumb{display:flex;gap:9px;color:#8e98a7;font-size:11px;margin-bottom:8px}
+#sf-windows-design .sf-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#sf-windows-design .sf-pill{font-size:11px;border:1px solid var(--sf-border);border-radius:30px;padding:5px 9px;display:inline-flex;align-items:center;gap:6px;background:#fafbfc;color:#737e8e;white-space:nowrap}
+#sf-windows-design .sf-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe5ef;border-radius:7px;min-height:34px;padding:7px 12px;background:#fff;font-size:12px;font-weight:500;white-space:normal;text-align:center}
+#sf-windows-design .sf-button svg{width:15px;height:15px}
+#sf-windows-design .sf-button:hover:not(:disabled){background:#f3f6fb;border-color:#cbd6e6}
+#sf-windows-design .sf-primary{background:var(--sf-blue);border-color:var(--sf-blue);color:#fff}
+#sf-windows-design .sf-primary:hover:not(:disabled){background:#1e6cd8;border-color:#1e6cd8}
+#sf-windows-design .sf-text-button{border:0;background:transparent;color:var(--sf-blue-text);padding:0;display:inline-flex;align-items:center;gap:5px;font-size:12px}
+#sf-windows-design .sf-text-button svg{width:14px;height:14px}
+#sf-windows-design .sf-page-body{padding:var(--sf-pad);display:flex;flex-direction:column;gap:var(--sf-gap);flex:1}
+#sf-windows-design .sf-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px var(--sf-pad);border-top:1px solid var(--sf-border);color:#8993a2;font-size:10px}
+#sf-windows-design .sf-bottom span:first-child{display:flex;align-items:center;gap:6px}
+#sf-windows-design .sf-bottom svg{width:12px;height:12px}
+#sf-windows-design .sf-welcome{background:linear-gradient(100deg,#edf4ff,#f9fbff);border:1px solid #dce8fb;display:flex;align-items:center;padding:20px;gap:15px;border-radius:var(--sf-radius);flex-wrap:wrap}
+#sf-windows-design .sf-welcome-symbol{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--sf-blue);box-shadow:0 3px 12px #2864a711;flex-shrink:0}
+#sf-windows-design .sf-welcome-symbol svg{width:21px;height:21px}
+#sf-windows-design .sf-welcome-copy{flex:1;min-width:160px}
+#sf-windows-design .sf-welcome h2{font-size:16px;margin-bottom:5px}
+#sf-windows-design .sf-welcome p{font-size:12px;color:#73829b}
+#sf-windows-design .sf-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#sf-windows-design .sf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#sf-windows-design .sf-metric{background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius);padding:15px;min-width:0}
+#sf-windows-design .sf-metric-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sf-muted)}
+#sf-windows-design .sf-metric-top svg{width:15px;height:15px;color:#8b9bb0}
+#sf-windows-design .sf-metric-value{font-size:27px;line-height:1.3;font-weight:550;margin:13px 0 7px;font-variant-numeric:tabular-nums;color:#8c99ab}
+#sf-windows-design .sf-metric small{font-size:10px;color:#8c98a8;display:block}
+#sf-windows-design .sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sf-gap)}
+#sf-windows-design .sf-panel{background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius);min-width:0}
+#sf-windows-design .sf-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid #edf0f4}
+#sf-windows-design .sf-panel-heading{display:flex;align-items:center;gap:10px;min-width:0}
+#sf-windows-design .sf-panel-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;color:var(--sf-blue);background:#edf4ff;flex-shrink:0}
+#sf-windows-design .sf-panel-icon svg{width:16px;height:16px}
+#sf-windows-design .sf-panel-body{padding:4px 17px 9px}
+#sf-windows-design .sf-kv{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f2f6;font-size:12px}
+#sf-windows-design .sf-kv:last-child{border-bottom:0}
+#sf-windows-design .sf-kv>span:first-child{color:#758095}
+#sf-windows-design .sf-kv>span:last-child{text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sf-windows-design .sf-unknown{color:#929cac}
+#sf-windows-design .sf-empty{padding:34px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;min-height:185px}
+#sf-windows-design .sf-empty-symbol{display:grid;place-items:center;width:42px;height:42px;background:#f4f7fb;border:1px solid #edf1f5;color:#9ba8ba;border-radius:12px;margin-bottom:2px}
+#sf-windows-design .sf-empty-symbol svg{width:21px;height:21px}
+#sf-windows-design .sf-empty strong{font-weight:500;font-size:13px}
+#sf-windows-design .sf-empty p{color:#8b97a7;font-size:11px;max-width:290px}
+#sf-windows-design .sf-empty .sf-button{margin-top:6px}
+#sf-windows-design .sf-note{background:#f9fbfd;border:1px solid var(--sf-border);border-radius:8px;padding:12px 14px;font-size:12px;color:#748195;display:flex;align-items:center;gap:9px}
+#sf-windows-design .sf-note svg{width:16px;height:16px}
+#sf-windows-design .sf-section-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:2px}
+#sf-windows-design .sf-section-intro p{font-size:12px;color:var(--sf-muted);margin-top:6px}
+#sf-windows-design .sf-table-wrap{width:100%;overflow-x:auto}
+#sf-windows-design table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}
+#sf-windows-design th{font-weight:500;color:#8490a3;background:#fafbfd;padding:13px 17px;border-bottom:1px solid var(--sf-border);white-space:nowrap}
+#sf-windows-design td{padding:13px 17px;border-bottom:1px solid #f0f3f7}
+#sf-windows-design .sf-table-empty{min-height:215px}
+#sf-windows-design .sf-search{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+#sf-windows-design .sf-search input{flex:1;min-width:140px}
+#sf-windows-design input,#sf-windows-design select{min-height:38px;border:1px solid #dfe5ee;border-radius:7px;background:#fff;padding:8px 10px;color:var(--sf-text);max-width:100%;min-width:0}
+#sf-windows-design input::placeholder{color:#9da7b5}
+#sf-windows-design .sf-tabs{display:flex;gap:6px;flex-wrap:wrap}
+#sf-windows-design .sf-tab{font-size:12px;background:transparent;border:0;border-radius:7px;padding:7px 11px;color:#8290a2}
+#sf-windows-design .sf-tab[aria-pressed="true"]{background:#edf4ff;color:var(--sf-blue-text);font-weight:600}
+#sf-windows-design .sf-log-empty{min-height:285px;background:#fbfcfe}
+#sf-windows-design .sf-login-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--sf-gap)}
+#sf-windows-design .sf-login-copy{padding:28px}
+#sf-windows-design .sf-login-copy .sf-eyebrow{margin-bottom:12px;display:block}
+#sf-windows-design .sf-login-copy h2{font-size:23px;line-height:1.5;margin-bottom:10px}
+#sf-windows-design .sf-login-copy>p{color:var(--sf-muted);font-size:12px;margin-bottom:22px}
+#sf-windows-design .sf-eyebrow{font-size:11px;letter-spacing:1px;color:#8b99af}
+#sf-windows-design .sf-login-step{display:flex;gap:10px;align-items:flex-start;padding:12px 0;font-size:12px}
+#sf-windows-design .sf-step-number{width:22px;height:22px;border-radius:50%;border:1px solid var(--sf-border);display:grid;place-items:center;color:#8796aa;flex-shrink:0;font-size:11px}
+#sf-windows-design .sf-login-step p{color:#8a97a8;font-size:11px;margin-top:4px}
+#sf-windows-design .sf-qr{width:186px;max-width:100%;aspect-ratio:1;border:1px dashed #d7e1ef;border-radius:12px;background:#f9fbfe;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#96a5bb;margin:8px 0 2px;padding:16px}
+#sf-windows-design .sf-qr svg{width:47px;height:47px;stroke-width:1.3}
+#sf-windows-design .sf-qr span{font-size:11px}
+#sf-windows-design .sf-qr-area{padding:27px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+#sf-windows-design .sf-qr-area h3{font-size:15px}
+#sf-windows-design .sf-qr-area p{color:#8b97a7;font-size:11px}
+#sf-windows-design .sf-qr-area>.sf-button{margin-top:5px}
+#sf-windows-design .sf-stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 9px}
+#sf-windows-design .sf-step-tab{display:flex;align-items:center;gap:9px;padding:13px;background:#fff;border:1px solid var(--sf-border);border-radius:10px;text-align:left;font-size:12px}
+#sf-windows-design .sf-step-tab[aria-pressed="true"]{border-color:#a9c8fa;background:#f2f7ff;color:var(--sf-blue-text)}
+#sf-windows-design .sf-step-tab small{font-variant-numeric:tabular-nums;font-size:11px}
+#sf-windows-design .sf-form-panel{padding:25px;max-width:650px;width:100%;align-self:center}
+#sf-windows-design .sf-form-panel>p{font-size:12px;color:var(--sf-muted);margin:8px 0 25px}
+#sf-windows-design .sf-field{display:flex;flex-direction:column;gap:8px;margin:17px 0;font-size:12px;font-weight:500}
+#sf-windows-design .sf-field-hint{font-size:11px;color:#8b96a8}
+#sf-windows-design .sf-form-bottom{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--sf-border);margin-top:25px;padding-top:19px;color:#8896a8;font-size:11px}
+#sf-windows-design .sf-overlay{position:absolute;inset:39px 0 0;z-index:10;background:#19294045;backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:55px 20px}
+#sf-windows-design .sf-dialog{background:#fff;width:440px;max-width:100%;border:1px solid #d6deea;border-radius:16px;padding:25px;box-shadow:0 18px 65px #122b4030}
+#sf-windows-design .sf-dialog-head{display:flex;gap:12px;justify-content:space-between;margin-bottom:23px}
+#sf-windows-design .sf-dialog-head h2{margin-top:7px}
+#sf-windows-design .sf-icon-button{border:0;background:#f4f6f9;border-radius:8px;display:grid;place-items:center;width:29px;height:29px;flex-shrink:0}
+#sf-windows-design .sf-inline-note{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.6;color:#74839c;background:#f3f7fd;border-radius:8px;padding:12px;margin-top:20px}
+#sf-windows-design .sf-inline-note svg{width:15px;height:15px;margin-top:1px}
+#sf-windows-design .sf-dialog-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:23px}
+#sf-windows-design .sf-error{color:#c34848;font-size:12px;margin-top:12px}
+#sf-windows-design .sf-setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid #f0f2f6;font-size:12px}
+#sf-windows-design .sf-setting-row:last-child{border-bottom:0}
+#sf-windows-design .sf-setting-row small{font-size:11px;display:block;color:#8b97a8;margin-top:4px}
+#sf-windows-design .sf-setting-row select{min-height:32px;font-size:12px;max-width:150px}
+#sf-windows-design .sf-toast{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:#243047;color:#fff;box-shadow:0 8px 25px #182e4130;font-size:12px;z-index:20}
+#sf-windows-design .sf-profile-card{display:flex;align-items:center;gap:15px;padding:20px}
+#sf-windows-design .sf-profile-card .sf-profile-info{flex:1;min-width:0}
+#sf-windows-design .sf-profile-card h3{margin-bottom:4px}
+#sf-windows-design .sf-profile-card p{font-size:11px;color:#8592a4;overflow-wrap:anywhere}
+#sf-windows-design .sf-profile-card .sf-node-avatar{width:37px;height:39px}
+#sf-windows-design .sf-profile-bottom{padding:13px 20px;border-top:1px solid var(--sf-border);display:flex;justify-content:space-between;font-size:11px;color:var(--sf-muted);gap:14px}
+@media(min-width:1250px){#sf-windows-design .sf-shell{grid-template-columns:220px minmax(0,1fr)}#sf-windows-design .sf-page-body{padding:26px}#sf-windows-design .sf-page-head{padding:28px 26px}}
+@media(max-width:900px){#sf-windows-design .sf-shell{grid-template-columns:168px minmax(0,1fr)}#sf-windows-design .sf-sidebar{padding-left:9px;padding-right:9px}#sf-windows-design .sf-brand{gap:8px;padding-left:6px}#sf-windows-design .sf-brand strong{font-size:18px}#sf-windows-design .sf-welcome{padding:16px}#sf-windows-design .sf-welcome .sf-actions{width:100%;padding-left:57px}#sf-windows-design .sf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#sf-windows-design .sf-login-layout{grid-template-columns:1fr}#sf-windows-design .sf-login-copy h2{font-size:20px}}
+@media(max-width:640px){#sf-windows-design .sf-shell{grid-template-columns:56px minmax(0,1fr)}#sf-windows-design .sf-sidebar{padding:16px 6px}#sf-windows-design .sf-brand{padding:0 3px 18px}#sf-windows-design .sf-logo{width:36px;height:36px}#sf-windows-design .sf-brand>div,#sf-windows-design .sf-node-select,#sf-windows-design .sf-nav-label,#sf-windows-design .sf-sidebar-foot{display:none}#sf-windows-design .sf-nav-item{font-size:0;padding:0;justify-content:center;height:43px;gap:0}#sf-windows-design .sf-nav-item svg{width:19px;height:19px}#sf-windows-design .sf-nav{gap:7px}#sf-windows-design .sf-grid{grid-template-columns:1fr}#sf-windows-design .sf-page-head{padding:18px 14px;align-items:flex-start;flex-direction:column;gap:12px}#sf-windows-design .sf-head-actions{justify-content:flex-start}#sf-windows-design .sf-page-body{padding:14px}#sf-windows-design .sf-welcome .sf-actions{padding-left:0}#sf-windows-design .sf-metric{padding:12px}#sf-windows-design .sf-metric-top{font-size:10px;gap:5px}#sf-windows-design .sf-metric-top svg{width:13px;height:13px}#sf-windows-design .sf-bottom{padding:12px 14px;flex-wrap:wrap;font-size:10px}#sf-windows-design .sf-bottom>span:last-child{display:none}#sf-windows-design .sf-title-caption{display:none}#sf-windows-design .sf-titlebar{justify-content:space-between}#sf-windows-design .sf-window-symbols{gap:15px}#sf-windows-design .sf-stepper{grid-template-columns:1fr}#sf-windows-design .sf-step-tab{padding:9px}#sf-windows-design .sf-login-copy,#sf-windows-design .sf-form-panel{padding:20px}#sf-windows-design .sf-dialog{padding:20px}#sf-windows-design .sf-profile-card{flex-wrap:wrap}#sf-windows-design .sf-setting-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){#sf-windows-design .sf-button,#sf-windows-design .sf-nav-item{transition:background .15s,border-color .15s}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('sf-windows-design');
+  var body=root.querySelector('[data-page-body]');
+  var overlay=root.querySelector('[data-overlay]');
+  var form=root.querySelector('[data-node-form]');
+  var toastTimer,previousFocus;
+  var state={page:'home',step:'config',density:'标准',radius:12,profiles:[],selected:null};
+  var titles={home:['首页','节点总览'],nodes:['节点','我的节点'],sync:['同步','链同步'],network:['网络','P2P 网络'],consensus:['共识','共识状态'],validator:['验证者','验证者管理'],explorer:['区块链','区块链浏览'],governance:['治理','链上治理'],logs:['日志','运行日志'],settings:['设置','设置'],deploy:['部署','部署本机节点'],login:['登录','钱包签名登录']};
+  function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function icon(name){return '<i data-lucide="'+name+'" aria-hidden="true"></i>';}
+  function button(text,route,primary){return '<button type="button" class="sf-button cursor-interaction '+(primary?'sf-primary':'')+'" data-route="'+route+'">'+text+'</button>';}
+  function empty(symbol,title,copy,action){return '<div class="sf-empty"><span class="sf-empty-symbol">'+icon(symbol)+'</span><strong>'+title+'</strong><p>'+copy+'</p>'+(action||'')+'</div>';}
+  function rows(values){return '<div class="sf-panel-body">'+values.map(function(v){return '<div class="sf-kv"><span>'+v[0]+'</span><span class="sf-unknown">'+v[1]+'</span></div>';}).join('')+'</div>';}
+  function panel(title,symbol,content,link){return '<section class="sf-panel"><div class="sf-panel-head"><div class="sf-panel-heading"><span class="sf-panel-icon">'+icon(symbol)+'</span><h3>'+title+'</h3></div>'+(link||'')+'</div>'+content+'</section>';}
+  function metric(label,symbol,copy){return '<div class="sf-metric"><div class="sf-metric-top">'+icon(symbol)+'<span>'+label+'</span></div><div class="sf-metric-value">—</div><small>'+copy+'</small></div>';}
+  function note(text){return '<div class="sf-note">'+icon('info')+'<span>'+text+'</span></div>';}
+  function link(text,route){return '<button type="button" class="sf-text-button cursor-interaction" data-route="'+route+'">'+text+icon('arrow-up-right')+'</button>';}
+  function guard(){return note('连接节点并用绑定钱包签名登录后，可查看私有运行数据和执行管理操作。');}
+  function table(headers,symbol,title,copy){return '<section class="sf-panel"><div class="sf-table-wrap"><table><thead><tr>'+headers.map(function(h){return '<th scope="col">'+h+'</th>';}).join('')+'</tr></thead></table></div>'+empty(symbol,title,copy)+'</section>';}
+  function home(){
+    return '<section class="sf-welcome"><div class="sf-welcome-symbol">'+icon('server')+'</div><div class="sf-welcome-copy"><h2>连接节点，开始管理</h2><p>部署本机节点，或连接已有节点。用绑定钱包确认管理身份。</p></div><div class="sf-actions"><button type="button" class="sf-button sf-primary cursor-interaction" data-add-node>'+icon('plus')+'添加节点</button>'+button('部署本机节点','deploy',false)+'</div></section>'+
+      '<div class="sf-metrics">'+metric('节点运行状态','activity','等待连接节点')+metric('最终确认高度','blocks','连接后读取链上状态')+metric('P2P 连接','network','尚未获取对等连接')+metric('CPU 使用率','cpu','尚未读取资源数据')+'</div>'+
+      '<div class="sf-grid">'+panel('同步与共识','refresh-cw',rows([['网络','未读取'],['链头高度','—'],['最终确认高度','—'],['生效协议','未读取']]),link('详情','sync'))+panel('网络活动','chart-no-axes-combined',empty('radio','暂无网络数据','连接节点后查看实时收发速率与历史流量。'),link('连接','network'))+'</div>'+
+      '<div class="sf-grid">'+panel('节点与系统','server-cog',rows([['节点版本','未读取'],['运行角色','未读取'],['数据目录','未读取'],['运行时间','—']]),link('设置','settings'))+panel('管理钱包','wallet',empty('scan-line','尚未绑定管理钱包','首次部署时，用同一网络内的钱包扫码并签名绑定。',button('查看绑定流程','deploy',false)),link('登录','login'))+'</div>';
+  }
+  function nodes(){
+    var cards=state.profiles.length?state.profiles.map(function(p){return '<section class="sf-panel"><div class="sf-profile-card"><span class="sf-node-avatar">'+icon('server')+'</span><div class="sf-profile-info"><h3>'+esc(p.name)+'</h3><p>'+esc(p.endpoint)+'</p></div><button type="button" class="sf-button cursor-interaction" data-select-profile="'+p.id+'">选择节点</button></div><div class="sf-profile-bottom"><span class="sf-status"><span class="sf-dot"></span>未连接</span><span>尚未建立管理会话</span></div></section>';}).join(''):panel('已保存的连接','server',empty('server','还没有节点连接','添加一个已有节点，或开始部署本机节点。','<button type="button" class="sf-button sf-primary cursor-interaction" data-add-node>'+icon('plus')+'添加节点</button>'));
+    return '<div class="sf-section-intro"><div><h2>连接你的节点</h2><p>每个节点独立确认身份、网络和管理权限。</p></div><div class="sf-actions"><button type="button" class="sf-button sf-primary cursor-interaction" data-add-node>'+icon('plus')+'添加节点</button>'+button('部署本机节点','deploy',false)+'</div></div>'+cards+note('保存地址仅创建连接配置；节点状态与管理权限需要实际连接和签名验证。');
+  }
+  function deployment(){
+    var steps='<div class="sf-stepper">'+[['config','01','配置节点'],['bind','02','绑定钱包'],['login','03','签名登录']].map(function(s){return '<button class="sf-step-tab cursor-interaction" type="button" data-step="'+s[0]+'" aria-pressed="'+(state.step===s[0])+'"><small>'+s[1]+'</small>'+s[2]+'</button>';}).join('')+'</div>';
+    if(state.step==='bind'){return steps+binding(false);}
+    if(state.step==='login'){return steps+binding(true);}
+    return steps+'<section class="sf-panel sf-form-panel"><span class="sf-eyebrow">本机部署</span><h2>先为节点准备一个工作空间</h2><p>选择目标网络与数据目录，随后绑定你的管理钱包。</p><form data-deploy-form><label class="sf-field">目标网络<select name="chain" required><option value="">选择网络</option><option>测试网 1</option><option>测试网 2</option><option>测试网 3</option><option>主网</option></select></label><label class="sf-field">节点数据目录<input name="directory" required placeholder="输入本机数据目录" maxlength="512"></label><div class="sf-field-hint">账本、链上状态与节点恢复记录保存在这里。</div><div class="sf-form-bottom"><span>下一步：用手机钱包扫码绑定</span><button type="submit" class="sf-button sf-primary cursor-interaction">继续'+icon('arrow-right')+'</button></div></form></section>'+note('网络身份、实际路径和部署结果须由节点确认；当前尚无节点运行数据。');
+  }
+  function binding(login){
+    var target=state.profiles.find(function(p){return p.id===state.selected;});
+    var title=login?'用钱包确认管理身份':'绑定你的管理钱包';
+    var copy=login?'使用该节点已绑定的钱包签名登录。登录仅确认节点管理身份。':'用与节点处于同一网络的钱包扫码，核对节点身份后确认绑定。';
+    return '<div class="sf-login-layout"><section class="sf-panel sf-login-copy"><span class="sf-eyebrow">'+(login?'钱包登录':'节点所有者绑定')+'</span><h2>'+title+'</h2><p>'+copy+'</p>'+
+      [['确认节点','核对连接的节点与目标网络。'],['钱包扫码','在 Superfast 钱包内查看请求用途。'],['确认签名','私钥保留在钱包，绑定和登录不收链上手续费。']].map(function(s,i){return '<div class="sf-login-step"><span class="sf-step-number">'+(i+1)+'</span><div>'+s[0]+'<p>'+s[1]+'</p></div></div>';}).join('')+
+      rows([['当前节点',target?esc(target.name):'未选择'],['管理地址','尚未读取'],['连接状态','未连接']])+'</section><section class="sf-panel sf-qr-area"><span class="sf-panel-icon">'+icon(login?'key-round':'scan-line')+'</span><h3>'+(login?'扫描登录请求':'扫描绑定二维码')+'</h3><div class="sf-qr">'+icon('scan-line')+'<span>等待节点生成二维码</span></div><p>节点上线后显示短时、一次性的签名请求。</p><button class="sf-button sf-primary" type="button" disabled>等待节点连接</button>'+link('配置节点连接','nodes')+'</section></div>'+note('绑定签名、登录签名和链上交易签名分别确认，登录不授予后台自动交易权限。');
+  }
+  function generic(route){
+    if(route==='sync'){return guard()+'<div class="sf-metrics">'+metric('链头高度','blocks','尚未读取')+metric('本机验证高度','check-check','尚未读取')+metric('最终确认高度','shield-check','尚未读取')+metric('同步进度','refresh-cw','尚未读取')+'</div><div class="sf-grid">'+panel('同步任务','refresh-cw',empty('refresh-cw','尚未开始同步','节点连接后显示当前任务、目标高度与恢复进度。'))+panel('状态验证','shield-check',rows([['网络标识','未读取'],['创世哈希','未读取'],['当前状态根','—'],['检查点','未读取']]))+'</div>';}
+    if(route==='network'){return guard()+'<div class="sf-metrics">'+metric('对等连接','network','尚未读取')+metric('上传速率','arrow-up','— KB/s')+metric('下载速率','arrow-down','— KB/s')+metric('队列状态','list-filter','尚未读取')+'</div>'+table(['对等节点','传输','路径','状态','收发量'],'network','暂无对等连接数据','连接节点后查看 QUIC/TCP、直连或中继路径。');}
+    if(route==='consensus'){return guard()+'<div class="sf-grid">'+panel('高度与最终确认','blocks',rows([['当前高度','—'],['当前 view','—'],['QC 阶段','未读取'],['最终确认延迟','—']]))+panel('有效质押权重','scale',rows([['当前有效总权重','—'],['QC 签名权重','—'],['有效集合','未读取'],['规则生效高度','—']]))+'</div>'+panel('共识参与记录','shield-check',empty('blocks','尚无共识记录','来自实际节点的证书、投票和缺席记录将在此显示。'));}
+    if(route==='validator'){return guard()+'<div class="sf-grid">'+panel('验证者身份','shield-check',rows([['验证者公钥','尚未读取'],['资格状态','尚未读取'],['注册状态','尚未读取'],['共识参与状态','尚未读取']]))+panel('本金与权益','wallet',rows([['自有有效质押','—'],['关联委托质押','—'],['待领取奖励','—'],['退出进度','尚未读取']]))+'</div>'+note('质押、领取、退出等链上操作都需要钱包逐笔查看详情并确认签名。')+panel('验证者操作','shield-check',empty('wallet','请先连接节点并登录','显示真实资格和余额后，再准备相应链上交易。',button('钱包登录','login',true)));}
+    if(route==='governance'){return '<div class="sf-section-intro"><div><h2>参与链上决策</h2><p>查看提案、票权快照、投票期限与规则生效高度。</p></div><button type="button" class="sf-button" disabled>'+icon('plus')+'发起提案</button></div><div class="sf-tabs" aria-label="提案状态"><button type="button" class="sf-tab cursor-interaction" aria-pressed="true" data-filter="全部">全部</button><button type="button" class="sf-tab cursor-interaction" aria-pressed="false" data-filter="表决中">表决中</button><button type="button" class="sf-tab cursor-interaction" aria-pressed="false" data-filter="已结束">已结束</button></div>'+table(['提案','类型','状态','截止高度','生效高度'],'vote','尚未获取提案','连接节点后显示真实提案，未投票者仍计入票权总量。')+note('提案与投票属于链上操作；签名登录不代替交易确认。');}
+    if(route==='explorer'){return '<form class="sf-search" data-search-form><input name="query" required aria-label="查询区块、交易或地址" placeholder="输入区块高度、交易哈希或账户地址"><button class="sf-button sf-primary cursor-interaction" type="submit">'+icon('search')+'查询</button></form><div class="sf-tabs" aria-label="浏览内容"><button class="sf-tab cursor-interaction" type="button" aria-pressed="true" data-filter="区块">区块</button><button class="sf-tab cursor-interaction" type="button" aria-pressed="false" data-filter="交易">交易</button><button class="sf-tab cursor-interaction" type="button" aria-pressed="false" data-filter="合约">合约</button></div>'+table(['高度 / 标识','最终确认','交易数','规则'],'blocks','暂无链上数据','连接兼容节点后查看区块、交易回执和合约事件。');}
+    if(route==='logs'){return guard()+'<div class="sf-section-intro"><div class="sf-tabs"><button class="sf-tab cursor-interaction" aria-pressed="true" type="button" data-filter="全部日志">全部日志</button><button class="sf-tab cursor-interaction" aria-pressed="false" type="button" data-filter="错误">错误</button><button class="sf-tab cursor-interaction" aria-pressed="false" type="button" data-filter="警告">警告</button></div><div class="sf-actions"><button class="sf-button" disabled type="button">'+icon('pause')+'暂停</button><button class="sf-button" disabled type="button">'+icon('download')+'导出诊断</button></div></div><section class="sf-panel sf-log-empty">'+empty('file-text','日志尚未连接','节点端运行日志将在这里显示，不记录钱包秘密或会话令牌。')+'</section>';}
+    return '';
+  }
+  function settings(){
+    return '<div class="sf-grid">'+panel('界面偏好','panels-top-left','<div class="sf-panel-body"><label class="sf-setting-row"><span>信息密度<small>控制卡片间距与侧栏高度</small></span><select data-density><option'+(state.density==='标准'?' selected':'')+'>标准</option><option'+(state.density==='紧凑'?' selected':'')+'>紧凑</option></select></label><div class="sf-setting-row"><span>窗口关闭行为<small>节点核心继续在后台运行</small></span><span>收进托盘</span></div><div class="sf-setting-row"><span>桌面外观<small>浅灰背景、白色表面与蓝色重点</small></span><span>浅色</span></div></div>')+panel('节点运行设置','server-cog',rows([['数据目录','连接后读取'],['存储引擎','连接后读取'],['开机启动','尚未读取'],['运行方式','尚未读取']]))+'</div>'+panel('管理与授权','key-round',rows([['当前管理钱包','尚未读取'],['会话状态','未登录'],['节点身份','尚未验证']]),link('钱包登录','login'))+note('修改节点配置需实际连接并验证管理权限；停止节点是单独的操作，不随窗口关闭执行。');
+  }
+  function paintIcons(){if(globalThis.lucide){globalThis.lucide.createIcons({attrs:{width:18,height:18}});}}
+  function applyDesign(){root.style.setProperty('--sf-radius',Math.min(18,Math.max(6,state.radius))+'px');root.style.setProperty('--sf-pad',state.density==='紧凑'?'17px':'22px');root.style.setProperty('--sf-gap',state.density==='紧凑'?'12px':'16px');root.style.setProperty('--sf-nav-height',state.density==='紧凑'?'35px':'39px');}
+  function render(){
+    var title=titles[state.page]||titles.home;
+    root.querySelector('[data-page-title]').textContent=title[1];
+    root.querySelector('[data-page-crumb]').textContent=title[0];
+    root.querySelectorAll('.sf-nav-item').forEach(function(b){if(b.dataset.route===state.page){b.setAttribute('aria-current','page');}else{b.removeAttribute('aria-current');}});
+    var profile=state.profiles.find(function(p){return p.id===state.selected;});
+    root.querySelector('[data-current-node]').textContent=profile?profile.name:'未选择节点';
+    body.innerHTML=state.page==='home'?home():state.page==='nodes'?nodes():state.page==='deploy'?deployment():state.page==='login'?binding(true):state.page==='settings'?settings():generic(state.page);
+    applyDesign();paintIcons();
+  }
+  function save(){if(window.openai&&window.openai.setWidgetState){window.openai.setWidgetState({modelContent:{page:state.page,density:state.density,cornerRadius:state.radius},privateContent:{page:state.page,step:state.step,density:state.density,radius:state.radius,profiles:state.profiles,selected:state.selected}}).catch(function(){});}}
+  function hydrate(saved){var p=saved&&saved.privateContent;if(!p||typeof p!=='object'){return;}if(titles[p.page])state.page=p.page;if(['config','bind','login'].includes(p.step))state.step=p.step;if(['标准','紧凑'].includes(p.density))state.density=p.density;if(typeof p.radius==='number'&&Number.isFinite(p.radius))state.radius=p.radius;if(Array.isArray(p.profiles))state.profiles=p.profiles.slice(0,12).filter(function(n){return n&&typeof n.id==='string'&&typeof n.name==='string'&&typeof n.endpoint==='string'&&n.name.length<=48&&n.endpoint.length<=512;});if(typeof p.selected==='string')state.selected=p.selected;}
+  function toast(text){var el=root.querySelector('[data-toast]');el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.hidden=true;},3000);}
+  function openDialog(){previousFocus=document.activeElement;overlay.hidden=false;root.querySelector('.sf-shell').inert=true;form.reset();root.querySelector('[data-form-error]').hidden=true;form.elements.connectionLabel.focus();}
+  function closeDialog(){overlay.hidden=true;root.querySelector('.sf-shell').inert=false;if(previousFocus&&previousFocus.isConnected)previousFocus.focus();}
+  root.addEventListener('click',function(e){
+    var el=e.target.closest('button');if(!el||el.disabled)return;
+    if(el.type==='submit'&&el.form){e.preventDefault();submitForm(el.form);return;}
+    if(el.hasAttribute('data-add-node')){openDialog();return;}
+    if(el.hasAttribute('data-close-dialog')){closeDialog();return;}
+    if(el.dataset.route&&titles[el.dataset.route]){state.page=el.dataset.route;render();save();return;}
+    if(el.dataset.step){state.step=el.dataset.step;render();save();return;}
+    if(el.dataset.selectProfile){state.selected=el.dataset.selectProfile;state.page='home';render();save();return;}
+    if(el.dataset.filter){el.parentElement.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b===el));});}
+  });
+  root.addEventListener('change',function(e){if(e.target.hasAttribute('data-density')){state.density=e.target.value;applyDesign();save();}});
+  function submitForm(target){
+    if(!target.checkValidity()){target.reportValidity();return;}
+    if(target===form){
+      var name=form.elements.connectionLabel.value.trim(),endpoint=form.elements.endpoint.value.trim(),url;
+      try{url=new URL(endpoint);if(url.protocol!=='https:'||url.username||url.password)throw new Error('invalid');}catch(error){var err=root.querySelector('[data-form-error]');err.hidden=false;err.textContent='请输入 HTTPS 管理端点，地址中不能包含用户名或密码。';return;}
+      if(!name)return;
+      if(state.profiles.length>=12){root.querySelector('[data-form-error]').textContent='当前预览最多保存 12 个连接配置。';root.querySelector('[data-form-error]').hidden=false;return;}
+      var profile={id:'node-'+String(Date.now()),name:name,endpoint:url.href};
+      state.profiles.push(profile);state.selected=profile.id;state.page='nodes';closeDialog();render();save();toast('连接配置已保存；节点仍处于未连接状态。');
+    }else if(target.hasAttribute('data-deploy-form')){state.step='bind';render();save();}
+    else if(target.hasAttribute('data-search-form')){toast('请先连接节点，再查询链上数据。');}
+  }
+  root.addEventListener('submit',function(e){e.preventDefault();submitForm(e.target);});
+  root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.form){e.preventDefault();submitForm(e.target.form);return;}if(overlay.hidden)return;if(e.key==='Escape'){closeDialog();e.preventDefault();}if(e.key==='Tab'){var controls=Array.from(overlay.querySelectorAll('button:not(:disabled),input,select'));var first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}}});
+  hydrate(window.openai&&window.openai.widgetState);render();
+  window.addEventListener('openai:set_globals',function(e){hydrate(e.detail&&e.detail.globals&&e.detail.globals.widgetState);render();});
+  if(globalThis.Tweak){var tweak=new Tweak({container:root,onChange:function(){applyDesign();save();}});tweak.addSelect(state,'density',{label:'信息密度',options:['标准','紧凑']});tweak.addSlider(state,'radius',{label:'卡片圆角',min:6,max:18,step:1,unit:'px',reference:'--sf-radius'});}
+})();
+</script>

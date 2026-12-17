@@ -1,0 +1,70 @@
+name: Native preview builds
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [wallet, admin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run handoff:check
+      - name: Install locked Android SDK components
+        shell: pwsh
+        run: |
+          $sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager.bat'
+          if (-not (Test-Path -LiteralPath $sdkManager)) { throw 'Android SDK manager is missing.' }
+          & $sdkManager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK setup failed.' }
+      - name: Build bundled preview APK
+        shell: pwsh
+        env:
+          SUPERFAST_PREVIEW_PRODUCT: ${{ matrix.product }}
+        run: |
+          ./scripts/build-android-preview.ps1 -Product $env:SUPERFAST_PREVIEW_PRODUCT -Architectures arm64-v8a
+      # Internal artifacts only; the independent security gate remains mandatory.
+      # This job does not claim device acceptance or publish a production release.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android-${{ matrix.product }}-preview-${{ github.sha }}
+          path: .build/releases/superfast-${{ matrix.product }}-0.0.1-preview-arm64-v8a.apk*
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  node-windows:
+    # 2026-10-12: User cancelled Windows delivery. Resume only on a new explicit request.
+    if: ${{ false }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: superfas-node/go.mod
+          cache: false
+      - run: go test ./...
+        working-directory: superfas-node
+      - shell: pwsh
+        run: ./scripts/build-node-preview.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: node-windows-runtime-preview-${{ github.sha }}
+          path: .build/releases/superfast-node-0.0.1-preview-windows-x64.zip*
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

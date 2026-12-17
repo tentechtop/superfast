@@ -1,0 +1,67 @@
+name: Native public creation observation
+on:
+  push:
+    paths:
+      - 'native/wallet-custody/observation/**'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java'
+      - 'native/wallet-custody/store/**'
+      - 'native/wallet-task-journal/**'
+      - 'tests/native/custody-observation/**'
+      - '.github/workflows/android-custody-observation.yml'
+  pull_request:
+    paths:
+      - 'native/wallet-custody/observation/**'
+      - 'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java'
+      - 'native/wallet-custody/store/**'
+      - 'native/wallet-task-journal/**'
+      - 'tests/native/custody-observation/**'
+      - '.github/workflows/android-custody-observation.yml'
+permissions:
+  contents: read
+jobs:
+  public-observation-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'ndk;27.1.12297006' 'cmake;3.22.1' 'platforms;android-36'
+      - run: python3 tests/native/recovery-provider/acquire.py
+      # Translate fixed CMake facts only, not the old recovery/Unicode suites.
+      - run: python3 tests/native/recovery-full/prepare.py
+      - run: node tests/native/custody-host/fixtures.mjs .build/custody-observation-ci/fixtures
+      - name: Compile only new public observer and reused dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          deps="$GITHUB_WORKSPACE/.build/recovery-provider-ci/deps"
+          for abi in arm64-v8a x86_64; do
+            static=OFF
+            if [ "$abi" = x86_64 ]; then static=ON; fi
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" -S native/wallet-custody/observation -B ".build/custody-observation-ci/$abi" -G Ninja \
+              -DCMAKE_MAKE_PROGRAM="$ANDROID_HOME/cmake/3.22.1/bin/ninja" \
+              -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.1.12297006/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI="$abi" -DANDROID_PLATFORM=android-24 \
+              -DSECP256K1_SOURCE_DIR="$deps/secp256k1-6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d" \
+              -DMBEDTLS_SOURCE_DIR="$deps/mbedtls-3.6.7" \
+              -DETHASH_SOURCE_DIR="$deps/ethash-83bd5ad51acf7d7fdba215347cc805d51a194d2b" \
+              -DUTF8PROC_SOURCE_DIR="$deps/utf8proc-1cb28a66ca79a0845e99433fd1056257456cef8b" \
+              -DNRF_VECTORS="$GITHUB_WORKSPACE/.build/native-recovery-full-2026-10-16/vectors" \
+              -DNR_STATIC_PUBLIC_TEST="$static"
+            "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --build ".build/custody-observation-ci/$abi" \
+              --target custody_observation superfast_custody_observation custody_observation_test --parallel 2
+          done
+      - name: Only the new public responsibility/observation consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          workspace=$(mktemp -d)
+          stat -f -c '%T' "$workspace"
+          .build/custody-observation-ci/x86_64/custody_observation_test "$workspace/data" .build/custody-observation-ci/fixtures/valid.bin
+          javac --release 17 -cp "$ANDROID_HOME/platforms/android-36/android.jar" -d .build/custody-observation-ci/java native/wallet-custody/android/src/main/java/com/superfast/walletcustody/*.java

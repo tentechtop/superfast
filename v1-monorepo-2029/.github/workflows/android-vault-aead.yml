@@ -1,0 +1,36 @@
+name: Android vault AEAD prerequisite
+on:
+  push:
+    paths:
+      - 'native/wallet-custody/android/**'
+      - 'tests/native/android-vault-key/**'
+      - '.github/workflows/android-vault-aead.yml'
+  pull_request:
+    paths:
+      - 'native/wallet-custody/android/**'
+      - 'tests/native/android-vault-key/**'
+      - '.github/workflows/android-vault-aead.yml'
+permissions:
+  contents: read
+jobs:
+  compile-and-public-software-cipher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile native adapters and run public synthetic AEAD checks
+        run: >-
+          node tests/native/android-vault-key/run-aead.mjs
+          --out "$RUNNER_TEMP/vault-aead"
+          --android-sdk "$ANDROID_HOME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vault-aead-public-checks
+          path: ${{ runner.temp }}/vault-aead

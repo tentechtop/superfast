@@ -1,0 +1,4871 @@
+{
+  "format": "superfast.f8.wallet-account-host-vectors.v1",
+  "version": "0.1.0",
+  "contract": {
+    "intentFields": [
+      "version",
+      "kind",
+      "networkID",
+      "chainIDLE",
+      "genesisHash",
+      "rulesDigest",
+      "sender",
+      "generation",
+      "nonce",
+      "validFromHeight",
+      "validThroughHeight",
+      "maxFeeLE",
+      "resourceLimit",
+      "maxUnitFeeLE",
+      "recipient",
+      "amountLE"
+    ],
+    "byteWidths": {
+      "networkID": 32,
+      "chainIDLE": 32,
+      "genesisHash": 32,
+      "rulesDigest": 32,
+      "sender": 20,
+      "maxFeeLE": 32,
+      "maxUnitFeeLE": 32,
+      "recipient": 20,
+      "amountLE": 32
+    },
+    "u64Fields": ["generation", "nonce", "validFromHeight", "validThroughHeight", "resourceLimit"],
+    "limitsFields": ["maxInputBytes", "maxOutputBytes"],
+    "hardMaxBytes": 317,
+    "carrierNotation": "exact canonical lowercase bytesHex wrapper; other JSON values remain ordinary JS values",
+    "nativeJSHostProbes": "not modeled: descriptors, getters, proxies, realms, typed-array slots, SAB/resizable/detached backing",
+    "meaning": "unsigned candidate syntax only; no signature, hash, authorization, funds or account state"
+  },
+  "literalIntegerAnchors": [
+    {
+      "label": "u64_max_le",
+      "decimal": "18446744073709551615",
+      "littleEndianHex": "ffffffffffffffff"
+    },
+    {
+      "label": "u256_max_le",
+      "decimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "littleEndianHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "u256_2pow255_le",
+      "decimal": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "littleEndianHex": "0000000000000000000000000000000000000000000000000000000000000080"
+    }
+  ],
+  "encodeCases": [
+    {
+      "id": "full_width_transfer",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "close_zero_amount",
+      "input": {
+        "version": 1,
+        "kind": 1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+    },
+    {
+      "id": "close_output_exact_285",
+      "input": {
+        "version": 1,
+        "kind": 1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 1,
+        "maxOutputBytes": 285
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+    },
+    {
+      "id": "transfer_ignores_input_limit",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 1,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "generation_max",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "18446744073709551615",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3ffffffffffffffffffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "generation_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "generation_overflow",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "18446744073709551616",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "generation_numeric",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": 1,
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_max",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "nonce_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "0",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000000000000000000001000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "nonce_overflow",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551616",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_numeric",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": 1,
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "validFromHeight_max",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "18446744073709551615",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffffffffffffffffffff0100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "validFromHeight_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "0",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff00000000000000000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "validFromHeight_overflow",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "18446744073709551616",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "validFromHeight_numeric",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": 1,
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "validThroughHeight_max",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "18446744073709551615",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff0100000000002000ffffffffffffffff010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "validThroughHeight_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "0",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000000000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "validThroughHeight_overflow",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "18446744073709551616",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "validThroughHeight_numeric",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": 1,
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "resourceLimit_max",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "18446744073709551615",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff010000000000200001000000000000000101000000000000000000000000000000000000000000000000000000000080ffffffffffffffff0100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "resourceLimit_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "0",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000000000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "resourceLimit_overflow",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "18446744073709551616",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "resourceLimit_numeric",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": 1,
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_empty",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_leading_zero",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "01",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_zeroes",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "00",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_plus",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "+1",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_minus",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "-1",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_space",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": " 1",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_trailing_space",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "1 ",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_newline",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "1\n",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_exponent",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "1e1",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_fraction",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "1.0",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_unicode",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "１",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_arabic",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "١",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_21_digits",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "111111111111111111111",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_bool",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": true,
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_null",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": null,
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_array",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": [],
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_object",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": {},
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "nonce_unsafe_number",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": 9007199254740993,
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "networkID_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "networkID_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "chainIDLE_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "chainIDLE_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "genesisHash_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "genesisHash_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "rulesDigest_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "rulesDigest_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "sender_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "00000000000000000000000000000000000000"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "sender_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "000000000000000000000000000000000000000000"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "maxFeeLE_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "maxFeeLE_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "maxUnitFeeLE_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "maxUnitFeeLE_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "recipient_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "00000000000000000000000000000000000000"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "recipient_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "000000000000000000000000000000000000000000"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amountLE_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amountLE_long",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_unknown_0",
+      "input": {
+        "version": 0,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "VERSION",
+      "expectedHex": null
+    },
+    {
+      "id": "version_unknown_65535",
+      "input": {
+        "version": 65535,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "VERSION",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_unknown_2",
+      "input": {
+        "version": 1,
+        "kind": 2,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "KIND",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_unknown_255",
+      "input": {
+        "version": 1,
+        "kind": 255,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "KIND",
+      "expectedHex": null
+    },
+    {
+      "id": "version_negative",
+      "input": {
+        "version": -1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_u16_overflow",
+      "input": {
+        "version": 65536,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_fraction",
+      "input": {
+        "version": 1.5,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_string",
+      "input": {
+        "version": "1",
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_bool",
+      "input": {
+        "version": true,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_u8_overflow",
+      "input": {
+        "version": 1,
+        "kind": 256,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_null",
+      "input": {
+        "version": 1,
+        "kind": null,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_bool",
+      "input": {
+        "version": 1,
+        "kind": false,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_negative",
+      "input": {
+        "version": 1,
+        "kind": -1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_fraction",
+      "input": {
+        "version": 1,
+        "kind": 0.5,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "missing_amount",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "extra_field",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "memo": "unused"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "intent_array",
+      "input": [],
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "intent_string",
+      "input": "intent",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "intent_bool",
+      "input": true,
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "intent_null",
+      "input": null,
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_array",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0
+        ]
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_string",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_number",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": 32
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_null",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": null
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_object",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {}
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_extra_wrapper",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "extra": 1
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_uppercase_wrapper",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "amount_carrier_odd_wrapper",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "0"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "close_nonzero_unused",
+      "input": {
+        "version": 1,
+        "kind": 1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "UNUSED_AMOUNT",
+      "expectedHex": null
+    },
+    {
+      "id": "close_output_before_unused",
+      "input": {
+        "version": 1,
+        "kind": 1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 284
+      },
+      "expectedCode": "LIMIT_OUTPUT",
+      "expectedHex": null
+    },
+    {
+      "id": "version_before_kind_output_unused",
+      "input": {
+        "version": 2,
+        "kind": 3,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 1
+      },
+      "expectedCode": "VERSION",
+      "expectedHex": null
+    },
+    {
+      "id": "host_before_version",
+      "input": {
+        "version": 2,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "01",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_INTENT",
+      "expectedHex": null
+    },
+    {
+      "id": "kind_before_output",
+      "input": {
+        "version": 1,
+        "kind": 2,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 1
+      },
+      "expectedCode": "KIND",
+      "expectedHex": null
+    },
+    {
+      "id": "transfer_output_short",
+      "input": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 316
+      },
+      "expectedCode": "LIMIT_OUTPUT",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_null",
+      "input": "also_invalid_host",
+      "limits": null,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_array",
+      "input": "also_invalid_host",
+      "limits": [],
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_bool",
+      "input": "also_invalid_host",
+      "limits": true,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_number",
+      "input": "also_invalid_host",
+      "limits": 317,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_missing_input",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_missing_output",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_extra",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317,
+        "extra": 1
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_input_zero",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 0,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_output_negative",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": -1
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_input_over_hard",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 318,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_output_fraction",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 1.5
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_input_string",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": "317",
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    },
+    {
+      "id": "limits_output_bool",
+      "input": "also_invalid_host",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": true
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedHex": null
+    }
+  ],
+  "decodeCases": [
+    {
+      "id": "full_width_transfer",
+      "input": {
+        "bytesHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": null,
+      "expectedFields": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    },
+    {
+      "id": "close_exact",
+      "input": {
+        "bytesHex": "534654585052453101000101010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+      },
+      "limits": {
+        "maxInputBytes": 285,
+        "maxOutputBytes": 1
+      },
+      "expectedCode": null,
+      "expectedFields": {
+        "version": 1,
+        "kind": 1,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "output_limit_not_decode_budget",
+      "input": {
+        "bytesHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 1
+      },
+      "expectedCode": null,
+      "expectedFields": {
+        "version": 1,
+        "kind": 0,
+        "networkID": {
+          "bytesHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        },
+        "chainIDLE": {
+          "bytesHex": "697a000000000000000000000000000000000000000000000000000000000000"
+        },
+        "genesisHash": {
+          "bytesHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        },
+        "rulesDigest": {
+          "bytesHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f"
+        },
+        "sender": {
+          "bytesHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3"
+        },
+        "generation": "0",
+        "nonce": "18446744073709551615",
+        "validFromHeight": "9007199254740993",
+        "validThroughHeight": "1",
+        "maxFeeLE": {
+          "bytesHex": "0101000000000000000000000000000000000000000000000000000000000080"
+        },
+        "resourceLimit": "4294967296",
+        "maxUnitFeeLE": {
+          "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+        },
+        "recipient": {
+          "bytesHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+        },
+        "amountLE": {
+          "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    },
+    {
+      "id": "input_limit_before_malformed_header",
+      "input": {
+        "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "limits": {
+        "maxInputBytes": 316,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_INPUT",
+      "expectedFields": null
+    },
+    {
+      "id": "input_limit_before_empty_header",
+      "input": {
+        "bytesHex": "0000"
+      },
+      "limits": {
+        "maxInputBytes": 1,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_INPUT",
+      "expectedFields": null
+    },
+    {
+      "id": "close_budget_short",
+      "input": {
+        "bytesHex": "534654585052453101000101010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3"
+      },
+      "limits": {
+        "maxInputBytes": 284,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_INPUT",
+      "expectedFields": null
+    },
+    {
+      "id": "host_null",
+      "input": null,
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_string",
+      "input": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_number",
+      "input": 317,
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_bool",
+      "input": true,
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_ordinary_array",
+      "input": [
+        83, 70, 84, 88, 80, 82, 69, 49, 1, 0, 1, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+        14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 105, 122, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 33,
+        34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
+        57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 160, 161, 162, 163, 164,
+        165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 0, 0, 0, 0, 0, 0,
+        0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 32, 0, 1, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 128, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202,
+        203, 204, 205, 206, 207, 208, 209, 210, 211, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+        255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+        255, 255, 255, 255, 255
+      ],
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_object",
+      "input": {},
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_extra_wrapper",
+      "input": {
+        "bytesHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "extra": 1
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_uppercase_wrapper",
+      "input": {
+        "bytesHex": "534654585052453101000101000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F20697A000000000000000000000000000000000000000000000000000000000000202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B30000000000000000FFFFFFFFFFFFFFFF01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000C0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_odd_wrapper",
+      "input": {
+        "bytesHex": "0"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_nonhex_wrapper",
+      "input": {
+        "bytesHex": "gg"
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "host_nested_wrapper",
+      "input": {
+        "bytesHex": {
+          "bytesHex": "534654585052453101000101000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20697a000000000000000000000000000000000000000000000000000000000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b30000000000000000ffffffffffffffff01000000000020000100000000000000010100000000000000000000000000000000000000000000000000000000008000000000010000000100000000000000000000000000000000000000000000000000000000000000c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_null",
+      "input": "also_invalid_carrier",
+      "limits": null,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_array",
+      "input": "also_invalid_carrier",
+      "limits": [],
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_bool",
+      "input": "also_invalid_carrier",
+      "limits": true,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_number",
+      "input": "also_invalid_carrier",
+      "limits": 317,
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_missing_input",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_missing_output",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_extra",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 317,
+        "extra": 1
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_input_zero",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 0,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_output_negative",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": -1
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_input_over_hard",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 318,
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_output_fraction",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": 1.5
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_input_string",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": "317",
+        "maxOutputBytes": 317
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    },
+    {
+      "id": "limits_output_bool",
+      "input": "also_invalid_carrier",
+      "limits": {
+        "maxInputBytes": 317,
+        "maxOutputBytes": true
+      },
+      "expectedCode": "LIMIT_CONFIG",
+      "expectedFields": null
+    }
+  ],
+  "amountCases": [
+    {
+      "id": "decimal_0",
+      "input": {
+        "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "0"
+    },
+    {
+      "id": "decimal_1",
+      "input": {
+        "bytesHex": "0100000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "1"
+    },
+    {
+      "id": "decimal_255",
+      "input": {
+        "bytesHex": "ff00000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "255"
+    },
+    {
+      "id": "decimal_256",
+      "input": {
+        "bytesHex": "0001000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "256"
+    },
+    {
+      "id": "decimal_65536",
+      "input": {
+        "bytesHex": "0000010000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "65536"
+    },
+    {
+      "id": "decimal_18446744073709551615",
+      "input": {
+        "bytesHex": "ffffffffffffffff000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "18446744073709551615"
+    },
+    {
+      "id": "decimal_18446744073709551616",
+      "input": {
+        "bytesHex": "0000000000000000010000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "18446744073709551616"
+    },
+    {
+      "id": "decimal_9007199254740993",
+      "input": {
+        "bytesHex": "0100000000002000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "9007199254740993"
+    },
+    {
+      "id": "decimal_340282366920938463463374607431768211457",
+      "input": {
+        "bytesHex": "0100000000000000000000000000000001000000000000000000000000000000"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "340282366920938463463374607431768211457"
+    },
+    {
+      "id": "decimal_57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "input": {
+        "bytesHex": "0000000000000000000000000000000000000000000000000000000000000080"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    },
+    {
+      "id": "decimal_115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "input": {
+        "bytesHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+    },
+    {
+      "id": "asymmetric_little_endian",
+      "input": {
+        "bytesHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expectedCode": null,
+      "expectedDecimal": "14074904626401341155369551180448584754667373453244490859944217516317499064576"
+    },
+    {
+      "id": "host_short",
+      "input": {
+        "bytesHex": "00000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_long",
+      "input": {
+        "bytesHex": "000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_empty",
+      "input": {
+        "bytesHex": ""
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_null",
+      "input": null,
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_string",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_array",
+      "input": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0
+      ],
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_bool",
+      "input": false,
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_number",
+      "input": 0,
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_object",
+      "input": {},
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_extra_wrapper",
+      "input": {
+        "bytesHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "extra": 1
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    },
+    {
+      "id": "host_uppercase_wrapper",
+      "input": {
+        "bytesHex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "expectedCode": "HOST_BYTES",
+      "expectedDecimal": null
+    }
+  ]
+}

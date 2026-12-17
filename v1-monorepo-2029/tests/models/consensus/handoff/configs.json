@@ -1,0 +1,62 @@
+{
+  "C06": {
+    "old": [
+      ["o0", "4"],
+      ["o1", "3"],
+      ["o2", "2"],
+      ["o3", "1"]
+    ],
+    "next": [
+      ["n0", "5"],
+      ["n1", "3"],
+      ["n2", "2"],
+      ["n3", "1"]
+    ],
+    "note": "No shared key; historical W1=10 and W2=11."
+  },
+  "OVERLAP": {
+    "old": [
+      ["a0", "4"],
+      ["a1", "3"],
+      ["a2", "2"],
+      ["a3", "1"]
+    ],
+    "next": [
+      ["a0", "1"],
+      ["a1", "5"],
+      ["a2", "4"],
+      ["a4", "1"]
+    ],
+    "note": "Retained same keys change weights, a3 exits and a4 joins; not full C07 identity splitting."
+  },
+  "C06_BIG": {
+    "old": [
+      ["x0", "36028797018963972"],
+      ["x1", "27021597764222979"],
+      ["x2", "18014398509481986"],
+      ["x3", "9007199254740993"]
+    ],
+    "next": [
+      ["y0", "45035996273704965"],
+      ["y1", "27021597764222979"],
+      ["y2", "18014398509481986"],
+      ["y3", "9007199254740993"]
+    ],
+    "note": "Supplemental exact BigInt QC input fixture: C06 weights scaled above 2^53; not a new protocol parameter choice."
+  },
+  "BOUNDARY": {
+    "old": [
+      ["b0", "2"],
+      ["b1", "2"],
+      ["b2", "1"],
+      ["b3", "1"]
+    ],
+    "next": [
+      ["c0", "5"],
+      ["c1", "3"],
+      ["c2", "2"],
+      ["c3", "1"]
+    ],
+    "note": "W1=6; old b0+b1 weight4 is exactly 2/3 and must be rejected."
+  }
+}

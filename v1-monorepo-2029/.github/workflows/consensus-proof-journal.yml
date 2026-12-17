@@ -1,0 +1,25 @@
+name: Received consensus proof image candidate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  consensus-proof-journal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 1.24.6
+      - name: Check the new received proof image
+        working-directory: tests/protocol/timeout-journal-candidate
+        env:
+          CONSENSUS_PROOF_JOURNAL_VECTORS: ${{ github.workspace }}/tests/vectors/consensus/proof-image-v0.1.json
+          GOTOOLCHAIN: local
+          GOWORK: off
+          GOFLAGS: -mod=readonly
+        run: |
+          go vet .
+          go test -run '^TestProofJournal' -count=1 -timeout=90s .

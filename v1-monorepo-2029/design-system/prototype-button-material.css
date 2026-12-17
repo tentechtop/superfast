@@ -1,0 +1,87 @@
+/* Product controls: silver glass, graphite and warm-orange material families. */
+:is(#sf-wallet-studio,#sf-admin-studio){
+  --sf-control-silver:light-dark(linear-gradient(160deg,#fffffff0,#f4f6f9c7 58%,#dfe4edc9),linear-gradient(160deg,#505966d6,#343b46d9 58%,#29303adf));
+  --sf-control-graphite:light-dark(linear-gradient(155deg,#555c66,#30363f 48%,#20242b),linear-gradient(155deg,#ffffff,#e8ecf2 48%,#cbd3df));
+  --sf-control-orange:linear-gradient(155deg,#ffc39c,#ff985e 48%,#f87a3d);
+  --sf-control-clear-dark:linear-gradient(155deg,#ffffff20,#ffffff0a 52%,#ffffff04);
+  --sf-control-edge:light-dark(#ffffffed,#b8c9df38);
+  --sf-control-highlight:light-dark(#fffffffa,#f5f8ff40);
+  --sf-control-shade:light-dark(#626f8719,#0000003b);
+  --sf-control-shadow:light-dark(#52617c19,#00000038);
+  --sf-control-hover-shadow:light-dark(#52617c24,#0000004a);
+  --sf-control-pressed-shadow:light-dark(#45567029,#00000060);
+  --sf-control-selected:light-dark(linear-gradient(160deg,#fff,#f3f5f8 70%,#e6ebf2),linear-gradient(160deg,#626c7b,#414b59 70%,#303947));
+  --sf-control-selected-edge:light-dark(#bcc6d5b3,#e3ecfb63);
+  --sf-control-glass-strength:18px;
+}
+:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:not(.sw-sheet-handle){
+  background:var(--sf-button-fill,var(--sf-control-silver));
+  border:1px solid var(--sf-button-edge,var(--sf-control-edge));
+  border-radius:var(--sf-button-radius,12px);
+  box-shadow:inset 0 1px 0 var(--sf-button-highlight,var(--sf-control-highlight)),inset 0 -1px 1px var(--sf-control-shade),0 3px 8px var(--sf-button-shadow,var(--sf-control-shadow));
+  backdrop-filter:blur(var(--sf-control-glass-strength)) saturate(1.08);
+  -webkit-backdrop-filter:blur(var(--sf-control-glass-strength)) saturate(1.08);
+  touch-action:manipulation;
+  transition:box-shadow 160ms ease,background 160ms ease,border-color 160ms ease,transform 230ms cubic-bezier(.2,.8,.3,1.25);
+}
+#sf-wallet-studio .sw-primary,#sf-admin-studio .sd-black{
+  --sf-button-fill:var(--sf-control-graphite);
+  --sf-button-edge:light-dark(#ffffff38,#ffffffcf);
+  --sf-button-highlight:light-dark(#ffffff44,#fffffffa);
+  --sf-button-shadow:light-dark(#27324226,#00000038);
+}
+#sf-wallet-studio .sw-primary,#sf-wallet-studio .sw-secondary{--sf-button-radius:999px}
+#sf-wallet-studio .sw-icon,#sf-wallet-studio .sw-round,#sf-wallet-studio .sw-send,#sf-admin-studio .sd-icon,#sf-admin-studio .sd-wallet-send{--sf-button-radius:50%}
+#sf-wallet-studio .sw-send,#sf-admin-studio .sd-wallet-send{
+  --sf-button-fill:var(--sf-control-orange);--sf-button-edge:#ffdcc5b3;--sf-button-highlight:#ffe9d8b3;--sf-button-shadow:#e97a3626;
+}
+#sf-wallet-studio .sw-button-circle{background:var(--sf-control-orange);box-shadow:inset 0 1px 0 #ffe9d8b3,0 2px 5px #141b2524}
+#sf-wallet-studio .sw-assets .sw-round,#sf-wallet-studio .sw-activation,#sf-admin-studio .sd-wallet-assets .sd-icon,#sf-admin-studio .sd-wallet-activation{
+  --sf-button-fill:var(--sf-control-clear-dark);--sf-button-edge:#ffffff2e;--sf-button-highlight:#ffffff2b;--sf-button-shadow:#12182117;
+}
+#sf-wallet-studio .sw-activation,#sf-admin-studio .sd-wallet-activation{--sf-button-radius:0;border-left:0!important;border-right:0!important;border-bottom:0!important;box-shadow:inset 0 1px 0 #ffffff12!important}
+#sf-wallet-studio .sw-utility-row{gap:8px}
+#sf-wallet-studio .sw-utility-row button{padding:0 6px;flex:1;justify-content:center;min-width:0;--sf-button-radius:12px;--sf-button-shadow:light-dark(#52617c0c,#00000020)}
+#sf-wallet-studio .sw-utility-row .sw-utility-arrow{display:none}
+#sf-wallet-studio .sw-model-link{padding:0 12px;--sf-button-radius:999px}
+#sf-wallet-studio .sw-text-button{padding:0 10px;--sf-button-radius:999px}
+#sf-wallet-studio .sw-prompt{--sf-button-radius:14px}
+#sf-wallet-studio .sw-phone button{transition:box-shadow 160ms ease,background 160ms ease,border-color 160ms ease}
+#sf-wallet-studio .sw-sheet-handle>span{opacity:1;box-shadow:inset 0 1px 0 var(--sf-control-highlight),0 1px 2px var(--sf-control-shadow)}
+#sf-admin-studio .sd-black,#sf-admin-studio .sd-quiet,#sf-admin-studio .sd-assist{--sf-button-radius:12px}
+#sf-admin-studio .sd-nav,#sf-admin-studio .sd-wallet-nav{--sf-button-radius:13px;--sf-button-shadow:light-dark(#52617c12,#00000026)}
+#sf-admin-studio .sd-nav[aria-current="page"],#sf-admin-studio .sd-space-switch>button[aria-pressed="true"],#sf-wallet-studio .sw-icon[aria-pressed="true"]{
+  --sf-button-fill:var(--sf-control-selected);--sf-button-edge:var(--sf-control-selected-edge);--sf-button-shadow:var(--sf-control-hover-shadow);
+}
+#sf-wallet-studio .sw-icon[aria-pressed="true"] svg{color:var(--sw-lime)}
+#sf-admin-studio .sd-space-switch{background:light-dark(#e4e8efb3,#171d2699);box-shadow:inset 0 1px 3px var(--sf-control-shade),0 1px 0 var(--sf-control-highlight)}
+#sf-admin-studio .sd-space-switch>button{--sf-button-radius:9px;--sf-button-shadow:transparent}
+#sf-admin-studio .sd-space-switch>button:not([aria-pressed="true"]){--sf-button-fill:linear-gradient(160deg,light-dark(#ffffff38,#ffffff0c),transparent);--sf-button-edge:transparent;--sf-button-highlight:transparent;box-shadow:none}
+#sf-admin-studio .sd-account{padding:3px 10px 3px 4px;--sf-button-radius:999px}
+#sf-admin-studio .sd-account-icon{border:0;background:none}
+#sf-admin-studio .sd-text{padding:0 9px;--sf-button-radius:999px;--sf-button-shadow:light-dark(#52617c09,#00000020)}
+#sf-admin-studio .sd-wallet-network{padding:0 12px;--sf-button-radius:999px;font-size:11px}
+#sf-admin-studio .sd-wallet-model{padding:0 12px;--sf-button-radius:999px}
+#sf-admin-studio .sd-wallet-actions>button{padding:12px;margin-top:8px;--sf-button-radius:12px;--sf-button-shadow:light-dark(#52617c0a,#00000020)}
+#sf-admin-studio .sd-wallet-actions>button:last-child{padding-bottom:12px;border-bottom:1px solid var(--sf-button-edge,var(--sf-control-edge))}
+@media(hover:hover){:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:not(:disabled):not(.sw-sheet-handle):hover{
+  box-shadow:inset 0 1px 0 var(--sf-button-highlight,var(--sf-control-highlight)),inset 0 -1px 1px var(--sf-control-shade),0 5px 12px var(--sf-button-shadow,var(--sf-control-hover-shadow));
+}}
+:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:not(:disabled):not(.sw-sheet-handle):active,#sf-wallet-studio .sw-phone button.sw-is-pressed{
+  box-shadow:inset 0 2px 5px var(--sf-control-pressed-shadow),inset 0 1px 0 var(--sf-button-highlight,var(--sf-control-highlight)),0 1px 2px var(--sf-control-shadow);
+}
+#sf-admin-studio .sd-shell button:active{transform:scale(.96);transition-duration:70ms;transition-timing-function:ease-out}
+:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:disabled{
+  opacity:.48;box-shadow:inset 0 1px 0 var(--sf-control-highlight);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+#sf-wallet-studio .sw-sheet button,#sf-admin-studio .sd-dialog button{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:780px){#sf-admin-studio .sd-account{padding:3px;min-width:44px}}
+@media(max-width:380px){#sf-wallet-studio .sw-utility-row{gap:6px}#sf-wallet-studio .sw-utility-row button{gap:5px;padding:0 4px}#sf-wallet-studio .sw-model-link{font-size:11px}#sf-admin-studio .sd-wallet-actions>button{padding:10px;gap:9px}}
+@media(pointer:coarse){:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:not(.sw-sheet-handle){min-height:44px}#sf-admin-studio .sd-icon{min-width:44px}}
+@media(prefers-reduced-motion:reduce){:is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button{transform:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){
+  :is(#sf-wallet-studio .sw-phone,#sf-admin-studio .sd-shell) button:not(.sw-sheet-handle){--sf-button-fill:light-dark(#f5f7fa,#343d49);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #sf-wallet-studio .sw-phone .sw-primary,#sf-admin-studio .sd-shell .sd-black{--sf-button-fill:light-dark(#30363f,#e8ecf2)}
+  #sf-wallet-studio .sw-phone .sw-send,#sf-admin-studio .sd-shell .sd-wallet-send{--sf-button-fill:#ff985e}
+  #sf-wallet-studio .sw-assets button,#sf-admin-studio .sd-wallet-assets button{--sf-button-fill:#3c4553}
+}
