@@ -1,0 +1,800 @@
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index 8289a720..985e8618 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -2,7 +2,8 @@ apply plugin: "com.android.application"
+ apply plugin: "org.jetbrains.kotlin.android"
+ apply plugin: "com.facebook.react"
+ apply plugin: "io.sentry.android.gradle"
+-apply plugin: 'com.google.gms.google-services'
++def superfastFork = System.getenv('SUPERFAST_BUILD') == 'true'
++if (!superfastFork) apply plugin: 'com.google.gms.google-services'
+ def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
+ 
+ /**
+@@ -91,7 +92,12 @@ afterEvaluate {
+             cmakeTasks.configureEach { it.dependsOn(preBuildTask) }
+         }
+         sub.tasks.matching { it.name.startsWith("prefab") && it.name.endsWith("Package") }.all { prefabTask ->
+-            cmakeTasks.configureEach { it.dependsOn(prefabTask) }
++            cmakeTasks.configureEach { cmakeTask ->
++                // A preview release only links the release Prefab packages.
++                if (!superfastFork || !cmakeTask.name.contains("RelWithDebInfo") || !prefabTask.name.contains("Debug")) {
++                    cmakeTask.dependsOn(prefabTask)
++                }
++            }
+         }
+     }
+ }
+@@ -198,6 +204,7 @@ android {
+     namespace"io.metamask"
+ 
+     defaultConfig {
++        buildConfigField 'boolean', 'SUPERFAST_BUILD', "${superfastFork}"
+         applicationId "io.metamask"
+         minSdkVersion rootProject.ext.minSdkVersion
+         targetSdkVersion rootProject.ext.targetSdkVersion
+@@ -241,6 +248,14 @@ android {
+     }
+ 
+ 	  signingConfigs {
++      if (superfastFork) {
++        superfastLocal {
++          storeFile file(System.getenv('SUPERFAST_SIGNING_STORE'))
++          storePassword 'android'
++          keyAlias 'androiddebugkey'
++          keyPassword 'android'
++        }
++      }
+       mainProd {
+         storeFile file('../keystores/release.keystore')
+         storePassword System.getenv("BITRISEIO_ANDROID_KEYSTORE_PASSWORD")
+@@ -330,6 +345,15 @@ android {
+ 
+     flavorDimensions "version"
+     productFlavors {
++          if (superfastFork) {
++            superfast {
++              dimension "version"
++              applicationId "io.superfast.wallet.metamask.preview"
++              versionName "0.4.0-metamask-preview"
++              versionCode 4
++              signingConfig signingConfigs.superfastLocal
++            }
++          }
+           prod {
+             dimension "version"
+             applicationId "io.metamask"
+diff --git a/android/app/src/main/java/io/metamask/MainActivity.kt b/android/app/src/main/java/io/metamask/MainActivity.kt
+index afa21957..9393d984 100644
+--- a/android/app/src/main/java/io/metamask/MainActivity.kt
++++ b/android/app/src/main/java/io/metamask/MainActivity.kt
+@@ -17,7 +17,7 @@ class MainActivity : ReactActivity() {
+     override fun onCreate(savedInstanceState: Bundle?) {
+         // Capture Notification Intent
+         NotificationModule.saveNotificationIntent(intent)
+-        BrazeReactUtils.populateInitialPushPayloadFromIntent(intent)
++        if (!BuildConfig.SUPERFAST_BUILD) BrazeReactUtils.populateInitialPushPayloadFromIntent(intent)
+ 
+         // Set the theme to AppTheme BEFORE onCreate to support
+         // coloring the background, status bar, and navigation bar.
+@@ -35,13 +35,13 @@ class MainActivity : ReactActivity() {
+     // Branch.io integration
+     override fun onStart() {
+         super.onStart()
+-        RNBranchModule.initSession(intent.data, this)
++        if (!BuildConfig.SUPERFAST_BUILD) RNBranchModule.initSession(intent.data, this)
+     }
+ 
+     override fun onNewIntent(intent: Intent) {
+         // Capture New Notification Intent
+         NotificationModule.saveNotificationIntent(intent)
+-        BrazeReactUtils.populateInitialPushPayloadFromIntent(intent)
++        if (!BuildConfig.SUPERFAST_BUILD) BrazeReactUtils.populateInitialPushPayloadFromIntent(intent)
+ 
+         super.onNewIntent(intent)
+         /*
+@@ -53,7 +53,7 @@ class MainActivity : ReactActivity() {
+          * set intent extra, "branch_force_new_session", to true.
+          */
+       intent.putExtra("branch_force_new_session", true)
+-      RNBranchModule.onNewIntent(intent);
++      if (!BuildConfig.SUPERFAST_BUILD) RNBranchModule.onNewIntent(intent);
+     }
+ 
+     /**
+@@ -99,4 +99,4 @@ class MainActivity : ReactActivity() {
+         // because it's doing more than [Activity.moveTaskToBack] in fact.
+         super.invokeDefaultOnBackPressed()
+     }
+-} 
+\ No newline at end of file
++} 
+diff --git a/android/app/src/main/java/io/metamask/MainApplication.kt b/android/app/src/main/java/io/metamask/MainApplication.kt
+index 2c01add0..e2acb422 100644
+--- a/android/app/src/main/java/io/metamask/MainApplication.kt
++++ b/android/app/src/main/java/io/metamask/MainApplication.kt
+@@ -69,7 +69,7 @@ class MainApplication : Application(), ShareApplication, ReactApplication {
+         super.onCreate()
+ 
+         // Fill the edge-to-edge host; HTML templates use --braze-safe-area-inset-* for content padding.
+-        Braze.configure(
++        if (!BuildConfig.SUPERFAST_BUILD) Braze.configure(
+             this,
+             BrazeConfig.Builder()
+                 .setIsHtmlInAppMessageApplyWindowInsetsEnabled(false)
+@@ -77,7 +77,7 @@ class MainApplication : Application(), ShareApplication, ReactApplication {
+         )
+ 
+         // Initialize Branch
+-        RNBranchModule.getAutoInstance(this)
++        if (!BuildConfig.SUPERFAST_BUILD) RNBranchModule.getAutoInstance(this)
+ 
+         // Increase cursor window size
+         try {
+@@ -113,7 +113,7 @@ class MainApplication : Application(), ShareApplication, ReactApplication {
+ 
+         loadReactNative(this)
+ 
+-        registerActivityLifecycleCallbacks(BrazeActivityLifecycleCallbackListener())
++        if (!BuildConfig.SUPERFAST_BUILD) registerActivityLifecycleCallbacks(BrazeActivityLifecycleCallbackListener())
+         ApplicationLifecycleDispatcher.onApplicationCreate(this)
+     }
+ 
+diff --git a/android/build.gradle b/android/build.gradle
+index 9779433b..b0189076 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -25,20 +25,50 @@ buildscript {
+     	classpath("com.google.gms:google-services:4.4.2")
+ 	    classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')
+ 	}
++	def superfastPreview = System.getenv('SUPERFAST_BUILD') == 'true'
+ 	allprojects {
+     repositories {
+-		        // Notifee repository
++        // Notifee repository
+         maven {
+             url(new File(['node', '--print', "require.resolve('@notifee/react-native/package.json')"].execute(null, rootDir).text.trim(), '../android/libs'))
+         }
+-        maven { url "https://jitpack.io" }
+-        maven { url "file://${rootDir}/libs" }
+-				maven { url "https://cdn.veriff.me/android/" }
+-				maven { url "https://maven.sumsub.com/repository/maven-public/" }
++        maven {
++            url "https://jitpack.io"
++            if (superfastPreview) content { includeGroupByRegex('com\\.github\\..+') }
++        }
++        maven { url = rootProject.file('libs').toURI() }
++        maven {
++            url "https://cdn.veriff.me/android/"
++            if (superfastPreview) content { includeGroupAndSubgroups('com.veriff') }
++        }
++        maven {
++            url "https://maven.sumsub.com/repository/maven-public/"
++            if (superfastPreview) content { includeGroupAndSubgroups('com.sumsub') }
++        }
+     }
+ 	}
+ }
+ 
++// Keep the pinned CMake/NDK; the newer SDK Ninja can handle Windows build paths.
++def superfastNinja = System.getenv('SUPERFAST_NINJA')
++if (System.getenv('SUPERFAST_BUILD') == 'true' && superfastNinja) {
++	def stagingRoot = new File(System.getenv('SUPERFAST_CMAKE_STAGING'))
++	subprojects { subproject ->
++		['com.android.application', 'com.android.library'].each { pluginId ->
++			subproject.plugins.withId(pluginId) {
++				// Autolinking can resolve package paths back to the physical drive.
++				// Keep generated build files under the short app root for every module.
++				subproject.android.externalNativeBuild.cmake.buildStagingDirectory =
++					new File(stagingRoot, subproject.name)
++				subproject.android.defaultConfig.externalNativeBuild.cmake.arguments(
++					"-DCMAKE_MAKE_PROGRAM=" + superfastNinja.replace('\\', '/'),
++					"-DCMAKE_OBJECT_PATH_MAX=220"
++				)
++			}
++		}
++	}
++}
++
+ // Force all subprojects to use the root NDK version so library build.gradle files that
+ // hardcode an older ndkVersion (e.g. @metamask/native-utils) don't trigger a failed download.
+ subprojects { subproject ->
+diff --git a/app.config.js b/app.config.js
+index 5f2aa0f2..8abe2ef6 100644
+--- a/app.config.js
++++ b/app.config.js
+@@ -115,3 +115,17 @@ module.exports = {
+     },
+   },
+ };
++
++// Keep the internal React component name aligned with MainActivity; expose only
++// our application identity and disable the upstream OTA project in fork builds.
++if (process.env.SUPERFAST_BUILD === 'true') {
++  module.exports.displayName = 'superfast Wallet';
++  module.exports.android.package = 'io.superfast.wallet.metamask.preview';
++  module.exports.expo = {
++    name: 'superfast Wallet',
++    slug: 'superfast-wallet',
++    runtimeVersion: '0.4.0-metamask-preview',
++    updates: { enabled: false },
++    android: { package: 'io.superfast.wallet.metamask.preview' },
++  };
++}
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.types.ts b/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.types.ts
+index 0070234b..986dfb1f 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.types.ts
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.types.ts
+@@ -34,6 +34,9 @@ export interface RpcEndpoint {
+ 
+ /** Form field values managed by useNetworkForm. */
+ export interface NetworkFormState {
++  cosmosChainId?: string;
++  cosmosRestUrl?: string;
++  cometRpcUrl?: string;
+   rpcUrl: string | undefined;
+   failoverRpcUrls: string[] | undefined;
+   rpcName: string | undefined;
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.utils.ts b/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.utils.ts
+index 3ec80eeb..072be883 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.utils.ts
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/NetworkDetailsView.utils.ts
+@@ -23,6 +23,9 @@ export function networkFormBaselineSnapshot(prev: NetworkFormState): string {
+     prev.nickname ?? null,
+     prev.chainId ?? null,
+     prev.ticker ?? null,
++    prev.cosmosChainId ?? null,
++    prev.cosmosRestUrl ?? null,
++    prev.cometRpcUrl ?? null,
+     prev.editable ?? null,
+     prev.rpcUrls ?? [],
+     prev.blockExplorerUrls ?? [],
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/components/BlockExplorerSection.test.tsx b/app/components/Views/NetworksManagement/NetworkDetailsView/components/BlockExplorerSection.test.tsx
+index 10ab0424..85a9c139 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/components/BlockExplorerSection.test.tsx
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/components/BlockExplorerSection.test.tsx
+@@ -103,6 +103,7 @@ function createBlockExplorerModalFormHook(
+     onNicknameChange: jest.fn(),
+     onChainIDChange: jest.fn(),
+     onTickerChange: jest.fn(),
++    onSuperfastFieldChange: jest.fn(),
+     autoFillNameField: jest.fn(),
+     autoFillSymbolField: jest.fn(),
+     onRpcUrlAdd: jest.fn(),
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/components/NetworkFormFields.tsx b/app/components/Views/NetworksManagement/NetworkDetailsView/components/NetworkFormFields.tsx
+index 0ec4bf7e..551b601f 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/components/NetworkFormFields.tsx
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/components/NetworkFormFields.tsx
+@@ -16,6 +16,7 @@ import { NetworkDetailsViewSelectorsIDs } from '../NetworkDetailsView.testIds';
+ import { CHAIN_LIST_URL } from '../NetworkDetailsView.constants';
+ import type { UseNetworkFormReturn } from '../hooks/useNetworkForm';
+ import type { UseNetworkValidationReturn } from '../hooks/useNetworkValidation';
++import { isSuperfastNetwork } from '../../../../../util/superfast/network';
+ 
+ const openChainList = () => Linking.openURL(CHAIN_LIST_URL);
+ 
+@@ -300,6 +301,32 @@ const NetworkChainSymbolFields: React.FC<NetworkChainSymbolFieldsProps> = ({
+           />
+         ) : null}
+       </Box>
++      {isSuperfastNetwork(formHook.form.nickname, ticker) && (
++        <Box twClassName="gap-3" testID="superfast-network-fields">
++          <Text variant={TextVariant.BodySm}>SFAST · 18 decimals</Text>
++          {(
++            [
++              ['cosmosChainId', 'Cosmos Chain ID'],
++              ['cosmosRestUrl', 'Cosmos REST URL'],
++              ['cometRpcUrl', 'CometBFT RPC URL'],
++            ] as const
++          ).map(([field, label]) => (
++            <Box key={field} twClassName="gap-1">
++              <Label>{label}</Label>
++              <TextField
++                value={formHook.form[field] ?? ''}
++                autoCapitalize="none"
++                autoCorrect={false}
++                isDisabled={isAnyModalVisible || editable === false}
++                onChangeText={(value) =>
++                  formHook.onSuperfastFieldChange(field, value)
++                }
++                testID={`superfast-${field}`}
++              />
++            </Box>
++          ))}
++        </Box>
++      )}
+     </>
+   );
+ };
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/components/RpcEndpointSection.test.tsx b/app/components/Views/NetworksManagement/NetworkDetailsView/components/RpcEndpointSection.test.tsx
+index 59b7df35..454b2c59 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/components/RpcEndpointSection.test.tsx
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/components/RpcEndpointSection.test.tsx
+@@ -112,6 +112,7 @@ function createRpcModalFormHook(
+     onNicknameChange: jest.fn(),
+     onChainIDChange: jest.fn(),
+     onTickerChange: jest.fn(),
++    onSuperfastFieldChange: jest.fn(),
+     autoFillNameField: jest.fn(),
+     autoFillSymbolField: jest.fn(),
+     onRpcUrlAdd: jest.fn(),
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkForm.ts b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkForm.ts
+index a7f4f2cd..becccac3 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkForm.ts
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkForm.ts
+@@ -27,6 +27,8 @@ import type {
+ } from '../NetworkDetailsView.types';
+ import { useFormFocus, type UseFormFocusReturn } from './useFormFocus';
+ import { useFormModals, type UseFormModalsReturn } from './useFormModals';
++import { loadSuperfastProfile } from '../../../../../util/superfast/profileStorage';
++import { isSuperfastNetwork } from '../../../../../util/superfast/network';
+ 
+ /**
+  * Converts network-controller RpcEndpoint[] to the form's RpcEndpoint[].
+@@ -73,6 +75,10 @@ export interface UseNetworkFormReturn
+   onNicknameChange: (value: string) => void;
+   onChainIDChange: (value: string) => void;
+   onTickerChange: (value: string) => void;
++  onSuperfastFieldChange: (
++    field: 'cosmosChainId' | 'cosmosRestUrl' | 'cometRpcUrl',
++    value: string,
++  ) => void;
+   autoFillNameField: (name: string) => void;
+   autoFillSymbolField: (ticker: string) => void;
+ 
+@@ -279,6 +285,28 @@ export const useNetworkForm = (
+ 
+       initialBaselineStrRef.current = networkFormBaselineSnapshot(nextForm);
+       setForm(nextForm);
++      if (chainId && isSuperfastNetwork(nickname, ticker)) {
++        loadSuperfastProfile(chainId)
++          .then((profile) => {
++            if (!profile) return;
++            setForm((prev) => {
++              if (prev.chainId !== chainId) return prev;
++              const populated = {
++                ...prev,
++                cosmosChainId: prev.cosmosChainId ?? profile.cosmosChainId,
++                cosmosRestUrl: prev.cosmosRestUrl ?? profile.cosmosRestUrl,
++                cometRpcUrl: prev.cometRpcUrl ?? profile.cometRpcUrl,
++              };
++              if (initialBaselineStrRef.current === networkFormBaselineSnapshot(prev)) {
++                initialBaselineStrRef.current = networkFormBaselineSnapshot(populated);
++              }
++              return populated;
++            });
++          })
++          .catch(() => {
++            /* Require explicit re-entry when public metadata is malformed. */
++          });
++      }
+     } else {
+       // --- Add mode --------------------------------------------------------
+       const prefill = params?.prefill;
+@@ -329,6 +357,16 @@ export const useNetworkForm = (
+   }, [form.addMode]);
+ 
+   // ---- Form field handlers ------------------------------------------------
++  const onSuperfastFieldChange = useCallback(
++    (
++      field: 'cosmosChainId' | 'cosmosRestUrl' | 'cometRpcUrl',
++      value: string,
++    ) => {
++      setForm((prev) => ({ ...prev, [field]: value }));
++      getCurrentState();
++    },
++    [getCurrentState],
++  );
+   const onNicknameChange = useCallback(
+     (value: string) => {
+       setForm((prev) => ({ ...prev, nickname: value }));
+@@ -510,6 +548,7 @@ export const useNetworkForm = (
+     onNicknameChange,
+     onChainIDChange,
+     onTickerChange,
++    onSuperfastFieldChange,
+     autoFillNameField,
+     autoFillSymbolField,
+     onRpcUrlAdd,
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.test.ts b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.test.ts
+index 794e33f3..dad25e21 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.test.ts
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.test.ts
+@@ -8,6 +8,13 @@ import {
+   selectProviderConfig,
+ } from '../../../../../selectors/networkController';
+ import { selectTokenNetworkFilter } from '../../../../../selectors/preferencesController';
++import { verifySuperfastNetwork } from '../../../../../util/superfast/network';
++import { saveSuperfastProfile } from '../../../../../util/superfast/profileStorage';
++jest.mock('../../../../../util/superfast/network', () => ({
++  ...jest.requireActual('../../../../../util/superfast/network'),
++  verifySuperfastNetwork: jest.fn(),
++}));
++jest.mock('../../../../../util/superfast/profileStorage');
+ 
+ const mockNavigate = jest.fn();
+ const mockGoBack = jest.fn();
+@@ -172,6 +179,87 @@ describe('useNetworkOperations', () => {
+     setupSelectors();
+   });
+ 
++  describe('superfast', () => {
++    const form: NetworkFormState = {
++      ...baseForm,
++      nickname: 'superfast',
++      ticker: 'SFAST',
++      chainId: '900001',
++      cosmosChainId: 'superfast-local-900001',
++      cosmosRestUrl: 'https://rest.example.com',
++      cometRpcUrl: 'https://comet.example.com',
++    };
++
++    it('adds the verified network through the original NetworkController', async () => {
++      jest.mocked(verifySuperfastNetwork).mockResolvedValueOnce();
++      const { result } = renderHook(() => useNetworkOperations());
++
++      let saved = false;
++      await act(async () => {
++        saved = await result.current.saveNetwork(form, defaultSaveOpts());
++      });
++
++      expect(saved).toBe(true);
++      expect(mockAddNetwork).toHaveBeenCalledWith(
++        expect.objectContaining({
++          chainId: '0xdbba1',
++          nativeCurrency: 'SFAST',
++        }),
++      );
++      expect(saveSuperfastProfile).toHaveBeenCalledWith(
++        expect.objectContaining({ cosmosChainId: form.cosmosChainId }),
++      );
++    });
++
++    it('refuses to persist a chain whose REST identity differs', async () => {
++      jest
++        .mocked(verifySuperfastNetwork)
++        .mockRejectedValueOnce(new Error('identity mismatch'));
++      const { result } = renderHook(() => useNetworkOperations());
++
++      let saved = true;
++      await act(async () => {
++        saved = await result.current.saveNetwork(form, defaultSaveOpts());
++      });
++
++      expect(saved).toBe(false);
++      expect(mockAddNetwork).not.toHaveBeenCalled();
++      expect(saveSuperfastProfile).not.toHaveBeenCalled();
++    });
++
++    it('refuses a missing Comet endpoint', async () => {
++      const { result } = renderHook(() => useNetworkOperations());
++
++      await act(async () => {
++        await result.current.saveNetwork(
++          { ...form, cometRpcUrl: undefined },
++          defaultSaveOpts(),
++        );
++      });
++
++      expect(mockAddNetwork).not.toHaveBeenCalled();
++    });
++
++    it('refuses a fallback that has no independent identity binding', async () => {
++      const { result } = renderHook(() => useNetworkOperations());
++      const fallback = {
++        ...form,
++        rpcUrls: [
++          {
++            ...form.rpcUrls[0],
++            failoverUrls: ['https://fallback.example.com'],
++          },
++        ],
++      };
++
++      await act(async () => {
++        await result.current.saveNetwork(fallback, defaultSaveOpts());
++      });
++
++      expect(mockAddNetwork).not.toHaveBeenCalled();
++    });
++  });
++
+   it('does nothing when enableAction is false', async () => {
+     const { result } = renderHook(() => useNetworkOperations());
+ 
+diff --git a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.ts b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.ts
+index d351664d..ae98db4a 100644
+--- a/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.ts
++++ b/app/components/Views/NetworksManagement/NetworkDetailsView/hooks/useNetworkOperations.ts
+@@ -1,4 +1,14 @@
+ import { useCallback } from 'react';
++import { Alert } from 'react-native';
++import {
++  isSuperfastNetwork,
++  validateProfile,
++  verifySuperfastNetwork,
++} from '../../../../../util/superfast/network';
++import {
++  saveSuperfastProfile,
++  removeSuperfastProfile,
++} from '../../../../../util/superfast/profileStorage';
+ import { useSelector } from 'react-redux';
+ import {
+   useNavigation,
+@@ -320,6 +330,27 @@ export const useNetworkOperations = (): UseNetworkOperationsReturn => {
+       }
+ 
+       try {
++        const superfast = isSuperfastNetwork(resolvedNickname, ticker);
++        const profile = superfast
++          ? validateProfile({
++              chainId,
++              rpcUrl,
++              cosmosChainId: form.cosmosChainId ?? '',
++              cosmosRestUrl: form.cosmosRestUrl ?? '',
++              cometRpcUrl: form.cometRpcUrl ?? '',
++            })
++          : undefined;
++        if (profile) {
++          if (ticker !== 'SFAST')
++            throw new Error('superfast uses SFAST with 18 decimals.');
++          // Each fallback is a distinct provider and needs its own identity binding.
++          if (rpcUrls.length !== 1 || rpcUrls[0].failoverUrls?.length) {
++            throw new Error(
++              'Configure one verified RPC endpoint for superfast.',
++            );
++          }
++          await verifySuperfastNetwork(profile);
++        }
+         await handleNetworkUpdate({
+           rpcUrl,
+           chainId,
+@@ -332,9 +363,18 @@ export const useNetworkOperations = (): UseNetworkOperationsReturn => {
+           isCustomMainnet,
+           shouldNetworkSwitchPopToWallet,
+           trackRpcUpdateFromBanner,
+-          skipPostSaveNavigation,
++          skipPostSaveNavigation: profile ? true : skipPostSaveNavigation,
+         });
+ 
++        if (profile) {
++          await saveSuperfastProfile(profile);
++          if (!skipPostSaveNavigation) {
++            if (shouldNetworkSwitchPopToWallet)
++              navigation.navigate('WalletView');
++            else navigation.goBack();
++          }
++        }
++
+         const { PreferencesController } = Engine.context;
+         if (!isAllNetworks) {
+           PreferencesController.setTokenNetworkFilter({ [chainId]: true });
+@@ -347,7 +387,15 @@ export const useNetworkOperations = (): UseNetworkOperationsReturn => {
+ 
+         const { NetworkEnablementController } = Engine.context;
+         NetworkEnablementController.enableNetwork(chainId as Hex);
+-      } catch {
++      } catch (error) {
++        if (isSuperfastNetwork(resolvedNickname, ticker)) {
++          Alert.alert(
++            'superfast',
++            error instanceof Error
++              ? error.message
++              : 'Network verification failed.',
++          );
++        }
+         return false;
+       }
+       return true;
+@@ -357,6 +405,7 @@ export const useNetworkOperations = (): UseNetworkOperationsReturn => {
+       isAllNetworks,
+       tokenNetworkFilter,
+       handleNetworkUpdate,
++      navigation,
+     ],
+   );
+ 
+@@ -391,6 +440,14 @@ export const useNetworkOperations = (): UseNetworkOperationsReturn => {
+ 
+       const { NetworkController } = Engine.context;
+       NetworkController.removeNetwork(hexChainId);
++      if (
++        isSuperfastNetwork(
++          networkConfiguration.name,
++          networkConfiguration.nativeCurrency,
++        )
++      ) {
++        await removeSuperfastProfile(hexChainId);
++      }
+ 
+       identify(removeItemFromChainIdList(hexChainId));
+ 
+diff --git a/app/core/Engine/controllers/analytics-controller/analytics-controller-init.ts b/app/core/Engine/controllers/analytics-controller/analytics-controller-init.ts
+index d4684351..a0c74994 100644
+--- a/app/core/Engine/controllers/analytics-controller/analytics-controller-init.ts
++++ b/app/core/Engine/controllers/analytics-controller/analytics-controller-init.ts
+@@ -6,6 +6,8 @@ import {
+   getDefaultAnalyticsControllerState,
+ } from '@metamask/analytics-controller';
+ import { createPlatformAdapter } from './platform-adapter';
++import { SUPERFAST_BUILD } from '../../../../constants/superfast';
++import { createDisabledAnalyticsAdapter } from '../../../../util/superfast/disabledAnalytics';
+ import { createPlatformAdapter as createE2EPlatformAdapter } from './platform-adapter-e2e';
+ import { hasTestOverrides } from '../../../../util/test/utils';
+ import { getBrazePlugin, syncBrazeEventBlocklist } from '../../../Braze';
+@@ -76,9 +78,14 @@ export const analyticsControllerInit: MessengerClientInitFunction<
+     analyticsId,
+   };
+ 
+-  const platformAdapter = hasTestOverrides
+-    ? createE2EPlatformAdapter()
+-    : createPlatformAdapter([getBrazePlugin(), new AppVersionSegmentPlugin()]);
++  const platformAdapter = SUPERFAST_BUILD
++    ? createDisabledAnalyticsAdapter()
++    : hasTestOverrides
++      ? createE2EPlatformAdapter()
++      : createPlatformAdapter([
++          getBrazePlugin(),
++          new AppVersionSegmentPlugin(),
++        ]);
+ 
+   const controller = new AnalyticsController({
+     messenger: controllerMessenger,
+diff --git a/app/util/sentry/utils.ts b/app/util/sentry/utils.ts
+index 499c49bc..156ec8ed 100644
+--- a/app/util/sentry/utils.ts
++++ b/app/util/sentry/utils.ts
+@@ -657,6 +657,7 @@ export function getNavIntegration(): ReturnType<
+ export async function setupSentry(
+   forceEnabled: boolean = false,
+ ): Promise<void> {
++  if (process.env.SUPERFAST_BUILD === 'true') return;
+   const dsn = process.env.MM_SENTRY_DSN;
+ 
+   // Disable Sentry for E2E tests or when DSN is not provided
+diff --git a/app/util/transactions/hooks/index.test.ts b/app/util/transactions/hooks/index.test.ts
+index fc101ae3..2219d8ea 100644
+--- a/app/util/transactions/hooks/index.test.ts
++++ b/app/util/transactions/hooks/index.test.ts
+@@ -1,4 +1,5 @@
+ import { Hex } from '@metamask/utils';
++import AsyncStorage from '@react-native-async-storage/async-storage';
+ import { TransactionPayPublishHook } from '@metamask/transaction-pay-controller';
+ import {
+   type PublishBatchHookTransaction,
+@@ -71,6 +72,12 @@ function buildRequest(
+ ): TransactionControllerHookRequest {
+   const initMessenger = {
+     call: jest.fn((action: string) => {
++      if (action === 'NetworkController:getNetworkConfigurationByChainId') {
++        return { chainId: '0x1', name: 'Ethereum', nativeCurrency: 'ETH' };
++      }
++      if (action === 'NetworkController:getNetworkClientById') {
++        return { configuration: { chainId: '0x1', type: 'infura' } };
++      }
+       if (action === 'PredictController:beforePublish') {
+         return true;
+       }
+@@ -113,6 +120,7 @@ describe('getTransactionControllerHooks', () => {
+ 
+   beforeEach(() => {
+     jest.resetAllMocks();
++    jest.mocked(AsyncStorage.getItem).mockResolvedValue(null);
+ 
+     jest.mocked(TransactionPayPublishHook).mockReturnValue({
+       getHook: () => payHookMock,
+diff --git a/app/util/transactions/hooks/index.ts b/app/util/transactions/hooks/index.ts
+index 0f9fe7cf..2ed3f1f3 100644
+--- a/app/util/transactions/hooks/index.ts
++++ b/app/util/transactions/hooks/index.ts
+@@ -47,6 +47,29 @@ import {
+   QUOTE_REQUIRED_TRANSACTION_TYPES,
+ } from '../../../components/Views/confirmations/constants/confirmations';
+ import { getPostQuoteTransactionType } from '../../../components/Views/confirmations/utils/transaction';
++import { verifyTransactionNetwork } from '../../superfast/transactionGuard';
++
++const verifySuperfastTransaction = (
++  initMessenger: TransactionControllerInitMessenger,
++  transactionMeta: TransactionMeta,
++) =>
++  verifyTransactionNetwork(() => {
++    const config = initMessenger.call(
++      'NetworkController:getNetworkConfigurationByChainId',
++      transactionMeta.chainId,
++    );
++    const client = initMessenger.call(
++      'NetworkController:getNetworkClientById',
++      transactionMeta.networkClientId,
++    );
++    return {
++      chainId: transactionMeta.chainId,
++      rpcUrl:
++        'rpcUrl' in client.configuration ? client.configuration.rpcUrl : '',
++      name: config?.name,
++      symbol: config?.nativeCurrency,
++    };
++  });
+ 
+ const STX_GET_FEES_ERROR_METRIC_NAME = 'stx_get_fees_error';
+ 
+@@ -92,15 +115,22 @@ async function getNextNonce(
+ function beforePublishHook({
+   initMessenger,
+ }: TransactionControllerHookRequest) {
+-  return (transactionMeta: TransactionMeta) =>
+-    initMessenger.call('PredictController:beforePublish', {
++  return async (transactionMeta: TransactionMeta) => {
++    await verifySuperfastTransaction(initMessenger, transactionMeta);
++    return initMessenger.call('PredictController:beforePublish', {
+       transactionMeta,
+     });
++  };
+ }
+ 
+ function beforeSignHook({ initMessenger }: TransactionControllerHookRequest) {
+-  return (hookRequest: { transactionMeta: TransactionMeta }) =>
+-    initMessenger.call('PredictController:beforeSign', hookRequest);
++  return async (hookRequest: { transactionMeta: TransactionMeta }) => {
++    await verifySuperfastTransaction(
++      initMessenger,
++      hookRequest.transactionMeta,
++    );
++    return initMessenger.call('PredictController:beforeSign', hookRequest);
++  };
+ }
+ 
+ function publishHook({
+diff --git a/scripts/inpage-bridge/webpack.config.js b/scripts/inpage-bridge/webpack.config.js
+index 9f67af0a..dc8f83c7 100644
+--- a/scripts/inpage-bridge/webpack.config.js
++++ b/scripts/inpage-bridge/webpack.config.js
+@@ -3,7 +3,7 @@ const path = require('path');
+ const { readFileSync } = require('fs');
+ 
+ const SVG_LOGO_PATH =
+-  '../../app/images/fox.svg';
++  process.env.SUPERFAST_BUILD === 'true' ? '../../app/images/superfast.svg' : '../../app/images/fox.svg';
+ function getBuildIcon() {
+   const svg = readFileSync(SVG_LOGO_PATH, 'utf8');
+   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+@@ -11,7 +11,7 @@ function getBuildIcon() {
+ 
+ // Get the build type from environment variable
+ const isBuildTypeFlask = process.env.METAMASK_BUILD_TYPE === 'flask';
+-const appId = isBuildTypeFlask ? 'io.metamask.mobile.flask' : 'io.metamask.mobile';
++const appId = process.env.SUPERFAST_BUILD === 'true' ? 'io.superfast.wallet' : isBuildTypeFlask ? 'io.metamask.mobile.flask' : 'io.metamask.mobile';
+ 
+ const config = {
+   entry: './src/index.js',
+@@ -52,7 +52,7 @@ const config = {
+       process: 'process/browser',
+     }),
+     new webpack.DefinePlugin({
+-      'process.env.METAMASK_BUILD_NAME': JSON.stringify('MetaMask'),
++      'process.env.METAMASK_BUILD_NAME': JSON.stringify(process.env.SUPERFAST_BUILD === 'true' ? 'superfast Wallet' : 'MetaMask'),
+       'process.env.METAMASK_BUILD_ICON': JSON.stringify(getBuildIcon()),
+       'process.env.METAMASK_BUILD_APP_ID': JSON.stringify(appId),
+     }),
+diff --git a/yarn.lock b/yarn.lock
+index f921452c..1c6dda06 100644
+--- a/yarn.lock
++++ b/yarn.lock
+@@ -45123,14 +45123,14 @@ __metadata:
+ 
+ "react-native-aes-crypto-forked@https://github.com/MetaMask/react-native-aes-crypto-forked.git#397d5db5250e8e7408294807965b5b9fd4ca6a25":
+   version: 1.2.1
+-  resolution: "react-native-aes-crypto-forked@https://github.com/MetaMask/react-native-aes-crypto-forked.git#397d5db5250e8e7408294807965b5b9fd4ca6a25"
++  resolution: "react-native-aes-crypto-forked@https://github.com/MetaMask/react-native-aes-crypto-forked.git#commit=397d5db5250e8e7408294807965b5b9fd4ca6a25"
+   checksum: 10/e3b24ed8a550e84ea12a60c9711760eb3601e69f1a836a191baeb78377c3a1340cdb9cf3fdd86e2245bc2a577da653b740de883c605dc065e703e22dd68e1206
+   languageName: node
+   linkType: hard
+ 
+ "react-native-aes-crypto-forked@patch:react-native-aes-crypto-forked@https%3A//github.com/MetaMask/react-native-aes-crypto-forked.git%23397d5db5250e8e7408294807965b5b9fd4ca6a25#~/.yarn/patches/react-native-aes-crypto-forked-https-9ebec3d485.patch":
+   version: 1.2.1
+-  resolution: "react-native-aes-crypto-forked@patch:react-native-aes-crypto-forked@https%3A//github.com/MetaMask/react-native-aes-crypto-forked.git%23397d5db5250e8e7408294807965b5b9fd4ca6a25#~/.yarn/patches/react-native-aes-crypto-forked-https-9ebec3d485.patch::version=1.2.1&hash=3cd186"
++  resolution: "react-native-aes-crypto-forked@patch:react-native-aes-crypto-forked@https%3A//github.com/MetaMask/react-native-aes-crypto-forked.git%23commit=397d5db5250e8e7408294807965b5b9fd4ca6a25#~/.yarn/patches/react-native-aes-crypto-forked-https-9ebec3d485.patch::version=1.2.1&hash=3cd186"
+   checksum: 10/366cd68ad5a813d2be4e7c704a24c2f4bd2066d8776eee0c67748391eaa080992c57e1997566ce950407e659677cc2747fdff23842d4cc25f15e29a44ea300fd
+   languageName: node
+   linkType: hard

@@ -1,0 +1,98 @@
+/* C: light mobile-wallet reference; no external account or trading data. */
+.c-app { width: 100%; max-width: 26.875rem; min-height: 100dvh; margin: 0 auto; color: #17191d; background: linear-gradient(160deg, #e5effb 0, #e7eff9 17rem, #f0f1f3 29rem, #f0f1f3 100%); overflow: clip; }
+.c-icon { display: block; width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+.c-header { height: 4.375rem; padding: .25rem 1.25rem 0; display: flex; align-items: center; justify-content: space-between; }
+.c-brand-title { display: flex; gap: .625rem; align-items: center; }
+.c-brand-title img { width: 2rem; height: 2rem; border-radius: 50%; }
+.c-header h1 { font-size: 1.5625rem; line-height: 2rem; font-weight: 700; margin: 0; }
+.c-header-buttons { display: flex; align-items: center; gap: .625rem; }
+.c-round-button { width: 2.875rem; height: 2.875rem; display: grid; place-items: center; border: 1px solid #ffffffcb; border-radius: 50%; background: #ffffffa6; box-shadow: 0 .25rem .875rem #818e9b15; }
+.c-round-button .icon, .c-round-button .c-icon { width: 1.375rem; height: 1.375rem; }
+.c-content { padding: 0 1.25rem calc(7rem + env(safe-area-inset-bottom, 0px)); }
+.c-quick-actions { height: 4.75rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; margin: .125rem 0 .5rem; }
+.c-quick-actions button { height: 4.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; font-size: .875rem; line-height: 1.125rem; }
+.c-quick-actions .c-icon { width: 1.75rem; height: 1.75rem; stroke-width: 1.85; }
+.c-balance-card { height: 7.125rem; position: relative; display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; padding: 1rem 1.125rem 2rem; margin: 0 .625rem; border-radius: 1.125rem 1.125rem .5rem .5rem; color: #fff; background: linear-gradient(115deg, #0074d8 0%, #086be3 55%, #0754eb 100%); }
+.c-balance-card::after { content: ''; position: absolute; right: 20%; top: -5rem; width: 9rem; height: 9rem; border: 1.25rem solid #ffffff0c; border-radius: 50%; pointer-events: none; }
+.c-balance-copy { position: relative; z-index: 1; }
+.c-balance-caption { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; line-height: 1.125rem; color: #fff; }
+.c-balance-caption button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: -.5625rem; margin-left: -.25rem; }
+.c-balance-caption .c-icon { width: 1rem; height: 1rem; }
+.c-balance-value { display: flex; align-items: baseline; gap: .5rem; margin-top: .375rem; }
+.c-balance-value strong { font-size: 1.875rem; line-height: 2.125rem; font-weight: 700; }
+.c-balance-value span { font-size: .875rem; font-weight: 500; }
+.c-network { position: relative; z-index: 1; display: flex; align-items: center; gap: .125rem; min-height: 2.75rem; padding: 0 .75rem; margin-top: .125rem; border-radius: 2rem; color: #075ed0; background: #fff; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.c-network .icon { width: .75rem; height: .75rem; }
+.c-services { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .125rem 0; margin-top: -1.5rem; padding: .75rem .375rem .625rem; border-radius: 1.5rem; background: #fff; }
+.c-services button, .c-profile-services nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3125rem; min-width: 0; min-height: 4.25rem; font-size: .8125rem; line-height: 1.125rem; white-space: nowrap; }
+.c-service-icon { width: 2.0625rem; height: 2.0625rem; display: grid; place-items: center; color: #0e70f6; }
+.c-service-icon .c-icon { width: 1.75rem; height: 1.75rem; stroke-width: 2; }
+.c-tone-blue { color: #0d78f4; }.c-tone-indigo { color: #2466eb; }.c-tone-purple { color: #6853d8; }.c-tone-green { color: #17a76a; }.c-tone-orange { color: #e48a1b; }
+.c-record-strip { width: 100%; min-height: 4rem; display: flex; align-items: center; text-align: left; gap: .75rem; margin-top: .875rem; padding: .625rem 1rem; border-radius: 1.375rem; background: #fff; }
+.c-strip-icon { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; color: #087af4; background: #eaf3ff; border-radius: .75rem; }
+.c-strip-icon .c-icon { width: 1.25rem; height: 1.25rem; }
+.c-strip-copy { display: flex; flex-direction: column; gap: .1875rem; }
+.c-strip-copy strong { font-size: .9375rem; font-weight: 600; }
+.c-strip-copy small { color: #6b7280; font-size: .75rem; }
+.c-strip-link { display: flex; align-items: center; gap: .125rem; margin-left: auto; color: #0069d4; font-size: .875rem; }
+.c-strip-link .icon { width: .875rem; height: .875rem; }
+.c-stake-card { display: grid; grid-template-columns: 1fr 1.03fr; gap: .75rem; min-height: 9.25rem; margin-top: .875rem; padding: 1rem 1.125rem; border-radius: 1.5rem; background: radial-gradient(ellipse at 10% 0%, #e8f3ff 0, #fff 50%); }
+.c-stake-primary { display: flex; align-items: flex-start; flex-direction: column; }
+.c-stake-primary h2, .c-asset-heading h2, .c-profile-heading h2, .c-profile-services h2 { margin: 0; font-size: 1rem; line-height: 1.375rem; font-weight: 600; }
+.c-stake-primary > span { color: #6b7280; font-size: .8125rem; margin-top: .5rem; }
+.c-stake-primary > strong { font-size: 1.1875rem; line-height: 1.5rem; margin-top: .1875rem; }
+.c-stake-primary > strong small, .c-stake-secondary strong small { font-size: .6875rem; font-weight: 400; color: #6b7280; }
+.c-stake-primary > button { display: inline-flex; align-items: center; justify-content: center; gap: .125rem; min-height: 2.75rem; padding: 0 .75rem; margin-top: .5rem; color: #fff; background: #0069d4; border-radius: 2rem; font-size: .8125rem; }
+.c-stake-primary > button .icon { width: .75rem; height: .75rem; }
+.c-stake-secondary { display: flex; flex-direction: column; gap: .5rem; justify-content: center; }
+.c-stake-secondary button { min-height: 3.25rem; padding: .4375rem .625rem; display: grid; grid-template-columns: 1fr auto; align-content: center; gap: .1875rem; text-align: left; border-radius: .75rem; background: #f5f7fa; }
+.c-stake-secondary button > span { color: #6b7280; font-size: .75rem; }
+.c-stake-secondary button > strong { grid-column: 1; font-size: .875rem; line-height: 1rem; }
+.c-stake-secondary button > .icon { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #8a919c; width: .8125rem; height: .8125rem; }
+.c-asset-card { margin-top: .5rem; padding: .875rem 1.125rem; border-radius: 1.5rem; background: #fff; }
+.c-asset-heading, .c-profile-heading { display: flex; justify-content: space-between; align-items: center; }
+.c-asset-heading > button, .c-profile-heading > button { display: flex; align-items: center; gap: .125rem; min-height: 2.75rem; color: #0069d4; font-size: .8125rem; }
+.c-asset-heading .icon, .c-profile-heading .icon { width: .75rem; height: .75rem; }
+.c-asset-item { width: 100%; display: flex; align-items: center; gap: .625rem; text-align: left; min-height: 3.25rem; }
+.c-asset-item img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.c-asset-item > span { display: flex; flex-direction: column; gap: .1875rem; }
+.c-asset-item strong { font-size: .9375rem; }
+.c-asset-item small { color: #6b7280; font-size: .75rem; }
+.c-asset-item .c-asset-amount { margin-left: auto; align-items: flex-end; }
+.c-asset-item > .icon { width: .875rem; height: .875rem; color: #969ba4; }
+.c-bottom-nav { position: fixed; z-index: 10; left: 50%; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: calc(100% - 2.5rem); max-width: 24.375rem; min-height: 4rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #ffffff; border-radius: 3rem; background: #fff; box-shadow: 0 .5rem 1.25rem #555e6f20; }
+.c-bottom-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; min-height: 3.875rem; font-size: .75rem; color: #6e7580; }
+.c-bottom-nav button.active { color: #181b1e; font-weight: 600; }
+.c-bottom-nav button .c-icon { width: 1.375rem; height: 1.375rem; }
+.c-bottom-nav button.active .c-icon { stroke-width: 2.1; }
+.c-profile-header { background: #f0f1f3; }
+.c-profile-content { padding: .25rem 1.25rem calc(7rem + env(safe-area-inset-bottom, 0px)); background: #f0f1f3; }
+.c-profile-intro { display: flex; align-items: center; gap: .875rem; min-height: 5rem; }
+.c-profile-intro img { width: 3.75rem; height: 3.75rem; border-radius: 50%; }
+.c-profile-intro > span { display: flex; flex-direction: column; gap: .375rem; }
+.c-profile-intro strong { font-size: 1.0625rem; }
+.c-profile-intro small { font-size: .75rem; color: #6b7280; }
+.c-profile-intro button { margin-left: auto; min-height: 2.75rem; padding: 0 .875rem; border-radius: 2rem; color: #fff; background: #0069d4; font-size: .8125rem; }
+.c-profile-assets { margin-top: 1.25rem; padding: 1.25rem; border-radius: 1.5rem; background: #fff; }
+.c-profile-heading h2 small { font-size: .75rem; color: #90949c; font-weight: 400; }
+.c-profile-title { display: flex; align-items: center; gap: .125rem; }
+.c-profile-title button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: #6b7280; }
+.c-profile-title .c-icon { width: 1.125rem; height: 1.125rem; }
+.c-profile-metrics { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; }
+.c-profile-metrics > div { display: flex; flex-direction: column; gap: .5rem; }
+.c-profile-metrics span { font-size: .8125rem; color: #6b7280; }
+.c-profile-metrics strong { font-size: 1.75rem; line-height: 2rem; }
+.c-profile-state { min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; margin-top: .875rem; color: #808690; font-size: .8125rem; }
+.c-status-dot { width: .4375rem; height: .4375rem; border-radius: 50%; background: #a8adb4; }
+.c-profile-state .icon { width: .75rem; height: .75rem; }
+.c-profile-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; margin-top: .875rem; }
+.c-profile-cards button { min-height: 6.25rem; padding: .875rem 1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; border-radius: 1.25rem; background: #fff; text-align: left; }
+.c-profile-card-icon .c-icon { width: 1.5rem; height: 1.5rem; }
+.c-profile-cards strong { margin-top: .25rem; font-size: .9375rem; }
+.c-profile-cards small { font-size: .75rem; color: #6b7280; }
+.c-profile-services { margin-top: .875rem; padding: 1.125rem 1rem .75rem; border-radius: 1.5rem; background: #fff; }
+.c-profile-services nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: .625rem; }
+.design-theme--c .simple-sheet-dismiss { background: #087af4; border-radius: 2rem; }
+.design-theme--c .startup-preview { color: #101216; background: linear-gradient(165deg, #e5effb 0, #fff 60%); }
+.design-theme--c .startup-brand p, .design-theme--c .startup-footer { color: #909aa8; }
+.design-theme--c .startup-accent { background: #087af4; }
