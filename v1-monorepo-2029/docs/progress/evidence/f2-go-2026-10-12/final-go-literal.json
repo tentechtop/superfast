@@ -1,0 +1,919 @@
+{
+  "result": "passed",
+  "actualExitCode": 0,
+  "version": "0.1.0",
+  "format": "superfast.f2.literal-vectors.v1",
+  "inputSHA256": "21e67e5e9627aa5f55f2dc4eaeb9973d277ff989fbfb5cb69bd0a1e1ee832e6b",
+  "scope": "Offline fixture adaptation and native primitive byte facts; no JSON wire fallback, signature/network/ledger/native compiler/race/mobile acceptance",
+  "counts": {
+    "valid": 42,
+    "invalid": 85,
+    "passed": 124,
+    "failed": 0,
+    "notApplicable": 3,
+    "codecRejected": 47,
+    "adaptationRejected": 35
+  },
+  "rows": [
+    {
+      "id": "u8-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00"
+    },
+    {
+      "id": "u8-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ff"
+    },
+    {
+      "id": "u16-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000"
+    },
+    {
+      "id": "u16-little-endian",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "3412"
+    },
+    {
+      "id": "u16-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffff"
+    },
+    {
+      "id": "u32-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000"
+    },
+    {
+      "id": "u32-little-endian",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "78563412"
+    },
+    {
+      "id": "u32-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffff"
+    },
+    {
+      "id": "u64-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000000000000000"
+    },
+    {
+      "id": "u64-above-number-safe-range",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000000002000"
+    },
+    {
+      "id": "u64-high-bit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000000000000080"
+    },
+    {
+      "id": "u64-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffffffffffff"
+    },
+    {
+      "id": "u128-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000000000000000000"
+    },
+    {
+      "id": "u128-two-to-64",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000100000000000000"
+    },
+    {
+      "id": "u128-high-bit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000000000000000080"
+    },
+    {
+      "id": "u128-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "bool-false",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00"
+    },
+    {
+      "id": "bool-true",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01"
+    },
+    {
+      "id": "unit-zero-limits",
+      "kind": "valid",
+      "result": "passed"
+    },
+    {
+      "id": "bytes-empty",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000"
+    },
+    {
+      "id": "bytes-three-exact-budget",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0300000000feff"
+    },
+    {
+      "id": "fixedbytes-prefixless",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "1234ab"
+    },
+    {
+      "id": "fixedbytes-empty",
+      "kind": "valid",
+      "result": "passed"
+    },
+    {
+      "id": "string-empty",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000"
+    },
+    {
+      "id": "string-ascii",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000041"
+    },
+    {
+      "id": "string-nul",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000000"
+    },
+    {
+      "id": "string-two-byte-exact-budget",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "02000000c3a9"
+    },
+    {
+      "id": "string-composed-is-distinct",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "02000000c3a9"
+    },
+    {
+      "id": "string-decomposed-is-distinct",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0300000065cc81"
+    },
+    {
+      "id": "string-cjk",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "03000000e993be"
+    },
+    {
+      "id": "string-astral",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "04000000f09f9880"
+    },
+    {
+      "id": "string-preserve-leading-bom",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "04000000efbbbf41"
+    },
+    {
+      "id": "option-none",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00"
+    },
+    {
+      "id": "option-some-u16",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "013412"
+    },
+    {
+      "id": "option-some-false",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100"
+    },
+    {
+      "id": "option-some-unit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01"
+    },
+    {
+      "id": "option-some-string",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "010100000041"
+    },
+    {
+      "id": "enum-unit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00"
+    },
+    {
+      "id": "enum-u16",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "013412"
+    },
+    {
+      "id": "enum-string",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0202000000c3a9"
+    },
+    {
+      "id": "enum-u128-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01ffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "enum-fixedbytes",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01ab00"
+    },
+    {
+      "id": "u8-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "strconv.ParseUint: parsing \"256\": value out of range"
+    },
+    {
+      "id": "u16-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "strconv.ParseUint: parsing \"65536\": value out of range"
+    },
+    {
+      "id": "u32-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "strconv.ParseUint: parsing \"4294967296\": value out of range"
+    },
+    {
+      "id": "negative-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "fraction-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "bool-not-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture required"
+    },
+    {
+      "id": "text-not-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture required"
+    },
+    {
+      "id": "u64-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "u64 fixture range"
+    },
+    {
+      "id": "u128-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "u128 fixture range"
+    },
+    {
+      "id": "u64-number-even-if-small",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "u64-unsafe-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "u128-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "decimal-leading-zero",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "decimal fixture syntax/bound"
+    },
+    {
+      "id": "decimal-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "decimal fixture syntax"
+    },
+    {
+      "id": "decimal-exponent",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "decimal fixture syntax"
+    },
+    {
+      "id": "decimal-plus",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "decimal fixture syntax"
+    },
+    {
+      "id": "decimal-wrapper-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "bool-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TYPE",
+      "detail": "borsh TYPE: bool requires bool"
+    },
+    {
+      "id": "string-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TYPE",
+      "detail": "borsh TYPE: string requires string"
+    },
+    {
+      "id": "unit-not-null",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TYPE",
+      "detail": "borsh TYPE: unit requires nil"
+    },
+    {
+      "id": "lone-high-surrogate",
+      "kind": "invalid",
+      "result": "not_applicable",
+      "detail": "JS lone UTF16 surrogate is not a Go string value; native invalid UTF8 is tested separately"
+    },
+    {
+      "id": "lone-low-surrogate",
+      "kind": "invalid",
+      "result": "not_applicable",
+      "detail": "JS lone UTF16 surrogate is not a Go string value; native invalid UTF8 is tested separately"
+    },
+    {
+      "id": "high-followed-by-ascii",
+      "kind": "invalid",
+      "result": "not_applicable",
+      "detail": "JS lone UTF16 surrogate is not a Go string value; native invalid UTF8 is tested separately"
+    },
+    {
+      "id": "string-code-unit-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_STRING",
+      "detail": "borsh LIMIT_STRING: string exceeds UTF-8 byte budget"
+    },
+    {
+      "id": "string-byte-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_STRING",
+      "detail": "borsh LIMIT_STRING: string exceeds UTF-8 byte budget"
+    },
+    {
+      "id": "bytes-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_COLLECTION",
+      "detail": "borsh LIMIT_COLLECTION: bytes exceed content budget"
+    },
+    {
+      "id": "output-budget-prefix-counted",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_OUTPUT",
+      "detail": "borsh LIMIT_OUTPUT: encoded object exceeds output budget"
+    },
+    {
+      "id": "empty-string-still-prefix",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_OUTPUT",
+      "detail": "borsh LIMIT_OUTPUT: encoded object exceeds output budget"
+    },
+    {
+      "id": "fixedbytes-wrong-size",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "RANGE",
+      "detail": "borsh RANGE: fixedbytes value has the wrong length"
+    },
+    {
+      "id": "bytes-invalid-hex",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "encoding/hex: invalid byte: U+0067 'g'"
+    },
+    {
+      "id": "bytes-odd-hex",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "hex fixture bound or syntax"
+    },
+    {
+      "id": "option-bare-value",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "option-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "enum-unknown-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: enum index is outside its schema"
+    },
+    {
+      "id": "enum-negative-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "enum-fraction-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "canonical nonnegative integer required"
+    },
+    {
+      "id": "enum-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "schema-float-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "SCHEMA",
+      "detail": "borsh SCHEMA: unsupported kind"
+    },
+    {
+      "id": "schema-map-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "unsupported fixture object schema"
+    },
+    {
+      "id": "schema-vector-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "unsupported fixture object schema"
+    },
+    {
+      "id": "schema-option-recursion-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "fixture schema depth"
+    },
+    {
+      "id": "schema-enum-recursion-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "fixture schema depth"
+    },
+    {
+      "id": "schema-enum-empty",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "schema-enum-over-caller-bound",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "SCHEMA",
+      "detail": "borsh SCHEMA: enum requires a bounded nonempty leaf list"
+    },
+    {
+      "id": "schema-fixed-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "schema-fixed-fraction",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "schema-fixed-over-hard-bound",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "SCHEMA",
+      "detail": "borsh SCHEMA: fixedbytes length or fields are invalid"
+    },
+    {
+      "id": "schema-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "exact fixture fields required"
+    },
+    {
+      "id": "limits-unknown-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "unknown fixture limit"
+    },
+    {
+      "id": "limits-increase-hard-cap",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_CONFIG",
+      "detail": "borsh LIMIT_CONFIG: budgets must not exceed hard caps; enum budget must be positive"
+    },
+    {
+      "id": "limits-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "limits-fraction",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "fixture_adaptation",
+      "detail": "integer fixture syntax"
+    },
+    {
+      "id": "limits-enum-zero",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_CONFIG",
+      "detail": "borsh LIMIT_CONFIG: budgets must not exceed hard caps; enum budget must be positive"
+    },
+    {
+      "id": "u8-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "u16-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "u32-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "u64-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "u128-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "u8-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRAILING",
+      "detail": "borsh TRAILING: data remains after the complete object"
+    },
+    {
+      "id": "unit-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRAILING",
+      "detail": "borsh TRAILING: data remains after the complete object"
+    },
+    {
+      "id": "bool-tag-two",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: bool tag must be zero or one"
+    },
+    {
+      "id": "bool-tag-ff",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: bool tag must be zero or one"
+    },
+    {
+      "id": "option-tag-two",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: option tag must be zero or one"
+    },
+    {
+      "id": "option-tag-ff",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: option tag must be zero or one"
+    },
+    {
+      "id": "option-some-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "option-none-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRAILING",
+      "detail": "borsh TRAILING: data remains after the complete object"
+    },
+    {
+      "id": "enum-tag-unknown",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TAG",
+      "detail": "borsh TAG: enum tag is outside its schema"
+    },
+    {
+      "id": "enum-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "bytes-prefix-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "bytes-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "bytes-declared-huge-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_COLLECTION",
+      "detail": "borsh LIMIT_COLLECTION: declared payload exceeds content budget"
+    },
+    {
+      "id": "bytes-declared-caller-limit-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_COLLECTION",
+      "detail": "borsh LIMIT_COLLECTION: declared payload exceeds content budget"
+    },
+    {
+      "id": "bytes-empty-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRAILING",
+      "detail": "borsh TRAILING: data remains after the complete object"
+    },
+    {
+      "id": "fixedbytes-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "fixedbytes-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRAILING",
+      "detail": "borsh TRAILING: data remains after the complete object"
+    },
+    {
+      "id": "input-budget-before-parse",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_INPUT",
+      "detail": "borsh LIMIT_INPUT: complete input exceeds input budget"
+    },
+    {
+      "id": "string-prefix-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "string-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "TRUNCATED",
+      "detail": "borsh TRUNCATED: field or payload is incomplete"
+    },
+    {
+      "id": "string-declared-huge-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_STRING",
+      "detail": "borsh LIMIT_STRING: declared payload exceeds content budget"
+    },
+    {
+      "id": "string-declared-caller-limit-before-utf8",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "LIMIT_STRING",
+      "detail": "borsh LIMIT_STRING: declared payload exceeds content budget"
+    },
+    {
+      "id": "utf8-overlong",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "UTF8",
+      "detail": "borsh UTF8: payload is not valid UTF-8"
+    },
+    {
+      "id": "utf8-surrogate",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "UTF8",
+      "detail": "borsh UTF8: payload is not valid UTF-8"
+    },
+    {
+      "id": "utf8-out-of-range",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "UTF8",
+      "detail": "borsh UTF8: payload is not valid UTF-8"
+    },
+    {
+      "id": "utf8-incomplete-sequence",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "UTF8",
+      "detail": "borsh UTF8: payload is not valid UTF-8"
+    },
+    {
+      "id": "utf8-lone-continuation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejectionClass": "native_codec",
+      "actualCode": "UTF8",
+      "detail": "borsh UTF8: payload is not valid UTF-8"
+    }
+  ],
+  "recordedAt": "2026-10-12T00:07:48.481243695Z",
+  "command": [
+    "/mnt/f/workSpace2029/superfast/.build/f2-go-encoding-20261012000726093-47644/protocol-encoding-check",
+    "--vectors",
+    "/mnt/f/workSpace2029/superfast/tests/protocol/encoding/vectors.json",
+    "--output",
+    "/mnt/f/workSpace2029/superfast/docs/progress/evidence/f2-go-2026-10-12/final-go-literal.json"
+  ],
+  "runtime": "go1.24.6",
+  "os": "linux",
+  "arch": "amd64"
+}

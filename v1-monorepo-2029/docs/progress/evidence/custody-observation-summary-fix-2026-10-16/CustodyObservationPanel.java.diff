@@ -1,0 +1,216 @@
+diff --git a/docs/progress/evidence/custody-observation-summary-fix-2026-10-16/CustodyObservationPanel.java.before b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationPanel.java
+index a2675e1..c1952ae 100644
+--- a/docs/progress/evidence/custody-observation-summary-fix-2026-10-16/CustodyObservationPanel.java.before
++++ b/native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationPanel.java
+@@ -15,32 +15,91 @@ import android.widget.LinearLayout;
+ import android.widget.ScrollView;
+ import android.widget.TextView;
+ import java.io.IOException;
++import java.lang.ref.WeakReference;
+ import java.util.Collections;
+ import java.util.IdentityHashMap;
+ import java.util.Set;
+-import java.util.concurrent.ExecutorService;
+-import java.util.concurrent.Executors;
+-import java.util.concurrent.RejectedExecutionException;
++import java.util.concurrent.LinkedBlockingQueue;
++import java.util.concurrent.ThreadPoolExecutor;
++import java.util.concurrent.TimeUnit;
+ 
+ /** Reusable, unregistered read-only view. No Activity/Intent/RN/product entry. */
+ public final class CustodyObservationPanel extends LinearLayout implements AutoCloseable {
+   private static final int BG = 0xff080d0e, FG = 0xffebf2e8, GREEN = 0xffbbff28;
+   private final CustodyObservationRequest requests = new CustodyObservationRequest();
+   private final Handler main = new Handler(Looper.getMainLooper());
+-  private final ExecutorService worker = Executors.newSingleThreadExecutor();
++  private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
++      new LinkedBlockingQueue<Runnable>());
+   private final Activity host;
+   private final TextView headline, note, age, details;
+   private final Button refresh, expand;
+-  private boolean attached, paused, registered, expanded;
+-  private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
+-    @Override public void onActivityPaused(Activity a) { if (a == host) { paused = true; visibilityChanged(); } }
+-    @Override public void onActivityStopped(Activity a) { if (a == host) { paused = true; visibilityChanged(); } }
+-    @Override public void onActivityResumed(Activity a) { if (a == host) { paused = false; visibilityChanged(); } }
+-    @Override public void onActivityDestroyed(Activity a) { if (a == host) close(); }
++  private boolean attached, paused, expanded;
++  private final Lifecycle lifecycle = new Lifecycle(this);
++  private final CustodyObservationRequest.Delivery delivery = new CustodyObservationRequest.Delivery(
++      requests, new StopWorker(worker), lifecycle::release);
++  private final Runnable uiClose = new CloseUi(this);
++
++  private static final class StopWorker implements Runnable {
++    private final ThreadPoolExecutor executor;
++    StopWorker(ThreadPoolExecutor executor) { this.executor = executor; }
++    @Override public void run() {
++      try { executor.shutdown(); } finally { executor.getQueue().clear(); }
++    }
++  }
++  private static final class CloseUi implements Runnable {
++    private final WeakReference<CustodyObservationPanel> target;
++    CloseUi(CustodyObservationPanel panel) { target = new WeakReference<>(panel); }
++    @Override public void run() {
++      CustodyObservationPanel panel = target.get();
++      if (panel != null) panel.close();
++    }
++  }
++  private static final class ObservedUi implements Runnable {
++    private final WeakReference<CustodyObservationPanel> target;
++    private final CustodyObservationRequest.Delivery delivery;
++    private final CustodyObservationSummary summary;
++    private final long ticket;
++    ObservedUi(CustodyObservationPanel panel, long ticket, CustodyObservationSummary summary) {
++      target = new WeakReference<>(panel); delivery = panel.delivery;
++      this.ticket = ticket; this.summary = summary;
++    }
++    @Override public void run() {
++      CustodyObservationPanel panel = target.get();
++      if (panel == null) delivery.fail();
++      else panel.deliver(ticket, summary);
++    }
++  }
++
++  /** Application registration holds no strong Panel/Activity reference. */
++  private static final class Lifecycle implements Application.ActivityLifecycleCallbacks {
++    private final WeakReference<CustodyObservationPanel> target;
++    private Application application;
++    Lifecycle(CustodyObservationPanel panel) { target = new WeakReference<>(panel); }
++    synchronized void attach(Application app) {
++      if (application != null || target.get() == null) return;
++      application = app; // release still attempts unregister after partial registration failure.
++      app.registerActivityLifecycleCallbacks(this);
++    }
++    void release() {
++      target.clear(); // Break retention before any framework cleanup that might fail.
++      Application app;
++      synchronized (this) { app = application; application = null; }
++      if (app != null) app.unregisterActivityLifecycleCallbacks(this);
++    }
++    private void changed(Activity activity, boolean paused, boolean destroyed) {
++      CustodyObservationPanel panel = target.get();
++      if (panel == null || panel.host != activity || panel.requests.isClosed()) return;
++      if (destroyed) panel.close();
++      else { panel.paused = paused; panel.visibilityChanged(); }
++    }
++    @Override public void onActivityPaused(Activity a) { changed(a, true, false); }
++    @Override public void onActivityStopped(Activity a) { changed(a, true, false); }
++    @Override public void onActivityResumed(Activity a) { changed(a, false, false); }
++    @Override public void onActivityDestroyed(Activity a) { changed(a, true, true); }
+     @Override public void onActivityCreated(Activity a, Bundle b) {}
+     @Override public void onActivityStarted(Activity a) {}
+     @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
+-  };
++  }
+ 
+   public CustodyObservationPanel(Context context) {
+     super(context);
+@@ -71,32 +130,55 @@ public final class CustodyObservationPanel extends LinearLayout implements AutoC
+     requireMain();
+     long ticket = requests.begin();
+     if (ticket == 0) return;
+-    render();
++    boolean submitted = false;
+     try {
++      render();
+       // Context validation, alias metadata, disk and JNI all remain in the observer.
+       // Constructing it canonicalizes its data path, so that also runs off UI.
+       worker.execute(() -> {
+-        CustodyObservationSummary result;
+-        try { result = CustodyObservationSummary.from(new CustodyObservation(getContext()).observe()); }
+-        catch (IOException e) {
+-          result = CustodyObservationSummary.failure("OBSERVATION".equals(e.getMessage())
+-              ? CustodyObservationSummary.Failure.FORMAT : "CONTEXT".equals(e.getMessage())
+-              ? CustodyObservationSummary.Failure.CONTEXT : CustodyObservationSummary.Failure.READ);
+-        } catch (SecurityException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.ACCESS); }
+-        catch (LinkageError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.COMPONENT); }
+-        catch (OutOfMemoryError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.RESOURCE); }
+-        catch (RuntimeException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.READ); }
+-        CustodyObservationSummary observed = result;
+-        if (!main.post(() -> deliver(ticket, observed))) requests.close();
++        boolean finished = false;
++        try {
++          delivery.guard(() -> {
++            CustodyObservationSummary result;
++            try { result = CustodyObservationSummary.from(new CustodyObservation(getContext()).observe()); }
++            catch (IOException e) {
++              result = CustodyObservationSummary.failure("OBSERVATION".equals(e.getMessage())
++                  ? CustodyObservationSummary.Failure.FORMAT : "CONTEXT".equals(e.getMessage())
++                  ? CustodyObservationSummary.Failure.CONTEXT : CustodyObservationSummary.Failure.READ);
++            } catch (SecurityException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.ACCESS); }
++            catch (LinkageError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.COMPONENT); }
++            catch (OutOfMemoryError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.RESOURCE); }
++            catch (RuntimeException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.READ); }
++            return main.post(new ObservedUi(this, ticket, result));
++          });
++          finished = true;
++        } finally {
++          // Also covers allocation of the guard argument itself, before guard().
++          if (!finished) delivery.fail();
++          if (requests.hasFailed()) closeUiWhenAvailable();
++        }
+       });
+-    } catch (RejectedExecutionException e) {
+-      deliver(ticket, CustodyObservationSummary.failure(CustodyObservationSummary.Failure.COMPONENT));
++      submitted = true;
++    } finally {
++      if (!submitted) { delivery.fail(); closeUiWhenAvailable(); }
+     }
+   }
+ 
+   private void deliver(long ticket, CustodyObservationSummary result) {
+-    requireMain(); requests.complete(ticket, result);
+-    if (!requests.state().closed) render();
++    requireMain();
++    boolean finished = false;
++    try {
++      requests.complete(ticket, result);
++      if (!requests.isClosed()) render();
++      finished = true;
++    } finally { if (!finished) { delivery.fail(); closeUiWhenAvailable(); } }
++  }
++  private void closeUiWhenAvailable() {
++    // Non-UI ownership has already terminated; this best effort is never its gate.
++    try {
++      if (Looper.myLooper() == Looper.getMainLooper()) close();
++      else main.post(uiClose);
++    } catch (RuntimeException | Error unavailable) { /* no View access from worker */ }
+   }
+   private void visibilityChanged() {
+     if (refresh == null) return; // Android may invoke visibility callbacks in super().
+@@ -106,10 +188,11 @@ public final class CustodyObservationPanel extends LinearLayout implements AutoC
+   }
+   @Override protected void onAttachedToWindow() {
+     super.onAttachedToWindow(); attached = true;
+-    if (host != null && !requests.state().closed && !registered) {
+-      host.getApplication().registerActivityLifecycleCallbacks(lifecycle); registered = true;
+-    }
+-    visibilityChanged();
++    boolean finished = false;
++    try {
++      if (host != null && !requests.isClosed()) lifecycle.attach(host.getApplication());
++      visibilityChanged(); finished = true;
++    } finally { if (!finished) { delivery.fail(); closeUiWhenAvailable(); } }
+   }
+   @Override protected void onDetachedFromWindow() {
+     close(); attached = false; super.onDetachedFromWindow();
+@@ -118,8 +201,7 @@ public final class CustodyObservationPanel extends LinearLayout implements AutoC
+   @Override protected void onWindowVisibilityChanged(int value) { super.onWindowVisibilityChanged(value); visibilityChanged(); }
+   @Override public void onVisibilityAggregated(boolean visible) { super.onVisibilityAggregated(visible); visibilityChanged(); }
+   @Override public void close() {
+-    requireMain(); requests.close(); worker.shutdown(); // No interrupt/false cancellation of in-flight local IO.
+-    if (registered) { host.getApplication().unregisterActivityLifecycleCallbacks(lifecycle); registered = false; }
++    requireMain(); delivery.close(); // No interrupt/false cancellation of in-flight local IO.
+     render();
+   }
+ 
+@@ -129,7 +211,8 @@ public final class CustodyObservationPanel extends LinearLayout implements AutoC
+     headline.setText(summary == null ? host == null ? "无法确认应用环境" : "尚未读取" : summary.headline);
+     String hint = summary == null ? "" : summary.note;
+     note.setText(hint); note.setVisibility(hint.isEmpty() ? GONE : VISIBLE);
+-    age.setText(state.closed ? summary == null ? "已关闭" : "上次观察 · 已关闭"
++    age.setText(state.closed ? state.failed ? summary == null ? "读取未完成" : "上次观察 · 读取未完成"
++        : summary == null ? "已关闭" : "上次观察 · 已关闭"
+         : state.stale ? state.busy ? "上次观察 · 读取仍在结束" : "上次观察 · 请刷新"
+         : state.busy ? "正在读取" : "");
+     age.setVisibility(age.getText().length() == 0 ? GONE : VISIBLE);

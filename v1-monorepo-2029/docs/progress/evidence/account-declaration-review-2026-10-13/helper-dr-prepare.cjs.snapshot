@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const dir='docs/progress/evidence/account-declaration-review-2026-10-13',hash=b=>crypto.createHash('sha256').update(b).digest('hex'),root=process.cwd();
+const args=['scripts/prepare-account-codec-diagnostic.mjs','--id','declaration-review-20261013','--sdk-dir','F:/DependencyLibrary/AndroidSdk','--java-home','D:/SoftwareSpace/JAVA/java21/jdk21'];
+const startedAt=new Date().toISOString(),p=spawnSync(process.execPath,args,{windowsHide:true,encoding:null,maxBuffer:2000000});
+for(const k of ['stdout','stderr'])fs.writeFileSync(`${dir}/preparation-original.${k}.raw`,p[k]??Buffer.alloc(0),{flag:'wx'});
+assert.equal(p.status,0);const m=JSON.parse(p.stdout.toString()),changes=[];
+function update(relative,replacements){const f=path.join(m.output,relative),before=fs.readFileSync(f);let after=before.toString();for(const [old,next]of replacements){assert(after.includes(old),old);after=after.replaceAll(old,next);}fs.writeFileSync(f,after);changes.push({path:f,beforeRawSha256:hash(before),afterRawSha256:hash(fs.readFileSync(f))});}
+update('android/app/build.gradle',[
+ ['com.superfastwallet.codecdiagnostic','com.superfastwallet.reviewdiagnostic'],
+ ['tests/native/wallet-account-codec','tests/native/wallet-account-review'],
+ ['0.0.1-codec-diagnostic','0.0.1-review-diagnostic'],
+ ["file('"+root.replaceAll('\\','/')+"/tests/vectors/transactions/wallet-account-host-v0.1.json'),",'']
+]);
+update('android/app/src/main/res/values/strings.xml',[['Account Codec Diagnostic','Account Declaration Review Diagnostic']]);
+update('android/settings.gradle',[['SuperfastAccountCodecDiagnostic','SuperfastAccountDeclarationReviewDiagnostic']]);
+update('package.json',[['@superfast/account-codec-diagnostic','@superfast/account-declaration-review-diagnostic']]);
+const derivative={...m,format:'superfast.android.account-declaration-review-preparation.v1',preparedAt:new Date().toISOString(),applicationId:'com.superfastwallet.reviewdiagnostic',entryFile:path.join(root,'tests/native/wallet-account-review/index.js'),entry:null,originalPreparation:{path:path.join(m.output,'preparation.json'),rawSha256:hash(fs.readFileSync(path.join(m.output,'preparation.json')))},changes,scope:'Fresh ignored derivative Android overlay for new declaration-review consumer only; old generator/diagnostic/product files unchanged, no compilation/install implied.'};
+fs.writeFileSync(path.join(m.output,'review-preparation.json'),JSON.stringify(derivative,null,2)+'\n',{flag:'wx'});
+fs.writeFileSync(`${dir}/preparation.json`,JSON.stringify({startedAt,finishedAt:new Date().toISOString(),command:[process.execPath,...args],actualExitCode:p.status,derivative},null,2)+'\n',{flag:'wx'});
+console.log(path.join(m.output,'review-preparation.json'));

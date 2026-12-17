@@ -1,0 +1,560 @@
+{
+  "recordedAt": "2026-10-12T03:39:36.166Z",
+  "scope": "Offline MinPK/POP crypto and complete cert byte/test-snapshot integration only. Linux ELF actual WSL; no production dependencies/history/finality/mobile approval.",
+  "commands": [
+    {
+      "id": "go-version",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "version"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-go-version.stdout.txt",
+        "sha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+        "bytes": 34
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-go-version.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "interop-tidy",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "mod",
+        "tidy"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-tidy.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-tidy.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "interop-modverify",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "mod",
+        "verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-modverify.stdout.txt",
+        "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+        "bytes": 21
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-modverify.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "go-env",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "env",
+        "-json",
+        "GOOS",
+        "GOARCH",
+        "CGO_ENABLED",
+        "GOVERSION",
+        "GOHOSTOS",
+        "GOMOD",
+        "GOWORK",
+        "GOFLAGS"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-go-env.stdout.txt",
+        "sha256": "cf744065d7aa61a940a4c4bafa249b4b8ea5f718ee86ac4eae4f79bd2e260a60",
+        "bytes": 247
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-go-env.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "gofmt",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "-l",
+        "tests/protocol/bls-point-candidate/verify/verify.go",
+        "tests/protocol/bls-point-candidate/verify/verify_test.go",
+        "tests/protocol/certificate-interop/interop_test.go",
+        "superfas-node/internal/protocol/certwire/certificate.go",
+        "superfas-node/internal/protocol/certwire/certificate_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-gofmt.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-gofmt.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "uname",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "uname",
+        "-a"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-uname.stdout.txt",
+        "sha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+        "bytes": 139
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-uname.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "crypto-vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "./verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\bls-point-candidate",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "crypto-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-core-1791776376164\\crypto.test",
+        "./verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\bls-point-candidate",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "crypto-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_BLS_VERIFY_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/verify-v0.1.json",
+        "SUPERFAST_POINT_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/point-v0.1.json",
+        "SUPERFAST_CERTIFICATE_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/certificate-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-core-1791776376164/crypto.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-runtime.stdout.txt",
+        "sha256": "2b0d421714d37db2b2c77b7b3713e5ffcb07523331673c73bb55b44f052252ee",
+        "bytes": 7487
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-crypto-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "certwire-vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "./internal/protocol/certwire"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "certwire-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-core-1791776376164\\certwire.test",
+        "./internal/protocol/certwire"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "certwire-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_BLS_VERIFY_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/verify-v0.1.json",
+        "SUPERFAST_POINT_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/point-v0.1.json",
+        "SUPERFAST_CERTIFICATE_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/certificate-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-core-1791776376164/certwire.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-runtime.stdout.txt",
+        "sha256": "5211b2cd362475297a0b9124546653bbcaefeb7177ae3cc8f6fd5c4786067c04",
+        "bytes": 2239
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-certwire-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "interop-vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "interop-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-core-1791776376164\\interop.test",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "interop-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_BLS_VERIFY_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/verify-v0.1.json",
+        "SUPERFAST_POINT_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/point-v0.1.json",
+        "SUPERFAST_CERTIFICATE_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/cryptography/bls/certificate-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-core-1791776376164/interop.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-runtime.stdout.txt",
+        "sha256": "693a640b5ad3881777d662d61b2c3f043b0da2c7e9a68d4286ab6aa3860d8a40",
+        "bytes": 5131
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-native-interop-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "crypto",
+      "binary": {
+        "path": ".build/f2-core-1791776376164/crypto.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 5280275,
+        "sha256": "2324a092f17c009ba675584264b7b5782cda5ea245aea794c0a49459c7d5adb3"
+      },
+      "tests": {
+        "topLevel": 6,
+        "passNames": 58
+      }
+    },
+    {
+      "id": "certwire",
+      "binary": {
+        "path": ".build/f2-core-1791776376164/certwire.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 4596581,
+        "sha256": "5ce8711f4679f6586f7c6a1b482298e8c56e78a3978eba597c2c4cdb5da445ca"
+      },
+      "tests": {
+        "topLevel": 6,
+        "passNames": 21
+      }
+    },
+    {
+      "id": "interop",
+      "binary": {
+        "path": ".build/f2-core-1791776376164/interop.test",
+        "format": "ELF64-LE-x86_64",
+        "bytes": 5367879,
+        "sha256": "8d1f8f1bd51ebe887dd6b53e77aa6afcb481555cefc58d1cea0fe64a098ee463"
+      },
+      "tests": {
+        "topLevel": 4,
+        "passNames": 34
+      }
+    }
+  ],
+  "result": "passed",
+  "targetEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOWORK": "off",
+    "GOENV": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOMODCACHE": "F:\\workSpace2029\\superfast\\.build\\f2-point-module-cache",
+    "GOCACHE": "F:\\workSpace2029\\superfast\\.build\\f2-core-1791776376164\\cache",
+    "GOTMPDIR": "F:\\workSpace2029\\superfast\\.build\\f2-core-1791776376164\\tmp"
+  },
+  "compiler": "go version go1.24.6 windows/amd64",
+  "sourceHashes": [
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "97c0987e78fe39627423f5f16ea7dab332e95ac7173a97a1b3faa49ad2a245b1"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "548a07669ce667aea05828fe36cb479cb8da190f914e8c9aa2270620e7009fea"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9d5e23831e1298e755654435036cbb55fcd86e465cd59f85265412d75b35de54"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/points.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e7a1bdced0c6eb4d0fe767e0e8db4b159694d0b09f5b3aa847a8cb8ccbcd4005"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/verify-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "23057eaf0631dd1fd753efbe8b777510956086025b5cc3b54e77dc587e27aa81"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/point-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fdfddf71ebe37b82047635c0ad26e289f605d81f84c88791adfb1e7264d895e7"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/certificate-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "17dc82d721e7ea92457bac8e48d6a56e3cb50d7544c8c6bf8bbc75e58a2e6faf"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "f3531e1696cadd614f246f8081c72b3415defacd62f219082cd412b23debe667"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/interop_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6cb77e25107487ee53dc625b5e8e1e0b5488d700da2a22db7452f8c8ab285253"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/certificate.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "337b6dec2441d825213931260f96068becd0a05810da63dd3dce64d371202ea1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/certificate_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "c736d96b31a776e8f38997cefc814d155cdb2d0729a0498374843d474e34e5ed"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8f9314001491d45032c4c5d928af75c9f3c4f998719ab4f298010e6a3c344bea"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextid/id.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "45bf582e91a3a50201f1e2547b9bf41eaa61f256f9020bddef1980be4abe72e4"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    }
+  ],
+  "goEnvironment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOFLAGS": "-mod=readonly",
+    "GOHOSTOS": "windows",
+    "GOMOD": "F:\\workSpace2029\\superfast\\tests\\protocol\\certificate-interop\\go.mod",
+    "GOOS": "linux",
+    "GOVERSION": "go1.24.6",
+    "GOWORK": "off"
+  },
+  "uname": "Linux LAPTOP-3KKUVVM0 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T03:40:06.980Z"
+}

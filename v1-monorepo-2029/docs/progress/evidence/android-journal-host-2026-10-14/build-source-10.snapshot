@@ -1,0 +1,22 @@
+name: Android task journal host candidate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  android-host-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build only the new public host test package with existing SDK
+        run: |
+          node tests/native/task-journal-jni/build.mjs --sdk "$ANDROID_HOME" --java-home "$JAVA_HOME" --out "$RUNNER_TEMP/task-journal-host" --debug-keystore "$GITHUB_WORKSPACE/superfast-wallet/android/app/debug.keystore"

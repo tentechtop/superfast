@@ -1,0 +1,172 @@
+{
+  "at": "2026-10-14T01:05:14.147Z",
+  "commands": [
+    {
+      "name": "metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/wallet-transfer-integration.md",
+        "docs/progress/evidence/delivery-journal-adapter-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-0-stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-0-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/wallet-transfer-integration.md",
+        "docs/progress/evidence/delivery-journal-adapter-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-1-stdout.raw",
+        "bytes": 66,
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-1-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-2-stdout.raw",
+        "bytes": 53539,
+        "sha256": "c97f4a018fe8faa30304affcfc8fbd5771cd9e91cdecf52d3d892aff685ec00a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-2-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-3-stdout.raw",
+        "bytes": 53539,
+        "sha256": "c97f4a018fe8faa30304affcfc8fbd5771cd9e91cdecf52d3d892aff685ec00a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-3-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const r=require('node:child_process').spawnSync('git',['status','--short'],{windowsHide:true});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1)"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-4-stdout.raw",
+        "bytes": 13507,
+        "sha256": "1c5ce1edc22751502c23bfe9439052173396f4d8d9c2860fc45bd34cafa365e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-4-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-5-stdout.raw",
+        "bytes": 143,
+        "sha256": "0c9754110849e76ff3b97c36c851797b98849e01404849f79efb6074dc2dee79"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-5-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-6-stdout.raw",
+        "bytes": 202,
+        "sha256": "fd1a372334be1a83bb0bc90662f4e09d1926c11516542539fcf2414aba6d74e2"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/closing-6-stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": "passed_metadata_closure_only",
+  "sourceSnapshot": {
+    "entries": 516,
+    "sourceDigest": "861f4cbffcd7eb07ff48541993ba0c0a4d71d8b9974aaad7868478fe2472773c",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "independentReview": "not_run",
+  "nativeJournalIntegration": "not_run",
+  "walletTransferClosed": false,
+  "milestoneCompleted": false,
+  "softwareVersion": "0.0.1"
+}

@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T18:44:24.394Z",
+  "mode": "assumptions",
+  "result": "passed",
+  "actualExitCode": 0,
+  "completeWithinBounds": null,
+  "requestedOptions": {
+    "mode": "assumptions",
+    "slice": "recovery",
+    "worlds": [
+      "A",
+      "B"
+    ],
+    "maxView": 1,
+    "maxCrashes": 1,
+    "maxSends": 2,
+    "maxStates": 100000,
+    "maxMs": 30000,
+    "maxDepth": null,
+    "output": "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json"
+  },
+  "optionApplicability": "fixed probe configurations override requested worlds/slice/view/crash/send/resource bounds",
+  "model": {
+    "name": "IndependentFiniteRecovery",
+    "version": "0.1.0",
+    "tool": {
+      "name": "Node.js explicit DFS / stdlib scenario replay",
+      "version": "v24.16.0",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+    },
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\recovery\\run.mjs",
+      "--mode",
+      "assumptions",
+      "--output",
+      "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json"
+    ],
+    "sourceHashes": [
+      {
+        "path": "tests/models/consensus/recovery/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1"
+      },
+      {
+        "path": "tests/models/consensus/recovery/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "4edf9f13d0ea08b7e157c757ee5f43a22a7d5d21ca54e72cbb39570c9bf7a43e"
+      },
+      {
+        "path": "tests/models/consensus/recovery/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "e001029116f0a57d9759602585e739e63b8e3876086eaab99496e5d60fdfdefb"
+      },
+      {
+        "path": "tests/models/consensus/recovery/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3c85ce7cd509d0ad2416242a0ab07117a84069ffd2ae68e81e053d972930c29c"
+      },
+      {
+        "path": "tests/models/consensus/recovery/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "312d45ee6b5fbf7b493e803d2143a9c71c483c9c093a8beb9af4843445d8a5c9"
+      },
+      {
+        "path": "tests/models/consensus/recovery/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67"
+      },
+      {
+        "path": "tests/models/consensus/recovery/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+      },
+      {
+        "path": "docs/protocol-freeze/recovery-contract.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e"
+      }
+    ],
+    "configurations": [
+      {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": "hidden-rollback"
+      },
+      {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": "hidden-clone"
+      }
+    ],
+    "semanticBounds": {
+      "keyCount": 1,
+      "contextCount": 1,
+      "heightCount": 1,
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "viewRange": [
+        0,
+        1
+      ],
+      "maxCrashes": 1,
+      "maxSendsPerAtom": 2
+    },
+    "assumptions": [
+      "atomic durable storage with no rollback",
+      "single exclusive same-key signer",
+      "context/parent/rules known",
+      "typed QC1/TC/complete FinalProof already valid",
+      "injective repeatable abstract signature bytes"
+    ],
+    "exclusions": [
+      "full SafetyCore network composition and certificate feasibility",
+      "weighted/cryptographic certificate verification",
+      "real disk/fsync/power loss/locking",
+      "real ledger/state roots/receipts/query API",
+      "unknown-rule/missing-parent/trusted-history or real exclusive-lease verification",
+      "second clone-host full write/ACK/sign pipeline (injection is assumption sensitivity only)",
+      "async old-instance callbacks/request generations",
+      "unbounded crashes/sends/views/heights",
+      "Pacemaker/Handoff/fairness/liveness",
+      "undetectable rollback/clone under normal assumptions",
+      "F1 complete I01-I12/T01-T16 and professional review",
+      "real node/wallet consensus or funds"
+    ],
+    "sliceExclusions": [],
+    "signatureRetrieval": "none; only local durable original-byte outbox resend; global signature history is checker-only",
+    "appliedPublication": "apply FlushCommit atomically writes toy state/receipt/completion/applied; caller ACK or successful restart-local verification precedes publication"
+  },
+  "reports": [
+    {
+      "result": "passed",
+      "results": [
+        {
+          "name": "hidden-rollback-cannot-be-locally-detected",
+          "configuration": {
+            "world": "A",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "maxSends": 2,
+            "slice": "recovery",
+            "mutation": null,
+            "assumption": "hidden-rollback"
+          },
+          "expectedAssertion": "R02",
+          "trace": [
+            {
+              "type": "VerifyHistory"
+            },
+            {
+              "type": "Enable"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "intent",
+              "phase": "PREPARE",
+              "view": 0,
+              "block": 1,
+              "justify": -1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 0,
+                "intent": 0,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "intent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "intent"
+            },
+            {
+              "type": "Sign",
+              "atom": 0
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "HiddenRollback"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "VerifyHistory"
+            },
+            {
+              "type": "Enable"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "intent",
+              "phase": "PREPARE",
+              "view": 0,
+              "block": 2,
+              "justify": -1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 0,
+                "intent": 0,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "intent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "intent"
+            },
+            {
+              "type": "Sign",
+              "atom": 1
+            }
+          ],
+          "failures": [
+            {
+              "step": 8,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 9,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 10,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 11,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 12,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 13,
+              "violations": [
+                {
+                  "id": "R04",
+                  "detail": "Acknowledged journal lost at slot 0"
+                }
+              ]
+            },
+            {
+              "step": 15,
+              "violations": [
+                {
+                  "id": "R02",
+                  "detail": "Same key/context/view/phase signed A and B: pair 0"
+                }
+              ]
+            }
+          ],
+          "finalState": {
+            "mode": "ready",
+            "disk": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "local": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "pending": null,
+            "required": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "cache": 2,
+            "signed": 3,
+            "sent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "effects": 0,
+            "published": 0,
+            "crashes": 1,
+            "knownHazard": null,
+            "rollbackUsed": true,
+            "cloneUsed": false
+          },
+          "hostReenabledWithoutSignal": true,
+          "externallyBrokenAssumptions": [
+            "nonrollback durable storage"
+          ],
+          "result": "passed",
+          "interpretation": "assumption_break witness; not a production rollback/clone detector"
+        },
+        {
+          "name": "hidden-same-key-clone-cannot-be-locally-detected",
+          "configuration": {
+            "world": "A",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "maxSends": 2,
+            "slice": "recovery",
+            "mutation": null,
+            "assumption": "hidden-clone"
+          },
+          "expectedAssertion": "R02",
+          "trace": [
+            {
+              "type": "VerifyHistory"
+            },
+            {
+              "type": "Enable"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "intent",
+              "phase": "PREPARE",
+              "view": 0,
+              "block": 1,
+              "justify": -1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 0,
+                "intent": 0,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "intent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "intent"
+            },
+            {
+              "type": "Sign",
+              "atom": 0
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "HiddenClone"
+            }
+          ],
+          "failures": [
+            {
+              "step": 8,
+              "violations": [
+                {
+                  "id": "R02",
+                  "detail": "Same key/context/view/phase signed A and B: pair 0"
+                }
+              ]
+            }
+          ],
+          "finalState": {
+            "mode": "crashed",
+            "disk": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "local": null,
+            "pending": null,
+            "required": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "cache": 0,
+            "signed": 3,
+            "sent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "effects": 0,
+            "published": 0,
+            "crashes": 1,
+            "knownHazard": null,
+            "rollbackUsed": false,
+            "cloneUsed": true
+          },
+          "hostDetected": false,
+          "externallyBrokenAssumptions": [
+            "exclusive single-key signer"
+          ],
+          "cloneAbstraction": "second host uses an independent empty durable image and signs opposite PREPARE0 for the same key/context; the normal local signer does not execute this action",
+          "result": "passed",
+          "interpretation": "assumption_break witness; not a production rollback/clone detector"
+        },
+        {
+          "name": "hidden-rollback-loses-acknowledged-application-before-publish",
+          "configuration": {
+            "world": "A",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "maxSends": 2,
+            "slice": "recovery",
+            "mutation": null,
+            "assumption": "hidden-rollback"
+          },
+          "expectedAssertion": "R08",
+          "trace": [
+            {
+              "type": "VerifyHistory"
+            },
+            {
+              "type": "Enable"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "finalIntent",
+              "block": 1,
+              "certificate": "verified-FinalProof-A",
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 1,
+                "intent": 1,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "finalIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "finalIntent"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "block": 1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 1,
+                "intent": 1,
+                "state": 1,
+                "receipt": 1,
+                "complete": 1,
+                "applied": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "HiddenRollback"
+            }
+          ],
+          "failures": [
+            {
+              "step": 10,
+              "violations": [
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: final"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: intent"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: state"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: receipt"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: complete"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: applied"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Irreversible applied effect lost its complete durable image"
+                }
+              ]
+            }
+          ],
+          "finalState": {
+            "mode": "crashed",
+            "disk": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "local": null,
+            "pending": null,
+            "required": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 1,
+              "intent": 1,
+              "state": 1,
+              "receipt": 1,
+              "complete": 1,
+              "applied": 1
+            },
+            "cache": 0,
+            "signed": 0,
+            "sent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "effects": 1,
+            "published": 0,
+            "crashes": 1,
+            "knownHazard": null,
+            "rollbackUsed": true,
+            "cloneUsed": false
+          },
+          "externallyBrokenAssumptions": [
+            "nonrollback durable storage"
+          ],
+          "result": "passed",
+          "interpretation": "assumption_break witness; not a production rollback/clone detector"
+        },
+        {
+          "name": "hidden-rollback-loses-flushed-application-before-caller-ack",
+          "configuration": {
+            "world": "A",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "maxSends": 2,
+            "slice": "recovery",
+            "mutation": null,
+            "assumption": "hidden-rollback"
+          },
+          "expectedAssertion": "R08",
+          "trace": [
+            {
+              "type": "VerifyHistory"
+            },
+            {
+              "type": "Enable"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "finalIntent",
+              "block": 1,
+              "certificate": "verified-FinalProof-A",
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 1,
+                "intent": 1,
+                "state": 0,
+                "receipt": 0,
+                "complete": 0,
+                "applied": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "finalIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "finalIntent"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "block": 1,
+              "image": {
+                "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+                "entry": 0,
+                "floor": 0,
+                "exit": 0,
+                "lock": 0,
+                "journal": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "justify": [
+                  -1,
+                  -1
+                ],
+                "exitJournal": 0,
+                "outbox": 0,
+                "final": 1,
+                "intent": 1,
+                "state": 1,
+                "receipt": 1,
+                "complete": 1,
+                "applied": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "HiddenRollback"
+            }
+          ],
+          "failures": [
+            {
+              "step": 9,
+              "violations": [
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: final"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Acknowledged final/application promise lost: intent"
+                },
+                {
+                  "id": "R08",
+                  "detail": "Irreversible applied effect lost its complete durable image"
+                }
+              ]
+            }
+          ],
+          "finalState": {
+            "mode": "crashed",
+            "disk": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 0,
+              "intent": 0,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "local": null,
+            "pending": null,
+            "required": {
+              "context": "network:test/genesis:G/H:1/rules:R/set:S/parent:P",
+              "entry": 0,
+              "floor": 0,
+              "exit": 0,
+              "lock": 0,
+              "journal": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "justify": [
+                -1,
+                -1
+              ],
+              "exitJournal": 0,
+              "outbox": 0,
+              "final": 1,
+              "intent": 1,
+              "state": 0,
+              "receipt": 0,
+              "complete": 0,
+              "applied": 0
+            },
+            "cache": 0,
+            "signed": 0,
+            "sent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "effects": 1,
+            "published": 0,
+            "crashes": 1,
+            "knownHazard": null,
+            "rollbackUsed": true,
+            "cloneUsed": false
+          },
+          "externallyBrokenAssumptions": [
+            "nonrollback durable storage"
+          ],
+          "result": "passed",
+          "interpretation": "assumption_break witness; not a production rollback/clone detector"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "recordedAt": "2026-10-12T01:34:12.233Z",
+  "scope": "Source/raw/ELF/format/registry/handoff consistency only; independent/professional review and complete protocol remain not_run.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "commands": [
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-freeze-check.stdout.txt",
+        "sha256": "fae72b333e853a28d32d6d167fa5de3147b8e97486a026a93d4304822179221b",
+        "bytes": 10216
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-freeze-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-freeze-ready.stdout.txt",
+        "sha256": "fae72b333e853a28d32d6d167fa5de3147b8e97486a026a93d4304822179221b",
+        "bytes": 10216
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-freeze-ready.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "package.json",
+        ".github/workflows/foundation.yml",
+        "docs/module-map.md",
+        "docs/protocol-freeze/consensus-identity-v1.md",
+        "tests/vectors/encoding/context-ids-v0.1.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/f2-ids-2026-10-12.md",
+        "docs/progress/evidence/f2-ids-2026-10-12/self-review.md"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-format.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-format.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-source-check.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-source-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-handoff-sync.stdout.txt",
+        "sha256": "1f04b7404a135aa92eb7767792bd73e84af6c0a16c1dc663ad8422010a455660",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-handoff-check.stdout.txt",
+        "sha256": "3ca3ea5efdc0bab1cda928d3525811922d7b1fe2920df0a9dac189ad56480415",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "sourceBindings": 20,
+  "oldArtifactsPreserved": 52,
+  "rawOutputs": 26,
+  "rawTextMirrors": 18,
+  "links": 19,
+  "selfReferences": 2,
+  "selfReferencePolicy": "Links to this report resolve to the exclusive report created after the checks below, not to prior evidence.",
+  "binaries": [
+    {
+      "path": ".build/f2-ids-1791768354209/contextid.test",
+      "format": "ELF64-LE-x86_64",
+      "bytes": 4805232,
+      "sha256": "a2caa4b9589d44d67a5e7340d30221fb6996566355d02d1fb2bd5890dceff372"
+    },
+    {
+      "path": ".build/f2-ids-mutations-1791768525772/id-only-link.test",
+      "sha256": "0fbefddbd8bd88c55780fed0101e4a7d465c0ba69fa17bb37ec3e963a5a226b8",
+      "bytes": 4805224
+    },
+    {
+      "path": ".build/f2-ids-mutations-1791768525772/drop-chain-high-byte.test",
+      "sha256": "901ebd582e0e32ba4f9c4c6d84939160897cbeac5a1f338126788d02c9b498eb",
+      "bytes": 4805272
+    }
+  ],
+  "standardLibrarySource": {
+    "path": "F:/DependencyLibrary/golang/src/crypto/sha256/sha256.go",
+    "algorithm": "sha256-utf8-LF",
+    "sha256": "34c5c7e8408022e7b8fd570453aebe6a95607761c14fbae61f465f9ba6328da9",
+    "matchesOfficialGo1246Raw": true
+  },
+  "registry": {
+    "artifacts": 57,
+    "ready": false,
+    "pending": 41
+  },
+  "handoff": "交接一致性通过: 10 里程碑/27 工作包；265 源文件未漂移。\n源摘要 1cf7bdb4506b4e4b10d1bca2f2fcbc8245fc22b366b220babdc82b20973af11a；业务/平台/安全状态没有自动提升。",
+  "finishedAt": "2026-10-12T01:34:14.893Z"
+}

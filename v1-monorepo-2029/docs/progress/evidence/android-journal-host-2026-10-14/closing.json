@@ -1,0 +1,239 @@
+{
+  "at": "2026-10-14T06:27:33.723Z",
+  "commands": [
+    {
+      "name": "metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/progress/evidence/android-journal-host-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-0-stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-0-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/progress/evidence/android-journal-host-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-1-stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-1-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-2-stdout.raw",
+        "bytes": 64402,
+        "rawSha256": "b444b15b23fd38b47c4a2e0796de562a0a62055cf904e34a4fad5d8a26d3cd69"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-2-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-3-stdout.raw",
+        "bytes": 64402,
+        "rawSha256": "b444b15b23fd38b47c4a2e0796de562a0a62055cf904e34a4fad5d8a26d3cd69"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-3-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const r=require('node:child_process').spawnSync('git',['status','--short'],{windowsHide:true});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1)"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-4-stdout.raw",
+        "bytes": 15044,
+        "rawSha256": "ee9fea935cfcf7a36e2a1322618e426212be8c1fba9aee1ac45b8bf5709d113e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-4-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-5-stdout.raw",
+        "bytes": 143,
+        "rawSha256": "3a4391d84d43ec8eb97e28e7661e5ba9d915a646eb626e77ed7403b7ffdee1f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-5-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-6-stdout.raw",
+        "bytes": 202,
+        "rawSha256": "731568580a8ef6b5feecbcfa5cee3e2c3553884671427dfb26c84d99d3808f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-journal-host-2026-10-14/closing-6-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "fixedReports": [
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-first.json",
+      "bytes": 111124,
+      "rawSha256": "3aefffa466d7edcd1ac8ab696832226f495ae945869c4e9fa11054c5eda23a95"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/foreground-association-correction.json",
+      "bytes": 1307,
+      "rawSha256": "40f5315742d2e4f6e66eae4f42dc17a02a4c5cd145f0310f129be3e2e536700b"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-associated.json",
+      "bytes": 5857,
+      "rawSha256": "42ca3d53919cf109b05a3eabe6f549d611485af485bb26242e6833ad09e1ef45"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/platform-pre-execution-findings.json",
+      "bytes": 5901,
+      "rawSha256": "6158287ca947ffda746345ac74c682dcf13b0a53f5ac369275114902bb2b7fae"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/source-review.json",
+      "bytes": 13754,
+      "rawSha256": "486c7dc599a867fe1e89a9e2826f6cf37323b73c82a02b3f07cc64568209ed1e"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/source-review-completion.json",
+      "bytes": 6440,
+      "rawSha256": "906443b8a1ab253758c0ba1f076d660e56f3601c2937ae1394f5c465a576bbb8"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/engineering-review.json",
+      "bytes": 80535,
+      "rawSha256": "263b2aa4213b53da0c51c1812f1e361a2eeaf5e9fd6c9207b8c16cd968cd63b2"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/build-first.json",
+      "bytes": 23577,
+      "rawSha256": "14027fe551ef8507ecbb5a8cad527b06f20b585355a0dde7ed54322c4399ddfd"
+    },
+    {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/build-association-first.json",
+      "bytes": 45514,
+      "rawSha256": "571aacf67967c195d6505c7622fc45ea4a6d44c5b327e1a9129257e1666aa55b"
+    }
+  ],
+  "result": "passed_metadata_closure_only",
+  "sourceSnapshot": {
+    "entries": 569,
+    "sourceDigest": "79deb9e4413fe734dc0415a7237e32cf8fb559f74da9332163c5a24aa92dc31f",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "candidate": "0.50.0",
+  "artifacts": 388,
+  "pendingFreeze": 42,
+  "all11NewAnd377OldSourceRawPreserved": true,
+  "fixedEvidenceRawPreserved": true,
+  "independentScopedReview": "passed",
+  "actualNewNativeCaseGroups": {
+    "suite": 14,
+    "childPrepare": 1,
+    "childReopen": 1,
+    "passed": 16,
+    "failed": 0
+  },
+  "originalRuntimeAuditFailedRetained": true,
+  "auditCorrectionRuntimeCalls": 0,
+  "behaviorOrOldModelsReplayedAtClosure": false,
+  "professionalApproval": false,
+  "strictFinancialDeliveryRecordIntegrated": false,
+  "rnProductIntegrated": false,
+  "completeWallet": false,
+  "consensusImplemented": false,
+  "remoteCI": "not_run",
+  "milestoneCompleted": false,
+  "fundsAuthorized": false,
+  "softwareVersion": "0.0.1",
+  "userDeferredDeviceLockUnchanged": true,
+  "windowsDeliveryCancelled": true
+}

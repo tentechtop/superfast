@@ -1,0 +1,64 @@
+{
+  "format": "superfast.f6-f8.static-cross-review.v1",
+  "version": "0.1.0",
+  "reviewer": "/root/f6_evm_rules",
+  "scope": "Independent static review of F6 market and F8 client materials, plus their consistency with previously read F3 and independently authored SuperEVM draft. Not an independent review of this reviewer own EVM materials.",
+  "completedAt": "2026-10-12T06:43:46.998Z",
+  "status": "completed_static_scope_only",
+  "sources": [
+    {
+      "path": "docs/protocol-freeze/supercore-market-rules.md",
+      "bytes": 19063,
+      "rawSha256": "467021ae9f658f56ffa0db70d35058279d55988445f2cadfc70445bd4ee040fd",
+      "lfSha256": "467021ae9f658f56ffa0db70d35058279d55988445f2cadfc70445bd4ee040fd"
+    },
+    {
+      "path": "docs/protocol-freeze/market-rules.inventory.json",
+      "bytes": 29867,
+      "rawSha256": "0f25b7e440700921ec25590564ae1694607432d948765ef85db7bdcad54ab9f2",
+      "lfSha256": "0f25b7e440700921ec25590564ae1694607432d948765ef85db7bdcad54ab9f2"
+    },
+    {
+      "path": "docs/protocol-freeze/wallet-admin-agent-rules.md",
+      "bytes": 24323,
+      "rawSha256": "3887d39714e7dbda0d2d0e4d731f99187a1a0121cf423d049273f90019eb7db5",
+      "lfSha256": "3887d39714e7dbda0d2d0e4d731f99187a1a0121cf423d049273f90019eb7db5"
+    },
+    {
+      "path": "docs/protocol-freeze/client-rules.inventory.json",
+      "bytes": 33027,
+      "rawSha256": "0e339dd827e5c12198153c720d998be10de1c878a156a83fe1c565ef7f6f2137",
+      "lfSha256": "0e339dd827e5c12198153c720d998be10de1c878a156a83fe1c565ef7f6f2137"
+    }
+  ],
+  "checks": [
+    "Market stake/report arithmetic leaves full qualification, unique real principal identity, coverage denominator/threshold, half tie, freshness/source proof and applied finality blocking.",
+    "Market quote inputs, mark versus trade price and same-block price/order/funding/liquidation/system queue stay separate and unfinished; no live HTTP in consensus execution.",
+    "Core/EVM available/order/margin/rights value has one authoritative location; M, fees, permanent replay and normal closure do not erase associated positions or debt.",
+    "F8 separates account restoration/chain activation, device secrets, exact unsigned preparation, actual user action, consumed permit and exact signed-byte durable task facts.",
+    "New F8 paragraph explicitly states native review binding does not extend raw EVM cryptographic field coverage; raw generation/rules/height/triple adaptation remains blocked.",
+    "Unknown signing/broadcast/receipt outcomes are not final failures or new signature authority; exact original hash query or identical signed-byte resend preserves the original transaction.",
+    "Shared wallet/admin funds modules, separate management-purpose schemas/permissions, model choice/reasoning and secrets/context boundaries remain candidate/nonimplemented.",
+    "All domain acceptance results remain not_run, every open item blocking=true; no provider/fork/economic/funds-loss decision or Windows delivery restored."
+  ],
+  "clarifications": [
+    {
+      "id": "SC-EVM-RAW-COVERAGE",
+      "severity": "clarification",
+      "description": "Suggested distinguishing native confirmation binding from raw EVM signature field authentication in F8 section 3.",
+      "resolution": "Owner added the explicit paragraph; current bytes include it.",
+      "status": "addressed_before_final_material_check"
+    }
+  ],
+  "openFindings": [],
+  "notPerformed": [
+    "No Go, mobile, ledger, funds, signature, model, live oracle, security audit or professional validation run for this static review.",
+    "No semantic proof of complete inventories or full execution/wire schema.",
+    "No real credential/config/network imported from sol."
+  ],
+  "professional": "not_run",
+  "model": "not_run",
+  "native": "not_run",
+  "funds": "not_run",
+  "fullWire": "not_run"
+}

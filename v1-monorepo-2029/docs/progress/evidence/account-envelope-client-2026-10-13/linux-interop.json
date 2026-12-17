@@ -1,0 +1,859 @@
+{
+  "startedAt": "2026-10-13T07:32:45.448Z",
+  "result": "passed",
+  "scope": "Actual new TS output into separate Linux process using existing real secp256k1 recovery verifier; not production node RPC, device sign, ledger apply or transfer success.",
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/account-envelope-client-candidate.md",
+      "sha256LF": "46fc6dca46596abcf0470d05936e713a667b2a4f7a47a31a9b3fecbd51f5f077"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountEnvelope.ts",
+      "sha256LF": "d8ea5f2734ef1e87a17d12c5c83f7a410d47b6d6801ba626e70ad8050c4574f6"
+    },
+    {
+      "path": "tests/wallet-account-envelope.test.cjs",
+      "sha256LF": "7202a60318e0194fc83a8bed93e60870cb72f988eeda2ce02ead1ed312f4faa8"
+    },
+    {
+      "path": "tests/protocol/account-envelope-client/run.cjs",
+      "sha256LF": "da38d4323a3ef726ea839d5250b7d0b8b619261386dc70227c98ea98fde85928"
+    },
+    {
+      "path": "tests/protocol/account-envelope-interop/go.mod",
+      "sha256LF": "16c2c8aba66bb544e57efe400b8de58ba4fd1f939b3ace4e58e666be5d160283"
+    },
+    {
+      "path": "tests/protocol/account-envelope-interop/go.sum",
+      "sha256LF": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a"
+    },
+    {
+      "path": "tests/protocol/account-envelope-interop/main.go",
+      "sha256LF": "cbc688bdeb7c873f8616022e6c8e86edfe84521cb66e03acc3e3e18663337a40"
+    },
+    {
+      "path": "packages/wallet-ui/src/index.ts",
+      "sha256LF": "e8a58b8fdaa052863a5f07cf646bde76d51caed6a6449499d8f39e0774457628"
+    },
+    {
+      "path": "tsconfig.shared.json",
+      "sha256LF": "8d5b917b358c4472b3671d500c12f7220769c8a77b9033c7379b79aa87621e17"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/vectors/transactions/account-proof-v0.1.json",
+      "sha256LF": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof.go",
+      "sha256LF": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.mod",
+      "sha256LF": "f8b1e3af8751fab2be61075432d822c3eb5b2a5142a882d3ceb2ccf598770fa8"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.sum",
+      "sha256LF": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a"
+    }
+  ],
+  "commands": [
+    {
+      "id": "gofmt",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "-l",
+        "tests/protocol/account-envelope-interop/main.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:32:45.451Z",
+      "finishedAt": "2026-10-13T07:32:45.492Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-gofmt.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-gofmt.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "module-verify",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "mod",
+        "verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "startedAt": "2026-10-13T07:32:45.493Z",
+      "finishedAt": "2026-10-13T07:32:54.782Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-module-verify.stdout.raw",
+        "bytes": 21,
+        "rawSha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-module-verify.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "startedAt": "2026-10-13T07:32:54.783Z",
+      "finishedAt": "2026-10-13T07:33:08.061Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-vet.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-vet.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "list",
+        "-deps",
+        "-json",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "startedAt": "2026-10-13T07:33:08.062Z",
+      "finishedAt": "2026-10-13T07:33:13.541Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-dependencies.stdout.raw",
+        "bytes": 248115,
+        "rawSha256": "e4aeef3de10aa11f11e20f0afed6e859afd6a2986e6ff6c76c1f653319502ca4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-dependencies.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "build",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445\\account-envelope-interop",
+        "."
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "startedAt": "2026-10-13T07:33:13.553Z",
+      "finishedAt": "2026-10-13T07:33:21.668Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-build.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-build.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-info",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445\\account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "startedAt": "2026-10-13T07:33:21.677Z",
+      "finishedAt": "2026-10-13T07:33:21.827Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-build-info.stdout.raw",
+        "bytes": 942,
+        "rawSha256": "199a9cbb3e79d35903ecdfdf71427ebb40026fb1a7b3a8312ee17bf43d692eee"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-build-info.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "uname",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "uname",
+        "-a"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:21.828Z",
+      "finishedAt": "2026-10-13T07:33:24.493Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-uname.stdout.raw",
+        "bytes": 139,
+        "rawSha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-uname.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "actual-packets",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:24.494Z",
+      "finishedAt": "2026-10-13T07:33:24.683Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": {
+        "bytes": 76406,
+        "rawSha256": "b78eed0b7902edc49416701d35ff1f349542de3f907acf87de3725567ed673fb"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-actual-packets.stdout.raw",
+        "bytes": 6997,
+        "rawSha256": "2cfb71e55d67fd7999e192b7e908de4fc012042ae1a343e2e1847464c7fb1723"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-actual-packets.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "expectations-not-authority",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:24.686Z",
+      "finishedAt": "2026-10-13T07:33:24.864Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "input": {
+        "bytes": 60046,
+        "rawSha256": "c9f09bc6a227957f666383c652cc63676f40bbd5e37fe1d9616e21e49697deef"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-expectations-not-authority.stdout.raw",
+        "bytes": 6997,
+        "rawSha256": "2cfb71e55d67fd7999e192b7e908de4fc012042ae1a343e2e1847464c7fb1723"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-expectations-not-authority.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "wrong-format",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:24.867Z",
+      "finishedAt": "2026-10-13T07:33:25.047Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "input": {
+        "bytes": 68507,
+        "rawSha256": "978724ca2a184c5980e6496898b15f5e3a563645fa09296ad62f1eb38f4b8c11"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-wrong-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-wrong-format.stderr.raw",
+        "bytes": 184,
+        "rawSha256": "506295519c04b8b3b3fa7c873da0cd84d9eb9b2eacda984f7cf03ac9bf0c4f69"
+      }
+    },
+    {
+      "id": "duplicate-case",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:25.049Z",
+      "finishedAt": "2026-10-13T07:33:25.260Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "input": {
+        "bytes": 68547,
+        "rawSha256": "045998a0b0db119479ca8cb9c18ee47746f4b989b66136bca9dcc48bcca57ccf"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-duplicate-case.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-duplicate-case.stderr.raw",
+        "bytes": 184,
+        "rawSha256": "506295519c04b8b3b3fa7c873da0cd84d9eb9b2eacda984f7cf03ac9bf0c4f69"
+      }
+    },
+    {
+      "id": "invalid-hex",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:25.262Z",
+      "finishedAt": "2026-10-13T07:33:25.508Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "input": {
+        "bytes": 67758,
+        "rawSha256": "7d3796d73769f7b2191b35789da0c2b5838388091667768f44a8c467d0d59523"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-invalid-hex.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-invalid-hex.stderr.raw",
+        "bytes": 184,
+        "rawSha256": "506295519c04b8b3b3fa7c873da0cd84d9eb9b2eacda984f7cf03ac9bf0c4f69"
+      }
+    },
+    {
+      "id": "input-budget",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/f/workSpace2029/superfast/.build/aec-1791876765445/account-envelope-interop"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAt": "2026-10-13T07:33:25.509Z",
+      "finishedAt": "2026-10-13T07:33:25.684Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "input": {
+        "bytes": 1048577,
+        "rawSha256": "9d78de4e5b12fc166bed811cd230621ea1e1e353553fe31b92a73bfbf45d68ee"
+      },
+      "stdout": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-input-budget.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-envelope-client-2026-10-13/go-input-budget.stderr.raw",
+        "bytes": 184,
+        "rawSha256": "506295519c04b8b3b3fa7c873da0cd84d9eb9b2eacda984f7cf03ac9bf0c4f69"
+      }
+    }
+  ],
+  "targetEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOWORK": "off",
+    "GOENV": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOMODCACHE": "F:/DependencyLibrary/golang/workspace/pkg/mod",
+    "GOCACHE": "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445/cache",
+    "GOTMPDIR": "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445/tmp"
+  },
+  "loadedPackages": [
+    {
+      "importPath": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0",
+      "module": {
+        "Path": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "Version": "v4.4.0",
+        "Time": "2025-02-20T17:33:47Z",
+        "Indirect": true,
+        "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0",
+        "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4\\@v\\v4.4.0.mod",
+        "GoVersion": "1.17",
+        "Sum": "h1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=",
+        "GoModSum": "h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40="
+      },
+      "files": [
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\compressedbytepoints.go",
+          "bytes": 698464,
+          "rawSha256": "a831daee9bcbd85e9a3a5c365910c7934ba0f366e066166ffd56fd6dee10b846"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\curve.go",
+          "bytes": 53476,
+          "rawSha256": "b24fcecd367bc936c9644de038df45ade1867a32b9a1042999b72be92871a96b"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\curve_precompute.go",
+          "bytes": 393,
+          "rawSha256": "6d61840cc322448955d4bfe2c8d4c453e5a2364d3d14a931ac208c5279796536"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\doc.go",
+          "bytes": 2807,
+          "rawSha256": "54f86602947cce05d153f80acaa006c9b1f2babf00fec36dc3ab998fb2f3b895"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ecdh.go",
+          "bytes": 758,
+          "rawSha256": "0270b572d42debebdb3da034673bc4e49ce559f23bb3f47cd100e26dbbe9dd27"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ellipticadaptor.go",
+          "bytes": 8114,
+          "rawSha256": "2574f93d5728e5c7ea9fb74a7b20901d492f03b4df99845d994d73df9ec6e0d2"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\error.go",
+          "bytes": 2442,
+          "rawSha256": "a5e553d5ad07df114f029b8f9d4ca38c62f2e627d993187e9564f52ba76fd5ce"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\field.go",
+          "bytes": 72807,
+          "rawSha256": "911fbe0b3759b9afe189157b326868840b37c9c579d56c81410ff387c3643916"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\loadprecomputed.go",
+          "bytes": 3042,
+          "rawSha256": "7a98a69d765a1590bd29bababecd4df5fdea45de88fdb3aa77f7970638b502ba"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\modnscalar.go",
+          "bytes": 43947,
+          "rawSha256": "77443ae68ff75eccf40ce14c003ccc3405eebcc14fba2a58c711a39620709b21"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\nonce.go",
+          "bytes": 7908,
+          "rawSha256": "d837f5a95807d60da2874a7b9da230e09d611e34f67c3f9b6191a4425345d870"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\privkey.go",
+          "bytes": 4158,
+          "rawSha256": "8cc7698c9c009c38f9e138743c7813a616ce6f486e8d12840b1bc84e838d444a"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\pubkey.go",
+          "bytes": 8561,
+          "rawSha256": "932ff7f75ecbd6bbb759b46c892827542208ee063c015f3bda17c86eeb489adb"
+        }
+      ]
+    },
+    {
+      "importPath": "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+      "dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ecdsa",
+      "module": {
+        "Path": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "Version": "v4.4.0",
+        "Time": "2025-02-20T17:33:47Z",
+        "Indirect": true,
+        "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0",
+        "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4\\@v\\v4.4.0.mod",
+        "GoVersion": "1.17",
+        "Sum": "h1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=",
+        "GoModSum": "h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40="
+      },
+      "files": [
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ecdsa\\doc.go",
+          "bytes": 1934,
+          "rawSha256": "83feca357d9fef66462b7ccad79d3b4fd6c2f28c9043e6eef526c7526a321447"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ecdsa\\error.go",
+          "bytes": 5326,
+          "rawSha256": "48aafb97e2f70bc8b6eb7269953b1f7a489c2b772e646c7ba7b58ab36a968e46"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\ecdsa\\signature.go",
+          "bytes": 35660,
+          "rawSha256": "a86f422837764e21de7643f107c0212925894d7f4f15696d9238850ee6239982"
+        }
+      ]
+    },
+    {
+      "importPath": "golang.org/x/sys/cpu",
+      "dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu",
+      "module": {
+        "Path": "golang.org/x/sys",
+        "Version": "v0.30.0",
+        "Time": "2025-01-31T15:57:49Z",
+        "Indirect": true,
+        "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0",
+        "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\sys\\@v\\v0.30.0.mod",
+        "GoVersion": "1.18",
+        "Sum": "h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=",
+        "GoModSum": "h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA="
+      },
+      "files": [
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\byteorder.go",
+          "bytes": 1868,
+          "rawSha256": "825146fd4557b1cbd8161fa28bb4be8820089848d695316edeecb7fd5a551f8a"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu.go",
+          "bytes": 13814,
+          "rawSha256": "e89f0a437529bf02567adfd164e6ae1a8d673b5b64118ec9e92ffe8d998cab1c"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu_gc_x86.go",
+          "bytes": 505,
+          "rawSha256": "2eec0a58e170f14b054a9d0c006fede8cd5c075c5d7cde1fbab688b4b793588e"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu_linux_noinit.go",
+          "bytes": 294,
+          "rawSha256": "13f8a9910d6a433c24b46c675fe00342692433ec8bfcdd3e0cebedf421099e17"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu_other_x86.go",
+          "bytes": 322,
+          "rawSha256": "6f447bdafdc6f75593b29977c4f43a39f743043d4f286c542a8b93fa7fad3bf9"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu_x86.go",
+          "bytes": 5267,
+          "rawSha256": "b3f1841e3f4a9efdd6e2fdd2bfd571a8dae263c6ba34f45fbfaa803cba1afdc1"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\endian_little.go",
+          "bytes": 433,
+          "rawSha256": "c6bc70c372d9e1fe86fcf295f406b17bf04bf8d1af25c2456f58520cdaef3be9"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\hwcap_linux.go",
+          "bytes": 1510,
+          "rawSha256": "4101df793fddf76dfae477f917928008bc4a797446cd4ad44cde6e906c3f8713"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\parse.go",
+          "bytes": 1029,
+          "rawSha256": "2a7609201edd3538f89942ea8a32307c377d7937f6623bcba98d328986010e27"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\runtime_auxv.go",
+          "bytes": 393,
+          "rawSha256": "d898ace395866bed261d403c8cd0ea6eab6d6d77f52042204957e389c38938cf"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\runtime_auxv_go121.go",
+          "bytes": 357,
+          "rawSha256": "6eee9d1a593dce53d22545dc5d5f6ed9127a43e6568ef5f5521920946510d445"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\cpu\\cpu_gc_x86.s",
+          "bytes": 602,
+          "rawSha256": "74ac7fc7ef9c56c3306238cf031ea8ef7c0312a7116cb9fba6d07f0b1382df80"
+        }
+      ]
+    },
+    {
+      "importPath": "golang.org/x/crypto/sha3",
+      "dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3",
+      "module": {
+        "Path": "golang.org/x/crypto",
+        "Version": "v0.33.0",
+        "Time": "2025-02-04T19:03:03Z",
+        "Indirect": true,
+        "Dir": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0",
+        "GoMod": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\crypto\\@v\\v0.33.0.mod",
+        "GoVersion": "1.20",
+        "Sum": "h1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=",
+        "GoModSum": "h1:bVdXmD7IV/4GdElGPozy6U7lWdRXA4qyRVGJV57uQ5M="
+      },
+      "files": [
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\doc.go",
+          "bytes": 3339,
+          "rawSha256": "112ce632ca6fee972ac632a65ee9491227e3431f0a6f2ff5f3a9a687850a893c"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\hashes.go",
+          "bytes": 3446,
+          "rawSha256": "ea0b33ecd10ca8d7cbfc0b8470c0806723da8e64728bce5c195e28d24a477c1f"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\hashes_noasm.go",
+          "bytes": 409,
+          "rawSha256": "272ecfb4c0e078a63b450a23dfa705bb9eaf23f80a8c9a701bf2d6468cb2c56a"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\keccakf_amd64.go",
+          "bytes": 309,
+          "rawSha256": "f79669320a1a438df53db1923f23263360c6c46e83aa85082b9192755881f009"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\sha3.go",
+          "bytes": 6665,
+          "rawSha256": "e521df1995c6e9f1d9571a7f9332d24f8e361211264f9fbeb4ba0ae20bcbf090"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\shake.go",
+          "bytes": 6069,
+          "rawSha256": "7cbb8273d618fd1720e68c99c0456299254ac1750d6b4c5107cf12ac9fe36628"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\shake_noasm.go",
+          "bytes": 329,
+          "rawSha256": "9c8a1066e20784058a3cf04831d66e078c4e8da9eb5a2c6b3842b9557955fd61"
+        },
+        {
+          "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\sha3\\keccakf_amd64.s",
+          "bytes": 81690,
+          "rawSha256": "7f05809c7daf01303e37c9f838a06c40471e20a3be1902d4b996acc0d3fcaee6"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/internal/protocol/borsh",
+      "dir": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\borsh",
+      "module": {
+        "Path": "superfast.local/node",
+        "Version": "v0.0.0",
+        "Replace": {
+          "Path": "../../../superfas-node",
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "Indirect": true,
+        "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+        "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\borsh\\codec.go",
+          "bytes": 10980,
+          "rawSha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/internal/protocol/contextwire",
+      "dir": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\contextwire",
+      "module": {
+        "Path": "superfast.local/node",
+        "Version": "v0.0.0",
+        "Replace": {
+          "Path": "../../../superfas-node",
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "Indirect": true,
+        "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+        "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\contextwire\\context.go",
+          "bytes": 6002,
+          "rawSha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/internal/protocol/keyidentity",
+      "dir": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\keyidentity",
+      "module": {
+        "Path": "superfast.local/node",
+        "Version": "v0.0.0",
+        "Replace": {
+          "Path": "../../../superfas-node",
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "Indirect": true,
+        "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+        "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\keyidentity\\edpoint.go",
+          "bytes": 3366,
+          "rawSha256": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0"
+        },
+        {
+          "path": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\keyidentity\\identity.go",
+          "bytes": 10478,
+          "rawSha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/internal/protocol/accountwire",
+      "dir": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\accountwire",
+      "module": {
+        "Path": "superfast.local/node",
+        "Version": "v0.0.0",
+        "Replace": {
+          "Path": "../../../superfas-node",
+          "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+          "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "Indirect": true,
+        "Dir": "F:\\workSpace2029\\superfast\\superfas-node",
+        "GoMod": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\superfas-node\\internal\\protocol\\accountwire\\wire.go",
+          "bytes": 8384,
+          "rawSha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/account-proof-candidate",
+      "dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+      "module": {
+        "Path": "superfast.local/node/account-proof-candidate",
+        "Version": "v0.0.0",
+        "Replace": {
+          "Path": "../account-proof-candidate",
+          "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+          "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate\\go.mod",
+          "GoVersion": "1.24.6"
+        },
+        "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+        "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate\\proof.go",
+          "bytes": 9198,
+          "rawSha256": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea"
+        }
+      ]
+    },
+    {
+      "importPath": "superfast.local/node/account-envelope-interop",
+      "dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+      "module": {
+        "Path": "superfast.local/node/account-envelope-interop",
+        "Main": true,
+        "Dir": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop",
+        "GoMod": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop\\go.mod",
+        "GoVersion": "1.24.6"
+      },
+      "files": [
+        {
+          "path": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-envelope-interop\\main.go",
+          "bytes": 4551,
+          "rawSha256": "cbc688bdeb7c873f8616022e6c8e86edfe84521cb66e03acc3e3e18663337a40"
+        }
+      ]
+    }
+  ],
+  "binary": {
+    "path": ".build/aec-1791876765445/account-envelope-interop",
+    "bytes": 5285412,
+    "rawSha256": "844a2d12973da9e97da34f61005617b2a410de112afe95014e707fc249fa978b",
+    "format": "ELF64-LE-x86_64"
+  },
+  "buildInfo": "F:\\workSpace2029\\superfast\\.build\\aec-1791876765445\\account-envelope-interop: go1.24.6\n\tpath\tsuperfast.local/node/account-envelope-interop\n\tmod\tsuperfast.local/node/account-envelope-interop\tv0.0.0-20261011144450-b700eac9ef5d+dirty\t\n\tdep\tgithub.com/decred/dcrd/dcrec/secp256k1/v4\tv4.4.0\th1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=\n\tdep\tgolang.org/x/crypto\tv0.33.0\th1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=\n\tdep\tgolang.org/x/sys\tv0.30.0\th1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=\n\tdep\tsuperfast.local/node\tv0.0.0\n\t=>\t../../../superfas-node\t(devel)\t\n\t\n\tdep\tsuperfast.local/node/account-proof-candidate\tv0.0.0\n\t=>\t../account-proof-candidate\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=b700eac9ef5d79be8cd49340fe6ef2711cebe108\n\tbuild\tvcs.time=2026-10-11T14:44:50Z\n\tbuild\tvcs.modified=true\n",
+  "uname": "Linux LAPTOP-3KKUVVM0 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "counts": {
+    "packets": 60,
+    "tsEncoded": 22,
+    "tsRefusedOriginals": 38,
+    "cryptographicMatches": 5,
+    "verificationRefusals": 55
+  },
+  "expectationsIgnored": true,
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T07:33:25.687Z"
+}

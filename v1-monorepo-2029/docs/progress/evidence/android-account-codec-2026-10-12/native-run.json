@@ -1,0 +1,248 @@
+{
+  "startedAt": "2026-10-12T11:46:36.917Z",
+  "result": "failed",
+  "serial": "emulator-5554",
+  "expectedAvd": "superfast-m0-preview",
+  "applicationId": "com.superfastwallet.codecdiagnostic",
+  "scope": "Actual selected Android emulator/Hermes unsigned codec/public fixture execution only; standalone AppId, no phone/product data/network/funds/signing.",
+  "apk": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+    "bytes": 17420249,
+    "rawSha256": "64cc2204019529e191c7977acb18cd39cc47b5ba347c3563fb82a8e662ca1416"
+  },
+  "sourceBindings": [
+    {
+      "path": "tests/native/wallet-account-codec/runner.ts",
+      "sha256LF": "5b6c6f5cfd1e153166f1622d38e637f40b8db03a1418d8d56c4751ff69700d03"
+    },
+    {
+      "path": "tests/native/wallet-account-codec/index.js",
+      "sha256LF": "dd3cf29599ba24c2e37d2e3f74afb5d6488623782e11a67da7464237342d303b"
+    },
+    {
+      "path": "scripts/prepare-account-codec-diagnostic.mjs",
+      "sha256LF": "7a01439d7f4c1888209f5b94d3d802c51f4e4c8b871320fd86f4f32d28e4d7e3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-account-codec-validation.md",
+      "sha256LF": "b7faa896d7cf8df3d397c1459d9b45e1ddd1eb24aabe5c0a7403daa2a1d01ec0"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    }
+  ],
+  "commands": [
+    {
+      "id": "inventory",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "devices",
+        "-l"
+      ],
+      "startedAt": "2026-10-12T11:46:36.934Z",
+      "finishedAt": "2026-10-12T11:46:36.990Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-inventory.stdout.raw",
+        "bytes": 229,
+        "rawSha256": "86be50fa531032831a51e45fd709d61df69b340cc4a44428bf61d4e369589e53"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-inventory.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "avd-name",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "startedAt": "2026-10-12T11:46:36.991Z",
+      "finishedAt": "2026-10-12T11:46:37.047Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-avd-name.stdout.raw",
+        "bytes": 28,
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-avd-name.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "boot",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "startedAt": "2026-10-12T11:46:37.048Z",
+      "finishedAt": "2026-10-12T11:46:37.128Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-boot.stdout.raw",
+        "bytes": 3,
+        "rawSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-boot.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "abi",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "startedAt": "2026-10-12T11:46:37.129Z",
+      "finishedAt": "2026-10-12T11:46:37.210Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-abi.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "sdk",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "startedAt": "2026-10-12T11:46:37.211Z",
+      "finishedAt": "2026-10-12T11:46:37.290Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-sdk.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-sdk.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "release",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.release"
+      ],
+      "startedAt": "2026-10-12T11:46:37.291Z",
+      "finishedAt": "2026-10-12T11:46:37.351Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-release.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "b7a33ec2d3fa6748259d5a72ed976b7308fa7355fd99818bc0dc12fece595277"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-release.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "preexisting",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "path",
+        "com.superfastwallet.codecdiagnostic"
+      ],
+      "startedAt": "2026-10-12T11:46:37.352Z",
+      "finishedAt": "2026-10-12T11:46:37.431Z",
+      "actualExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-preexisting.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-preexisting.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "physicalPhoneOperated": false,
+  "deviceState": "device",
+  "observedAvd": "superfast-m0-preview",
+  "device": {
+    "abi": "x86_64",
+    "sdk": "36",
+    "release": "16"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: preexisting\n\n1 !== 0\n\n    at run (F:\\workSpace2029\\superfast\\.build\\nac-native-run.cjs:4:569)\n    at F:\\workSpace2029\\superfast\\.build\\nac-native-run.cjs:10:23\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\nac-native-run.cjs:20:346)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "actualExitCode": 1,
+  "finishedAt": "2026-10-12T11:46:37.434Z"
+}

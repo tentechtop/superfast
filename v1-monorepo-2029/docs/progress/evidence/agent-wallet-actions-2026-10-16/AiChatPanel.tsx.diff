@@ -1,0 +1,489 @@
+diff --git a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AiChatPanel.tsx.before b/packages/wallet-ui/src/AiChatPanel.tsx
+index 66500a3..5632042 100644
+--- a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AiChatPanel.tsx.before
++++ b/packages/wallet-ui/src/AiChatPanel.tsx
+@@ -20,7 +20,6 @@ import {
+   isTextModelCandidate,
+   listAiModels,
+   normalizeAiEndpoint,
+-  sendAiChat,
+   type AiConfig,
+   type ChatMessage,
+ } from './aiClient';
+@@ -37,8 +36,17 @@ import { agentColors } from './agentTheme';
+ import { WalletIcon } from './WalletIcon';
+ import { PagedText } from './PagedText';
+ import { aiProviders, providerForEndpoint, type AiProviderId } from './aiProviders';
+-import { createWork, decideMemory, runWork, type AgentData } from './agentWork';
++import {
++  createWork,
++  createAgentWorkWriteFence,
++  decideMemory,
++  replaceWalletAction,
++  runWork,
++  type AgentData,
++} from './agentWork';
+ import { readAgentData, writeAgentData } from './agentWorkNative';
++import { createAgentWalletActions, type AgentWalletTarget } from './agentWalletActions';
++import { AgentWorkPanel } from './AgentWorkPanel';
+ 
+ const efforts: AiConfig['effort'][] = [
+   'default',
+@@ -72,6 +80,11 @@ export type AiChatView = {
+     decide(id: string, approve: boolean): void;
+     deleteMemory(id: string): void;
+     deleteTask(id: string): void;
++    inspectWalletAction(id: string): void;
++    cancelWalletAction(taskId: string, id: string): void;
++    resumeWalletAction(taskId: string, id: string): void;
++    openWallet(target: AgentWalletTarget): void;
++    reload(): void;
+   };
+   text: string;
+   setText: (value: string) => void;
+@@ -132,13 +145,15 @@ function Action({ id, ...props }: { id: string } & Parameters<typeof Button>[0])
+   );
+ }
+ 
+-/** Shared native text chat. It has no account, signing or transaction tools. */
++/** Shared Agent orchestration; wallet tools expose public intents, never signing authority. */
+ export function AiChatPanel({
+   active = true,
+   render,
++  onWalletNavigate,
+ }: {
+   active?: boolean;
+   render?: (view: AiChatView) => ReactNode;
++  onWalletNavigate?: (target: AgentWalletTarget) => void;
+ }) {
+   const colors = render ? agentColors : studioColors;
+   const styles = useMemo(() => createStyles(colors), [colors]);
+@@ -173,6 +188,19 @@ export function AiChatPanel({
+   const [foreground, setForeground] = useState(false);
+   const [storageBusy, setStorageBusy] = useState(false);
+   const [status, setStatus] = useState<Status>({ message: '正在读取本机 AI 设置…', error: false });
++  const workWriteBusy = useRef(false);
++  const workWriteFence = useRef(createAgentWorkWriteFence());
++  const navigation = useRef<AgentWalletTarget | null>(null);
++  const navigateRef = useRef(onWalletNavigate);
++  navigateRef.current = onWalletNavigate;
++  const wallet = useRef<ReturnType<typeof createAgentWalletActions> | null>(null);
++  if (wallet.current === null)
++    wallet.current = createAgentWalletActions({
++      navigate(target) {
++        if (!navigateRef.current) throw new Error('UI_UNAVAILABLE');
++        navigation.current = target;
++      },
++    });
+ 
+   function setConversation(next: ChatMessage[]) {
+     messagesRef.current = next;
+@@ -180,6 +208,12 @@ export function AiChatPanel({
+   }
+   function stopOperation() {
+     epoch.current++;
++    wallet.current?.invalidate('cancelled');
++    navigation.current = null;
++    if (workWriteFence.current.pending()) {
++      agentDataRef.current = null;
++      if (mounted.current) setAgentData(null);
++    }
+     const pending = operationRef.current;
+     operationRef.current = null;
+     if (pending !== null) {
+@@ -211,14 +245,18 @@ export function AiChatPanel({
+   }
+   async function reloadConfig() {
+     stopOperation();
++    if (workWriteFence.current.pending()) {
++      setStorageBusy(false);
++      setStatus({ message: '保存结果尚未确认，请稍后重新读取进度', error: true });
++      return;
++    }
++    agentDataRef.current = null;
++    setAgentData(null);
+     const token = epoch.current;
+     setStorageBusy(true);
+     setStatus({ message: '正在读取系统安全存储…', error: false });
+     try {
+-      const [value, work] = await Promise.all([
+-        readAiConfig(),
+-        render ? readAgentData() : Promise.resolve(null),
+-      ]);
++      const [value, work] = await Promise.all([readAiConfig(), readAgentData()]);
+       if (!isCurrent(token)) return;
+       applyConfig(value);
+       agentDataRef.current = work;
+@@ -237,6 +275,25 @@ export function AiChatPanel({
+       if (isCurrent(token)) setStorageBusy(false);
+     }
+   }
++  async function persistWork(owner: AgentData, next: AgentData, current: () => boolean) {
++    return workWriteFence.current.write({
++      owner,
++      next,
++      current,
++      commit: writeAgentData,
++      cached: () => agentDataRef.current,
++      accept(saved) {
++        agentDataRef.current = saved;
++        setAgentData(saved);
++      },
++      invalidate(expected) {
++        if (agentDataRef.current === expected) {
++          agentDataRef.current = null;
++          if (mounted.current) setAgentData(null);
++        }
++      },
++    });
++  }
+   function deactivate() {
+     visible.current = false;
+     stopOperation();
+@@ -477,61 +534,35 @@ export function AiChatPanel({
+       !text.trim()
+     )
+       return;
+-    stopOperation();
+-    const token = epoch.current;
+-    let id: number;
+-    try {
+-      id = allocateAiRequestId();
+-    } catch (failure) {
+-      setStatus({ message: errorLabel(failure), error: true });
+-      return;
+-    }
+-    const pending: Operation = { id, epoch: token, kind: 'chat' };
+-    const next: ChatMessage[] = [...messagesRef.current, { role: 'user', content: text.trim() }];
+-    if (render) {
+-      void executeWork(undefined, text.trim());
+-      return;
+-    }
+-    operationRef.current = pending;
+-    setOperation(pending);
+-    setStatus({ message: '正在等待 AI 的完整文本回复…', error: false });
+-    try {
+-      // The pure client performs secret/message checks before native HTTP.
+-      const resultPromise = sendAiChat(chosen, next, aiNativeTransport, id);
+-      setText('');
+-      const result = await resultPromise;
+-      if (!isCurrent(token) || operationRef.current !== pending) return;
+-      if (result.responseModel.includes(chosen.apiKey) || result.text.includes(chosen.apiKey))
+-        throw new AiClientError('SECRET_INPUT');
+-      setConversation([...next, { role: 'assistant', content: result.text }]);
+-      setStatus({ message: `AI 已回复 · ${result.responseModel}`, error: false });
+-    } catch (failure) {
+-      if (isCurrent(token) && operationRef.current === pending) {
+-        if (failure instanceof AiClientError && failure.code !== 'SECRET_INPUT') {
+-          setText(next[next.length - 1]!.content);
+-        }
+-        setStatus({ message: errorLabel(failure), error: true });
+-      }
+-    } finally {
+-      if (isCurrent(token) && operationRef.current === pending) {
+-        operationRef.current = null;
+-        setOperation(null);
+-      }
+-    }
++    void executeWork(undefined, text.trim());
+   }
+   async function executeWork(taskId?: string, prompt?: string) {
+     const chosen = configRef.current,
+       stored = agentDataRef.current;
+-    if (!canUse() || storageBusy || operationRef.current || !chosen || !stored) return;
++    if (
++      !canUse() ||
++      storageBusy ||
++      workWriteBusy.current ||
++      operationRef.current ||
++      !chosen ||
++      !stored
++    )
++      return;
+     stopOperation();
+     const token = epoch.current;
+     const pending: Operation = { id: allocateAiRequestId(), epoch: token, kind: 'chat' };
+     operationRef.current = pending;
+     setOperation(pending);
++    setStatus({ message: '正在处理任务…', error: false });
++    let navigationAfterSave: AgentWalletTarget | null = null;
+     async function save(next: AgentData): Promise<AgentData> {
+       if (!isCurrent(token) || operationRef.current !== pending || !agentDataRef.current)
+         throw new AiClientError('CANCELLED');
+-      const saved = await writeAgentData(agentDataRef.current.revision, next);
++      const saved = await persistWork(
++        agentDataRef.current,
++        next,
++        () => isCurrent(token) && operationRef.current === pending,
++      );
+       if (!isCurrent(token) || operationRef.current !== pending)
+         throw new AiClientError('CANCELLED');
+       agentDataRef.current = saved;
+@@ -560,39 +591,56 @@ export function AiChatPanel({
+         },
+         current: () => isCurrent(token) && operationRef.current === pending,
+         save,
++        wallet: wallet.current!,
+         status: (message) => {
+           if (isCurrent(token)) setStatus({ message, error: false });
+         },
+       });
+       if (!isCurrent(token) || operationRef.current !== pending) return;
+       const task = data.tasks.find((t) => t.id === taskId);
++      navigationAfterSave = navigation.current;
+       setStatus({
+         message:
+           task?.status === 'completed'
+-            ? '工作已完成并保存'
++            ? '本轮回复已保存'
+             : task?.status === 'awaiting_confirmation'
+               ? '请确认是否保存记忆'
+-              : '进度已保存，可继续任务',
++              : task?.walletActions.length
++                ? '钱包动作已保存，请查看任务卡'
++                : '进度已保存，可继续任务',
+         error: false,
+       });
+     } catch (failure) {
+       if (isCurrent(token) && operationRef.current === pending)
+-        setStatus({ message: errorLabel(failure), error: true });
++        setStatus({
++          message:
++            agentDataRef.current === null ? '保存未确认，请重新读取本机进度' : errorLabel(failure),
++          error: true,
++        });
+     } finally {
+       if (isCurrent(token) && operationRef.current === pending) {
+         operationRef.current = null;
+         setOperation(null);
++        navigation.current = null;
++        if (navigationAfterSave !== null) navigateRef.current?.(navigationAfterSave);
+       }
+     }
+   }
+   async function changeWork(change: (data: AgentData) => AgentData) {
+-    if (!canUse() || storageBusy || operationRef.current || !agentDataRef.current) return;
++    if (
++      !canUse() ||
++      storageBusy ||
++      workWriteBusy.current ||
++      operationRef.current ||
++      !agentDataRef.current
++    )
++      return;
+     const token = epoch.current;
++    workWriteBusy.current = true;
+     setStorageBusy(true);
+     try {
+-      const saved = await writeAgentData(
+-        agentDataRef.current.revision,
+-        change(agentDataRef.current),
++      const saved = await persistWork(agentDataRef.current, change(agentDataRef.current), () =>
++        isCurrent(token),
+       );
+       if (!isCurrent(token)) return;
+       agentDataRef.current = saved;
+@@ -603,8 +651,59 @@ export function AiChatPanel({
+       }
+       setStatus({ message: '已保存到本机', error: false });
+     } catch {
+-      if (isCurrent(token)) setStatus({ message: '保存未确认，请返回后重新读取', error: true });
++      if (isCurrent(token)) {
++        agentDataRef.current = null;
++        setAgentData(null);
++        setStatus({ message: '保存未确认，请重新读取本机进度', error: true });
++      }
++    } finally {
++      workWriteBusy.current = false;
++      if (isCurrent(token)) setStorageBusy(false);
++    }
++  }
++  async function changeWalletAction(taskId: string, id: string, mode: 'cancel' | 'resume') {
++    if (
++      !canUse() ||
++      storageBusy ||
++      workWriteBusy.current ||
++      operationRef.current ||
++      !agentDataRef.current
++    )
++      return;
++    const initial = agentDataRef.current,
++      token = epoch.current;
++    const action = initial.tasks
++      .find((t) => t.id === taskId)
++      ?.walletActions.find((a) => a.id === id);
++    if (!action) return;
++    workWriteBusy.current = true;
++    setStorageBusy(true);
++    setStatus({ message: mode === 'cancel' ? '正在取消本地动作…' : '正在重新检查…', error: false });
++    try {
++      const next =
++        mode === 'cancel'
++          ? wallet.current!.cancel(action)
++          : await wallet.current!.resume(action, () => isCurrent(token));
++      if (!isCurrent(token)) return;
++      const saved = await persistWork(initial, replaceWalletAction(initial, taskId, next), () =>
++        isCurrent(token),
++      );
++      if (!isCurrent(token)) return;
++      agentDataRef.current = saved;
++      setAgentData(saved);
++      setStatus({ message: next.title, error: false });
++      const target = navigation.current;
++      navigation.current = null;
++      if (target !== null) navigateRef.current?.(target);
++    } catch {
++      if (isCurrent(token)) {
++        navigation.current = null;
++        agentDataRef.current = null;
++        setAgentData(null);
++        setStatus({ message: '保存未确认，请重新读取本机进度', error: true });
++      }
+     } finally {
++      workWriteBusy.current = false;
+       if (isCurrent(token)) setStorageBusy(false);
+     }
+   }
+@@ -925,59 +1024,81 @@ export function AiChatPanel({
+         </KeyboardAvoidingView>
+       </SafeAreaView>
+     );
+-  if (render)
+-    return (
+-      <>
+-        {render({
+-          work: {
+-            data: agentData,
+-            activeId: activeTaskId,
+-            resume: (id) => {
+-              void executeWork(id);
+-            },
+-            decide: (id, approve) => {
+-              void changeWork((data) => decideMemory(data, id, approve));
+-            },
+-            deleteMemory: (id) => {
+-              void changeWork((data) => ({
+-                ...data,
+-                memories: data.memories.filter((m) => m.id !== id),
+-              }));
+-            },
+-            deleteTask: (id) => {
+-              void changeWork((data) => ({
+-                ...data,
+-                tasks: data.tasks.filter((t) => t.id !== id),
+-              }));
+-            },
+-          },
+-          text,
+-          setText,
+-          messages,
+-          configured: config !== null,
+-          model: config?.model ?? '',
+-          busy: running || storageBusy,
+-          foreground,
+-          modelListReady:
+-            config !== null &&
+-            modelsSource.current?.endpoint === config.endpoint &&
+-            modelsSource.current?.apiKey === config.apiKey &&
+-            models.includes(config.model),
+-          status,
+-          send: () => {
+-            void send();
+-          },
+-          openSettings,
+-          refreshModels: () => {
+-            void loadModels(false);
+-          },
+-          cancel: () => {
+-            stopOperation();
+-            setStatus({ message: '已停止等待，旧回复不会更新对话。', error: false });
+-          },
+-        })}
+-      </>
+-    );
++  const view: AiChatView = {
++    work: {
++      data: agentData,
++      activeId: activeTaskId,
++      resume: (id) => {
++        void executeWork(id);
++      },
++      decide: (id, approve) => {
++        void changeWork((data) => decideMemory(data, id, approve));
++      },
++      deleteMemory: (id) => {
++        void changeWork((data) => ({
++          ...data,
++          memories: data.memories.filter((m) => m.id !== id),
++        }));
++      },
++      deleteTask: (id) => {
++        void changeWork((data) => ({
++          ...data,
++          tasks: data.tasks.filter((t) => t.id !== id),
++        }));
++      },
++      inspectWalletAction: (id) => {
++        if (!canUse()) return;
++        const action = agentDataRef.current?.tasks
++          .flatMap((t) => t.walletActions)
++          .find((a) => a.id === id);
++        if (action) setStatus({ message: action.title, error: false });
++      },
++      cancelWalletAction: (taskId, id) => {
++        void changeWalletAction(taskId, id, 'cancel');
++      },
++      resumeWalletAction: (taskId, id) => {
++        void changeWalletAction(taskId, id, 'resume');
++      },
++      openWallet: (target) => {
++        if (!canUse() || operationRef.current || workWriteBusy.current) return;
++        if (navigateRef.current) navigateRef.current(target);
++        else setStatus({ message: '当前工作区暂无该页面入口', error: true });
++      },
++      reload: () => {
++        if (canUse() && !operationRef.current && !workWriteBusy.current) void reloadConfig();
++      },
++    },
++    text,
++    setText,
++    messages,
++    configured: config !== null,
++    model: config?.model ?? '',
++    busy: running || storageBusy,
++    foreground,
++    modelListReady:
++      config !== null &&
++      modelsSource.current?.endpoint === config.endpoint &&
++      modelsSource.current?.apiKey === config.apiKey &&
++      models.includes(config.model),
++    status,
++    send: () => {
++      void send();
++    },
++    openSettings,
++    refreshModels: () => {
++      void loadModels(false);
++    },
++    cancel: () => {
++      stopOperation();
++      setStatus({
++        message: workWriteFence.current.pending()
++          ? '已停止等待，保存结果需重新读取'
++          : '已停止等待，旧回复不会更新对话。',
++        error: false,
++      });
++    },
++  };
++  if (render) return <>{render(view)}</>;
+   return (
+     <View style={styles.panel} testID="ai-chat-panel">
+       <View style={styles.heading}>
+@@ -1017,6 +1138,7 @@ export function AiChatPanel({
+               <ActivityIndicator color={colors.action} accessibilityLabel="AI 操作进行中" />
+             )}
+           </View>
++          <AgentWorkPanel chat={view} appearance="studio" />
+           {messages.map((message, index) => (
+             <View
+               key={index}

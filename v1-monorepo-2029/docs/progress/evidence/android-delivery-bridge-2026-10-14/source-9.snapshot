@@ -1,0 +1,24 @@
+name: Android delivery journal transport
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  new-transport-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run typecheck
+      - run: node --test tests/wallet-delivery-android.test.cjs
+      # Both affected Android apps build the same library in native-preview.yml.
+      # This consumer uses a scripted native boundary and grants no funds authority.

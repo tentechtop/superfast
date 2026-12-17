@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-10-11T18:22:28.806Z",
+  "scope": "Handoff consistency observation only; no automatic business, platform, protocol or release approval",
+  "sourceFileCount": 226,
+  "sourceSha256": "1aa6e6c8df42fd681e7c5d98cc7687480a6149ddbb8883effcafa12ec501fe96",
+  "checks": [
+    {
+      "command": "npm run handoff:sync",
+      "exitCode": 0,
+      "output": "npm warn Unknown user config \"home\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> superfast-workspace@0.0.1 handoff:sync\n> node scripts/handoff.mjs sync\n\n交接视图已生成，源码 226 文件，SHA256 1aa6e6c8df42fd681e7c5d98cc7687480a6149ddbb8883effcafa12ec501fe96。未运行业务测试。\n"
+    },
+    {
+      "command": "npm run handoff:check",
+      "exitCode": 0,
+      "output": "npm warn Unknown user config \"home\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> superfast-workspace@0.0.1 handoff:check\n> node scripts/handoff.mjs check\n\n交接一致性通过: 10 里程碑/27 工作包；226 源文件未漂移。\n源摘要 1aa6e6c8df42fd681e7c5d98cc7687480a6149ddbb8883effcafa12ec501fe96；业务/平台/安全状态没有自动提升。\n"
+    }
+  ]
+}

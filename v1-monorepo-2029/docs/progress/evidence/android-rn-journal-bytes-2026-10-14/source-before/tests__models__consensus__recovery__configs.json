@@ -1,0 +1,12 @@
+{
+  "normalAssumptions": [
+    "atomic durable images survive crash",
+    "exclusive single consensus key signer",
+    "typed certificate inputs already verified",
+    "fixed context and trusted parent/rules/history",
+    "abstract signature bytes are injective and repeatable for the same proposition"
+  ],
+  "narrow": { "slice": "prepare", "maxView": 0, "maxCrashes": 1, "maxSends": 2 },
+  "main": { "slice": "recovery", "maxView": 1, "maxCrashes": 1, "maxSends": 2 },
+  "worlds": ["A", "B"]
+}

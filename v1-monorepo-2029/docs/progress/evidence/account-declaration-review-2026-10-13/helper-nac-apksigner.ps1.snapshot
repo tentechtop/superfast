@@ -1,0 +1,9 @@
+param([Parameter(Mandatory=$true)][string]$Apk)
+$ErrorActionPreference='Stop'
+$taskApk=(Resolve-Path -LiteralPath $Apk).Path
+$taskRoot=(Resolve-Path -LiteralPath '.build/native-codec-diagnostic').Path
+if (-not $taskApk.StartsWith($taskRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'APK escaped diagnostic build root.' }
+$env:JAVA_HOME='D:\SoftwareSpace\JAVA\java21\jdk21'
+$env:PATH=(Join-Path $env:JAVA_HOME 'bin')+';'+$env:PATH
+& 'F:\DependencyLibrary\AndroidSdk\build-tools\36.0.0\apksigner.bat' 'verify' '--verbose' '--print-certs' $taskApk
+exit $LASTEXITCODE

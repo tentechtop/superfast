@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T19:21:34.658Z",
+  "mode": "explore",
+  "result": "passed",
+  "actualExitCode": 0,
+  "completeWithinBounds": true,
+  "requestedOptions": {
+    "mode": "explore",
+    "fixtures": [
+      "C06"
+    ],
+    "role": "newcomer",
+    "catalog": "minimal",
+    "supportedR2": true,
+    "dataProfile": "complete",
+    "maxView": 0,
+    "maxCrashes": 1,
+    "maxStates": 100000,
+    "maxMs": 30000,
+    "maxDepth": null,
+    "output": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-narrow-explore.json"
+  },
+  "optionApplicability": "all options apply",
+  "model": {
+    "name": "IndependentFiniteHandoff",
+    "version": "0.1.0",
+    "tool": {
+      "name": "Node.js stdlib DFS and enabled-edge replay",
+      "version": "v24.16.0",
+      "platform": "win32",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+    },
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+      "--mode",
+      "explore",
+      "--fixtures",
+      "C06",
+      "--max-view",
+      "0",
+      "--max-crashes",
+      "1",
+      "--catalog",
+      "minimal",
+      "--max-states",
+      "100000",
+      "--max-ms",
+      "30000",
+      "--output",
+      "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-narrow-explore.json"
+    ],
+    "sourceHashes": [
+      {
+        "path": "tests/models/consensus/handoff/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "a7669d656b26dc8297971c2949ef5c6ceb23f657842b9169e77d200da1522ab9"
+      },
+      {
+        "path": "tests/models/consensus/handoff/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5452849bcd83bec5d013e064fa27758a524d3f48cfbff15234e2f895773c5c64"
+      },
+      {
+        "path": "tests/models/consensus/handoff/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "db63d8a675eb10b1cfe395b28c799e096cca238426eed8f00a8ec844b65ce497"
+      },
+      {
+        "path": "tests/models/consensus/handoff/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "12c656456a37f3c2af3a2d409912408815b3d575746da131b44c9cccc9d0e053"
+      },
+      {
+        "path": "tests/models/consensus/handoff/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "1be0b73131e50292812925c729f357f3ca247278204261c0305a8c000459b732"
+      },
+      {
+        "path": "tests/models/consensus/handoff/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5a0aa69a10dc2d5f222fd98a1a56461c8c6170bd3ebe48e105df21f958bef0f8"
+      },
+      {
+        "path": "tests/models/consensus/handoff/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5cd702981d522eabb61917f944051c7dbeae8887903650a94faa92881922f8db"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+      },
+      {
+        "path": "docs/protocol-freeze/handoff-contract.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "fd03dda78a541aebdb6c1db40db24d8235b85baf2036e1c47a124a9be158519c"
+      }
+    ],
+    "configurations": [
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      }
+    ],
+    "semanticBounds": {
+      "hostCountPerGraph": 1,
+      "heights": [
+        0,
+        1,
+        2
+      ],
+      "maxView": 0,
+      "maxCrashes": 1,
+      "scope": "H1 old-set final proof and application; H2 readiness/eligibility only; no H2 consensus finality/application"
+    },
+    "assumptions": [
+      "trusted fixed H0 anchor and supplied history",
+      "typed signature validity/no cryptographic forgery",
+      "typed deterministic R1 execution/end-state correct",
+      "exclusive host/key and atomic nonrollback durable images",
+      "fixed positive unique-key old/new snapshots; chosen typed certificate feasibility not proven"
+    ],
+    "exclusions": [
+      "I03/signJournal/real signatures/locks/Safe1/EXIT/Pacemaker",
+      "full SafetyCore/Recovery/all-host/network composition",
+      "cryptographic and F2 binary wire validity",
+      "real deterministic execution/ledger/fsync/WAL/IO faults",
+      "empty/zero/negative/alias-key derived sets and full F4/F5 governance/migration",
+      "unbounded views/heights/crashes/async old-instance callbacks",
+      "long-range/snapshot/rollback trust and complete sync",
+      "complete I01-I12/T01-T16 and professional review",
+      "wallet/funds/real consensus and Windows build"
+    ],
+    "proofDomain": "H1 every bounded view uses historical V1/R1/parent B0; strict BigInt quorum ignores self-reported weights and rejects raw duplicate/alias keys",
+    "transitionDomain": "new V2/R2 only from old-FinalProof-bound toy end-state; no extra new-set approval/governance wait",
+    "output": "EmitVoteEligibility is an irreversible abstract context/member/weight qualification atom, not a signature/vote implementation"
+  },
+  "reports": [
+    {
+      "result": "passed",
+      "completeWithinBounds": true,
+      "configuration": {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      "budgets": {
+        "maxStates": 100000,
+        "maxMs": 30000,
+        "maxDepth": null
+      },
+      "states": 467,
+      "transitions": 985,
+      "depth": 20,
+      "elapsedMs": 176,
+      "interruption": null,
+      "nonvacuity": {
+        "oldProofAccepted": true,
+        "appliedH1": true,
+        "publishedH1": true,
+        "transitionConfirmed": true,
+        "enabledH2": true,
+        "eligibilityH1": false,
+        "eligibilityH2": true,
+        "recoveryConfirmed": true,
+        "unsupportedStopped": false,
+        "views": [
+          0
+        ],
+        "crashCuts": {
+          "running": 44,
+          "commitIntent:begun-before-flush": 6,
+          "commitIntent:flushed-before-ack": 6,
+          "apply:begun-before-flush": 3,
+          "apply:flushed-before-ack": 3,
+          "transition:begun-before-flush": 6,
+          "transition:flushed-before-ack": 6
+        }
+      },
+      "counterexample": null
+    }
+  ]
+}

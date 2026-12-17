@@ -1,0 +1,105 @@
+{
+  "at": "2026-10-16T07:38:54.217Z",
+  "dispatch": "MANAGER-WALLET-020",
+  "batch": "CONSENSUS-CORE-CANDIDATE-20261016",
+  "copies": [
+    {
+      "path": "docs/progress/current.json",
+      "preimage": "current.json.before",
+      "sha256": "9d163ba1d12a631438b21d5979604b90746a10e398c800affe44b3522e901819"
+    },
+    {
+      "path": "docs/progress/source-snapshot.json",
+      "preimage": "source-snapshot.json.before",
+      "sha256": "9c318c104db08c78e9c3a37f35f68b714dce320f45a4acf5f33a383499886bf8"
+    },
+    {
+      "path": "docs/protocol-freeze/manifest.json",
+      "preimage": "manifest.json.before",
+      "sha256": "d4e03e9e11c073aedd6acf6e11a3b02b98d913e3b9c5ff35c3cfe718147bcb3b"
+    },
+    {
+      "path": "docs/progress/SESSION_LOG.md",
+      "preimage": "SESSION_LOG.md.before",
+      "sha256": "ffb36e1f889e387e82aa94f65fa75e018d6b41be6f0b712d9f31dd7e5c21dab7"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "557ccc5dc1def71faf27586774b65471b001a2b6fb9c07d0250f0506fe78e77d"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "sha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "sha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "sha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-context-binding.md",
+      "sha256": "c6fb6919112c2e39cd385962890fc56e2097f6fb43179fefced0f5d9c2d8f55f"
+    },
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970"
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "sha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding.go",
+      "sha256": "3a0e8038cc7d0e53c345c5d4e59ff63b65f0091e96775041de8f584040e71be1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextid/id.go",
+      "sha256": "45bf582e91a3a50201f1e2547b9bf41eaa61f256f9020bddef1980be4abe72e4"
+    },
+    {
+      "path": "superfas-node/internal/protocol/safetyrecord/codec.go",
+      "sha256": "628518f0142cd7d2f5881023e894ac002bb7519c913ca789191c058cc9ef355f"
+    },
+    {
+      "path": "superfas-node/internal/protocol/safetylog/store.go",
+      "sha256": "a84a69cd4a2a11ad39f879ea4bfb9aa6854b8a09e0ecf99e6aec5eaff0bb0a45"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/certificate.go",
+      "sha256": "337b6dec2441d825213931260f96068becd0a05810da63dd3dce64d371202ea1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+      "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify.go",
+      "sha256": "97c0987e78fe39627423f5f16ea7dab332e95ac7173a97a1b3faa49ad2a245b1"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.mod",
+      "sha256": "f3531e1696cadd614f246f8081c72b3415defacd62f219082cd412b23debe667"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.sum",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    }
+  ],
+  "allowedNewSources": "tests/protocol/consensus-core-candidate/",
+  "scope": "Single-height given seven-field context,Safe1,QC1/EXIT/TC,unique candidate intent and owned responsibility acknowledgement;no Sign/Permit/Send/Apply/finality/runtime integration",
+  "persistenceBoundary": "Old safetylog cannot atomically persist full lock/highQC/viewfloor/entry state. Real adapter preflights unsupported;explicit development test store only exercises candidate ordering and conveys no production authority",
+  "registration": "pending new-source independent review and node029 WIP;no sync/manifest/source-snapshot refresh",
+  "F001": "open",
+  "original015Retried": false,
+  "fundsEnabled": false,
+  "fullProtocolFrozen": false
+}

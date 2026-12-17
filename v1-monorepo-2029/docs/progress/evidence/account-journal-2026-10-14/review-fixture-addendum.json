@@ -1,0 +1,24 @@
+{
+  "format": "superfast.account-journal.source-review-fixture-addendum.v1",
+  "atUtc": "2026-10-14T01:52:54.684Z",
+  "status": "passed_scoped_static_review",
+  "professionalApproval": false,
+  "sourceReview": {
+    "path": "docs/progress/evidence/account-journal-2026-10-14/source-review.json",
+    "bytes": 14512,
+    "sha256": "cd8a695cc8c0f5e2602cb5547e3353296ad16a74ad92c22e09c366c6b6830d54"
+  },
+  "consumer": {
+    "path": "superfas-node/internal/protocol/accountjournal/journal_linux_test.go",
+    "bytes": 25110,
+    "sha256": "674d504aeab7d254b288aa879dc31eca4460f45619ae61ff14799de7042f3890"
+  },
+  "before": {
+    "path": "docs/progress/evidence/account-journal-2026-10-14/consumer-before-fixture-hardening.snapshot",
+    "bytes": 24418,
+    "sha256": "ed11699f955af65223796f5deb9ea33851e65f656b37fd36b76a045e6edb463f"
+  },
+  "clarification": "The source-review was written just as the root-approved fixture hardening landed; its consumer hash already binds the final 674d504a source. The note calling the EOF/map suggestions pending is superseded by this append-only clarification. Current given() checks all exact five scope/six parameter keys and the decoder requires EOF. The initially reviewed controlled corpus was already canonical; no math/facts were changed or regenerated. No runtime failure is claimed before execution.",
+  "functionalExecutionByReviewer": false,
+  "implementationModifiedByReviewer": false
+}

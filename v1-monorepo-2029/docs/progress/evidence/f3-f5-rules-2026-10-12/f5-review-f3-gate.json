@@ -1,0 +1,655 @@
+{
+  "format": "superfast.f3-f5.rules-engineering-review.v1",
+  "reviewedAt": "2026-10-12T06:11:28.032Z",
+  "reviewer": "/root/f5_rules_owner",
+  "role": "F5 author independently reviewing F3 and root material gate; did not author reviewed F3/gate/test sources",
+  "kind": "independent_agent_engineering_review_not_professional_approval",
+  "result": "passed_with_scope_limits",
+  "testsRerun": false,
+  "reviewMethod": "Authority-first static review of F3 two files, root integration, strict inventory gate and adverse metadata edits. Read-only normalized source, actual command/raw stream/TAP association of original and revised runs; no runtime or prior tests rerun.",
+  "reviewedSourcePaths": [
+    "docs/protocol-freeze/accounts-transactions-v1.md",
+    "docs/protocol-freeze/accounts-transactions.inventory.json",
+    "docs/protocol-freeze/ledger-domain-integration.md",
+    "scripts/check-ledger-rule-candidates.mjs",
+    "tests/protocol/ledger-rule-candidates.test.mjs"
+  ],
+  "requirements": [
+    {
+      "id": "CR-F3-ACCOUNT",
+      "result": "passed_material_scope",
+      "evidence": "Four states, M inside ordinary balance, explicit owner close and preserved independent rights; no recovery countdown or pool sweep."
+    },
+    {
+      "id": "CR-F3-REFUND",
+      "result": "passed_material_scope",
+      "evidence": "Same-owner full nonlocked RefundCredit at proposal end; one supply location, safe no-extra-fee auto-credit or retained credit plus authorized claim, unresolved exact fee/wire."
+    },
+    {
+      "id": "CR-F3-REPLAY",
+      "result": "passed_material_scope",
+      "evidence": "Persistent replay/close metadata; raw EVM unsigned generation and merged/isolated nonce explicitly unresolved rather than claimed compatible."
+    },
+    {
+      "id": "CR-F3-FEES",
+      "result": "passed_material_scope",
+      "evidence": "Reject/success/business-failure domains, worst fee-only M precheck, unknown executor/storage result not charged valid failure, atomic commit requirements."
+    },
+    {
+      "id": "CR-F3-AUTH",
+      "result": "passed_material_scope",
+      "evidence": "Per-transaction full bytes/observation confirmation, Agent/management separation, ACK versus full trusted finality and original-byte retry."
+    },
+    {
+      "id": "CR-GATE",
+      "result": "passed_material_scope",
+      "evidence": "Strict F3/F4/F5 structure, per-domain spec path, IDs/state refs, internal files, pending/blocking, ready/businessAllowed false; actual30 metadata tests only."
+    }
+  ],
+  "resolvedObservations": [
+    {
+      "id": "CR-R01",
+      "discoveredBy": "/root/f5_rules_owner static cross-review",
+      "issue": "Initial gate accepted a domain specPath referencing another existing local domain specification.",
+      "classification": "material_tracking_scope_gap_not_ledger_or_runtime_failure",
+      "resolution": "Root added exact domain-to-spec map and wrong-local-domain-0/2 negative tests, preserved original28 pass report and ran only revised affected material checks30.",
+      "firstRoundSourceNotReinterpreted": true
+    },
+    {
+      "id": "CR-R02",
+      "discoveredBy": "/root/f4_rules_owner reviewing F5",
+      "issue": "Early F5 draft Start(E) wording could advance appliedHead before the complete E block.",
+      "classification": "pre-formal_document_semantics_fix_not_runtime_failure",
+      "resolution": "F5 separates authenticated parent rule selection/prepared migration from E full execution/finalProof/atomic durable appliedHead commit; reflected consistently in root integration."
+    }
+  ],
+  "unresolvedActionableMaterialFindings": [],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/accounts-transactions.inventory.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle.inventory.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/governance-upgrades-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/governance-upgrades.inventory.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/ledger-domain-integration.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "scripts/check-ledger-rule-candidates.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "22999a4d3a564d59833de17f681738d3472ea42170ad6ea31109d02afe8b1a4d",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "tests/protocol/ledger-rule-candidates.test.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8a4d5b440c210adba59080c5a656b10d48cca0d924d3b8293b2d0fd8fcf987ba",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "package.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9a659456df9d86de3292109e5f556c937adf299fa6080146beaae52ce7255991",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "51522be7e272f78892595149dfb641f83087a790f165a6f5aebf7791946b3990",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/engineering-standards.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "554e3b87c053e31a3ca3fb816ff85a7fc3f97fe34010979ecd72be2cdd10c0b8",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e",
+      "association": "matched_current_LF_source"
+    },
+    {
+      "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587",
+      "association": "matched_current_LF_source"
+    }
+  ],
+  "runAssociation": [
+    {
+      "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-material-checks.json",
+      "sha256": "2417ab57cd565be6425fe8629144b4337e43a7976f20c68554304897bb2fabfb",
+      "startedAt": "2026-10-12T06:07:41.970Z",
+      "finishedAt": "2026-10-12T06:07:43.102Z",
+      "actualExitCode": 0,
+      "result": "passed",
+      "sourceStableAtRun": true,
+      "tests": {
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "topLevel": 6
+      },
+      "commands": [
+        {
+          "id": "format",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "docs/protocol-freeze/accounts-transactions-v1.md",
+            "docs/protocol-freeze/accounts-transactions.inventory.json",
+            "docs/protocol-freeze/pos-lifecycle-v1.md",
+            "docs/protocol-freeze/pos-lifecycle.inventory.json",
+            "docs/protocol-freeze/governance-upgrades-v1.md",
+            "docs/protocol-freeze/governance-upgrades.inventory.json",
+            "docs/protocol-freeze/ledger-domain-integration.md",
+            "scripts/check-ledger-rule-candidates.mjs",
+            "tests/protocol/ledger-rule-candidates.test.mjs",
+            "package.json",
+            "scripts/check.mjs",
+            "docs/protocol-v1.md"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        },
+        {
+          "id": "inventory",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "scripts/check-ledger-rule-candidates.mjs"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        },
+        {
+          "id": "tests",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/protocol/ledger-rule-candidates.test.mjs"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        }
+      ],
+      "rawStreams": [
+        {
+          "command": "format",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-format.stdout.txt",
+          "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+          "bytes": 66,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "format",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-format.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "inventory",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-inventory.stdout.txt",
+          "sha256": "7c95b7e2260cdb9458ae076c3328f9d50a138b112625b44ac09b4b087438861f",
+          "bytes": 861,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "inventory",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-inventory.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "tests",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-tests.stdout.txt",
+          "sha256": "5d867c024284ac19e0a137776900016964207bd6b3f91385a1cd2c2b5311b175",
+          "bytes": 4237,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "tests",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/final-tests.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        }
+      ],
+      "sourceAssociation": [
+        {
+          "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+          "currentSha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/accounts-transactions.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d",
+          "currentSha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/pos-lifecycle-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+          "currentSha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/pos-lifecycle.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "94cf05d9326fb3d1478787b47cdb906d4932fb4cf8410e42cae901a9d500c1cf",
+          "currentSha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c",
+          "association": "changed_in_declared_revision_not_latest_source_approval"
+        },
+        {
+          "path": "docs/protocol-freeze/governance-upgrades-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c",
+          "currentSha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/governance-upgrades.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93",
+          "currentSha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/ledger-domain-integration.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+          "currentSha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "scripts/check-ledger-rule-candidates.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "6811019b87f414f66b6e29447eec601a9bdee0edfad5d3e94554d3aadc042da4",
+          "currentSha256": "22999a4d3a564d59833de17f681738d3472ea42170ad6ea31109d02afe8b1a4d",
+          "association": "changed_in_declared_revision_not_latest_source_approval"
+        },
+        {
+          "path": "tests/protocol/ledger-rule-candidates.test.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "69b8c3bce89e7e4fb875e106d61fae111b21744742c7ce0104a0302b6a667b7a",
+          "currentSha256": "8a4d5b440c210adba59080c5a656b10d48cca0d924d3b8293b2d0fd8fcf987ba",
+          "association": "changed_in_declared_revision_not_latest_source_approval"
+        },
+        {
+          "path": "package.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "9a659456df9d86de3292109e5f556c937adf299fa6080146beaae52ce7255991",
+          "currentSha256": "9a659456df9d86de3292109e5f556c937adf299fa6080146beaae52ce7255991",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "scripts/check.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "51522be7e272f78892595149dfb641f83087a790f165a6f5aebf7791946b3990",
+          "currentSha256": "51522be7e272f78892595149dfb641f83087a790f165a6f5aebf7791946b3990",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf",
+          "currentSha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225",
+          "currentSha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/engineering-standards.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "554e3b87c053e31a3ca3fb816ff85a7fc3f97fe34010979ecd72be2cdd10c0b8",
+          "currentSha256": "554e3b87c053e31a3ca3fb816ff85a7fc3f97fe34010979ecd72be2cdd10c0b8",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/recovery-contract.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e",
+          "currentSha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587",
+          "currentSha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587",
+          "association": "matched_current_LF_source"
+        }
+      ]
+    },
+    {
+      "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revised-material-checks.json",
+      "sha256": "7541f88038f6ab9f7f4d5407c67d58ac53c6a6f64b1a457e2388f4a322d9b024",
+      "startedAt": "2026-10-12T06:09:17.451Z",
+      "finishedAt": "2026-10-12T06:09:18.752Z",
+      "actualExitCode": 0,
+      "result": "passed",
+      "sourceStableAtRun": true,
+      "tests": {
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "topLevel": 6
+      },
+      "commands": [
+        {
+          "id": "format",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "--ignore-path",
+            ".build/empty-prettier-ignore",
+            "docs/protocol-freeze/accounts-transactions-v1.md",
+            "docs/protocol-freeze/accounts-transactions.inventory.json",
+            "docs/protocol-freeze/pos-lifecycle-v1.md",
+            "docs/protocol-freeze/pos-lifecycle.inventory.json",
+            "docs/protocol-freeze/governance-upgrades-v1.md",
+            "docs/protocol-freeze/governance-upgrades.inventory.json",
+            "docs/protocol-freeze/ledger-domain-integration.md",
+            "scripts/check-ledger-rule-candidates.mjs",
+            "tests/protocol/ledger-rule-candidates.test.mjs",
+            "package.json",
+            "scripts/check.mjs",
+            "docs/protocol-v1.md"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        },
+        {
+          "id": "inventory",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "scripts/check-ledger-rule-candidates.mjs"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        },
+        {
+          "id": "tests",
+          "command": [
+            "D:\\SoftwareSpace\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/protocol/ledger-rule-candidates.test.mjs"
+          ],
+          "cwd": "F:\\workSpace2029\\superfast",
+          "actualExitCode": 0
+        }
+      ],
+      "rawStreams": [
+        {
+          "command": "format",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-format.stdout.txt",
+          "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+          "bytes": 66,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "format",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-format.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "inventory",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-inventory.stdout.txt",
+          "sha256": "7c95b7e2260cdb9458ae076c3328f9d50a138b112625b44ac09b4b087438861f",
+          "bytes": 861,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "inventory",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-inventory.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "tests",
+          "stream": "stdout",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-tests.stdout.txt",
+          "sha256": "45e196edf5c1edb86523ced16a6acb6a91d8069f7255fbfe551047c2b98c6f17",
+          "bytes": 4499,
+          "association": "matched_raw_bytes"
+        },
+        {
+          "command": "tests",
+          "stream": "stderr",
+          "path": "docs/progress/evidence/f3-f5-rules-2026-10-12/revision-tests.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "association": "matched_raw_bytes"
+        }
+      ],
+      "sourceAssociation": [
+        {
+          "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+          "currentSha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/accounts-transactions.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d",
+          "currentSha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/pos-lifecycle-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+          "currentSha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/pos-lifecycle.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c",
+          "currentSha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/governance-upgrades-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c",
+          "currentSha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/governance-upgrades.inventory.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93",
+          "currentSha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/ledger-domain-integration.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+          "currentSha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "scripts/check-ledger-rule-candidates.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "22999a4d3a564d59833de17f681738d3472ea42170ad6ea31109d02afe8b1a4d",
+          "currentSha256": "22999a4d3a564d59833de17f681738d3472ea42170ad6ea31109d02afe8b1a4d",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "tests/protocol/ledger-rule-candidates.test.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "8a4d5b440c210adba59080c5a656b10d48cca0d924d3b8293b2d0fd8fcf987ba",
+          "currentSha256": "8a4d5b440c210adba59080c5a656b10d48cca0d924d3b8293b2d0fd8fcf987ba",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "package.json",
+          "mode": "sha256-utf8-LF",
+          "sha256": "9a659456df9d86de3292109e5f556c937adf299fa6080146beaae52ce7255991",
+          "currentSha256": "9a659456df9d86de3292109e5f556c937adf299fa6080146beaae52ce7255991",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "scripts/check.mjs",
+          "mode": "sha256-utf8-LF",
+          "sha256": "51522be7e272f78892595149dfb641f83087a790f165a6f5aebf7791946b3990",
+          "currentSha256": "51522be7e272f78892595149dfb641f83087a790f165a6f5aebf7791946b3990",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-v1.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf",
+          "currentSha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225",
+          "currentSha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/engineering-standards.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "554e3b87c053e31a3ca3fb816ff85a7fc3f97fe34010979ecd72be2cdd10c0b8",
+          "currentSha256": "554e3b87c053e31a3ca3fb816ff85a7fc3f97fe34010979ecd72be2cdd10c0b8",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/recovery-contract.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e",
+          "currentSha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e",
+          "association": "matched_current_LF_source"
+        },
+        {
+          "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+          "mode": "sha256-utf8-LF",
+          "sha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587",
+          "currentSha256": "8ddee2c5f2d8ffed39f873a221a290b447a4793723554ec22d0675a98656b587",
+          "association": "matched_current_LF_source"
+        }
+      ]
+    }
+  ],
+  "finalMaterialCounts": {
+    "states": 25,
+    "transitions": 32,
+    "parameters": 43,
+    "invariants": 37,
+    "acceptancePending": 37,
+    "blockingItems": 24
+  },
+  "businessChecks": {
+    "wire": "not_run",
+    "accountLedger": "not_run",
+    "fundsConservationModel": "not_run",
+    "posGovernanceModel": "not_run",
+    "nativeAndroidIOS": "not_run",
+    "trueWalletSigning": "not_run",
+    "professionalConsensusFundsKeys": "not_run",
+    "fullFreeze": "not_run",
+    "remoteCI": "not_run"
+  },
+  "scopeLimits": [
+    "Inventory gate does not interpret normative prose, prove transitions or assess reviewer qualifications.",
+    "LD01 fixed snapshots versus released/slashed principal vote locks, LD04 approved upgrade conflicts, LD05 set/parameter sequence and LD06 fee/M/close remain blockers.",
+    "Exact transaction/state bytes, network parameters, EVM fork/sequence, trusted history/recovery/antirollback/fencing and real signed funds path are not implemented by this material batch.",
+    "Both rounds are Node Win32 material checks, not Windows product builds or native runtime delivery.",
+    "Old132 metadata and LF bytes match at review observation; final full registration and handoff still root closing responsibility."
+  ],
+  "oldArtifactAssociation": {
+    "observedAt": "2026-10-12T06:12:30.190Z",
+    "baselinePath": ".build/f345-old-manifest.json",
+    "oldRegisteredRows": 132,
+    "uniquePaths": 132,
+    "result": "all_old_metadata_and_current_LF_bytes_match",
+    "scope": "Read-only pre-root-closing observation; full final candidate registration and handoff closure separately root responsibility"
+  }
+}

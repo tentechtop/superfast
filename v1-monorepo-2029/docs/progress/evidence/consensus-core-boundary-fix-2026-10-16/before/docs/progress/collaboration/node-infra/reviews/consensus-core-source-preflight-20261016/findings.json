@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "dispatch": "MANAGER-NODE-030",
+  "disposition": "preliminary_needs_changes_for_fixed_snapshot",
+  "authorFinalAcceptance": false,
+  "independentNewFindings": 1,
+  "knownIssueBoundaryExtensions": 1,
+  "findings": [
+    {
+      "id": "030-Q1",
+      "severity": "P2",
+      "classification": "independent external error-method path,related to but distinct from authored CORE-Q1",
+      "snapshot": "020-responsibility.go.read.snapshot",
+      "sha256": "2bde10e17b508ab89fb2415a6a393385413f69f91ec5a3e9ad08349d23d8da5f",
+      "line": 64,
+      "relatedLines": "57-80,108-111;kernel228-235",
+      "trigger": "normal PersistCandidate return carries customerror;errors.Is underkernelmu invokes its Is/Unwrap aftercallbackrecover ended",
+      "outcome": "reenter Stop/Snapshot deadlocks same mutex;panic escapes and active request stays Development+pending/writing ratherthan Unknown",
+      "impact": "candidate failure handling/diagnostic/availability;no productionSign/funds authority observed",
+      "minimalFix": "classify and contain external error methods without kernel lock inside recover boundary;normalize internal outcome;retain owner/epoch/pending/mode checks underlock",
+      "validation": "source_event_sequence_only;not_executed"
+    },
+    {
+      "id": "030-Q2",
+      "severity": "P2",
+      "classification": "CORE-Q3 common QC ingress residual pending boundary;original idleSafe1 issue already corrected",
+      "snapshot": "020-kernel.go.read.snapshot",
+      "sha256": "03ab3db74efc30b5a591d7a0277021faf27da5ac051703ecb253530adb965cc6",
+      "line": 411,
+      "relatedLines": "213-219,373-384,438-446,534-569",
+      "trigger": "ackQC1(0,A);PlanPrepare(0,A,nil) pending;PlanQC1(validQC1(0,B));then originalrequest Persist/Acknowledge/Recheck",
+      "outcome": "WRITE_PENDING returns before qc conflict check;no retained conflict/HALT/epoch revoke;oldcandidate can still pass development Recheck",
+      "contract": "fixed consensus-state-machine71/162 and README25;no queue-before-ACK guarantee implemented",
+      "minimalFix": "separate terminal context-valid conflict observation from ordinary plannerbusy gate,invalidating pendingreceipt;or implement/verify explicit host queue guarantee before anyoldcandidate acceptance",
+      "validation": "source_event_sequence_only;not_executed"
+    }
+  ],
+  "professionalApproved": false,
+  "executionApproved": false,
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "milestoneCompleted": false,
+  "F001": "open"
+}

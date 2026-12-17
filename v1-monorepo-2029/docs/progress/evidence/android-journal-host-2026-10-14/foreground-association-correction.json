@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-14T06:12:31.255Z",
+  "kind": "post_execution_foreground_parser_association_correction_only",
+  "originalReport": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-first.json",
+    "bytes": 111124,
+    "rawSha256": "3aefffa466d7edcd1ac8ab696832226f495ae945869c4e9fa11054c5eda23a95"
+  },
+  "originalDriver": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-driver-before.snapshot",
+    "bytes": 7649,
+    "rawSha256": "2daafa95e65110a420f6d879c289fa2b5aa8728fc6c2f4f02fe6a7c164db8c00"
+  },
+  "cause": "run() saved selected topResumedActivity output but returned the complete dumpsys buffer. foreground() therefore compared elapsed-time fields of unrelated full activity output after all actual host phases passed.",
+  "fixedMethod": "Use already saved filtered foreground raw outputs; independently extract same lines from the preserved full report and require exact association, top-wallet identity and unchanged wallet PID. No new device calls, executions, source/product/facts or acceptance changes.",
+  "actualNativeCaseFailures": 0,
+  "actualNativeCaseGroups": 16,
+  "oldOrNewRuntimeReplayed": false,
+  "commandsRepeated": 0,
+  "scope": "New APPUID Java/JNI primitive only, no DeliveryRecord/RN/funds or professional approval."
+}

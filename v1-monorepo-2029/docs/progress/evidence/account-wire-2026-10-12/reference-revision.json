@@ -1,0 +1,43 @@
+{
+  "format": "superfast.f2f3.account-wire-reference-revision.v1",
+  "recordedAtUTC": "2026-10-12T10:05:25.900Z",
+  "reason": "Cross-author static review found literal anchors only ran in generation while replay still reported six. Move all six anchors into verify_anchors called by every verify, pin family counts 4/63/24, require nonempty unique IDs within each family.",
+  "classification": "pre-Go static source revision; not a Go test failure",
+  "initialSource": {
+    "path": "tests/vectors/transactions/account_wire_reference.py",
+    "snapshot": "generation-account_wire_reference.py.snapshot",
+    "rawSha256": "d828bb71802f403bf3ad2b74af86a26573b42e20979243b8d74475eba7fd119f"
+  },
+  "revisedSource": {
+    "path": "tests/vectors/transactions/account_wire_reference.py",
+    "snapshot": "pre-formal-account_wire_reference.py.snapshot",
+    "rawSha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b",
+    "sha256LF": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b"
+  },
+  "corpus": {
+    "path": "tests/vectors/transactions/account-wire-v0.1.json",
+    "initialSnapshot": "generation-account-wire-v0.1.json.snapshot",
+    "initialRawSha256": "190503270321d345b8e598593354c1f6fcdd105f696f8ffdeff99fa75cc63faf",
+    "currentRawSha256": "190503270321d345b8e598593354c1f6fcdd105f696f8ffdeff99fa75cc63faf",
+    "semanticsUnchanged": true,
+    "caseCount": 87,
+    "decodeCases": 63,
+    "encodeCases": 24,
+    "fullStatements": 4
+  },
+  "preservedGenerationArtifacts": [
+    "generation-command.json",
+    "generation-python.json",
+    "generation.stdout.bin",
+    "generation.stderr.bin",
+    "generation-account_wire_reference.py.snapshot",
+    "generation-account-wire-v0.1.json.snapshot",
+    "generation-written-contract.md.snapshot"
+  ],
+  "execution": {
+    "generatedAgain": false,
+    "replayRun": false,
+    "goRun": false,
+    "pending": "Root will perform one unified formal replay and applicable Go checks using revised source."
+  }
+}

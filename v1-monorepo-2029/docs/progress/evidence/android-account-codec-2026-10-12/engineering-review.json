@@ -1,0 +1,333 @@
+{
+  "format": "superfast.f8.android-hermes-codec-engineering-review.v1",
+  "status": "passed",
+  "reviewer": "/root/native_codec_reviewer",
+  "reviewedAtUTC": "2026-10-12T11:58:10.037Z",
+  "method": "Independent static source, native artifact, raw result, source-map and failure-boundary inspection; limited read-only source/APK/HBC/log binding checks. No build, ADB interaction, functional test replay or production edits by reviewer.",
+  "sourceBindings": [
+    {
+      "path": "tests/native/wallet-account-codec/runner.ts",
+      "sha256LF": "5b6c6f5cfd1e153166f1622d38e637f40b8db03a1418d8d56c4751ff69700d03"
+    },
+    {
+      "path": "tests/native/wallet-account-codec/index.js",
+      "sha256LF": "dd3cf29599ba24c2e37d2e3f74afb5d6488623782e11a67da7464237342d303b"
+    },
+    {
+      "path": "scripts/prepare-account-codec-diagnostic.mjs",
+      "sha256LF": "7a01439d7f4c1888209f5b94d3d802c51f4e4c8b871320fd86f4f32d28e4d7e3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-account-codec-validation.md",
+      "sha256LF": "b7faa896d7cf8df3d397c1459d9b45e1ddd1eb24aabe5c0a7403daa2a1d01ec0"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    }
+  ],
+  "unresolvedFindings": [],
+  "resolvedFindings": [
+    "Added the externally imported 160-case host JSON fixture to explicit Gradle inputs before formal build.",
+    "Added actual native global Buffer feature detection/rejection or explicit not_supported without a Node import or polyfill.",
+    "Corrected TypedArray.set applicability for the shared inherited prototype and restored the original own-descriptor or inheritance topology; the actual native probe passed.",
+    "Repaired isolated Metro package exports resolution, then aligned Gradle/CLI/Metro roots to the overlay without changing product dependencies or source.",
+    "Corrected audit-only Hermes library and composed JSON mapping assumptions, preserving failed inspection reports; the APK was not rebuilt for these audit corrections."
+  ],
+  "inspectedEvidence": {
+    "buildCommandsD": 7,
+    "buildExitCodesD": "7 actual zero exits",
+    "stableSourceBindings": 10,
+    "androidCommands": 15,
+    "androidZeroExits": 14,
+    "androidExpectedNegativeExits": 1,
+    "expectedNegativeScope": "Fresh independent AppId absent before installation: pm path returned 1 with empty output.",
+    "serial": "emulator-5554",
+    "avd": "superfast-m0-preview",
+    "applicationId": "com.superfastwallet.codecdiagnostic",
+    "pid": "3637",
+    "android": {
+      "abi": "x86_64",
+      "sdk": "36",
+      "release": "16"
+    },
+    "startedAtUTC": "2026-10-12T11:47:23.988Z",
+    "finishedAtUTC": "2026-10-12T11:47:27.144Z",
+    "engine": {
+      "hermesInternalPresent": true,
+      "runtimePropertiesAvailable": true,
+      "runtimeProperties": {
+        "Bytecode Version": 98,
+        "Static Hermes": true,
+        "Builtins Frozen": false,
+        "VM Experiments": 0,
+        "Build": "Release",
+        "GC": "hades (concurrent)",
+        "OSS Release Version": "250829098.0.9",
+        "Debugger Enabled": false,
+        "CommonJS Modules": "None"
+      },
+      "runtimeFeatures": {
+        "typedArrayLengthGetter": true,
+        "typedArrayBufferGetter": true,
+        "arrayBufferLengthGetter": true,
+        "objectHasOwn": true,
+        "symbol": true,
+        "proxy": true,
+        "bigInt": true,
+        "sharedArrayBuffer": false,
+        "resizableArrayBufferGetter": false,
+        "structuredClone": false,
+        "nativeGlobalBufferFrom": false
+      }
+    },
+    "runtimeCounts": {
+      "cases": 327,
+      "passed": 327,
+      "failed": 0,
+      "assertions": 24190,
+      "fixtureCases": 251,
+      "prefixChecks": 1204,
+      "byGroup": {
+        "engine": {
+          "cases": 2,
+          "passed": 2,
+          "failed": 0
+        },
+        "metadata": {
+          "cases": 2,
+          "passed": 2,
+          "failed": 0
+        },
+        "wire-statement": {
+          "cases": 4,
+          "passed": 4,
+          "failed": 0
+        },
+        "wire-decode": {
+          "cases": 63,
+          "passed": 63,
+          "failed": 0
+        },
+        "wire-encode": {
+          "cases": 24,
+          "passed": 24,
+          "failed": 0
+        },
+        "host-encode": {
+          "cases": 107,
+          "passed": 107,
+          "failed": 0
+        },
+        "host-decode": {
+          "cases": 30,
+          "passed": 30,
+          "failed": 0
+        },
+        "host-amount": {
+          "cases": 23,
+          "passed": 23,
+          "failed": 0
+        },
+        "feature": {
+          "cases": 38,
+          "passed": 38,
+          "failed": 0
+        },
+        "ownership": {
+          "cases": 5,
+          "passed": 5,
+          "failed": 0
+        },
+        "prefixes": {
+          "cases": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        "exact-integers": {
+          "cases": 27,
+          "passed": 27,
+          "failed": 0
+        },
+        "accounting": {
+          "cases": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "nativeUnsupported": [
+      {
+        "name": "native-global-buffer-carrier",
+        "status": "not_supported",
+        "reason": "native_Buffer_from_unavailable"
+      },
+      {
+        "name": "shared-array-buffer",
+        "status": "not_supported",
+        "reason": "SharedArrayBuffer_unavailable"
+      },
+      {
+        "name": "resizable-array-buffer",
+        "status": "not_supported",
+        "reason": "resizable_slot_unavailable"
+      },
+      {
+        "name": "detached-array-buffer",
+        "status": "not_supported",
+        "reason": "transfer_api_unavailable"
+      },
+      {
+        "name": "cross-realm-typed-array",
+        "status": "not_supported",
+        "reason": "isolated_realm_api_unavailable_in_native_harness"
+      }
+    ],
+    "apk": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+      "bytes": 17420249,
+      "rawSha256": "64cc2204019529e191c7977acb18cd39cc47b5ba347c3563fb82a8e662ca1416"
+    },
+    "installedApk": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\installed-base.apk",
+      "bytes": 17420249,
+      "rawSha256": "64cc2204019529e191c7977acb18cd39cc47b5ba347c3563fb82a8e662ca1416"
+    },
+    "hermesBytecode": {
+      "path": "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle",
+      "apkEntry": "assets/index.android.bundle",
+      "bytes": 1196608,
+      "rawSha256": "ed9c138bff29d60432a65286ebb4cebdb0d593e081375f2b75726642719604c8",
+      "bytecodeVersion": 98,
+      "exactPackagedMatch": true
+    },
+    "packagedBytecodeExactMatch": true,
+    "packagerSources": 503,
+    "packagerBoundCompleteSources": 5,
+    "compilerSources": 1,
+    "composedSources": 499,
+    "composedBoundSources": 3,
+    "composition": {
+      "exactDeterministicMatch": true,
+      "jsonFixturesBoundInPackager": 2,
+      "composedFixtureMappings": "omitted by actual compiler composition; not required to invent absent JSON mappings"
+    },
+    "overlayFiles": 31,
+    "productConfigurations": 6,
+    "auditNodeRequireCacheFiles": 198,
+    "archiveInspectionPythonRuntimeFiles": 63,
+    "internetPermission": false,
+    "allowBackup": false,
+    "cleartextTraffic": false,
+    "publicDebugSignature": true,
+    "screenshot": {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/diagnostic-screen.png",
+      "bytes": 249959,
+      "rawSha256": "86ffab087db553b24b08768e6668237cb78e47a681c732fa7e44b7ae4652a538"
+    },
+    "visualInspection": "Viewed local screenshot: diagnostic/no-funds label, 327/327, 251 fixtures, 1204 prefixes and native Hermes true agree with the PID log; Buffer not_supported is visibly separate."
+  },
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/completed-build.json",
+      "rawSha256": "b14b709a3c8ab0dad3d7bbb600d2c8c80f96ab0482c7d23e7ce340fa8fc090cc",
+      "bytes": 27809
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/completed-artifact-inspection.json",
+      "rawSha256": "e17357ff17b814e4e976751a8d5f8e383576b8158eb94547cf7d6b31691add58",
+      "bytes": 85913
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/actual-native-run.json",
+      "rawSha256": "d27bbc1f405d32575b0a7a148730d06eefed81bb6bd25bb04403b5df0ae2527d",
+      "bytes": 24543
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/actual-native-result.json",
+      "rawSha256": "9b48e5cbb6dd4d119f98be1236dbddd5f86ca22beee91476da03e91f117a634d",
+      "bytes": 6017
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/final-device-preflight.json",
+      "rawSha256": "d1ce06a629d552d73cfd4690cb66d42038566d73c4c38e96b0140f3badd047ba",
+      "bytes": 3493
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/build.json",
+      "rawSha256": "f9b625549d812ab0887c0c14ba9987691e920dd32041be0931ee2fbaae243c59",
+      "bytes": 25499
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/revised-build.json",
+      "rawSha256": "7eef25a2ea9c41eef59e5f0ac151b4f3bf38aa522e1654cceb34659c4940e7a7",
+      "bytes": 27024
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/final-build.json",
+      "rawSha256": "ebb21f0ac34267b7decf65f93fcffe50bc81d164685f8e5cc6f9fa5f974f0004",
+      "bytes": 26733
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/artifact-inspection.json",
+      "rawSha256": "d88e817467f2e57724017c5285f806f4cd77426a3e4c2b50675133c94ef52410",
+      "bytes": 7117
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/revised-artifact-inspection.json",
+      "rawSha256": "59a17e039dd4209ce034aa3f89e0c27586dd6037f686bf64c27793c639b46f43",
+      "bytes": 28615
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/native-run.json",
+      "rawSha256": "8c2f6eb42778e733740b47288b3fee0841a86387c0ecaea0de80d2b398cb7870",
+      "bytes": 9280
+    },
+    {
+      "path": "docs/progress/evidence/android-account-codec-2026-10-12/visible-emulator-process.json",
+      "rawSha256": "3a871cf84a5706bba519d55435969906bad7de41c2e0910506811831091b152d",
+      "bytes": 1299
+    }
+  ],
+  "preservedFailureBoundaries": [
+    "A/B/C Gradle failures are preserved separately from D success; none were codec runtime failures.",
+    "First archive inspection library-name assertion and second composed-map JSON assertion are preserved; successful prior inspection commands were reused with explicit metadata.",
+    "Pre-execution JavaScript lexical/PowerShell syntax and visible-helper ownership guard rejections are documented separately from APK/runtime outcomes.",
+    "Initial emulator unauthorized/getprop failure and initial pm-path expectation failure remain in their original reports; actual installation/execution followed device authorization."
+  ],
+  "oldArtifactGuard": {
+    "baseline": ".build/nac-old-manifest.json",
+    "oldArtifactCount": 197,
+    "oldCodecAndFixturesUnchanged": true,
+    "scope": "Reviewed old metadata and unchanged codec/fixture source bindings; root closure retains full old-entry version/status/LF guard. No replay of old functional suites."
+  },
+  "mainEvidenceSemanticsReviewed": "docs/progress/evidence/android-account-codec-2026-10-12.md",
+  "professionalApproval": false,
+  "limitations": [
+    "This passes the isolated unsigned codec diagnostic on Android 16/API36/x86_64/Hermes Release only, not wallet funds or account execution.",
+    "Five unavailable native carriers/features are not counted as passed and retain explicit reasons.",
+    "No secrets, signing, trusted simulation, account/fee/nonce/close ledger execution, node submission, Agent or management authorization is established.",
+    "Other Android hardware, product integration and iOS remain unverified; Windows delivery stays canceled.",
+    "Full F1-F8 freeze remains ready=false with 41 pending; M0 is not release-ready and receives no completion tag."
+  ]
+}

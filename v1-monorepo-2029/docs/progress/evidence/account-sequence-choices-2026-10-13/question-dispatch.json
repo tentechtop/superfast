@@ -1,0 +1,18 @@
+{
+  "atUtc": "2026-10-13T02:47:24.188Z",
+  "decisionId": "D-ACCOUNT-SEQUENCE",
+  "tool": "functions.request_user_input_async",
+  "observedToolResponse": {
+    "accepted": true
+  },
+  "question": {
+    "title": "EVM 写交易采用哪种方向？[完整对比](F:/workSpace2029/superfast/docs/protocol-freeze/account-sequence-choices.md) 已整理并审查。这影响提交工具兼容性和关闭后的资金授权寿命；根 AGENTS.md 要求这类主要方向与您确认。",
+    "options": [
+      "A：本链签名封装＋共同序列（推荐）。关闭使旧代际未执行的本链交易失效，EVM 提交工具需适配。",
+      "B：原始 Ethereum 提交＋独立序列。优先 raw 提交兼容，关闭不会撤销未执行的 EVM 预签授权。"
+    ]
+  },
+  "selectedOption": null,
+  "humanDecision": null,
+  "scope": "Question accepted for display, not a user answer/permission. Default choice or elapsed time cannot decide. Independent authorized prerequisites continue."
+}

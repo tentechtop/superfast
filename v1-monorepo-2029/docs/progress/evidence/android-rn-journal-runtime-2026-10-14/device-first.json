@@ -1,0 +1,163 @@
+{
+  "id": "F8-ANDROID-RN-JOURNAL-RUNTIME-20261014",
+  "result": "failed",
+  "startedAtUtc": "2026-10-14T08:41:44.268Z",
+  "target": "emulator-5554",
+  "commands": [
+    {
+      "id": "001-state",
+      "args": [
+        "get-state"
+      ],
+      "startedAtUtc": "2026-10-14T08:41:44.342Z",
+      "completedAtUtc": "2026-10-14T08:41:44.400Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/001-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/001-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "002-avd",
+      "args": [
+        "emu",
+        "avd",
+        "name"
+      ],
+      "startedAtUtc": "2026-10-14T08:41:44.406Z",
+      "completedAtUtc": "2026-10-14T08:41:44.460Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/002-avd.stdout.raw",
+        "bytes": 28,
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/002-avd.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "products": [],
+  "restore": [],
+  "toolsBefore": [
+    {
+      "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "bytes": 6641760,
+      "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+    }
+  ],
+  "sourcesBefore": [
+    {
+      "path": "tests/native/task-journal-rn/runtime.ts",
+      "bytes": 23754,
+      "rawSha256": "b66627e77d1020a0bc96de3bcfa06e641f99008b9db6566c66009dae15c420eb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/runtime.README.md",
+      "bytes": 8217,
+      "rawSha256": "011aeaf3b9b4367d97ad40c14f66ead5abd18e9514991c006391b56d39c158ad"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-build.init.gradle",
+      "bytes": 3052,
+      "rawSha256": "73e72befd2b36b27ab9c0fe091333335ef9f2a1ad6493a500acdd4f79d3cf7fd"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-wallet-entry.js",
+      "bytes": 1690,
+      "rawSha256": "a4bbae73de36c9804a93e9d052a77069a4bdb81375eb89e243336da9f15e23fc"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-admin-entry.js",
+      "bytes": 1688,
+      "rawSha256": "6249a54b05cf82a577f90ef03d4b1b5a31f3614449a5ce5882d7cd8d4e0709bb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-runtime.README.md",
+      "bytes": 4195,
+      "rawSha256": "c920bd2331c54ca035627f7b326571c4708f15e4e29c686b577ea04cc7df81e5"
+    },
+    {
+      "path": "tests/native/task-journal-rn/tsconfig.json",
+      "bytes": 135,
+      "rawSha256": "d3ad32ac1a251bd874719ad0b0dc035528ba2458737f684103e5a6c39df0cb2d"
+    },
+    {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 5001,
+      "rawSha256": "cffacc149242f167098cb7bd5c22f5fec5b1fa7460c4cfc7b8b6b2ea0681123f"
+    },
+    {
+      "path": ".github/workflows/android-rn-journal-runtime.yml",
+      "bytes": 2501,
+      "rawSha256": "5a8fd2eca37656a44fab62408c4ddaded083b4c6d714defd43ec496fa1095cb4"
+    }
+  ],
+  "completeWallet": false,
+  "fundsAuthorized": false,
+  "professionalApproval": false,
+  "globalStoppedRecoveryTested": false,
+  "nativeFinancialRevalidation": false,
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(/^superfast-m0-preview\\r?\\nOK\\r?\\n$/.test(command('avd',['emu','avd','name']).stdout.toString()))\n\n    at F:\\workSpace2029\\superfast\\.build\\android-rn-journal-device.cjs:35:81\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\android-rn-journal-device.cjs:49:4)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "sourcesAfter": [
+    {
+      "path": "tests/native/task-journal-rn/runtime.ts",
+      "bytes": 23754,
+      "rawSha256": "b66627e77d1020a0bc96de3bcfa06e641f99008b9db6566c66009dae15c420eb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/runtime.README.md",
+      "bytes": 8217,
+      "rawSha256": "011aeaf3b9b4367d97ad40c14f66ead5abd18e9514991c006391b56d39c158ad"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-build.init.gradle",
+      "bytes": 3052,
+      "rawSha256": "73e72befd2b36b27ab9c0fe091333335ef9f2a1ad6493a500acdd4f79d3cf7fd"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-wallet-entry.js",
+      "bytes": 1690,
+      "rawSha256": "a4bbae73de36c9804a93e9d052a77069a4bdb81375eb89e243336da9f15e23fc"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-admin-entry.js",
+      "bytes": 1688,
+      "rawSha256": "6249a54b05cf82a577f90ef03d4b1b5a31f3614449a5ce5882d7cd8d4e0709bb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-runtime.README.md",
+      "bytes": 4195,
+      "rawSha256": "c920bd2331c54ca035627f7b326571c4708f15e4e29c686b577ea04cc7df81e5"
+    },
+    {
+      "path": "tests/native/task-journal-rn/tsconfig.json",
+      "bytes": 135,
+      "rawSha256": "d3ad32ac1a251bd874719ad0b0dc035528ba2458737f684103e5a6c39df0cb2d"
+    },
+    {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 5001,
+      "rawSha256": "cffacc149242f167098cb7bd5c22f5fec5b1fa7460c4cfc7b8b6b2ea0681123f"
+    },
+    {
+      "path": ".github/workflows/android-rn-journal-runtime.yml",
+      "bytes": 2501,
+      "rawSha256": "5a8fd2eca37656a44fab62408c4ddaded083b4c6d714defd43ec496fa1095cb4"
+    }
+  ],
+  "old406RawPreservedAfter": true,
+  "completedAtUtc": "2026-10-14T08:41:44.517Z"
+}

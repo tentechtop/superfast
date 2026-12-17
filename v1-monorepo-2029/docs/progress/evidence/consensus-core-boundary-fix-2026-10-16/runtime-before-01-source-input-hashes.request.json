@@ -1,0 +1,19 @@
+{
+  "program": "wsl.exe",
+  "args": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "python3",
+    "-c",
+    "import hashlib,json,os,sys\nroot,manifest=sys.argv[1:3]; entries=json.load(open(manifest,encoding=\"utf-8\")); mismatches=[]\nfor entry in entries:\n with open(os.path.join(root,entry[\"path\"]),\"rb\") as stream: actual=hashlib.sha256(stream.read()).hexdigest()\n if actual!=entry[\"sha256\"]: mismatches.append({\"path\":entry[\"path\"],\"actual\":actual})\nprint(json.dumps({\"checked\":len(entries),\"mismatches\":mismatches},sort_keys=True))\nsys.exit(1 if mismatches else 0)",
+    "/tmp/superfast-consensus-boundary-20261016-UudEe6/source/before-01",
+    "/tmp/superfast-consensus-boundary-20261016-UudEe6/runtime-before-01-source-manifest.json"
+  ],
+  "cwd": "F:\\workSpace2029\\superfast",
+  "shell": false,
+  "expectedExitCodes": [
+    0
+  ],
+  "timeoutMs": 0
+}

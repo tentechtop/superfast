@@ -1,0 +1,181 @@
+{
+  "at": "2026-10-14T03:55:49.677Z",
+  "commands": [
+    {
+      "name": "metadata-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "docs/module-map.md",
+        "docs/progress/evidence/consensus-context-binding-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-0-stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-0-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "metadata-format-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/module-map.md",
+        "docs/progress/evidence/consensus-context-binding-2026-10-14.md",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-1-stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-1-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-2-stdout.raw",
+        "bytes": 59454,
+        "rawSha256": "4412d9a3b89bb5b61e7d79638680fa9fd4c90209c004b63f85dc26791657772b"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-2-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "freeze-not-ready",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "expectedExit": 1,
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-3-stdout.raw",
+        "bytes": 59454,
+        "rawSha256": "4412d9a3b89bb5b61e7d79638680fa9fd4c90209c004b63f85dc26791657772b"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-3-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dirty-observation",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const r=require('node:child_process').spawnSync('git',['status','--short'],{windowsHide:true});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1)"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-4-stdout.raw",
+        "bytes": 14350,
+        "rawSha256": "fca169fb86e72177f4380eca54daf513fe49980c0ce77e89ff3d74b3a2dcbd4f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-4-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-sync",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-5-stdout.raw",
+        "bytes": 143,
+        "rawSha256": "ae48a14e8506238fab16af2692019dde06274057da7eb31aa2b3beb48a2df1b8"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-5-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "handoff-check",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "expectedExit": 0,
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-6-stdout.raw",
+        "bytes": 202,
+        "rawSha256": "14b0f2e0fefc413c974f2ba3611e7d960597246cb6a30291c29749669539cc21"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/closing-6-stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": "passed_metadata_closure_only",
+  "sourceSnapshot": {
+    "entries": 544,
+    "sourceDigest": "776996b5529077d2ddacfe18b319b366516e4c57a768ad364c24914d42df32db",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "candidate": "0.47.0",
+  "artifacts": 358,
+  "pendingFreeze": 42,
+  "currentSourcesUnchangedSinceActual": true,
+  "old342SourcesUnchanged": true,
+  "explicitRevisions": 8,
+  "independentScopedReview": "passed",
+  "professionalApproval": false,
+  "wholeCI01Closed": false,
+  "wholeCI11Closed": false,
+  "consensusImplemented": false,
+  "behaviorOrOldModelsReplayedAtClosure": false,
+  "remoteCI": "not_run",
+  "milestoneCompleted": false,
+  "fundsAuthorized": false,
+  "softwareVersion": "0.0.1"
+}

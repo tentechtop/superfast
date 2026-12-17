@@ -1,0 +1,43 @@
+=== RUN   TestLiteralSendAndReceive
+--- PASS: TestLiteralSendAndReceive (0.00s)
+=== RUN   TestFragmentedAndConsecutiveObjects
+--- PASS: TestFragmentedAndConsecutiveObjects (0.00s)
+=== RUN   TestConcurrentWritesStayWhole
+--- PASS: TestConcurrentWritesStayWhole (0.00s)
+=== RUN   TestBadLengthClosesBeforeBody
+=== RUN   TestBadLengthClosesBeforeBody/00000000
+=== RUN   TestBadLengthClosesBeforeBody/ffffffff
+=== RUN   TestBadLengthClosesBeforeBody/da000000
+=== RUN   TestBadLengthClosesBeforeBody/000000db
+--- PASS: TestBadLengthClosesBeforeBody (0.00s)
+    --- PASS: TestBadLengthClosesBeforeBody/00000000 (0.00s)
+    --- PASS: TestBadLengthClosesBeforeBody/ffffffff (0.00s)
+    --- PASS: TestBadLengthClosesBeforeBody/da000000 (0.00s)
+    --- PASS: TestBadLengthClosesBeforeBody/000000db (0.00s)
+=== RUN   TestMalformedPayloadIsTerminal
+=== RUN   TestMalformedPayloadIsTerminal/E
+=== RUN   TestMalformedPayloadIsTerminal/M
+=== RUN   TestMalformedPayloadIsTerminal/O
+--- PASS: TestMalformedPayloadIsTerminal (0.00s)
+    --- PASS: TestMalformedPayloadIsTerminal/E (0.00s)
+    --- PASS: TestMalformedPayloadIsTerminal/M (0.00s)
+    --- PASS: TestMalformedPayloadIsTerminal/O (0.00s)
+=== RUN   TestPartialFrameCancellationCloses
+--- PASS: TestPartialFrameCancellationCloses (0.00s)
+=== RUN   TestTimeoutAndTruncationAreTerminal
+=== RUN   TestTimeoutAndTruncationAreTerminal/A
+=== RUN   TestTimeoutAndTruncationAreTerminal/C
+=== RUN   TestTimeoutAndTruncationAreTerminal/E
+=== RUN   TestTimeoutAndTruncationAreTerminal/\u0091
+--- PASS: TestTimeoutAndTruncationAreTerminal (0.04s)
+    --- PASS: TestTimeoutAndTruncationAreTerminal/A (0.04s)
+    --- PASS: TestTimeoutAndTruncationAreTerminal/C (0.00s)
+    --- PASS: TestTimeoutAndTruncationAreTerminal/E (0.00s)
+    --- PASS: TestTimeoutAndTruncationAreTerminal/\u0091 (0.00s)
+=== RUN   TestCancelledQueuedOperationLeavesStreamUsable
+--- PASS: TestCancelledQueuedOperationLeavesStreamUsable (0.00s)
+=== RUN   TestLocalValidationAndConfiguration
+--- PASS: TestLocalValidationAndConfiguration (0.00s)
+=== RUN   TestZeroProgressAndConcurrentClose
+--- PASS: TestZeroProgressAndConcurrentClose (0.00s)
+PASS

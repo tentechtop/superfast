@@ -1,0 +1,56 @@
+✔ context/account return unavailable capabilities, never invented zero balances or empty wallet (2.7509ms)
+✔ transfer keeps exact unverified decimal intent, blocks absent actual providers and grants no authority (0.5393ms)
+✔ missing/invalid address and decimal fields request correction without Number rounding or guessing metadata (0.4144ms)
+✔ open tools actually call the supplied UI port; queued acknowledgement never claims screen presented (0.323ms)
+✔ unavailable navigation yields a typed blocked result without leaking the port exception (0.2288ms)
+✖ inactive and throwing current callbacks do not reach navigation (0.9311ms)
+✔ background/context/timeout/close invalidation rejects late navigation results; reopening cannot restore old result (0.3286ms)
+✔ current cancellation after the actual port returns pauses instead of accepting a stale result (0.1321ms)
+✔ each transfer has an independent action; cancel is terminal and resume only rechecks unavailable preparation (0.3603ms)
+✔ cancel invalidates another outstanding result without reviving either task (0.2747ms)
+✔ strict tool input excludes secret/capability/context fields and secret-looking strings (1.4647ms)
+✖ persisted actions reject invented authority, forged phases and mismatched IDs; old navigation becomes stale (0.7907ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 761.9001
+
+✖ failing tests:
+
+test at tests\agent-wallet-actions.test.cjs:179:1
+✖ inactive and throwing current callbacks do not reach navigation (0.9311ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'paused' !== 'opened'
+  
+      at TestContext.<anonymous> (F:\workSpace2029\superfast\tests\agent-wallet-actions.test.cjs:187:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'paused',
+    expected: 'opened',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\agent-wallet-actions.test.cjs:312:1
+✖ persisted actions reject invented authority, forged phases and mismatched IDs; old navigation becomes stale (0.7907ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'opened' !== 'paused'
+  
+      at TestContext.<anonymous> (F:\workSpace2029\superfast\tests\agent-wallet-actions.test.cjs:330:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'opened',
+    expected: 'paused',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.superfast.taskjournalprobe"
+    android:versionCode="1"
+    android:versionName="0.0.1-probe">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
+    <application
+        android:label="Superfast public task journal probe"
+        android:debuggable="true"
+        android:testOnly="true"
+        android:extractNativeLibs="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/backup_rules"
+        android:usesCleartextTraffic="false">
+        <receiver
+            android:name=".ProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:directBootAware="false" />
+    </application>
+</manifest>

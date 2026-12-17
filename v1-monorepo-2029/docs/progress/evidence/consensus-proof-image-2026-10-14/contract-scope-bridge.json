@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-14T05:13:03.616Z",
+  "kind": "scope_only_wording_correction_after_generation_before_Go_execution",
+  "before": {
+    "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-before-reference.snapshot",
+    "bytes": 11477,
+    "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100"
+  },
+  "after": {
+    "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+    "bytes": 11713,
+    "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+  },
+  "exactOldText": "3. 先查每个已实际接受 view 的第一份完整 QC1 proof/PrepareID。有界表只来自本\n   日志已经 ACK 的记录，最多 256 records，不被更高 observedView 或 TC 清除。",
+  "exactNewText": "3. 先查每个本映像已接受 view 的第一份完整 QC1 proof/PrepareID。有界表在 live\n   路径仅由已 ACK 的追加更新；Open 从全部完整重验且建立本次 Sync 边界的记录\n   重建，不能证明这些记录曾获原 Append ACK，也不制造原 live receipt。最多\n   256 records，不被更高 observedView 或 TC 清除；此重建不证明既有 known HALT\n   可解除，也不授权签票。",
+  "textDeltaOnly": true,
+  "reason": "Complete verified records replayed at a fresh local Sync boundary do not prove original Append ACK; replay is not a live historical receipt, known HALT removal or signing permission.",
+  "referenceSourceOrFactsChanged": false,
+  "cryptoOrByteMathOrStateRulesChanged": false,
+  "GoSourcesChanged": false,
+  "oldSuitesReplayed": false,
+  "referenceRegenerated": false,
+  "professionalApproval": false
+}

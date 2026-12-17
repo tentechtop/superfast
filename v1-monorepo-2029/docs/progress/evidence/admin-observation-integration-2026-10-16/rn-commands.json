@@ -1,0 +1,59 @@
+[
+  {
+    "name": "typecheck",
+    "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast",
+    "exitCode": 0
+  },
+  {
+    "name": "changed-lint",
+    "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "args": [
+      "node_modules/eslint/bin/eslint.js",
+      "superfast-admin/App.tsx"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast",
+    "exitCode": 0
+  },
+  {
+    "name": "Metro",
+    "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "args": [
+      "F:\\workSpace2029\\superfast\\node_modules\\react-native\\cli.js",
+      "bundle",
+      "--platform",
+      "android",
+      "--dev",
+      "false",
+      "--entry-file",
+      "index.js",
+      "--bundle-output",
+      "F:\\workSpace2029\\superfast\\.build\\admin-observation-integration-2026-10-16\\index.android.bundle",
+      "--sourcemap-output",
+      "F:\\workSpace2029\\superfast\\.build\\admin-observation-integration-2026-10-16\\index.android.bundle.map",
+      "--assets-dest",
+      "F:\\workSpace2029\\superfast\\.build\\admin-observation-integration-2026-10-16\\assets",
+      "--max-workers",
+      "2"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast\\superfast-admin",
+    "exitCode": 0
+  },
+  {
+    "name": "Hermes",
+    "program": "F:\\workSpace2029\\superfast\\node_modules\\hermes-compiler\\hermesc\\win64-bin\\hermesc.exe",
+    "args": [
+      "-O",
+      "-emit-binary",
+      "-out",
+      "F:\\workSpace2029\\superfast\\.build\\admin-observation-integration-2026-10-16\\index.android.hbc",
+      "F:\\workSpace2029\\superfast\\.build\\admin-observation-integration-2026-10-16\\index.android.bundle"
+    ],
+    "cwd": "F:\\workSpace2029\\superfast",
+    "exitCode": 0
+  }
+]

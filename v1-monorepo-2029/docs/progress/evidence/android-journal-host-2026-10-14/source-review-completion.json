@@ -1,0 +1,133 @@
+{
+  "id": "F8-ANDROID-JOURNAL-HOST-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T06:02:24.923Z",
+  "status": "passed_scoped_static_review",
+  "reviewerRole": "Independent finite AI engineering reviewer, distinct from host and probe authors",
+  "method": "Read both new build/CI sources in full and recompute raw metadata; no import/evaluation of the build helper, syntax tool, CMake/Javac/NDK build, suite or ADB execution.",
+  "sourceBindings": [
+    {
+      "path": "native/wallet-task-journal/android/CMakeLists.txt",
+      "bytes": 1056,
+      "rawSha256": "bbb639feb35ed06ee2926be91a5daa8f3e278f4d4b275604311e3d357601d336"
+    },
+    {
+      "path": "native/wallet-task-journal/android/jni/task_journal_jni.c",
+      "bytes": 15364,
+      "rawSha256": "d14ece63e822149f4c52f4ead4d207fde3fcd0206ecf024210f65bc3d652c090"
+    },
+    {
+      "path": "native/wallet-task-journal/android/src/main/java/com/superfast/taskjournal/NativeTaskJournal.java",
+      "bytes": 8724,
+      "rawSha256": "8ea0219b3ea6a10b28571de8cb712f718bec10db4e8ee4c3067f7bd10b539813"
+    },
+    {
+      "path": "native/wallet-task-journal/android/README.md",
+      "bytes": 2644,
+      "rawSha256": "79ee34adf078bcba13c6fab4629ef1d3d961283fee3879c1104e3adb0fa95ab3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+      "bytes": 8551,
+      "rawSha256": "167b4a9cd01a416e92defb4b2c743d30df4a93032597c3dc06788f6762972de3"
+    },
+    {
+      "path": "tests/native/task-journal-jni/ProbeReceiver.java",
+      "bytes": 20342,
+      "rawSha256": "2dbdc2662542127f81ba035fc13aed9abc5353a3b7842a64001d6caeb861fd4e"
+    },
+    {
+      "path": "tests/native/task-journal-jni/AndroidManifest.xml",
+      "bytes": 889,
+      "rawSha256": "a5639b0ce599013b1219ee0ef5298a35a3ee88c50365d6065182aea205b9aaea"
+    },
+    {
+      "path": "tests/native/task-journal-jni/README.md",
+      "bytes": 8253,
+      "rawSha256": "a57ea4134d664dd1c4187b8368d34e8878973fc962d4355a89b622524edd366a"
+    },
+    {
+      "path": "tests/native/task-journal-jni/backup_rules.xml",
+      "bytes": 671,
+      "rawSha256": "8b55ff5489071bb19a4e89967b604a16c0e4d1e87a2df3c73c64417314a59f22"
+    },
+    {
+      "path": "tests/native/task-journal-jni/build.mjs",
+      "bytes": 8110,
+      "rawSha256": "fe33198c4d2d840e66c44a119bd83ed8511f361e27a7ce96c6451ce7302633a9"
+    },
+    {
+      "path": ".github/workflows/android-task-journal-host.yml",
+      "bytes": 696,
+      "rawSha256": "d8f6ce8169945f776faf4638612d75a70b4d6c589519c6df68577c4924d6913d"
+    }
+  ],
+  "sourceCount": 11,
+  "priorNineSourceReview": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/source-review.json",
+    "bytes": 13754,
+    "rawSha256": "486c7dc599a867fe1e89a9e2826f6cf37323b73c82a02b3f07cc64568209ed1e"
+  },
+  "priorReportNotOverwritten": true,
+  "additionalSourceBindings": [
+    {
+      "path": "tests/native/task-journal-jni/build.mjs",
+      "bytes": 8110,
+      "rawSha256": "fe33198c4d2d840e66c44a119bd83ed8511f361e27a7ce96c6451ce7302633a9"
+    },
+    {
+      "path": ".github/workflows/android-task-journal-host.yml",
+      "bytes": 696,
+      "rawSha256": "d8f6ce8169945f776faf4638612d75a70b4d6c589519c6df68577c4924d6913d"
+    }
+  ],
+  "checks": [
+    {
+      "id": "explicit-isolated-existing-tools-build",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "New build helper accepts only four explicit paths, refuses duplicate/unknown/missing args and any existing output directory, requires the pinned existing SDK36/build-tools36.0.0/NDK27.1.12297006/CMake3.22.1/toolchain/JDK/debug keystore files, installs no dependencies and uses spawnSync structured args with hidden windows, bounded timeout/buffer and captured per-command raw stdout/stderr. It builds only new diagnostic sources plus original C, never wallet/admin products or old tests."
+    },
+    {
+      "id": "abi-apk-and-command-evidence",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "Both new API24 x86_64/arm64-v8a CMake targets produce one checked ELF64/little/machine-matched library; compile commands and Ninja dependency output can support selected source/provider association. Backup XML is copied unchanged into resources; new manifest/Java/dex/libs are packaged into a separate testOnly APK, aligned and debug-signed/verified, with actual badging/entry and byte hashes recorded. The helper result is explicitly build_only and binaries remain runtime:not_run until separate device evidence. No compiler-read completeness, actual16KB device or ARM runtime claim."
+    },
+    {
+      "id": "new-ci-config-only",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "New Ubuntu workflow supplies only existing SDK/JDK and repository public debug keystore to this helper, with owned runner-temp output. It does not install toolchains or run old tests/products. CI may fail if expected tools are absent; no successful remote run is claimed. This config is independent of Windows product delivery."
+    }
+  ],
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/start.json",
+      "bytes": 96101,
+      "rawSha256": "aa02a0d065724bb2fe31744da82b9ffc4b480260fa0f4946d7f796131fee047b"
+    },
+    "currentRawPreservedCount": 377,
+    "revisedOldArtifacts": 0,
+    "listDigest": "000e2b7186499a8d51b6a32369f108f65c73f4818d98933d530cf247beab4560"
+  },
+  "platformFindings": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/platform-pre-execution-findings.json",
+    "bytes": 5901,
+    "rawSha256": "6158287ca947ffda746345ac74c682dcf13b0a53f5ac369275114902bb2b7fae"
+  },
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "completeWallet": false,
+  "completeF8Freeze": false,
+  "financialDeliveryRecordValidated": false,
+  "sharedAdapterIntegrated": false,
+  "productionEntryConnected": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "reviewerBuildsExecuted": false,
+  "reviewerAdbExecuted": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "oldSuitesReplayed": false,
+  "remoteCIExecuted": false,
+  "actualApkOrAppUidValidated": false,
+  "remaining": "Root-only actual first build/ELF/APK/runtime/permission/APPUID/noBackup/file/kill evidence remains to be associated. All prior nine-source scope and unverified production/professional/financial/F8 gates remain unchanged."
+}

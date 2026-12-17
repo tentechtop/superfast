@@ -1,0 +1,15 @@
+{
+  "program": "wsl.exe",
+  "args": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "python3",
+    "-c",
+    "import hashlib,json,os,sys\nroot,manifest=sys.argv[1:3]\nentries=json.load(open(manifest,encoding=\"utf-8\"))\nmismatches=[]\nfor entry in entries:\n p=os.path.join(root,entry[\"path\"])\n with open(p,\"rb\") as stream: actual=hashlib.sha256(stream.read()).hexdigest()\n if actual!=entry[\"sha256\"]: mismatches.append({\"path\":entry[\"path\"],\"actual\":actual})\nprint(json.dumps({\"checked\":len(entries),\"mismatches\":mismatches},sort_keys=True))\nsys.exit(1 if mismatches else 0)",
+    "/tmp/superfast-consensus-core-20261016-NXw3Le/source/new-01",
+    "/tmp/superfast-consensus-core-20261016-NXw3Le/runtime-new-01-source-manifest.json"
+  ],
+  "cwd": "F:\\workSpace2029\\superfast",
+  "shell": false
+}

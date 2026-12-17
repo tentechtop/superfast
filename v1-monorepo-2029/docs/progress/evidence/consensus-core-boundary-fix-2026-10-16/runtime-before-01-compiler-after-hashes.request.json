@@ -1,0 +1,18 @@
+{
+  "program": "wsl.exe",
+  "args": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "python3",
+    "-c",
+    "import hashlib,json,os,sys\ntext=open(sys.argv[1],encoding=\"utf-8\").read(); decoder=json.JSONDecoder(); offset=0; packages=[]\nwhile offset<len(text):\n while offset<len(text) and text[offset].isspace(): offset+=1\n if offset==len(text): break\n value,offset=decoder.raw_decode(text,offset); packages.append(value)\nfiles=set(); names=[]; standard=0\nfor package in packages:\n if package.get(\"Standard\"): standard+=1; continue\n directory=package.get(\"Dir\"); names.append(package.get(\"ImportPath\"))\n if not directory: continue\n for field in [\"GoFiles\",\"CgoFiles\",\"CFiles\",\"CXXFiles\",\"MFiles\",\"HFiles\",\"FFiles\",\"SFiles\",\"SysoFiles\",\"EmbedFiles\"]:\n  for filename in package.get(field,[]): files.add(os.path.normpath(os.path.join(directory,filename)))\n module=package.get(\"Module\",{}); module=module.get(\"Replace\",module)\n if module.get(\"GoMod\"):\n  files.add(module[\"GoMod\"])\n  sumfile=os.path.join(os.path.dirname(module[\"GoMod\"]),\"go.sum\")\n  if os.path.isfile(sumfile): files.add(sumfile)\nentries=[]\nfor filename in sorted(files):\n with open(filename,\"rb\") as stream: content=stream.read()\n entries.append({\"path\":filename,\"bytes\":len(content),\"sha256\":hashlib.sha256(content).hexdigest()})\nprint(json.dumps({\"scope\":\"Selected nonstandard compiler inputs; no external dependency tests executed\",\"packages\":names,\"standardPackagesBoundToPinnedToolchain\":standard,\"inputs\":entries},sort_keys=True))",
+    "/mnt/f/workSpace2029/superfast/docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-dependencies.stdout.raw"
+  ],
+  "cwd": "F:\\workSpace2029\\superfast",
+  "shell": false,
+  "expectedExitCodes": [
+    0
+  ],
+  "timeoutMs": 0
+}

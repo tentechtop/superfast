@@ -1,0 +1,92 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const root = process.cwd();
+const dir = 'docs/progress/evidence/account-plan-2026-10-13';
+const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+const names = ['start.json','generation-command.json','generation-result.json','final-native.json','final-python.json','source-review.json'];
+const reports = Object.fromEntries(names.map(name=>[name,read(name)]));
+for (const [name,report] of Object.entries(reports)) console.log(name, Object.keys(report));
+const n=reports['final-native.json'], p=reports['final-python.json'], g=reports['generation-result.json'], sr=reports['source-review.json'];
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+let checked=0;
+function check(b,label) {
+ if(!b || !b.path) throw Error('missing binding '+label);
+ const data=fs.readFileSync(path.resolve(root,b.path));
+ const hash=b.rawSha256 ?? b.sha256;
+ if((b.bytes!==undefined && data.length!==b.bytes) || (hash && sha(data)!==hash) || (b.sha256LF && sha(Buffer.from(data.toString('utf8').replace(/\r\n/g,'\n')))!==b.sha256LF)) throw Error('mismatch '+label+' '+b.path);
+ checked++;
+}
+console.log('native commands',n.commands.map(c=>[c.id,c.actualExitCode,c.command]));
+for(const c of n.commands) { if(c.actualExitCode!==0)throw Error(c.id+' exit'); check(c.stdout,c.id+' stdout');check(c.stderr,c.id+' stderr'); }
+for(const key of ['bindingsBefore','bindingsAfter','sourcesBefore','sourcesAfter','sourceBindings','sources','toolFiles']) if(n[key]) { console.log('native array',key,n[key].length);for(const b of n[key])check(b,key); }
+for(const b of sr.sourceBindings)check(b,'source review');
+for(const r of [p,g]) {
+ for(const b of r.bindings)check(b,'python bindings');
+ check(r.runtime.executableBinding,'python executable');
+ for(const b of r.runtime.loadedModuleBindings)check(b,'python loaded module');
+ console.log('python',r.mode,r.counts,r.runtime.loadedModuleBindings.length);
+}
+const genCmd=reports['generation-command.json'];check(genCmd.stdout,'generation stdout');check(genCmd.stderr,'generation stderr');
+for(const d of n.loadedPackages ?? [])for(const b of d.files)check(b,'go dependency');
+check(n.binary,'linux executable');
+const binary=fs.readFileSync(n.binary.path);
+if(binary.subarray(0,6).toString('hex')!=='7f454c460201')throw Error('not elf');
+console.log('binary',n.binary);
+console.log('deps keys',Object.keys(n).filter(k=>/dep|source|bind|helper/i.test(k)));
+console.log('counts',n.tests,'hash bindings',checked);
+console.log('source bindings',sr.sourceBindings.map(b=>[b.path,b.rawSha256]));
+const corpus=JSON.parse(fs.readFileSync('tests/vectors/transactions/account-plan-v0.1.json','utf8'));
+for(const file of ['generated-corpus.json.snapshot','pre-format-corpus.json.snapshot']) {
+const snap=JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
+if(JSON.stringify(snap)!==JSON.stringify(corpus)) throw Error('snapshot semantic mismatch '+file);
+}
+if(!fs.readFileSync('tests/vectors/transactions/account_plan_reference.py').equals(fs.readFileSync(path.join(dir,'generated-reference.py.snapshot'))))throw Error('model snapshot mismatch');
+if(n.sourceStable!==true || n.commands.length!==13 || n.tests.topLevel!==4 || n.tests.passNames!==111)throw Error('native report counts');
+if(genCmd.actualExitCode!==0 || g.mode!=='generate-once-and-check' || p.mode!=='fixed-replay' || new Date(genCmd.completedAtUtc)>=new Date(n.startedAt))throw Error('generation sequence');
+const log=fs.readFileSync(path.join(dir,'final-runtime.stdout.raw'),'utf8');
+const pass=log.match(/^\s*--- PASS:/gm)||[];
+const top=log.match(/^--- PASS:/gm)||[];
+if(pass.length!==111 || top.length!==4 || /(?:--- FAIL:|--- SKIP:|^FAIL)/m.test(log) || !/^PASS$/m.test(log))throw Error('log pass summary');
+console.log('semantic snapshots, preserved model, generation-before-runtime, log summaries passed');
+assert.deepEqual(n.python,p);
+assert.equal(n.loadedPackages.filter(x=>x.module && !x.module.Main).length,0);
+assert.equal(n.environment.GOOS,'linux');assert.equal(n.environment.GOHOSTOS,'windows');assert.equal(n.environment.CGO_ENABLED,'0');
+assert.equal(binary.readUInt16LE(18),62);
+const expectedCounts={plans:75,positivePlans:16,refusedPlans:59,classifications:16,literalAssertions:9,inputImmutabilityChecks:91};
+for(const report of [p,g]) {
+ assert.deepEqual(report.counts,expectedCounts);assert.equal(report.status,'passed');
+ assert(report.cases.every(x=>x.status==='passed'));assert(report.classifications.every(x=>x.status==='passed'));
+ assert.equal(report.cases.filter(x=>x.ok).length,16);
+ assert.equal(new Set([...report.cases,...report.classifications].map(x=>x.id)).size,91);
+ for(const b of report.runtime.loadedModuleBindings) {
+  assert(!/node_modules|\.go$/.test(b.path));
+  if(/site-packages/.test(b.path))assert.equal(b.modules.join(','),'_distutils_hack');
+ }
+ assert.deepEqual(report.scope,{meaning:'candidate_plan',trust:'unverified_given_state',applied:false,signatureVerified:false,productionNodeRun:false,professionalReview:false});
+}
+for(const b of corpus.sourceInputs)check(b,'written provenance');
+for(const b of reports['start.json'].referenceSources)check(b,'sol reference');
+assert.equal(sr.status,'passed');assert.equal(sr.professionalApproval,false);assert.deepEqual(sr.unresolvedFindings,[]);
+const bind=(name)=>{const b=fs.readFileSync(path.resolve(root,name));return{path:name,bytes:b.length,rawSha256:sha(b),sha256LF:sha(Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n')))};};
+const extra=['source-review.md','generated-reference.py.snapshot','generated-corpus.json.snapshot','pre-format-corpus.json.snapshot'];
+const evidenceBindings=[...names.map(name=>bind(path.join(dir,name))),...extra.map(name=>bind(path.join(dir,name))),...n.commands.flatMap(c=>[bind(c.stdout.path),bind(c.stderr.path)]),bind(genCmd.stdout.path),bind(genCmd.stderr.path)];
+const helperBindings=['.build/acp-start.cjs','.build/acp-resume-start.cjs','.build/acp-run.cjs','.build/acp-evidence-review.cjs'].map(bind);
+const sourceBindings=n.sourceBindings.map(b=>bind(b.path));
+assert.equal(sourceBindings.length,11);
+const report={format:'superfast.f3.account-plan-engineering-review.v1',version:'0.1.0',atUtc:new Date().toISOString(),reviewer:'/root/account_plan_evidence_review',status:'passed',professionalApproval:false,kind:'Independent AI evidence engineering review; no professional protocol or funds approval',scope:'Read-only inspection and exact file hashes of the new given-state candidate reports, fixed public corpus, model, loaded dependencies, executables and harness; no functional rerun, state apply, signing, device or production operation.',unresolvedFindings:[],findings:[],sourceBindings,evidenceBindings,helperBindings,writtenInputBindings:corpus.sourceInputs,referenceBindings:reports['start.json'].referenceSources,observedFacts:{commands:13,actualCommandExitCodes:n.commands.map(c=>({id:c.id,actualExitCode:c.actualExitCode})),generationBeforeFormalRun:true,independentGenerationMode:g.mode,fixedReplayMode:p.mode,pythonCounts:p.counts,sourceStable:true,linuxTopLevelPasses:4,linuxPassNames:111,failedOrSkippedTests:0,goLoadedPackages:n.loadedPackages.length,goLoadedFileBindings:n.loadedPackages.reduce((a,x)=>a+x.files.length,0),goExternalModuleDependencies:0,pythonLoadedFiles:p.runtime.loadedModuleBindings.length,compilationHost:'windows/amd64',executionTarget:'linux/amd64',productionWindowsDelivery:false,hashBindingComparisons:checked},binary:n.binary,toolFileBindings:n.toolFiles,pythonExecutableBinding:p.runtime.executableBinding,associations:{generationCommandReport:'generation-command.json',generationReport:'generation-result.json',generationPreservedSource:'generated-reference.py.snapshot',generationPreservedCorpus:'generated-corpus.json.snapshot',preFormatCorpus:'pre-format-corpus.json.snapshot',sourceBindingReport:'final-native.json',fixedReplayReport:'final-python.json',nativeRuntimeStdout:'final-runtime.stdout.raw',nativeRuntimeStderr:'final-runtime.stderr.raw',goDependencyRaw:'final-deps.stdout.raw',goDependencyBindings:'final-native.json#loadedPackages',goBuildInfo:'final-build-info.stdout.raw',linuxIdentity:'final-uname.stdout.raw',pythonRuntimeBindings:'final-python.json#runtime',nativeRunHelper:'.build/acp-run.cjs',staticSourceReview:'source-review.json'},verifiedProperties:[
+ 'All 13 recorded commands exited zero and their exact stdout/stderr files and hashes remain present. The two WSL stderr diagnostics are retained as UTF-16 host NAT/localhost warnings, not test failures.',
+ 'Windows Go 1.24.6 was explicitly configured for linux/amd64 with CGO disabled and readonly local module usage. The saved ELF64 little-endian x86_64 binary, build-info GOOS=linux and WSL2 uname/exec establish actual Linux execution, not Windows product delivery.',
+ 'Runtime log contains exactly four top-level PASS and 111 PASS names with terminal PASS and no FAIL/SKIP. Names cover 75 independent plans, 16 classifications and 16 detached positive snapshots plus the four top-level tests; the concurrency test uses 32 readers and eight iterations without a race-detector claim.',
+ 'The 11 exact source/configuration LF hashes are stable and match current files and native dependency snapshots. Actual Go loaded package source files, generated test main, host compiler/formatter/node and final Linux executable hashes were independently compared; no third-party node module dependency was loaded.',
+ 'Python generation was recorded once before formal Go comparison, used exclusive writes, and preserved its entire source and generated corpus. Normal replay loads the saved corpus and does not regenerate expectations; formatted corpus and both preserved JSON snapshots have equal parsed values.',
+ 'Independent stdlib Python uses written contracts, direct raw offsets and arbitrary integers, not new Go imports/output. Its nine literal assertions constrain fees/balances/sequences and rejection facts. All 75 plans (16 accepted candidates, 59 refused), 16 classifications and 91 input immutability checks are passed in generation and fixed replay.',
+ 'All 67 recorded Python loaded-module files and the interpreter executable remain bound by exact hashes; no Go implementation file is imported. Model imports are stdlib-only; ordinary interpreter startup additionally loaded the recorded/hash-verified setuptools _distutils_hack site hook, which is not used by candidate arithmetic. Complete statement/corpus provenance binds the two written input contracts.',
+ 'Source review is independently bound, passed with no unresolved findings and explicitly professionalApproval=false. Saved start metadata retains the corrected initial relative-path failure instead of claiming uninterrupted success.',
+ 'Given state and parameters are unauthenticated declarations; projected meaning/trust/applied/signature flags remain candidate_plan / unverified_given_state / false / false. No ledger applicability, trusted simulation, signature verification, funds authority, finalized receipt, full freeze or milestone completion is inferred.'
+],notRun:['Android account/funds native execution','iOS native execution','production node/RPC or ledger apply','real account history and signature authorization','atomic durable funds commit','professional protocol/funds review','race detector and performance certification','remote CI'],remaining:'Complete protocol freeze and professional/native/ledger/per-transaction authorization gates remain unfinished; this report only supports the bounded pure candidate work batch.'};
+fs.writeFileSync(path.join(dir,'engineering-review.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+const md=['# 账户计划候选独立证据审查','',`审查者 \`/root/account_plan_evidence_review\`，${report.atUtc}。静态证据工程审查通过，未留下未解决发现；专业协议/资金批准为 false。`,'','精确的 11 项源码/配置绑定、耐久报告/原始输出/生成快照/执行器/工具/辅助脚本关联见同目录 `engineering-review.json`。本审查未重跑候选功能、旧测试、模型、构建、设备、签名或账本操作。','',...report.verifiedProperties.map(s=>'- '+s),'','本批仅为给定状态上的账户转账/关闭纯候选计算。Android/iOS 账户资金原生、真实历史/签名、可信模拟、原子账本提交、完整冻结与专业验收均未完成；不据此标里程碑完成或发行。',''].join('\n');
+fs.writeFileSync(path.join(dir,'engineering-review.md'),md,{flag:'wx'});
+console.log('review written',report.atUtc,'go packages',report.observedFacts.goLoadedPackages,'go files',report.observedFacts.goLoadedFileBindings,'binding comparisons',checked);

@@ -1,0 +1,95 @@
+{
+  "at": "2026-10-16T04:08:19.213Z",
+  "commands": [
+    {
+      "name": "syntax",
+      "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "--check",
+        "tests/native/custody-observation-summary/check.cjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "format",
+      "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "tests/native/custody-observation-summary/check.cjs",
+        "package.json",
+        ".github/workflows/android-custody-observation-summary.yml"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "missing-jdk",
+      "program": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "tests/native/custody-observation-summary/check.cjs",
+        "--java-home",
+        "F:\\workSpace2029\\superfast\\.build\\check-custody-observation-summary\\missing-jdk-6675f6b7a78f048b"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "linux-tools-probe",
+      "program": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "sh",
+        "-c",
+        "command -v java || true; command -v javac || true; command -v node || true; if [ -n \"$ANDROID_HOME\" ] && [ -f \"$ANDROID_HOME/platforms/android-36/android.jar\" ]; then printf \"ANDROID36_PRESENT\\n\"; fi; if [ -n \"$ANDROID_SDK_ROOT\" ] && [ -f \"$ANDROID_SDK_ROOT/platforms/android-36/android.jar\" ]; then printf \"SDKROOT36_PRESENT\\n\"; fi"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "staticCI": {
+    "paths": [
+      ".github/workflows/android-custody-observation-summary.yml",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservation.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationPanel.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationRequest.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/CustodyObservationSummary.java",
+      "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+      "package.json",
+      "tests/native/custody-observation-summary/ObservationSummaryPublicTest.java",
+      "tests/native/custody-observation-summary/check.cjs"
+    ],
+    "onlyJobs": 1,
+    "onlyRuns": [
+      "sdkmanager 'platforms;android-36'",
+      "npm run test:custody:observation-summary"
+    ],
+    "node": "24.16.0",
+    "jdk": "21",
+    "platform": "36",
+    "remote": "not_run",
+    "noNdkCryptoOtherSuites": true
+  },
+  "positive": {
+    "path": ".build/check-custody-observation-summary/run-kzGf7I/execution.json",
+    "sha256": "03e3e2650015ed9e3cf64ba7e96365109d2666e8160f8d349421d9b67b1ec270",
+    "currentSourceFiles": 8,
+    "classes": 21,
+    "result": "passed",
+    "existingAssertions": "10groups153;reused,not new function/security evidence"
+  },
+  "negative": {
+    "path": ".build/check-custody-observation-summary/run-B1eLCz/execution.json",
+    "sha256": "8832aaeeab521ec3ab82a73ef9a1edbc6c86a68b91ba8f75faf8b19743a4f556",
+    "exitCode": 1,
+    "jvmCommandsExecuted": 0,
+    "noSilentFallback": true
+  },
+  "linux": {
+    "result": "not_run",
+    "reason": "Existing Ubuntu-22.04 PATH had no java/javac/node and SDK environment did not locate API36; no install/download attempted",
+    "probeExit": 0
+  },
+  "runtimeScope": "JDK existing public main only; no Android/panel/JNI/controller/auth/native/015 or old native/Go suites"
+}

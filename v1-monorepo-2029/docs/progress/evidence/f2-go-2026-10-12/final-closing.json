@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-10-12T00:11:42.887Z",
+  "scope": "Closing source/raw/link/format/registry checks only; does not grant full freeze or professional/native-platform approval.",
+  "result": "failed",
+  "actualExitCode": 1,
+  "commands": [
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-check.stdout.bin",
+        "sha256": "ca76ac5cc41eb768fcd0ce1584bad5acee98461e0144c7ac00b3367dcaeb0b28",
+        "bytes": 8272
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-ready.stdout.bin",
+        "sha256": "ca76ac5cc41eb768fcd0ce1584bad5acee98461e0144c7ac00b3367dcaeb0b28",
+        "bytes": 8272
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-ready.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-regression",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "tests/protocol-freeze.test.cjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-regression.stdout.bin",
+        "sha256": "65f912fcfa3cd65131d8cd1740aaf33c604784edda2cc4d663daa9b0d9f7ec02",
+        "bytes": 812
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing-freeze-regression.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "bindings": 37,
+  "rawOutputs": 67,
+  "links": 0,
+  "registry": {
+    "artifacts": 45,
+    "ready": false,
+    "pending": 41
+  },
+  "error": {
+    "name": "AssertionError",
+    "message": "The input did not match the regular expression /# pass 8\\b/. Input:\n\n'✔ draft is consistent but cannot satisfy readiness; LF and CRLF are equivalent (14.9929ms)\\n' +\n  '✔ changed source invalidates recorded digest (10.9116ms)\\n' +\n  '✔ reference traversal and absolute Windows paths are rejected (2.599ms)\\n' +\n  '✔ frozen domain cannot skip blocking items, models, reviewers or integration (18.9248ms)\\n' +\n  '✔ registry rejects missing domain, cyclic dependencies, orphan items and missing reports (8.2775ms)\\n' +\n  '✔ even an otherwise complete fixture cannot omit a mandatory package gate (215.5027ms)\\n' +\n  '✔ binary and invalid UTF-8 artifacts cannot match a text-normalized registry (11.294ms)\\n' +\n  '✔ a local junction or symlink cannot redirect a registry reference outside the checkout (5.5876ms)\\n' +\n  'ℹ tests 8\\n' +\n  'ℹ suites 0\\n' +\n  'ℹ pass 8\\n' +\n  'ℹ fail 0\\n' +\n  'ℹ cancelled 0\\n' +\n  'ℹ skipped 0\\n' +\n  'ℹ todo 0\\n' +\n  'ℹ duration_ms 453.8026\\n'\n"
+  },
+  "finishedAt": "2026-10-12T00:11:43.926Z"
+}

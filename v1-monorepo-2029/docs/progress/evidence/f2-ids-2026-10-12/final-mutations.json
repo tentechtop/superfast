@@ -1,0 +1,169 @@
+{
+  "recordedAt": "2026-10-12T01:28:45.772Z",
+  "scope": "Author-generated negative mutations compiled to Linux ELF and actually rejected in WSL; test sensitivity, not independent review or safety proof.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "original": {
+    "path": "superfas-node/internal/protocol/contextid/id.go",
+    "algorithm": "sha256-utf8-LF",
+    "sha256": "45bf582e91a3a50201f1e2547b9bf41eaa61f256f9020bddef1980be4abe72e4"
+  },
+  "mutations": [
+    {
+      "id": "id-only-link",
+      "result": "rejected-as-expected",
+      "source": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/mutation-id-only-link.go.txt",
+        "sha256": "8b558862648292c2ef585d22282c4a197750ab4d1b64d0a434a508c150e07ddf"
+      },
+      "binary": {
+        "path": ".build/f2-ids-mutations-1791768525772/id-only-link.test",
+        "sha256": "0fbefddbd8bd88c55780fed0101e4a7d465c0ba69fa17bb37ec3e963a5a226b8",
+        "bytes": 4805224
+      },
+      "failedNames": 9
+    },
+    {
+      "id": "drop-chain-high-byte",
+      "result": "rejected-as-expected",
+      "source": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/mutation-drop-chain-high-byte.go.txt",
+        "sha256": "627c11b3c9d12b8f1f2799d9a494cacb9b4008fc3addedd5288713efa500ffff"
+      },
+      "binary": {
+        "path": ".build/f2-ids-mutations-1791768525772/drop-chain-high-byte.test",
+        "sha256": "901ebd582e0e32ba4f9c4c6d84939160897cbeac5a1f338126788d02c9b498eb",
+        "bytes": 4805272
+      },
+      "failedNames": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": "id-only-link-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-overlay",
+        "F:\\workSpace2029\\superfast\\.build\\f2-ids-mutations-1791768525772\\id-only-link-overlay.json",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-ids-mutations-1791768525772\\id-only-link.test",
+        "./internal/protocol/contextid"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-id-only-link-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-id-only-link-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "id-only-link-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_CONTEXT_ID_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/encoding/context-ids-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-ids-mutations-1791768525772/id-only-link.test",
+        "-test.v",
+        "-test.run",
+        "^TestLinkRejectsFieldsEvenWithOriginalID$",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-id-only-link-runtime.stdout.txt",
+        "sha256": "f00d49d959b83e56c5fa10743e13d7c27b848b92423894b8fe2aeacf91ae3dfa",
+        "bytes": 2132
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-id-only-link-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "drop-chain-high-byte-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-overlay",
+        "F:\\workSpace2029\\superfast\\.build\\f2-ids-mutations-1791768525772\\drop-chain-high-byte-overlay.json",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-ids-mutations-1791768525772\\drop-chain-high-byte.test",
+        "./internal/protocol/contextid"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-drop-chain-high-byte-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-drop-chain-high-byte-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "drop-chain-high-byte-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_CONTEXT_ID_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/encoding/context-ids-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-ids-mutations-1791768525772/drop-chain-high-byte.test",
+        "-test.v",
+        "-test.run",
+        "^TestGoldenIDs$",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-drop-chain-high-byte-runtime.stdout.txt",
+        "sha256": "599a4d4a895a0fee81505f518ab4cc9b27b81d9c31f074a08a2109cfadf8c247",
+        "bytes": 1298
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-ids-2026-10-12/final-mutation-drop-chain-high-byte-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    }
+  ],
+  "sourceStable": true,
+  "finishedAt": "2026-10-12T01:28:50.518Z"
+}

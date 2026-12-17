@@ -1,0 +1,26 @@
+{
+  "id": "F8-ANDROID-JOURNAL-HOST-20261014",
+  "at": "2026-10-14T06:22:38.167Z",
+  "kind": "independent_reviewer_metadata_parser_failure_before_report_write",
+  "actualExitCode": 1,
+  "toolChunkId": "68ce39",
+  "originalHelper": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/review-evidence-writer-first.cjs",
+    "bytes": 24517,
+    "rawSha256": "d97097b878ef2f0af69a603a8dec7c84b71b561f2d636fabf508fda0f848eacd"
+  },
+  "failure": "Reviewer assumed aapt2 badging sdkVersion; actual captured field is minSdkVersion. Expected minimum numeric value24 is unchanged.",
+  "actualBadgingSource": "build-first.json command packaged-metadata stdout binding",
+  "proposedCorrection": "Match exact actual minSdkVersion:24 label; preserve original root build/runtime evidence and helper failure.",
+  "originalSeparateRawStreamsCaptured": false,
+  "streamMeaning": "exec_command returned a combined error output in the original tool observation; no separate raw files are reconstructed.",
+  "additionalAuxiliaryReadFailure": {
+    "toolChunkId": "1e7463",
+    "kind": "JSON inventory parsed a BOM-prefixed emulator-process file without BOM normalization",
+    "meaning": "A read-only metadata inventory failed; subsequent readers strip only the leading UTF8 BOM. The original file is untouched."
+  },
+  "sourceOrRootCaseExpectationChanged": false,
+  "nativeCaseFailure": false,
+  "buildRuntimeOrOldSuitesReplayed": false,
+  "professionalApproval": false
+}

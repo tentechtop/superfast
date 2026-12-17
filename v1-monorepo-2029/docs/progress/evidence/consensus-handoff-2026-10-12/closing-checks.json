@@ -1,0 +1,881 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-10-11T19:34:49.215Z",
+  "scope": "Registry/readiness rejection, formatting, module boundaries, diff, links, formal source hashes and command configuration; no build or scientific approval",
+  "checks": [
+    {
+      "name": "registry-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "format-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "."
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "docs-format-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "--check",
+        "docs/protocol-freeze/README.md",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/evidence/f1-handoff-2026-10-12.md",
+        "docs/progress/current.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "source-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "diff-closing",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "new-command-integration",
+      "result": "passed",
+      "scope": "Configuration only; no remote CI or full npm check/build"
+    }
+  ],
+  "links": [
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../development-plan.md#m004完整协议冻结包",
+      "target": "docs/development-plan.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/current.json",
+      "target": "docs/progress/current.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "manifest.json",
+      "target": "docs/protocol-freeze/manifest.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "weighted-quorum-argument.md",
+      "target": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/README.md",
+      "target": "tests/models/consensus/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "recovery-contract.md",
+      "target": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/recovery/README.md",
+      "target": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/evidence/f1-recovery-2026-10-12.md",
+      "target": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "handoff-contract.md",
+      "target": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/handoff/README.md",
+      "target": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/evidence/f1-handoff-2026-10-12.md",
+      "target": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "consensus-source-map.md",
+      "target": "docs/protocol-freeze/consensus-source-map.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "recovery-contract.md",
+      "target": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../architecture-decisions/0003-consensus-freeze-candidate.md",
+      "target": "docs/architecture-decisions/0003-consensus-freeze-candidate.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../architecture-decisions/0001-local-embedded-storage.md",
+      "target": "docs/architecture-decisions/0001-local-embedded-storage.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../engineering-standards.md",
+      "target": "docs/engineering-standards.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../protocol-v1.md",
+      "target": "docs/protocol-v1.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../../AGENTS.md",
+      "target": "AGENTS.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../../tests/models/consensus/handoff/core.mjs",
+      "target": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../../tests/models/consensus/handoff/checker.mjs",
+      "target": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../../tests/models/consensus/handoff/configs.json",
+      "target": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/handoff-contract.md",
+      "reference": "../../tests/models/consensus/handoff/README.md",
+      "target": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/README.md",
+      "target": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/core.mjs",
+      "target": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/checker.mjs",
+      "target": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/scenarios.mjs",
+      "target": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/run.mjs",
+      "target": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/model.test.mjs",
+      "target": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/handoff/configs.json",
+      "target": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../protocol-freeze/consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "../../protocol-freeze/handoff-contract.md",
+      "target": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/README.md",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/run-summary.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/run-summary.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-narrow-explore.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-explore.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-witnesses.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-mutations.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-inputs.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-inputs.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/final-tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/review.md",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/source-hash-check.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/source-hash-check.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/processes.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/processes.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "wallet-emulator-2026-10-12/host-runtime.json",
+      "target": "docs/progress/evidence/wallet-emulator-2026-10-12/host-runtime.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "consensus-handoff-2026-10-12/closing-checks.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/closing-checks.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "reference": "wallet-emulator-2026-10-12.md",
+      "target": "docs/progress/evidence/wallet-emulator-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/README.md",
+      "target": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/core.mjs",
+      "target": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/checker.mjs",
+      "target": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/scenarios.mjs",
+      "target": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/run.mjs",
+      "target": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/model.test.mjs",
+      "target": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/handoff/configs.json",
+      "target": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../protocol-freeze/consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../protocol-freeze/consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "../../../protocol-freeze/handoff-contract.md",
+      "target": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-narrow-explore.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-explore.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-witnesses.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-mutations.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-inputs.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-inputs.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "run-summary.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/run-summary.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-tests.exit.txt",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-tests.exit.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-format.stdout.txt",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-format.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "final-format.exit.txt",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/final-format.exit.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "source-hash-check.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/source-hash-check.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "collect-summary.mjs",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/collect-summary.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "processes.json",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/processes.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "reference": "review.md",
+      "target": "docs/progress/evidence/consensus-handoff-2026-10-12/review.md",
+      "result": "passed"
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-allphase-view0-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/final-inputs.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-source-map-2026-10-12/source-index.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    }
+  ],
+  "bindings": [
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-explore.json",
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-inputs.json",
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/handoff/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "result": "passed"
+    }
+  ],
+  "observedSourceHashes": [
+    {
+      "path": "docs/protocol-freeze/README.md",
+      "sha256": "c9a2a92cb1b701b541eb04dc9a4eb0d1eb0abbeca87aeb7e486d6ca4d355fec4"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "sha256": "fd03dda78a541aebdb6c1db40db24d8235b85baf2036e1c47a124a9be158519c"
+    },
+    {
+      "path": "tests/models/consensus/handoff/README.md",
+      "sha256": "5cd702981d522eabb61917f944051c7dbeae8887903650a94faa92881922f8db"
+    },
+    {
+      "path": "docs/progress/evidence/f1-handoff-2026-10-12.md",
+      "sha256": "68c5228c87fefc02841b99628cca5e4bee7a4231387fcab7a475a5b427215b21"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/review.md",
+      "sha256": "01341fb0516da998580ba27eb6c3ae93bcde86815279d185ac988529e86fcd16"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-handoff-2026-10-12/README.md",
+      "sha256": "cd5c6b0f34dcaf73d309c7664a3dc547743c8c60e42323a43713f3c5b4020404"
+    }
+  ]
+}

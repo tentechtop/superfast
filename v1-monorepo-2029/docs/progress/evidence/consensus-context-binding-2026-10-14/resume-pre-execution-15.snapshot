@@ -1,0 +1,25 @@
+name: Given consensus context binding candidate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  binding-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 1.24.6
+      - name: Check only the new binding candidate
+        working-directory: superfas-node
+        env:
+          CONTEXT_BINDING_VECTORS: ${{ github.workspace }}/tests/vectors/encoding/context-binding-v0.1.json
+          GOTOOLCHAIN: local
+          GOWORK: off
+          GOFLAGS: -mod=readonly
+        run: |
+          go vet ./internal/protocol/contextbinding
+          go test -count=1 -timeout=60s ./internal/protocol/contextbinding

@@ -1,0 +1,240 @@
+{
+  "format": "superfast.consensus-core.model-fact-association.v1",
+  "schemaVersion": 1,
+  "facts": {
+    "path": "tests/protocol/consensus-core-candidate/testdata/safety-facts.json",
+    "rawSha256": "438ebff57c36e48b1dc6509fe76cee99087719469fd866c72ec23eefce4c9121",
+    "lfSha256": "438ebff57c36e48b1dc6509fe76cee99087719469fd866c72ec23eefce4c9121",
+    "bytes": 16185
+  },
+  "counts": {
+    "safe1Cases": 5,
+    "sequenceCases": 11,
+    "total": 16
+  },
+  "derivation": "All expected values were written explicitly from the existing fixed Safe1 test and candidate normative safety/recovery rules. No new Go implementation/output was read or used as an expectation oracle.",
+  "oldModel": {
+    "modelVersion": "0.1.0",
+    "contextFields": [
+      "network",
+      "genesis",
+      "height",
+      "rules",
+      "set",
+      "parent"
+    ],
+    "propositionIdentity": "Injective typed JSON tuple, not F2 bytes or production hash",
+    "coreContextLines": "11-18",
+    "coreIdLines": "75-86",
+    "fixedWitnessSpecTitles": [
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "title": "# F1：质押加权 HotStuff-2 状态机候选 v0.1.1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "title": "# F1：模型检查与反例任务规格 v0.1.1"
+      }
+    ],
+    "unchangedOldSources": [
+      {
+        "path": "tests/models/consensus/core.mjs",
+        "expectedLfSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+        "actualLfSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+        "matches": true
+      },
+      {
+        "path": "tests/models/consensus/scenarios.mjs",
+        "expectedLfSha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+        "actualLfSha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+        "matches": true
+      },
+      {
+        "path": "tests/models/consensus/configs.json",
+        "expectedLfSha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+        "actualLfSha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+        "matches": true
+      }
+    ]
+  },
+  "fixedWitnessReference": {
+    "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json",
+    "rawSha256": "3c23027a7e184b0bf5a667fae41bc51b675d5ff5955f9de80d597aff606da269",
+    "execution": "not_run;JSON and hashes only read",
+    "configurations": [
+      {
+        "id": "C01",
+        "witnesses": [
+          {
+            "index": 0,
+            "id": "T01-and-phase-subset-witness-A",
+            "actionCount": 22
+          },
+          {
+            "index": 1,
+            "id": "T01-and-phase-subset-witness-B",
+            "actionCount": 22
+          },
+          {
+            "index": 2,
+            "id": "T05-late-proof-after-exit-and-bound",
+            "actionCount": 57
+          },
+          {
+            "index": 3,
+            "id": "T09-old-QC1-after-TC",
+            "actionCount": 20
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "witnesses": [
+          {
+            "index": 0,
+            "id": "T01-and-phase-subset-witness-A",
+            "actionCount": 22
+          },
+          {
+            "index": 1,
+            "id": "T01-and-phase-subset-witness-B",
+            "actionCount": 22
+          },
+          {
+            "index": 2,
+            "id": "T05-late-proof-after-exit-and-bound",
+            "actionCount": 57
+          },
+          {
+            "index": 3,
+            "id": "T09-old-QC1-after-TC",
+            "actionCount": 20
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "witnesses": [
+          {
+            "index": 0,
+            "id": "T01-and-phase-subset-witness-A",
+            "actionCount": 22
+          },
+          {
+            "index": 1,
+            "id": "T01-and-phase-subset-witness-B",
+            "actionCount": 22
+          },
+          {
+            "index": 2,
+            "id": "T05-late-proof-after-exit-and-bound",
+            "actionCount": 57
+          },
+          {
+            "index": 3,
+            "id": "T09-old-QC1-after-TC",
+            "actionCount": 20
+          }
+        ]
+      }
+    ]
+  },
+  "newProtocolContext": {
+    "fields": [
+      "networkID",
+      "chainID",
+      "genesisHash",
+      "H",
+      "rulesDigest_H",
+      "setDigest_H",
+      "parentHash"
+    ],
+    "chainID": "Explicit full unsigned uint256 ChainIDLE[32]",
+    "validationHere": "not_run;old six-field semantic facts do not establish full seven-field byte/domain rejection or migration"
+  },
+  "provenance": {
+    "safe1": "Five exact explicit expected booleans from model.test.mjs:159-164",
+    "oldSemanticAnalogues": [
+      "future-single-qc1-does-not-enter-or-raise-lock",
+      "old-qc1-learns-lock-without-view-regression-or-old-vote",
+      "tc-entry-preserves-lock-and-bans-old-vote",
+      "exit-preserves-lock-without-entering-or-advancing-height",
+      "equal-view-conflicting-valid-qc1-halts"
+    ],
+    "normativeRecoveryOnly": [
+      "first-intent-before-ack-emits-no-post-ack-candidate",
+      "exact-first-intent-ack-produces-one-unverified-candidate",
+      "wrong-request-ack-does-not-complete-first-intent",
+      "stop-revokes-pending-owner-and-late-ack-cannot-revive",
+      "unknown-write-completion-does-not-authorize-candidate"
+    ],
+    "unsupportedNewBoundary": "late-fullfinal remains explicitly unsupported because this limited kernel lacks complete block/parent/proof admission;not a contradiction or rerun of old accepted typed FinalProof"
+  },
+  "sources": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299",
+      "lfSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299",
+      "bytes": 21396
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "rawSha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3",
+      "lfSha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3",
+      "bytes": 12474
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "rawSha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305",
+      "lfSha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305",
+      "bytes": 24493
+    },
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "rawSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+      "lfSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+      "bytes": 20857
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "rawSha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854",
+      "lfSha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854",
+      "bytes": 8903
+    },
+    {
+      "path": "tests/models/consensus/scenarios.mjs",
+      "rawSha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+      "lfSha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+      "bytes": 8020
+    },
+    {
+      "path": "tests/models/consensus/configs.json",
+      "rawSha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+      "lfSha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+      "bytes": 349
+    },
+    {
+      "path": "tests/models/consensus/README.md",
+      "rawSha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80",
+      "lfSha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80",
+      "bytes": 9181
+    },
+    {
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "rawSha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+      "lfSha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+      "bytes": 15010
+    }
+  ],
+  "execution": {
+    "oldModelMatrix": "not_run",
+    "oldModelReplay": "not_run",
+    "GoConsumer": "not_run_by_fact_author",
+    "crypto": "not_run",
+    "realDurability": "not_run",
+    "signing": "not_available",
+    "device": "not_run",
+    "funds": "not_enabled"
+  },
+  "scope": "Public fixed premise tables only. Positive candidates remain unverified and grant no signing/consensus/financial permission. Zero signature requests do not stand in for nonempty signing durability. Full context, cryptography, historical trust, real block validity, exact storage ACK, signer uniqueness, final proof and ledger application require their own interfaces and evidence."
+}

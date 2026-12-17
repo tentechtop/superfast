@@ -1,0 +1,921 @@
+{
+  "format": "superfast.protocol.ledger-rule-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F4",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/pos-lifecycle-v1.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/development-plan.md",
+    "docs/protocol-freeze/handoff-contract.md",
+    "docs/protocol-freeze/unique-stake-snapshot-candidate.md",
+    "docs/protocol-freeze/key-identity-candidate.md"
+  ],
+  "states": [
+    {
+      "id": "F4-S-ABSENT",
+      "meaning": "No position exists for a never-used ID; no PoS principal or rights. A F3-authorized transfer is required to create it. Released IDs cannot return here."
+    },
+    {
+      "id": "F4-S-PENDING",
+      "meaning": "Principal locked in one position; activation pending; no current consensus weight; governance eligibility unresolved."
+    },
+    {
+      "id": "F4-S-ACTIVE",
+      "meaning": "Position is consensus effective through authenticated height-specific mapping; owner retains independently eligible governance weight."
+    },
+    {
+      "id": "F4-S-EXIT-REQUESTED",
+      "meaning": "Signed exit request recorded; old consensus denominator unchanged until safe removal boundary."
+    },
+    {
+      "id": "F4-S-UNBONDING",
+      "meaning": "Consensus weight safely removed; principal still bound by unbond, evidence responsibility and actual governance participation locks."
+    },
+    {
+      "id": "F4-S-RELEASABLE",
+      "meaning": "All separately defined release boundaries satisfied; valid owner claim remains until successful settlement."
+    },
+    {
+      "id": "F4-S-RELEASED",
+      "meaning": "Release settled exactly once; principal moved to another ledger; history, evidence deduplication and consumed claim retained."
+    },
+    {
+      "id": "F4-S-EXHAUSTED",
+      "meaning": "Authenticated proportional penalties exhausted responsible principal; no repeated debt or erasure of historical proof."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F4-T-STAKE",
+      "from": ["F4-S-ABSENT"],
+      "to": ["F4-S-PENDING"],
+      "requirements": [
+        "F3 valid signed action, nonce, fees and post-fee account constraints",
+        "Positive actual transferable principal",
+        "Never reused positionID; authenticated owner and target mapping"
+      ],
+      "effects": [
+        "Wallet debit and PoS credit are atomic",
+        "New unique principal record; no current QC weight"
+      ],
+      "failures": [
+        "Reject duplicate source or ID",
+        "No partial debit or fake activation",
+        "Use F3 invalid-versus-execution-failure accounting"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-ACTIVATE",
+      "from": ["F4-S-PENDING"],
+      "to": ["F4-S-ACTIVE"],
+      "requirements": [
+        "Common admission and registration/key conditions satisfied",
+        "Common activation batch and authenticated old-height final execution transition",
+        "Full F1 H to H+1 handoff prerequisites"
+      ],
+      "effects": [
+        "New effective set changes only at certified new height",
+        "Responsibility interval opens under recorded rules"
+      ],
+      "failures": [
+        "No local timer activation",
+        "No new key vote in old height",
+        "Missing historical proof or empty unsafe set blocks enable"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-REQUEST-EXIT",
+      "from": ["F4-S-PENDING", "F4-S-ACTIVE"],
+      "to": ["F4-S-EXIT-REQUESTED"],
+      "requirements": [
+        "Owner signs the specific exit action",
+        "Current F3 transaction validation",
+        "Position and accepted request history verified"
+      ],
+      "effects": [
+        "Record request, preserving principal and historical responsibilities",
+        "No immediate removal from old denominator or refund"
+      ],
+      "failures": [
+        "Idempotent replay cannot create second request credit",
+        "No administrator debit or immediate redelegation"
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F4-T-REMOVE-WEIGHT",
+      "from": ["F4-S-EXIT-REQUESTED"],
+      "to": ["F4-S-UNBONDING"],
+      "requirements": [
+        "Common safe effective boundary confirmed",
+        "Old height final proof and complete application",
+        "Record last responsibility height and unbond schedule"
+      ],
+      "effects": [
+        "Only new height omits withdrawn weight",
+        "Principal stays locked; ordinary wait begins at frozen boundary"
+      ],
+      "failures": [
+        "Old consensus denominator cannot be locally reduced",
+        "Pending cancellation or partial exit rules cannot be invented"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-ADD-GOV-LOCK",
+      "from": ["F4-S-ACTIVE", "F4-S-EXIT-REQUESTED", "F4-S-UNBONDING"],
+      "to": ["F4-S-ACTIVE", "F4-S-EXIT-REQUESTED", "F4-S-UNBONDING"],
+      "requirements": [
+        "Fixed authenticated proposal snapshot and once-only owner vote",
+        "Actually participating principal can be lawfully locked",
+        "F4/F5 unresolved released or slashed snapshot principal branch must be resolved"
+      ],
+      "effects": [
+        "Lock by proposal ID without duplicating principal",
+        "Release waits for all actual participation locks to end"
+      ],
+      "failures": [
+        "Do not lock all unvoted snapshot positions",
+        "Do not recalculate fixed weight or denominator",
+        "Do not fabricate a lock on already released balance"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-RELEASE-READY",
+      "from": ["F4-S-UNBONDING"],
+      "to": ["F4-S-RELEASABLE"],
+      "requirements": [
+        "Ordinary unbond height reached",
+        "All historical responsibility windows ended under frozen rule",
+        "All actual governance participation locks ended",
+        "Expiration-height evidence processed before release under reviewed ordering"
+      ],
+      "effects": ["Create or retain one owner release entitlement"],
+      "failures": [
+        "No early release on exit request or single proposal completion",
+        "Unresolved evidence period or ordering blocks implementation"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-RELEASE",
+      "from": ["F4-S-RELEASABLE"],
+      "to": ["F4-S-RELEASED"],
+      "requirements": [
+        "Specific owner authorization",
+        "F3 recipient and post-settlement constraints",
+        "Unconsumed release entitlement"
+      ],
+      "effects": [
+        "Atomic debit of remaining PoS principal and destination credit",
+        "Preserve historical responsibility and consumed claim"
+      ],
+      "failures": [
+        "Failed recipient credit preserves claim",
+        "Duplicate request cannot transfer twice"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-SLASH-PARTIAL",
+      "from": ["F4-S-ACTIVE", "F4-S-EXIT-REQUESTED", "F4-S-UNBONDING"],
+      "to": ["F4-S-ACTIVE", "F4-S-EXIT-REQUESTED", "F4-S-UNBONDING"],
+      "requirements": [
+        "Verified forbidden signature conflict with historical key/rules/context",
+        "Unique evidence key not consumed",
+        "Responsibility snapshot includes position",
+        "Selected p/q, base, rounding, window and destination rules"
+      ],
+      "effects": [
+        "Atomic bounded proportional debit and explicit destination or burn entry",
+        "Consume unique violation once",
+        "Schedule any effective weight change through safe boundary; fixed governance snapshots unchanged"
+      ],
+      "failures": [
+        "Ordinary offline or different prices never justify slash",
+        "No later unrelated principal liability",
+        "No debit beyond responsible remaining balance"
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-SLASH-EXHAUST",
+      "from": ["F4-S-ACTIVE", "F4-S-EXIT-REQUESTED", "F4-S-UNBONDING"],
+      "to": ["F4-S-EXHAUSTED"],
+      "requirements": [
+        "Same independently verified prerequisites as partial slash",
+        "Frozen multiple-evidence and exhaustion rules"
+      ],
+      "effects": [
+        "Retain zero principal record and responsibility history",
+        "Never change old-height weight or previous governance snapshot by local filtering"
+      ],
+      "failures": ["No negative balance", "No repeated penalty caused by evidence order or alias"],
+      "authority": "candidate"
+    },
+    {
+      "id": "F4-T-REDELEGATE-AFTER-RELEASE",
+      "from": ["F4-S-RELEASED"],
+      "to": ["F4-S-RELEASED"],
+      "requirements": [
+        "Prior exit and release completed",
+        "New specific owner signed delegation",
+        "New unique position and actual wallet debit"
+      ],
+      "effects": [
+        "Old position remains RELEASED and historical with its ID never reused",
+        "Separate new position follows F4-T-STAKE from F4-S-ABSENT to F4-S-PENDING with new unique ID and actual authorized principal transfer"
+      ],
+      "failures": [
+        "No immediate target switch that bypasses unbond",
+        "Old responsibility cannot be assigned to unrelated new principal"
+      ],
+      "authority": "confirmed"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F4-P-T0",
+      "type": "positive native-atom integer; production width unresolved",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": ["T0 > 0", "Same native unit as S/S0", "No external price"]
+    },
+    {
+      "id": "F4-P-N0",
+      "type": "positive integer",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": ["N0 > 0", "Input N is complete effective validator count"]
+    },
+    {
+      "id": "F4-P-S0",
+      "type": "positive native-atom integer",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": ["S0 > 0", "Input S matches the same authenticated effective set as N"]
+    },
+    {
+      "id": "F4-P-A-N",
+      "type": "nonnegative integer coefficient",
+      "requiredAtGenesis": true,
+      "default": "10",
+      "status": "required",
+      "constraints": ["aN >= 0", "Governed protocol parameter, not local override"]
+    },
+    {
+      "id": "F4-P-A-S",
+      "type": "nonnegative integer coefficient",
+      "requiredAtGenesis": true,
+      "default": "10",
+      "status": "required",
+      "constraints": ["aS >= 0", "Governed protocol parameter, not local override"]
+    },
+    {
+      "id": "F4-P-RECALC-PERIOD",
+      "type": "positive block-height count",
+      "requiredAtGenesis": true,
+      "default": "86400",
+      "status": "required",
+      "constraints": ["Period > 0", "Exact origin and parameter-upgrade schedule must be frozen"]
+    },
+    {
+      "id": "F4-P-RECALC-ORIGIN",
+      "type": "height and scheduling rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No wall-clock origin",
+        "Overflow and already scheduled recalculations defined"
+      ]
+    },
+    {
+      "id": "F4-P-ADMISSION-GRACE",
+      "type": "positive block-height count and overlap rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Existing validator grace > 0",
+        "Expiration cannot bypass safe set boundary",
+        "New registration cannot borrow old-validator grace"
+      ]
+    },
+    {
+      "id": "F4-P-ADMISSION-CHANGE",
+      "type": "rise/fall limits and deterministic target-to-effective schedule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No new formula silently replaces integer log target",
+        "Overlapping recalculations and grace explicitly resolved",
+        "Lower threshold does not automatically restore paused validators"
+      ]
+    },
+    {
+      "id": "F4-P-ACTIVATION-BATCH",
+      "type": "positive block count, origin, cutoff and in-flight upgrade rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "stakeActivationBatchBlocks > 0",
+        "Authenticated H to H+1 transition",
+        "Cannot postpone independently scheduled F5 rule activation"
+      ]
+    },
+    {
+      "id": "F4-P-UNBOND",
+      "type": "block-height waiting period and start rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Starts after safe consensus removal",
+        "Later governance or evidence boundary still applies"
+      ]
+    },
+    {
+      "id": "F4-P-EVIDENCE-WINDOW",
+      "type": "evidence admission validity plus post-removal responsibility retention and inclusive-boundary rules",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Responsibility cannot disappear on exit or key rotation",
+        "Last admissible evidence precedes release",
+        "ACTIVE evidence may be admitted under its offense-height validity without waiting for exit",
+        "Candidate [L+1,L+E] is post-removal principal retention only, not all evidence admission start; earliest release L+E+1 requires review"
+      ]
+    },
+    {
+      "id": "F4-P-PENALTY",
+      "type": "violation classes, p/q, base, rounding, cumulative rule and destination",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Candidate punishable-violation domain: q > 0 and 0 < p <= q; no ratio is selected",
+        "Proportional confirmed wrongdoing only",
+        "Do not exceed responsible remaining principal",
+        "No automatic full confiscation"
+      ]
+    },
+    {
+      "id": "F4-P-PARTICIPATION",
+      "type": "committed opportunity records, window, absence and restoration rules",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No local peer or uptime measurement",
+        "One QC signer subset cannot prove others absent",
+        "Offline never slashes principal"
+      ]
+    },
+    {
+      "id": "F4-P-ISSUANCE",
+      "type": "exact integer issuance function ID/version, base, rate bounds and residue",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Initial issuance plus protocol-defined continuous issuance",
+        "No fixed supply cap selected",
+        "No local date or unrestricted mint",
+        "Primarily staking rewards"
+      ]
+    },
+    {
+      "id": "F4-P-REWARDS",
+      "type": "integer source, allocation, period, eligibility and remainder rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Replayable participation",
+        "Rewards not duplicated as spendable balance or principal",
+        "Unique claim consumption"
+      ]
+    },
+    {
+      "id": "F4-P-COMMISSION",
+      "type": "integer ratio bounds, effective schedule and allocation rule",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Display before delegation",
+        "No retroactive change to accrued reward",
+        "Rounding conservation"
+      ]
+    },
+    {
+      "id": "F4-P-FEES-BURN",
+      "type": "fee, destruction and destination accounting rules",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Separate ledgers under one state commitment",
+        "Every mint or burn has unique cause",
+        "Closing a wallet is not burn or public-pool income"
+      ]
+    },
+    {
+      "id": "F4-P-GENESIS-ASSET",
+      "type": "native metadata, precision and total initial issuance",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "One fee/stake/governance native asset",
+        "Mainnet cannot reuse test or sol allocation",
+        "Exact native amount representation remains F3/F6 prerequisite"
+      ]
+    },
+    {
+      "id": "F4-P-GENESIS-ALLOCATION",
+      "type": "beneficiary amounts, vesting/unlock functions and stake/vote rights",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Mainnet real beneficiaries and rights user determined",
+        "Total allocations equal initial issuance",
+        "Unvested stake/vote permission explicit",
+        "Missing mainnet fields fail startup"
+      ]
+    },
+    {
+      "id": "F4-P-RESOURCES",
+      "type": "transaction, block, settlement, history and proof-work budgets",
+      "requiredAtGenesis": true,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No protocol validator-count cap",
+        "No truncation of denominator",
+        "Overflow and budget failure atomic",
+        "Resource limit cannot erase evidence or locks"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F4-R01",
+      "rule": "One actual principal transfer creates one globally unique stable position; top-up creates another position; no dual ledger ownership.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Duplicate positionID across different owners, targets or eligibility",
+        "Copy position after rename",
+        "Wallet and PoS both retain same principal"
+      ]
+    },
+    {
+      "id": "F4-R02",
+      "rule": "Consensus aggregates eligible positions by validator; governance by principal owner; full independently defined denominators remain.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Delegator weight also credited to validator governance",
+        "Online-only or signer-only denominator",
+        "Split identities create extra weight"
+      ]
+    },
+    {
+      "id": "F4-R03",
+      "rule": "Snapshots and responsibility use authenticated specified finalized state and historical key/rules, never latest mappings or caller flags.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Latest key verifies historical QC",
+        "Slashing recomputes fixed proposal G",
+        "UnauthenticatedView granted permission"
+      ]
+    },
+    {
+      "id": "F4-R04",
+      "rule": "Requests execute in common transaction order with atomic, idempotent accounting and F3 failure rules.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Request success displayed as refund complete",
+        "Duplicate release credit",
+        "Partial debit on rejected action"
+      ]
+    },
+    {
+      "id": "F4-R05",
+      "rule": "First version redelegation follows complete ordinary exit and release, then new owner signed delegation; old responsibility persists.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Immediate target switch bypasses unbond",
+        "New unrelated position charged for old misconduct"
+      ]
+    },
+    {
+      "id": "F4-R06",
+      "rule": "H uses fixed authenticated old set; H end state and final proof certify a single new-height transition at common batch boundary.",
+      "authority": "candidate",
+      "negativeCases": [
+        "New validator votes old height",
+        "Paused validator removed from current denominator locally",
+        "Batch delays F5 rule activation"
+      ]
+    },
+    {
+      "id": "F4-R07",
+      "rule": "Local enable requires durable authenticated transition, supported rules, continuous history and F1 signer/recovery prerequisites.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Replay syntax treated as signing permission",
+        "Unknown new rules voted with old implementation",
+        "Local HALT changes global denominator"
+      ]
+    },
+    {
+      "id": "F4-R08",
+      "rule": "Admission uses confirmed integer segmented logarithm, same finalized N/S, exact ceiling, default aN=aS=10 and recalc baseline 86400.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Float floorLog2",
+        "Local observed peers or price used",
+        "Overflow or exact threshold incorrectly rejected"
+      ]
+    },
+    {
+      "id": "F4-R09",
+      "rule": "Recalculations preserve authenticated plans and grace; reduced threshold does not automatically restore paused or exiting positions.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Immediate deletion on increase",
+        "Clamp formula invented silently",
+        "Later parameters rewrite old plan"
+      ]
+    },
+    {
+      "id": "F4-R10",
+      "rule": "Ordinary offline does not slash principal; reward/qualification effects use committed evidence and common safe transitions.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Mobile suspension treated as misconduct",
+        "QC exclusion treated as proof of absence",
+        "PeerScore changes stake"
+      ]
+    },
+    {
+      "id": "F4-R11",
+      "rule": "Only fully verified forbidden signature conflicts permit evidence processing; equivalent violation variants are consumed once.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Legal cross-view votes penalized",
+        "PREPARE and COMMIT treated as same slot",
+        "Different report prices or reordered signatures penalized twice"
+      ]
+    },
+    {
+      "id": "F4-R12",
+      "rule": "Proportional penalties charge only uniquely attributable historical self/delegated principal within remaining responsible balance.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Later joining position charged",
+        "Current total replaces historical responsibility",
+        "Debit exceeds responsible balance"
+      ]
+    },
+    {
+      "id": "F4-R13",
+      "rule": "Release requires ordinary unbond, responsibility retention and every actual proposal lock; valid expiration-height evidence precedes release under reviewed ordering. Post-removal retention is not the admission start of ACTIVE evidence.",
+      "authority": "candidate",
+      "negativeCases": [
+        "One finished proposal releases stake locked by another",
+        "Exit clears responsibility",
+        "Already released snapshot balance given fake lock"
+      ]
+    },
+    {
+      "id": "F4-R14",
+      "rule": "One supply accounting includes all money ledgers; only explicit protocol mint/burn changes supply, with no fixed total cap selected.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Penalty debit disappears from supply equation",
+        "Reward counted twice",
+        "Wallet close creates public income"
+      ]
+    },
+    {
+      "id": "F4-R15",
+      "rule": "Reward/commission/fee functions and residue are explicit, replayable and nonretroactive; reward claim does not automatically add stake weight.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Local uptime determines reward",
+        "Commission changes accrued reward",
+        "Failed claim loses entitlement",
+        "Unclaimed reward also spendable"
+      ]
+    },
+    {
+      "id": "F4-R16",
+      "rule": "Mainnet actual metadata, allocations, beneficiaries, vesting and unvested stake/vote rights are mandatory and never inherited from sol or tests.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Missing beneficiary startup succeeds",
+        "Undecided vesting permits voting",
+        "Test allocation called mainnet"
+      ]
+    },
+    {
+      "id": "F4-R17",
+      "rule": "Budget failure rejects action or stops local service; it never truncates full membership, rights, proof or denominator.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Local memory cap creates smaller W",
+        "Proof page omitted",
+        "Partial settlement on budget exhaustion"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F4-A-UNIQUE",
+      "requiredEvidence": [
+        "Independent duplicate cross-owner/target/eligibility vectors",
+        "Actual principal ledger conservation and identity-split invariance"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-OWNERS",
+      "requiredEvidence": [
+        "Delegated consensus owner separation",
+        "Governance-eligible non-consensus positions retained in G",
+        "Authenticated history instead of caller flags"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-PENDING",
+      "requiredEvidence": [
+        "Pending principal contributes no current QC",
+        "Actual requested/accepted/effective client state distinction"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-HANDOFF",
+      "requiredEvidence": [
+        "Boundary height old set and H+1 new set",
+        "No-intersection and key-rotation history",
+        "Complete F1 transition and recovery model/professional review"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-ORDER-REPLAY",
+      "requiredEvidence": [
+        "Common same-block request ordering",
+        "Idempotent request, release and reward claims",
+        "F3 failed-versus-invalid accounting"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-ADMISSION",
+      "requiredEvidence": [
+        "Integer log powers/below powers, exact ceiling and equal threshold",
+        "Overflow rejection",
+        "Same authenticated N/S and all networks loadable parameters"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-GRACE",
+      "requiredEvidence": [
+        "Increase overlap/grace expiration",
+        "Decrease no automatic restore",
+        "Unsupported or contradictory schedules rejected"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-OFFLINE",
+      "requiredEvidence": [
+        "Ordinary offline never reduces principal",
+        "QC subset omission not absence proof",
+        "Deterministic qualification/reward records and restoration"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-EVIDENCE",
+      "requiredEvidence": [
+        "Valid/forged/expired conflict evidence",
+        "Legal cross-view and cross-phase negative cases",
+        "Equivalent evidence deduplication and historical key verification"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-RESPONSIBILITY",
+      "requiredEvidence": [
+        "Self and delegated historical liability",
+        "Later unrelated position isolation",
+        "Exit/key rotation/responsibility retention"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-PENALTY",
+      "requiredEvidence": [
+        "Selected p/q, base, rounding, cumulative cases",
+        "No responsible-balance overdraw",
+        "Destination/burn and supply conservation"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-RELEASE",
+      "requiredEvidence": [
+        "Offense-specific evidence validity, ACTIVE admission, post-removal responsibility retention and earliest release",
+        "Unbond plus multiple proposal locks",
+        "No duplicate release after fault/restart"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-SNAPSHOT-LOCK",
+      "requiredEvidence": [
+        "Fixed snapshot versus later exit/release/slash",
+        "Lawful lock at actual vote without replacing fixed weight/G",
+        "Unvoted principal never automatically locked"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-ECONOMICS",
+      "requiredEvidence": [
+        "Complete integer mint/reward/fee/commission/burn functions",
+        "Allocation, residue and cumulative supply conservation",
+        "Actual claim success/failure rights"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-CLOSE",
+      "requiredEvidence": [
+        "Wallet close preserves stake, proposal locks, vesting and rewards",
+        "Recipient minimum-balance handling retains claim"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-RESOURCES",
+      "requiredEvidence": [
+        "Budget exhaustion atomic rejection",
+        "Complete proof pagination and no denominator pruning",
+        "History retain/prune obligations"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-MAINNET",
+      "requiredEvidence": [
+        "Missing actual metadata/allocation/beneficiary/vesting startup rejection",
+        "Explicit unvested staking and voting rights",
+        "Separate all network configurations"
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F4-A-PRODUCT",
+      "requiredEvidence": [
+        "Real node transactions, certified state, fault recovery and multivalidator execution",
+        "Android/iOS native wallet/admin actual positions, requests, fees and once-per-action signing",
+        "Named consensus/economic/funds professional review"
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F4-B01",
+      "blocking": true,
+      "detail": "Production position/validator/owner IDs, authenticated registration/rotation nonce/history and partial exit/split semantics remain undefined.",
+      "closeWhen": "F2/F3/F4 exact schemas, ownership, replay and inherited responsibility vectors reviewed."
+    },
+    {
+      "id": "F4-B02",
+      "blocking": true,
+      "detail": "Lifecycle governance qualification and lawful actual voting locks after snapshot principal release/slash are unresolved; fixed weight/G and no blanket lock must remain.",
+      "closeWhen": "F4/F5 consistent transitions with explicit released/slashed snapshot branch and funds review, without inventing denial or replacement principal rights."
+    },
+    {
+      "id": "F4-B03",
+      "blocking": true,
+      "detail": "Activation batch/cutoff, rise/fall adjustment, grace overlap, restore and empty-set prevention are unfilled and safety sensitive.",
+      "closeWhen": "Loadable parameters, deterministic schedule vectors and complete F1 handoff/liveness review."
+    },
+    {
+      "id": "F4-B04",
+      "blocking": true,
+      "detail": "Evidence classes/bytes/history/deduplication/windows, penalty ratio/base/rounding/destination remain unselected.",
+      "closeWhen": "Forbidden relation, uniquely responsible proportional accounting and professional principal-risk review."
+    },
+    {
+      "id": "F4-B05",
+      "blocking": true,
+      "detail": "Ordinary unbond value, evidence admission validity versus post-removal responsibility retention, and layered governance release accounting remain candidate.",
+      "closeWhen": "All height edges including ACTIVE evidence without artificial delay, distinct/repeated evidence and overlapping locks plus once-only fault recovery."
+    },
+    {
+      "id": "F4-B06",
+      "blocking": true,
+      "detail": "Fair participation evidence and offline reward/pause/restoration windows are missing; a single QC subset is insufficient absence proof.",
+      "closeWhen": "Replayable records, opportunity denominator, proof availability, resource and safety review."
+    },
+    {
+      "id": "F4-B07",
+      "blocking": true,
+      "detail": "Issuance/reward/commission/fee/burn functions and complete network economic values remain unfilled.",
+      "closeWhen": "Exact integer functions, conservation/residue vectors and loadable validated network configs."
+    },
+    {
+      "id": "F4-B08",
+      "blocking": true,
+      "detail": "Actual mainnet supply, allocations, beneficiaries, vesting and unvested rights are undecided.",
+      "closeWhen": "User determines real rights; public validated config and startup/release evidence."
+    },
+    {
+      "id": "F4-B09",
+      "blocking": true,
+      "detail": "Common system order, atomic ledger recovery, trusted snapshots, history retention and resource specification remain incomplete.",
+      "closeWhen": "F3/F5/F7 coordinated rules, actual failure/native evidence and named professional review."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Complete height-specific old-to-new set handoff, locks/finality/recovery and empty-set safety",
+        "Actual forbidden conflict classes and fair participation evidence"
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Exact action/evidence/registration wire and signing purposes",
+        "Authenticated historical BLS key/PoP/owner mapping and stable IDs",
+        "Integer widths, proof commitments, pagination and replay nonce"
+      ]
+    },
+    {
+      "domain": "F3",
+      "requirements": [
+        "Actual wallet balance debit/credit, transaction nonce, fees and failure accounting",
+        "Close preserves external rights; failed recipient credit preserves legitimate claim",
+        "One supply commitment and exact native amount domain"
+      ]
+    },
+    {
+      "domain": "F5",
+      "requirements": [
+        "Fixed proposal end-state snapshots, owner governance and full G",
+        "Actual participant locks layered with unbond/evidence without blanket snapshot locks",
+        "Released/slashed snapshot principal branch and same-height system ordering",
+        "Parameter upgrades cannot rewrite existing snapshot/schedule rights"
+      ]
+    },
+    {
+      "domain": "F6",
+      "requirements": [
+        "Native asset and execution layer accounting/resource integration",
+        "Quotation snapshot includes each eligible principal once but is distinct from QC and governance"
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "Atomic recoverable principal/snapshot/evidence/claim transitions",
+        "Authenticated history, trusted checkpoint/freshness and retention",
+        "Local safety HALT does not remove global weight"
+      ]
+    },
+    {
+      "domain": "F8",
+      "requirements": [
+        "Wallet/admin display requested versus effective, principal versus reward and actual exit locks",
+        "Specific user signed registration/stake/delegate/exit/claim actions",
+        "No artificial yields, balances, online penalties or signing authorization from management login"
+      ]
+    }
+  ]
+}

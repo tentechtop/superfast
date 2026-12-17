@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "status": "two_old_regressions_and_one_fixed_related_execution_recorded",
+  "scope": "Finite author Linux/race evidence, not independent or professional acceptance",
+  "environment": {
+    "linux": "/tmp/superfast-consensus-boundary-20261016-UudEe6",
+    "go": "1.24.6",
+    "zig": "0.14.1",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "1",
+    "race": true,
+    "privateCachesOnly": true,
+    "downloads": 0,
+    "installs": 0,
+    "sourceCacheReadOnly": "/tmp/superfast-consensus-core-20261016-NXw3Le"
+  },
+  "old": {
+    "sourceBasis": "021 owner-fixed eight preimages, exact matching 020 dependency snapshot, plus the new kernel_test.go only",
+    "fixedPreimageBasis": {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/preparation.json",
+      "bytes": 4682,
+      "sha256": "147dfadb6d2a14587f2b258eba6f8a0065810fa4b4143b5c42eb5e15df6316ab"
+    },
+    "regressionInput": {
+      "path": "tests/protocol/consensus-core-candidate/kernel_test.go",
+      "bytes": 20501,
+      "sha256": "9536396c61393ab1199b758b35374b548a6f09422124196c7141792e93c8457a"
+    },
+    "binary": {
+      "path": ".build/consensus-core-boundary-fix-2026-10-16/runtime-before-01/consensus-boundary.test",
+      "bytes": 8014832,
+      "sha256": "580fcdcd423f097ed20b72a4d53085d475747c29fe672f9768413f89b7069e85"
+    },
+    "executions": [
+      {
+        "selector": "^TestBoundaryErrorIsPanicIsContained$",
+        "executions": 1,
+        "exitCode": 1,
+        "signal": null,
+        "spawnError": null,
+        "timeoutObserved": false,
+        "diagnostic": "=== RUN   TestBoundaryErrorIsPanicIsContained\n    kernel_test.go:105: external error Is panic escaped Persist\n--- FAIL: TestBoundaryErrorIsPanicIsContained (0.08s)\nFAIL"
+      },
+      {
+        "selector": "^TestPendingConflictRevokesPreparedRequest$",
+        "executions": 1,
+        "exitCode": 1,
+        "signal": null,
+        "spawnError": null,
+        "timeoutObserved": false,
+        "diagnostic": "=== RUN   TestPendingConflictRevokesPreparedRequest\n    kernel_test.go:216: pending conflict was ignored and the old candidate still passed Recheck\n--- FAIL: TestPendingConflictRevokesPreparedRequest (0.07s)\nFAIL"
+      }
+    ],
+    "old020GroupsExecuted": 0,
+    "normalExpectedGoFailures": true,
+    "platformRejection": false
+  },
+  "fixed": {
+    "executions": 1,
+    "selector": "^Test",
+    "exitCode": 0,
+    "topLevelPass": 28,
+    "nestedPass": 79,
+    "dataRaceWarnings": 0,
+    "newTopLevelGroups": 14,
+    "affectedPriorSamePackageGroups": 14,
+    "binary": {
+      "path": ".build/consensus-core-boundary-fix-2026-10-16/runtime-after-01/consensus-boundary.test",
+      "bytes": 8041656,
+      "sha256": "2560b89411c8bd04c3a6bf2df78c6808dc42f6e2cbedc8d20aaa664d1c729752"
+    },
+    "singleActualAckConflictRaceObserved": "ACK before conflict",
+    "interleavingsExhaustive": false,
+    "note": "Nested PASS entries belong to the same 28 tests; one barrier race observed one serial order only"
+  },
+  "inputs": {
+    "beforeStagedFiles": 90,
+    "fixedStagedFiles": 90,
+    "selectedFixedNonstandardCompilerFiles": 93,
+    "selectedFixedNonstandardPackages": 28,
+    "standardPackagesBoundToPinnedToolchain": 118,
+    "stagedBeforeAfterMismatch": 0,
+    "selectedCompilerBeforeAfterMismatch": 0,
+    "currentSourceMismatchAtSummary": 0,
+    "changes": [
+      {
+        "path": "tests/protocol/consensus-core-candidate/kernel_test.go",
+        "beforeSha256": "9536396c61393ab1199b758b35374b548a6f09422124196c7141792e93c8457a",
+        "afterSha256": "65e0f4b3b670cf64c71524c2c54a2e4f5cf692549cc8430e6a56311f6d40ceb8"
+      },
+      {
+        "path": "tests/protocol/consensus-core-candidate/kernel.go",
+        "beforeSha256": "90c073281b2b7dff7912cb1003efc66158a40155002f118013dff780ab84ccfc",
+        "afterSha256": "94bbbfad901b5faa4ed556db3b21fd7a754d70060f4dccad43e6a8f24108f960"
+      },
+      {
+        "path": "tests/protocol/consensus-core-candidate/README.md",
+        "beforeSha256": "5e7aed0644e2ed2512b1317d8861bfdc4e29a56b677f32771708ba57046d2691",
+        "afterSha256": "53285970794d255d71b157a1962abf45df311872066a18bb845c98d66be62838"
+      },
+      {
+        "path": "tests/protocol/consensus-core-candidate/responsibility.go",
+        "beforeSha256": "2bde10e17b508ab89fb2415a6a393385413f69f91ec5a3e9ad08349d23d8da5f",
+        "afterSha256": "00f9d095393c8470495792b7b6ce7fe6898e82cbde39efe878dd1ff5f966fb22"
+      }
+    ]
+  },
+  "commandRawAssociationsVerified": 35,
+  "records": [
+    {
+      "path": "runtime-before-01-result.json",
+      "sha256": "9f43dbe8d6cfc57284b9f81f168f71f4dc97151125f833f626a8c6433560f200"
+    },
+    {
+      "path": "runtime-after-01-result.json",
+      "sha256": "e0943bee46b7948c4602ec787adc1d86c6978ac687d7cb994226df10d830645a"
+    },
+    {
+      "path": "runtime-before-01-execute-1.stdout.raw",
+      "sha256": "ac78a9d333ca6747cdf5296595b56d4359ec92d92f6a131f662e2e70a7593dfe"
+    },
+    {
+      "path": "runtime-before-01-execute-2.stdout.raw",
+      "sha256": "7e4a29ba7612b7f910fbc7d8b3b04765f17c8112cc39f4c048858f6486a36c5f"
+    },
+    {
+      "path": "runtime-after-01-execute-1.stdout.raw",
+      "sha256": "3114c46bdb4f234f2cd3ef236a76de161780037399dd7f22fea284e0d1b77dc3"
+    },
+    {
+      "path": "runtime-after-01-execute-1.stderr.raw",
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "runtime-after-01-source-manifest.json",
+      "sha256": "07497a7069b676a1c7bf03a4f166d2a4a40cc5dfbedc96b017f5ec75c0f3efca"
+    },
+    {
+      "path": "runtime-format-after-result.json",
+      "sha256": "431862c3c7fdfdf34d890a58893b647db6793894c1a5fff6f493db0f44233755"
+    },
+    {
+      "path": "regression-association.json",
+      "sha256": "2016eb7f509151814a92ffe2a7a37f75ba4e1818174784640c7bc594649c2f58"
+    }
+  ],
+  "stderr": "Existing WSL host proxy/NAT startup diagnostic retained; no fixed Go test or race diagnostic",
+  "externalOldSuitesExecuted": 0,
+  "notRun": [
+    "real durable consensus responsibility adapter",
+    "wallet015/F001",
+    "C/JNI/auth/device",
+    "external crypto/models/node suites",
+    "live P2P/production consensus/finality/funds",
+    "professional/full freeze"
+  ],
+  "producerSha256": "3147dff92846ca29b3ed335b831fdea6d946695ad8e677fd695052bbbf46ed1f"
+}

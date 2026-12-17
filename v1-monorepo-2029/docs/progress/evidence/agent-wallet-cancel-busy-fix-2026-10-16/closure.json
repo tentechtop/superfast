@@ -1,0 +1,528 @@
+{
+  "at": "2026-10-16T06:42:14.835Z",
+  "batch": "AGENT-WALLET-CANCEL-BUSY-FIX-20261016",
+  "dispatch": "MANAGER-WALLET-016",
+  "stage": "ui_busy_ownership_fixed_targeted_js_static_passed_independent_review_pending",
+  "sources": [
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251",
+      "lfSha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "packages/wallet-ui/src/agentWork.ts",
+      "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e",
+      "lfSha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e"
+    },
+    {
+      "path": "tests/agent-wallet-actions-cancel-busy.test.cjs",
+      "sha256": "4a4402fda1f26123ca2da1c9f14c11a6a2233c5ab6687d2bc2417861bcf609b5",
+      "lfSha256": "4a4402fda1f26123ca2da1c9f14c11a6a2233c5ab6687d2bc2417861bcf609b5"
+    }
+  ],
+  "original014Closure": {
+    "path": "docs/progress/evidence/agent-wallet-actions-2026-10-16/closure.json",
+    "sha256": "b5afcf3d91b5381ac26e3b3df3bed516bfe3c61c3d34957ff1cbe26166ea1f41"
+  },
+  "original027Review": [
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/findings.json",
+      "sha256": "86fd7c58039522bd73d5137d33d15b766669a84a3f147f39501d2a98b71d7a7d"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/report.md",
+      "sha256": "56ad2691b45d2640bb1539de1cceb8f73946817a4fe8b2a2cacebbfe50726c5e"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/review-result.json",
+      "sha256": "ecb915c9b7eb87f26af5f806f7d2fa1f165c2cbd5fcdab202987cad3d303871c"
+    },
+    {
+      "path": "docs/progress/collaboration/node-infra/reviews/agent-wallet-actions-quality-20261016/source-manifest.json",
+      "sha256": "054a29fc82b2ad9d5e1c062448e88bf09b6a29fbcffbb2992486fca3df089959"
+    }
+  ],
+  "productionChange": "UI waiting has an opaque owner;five storage entry points begin/finish their own owner;stop cancels UI waiting but not native CAS/workWriteBusy;finish ignores stale owner;setup reconciles state even if unmounted cleanup skipped setter;result epoch checks retained",
+  "ownershipAndFunds": "Public task/UI state only;existing CAS fence unchanged,no new financial authority or storage contract",
+  "history": {
+    "old027": {
+      "metadata": {
+        "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-before.metadata.json",
+        "sha256": "561c70d691d8b9cb244cce29ce8e84e0c8ab6d480da8319f6ee5f1b8d8d238c4"
+      },
+      "disposition": "four expected bug witnesses;exit0 means old stuck-busy reproduced,not repaired acceptance"
+    },
+    "firstRepair": {
+      "metadata": {
+        "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after.metadata.json",
+        "sha256": "e7f90fdc5426b52999c31c96cf817946a0ca86c4f7295fa15ce6f42831a0ffdf"
+      },
+      "disposition": "6 tests/5pass/1fail;actual same-ref effect cleanup/setup residual busy;source/test snapshots retained"
+    },
+    "final": {
+      "metadata": {
+        "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after-final.metadata.json",
+        "sha256": "7022a6e1cd4c4ece61918adcb335e4b6e846dbffaeff40b298b880478577b9f3"
+      },
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "followup": {
+      "metadata": {
+        "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-followup-final.metadata.json",
+        "sha256": "7e88786094fce14d1ee41c7565b06f6c9d8d12b827106fb67876d89c94d742d1"
+      },
+      "pass": 1,
+      "scope": "Only expanded first test:actual subsequent changeWork CAS uses reread revision23 and accepts24;seven unchanged tests not rerun;prior8-pass snapshot retained"
+    },
+    "initialStatic": "earlier source had passing TS/lint/two Metro+Hermes;retained as intermediate evidence only,final checks rerun after proven lifecycle defect repair"
+  },
+  "finalChecks": [
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/typecheck.final.metadata.json",
+      "sha256": "0272c3ec6b55326c0c2f1f5be92d6dd17e93aec3cb2a6fdebffb9cfc44465bfb"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/changed-lint.final.metadata.json",
+      "sha256": "5cb4c2f8ec7e11a58c86d01bbf073718b06b108fa6b21778f3fe7bbf35570bb0"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Metro.final.metadata.json",
+      "sha256": "6534975fb4cafc3b5d62558729537b01cee4d2679190d9f27b6572b1c2c7f960"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Hermes.final.metadata.json",
+      "sha256": "61ec9d051d318c6e10c432d9884f637a7f35665feec4226dc5ac2a42afa791db"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Metro.final.metadata.json",
+      "sha256": "19a498aed2c4c3487718da4e8cc97df26a2a6e49b07a792bc8d8bf34a080a910"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Hermes.final.metadata.json",
+      "sha256": "9d8312c1c25ab13e7da782190d73bc0c7e43a043a1be03d57a90810aba43f303"
+    }
+  ],
+  "bundleArtifacts": [
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/wallet/index.android.bundle",
+      "sha256": "7797cb1e644311e8782345551c15629804f02b70b70fadfbb354f18639209e5c"
+    },
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/wallet/index.android.bundle.map",
+      "sha256": "53a7ec7f9b5168bb83a8c45ba449b631d3379283b7dd96168098db87903f2676"
+    },
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/wallet/index.android.hbc",
+      "sha256": "9684c1e82c881cd0be9c13b7c4b463fda8112e2d6215ddaa3c08a89e59768289"
+    },
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/admin/index.android.bundle",
+      "sha256": "b565c63fa8aef5d2ca4e570004d89989a775786a999cec187743faafddb89195"
+    },
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/admin/index.android.bundle.map",
+      "sha256": "5844a1bfbf614048c3896bf2d254a6cc9b52d9854d62509def6a7ed924474e09"
+    },
+    {
+      "path": ".build/agent-wallet-cancel-busy-fix-2026-10-16.final/admin/index.android.hbc",
+      "sha256": "6016d1c53cd93984b16b6c7e0936b6cef1665193f98c872fd9bd54375801c348"
+    }
+  ],
+  "sourceMapBindings": [
+    {
+      "product": "wallet",
+      "matched": [
+        {
+          "path": "packages/wallet-ui/src/agentWork.ts",
+          "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e",
+          "index": 549
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251",
+          "index": 544
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWalletApp.tsx",
+          "sha256": "81763daa6e98fb59fad589fba1da415b16033d1988323f74d35bdad69f7ad241",
+          "index": 533
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWorkPanel.tsx",
+          "sha256": "edacefbb301012f98a10a885c618b09dd56c348a87f2aff02e9b318306335807",
+          "index": 557
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256": "d6da9247f7105f9fd721d5aa8f689b2ba1fdcf3bd9009d5f9ec284e91d997e96",
+          "index": 523
+        },
+        {
+          "path": "packages/wallet-ui/src/agentWalletActions.ts",
+          "sha256": "151da866bae1485cf45c6330f36a0c7cbd5b633c76a4e1f490b9206239cfb257",
+          "index": 551
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWalletActionCards.tsx",
+          "sha256": "0b1913b8643c7fd68e339889ed09c71c786b9460701b1a467f7d83cbf277826b",
+          "index": 558
+        }
+      ]
+    },
+    {
+      "product": "admin",
+      "matched": [
+        {
+          "path": "packages/wallet-ui/src/agentWork.ts",
+          "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e",
+          "index": 546
+        },
+        {
+          "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+          "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251",
+          "index": 541
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWalletApp.tsx",
+          "sha256": "81763daa6e98fb59fad589fba1da415b16033d1988323f74d35bdad69f7ad241",
+          "index": 530
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWorkPanel.tsx",
+          "sha256": "edacefbb301012f98a10a885c618b09dd56c348a87f2aff02e9b318306335807",
+          "index": 554
+        },
+        {
+          "path": "packages/wallet-ui/src/index.ts",
+          "sha256": "d6da9247f7105f9fd721d5aa8f689b2ba1fdcf3bd9009d5f9ec284e91d997e96",
+          "index": 520
+        },
+        {
+          "path": "packages/wallet-ui/src/agentWalletActions.ts",
+          "sha256": "151da866bae1485cf45c6330f36a0c7cbd5b633c76a4e1f490b9206239cfb257",
+          "index": 548
+        },
+        {
+          "path": "packages/wallet-ui/src/AgentWalletActionCards.tsx",
+          "sha256": "0b1913b8643c7fd68e339889ed09c71c786b9460701b1a467f7d83cbf277826b",
+          "index": 555
+        }
+      ]
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Hermes.final.metadata.json",
+      "sha256": "9d8312c1c25ab13e7da782190d73bc0c7e43a043a1be03d57a90810aba43f303"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Hermes.final.raw.txt",
+      "sha256": "a0c600e68a286dfcdff1321a241244f8ffb601500b43f5877024d97dc94483a6"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Hermes.metadata.json",
+      "sha256": "9b0297337b3618f0438e26e79b1e960dcec303cc07956e7b92d8128af24bb0dc"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Hermes.raw.txt",
+      "sha256": "83b3b6b6fec318d016989bbbd8ee7d58706bf925d4e6f4a919e5d42b4a97002a"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Metro.final.metadata.json",
+      "sha256": "19a498aed2c4c3487718da4e8cc97df26a2a6e49b07a792bc8d8bf34a080a910"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Metro.final.raw.txt",
+      "sha256": "b62fb8649e561a5bc2deb1a6b4a944786a749f054227323e8633d17c5fec141e"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Metro.metadata.json",
+      "sha256": "405772219acd721dba6924af89f961f4df2cbb19a3e87b58fc27e48e688cfd66"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/admin-Metro.raw.txt",
+      "sha256": "2dc1bee04a3ddbb3756bf91dcf75c6bae74c7637d938f83315ef260ff954ef94"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.after-final.ts.snapshot",
+      "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.after-first.ts.snapshot",
+      "sha256": "5ada263bced7c0bd2cc53a03375f2596efb67f0587d5522e263563e8d8763608"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.followup-final.ts.snapshot",
+      "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.ts.before",
+      "sha256": "f26facd59135838f9067b774f35beeda5a4a3325a8f8d8032ca45301d9bafa13"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.ts.diff",
+      "sha256": "8c82414fd4e1cb5d5c3e090917cfd2f9b5f245a172733d96541d7a3bfb4e0892"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/agentWork.ts.fixed.snapshot",
+      "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.after-final.tsx.snapshot",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.after-first.tsx.snapshot",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.followup-final.tsx.snapshot",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.tsx.before",
+      "sha256": "110a37ce853b28ef2b100f1efda3d0b681a4bac3ab49817a72357c5d3762fc1a"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.tsx.diff",
+      "sha256": "e1e1820930a7d6cfcae6107a569aa43ad2a8eefd108f85a970abbe7a40222748"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/AiChatPanel.tsx.fixed.snapshot",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/audit-handler-evidence.cjs",
+      "sha256": "61a81f1bf4327fca1bbc26bba7a1115e7c7c5a06aeb48e1e9275bab42e83b174"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/audit-handler-followup-final.cjs",
+      "sha256": "7034dce4de0271cc04c544e1a8eb4c895c89443bc3db147b28768fde13dda0ba"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/begin.cjs",
+      "sha256": "99aaeffe954f2970d3f58c9f2bb5fd10bb00120c1874715b77c208d8653917e7"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/cancel-busy.after-final.test.cjs.snapshot",
+      "sha256": "0b0c48ebff8093b1b207bc2296440b7e773beb8b0e440a10984b436d332db40d"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/cancel-busy.after-first.test.cjs.snapshot",
+      "sha256": "7349c06a1ede318bd5b0ef07378d97054af2440622fc3381fe7e3a27884a07bf"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/cancel-busy.before-effect-setup-test.cjs.snapshot",
+      "sha256": "4dc15bbbe90af6e11011743ca2b8284914b65f286f29278deaccdda766445776"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/cancel-busy.followup-final.test.cjs.snapshot",
+      "sha256": "4a4402fda1f26123ca2da1c9f14c11a6a2233c5ab6687d2bc2417861bcf609b5"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/changed-lint.final.metadata.json",
+      "sha256": "5cb4c2f8ec7e11a58c86d01bbf073718b06b108fa6b21778f3fe7bbf35570bb0"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/changed-lint.final.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/changed-lint.metadata.json",
+      "sha256": "0c6cd4eb7a77ab97099bbffb9426afa98c4b4077d1553dc7a10196af67b60026"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/changed-lint.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/close.cjs",
+      "sha256": "2a469575046906ae2097a08c254031e893a371cc3c3c2ab187ece01ead9a0544"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/current-before.json",
+      "sha256": "492e6f34b395eed55bb9bb17d1a0e3b6f70a43662c9f8de47769cbb6644446ec"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handler-evidence-audit.json",
+      "sha256": "336157e24b8ad060a608df6a6ab751fad23964443f0a6c00e1afc898d90f70c5"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handler-followup-final-audit.json",
+      "sha256": "48073b4a939e1925c357015919c1e6968ca017b4900444870caf9f6c092c979c"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after-final.metadata.json",
+      "sha256": "7022a6e1cd4c4ece61918adcb335e4b6e846dbffaeff40b298b880478577b9f3"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after-final.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after-final.stdout.raw.txt",
+      "sha256": "780e8159ff4cec70a0b733c4cd78271baff04d523f492b322eeb5072adf5c7fb"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after.metadata.json",
+      "sha256": "e7f90fdc5426b52999c31c96cf817946a0ca86c4f7295fa15ce6f42831a0ffdf"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-after.stdout.raw.txt",
+      "sha256": "bc201a1a3adc9e12fc3a4ecfa8ff02566fac16a3a7701eda2692135a68829f87"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-before.metadata.json",
+      "sha256": "561c70d691d8b9cb244cce29ce8e84e0c8ab6d480da8319f6ee5f1b8d8d238c4"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-before.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-before.stdout.raw.txt",
+      "sha256": "a444918c80cb293027aa9f21d2ee3bd9ddac2560519f4dc598fc02bd6729a2f9"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-followup-final.metadata.json",
+      "sha256": "7e88786094fce14d1ee41c7565b06f6c9d8d12b827106fb67876d89c94d742d1"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-followup-final.stderr.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/handlers-followup-final.stdout.raw.txt",
+      "sha256": "9fb24077e23de905debc2e1a622b7cabe7377880575150878f45c22f258db264"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/manifest-before.json",
+      "sha256": "bfe0d2705412544f78ced54c5424277493824002aba2eb78f471fbf7e4514394"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/peer-review.json",
+      "sha256": "9a24b55d9b77747db235548086daf0a47721b6b3f7eb0aece1c142b65c8bd4f8"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/pending-registration.json",
+      "sha256": "6cd0d857d3713a972378284bc8c76231075e83c16792429e1a21736ab106d078"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/preimages.json",
+      "sha256": "e3a56d84473ce583d9f1f2b580b90dce6c86e8a80d4777c36c6d548b85a4dde5"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/prepare.cjs",
+      "sha256": "17faca8cba804753440d03d3bd48561a8fdf7a030ac32c5880a9ed14f165f183"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/run-handler-followup-final.cjs",
+      "sha256": "1f491e3b63b2cc7d563306041ad12803546a37f51eee34209f347ea71dafdcb5"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/run-handler-followup-final.cjs.snapshot",
+      "sha256": "1f491e3b63b2cc7d563306041ad12803546a37f51eee34209f347ea71dafdcb5"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/run-handler-tests.after-final.cjs.snapshot",
+      "sha256": "5ceca9d85450310facd4cca2ad33338d726c7c6aa3f0a25a9bc7346c589533de"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/run-handler-tests.before.cjs.snapshot",
+      "sha256": "a4ee08c9757439d540f29d5c98f13e47d7fbfba3fb141144bcc5b2548ea7bb09"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/run-handler-tests.cjs",
+      "sha256": "5ceca9d85450310facd4cca2ad33338d726c7c6aa3f0a25a9bc7346c589533de"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/source-snapshot-before.json",
+      "sha256": "578c7431f1e8be5a57c283c6c15cd6d0531be6ec443b2fc2b2211afb52081126"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/typecheck.final.metadata.json",
+      "sha256": "0272c3ec6b55326c0c2f1f5be92d6dd17e93aec3cb2a6fdebffb9cfc44465bfb"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/typecheck.final.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/typecheck.metadata.json",
+      "sha256": "d62daf504b92dfde2bf2c63c21c14ec4b03b749a4354f59c75514127053099d7"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/typecheck.raw.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/verify.cjs",
+      "sha256": "c8e02b7ff9ae8794b0329c3713e8082e7efacc7beeb1137f98549d341f415428"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Hermes.final.metadata.json",
+      "sha256": "61ec9d051d318c6e10c432d9884f637a7f35665feec4226dc5ac2a42afa791db"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Hermes.final.raw.txt",
+      "sha256": "37def034aa162e515efe4410f6648d4fe66cb05712439cea5fdc944f710c75b8"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Hermes.metadata.json",
+      "sha256": "46c47a9cf4e346a9534d5418528ecd86464082c7729f327e57cec8413a84b152"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Hermes.raw.txt",
+      "sha256": "9a42d59107249285cf217ef647f8b1ea62198edd2ae573a73fdc6846917f080a"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Metro.final.metadata.json",
+      "sha256": "6534975fb4cafc3b5d62558729537b01cee4d2679190d9f27b6572b1c2c7f960"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Metro.final.raw.txt",
+      "sha256": "dd6052bdaf99c8f16f1aca8c2aa0a07c2df82a6c536e6c9ef316db7f0fce59ba"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Metro.metadata.json",
+      "sha256": "c754f6520359b1303c64f7a3717386cfc2922aa3027f2d092c890d62c50420ae"
+    },
+    {
+      "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/wallet-Metro.raw.txt",
+      "sha256": "610ee90815f8efe0bd1b2d38b9874a97c2b2fa0be8b33157f20c9295db94c1f8"
+    }
+  ],
+  "review": {
+    "internal": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/peer-review.json",
+    "independentFixed016": "pending manager followup;original027 needs_changes is not overwritten",
+    "professional": "not_run"
+  },
+  "executionBoundary": "AST-extracted production handlers/public busy,cancel,reload and lifecycle callbacks with actual shared helpers and controlled refs/setState/public Promise fixtures;not React renderer/AppState events/native CAS/device",
+  "notRun": [
+    "old domain12/old unaffected business suites",
+    "Go/C/original015",
+    "real model/API/credential access",
+    "ADB/APK/device/React rendering/native storage/funds",
+    "remote CI/Windows delivery"
+  ],
+  "pendingRegistration": {
+    "path": "docs/progress/evidence/agent-wallet-cancel-busy-fix-2026-10-16/pending-registration.json",
+    "sha256": "6cd0d857d3713a972378284bc8c76231075e83c16792429e1a21736ab106d078"
+  },
+  "globalManifestAndSnapshotUnchanged": true,
+  "handoffSync": "deferred until fixed016 independent review",
+  "handoffCheck": "not repeated;014 known stale generated-view exit1 retained,not claimed passed",
+  "F001": "open",
+  "original015Retried": false,
+  "B_SEC": "open",
+  "fullProtocolFrozen": false,
+  "fundsEnabled": false,
+  "softwareVersion": "0.0.1",
+  "milestoneCompleted": false
+}

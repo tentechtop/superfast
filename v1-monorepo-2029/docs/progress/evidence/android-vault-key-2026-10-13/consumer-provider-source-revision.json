@@ -1,0 +1,75 @@
+{
+  "format": "superfast.f8.android-vault-key-provider-source-revision.v1",
+  "recordedAtUtc": "2026-10-13T12:29:18.8227439Z",
+  "actualRevisionValidation": "not_run",
+  "unchangedGuardPolicyAndCryptoConditions": true,
+  "priorActualObservation": {
+    "result": "failed",
+    "stream": "actual-r3-device-run.stdout.raw",
+    "outerCode": "UNEXPECTED_EXCEPTION",
+    "originalExceptionCauseObserved": false,
+    "deviceSecure": false,
+    "reusableInputGuards": 21,
+    "preparedBoth": true,
+    "bootstrapComplete": true,
+    "passedAssertions": 22,
+    "threadAndMainLooperBefore": "both null"
+  },
+  "sourceInspection": {
+    "sourceCalls": [
+      "Security.addProvider(new AndroidKeyStoreProvider())",
+      "insert/add AndroidKeyStoreBCWorkaroundProvider"
+    ],
+    "method": "public static void install()",
+    "sdk": 36,
+    "thisDoesNotProveOriginalAbortCause": true,
+    "class": "android.security.keystore2.AndroidKeyStoreProvider"
+  },
+  "changed": [
+    "test-only inspect/register official missing framework provider with actual before/after class and stage",
+    "bounded public exception class/method diagnostic on any outer public-test exception",
+    "optional second argument --security-continuation skips only 21 already passed input guards and rereads actual Keyguard",
+    "README/plan explain test-only initialization and selective continuation"
+  ],
+  "guardsSkippedAreNotClaimedExecuted": true,
+  "compilerDeviceCommandsRunByThisAuthor": false,
+  "productionAdapterEdited": false,
+  "realSecretsAuthenticationDeletion": false,
+  "bindings": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\android-vault-key-2026-10-13\\consumer-before-provider.java.snapshot",
+      "sha256": "21bd7063dd3c3ec8298ad1e10918ec8e6d05451e0d38db7fc9c3430e3ab75b7f",
+      "bytes": 18671
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\native\\android-vault-key\\AndroidVaultKeyPublicTest.java",
+      "sha256": "c3d387e9104321cb2f974d70eef21e33ba879937494f13d710e4e5889b505efd",
+      "bytes": 21295
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\native\\android-vault-key\\README.md",
+      "sha256": "7b73020221fd52adfe2974e9ef2136b9f2315330ac2ad7597eb499e2a0012427",
+      "bytes": 3547
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\android-vault-key-2026-10-13\\public-case-plan.json",
+      "sha256": "857ca7dc4d236d3cb66e50ba5566ef2b4251e4a9d524292c9314f6089a371cc5",
+      "bytes": 3876
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\android-vault-key-2026-10-13\\actual-r3-device-run.stdout.raw",
+      "sha256": "9e11b1e222d07be32541dcb424bfe0fc30b77ac0b9d2590a4db3dcaa3b2f933a",
+      "bytes": 3862
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\android-vault-key-2026-10-13\\actual-r3-device-run.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore2/AndroidKeyStoreProvider.java",
+      "sha256": "94330409cc9ccdda914a7c8bf80005634bc2342c3daf5ec5fc3221e9d80bc6e8",
+      "bytes": 20766
+    }
+  ]
+}

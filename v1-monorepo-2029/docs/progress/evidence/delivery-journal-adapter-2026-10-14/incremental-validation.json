@@ -1,0 +1,137 @@
+{
+  "at": "2026-10-14T00:56:39.034Z",
+  "commands": [
+    {
+      "id": "format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/wallet-ui/src/deliveryJournal.ts",
+        "tests/wallet-delivery-journal-cancellation.test.cjs",
+        "docs/protocol-freeze/delivery-journal-adapter-candidate.md"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-format.stdout.raw",
+        "bytes": 116,
+        "sha256": "eab16de79dcd234f67bb008973e97862a6354dde6873eb9664d8213c2b99456a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-format.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "compile",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.shared.json"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-compile.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-compile.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "lint",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/eslint/bin/eslint.js",
+        "packages/wallet-ui/src/deliveryJournal.ts"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-lint.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-lint.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-regression",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        ".build/journal-adapter-cancel-check.cjs",
+        "fixed"
+      ],
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-new-regression.stdout.raw",
+        "bytes": 36,
+        "sha256": "7c1539035433e92ff9a3a03be784c17175deebf85a3b58896f9023f18fe3d134"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/delivery-journal-adapter-2026-10-14/incremental-new-regression.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": "passed",
+  "nativeExecuted": false,
+  "old61Replayed": false,
+  "independentReview": false,
+  "bindings": [
+    {
+      "path": "packages/wallet-ui/src/deliveryJournal.ts",
+      "bytes": 8691,
+      "sha256": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57",
+      "sha256LF": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57"
+    },
+    {
+      "path": "tests/wallet-delivery-journal-cancellation.test.cjs",
+      "bytes": 1549,
+      "sha256": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca",
+      "sha256LF": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca"
+    },
+    {
+      "path": "docs/protocol-freeze/delivery-journal-adapter-candidate.md",
+      "bytes": 3193,
+      "sha256": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9",
+      "sha256LF": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9"
+    }
+  ],
+  "compiledBeforeNewRegression": {
+    "path": ".build/shared/wallet-ui/src/deliveryJournal.js",
+    "sha256": "d3439aa0f3557aa1a00fe85505b2da90eaf3475f5ba6629852e4abe2ebad8585"
+  },
+  "sourceAfter": [
+    {
+      "path": "packages/wallet-ui/src/deliveryJournal.ts",
+      "bytes": 8691,
+      "sha256": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57",
+      "sha256LF": "bc9f95bfa8373a14b8b96e72e8e433526dc4d151af02901d75d25c73f4b4af57"
+    },
+    {
+      "path": "tests/wallet-delivery-journal-cancellation.test.cjs",
+      "bytes": 1549,
+      "sha256": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca",
+      "sha256LF": "d0ba4e8cc82c5836a7d0515823647b9e92e20dc2f9a8fc8daaa1e5404a585bca"
+    },
+    {
+      "path": "docs/protocol-freeze/delivery-journal-adapter-candidate.md",
+      "bytes": 3193,
+      "sha256": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9",
+      "sha256LF": "78c6f783af4ed68d4dca408cf2f1f54cd4d9b585080c3c1f67d21f29957116e9"
+    }
+  ]
+}

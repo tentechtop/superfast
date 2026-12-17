@@ -1,0 +1,66 @@
+{
+  "format": "superfast.f2f3.account-wire-cross-review.v1",
+  "batch": "F2/F3-ACCOUNT-WIRE-20261012",
+  "reviewer": "/root/account_wire_owner",
+  "status": "passed",
+  "reviewedAtUTC": "2026-10-12T10:08:05.6158875Z",
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire_test.go",
+      "sha256LF": "92b0e4c28ec83120323fd8477906cfa2ca840716ebf0b2a691bb11f6d0cbeda5"
+    },
+    {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "sha256LF": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "sha256LF": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "101d59721ec2b2a304038ec226bf4f69e966c525a1a0a361b589a59b3740d0b3"
+    }
+  ],
+  "unresolvedFindings": [],
+  "excludedAuthoredFiles": [
+    "superfas-node/internal/protocol/accountwire/wire.go",
+    "superfas-node/internal/protocol/accountwire/README.md"
+  ],
+  "resolvedFindings": [
+    {
+      "id": "AW-X-01",
+      "phase": "pre-Go static",
+      "issue": "Initial typed Go loader omitted fixture contract, had loose counts and did not check actual empty family IDs",
+      "resolution": "Full 17-field typed contract, 4/63/24 and 12 positive cardinalities, family ID checks before prefixing",
+      "result": "closed; original branch facts unchanged; no Go failure claimed"
+    },
+    {
+      "id": "AW-X-02",
+      "phase": "before final Python replay",
+      "issue": "Initial reference ran six literal anchors only in generation yet emitted literalAnchors=6 in ordinary replay",
+      "resolution": "verify_anchors(corpus) runs in verify() on every replay; exact family counts and nonempty unique IDs fixed",
+      "result": "closed; initial generation source/results retained; original 87 facts unchanged"
+    }
+  ],
+  "checks": [
+    "Written header, 317/285 widths, 17 typed contract fields and complete unsigned fields reviewed",
+    "87 branch facts: 63 decode/24 encode, 12 positive/75 negative; 4 complete declarations",
+    "Complete independent fields/bytes and fixed refusal order checked statically",
+    "Proper-prefix rejection, fresh output/decoded arrays and directional byte budget tests reviewed",
+    "Python consumes written contract and fixture only; no Go source or signing/TxID/ledger logic",
+    "CI new Python/upload plus existing node go test ./... include new package; Linux scope retained"
+  ],
+  "execution": "Static cross-review only; no Go or Python commands executed by this reviewer",
+  "runtimeBoundary": "Algorithm imports standard-library modules; startup _distutils_hack is separately loaded and must remain truthfully bound in actual runtime evidence",
+  "limitations": [
+    "No self-review credited for authored wire.go or README.md",
+    "No professional funds/key/consensus approval",
+    "No funds authorization, transaction ID/signature recovery, account or fee execution",
+    "No remote CI or Android/iOS native safe-signing evidence"
+  ]
+}

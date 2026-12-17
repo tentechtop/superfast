@@ -1,0 +1,39 @@
+PUBLIC_HANDLER_ARTIFACTS .build\agent-wallet-cancel-busy-after-1792132588499-56148
+{"handler":"cancel","outcome":"resolve","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"cancel","outcome":"reject","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"resume","outcome":"resolve","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"resume","outcome":"reject","samePageRead":1,"revision":23,"navigation":0}
+✔ actual action handlers and public cancel release UI busy while preserving the pending CAS fence, then reload same page (16.4165ms)
+✔ related changeWork ownership also releases after public cancellation and does not reuse old cache (3.8891ms)
+✔ old handler finally cannot clear a new read owner busy/status after its CAS fence has drained (4.1998ms)
+✔ actual background and unmount cleanup invalidate pending handler without late setters or navigation (7.053ms)
+✔ the actual production busy helper has exclusive opaque ownership and stale finish is inert (0.6324ms)
+✖ same-ref effect cleanup/setup reconciles UI busy even when the old write fence is still pending (2.6692ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 895.2448
+
+✖ failing tests:
+
+test at tests\agent-wallet-actions-cancel-busy.test.cjs:506:3
+✖ same-ref effect cleanup/setup reconciles UI busy even when the old write fence is still pending (2.6692ms)
+  AssertionError [ERR_ASSERTION]: remounted public busy must reconcile to the inactive owner
+  
+  true !== false
+  
+      at TestContext.<anonymous> (F:\workSpace2029\superfast\tests\agent-wallet-actions-cancel-busy.test.cjs:520:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

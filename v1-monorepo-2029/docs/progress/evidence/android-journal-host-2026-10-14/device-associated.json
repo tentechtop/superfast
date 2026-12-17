@@ -1,0 +1,150 @@
+{
+  "id": "F8-ANDROID-JOURNAL-HOST-20261014",
+  "result": "passed_scoped_saved_app_uid_jni_host_association",
+  "associatedAtUtc": "2026-10-14T06:12:31.271Z",
+  "originalRuntimeReport": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-first.json",
+    "bytes": 111124,
+    "rawSha256": "3aefffa466d7edcd1ac8ab696832226f495ae945869c4e9fa11054c5eda23a95"
+  },
+  "correction": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/foreground-association-correction.json",
+    "bytes": 1307,
+    "rawSha256": "40f5315742d2e4f6e66eae4f42dc17a02a4c5cd145f0310f129be3e2e536700b"
+  },
+  "commandsExecuted": 24,
+  "expectedExitOne": "Post-SIGKILL pidof has no process, expected actual1",
+  "cases": {
+    "suite": 14,
+    "childPrepare": 1,
+    "childReopen": 1,
+    "passed": 16,
+    "failed": 0
+  },
+  "sourceBindings": [
+    {
+      "path": "native/wallet-task-journal/android/CMakeLists.txt",
+      "bytes": 1056,
+      "rawSha256": "bbb639feb35ed06ee2926be91a5daa8f3e278f4d4b275604311e3d357601d336"
+    },
+    {
+      "path": "native/wallet-task-journal/android/jni/task_journal_jni.c",
+      "bytes": 15364,
+      "rawSha256": "d14ece63e822149f4c52f4ead4d207fde3fcd0206ecf024210f65bc3d652c090"
+    },
+    {
+      "path": "native/wallet-task-journal/android/src/main/java/com/superfast/taskjournal/NativeTaskJournal.java",
+      "bytes": 8724,
+      "rawSha256": "8ea0219b3ea6a10b28571de8cb712f718bec10db4e8ee4c3067f7bd10b539813"
+    },
+    {
+      "path": "native/wallet-task-journal/android/README.md",
+      "bytes": 2644,
+      "rawSha256": "79ee34adf078bcba13c6fab4629ef1d3d961283fee3879c1104e3adb0fa95ab3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+      "bytes": 8551,
+      "rawSha256": "167b4a9cd01a416e92defb4b2c743d30df4a93032597c3dc06788f6762972de3"
+    },
+    {
+      "path": "tests/native/task-journal-jni/ProbeReceiver.java",
+      "bytes": 20342,
+      "rawSha256": "2dbdc2662542127f81ba035fc13aed9abc5353a3b7842a64001d6caeb861fd4e"
+    },
+    {
+      "path": "tests/native/task-journal-jni/AndroidManifest.xml",
+      "bytes": 889,
+      "rawSha256": "a5639b0ce599013b1219ee0ef5298a35a3ee88c50365d6065182aea205b9aaea"
+    },
+    {
+      "path": "tests/native/task-journal-jni/backup_rules.xml",
+      "bytes": 671,
+      "rawSha256": "8b55ff5489071bb19a4e89967b604a16c0e4d1e87a2df3c73c64417314a59f22"
+    },
+    {
+      "path": "tests/native/task-journal-jni/README.md",
+      "bytes": 8253,
+      "rawSha256": "a57ea4134d664dd1c4187b8368d34e8878973fc962d4355a89b622524edd366a"
+    },
+    {
+      "path": "tests/native/task-journal-jni/build.mjs",
+      "bytes": 8110,
+      "rawSha256": "fe33198c4d2d840e66c44a119bd83ed8511f361e27a7ce96c6451ce7302633a9"
+    },
+    {
+      "path": ".github/workflows/android-task-journal-host.yml",
+      "bytes": 696,
+      "rawSha256": "d8f6ce8169945f776faf4638612d75a70b4d6c589519c6df68577c4924d6913d"
+    }
+  ],
+  "toolBindings": [
+    {
+      "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "bytes": 6641760,
+      "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+    },
+    {
+      "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "bytes": 92279112,
+      "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+    }
+  ],
+  "sourceObservationMeaning": "Post-failure association-time source/tool observation matches original before bindings; original runtime source-after observation remains preserved. No fabricated new execution time or re-run.",
+  "actualAppUID": 10224,
+  "killedPID": 4412,
+  "reopenedPID": 4523,
+  "actualSIGKILL": true,
+  "completeRecordBytesMatched": true,
+  "childRecordBefore": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-child-record-before.stdout.raw",
+    "bytes": 68,
+    "rawSha256": "20c2d2004d072e0cbb543e42d27ecd7238c711c6df46408dd1bb8b2e40978380"
+  },
+  "childRecordAfter": {
+    "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-child-record-after.stdout.raw",
+    "bytes": 68,
+    "rawSha256": "20c2d2004d072e0cbb543e42d27ecd7238c711c6df46408dd1bb8b2e40978380"
+  },
+  "foregroundBefore": "    topResumedActivity=ActivityRecord{176776951 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t21}",
+  "foregroundAfter": "    topResumedActivity=ActivityRecord{176776951 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t21}",
+  "walletPIDBefore": "3975",
+  "walletPIDAfter": "3975",
+  "foregroundUnchanged": true,
+  "actualNoBackupDirectory": true,
+  "api": "36",
+  "abi": "x86_64",
+  "pageSize": "4096",
+  "publicReports": {
+    "suite": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-suite-report.stdout.raw",
+      "bytes": 4292,
+      "rawSha256": "bb687f62fe82a435b103c92dfa83b798505cb05f7d5518c3fa3c2f766c28ae9f"
+    },
+    "childPrepare": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-child-prepare-report.stdout.raw",
+      "bytes": 843,
+      "rawSha256": "3c5fd7e0fc1ae1bf7ea0bb94429b7d7f171762f82e36c1c55d2c2b619aedeef7"
+    },
+    "childReopen": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/device-child-reopen-report.stdout.raw",
+      "bytes": 851,
+      "rawSha256": "98415632967e806cfab045cf1b0cacaf6d0f7ea49de822953ef177b505479b7a"
+    }
+  },
+  "runtimeABIs": {
+    "x86_64": "passed_new_host_cases_only",
+    "arm64": "not_run"
+  },
+  "allOld377RawPreserved": true,
+  "oldSuitesExecuted": false,
+  "strictFinancialDeliveryRecordIntegrated": false,
+  "rnProductIntegrated": false,
+  "completeWallet": false,
+  "backupRestoreExecuted": false,
+  "physicalPowerLossExecuted": false,
+  "raceDetectorExecuted": false,
+  "signatureAuthorized": false,
+  "fundsAuthorized": false,
+  "professionalApproval": false
+}

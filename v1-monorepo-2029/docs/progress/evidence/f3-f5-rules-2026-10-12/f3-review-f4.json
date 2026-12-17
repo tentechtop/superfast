@@ -1,0 +1,106 @@
+{
+  "format": "superfast.ledger-rule-engineering-review.v1",
+  "version": "0.1.0",
+  "date": "2026-10-12",
+  "reviewer": "/root/f3_rules_owner",
+  "result": "passed",
+  "scope": "Independent static engineering review of another agent's F4 candidate and root's integration document only. F3 is author-owned interface context, not independently approved here. No runtime, ledger model, cryptography, native platform or professional acceptance.",
+  "ready": false,
+  "businessImplementationAllowed": false,
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle-v1.md",
+      "lfSha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704",
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle.inventory.json",
+      "lfSha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c",
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "path": "docs/protocol-freeze/ledger-domain-integration.md",
+      "lfSha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02",
+      "version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "authorOwnedContextBindings": [
+    {
+      "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+      "lfSha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6"
+    },
+    {
+      "path": "docs/protocol-freeze/accounts-transactions.inventory.json",
+      "lfSha256": "09b8ac69df53ffc62cda259e57977bf425f04de0679e2f0f8998b46e6345693d"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F3-REVIEW-F4-01",
+      "priority": 2,
+      "status": "resolved_before_final",
+      "correctionBoundary": "before_root_first_final_material_checks",
+      "problem": "Initial F4 prose allowed p=0 while the punishable-violation inventory required positive p.",
+      "resolution": "Final F4-R12 and F4-P-PENALTY consistently require q > 0 and 0 < p <= q for punishable classes, without selecting any ratio or automatic full confiscation.",
+      "remainingBlocker": "F4-B04: actual classes, ratios, basis, rounding and destinations remain unfrozen."
+    },
+    {
+      "id": "F3-REVIEW-F4-02",
+      "priority": 2,
+      "status": "resolved_before_final",
+      "correctionBoundary": "before_root_first_final_material_checks",
+      "problem": "Initial [L+1,L+E] wording could be read as deferring all evidence admission until after last responsibility height.",
+      "resolution": "Final prose and inventory allow valid ACTIVE evidence by offense-height rules; the interval is only a post-removal principal-retention tail, not the start or extension of all evidence admissibility.",
+      "remainingBlocker": "F4-B04/F4-B05: exact validity, windows, release and ordering remain candidates requiring review."
+    },
+    {
+      "id": "F3-REVIEW-F4-03",
+      "priority": 2,
+      "status": "resolved_before_final",
+      "correctionBoundary": "after_root_first_final_material_checks_before_revised_material_checks",
+      "problem": "Released-to-Pending redelegation directory edge could imply revival of the same permanent position ID.",
+      "resolution": "Final redelegation transition keeps the old position RELEASED; a separate unique position follows F4-T-STAKE from ABSENT to PENDING with new owner authorization and actual transfer.",
+      "remainingBlocker": "F4-B01: final IDs, action bytes and any partial/split semantics remain unfrozen."
+    }
+  ],
+  "unresolvedEngineeringFindings": [],
+  "retainedProtocolBlockers": [
+    "F4-B01",
+    "F4-B02",
+    "F4-B03",
+    "F4-B04",
+    "F4-B05",
+    "F4-B06",
+    "F4-B07",
+    "F4-B08",
+    "F4-B09",
+    "LD-01",
+    "LD-02",
+    "LD-03",
+    "LD-04",
+    "LD-05",
+    "LD-06"
+  ],
+  "reviewedBoundaries": [
+    "One principal position, separate validator consensus and owner governance ownership, complete denominators and fixed snapshots.",
+    "Released/slashed snapshot principal lawful governance lock remains an explicit unselected branch, with no blanket lock or denominator rewrite.",
+    "Ordinary offline never slashes; one QC subset is not absence proof; historical forbidden conflict, liability, deduplication and proportional rights remain required.",
+    "Close retains external rights; F3 invalid-versus-valid-failure nonce/fee semantics are inherited, not independently weakened.",
+    "Proposal settlement transfers deposit once to owner RefundCredit, with zero extra fee/nonce safe automatic same-owner ordinary credit or retained owned fallback; voluntary future claim remains per-transaction and unfrozen.",
+    "H old set/current denominator, end-state proposal snapshot, H+1 planned handoff and complete authoritative application are distinct from local journal Receipt.",
+    "Model, runtime, funds signer, actual native products and professional acceptance remain not_run; Windows cancellation and immutable old artifacts remain applicable."
+  ],
+  "notRun": [
+    "F1-F8 full protocol model or freeze",
+    "Actual account, staking, governance or economic ledger execution",
+    "Real device funds signatures, RPC integration or native product workflows",
+    "F7 authoritative ledger atomicity and fault recovery",
+    "Named professional consensus, funds, cryptography or financial review",
+    "Root's new material-checker code and test execution"
+  ],
+  "oldChecksRepeated": false,
+  "professionalReview": "not_run"
+}

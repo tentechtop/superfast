@@ -1,0 +1,1420 @@
+{
+  "id": "F1-F7-CONSENSUS-PROOF-IMAGE-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T05:25:18.366Z",
+  "status": "passed_scoped_evidence_association",
+  "reviewerRole": "Independent finite AI engineering reviewer; not the implementation, reference or consumer author",
+  "method": "Read the isolated sources and saved original process reports/streams, compare complete fixed fact projections, and recompute raw hashes. This metadata helper invokes no Go/Python/model/behavior/generator/build and is not independent behavioral execution.",
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_journal.go",
+      "bytes": 14761,
+      "rawSha256": "72c8f5f13751272e5d7949c91c61254eda4725b2eaf684453a899a2950374e58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_codec.go",
+      "bytes": 3154,
+      "rawSha256": "aa05c0e8c5ebad130ec075baa8382d1df0afea9e0dc040b855f2df023eb2fe58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_linux_test.go",
+      "bytes": 36479,
+      "rawSha256": "f321e0af9a22dd7f1b07a98ae38091a1a3b5effc39dae8850690adde92995fc5"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+      "bytes": 11713,
+      "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+    },
+    {
+      "path": "tests/vectors/consensus/proof_image_reference.py",
+      "bytes": 25727,
+      "rawSha256": "937192501ed97f45e2a9aa6d6d5556abac53f1ebe723f36071aaebe8064e80b3"
+    },
+    {
+      "path": "tests/vectors/consensus/proof-image-v0.1.json",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    {
+      "path": "tests/native/consensus-proof-image/README.md",
+      "bytes": 7925,
+      "rawSha256": "a1004b9b3c08cd364594267c5120195a1dcee85684f8622f30bcbb92461a79f8"
+    },
+    {
+      "path": ".github/workflows/consensus-proof-journal.yml",
+      "bytes": 708,
+      "rawSha256": "38d72966537d0ac168d348061c28e1066e9c6deb6c42fffbb63ba1cf19d21311"
+    }
+  ],
+  "chronology": {
+    "actualReferenceStarted": "2026-10-14T05:07:16.252Z",
+    "actualReferenceCompleted": "2026-10-14T05:08:06.105Z",
+    "scopeBridgeAt": "2026-10-14T05:13:03.616Z",
+    "actualValidationStarted": "2026-10-14T05:17:23.282Z",
+    "actualValidationCompleted": "2026-10-14T05:17:31.988Z",
+    "sourceReviewFileTimestamp": "2026-10-14T05:17:51.332Z",
+    "sourceReviewFileSavedAfterActualStart": true,
+    "meaning": "Complete static source/consumer no-blocker conclusions were messaged to root before the sole validator dispatch; the source-review file timestamp is later and is not asserted to predate actual execution."
+  },
+  "sourceReview": {
+    "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/source-review.json",
+    "bytes": 16638,
+    "rawSha256": "488b0538e6bb5e1edbcac79571a1c568076f4fbca986206e0481920dd43d927c"
+  },
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/start.json",
+      "bytes": 93770,
+      "rawSha256": "03b46b2b86bd466e8d6b42621bba35642b64a4b22b6478bb12ff7ffba8b55ca9"
+    },
+    "registeredBaselineCount": 369,
+    "currentRawPreservedCount": 369,
+    "revisedOldArtifacts": 0,
+    "allRawChecked": true,
+    "listDigest": "b37523850207230d557f9e302aacb38b978ab2b20411644e1579c2e3fcbe5cec"
+  },
+  "scopeOnlyContractBridge": {
+    "record": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-scope-bridge.json",
+      "bytes": 1654,
+      "rawSha256": "455502ee5d14b24588c6c130ab2ee28a7f8d6d7dee1a36a30a81e44a16372721"
+    },
+    "generationContract": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-before-reference.snapshot",
+      "bytes": 11477,
+      "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100"
+    },
+    "currentContract": {
+      "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+      "bytes": 11713,
+      "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+    },
+    "currentScopeSnapshot": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-scope-after.snapshot",
+      "bytes": 11713,
+      "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+    },
+    "exactNormalizedTextReplacement": true,
+    "oldText": "3. 先查每个已实际接受 view 的第一份完整 QC1 proof/PrepareID。有界表只来自本\n   日志已经 ACK 的记录，最多 256 records，不被更高 observedView 或 TC 清除。",
+    "newText": "3. 先查每个本映像已接受 view 的第一份完整 QC1 proof/PrepareID。有界表在 live\n   路径仅由已 ACK 的追加更新；Open 从全部完整重验且建立本次 Sync 边界的记录\n   重建，不能证明这些记录曾获原 Append ACK，也不制造原 live receipt。最多\n   256 records，不被更高 observedView 或 TC 清除；此重建不证明既有 known HALT\n   可解除，也不授权签票。",
+    "sourceAndFactsRegenerated": false,
+    "cryptoByteMathOrStateRulesChanged": false,
+    "meaning": "Live accepted map publication requires this Append ACK. Open rebuilds from complete reverified records at a new Sync boundary; that does not prove their original live ACK, create a historical live receipt, clear a known HALT or authorize signing."
+  },
+  "preExecutionDesignReview": {
+    "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/pre-generation-design-review.json",
+    "bytes": 1723,
+    "rawSha256": "3d318fdfb611dc4ffc38e6929d71b439c94cc6222098e1dcc05542dd98628ea6"
+  },
+  "resolvedBeforeBehavior": [
+    "New fixed PREPARE251/QC876/record1771 bounds avoid inappropriate old219/844/866 helper reuse; old helpers remain untouched",
+    "Immutable first proof per accepted view detects archived-view conflict before lower-view no-advance; highest observation is retained",
+    "Scope-only correction distinguishes Open replay from proof of original Append ACK; no oracle/reference regeneration or functional failure"
+  ],
+  "referenceAssociation": {
+    "command": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-command.json",
+      "bytes": 7651,
+      "rawSha256": "8fedae4adccf7e431163c4bda90138fd46bbba34007772f6c6a465a7a8251a08"
+    },
+    "report": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-generation.json",
+      "bytes": 4485,
+      "rawSha256": "baeba88035fe8e21f99c2b17d30b0405cfaf538d6ced33d0cb0fa1b8a9ff6867"
+    },
+    "actualExitCode": 0,
+    "stdout": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-stdout.raw",
+      "bytes": 115,
+      "rawSha256": "8b81f57380481a0e458a523f10d23fb5d8c808055137fda4dec27da100737e6b"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corpus": {
+      "path": "tests/vectors/consensus/proof-image-v0.1.json",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    "originalCorpus": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/generated-corpus-original.snapshot",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    "originalRawUnchanged": true,
+    "sourceBindings": [
+      {
+        "path": "tests/vectors/consensus/proof_image_reference.py",
+        "bytes": 25727,
+        "rawSha256": "937192501ed97f45e2a9aa6d6d5556abac53f1ebe723f36071aaebe8064e80b3"
+      },
+      {
+        "path": "tests/native/consensus-proof-image/README.md",
+        "bytes": 7925,
+        "rawSha256": "a1004b9b3c08cd364594267c5120195a1dcee85684f8622f30bcbb92461a79f8"
+      },
+      {
+        "sourcePath": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+        "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-before-reference.snapshot",
+        "bytes": 11477,
+        "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100",
+        "meaning": "Historical actual generation contract, independently preserved; current scope-only wording separately bound"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "bytes": 21396,
+        "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+      },
+      {
+        "path": "docs/protocol-freeze/encoding-layouts-v1.md",
+        "bytes": 6154,
+        "rawSha256": "a72ece17918c6e6219478cde79cbc349426f262c59bdb575b2f5785b926efd7a"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-identity-v1.md",
+        "bytes": 5438,
+        "rawSha256": "82f63053bfcec96dc9fd86f5dc1e94a84b6b09844db7f06061e8c84f24f4aa9e"
+      },
+      {
+        "path": "docs/protocol-freeze/complete-certificates.md",
+        "bytes": 5762,
+        "rawSha256": "0dd0dddbf997818c71a4880d33c86093d9e6573ac355bec1c74ce284f71f8898"
+      },
+      {
+        "path": "docs/protocol-freeze/bls-suite-v1.md",
+        "bytes": 8031,
+        "rawSha256": "bac7c18c7f73630961b8b920ab549d32dee5048e3b953fe749d0760a73227b80"
+      },
+      {
+        "path": "docs/protocol-freeze/durable-log-candidate.md",
+        "bytes": 8975,
+        "rawSha256": "5a5b789808729c9645b317484be81a0b5c044f76fb7099f911983cab2ad24edf"
+      },
+      {
+        "path": "tests/vectors/encoding/context-v0.1.json",
+        "bytes": 13355,
+        "rawSha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+      },
+      {
+        "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+        "bytes": 155396,
+        "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+      },
+      {
+        "path": "tests/vectors/consensus/timeout_journal_reference.py",
+        "bytes": 21888,
+        "rawSha256": "e9abb09b17b17e3387e1959d0051f68667795fc5a4b05e12ec5f9a4f0d2a6d7e"
+      }
+    ],
+    "selectedProviderBindings": [
+      {
+        "path": ".build/f2-core-py-ecc/py_ecc/__init__.py",
+        "bytes": 985,
+        "rawSha256": "d3358f9fabe08a3d8a4df3fe57c3cca32e6cb5d729d90848d128518086bfecec"
+      },
+      {
+        "path": ".build/f2-core-py-ecc/py_ecc/bls/ciphersuites.py",
+        "bytes": 11898,
+        "rawSha256": "17963b6adb857f26885f081b4f98835d46dc3c6ba9fb12cf6de1e4e8e89893ba"
+      },
+      {
+        "path": ".build/f2-core-py-ecc/py_ecc/bls/hash_to_curve.py",
+        "bytes": 4878,
+        "rawSha256": "5fe6cd52a3cf63b49db83659fd80ed031af1aaa272f4af0913144ed45ab71aa1"
+      },
+      {
+        "path": ".build/f2-core-py-ecc/py_ecc/bls/point_compression.py",
+        "bytes": 7115,
+        "rawSha256": "a817d3e548cea23624f3b04f218a35d14b000049b7c49c5b37b5284849792d30"
+      }
+    ],
+    "selectedProviderMeaning": "Four representative py_ecc source metadata files and package origin, not full imported provider/bytecode read trace",
+    "toolBinding": {
+      "path": "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+      "bytes": 107312,
+      "rawSha256": "d41bad46673f64e0d02f23797f53f90ccf60f27d6eda8d86dd2d4bbeae5a858c"
+    },
+    "toolStable": true,
+    "sourceAndSelectedProvidersStable": true,
+    "counts": {
+      "result": "passed",
+      "facts": 24,
+      "bootstrapCases": 1,
+      "histories": 2,
+      "historySteps": 10,
+      "observeRefusals": 8,
+      "replayRefusals": 13,
+      "newPrepareMessagesSigned": 5,
+      "newPublicTestSignatures": 11,
+      "newQC1Aggregates": 6,
+      "newTCSignatures": 0,
+      "oldTCBytesReused": 3,
+      "givenBootstrapPoPsChecked": 4,
+      "maximumPayloadBytesFact": 1771,
+      "oldSuitesExecuted": false,
+      "newGoReadOrExecuted": false
+    },
+    "caseAssociations": [
+      {
+        "group": "bootstraps",
+        "id": "base",
+        "testName": "TestProofJournalBootstrapDomainFacts/base",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "a3ef691604287026a32c252c700ef37ad18f4969bdfc463a1dda419e981d76fb"
+      },
+      {
+        "group": "histories",
+        "id": "tc-and-qc1-then-terminal-conflict",
+        "testName": "TestProofJournalIndependentFullImagesAndReplay/tc-and-qc1-then-terminal-conflict",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "4bb6188d52bc59808e293054d251a8410f584b899bca9ddbdde12cce85d983e6"
+      },
+      {
+        "group": "histories",
+        "id": "archived-lower-view-conflict-preserves-highest",
+        "testName": "TestProofJournalIndependentFullImagesAndReplay/archived-lower-view-conflict-preserves-highest",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "7ac8376bc216023694579a6b3797333c066aada2b2e2380919793e4106d1ba96"
+      },
+      {
+        "group": "observeCases",
+        "id": "future-qc1-no-floor-entry",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/future-qc1-no-floor-entry",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "53f0d0a90731f15bc1e9a350b5af753536f9c80d3556c7723f7e28063e649ff1"
+      },
+      {
+        "group": "observeCases",
+        "id": "unaccepted-lower-qc1-no-replace",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/unaccepted-lower-qc1-no-replace",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "8162a4060bd6824566da0ea36745677ff4f762c10cdc3e2f522382d37a2e0232"
+      },
+      {
+        "group": "observeCases",
+        "id": "same-id-different-valid-proof-no-replace",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/same-id-different-valid-proof-no-replace",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "f12b682e99227e20d9468446eb4f80a434e91c3d3cf2a6af3a1ff0f50529ebe0"
+      },
+      {
+        "group": "observeCases",
+        "id": "same-tc-no-write-or-qc-clear",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/same-tc-no-write-or-qc-clear",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "5df1ec565d0d409706f05e08a38319064daad9d7c1e1093cc652705abc9ca263"
+      },
+      {
+        "group": "observeCases",
+        "id": "terminal-refuses-later-tc",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/terminal-refuses-later-tc",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "e914053944625c2477eab5e3c8b4ee01fc90938e82ef1af88ae2206a9c1435bb"
+      },
+      {
+        "group": "observeCases",
+        "id": "bad-signature-does-not-halt",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/bad-signature-does-not-halt",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "0fd230944b6e993e20ec2fca7dfe1253e42274a467c5450fd0da94f349114585"
+      },
+      {
+        "group": "observeCases",
+        "id": "complete-chain-context-does-not-halt",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/complete-chain-context-does-not-halt",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "42a9ec66a303c62be2ae5677d04fed45d7b8800a3ebad03f6defe5fa9ae5e6a2"
+      },
+      {
+        "group": "observeCases",
+        "id": "one-record-cap-no-observation",
+        "testName": "TestProofJournalIndependentRefusalsNoWrite/one-record-cap-no-observation",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "f59a229bcc5c14f0a7f9b82d278775e5eae2fa80d6777d0f6bd87e86199235e8"
+      },
+      {
+        "group": "replayCases",
+        "id": "old-tc-only-domain-cannot-open",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/old-tc-only-domain-cannot-open",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "8380b780c39154b930102fe9c9fdf77f1f2c2429f8c5dcc69ec056f6683bc826"
+      },
+      {
+        "group": "replayCases",
+        "id": "terminal-file-truncated-tail",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/terminal-file-truncated-tail",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "c3268495af2568aab2a8187e9a886007acab6079d74a50e72ace259cda8f7a23"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-unknown-kind",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-unknown-kind",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "374a368b5b3764d3015a1bb0798823d78afe3a91677421501a53f97ee7825fd1"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-bad-qc-signature",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-bad-qc-signature",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "3eca13f4a9bf2b101ac2ea1149f0a407525fb61663938b93c9ee4433c8f628a9"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-future-qc1",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-future-qc1",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "22b4b00494ce964dc0c493af679e47230062b7447942daa27fb4f83e175cc887"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-same-id-new-proof",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-same-id-new-proof",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "af91355c9af4e9c5dd8c314b8105a08527c164ecb9d76f3e1aabfe0fee20422b"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-single-conflict-not-kind3",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-single-conflict-not-kind3",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "1134ee0610ef4ea4551f0ea2b9802fc794ba1e15cc9130bf1838e223b34141a7"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-conflict-without-stored-qc",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-without-stored-qc",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "33892abad1bfdf4dcf812abaeeed5429de01f3514dbd52d2bfdd11899422cfec"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-conflict-first-proof-not-stored",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-first-proof-not-stored",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "a301b533a4896ff8a0fa1fa493810c75554a69cb7273a6e2ec22517059971b70"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-conflict-mismatched-view",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-mismatched-view",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "d68850a2222b1f0c2408c24e0ba3a2273f495d8682f89e56b22fca38a4f85df4"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-conflict-same-prepare-id",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-same-prepare-id",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "ef180308b4fddb97705f1f4abfb6ae1b3dd1bfe8fdcba3b8dbb7edb3570062ff"
+      },
+      {
+        "group": "replayCases",
+        "id": "canonical-outer-record-after-terminal",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-record-after-terminal",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "361cdfbaeed7991d92f29a97a05cafe579c30aa8ae01faadbdcaf0ae30316450"
+      },
+      {
+        "group": "replayCases",
+        "id": "maximum-payload1771-trailing-qc1",
+        "testName": "TestProofJournalIndependentBadReplayNoRepair/maximum-payload1771-trailing-qc1",
+        "status": "PASS",
+        "fixedFactRawJsonDigest": "9b3838518d95ee81c52e50145ea4955ef5c7ec9c694b2b494a96908758f7eaf2"
+      }
+    ],
+    "imageFields": [
+      "context",
+      "namespaceHex",
+      "journalIDHex",
+      "memberCount",
+      "totalWeight",
+      "viewFloor",
+      "latestTCHex",
+      "observedQC1Hex",
+      "observedPrepareIDHex",
+      "observedView",
+      "observedBlockHashHex",
+      "conflictAHex",
+      "conflictBHex",
+      "halted",
+      "sequence",
+      "recordDigestHex",
+      "meaning",
+      "cryptographicMatch",
+      "trust",
+      "localDurable",
+      "historyAuthenticated",
+      "blockValidated",
+      "signingAuthorized",
+      "finalized",
+      "fundsAuthorized"
+    ],
+    "contextFields": [
+      "networkID",
+      "chainIDLE",
+      "genesisHash",
+      "height",
+      "rulesDigest",
+      "setDigest",
+      "parentHash"
+    ],
+    "entryFields": [
+      "kind",
+      "payloadHex",
+      "image"
+    ],
+    "historyAssociations": [
+      {
+        "id": "tc-and-qc1-then-terminal-conflict",
+        "steps": [
+          {
+            "id": "tc1",
+            "operation": "tc",
+            "sequence": "1",
+            "viewFloor": "1",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 438,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "qc1-view0",
+            "operation": "qc1",
+            "sequence": "2",
+            "viewFloor": "1",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 470,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "tc2-retains-qc1",
+            "operation": "tc",
+            "sequence": "3",
+            "viewFloor": "2",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 438,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "qc1-view1",
+            "operation": "qc1",
+            "sequence": "4",
+            "viewFloor": "2",
+            "observedView": "1",
+            "halted": false,
+            "frameBytes": 470,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "conflicting-qc1-terminal",
+            "operation": "qc1",
+            "sequence": "5",
+            "viewFloor": "2",
+            "observedView": "1",
+            "halted": true,
+            "frameBytes": 839,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          }
+        ],
+        "finalFileBytes": 2793,
+        "highestObservationRetained": true
+      },
+      {
+        "id": "archived-lower-view-conflict-preserves-highest",
+        "steps": [
+          {
+            "id": "tc1",
+            "operation": "tc",
+            "sequence": "1",
+            "viewFloor": "1",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 438,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "qc1-view0",
+            "operation": "qc1",
+            "sequence": "2",
+            "viewFloor": "1",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 470,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "tc2-retains-qc1",
+            "operation": "tc",
+            "sequence": "3",
+            "viewFloor": "2",
+            "observedView": "0",
+            "halted": false,
+            "frameBytes": 438,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "qc1-view1",
+            "operation": "qc1",
+            "sequence": "4",
+            "viewFloor": "2",
+            "observedView": "1",
+            "halted": false,
+            "frameBytes": 470,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          },
+          {
+            "id": "archived-view0-conflict-terminal",
+            "operation": "qc1",
+            "sequence": "5",
+            "viewFloor": "2",
+            "observedView": "1",
+            "halted": true,
+            "frameBytes": 839,
+            "receiptImageFields": 25,
+            "replayImageFields": 25
+          }
+        ],
+        "finalFileBytes": 2793,
+        "highestObservationRetained": true
+      }
+    ],
+    "meaning": "One captured independent Python public TEST reference generation. It reuses old format/helper definitions and fixed TC bytes without running old mains/suites or reading the new Go; 11 synthetic public Sign calls form six QC1 aggregates across five PREPARE messages, while no TC is newly signed. Four given PoPs are checked for this composition. Selected four py_ecc source files are representative metadata, not complete import/bytecode read tracing."
+  },
+  "actualValidation": {
+    "report": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/validation-first.json",
+      "bytes": 394641,
+      "rawSha256": "797920934db813b7f3d751ede0878df17bc50c2b92f8500587f3531547c50ed1"
+    },
+    "result": "passed_scoped_received_proof_image",
+    "startedAtUtc": "2026-10-14T05:17:23.282Z",
+    "finishedAtUtc": "2026-10-14T05:17:31.988Z",
+    "commands": [
+      {
+        "id": "new-go-format",
+        "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "args": [
+          "-l",
+          "tests/protocol/timeout-journal-candidate/proof_journal.go",
+          "tests/protocol/timeout-journal-candidate/proof_codec.go",
+          "tests/protocol/timeout-journal-candidate/proof_linux_test.go"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:23.295Z",
+        "completedAtUtc": "2026-10-14T05:17:23.358Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-go-format.stdout.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-go-format.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "workflow-structure",
+        "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "args": [
+          "-e",
+          "const fs=require('node:fs'),yaml=require('yaml'),assert=require('node:assert/strict');const j=yaml.parse(fs.readFileSync('.github/workflows/consensus-proof-journal.yml','utf8')).jobs['consensus-proof-journal'];assert.equal(j['runs-on'],'ubuntu-latest');const s=j.steps.at(-1);assert.equal(s['working-directory'],'tests/protocol/timeout-journal-candidate');assert.match(s.env.CONSENSUS_PROOF_JOURNAL_VECTORS,/proof-image-v0.1.json$/);assert.equal(s.env.GOFLAGS,'-mod=readonly');assert.match(s.run,/go vet \\./);assert.match(s.run,/go test -run '\\^TestProofJournal' -count=1 -timeout=90s \\./);console.log('new Linux-only received-proof step is runtime-filtered; remote CI not run');"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:23.360Z",
+        "completedAtUtc": "2026-10-14T05:17:23.574Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-workflow-structure.stdout.raw",
+          "bytes": 74,
+          "rawSha256": "af190a6f09c486721d403829bc3f22edd3b2b47e20378a4c9a86533ec69837aa"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-workflow-structure.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "go-environment-existing-cache",
+        "command": "F:/DependencyLibrary/golang/bin/go.exe",
+        "args": [
+          "env",
+          "GOVERSION",
+          "GOOS",
+          "GOARCH",
+          "CGO_ENABLED",
+          "GOROOT",
+          "GOMOD",
+          "GOMODCACHE"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+        "startedAtUtc": "2026-10-14T05:17:23.575Z",
+        "completedAtUtc": "2026-10-14T05:17:23.692Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-go-environment-existing-cache.stdout.raw",
+          "bytes": 182,
+          "rawSha256": "d4b02a4228e3572f3827b51d39caca15fea87d3b5c200c80478ef2077c76efa0"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-go-environment-existing-cache.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "selected-dependencies-existing-cache",
+        "command": "F:/DependencyLibrary/golang/bin/go.exe",
+        "args": [
+          "list",
+          "-deps",
+          "-test",
+          "-json",
+          "."
+        ],
+        "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+        "startedAtUtc": "2026-10-14T05:17:23.693Z",
+        "completedAtUtc": "2026-10-14T05:17:24.808Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-selected-dependencies-existing-cache.stdout.raw",
+          "bytes": 297055,
+          "rawSha256": "9df1f3681873d69cdd4e21cfcb700767a5847a3db55885ca73c3d36b3936b98b"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-selected-dependencies-existing-cache.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "new-package-vet",
+        "command": "F:/DependencyLibrary/golang/bin/go.exe",
+        "args": [
+          "vet",
+          "."
+        ],
+        "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+        "startedAtUtc": "2026-10-14T05:17:24.912Z",
+        "completedAtUtc": "2026-10-14T05:17:25.719Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-package-vet.stdout.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-package-vet.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "new-linux-build",
+        "command": "F:/DependencyLibrary/golang/bin/go.exe",
+        "args": [
+          "test",
+          "-c",
+          "-trimpath",
+          "-o",
+          "F:\\workSpace2029\\superfast\\.build\\proof-image-1791955043281\\proof_image_linux.test",
+          "."
+        ],
+        "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+        "startedAtUtc": "2026-10-14T05:17:25.721Z",
+        "completedAtUtc": "2026-10-14T05:17:27.376Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-build.stdout.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-build.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "elf-metadata",
+        "command": "F:/DependencyLibrary/golang/bin/go.exe",
+        "args": [
+          "version",
+          "-m",
+          "F:\\workSpace2029\\superfast\\.build\\proof-image-1791955043281\\proof_image_linux.test"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\timeout-journal-candidate",
+        "startedAtUtc": "2026-10-14T05:17:27.396Z",
+        "completedAtUtc": "2026-10-14T05:17:27.515Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-elf-metadata.stdout.raw",
+          "bytes": 365,
+          "rawSha256": "acbda8b0ea0e29773face105a14ca163abc9ac0cf3f5ef4c63860064f59df22f"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-elf-metadata.stderr.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "id": "linux-private-directory",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/mkdir",
+          "-m",
+          "0700",
+          "/tmp/superfast-proof-image-1791955043281"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:27.516Z",
+        "completedAtUtc": "2026-10-14T05:17:29.728Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-private-directory.stdout.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-private-directory.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "linux-copy-elf",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/install",
+          "-m",
+          "0755",
+          "/mnt/f/workSpace2029/superfast/.build/proof-image-1791955043281/proof_image_linux.test",
+          "/tmp/superfast-proof-image-1791955043281/consumer"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:29.731Z",
+        "completedAtUtc": "2026-10-14T05:17:29.916Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-copy-elf.stdout.raw",
+          "bytes": 0,
+          "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-copy-elf.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "linux-elf-hash",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/sha256sum",
+          "/tmp/superfast-proof-image-1791955043281/consumer"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:29.918Z",
+        "completedAtUtc": "2026-10-14T05:17:30.089Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-elf-hash.stdout.raw",
+          "bytes": 116,
+          "rawSha256": "74fc30ffb46cfce657b69b6f9e7c573325e53dbaa4f19447c740297165089eaf"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-elf-hash.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "linux-kernel",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/uname",
+          "-r"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:30.091Z",
+        "completedAtUtc": "2026-10-14T05:17:30.251Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-kernel.stdout.raw",
+          "bytes": 34,
+          "rawSha256": "600c01e56d5afd93f0ecd74ff4ebb5ef91623d779bbba04388a866c3b581fc92"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-kernel.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "linux-uid",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/id",
+          "-u"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:30.253Z",
+        "completedAtUtc": "2026-10-14T05:17:30.482Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-uid.stdout.raw",
+          "bytes": 2,
+          "rawSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-uid.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "linux-filesystem",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/stat",
+          "--file-system",
+          "--format=%t",
+          "/tmp/superfast-proof-image-1791955043281"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:30.484Z",
+        "completedAtUtc": "2026-10-14T05:17:30.634Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-filesystem.stdout.raw",
+          "bytes": 5,
+          "rawSha256": "acb5579ae017fb68847efbe71fb7220ad41994689e75dc0d45df13c5551dcdf2"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-linux-filesystem.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      },
+      {
+        "id": "new-linux-consumer",
+        "command": "C:/Windows/System32/wsl.exe",
+        "args": [
+          "--distribution",
+          "Ubuntu-22.04",
+          "--exec",
+          "/usr/bin/env",
+          "CONSENSUS_PROOF_JOURNAL_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/consensus/proof-image-v0.1.json",
+          "TMPDIR=/tmp/superfast-proof-image-1791955043281",
+          "/tmp/superfast-proof-image-1791955043281/consumer",
+          "-test.run=^TestProofJournal",
+          "-test.v",
+          "-test.count=1",
+          "-test.timeout=90s"
+        ],
+        "cwd": "F:\\workSpace2029\\superfast",
+        "startedAtUtc": "2026-10-14T05:17:30.642Z",
+        "completedAtUtc": "2026-10-14T05:17:31.769Z",
+        "actualExitCode": 0,
+        "error": null,
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-consumer.stdout.raw",
+          "bytes": 11278,
+          "rawSha256": "c72d7cb78585648690a76003ae144b8492e00e55a78438ee3632e12484a58b40"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-consumer.stderr.raw",
+          "bytes": 132,
+          "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        }
+      }
+    ],
+    "commandCount": 14,
+    "allExitCodesZero": true,
+    "originalStreamsRetained": true,
+    "behaviorAttempts": 1,
+    "behaviorReruns": 0,
+    "runtimeFilter": "^TestProofJournal",
+    "selectedEnvironment": {
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOPROXY": "off",
+      "GOMODCACHE": "F:\\workSpace2029\\superfast\\.build\\f2-point-module-cache",
+      "GOSUMDB": "off",
+      "GOENV": "off"
+    },
+    "actualLinuxEnvironment": {
+      "CONSENSUS_PROOF_JOURNAL_VECTORS": "/mnt/f/workSpace2029/superfast/tests/vectors/consensus/proof-image-v0.1.json",
+      "TMPDIR": "/tmp/superfast-proof-image-1791955043281"
+    },
+    "binary": {
+      "path": ".build/proof-image-1791955043281/proof_image_linux.test",
+      "bytes": 6076657,
+      "rawSha256": "ac10f56e6d821cd9df7e5ed5f8a7345b598da25364d7c6c6b15e8010c82b8351"
+    },
+    "elf": {
+      "class": "ELF64",
+      "machine": 62,
+      "endianness": "little",
+      "platform": "Linux amd64"
+    },
+    "goVersion": "go1.24.6",
+    "distribution": "Ubuntu-22.04",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "uid": "0",
+    "filesystemMagic": "ef53",
+    "filesystemMeaning": "0xef53 identifies the observed ext filesystem family; this value alone does not uniquely establish ext4.",
+    "sourceBeforeAfterStable": true,
+    "toolBindings": [
+      {
+        "path": "F:/DependencyLibrary/golang/bin/go.exe",
+        "bytes": 14689792,
+        "rawSha256": "65839ac908894ff5dd762d8ed40162990b99a1794a2f6af2535ee61cb81d1306"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "bytes": 3266560,
+        "rawSha256": "730a2e1c98e04e7c3711c4d83dd575365f00ba27e8739d895a69be706cbf7fa5"
+      },
+      {
+        "path": "C:/Windows/System32/wsl.exe",
+        "bytes": 200704,
+        "rawSha256": "4d72baae271c9c282bad0ef5ddadce577e8fabcd9a33f6765df34945b957bc7b"
+      },
+      {
+        "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "bytes": 92279112,
+        "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+      }
+    ],
+    "toolStable": true,
+    "selectedProviderCount": 910,
+    "selectedProviderBindingsListDigest": "1292be1498c2b174e7e1c77a2b793811598ef9e5bb65d1d4f14ea51b53d9fbc5",
+    "selectedProvidersStable": true,
+    "providerMeaning": "Selected go list metadata; old module test files are present in compilation metadata, but runtime filter executes only new TestProofJournal tests. Old dependency TestGoFiles omitted. This is not compiler actual-read trace.",
+    "noDependencyDownloadOrInstallation": true,
+    "localCIConfigurationChecked": true,
+    "remoteCIExecuted": false
+  },
+  "formatAssociation": {
+    "authorReport": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/author-format.json",
+      "bytes": 3055,
+      "rawSha256": "d9a774f4de2720a6268de79f4560039036595fc92951f81f54b39102ef30da74"
+    },
+    "authorWriteActions": [
+      {
+        "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_journal.go tests/protocol/timeout-journal-candidate/proof_codec.go",
+        "exitCode": 0,
+        "combinedOutput": "",
+        "stdout": null,
+        "stderr": null,
+        "toolChunkId": "2f4d66"
+      },
+      {
+        "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_journal.go; (Get-FileHash -Algorithm SHA256 -LiteralPath docs/protocol-freeze/consensus-proof-journal-candidate.md).Hash.ToLowerInvariant()",
+        "exitCode": 0,
+        "combinedOutput": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100\r\n",
+        "stdout": null,
+        "stderr": null,
+        "toolChunkId": "ed01c8"
+      },
+      {
+        "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_linux_test.go",
+        "exitCode": 0,
+        "combinedOutput": "",
+        "stdout": null,
+        "stderr": null,
+        "toolChunkId": "2a556a"
+      }
+    ],
+    "authorLCheckExecuted": false,
+    "authorMeaning": "Original gofmt -w formatting was observed with combined tool output, not reconstructed separate streams or -l execution. Final hashes were subsequently recorded; the dispatch-time tool path and pre-format hashes were not separately captured.",
+    "rootFirstLCheck": {
+      "id": "new-go-format",
+      "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "args": [
+        "-l",
+        "tests/protocol/timeout-journal-candidate/proof_journal.go",
+        "tests/protocol/timeout-journal-candidate/proof_codec.go",
+        "tests/protocol/timeout-journal-candidate/proof_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T05:17:23.295Z",
+      "completedAtUtc": "2026-10-14T05:17:23.358Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-go-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-go-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "rootLCheckExitCode": 0
+  },
+  "actualBehaviorAssociation": {
+    "stdout": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-consumer.stdout.raw",
+      "bytes": 11278,
+      "rawSha256": "c72d7cb78585648690a76003ae144b8492e00e55a78438ee3632e12484a58b40"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/actual-new-linux-consumer.stderr.raw",
+      "bytes": 132,
+      "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "passed": 38,
+    "failed": 0,
+    "skipped": 1,
+    "passedTopLevelTests": 8,
+    "totalTopLevelTestsIncludingHelper": 9,
+    "allObservedTests": [
+      {
+        "status": "PASS",
+        "name": "TestProofJournalBootstrapDomainFacts"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalBootstrapDomainFacts/base"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentFullImagesAndReplay"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentFullImagesAndReplay/tc-and-qc1-then-terminal-conflict"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentFullImagesAndReplay/archived-lower-view-conflict-preserves-highest"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/future-qc1-no-floor-entry"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/unaccepted-lower-qc1-no-replace"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/same-id-different-valid-proof-no-replace"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/same-tc-no-write-or-qc-clear"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/terminal-refuses-later-tc"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/bad-signature-does-not-halt"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/complete-chain-context-does-not-halt"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentRefusalsNoWrite/one-record-cap-no-observation"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/old-tc-only-domain-cannot-open"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/terminal-file-truncated-tail"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-unknown-kind"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-bad-qc-signature"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-future-qc1"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-same-id-new-proof"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-single-conflict-not-kind3"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-without-stored-qc"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-first-proof-not-stored"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-mismatched-view"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-same-prepare-id"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/canonical-outer-record-after-terminal"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalIndependentBadReplayNoRepair/maximum-payload1771-trailing-qc1"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalMaximumFrameIndependentDigest"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalDetachedCopiesConcurrentFirstProofAndSharedClose"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/exact-preio-limit"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/mixed-limit-io"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/unknown"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/invalid-ack"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/actual-foreign-header-receipt"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalUnknownAppendNoMapPublication/actual-directory-guard"
+      },
+      {
+        "status": "SKIP",
+        "name": "TestProofJournalKillHelper"
+      },
+      {
+        "status": "PASS",
+        "name": "TestProofJournalDurableFullImageSIGKILL"
+      }
+    ],
+    "countsMeaning": "38 PASS consists of 8 substantive top-level passes, 24 independently fixed nested facts and 6 additional private/guard nested probes. 24 facts is a corpus count, not the whole native pass count.",
+    "helperSkip": {
+      "name": "TestProofJournalKillHelper",
+      "acceptancePass": false,
+      "meaning": "The top-level subprocess-only helper guard skips in the parent. The substantive SIGKILL test invokes its child branch; the parent skip is retained and not counted as a pass."
+    },
+    "completeComparison": {
+      "imageFieldCount": 25,
+      "imageFields": [
+        "context",
+        "namespaceHex",
+        "journalIDHex",
+        "memberCount",
+        "totalWeight",
+        "viewFloor",
+        "latestTCHex",
+        "observedQC1Hex",
+        "observedPrepareIDHex",
+        "observedView",
+        "observedBlockHashHex",
+        "conflictAHex",
+        "conflictBHex",
+        "halted",
+        "sequence",
+        "recordDigestHex",
+        "meaning",
+        "cryptographicMatch",
+        "trust",
+        "localDurable",
+        "historyAuthenticated",
+        "blockValidated",
+        "signingAuthorized",
+        "finalized",
+        "fundsAuthorized"
+      ],
+      "contextFieldCount": 7,
+      "contextFields": [
+        "networkID",
+        "chainIDLE",
+        "genesisHash",
+        "height",
+        "rulesDigest",
+        "setDigest",
+        "parentHash"
+      ],
+      "entryFieldCount": 3,
+      "entryFields": [
+        "kind",
+        "payloadHex",
+        "image"
+      ],
+      "historySteps": 10,
+      "filesAndFramesCompared": true,
+      "allFiveAuthorityFlagsFalse": true,
+      "wholeReplayNoPrefixOrRepair": true
+    },
+    "fixtureObservation": {
+      "actualLoggedFixtureCount": 33,
+      "observedBeforeMode": "0755",
+      "preparedActualMode": "0700",
+      "uid": "0",
+      "effectiveUID": "0",
+      "meaning": "Only this execution records these real Lstat/chmod/Lstat mode and UID observations. No earlier run modes are inferred or backfilled."
+    },
+    "ordinaryConcurrency": {
+      "consumers": 16,
+      "firstProofAppends": 1,
+      "otherNoAdvanceResults": 15,
+      "raceEvidence": false
+    },
+    "faultProbes": {
+      "names": [
+        "exact-preio-limit",
+        "mixed-limit-io",
+        "unknown",
+        "invalid-ack",
+        "actual-foreign-header-receipt",
+        "actual-directory-guard"
+      ],
+      "scriptedOnly": [
+        "exact-preio-limit",
+        "mixed-limit-io",
+        "unknown",
+        "invalid-ack"
+      ],
+      "foreignHeader": "Real old durablelog produces a same-sequence/full-payload ACK under a different header digest; a private scripted association seam injects it. Mismatch is rejected before image/map publication and poisons shared handles. This is not an observed real I/O failure.",
+      "realDirectoryGuard": "Actual chmod0755 violates the Linux owned0700 guard, produces LOG_PATH without append/image/map publication and poisons shared handles. The fixture then restores0700.",
+      "coverage": "Finite named probes only; not all I/O cuts, allocations, power failure, global fencing or race behavior."
+    },
+    "maximumPayload": {
+      "bytes": 1771,
+      "outerCapacityAndDigestVerified": true,
+      "innerFixedMembers": 4,
+      "fullQC4096MembersAccepted": false,
+      "meaning": "Two876-byte QC carriers fill the new1771-byte outer conflict frame with self-consistent record digest; for this four-member bootstrap their trailing bytes cause REPLAY_QC1_TRAILING. The actual old log reads the full maximum record and the new digest helper matches its ACK. No valid4096-member PoP/BLS acceptance is claimed."
+    },
+    "processRecovery": {
+      "test": "TestProofJournalDurableFullImageSIGKILL",
+      "actualChildPID": 42,
+      "chosenHistory": "archived-lower-view-conflict-preserves-highest",
+      "acknowledgedSteps": 5,
+      "completeFifthEntryCompared": true,
+      "actualSIGKILLAndExitStatusChecked": true,
+      "completeFileAndAllReplayImagesComparedAfterOpen": true,
+      "highestObservedView": "1",
+      "archivedConflictView": "0",
+      "highestObservationRetained": true,
+      "physicalPowerFailure": false,
+      "meaning": "Child full fifth terminal entry ACK is received before SIGKILL. Open revalidates full TC/QC1/archived conflict history and the complete immutable image from the original file; this local process recovery is not signing/finality or proof of historical membership."
+    }
+  },
+  "findings": [],
+  "unresolvedFindings": [],
+  "historyAuthenticated": false,
+  "blockValidated": false,
+  "protocolLockImplemented": false,
+  "safe1Implemented": false,
+  "completeViewEntry": false,
+  "localExitIntentImplemented": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "productionEntryConnected": false,
+  "wholeConsensusImplemented": false,
+  "professionalApproval": false,
+  "remoteCIExecuted": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "reviewerGeneratorsExecuted": false,
+  "oldSuitesReplayed": false,
+  "physicalPowerFailureTested": false,
+  "raceDetectorExecuted": false,
+  "remaining": "F1/F7 are still draft and incomplete. Trusted historical membership/unique effective-stake ownership, block/parent/execution validation, protocol lock/Safe1/full view entry/local EXIT and vote signing, proof-backed finality/commit, known-HALT/rollback/clone fencing, real clocks/network/chain, Android/iOS/wallet funds, all I/O cuts/race/power failure and professional security review remain unverified."
+}

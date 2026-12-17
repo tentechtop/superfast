@@ -1,0 +1,169 @@
+{
+  "recordedAt": "2026-10-12T02:05:32.535Z",
+  "scope": "Author-generated negative mutations compiled to Linux ELF and actually rejected in WSL; test sensitivity, not independent review or safety proof.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "original": {
+    "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+    "algorithm": "sha256-utf8-LF",
+    "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+  },
+  "mutations": [
+    {
+      "id": "non-strict-threshold",
+      "result": "rejected-as-expected",
+      "source": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/mutation-non-strict-threshold.go.txt",
+        "sha256": "6a24d43d9b1c8d97c96a93e3b593564352de5428f2e3c0d3ce7b72fe6aa893e3"
+      },
+      "binary": {
+        "path": ".build/f2-bitmap-mutations-1791770732535/non-strict-threshold.test",
+        "sha256": "585659bdc9392a38235795f4ba471cb6bc90e05e3e7065e2f07bbbf773c052f1",
+        "bytes": 4987364
+      },
+      "failedNames": 3
+    },
+    {
+      "id": "selected-only-denominator",
+      "result": "rejected-as-expected",
+      "source": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/mutation-selected-only-denominator.go.txt",
+        "sha256": "8f294017fcc781acde8d9a8508c3784b5ee2062cd916d962ed212080529711ac"
+      },
+      "binary": {
+        "path": ".build/f2-bitmap-mutations-1791770732535/selected-only-denominator.test",
+        "sha256": "068d24a8245b0325b59deec1008c814aea6b5e341a70e5584903d233438dfdba",
+        "bytes": 4987276
+      },
+      "failedNames": 7
+    }
+  ],
+  "commands": [
+    {
+      "id": "non-strict-threshold-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-overlay",
+        "F:\\workSpace2029\\superfast\\.build\\f2-bitmap-mutations-1791770732535\\non-strict-threshold-overlay.json",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-bitmap-mutations-1791770732535\\non-strict-threshold.test",
+        "./internal/protocol/quorumbitmap"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-non-strict-threshold-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-non-strict-threshold-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "non-strict-threshold-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_QUORUM_BITMAP_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/encoding/quorum-bitmap-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-bitmap-mutations-1791770732535/non-strict-threshold.test",
+        "-test.v",
+        "-test.run",
+        "^TestGoldenVectors$",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-non-strict-threshold-runtime.stdout.txt",
+        "sha256": "8fed2d141908f37617c0523e24174265f31c0a33d4aa123af2b97e9a32e9255b",
+        "bytes": 1842
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-non-strict-threshold-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "selected-only-denominator-build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-overlay",
+        "F:\\workSpace2029\\superfast\\.build\\f2-bitmap-mutations-1791770732535\\selected-only-denominator-overlay.json",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-bitmap-mutations-1791770732535\\selected-only-denominator.test",
+        "./internal/protocol/quorumbitmap"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-selected-only-denominator-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-selected-only-denominator-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "selected-only-denominator-runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "SUPERFAST_QUORUM_BITMAP_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/encoding/quorum-bitmap-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f2-bitmap-mutations-1791770732535/selected-only-denominator.test",
+        "-test.v",
+        "-test.run",
+        "^TestGoldenVectors$",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-selected-only-denominator-runtime.stdout.txt",
+        "sha256": "268a8a90b45c27983559a04919095fa1fe8e893f968b0a496f178eb18f31b39f",
+        "bytes": 2275
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bitmap-2026-10-12/final-mutation-selected-only-denominator-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    }
+  ],
+  "sourceStable": true,
+  "finishedAt": "2026-10-12T02:05:36.580Z"
+}

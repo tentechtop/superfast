@@ -1,0 +1,77 @@
+{
+  "scope": "Owner-authorized gofmt only on three new Go sources",
+  "before": [
+    {
+      "path": "tests/protocol/consensus-core-candidate/certificates.go",
+      "sha256": "a143b27ae3d586b478a2a994f072aa4beba1fa4e7f8ad102f55bd6ad25039e49"
+    },
+    {
+      "path": "tests/protocol/consensus-core-candidate/kernel.go",
+      "sha256": "46347777f13d3985c6fba545bd95414fe9e8ac77ad3d749902d063029d32495a"
+    },
+    {
+      "path": "tests/protocol/consensus-core-candidate/responsibility.go",
+      "sha256": "26e731d255ed5025bab37e8ff80fc5665f2d206b34f23ab8455fb848068fbee0"
+    }
+  ],
+  "after": [
+    {
+      "path": "tests/protocol/consensus-core-candidate/certificates.go",
+      "sha256": "98538dde50718f458ff08b74012572175415a958146ff60a232661232624d237"
+    },
+    {
+      "path": "tests/protocol/consensus-core-candidate/kernel.go",
+      "sha256": "2fab69f5084b1bef43b787ff7262cc92592933188f356615801a240831a0d7e3"
+    },
+    {
+      "path": "tests/protocol/consensus-core-candidate/responsibility.go",
+      "sha256": "60abc5bff0541e4b0f56982670d8cc0547af416442a29885d7ac670ec6da13e3"
+    }
+  ],
+  "requests": [
+    {
+      "program": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "sha256sum",
+        "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/bin/gofmt"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "shell": false,
+      "startedAt": "2026-10-16T07:44:22.935Z",
+      "endedAt": "2026-10-16T07:44:24.997Z",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "stdoutSha256": "321d490a1f77ff6ebc139ea355846feae49329ebf5ef3d46052e2ecc76af8662",
+      "stderrSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "program": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/bin/gofmt",
+        "-w",
+        "/mnt/f/workSpace2029/superfast/tests/protocol/consensus-core-candidate/certificates.go",
+        "/mnt/f/workSpace2029/superfast/tests/protocol/consensus-core-candidate/kernel.go",
+        "/mnt/f/workSpace2029/superfast/tests/protocol/consensus-core-candidate/responsibility.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "shell": false,
+      "startedAt": "2026-10-16T07:44:24.998Z",
+      "endedAt": "2026-10-16T07:44:25.185Z",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    }
+  ],
+  "failure": null,
+  "consumerExecutions": 0,
+  "producerSha256": "e2aec0cd850a6248438637c6e318b78648a22ce9983720e6a1b46e1ca6cda5bf"
+}

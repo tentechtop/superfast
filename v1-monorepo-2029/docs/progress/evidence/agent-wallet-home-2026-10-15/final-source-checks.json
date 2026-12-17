@@ -1,0 +1,42 @@
+[
+  {
+    "name": "typecheck",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "lint",
+    "args": [
+      "node_modules/eslint/bin/eslint.js",
+      "packages/wallet-ui/src/AgentWalletApp.tsx",
+      "packages/wallet-ui/src/WalletIcon.tsx",
+      "packages/wallet-ui/src/iconImages.ts",
+      "packages/wallet-ui/src/ProxySettings.tsx",
+      "packages/wallet-ui/src/AiChatPanel.tsx",
+      "superfast-wallet/App.tsx"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "format",
+    "args": [
+      "node_modules/prettier/bin/prettier.cjs",
+      "--check",
+      "packages/wallet-ui/src/AgentWalletApp.tsx",
+      "packages/wallet-ui/src/WalletIcon.tsx",
+      "packages/wallet-ui/src/iconImages.ts",
+      "packages/wallet-ui/src/ProxySettings.tsx",
+      "packages/wallet-ui/src/AiChatPanel.tsx"
+    ],
+    "exit": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+    "stderr": ""
+  }
+]

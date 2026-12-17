@@ -1,0 +1,167 @@
+import datetime, hashlib, json, pathlib, re, struct, zipfile
+
+ROOT = pathlib.Path.cwd()
+DIR = ROOT / 'docs/progress/evidence/account-declaration-review-2026-10-13'
+def load(name): return json.loads((DIR / name).read_text(encoding='utf-8'))
+def raw(path): return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+def lf(path): return hashlib.sha256(pathlib.Path(path).read_text(encoding='utf-8').replace('\r\n', '\n').replace('\r', '\n').encode()).hexdigest()
+def relative(path):
+    path = pathlib.Path(path).resolve()
+    try: return path.relative_to(ROOT).as_posix()
+    except ValueError: return str(path)
+def binding(path):
+    path = pathlib.Path(path)
+    return {'path': relative(path), 'bytes': path.stat().st_size, 'rawSha256': raw(path)}
+
+first = load('final-validation.json')
+revised = load('revised-validation.json')
+prep = load('preparation.json')
+initial_build = load('native-build.json')
+build = load('completed-native-build.json')
+native = load('native-run.json')
+result = load('native-result.json')
+checks = []
+def check(name, function):
+    function()
+    checks.append({'id': name, 'status': 'passed'})
+def equal(a, b): assert a == b, (a, b)
+def streams():
+    for report in (first, revised, initial_build, native):
+        for command in report['commands']:
+            assert command['error'] is None
+            for name in ('stdout', 'stderr'):
+                item = command[name]
+                equal(raw(item['path']), item['rawSha256'])
+                equal(pathlib.Path(item['path']).stat().st_size, item['bytes'])
+check('raw-stream-hashes-lengths-and-actual-command-errors', streams)
+def first_failure():
+    equal(first['result'], 'failed')
+    equal(first['commands'][-1]['actualExitCode'], 1)
+    failed_raw = pathlib.Path(first['commands'][-1]['stdout']['path']).read_text(encoding='utf-8')
+    assert 'tests 75' in failed_raw and 'pass 74' in failed_raw and 'fail 1' in failed_raw
+    equal(lf(DIR / 'first-consumer-tests.cjs.snapshot'), next(x['sha256LF'] for x in first['sourceBindings'] if x['path'] == 'tests/wallet-account-review.test.cjs'))
+check('retained-first-74-of-75-failure-and-exact-test-snapshot', first_failure)
+def revised_pass():
+    equal(revised['result'], 'passed')
+    equal(revised['tests'], {'tests': 76, 'pass': 76, 'fail': 0, 'cancelled': 0, 'skipped': 0, 'todo': 0})
+    equal([c['actualExitCode'] for c in revised['commands']], [0, 0, 0])
+    changes = [x['path'] for x in first['sourceBindings'] if next(y['sha256LF'] for y in revised['sourceBindings'] if y['path'] == x['path']) != x['sha256LF']]
+    equal(changes, ['tests/wallet-account-review.test.cjs'])
+    for source in revised['sourceBindings']: equal(lf(source['path']), source['sha256LF'])
+    for kind in ('types-shared', 'types-product', 'types-native-runner'):
+        equal(next(c['actualExitCode'] for c in first['commands'] if c['id'] == kind), 0)
+check('revised-76-of-76-pass-and-unchanged-typecheck-inputs', revised_pass)
+def babel_inputs():
+    for item in revised['babel']['transformed']:
+        equal(raw(item['output']), item['rawSha256'])
+        equal(raw(item['output'] + '.map'), item['sourceMapRawSha256'])
+        sm = json.loads(pathlib.Path(item['output'] + '.map').read_text(encoding='utf-8'))
+        equal(len(sm['sourcesContent']), 1)
+        equal(sm['sourcesContent'][0].replace('\r\n', '\n').replace('\r', '\n'), pathlib.Path(item['source']).read_text(encoding='utf-8').replace('\r\n', '\n').replace('\r', '\n'))
+    equal(revised['runtime']['version'], 'v24.16.0')
+    equal(raw(revised['runtime']['executable']), revised['runtime']['rawSha256'])
+check('actual-rn-babel-output-and-source-map-binding-node-runtime', babel_inputs)
+def overlay():
+    equal(prep['actualExitCode'], 0)
+    equal(prep['derivative']['applicationId'], 'com.superfastwallet.reviewdiagnostic')
+    for item in prep['derivative']['changes']: equal(raw(item['path']), item['afterRawSha256'])
+    for item in prep['derivative']['sourceConfigurations']: equal(raw(item['path']), item['rawSha256'])
+    equal(raw(prep['derivative']['originalPreparation']['path']), prep['derivative']['originalPreparation']['rawSha256'])
+check('fresh-isolated-derivative-overlay-and-product-config-preservation', overlay)
+def build_history():
+    equal(initial_build['result'], 'failed')
+    equal([c['actualExitCode'] for c in initial_build['commands']], [0] * 6)
+    assert 'Actual Metro map missing' in initial_build['error']
+    equal(build['result'], 'passed')
+    equal(build['commands'], initial_build['commands'])
+    equal(build['commandsReusedWithoutReplay'], True)
+    equal(build['composedMapExact'], True)
+    for item in build['generatedFiles']: equal(raw(item['path']), item['rawSha256'])
+check('retained-map-path-failure-and-corrected-inspection-without-rebuild', build_history)
+def apk():
+    for item in (build['apk'], build['bundle'], native['installedApk']): equal(raw(item['path']), item['rawSha256'])
+    equal(native['installedApk']['rawSha256'], build['apk']['rawSha256'])
+    hbc = pathlib.Path(build['bundle']['path']).read_bytes()
+    equal(hbc[:8].hex(), 'c61fbc03c103191f')
+    equal(struct.unpack('<I', hbc[8:12])[0], 98)
+    with zipfile.ZipFile(build['apk']['path']) as package:
+        equal(package.read('assets/index.android.bundle'), hbc)
+        equal(len(package.namelist()), len(set(package.namelist())))
+        assert 'lib/x86_64/libhermesvm.so' in package.namelist()
+        assert 'lib/x86_64/libreactnative.so' in package.namelist()
+        assert all(x.startswith('lib/x86_64/') for x in package.namelist() if x.startswith('lib/'))
+check('exact-generated-packaged-installed-apk-hbc98-and-native-libraries', apk)
+def map_sources():
+    packager = json.loads(pathlib.Path(build['generatedFiles'][0]['path']).read_text(encoding='utf-8'))
+    for wanted in [x['path'] for x in build['packagedSources']] + ['tests/vectors/transactions/account-wire-v0.1.json']:
+        matches = [i for i, source in enumerate(packager['sources']) if source.replace('\\', '/').endswith(wanted)]
+        equal(len(matches), 1)
+        equal(packager['sourcesContent'][matches[0]].replace('\r\n', '\n').replace('\r', '\n'), pathlib.Path(wanted).read_text(encoding='utf-8').replace('\r\n', '\n').replace('\r', '\n'))
+check('complete-five-consumer-sources-and-public-corpus-in-actual-metro-map', map_sources)
+def native_target():
+    equal(native['result'], 'passed')
+    equal(native['serial'], 'emulator-5554')
+    equal(native['observedAvd'], 'superfast-m0-preview')
+    equal(native['device'], {'abi': 'x86_64', 'sdk': '36', 'release': '16'})
+    equal(len(native['commands']), 15)
+    for command in native['commands']:
+        equal(command['actualExitCode'], 1 if command['id'] == 'preexisting' else 0)
+        if command['id'] != 'inventory':
+            equal(command['command'][1:3], ['-s', 'emulator-5554'])
+    equal(native['physicalPhoneOperated'], False)
+    equal(native['applicationId'], 'com.superfastwallet.reviewdiagnostic')
+check('selected-emulator-only-execution-15-commands-with-expected-absence-exit', native_target)
+def native_report():
+    equal(result, native['nativeReport'])
+    equal(result['result'], 'passed')
+    equal(result['counts'], {'cases': 14, 'passed': 14, 'failed': 0, 'assertions': 275, 'rawFacts': 4})
+    equal(len(result['cases']), 14)
+    assert all(case['result'] == 'passed' for case in result['cases'])
+    equal(result['errors'], [])
+    equal(result['engine']['hermesInternalPresent'], True)
+    equal(result['engine']['runtimeProperties']['Bytecode Version'], 98)
+    equal(result['engine']['runtimeProperties']['Build'], 'Release')
+    equal(result['engine']['runtimeProperties']['OSS Release Version'], '250829098.0.9')
+    command = next(c for c in native['commands'] if c['id'] == native['resultLog']['commandId'])
+    text = pathlib.Path(command['stdout']['path']).read_text(encoding='utf-8')
+    marker = native['resultLog']['marker']
+    lines = [line for line in text.splitlines() if marker in line]
+    equal(len(lines), 1)
+    assert re.search(r'\s' + re.escape(native['pid']) + r'\s', lines[0])
+    equal(json.loads(lines[0].split(marker, 1)[1]), result)
+    equal(raw(native['screenshot']['path']), native['screenshot']['rawSha256'])
+check('actual-pid-logcat-hermes14-cases-275-assertions-and-screen-binding', native_report)
+
+report_paths = ['final-validation.json', 'first-consumer-tests.cjs.snapshot', 'revised-validation.json', 'preparation.json', 'native-build.json', 'completed-native-build.json', 'native-run.json', 'native-result.json', 'emulator-start.json', 'diagnostic-screen.png']
+helper_paths = ['.build/dr-run.cjs', '.build/dr-revised.cjs', '.build/dr-prepare.cjs', '.build/dr-build.cjs', '.build/dr-completed-build.cjs', '.build/dr-gradle.ps1', '.build/dr-native.cjs', '.build/dr-start-emulator.ps1', '.build/nac-apk-inspect.py', '.build/nac-apksigner.ps1', 'scripts/prepare-account-codec-diagnostic.mjs', '.build/dr-engineering-review.py']
+raw_paths = sorted({c[name]['path'] for report in (first, revised, initial_build, native) for c in report['commands'] for name in ('stdout', 'stderr')} | {str(DIR / 'preparation-original.stdout.raw'), str(DIR / 'preparation-original.stderr.raw')})
+output = {
+    'format': 'superfast.f8.account-declaration-review-engineering-review.v1',
+    'reviewedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'reviewer': '/root/declaration_evidence_review',
+    'status': 'passed', 'professionalReview': False,
+    'scope': 'Independent evidence-engineering inspection only. No functional tests, build, device operations, old 209 artifacts, registry or progress edits performed by reviewer.',
+    'checks': checks, 'unresolved': [],
+    'sourceBindings': revised['sourceBindings'],
+    'reportBindings': [binding(DIR / name) for name in report_paths],
+    'helperBindings': [binding(path) for path in helper_paths],
+    'rawBindings': [binding(path) for path in raw_paths],
+    'nativeBinaryBindings': [binding(item['path']) for item in (build['apk'], build['bundle'], native['installedApk'])],
+    'mapBindings': build['generatedFiles'],
+    'limits': ['Unverified declaration/details/invalidation only; no authenticated state, simulation, funds permit, native key signing or transaction submission.', 'Android 16 API 36 x86_64 emulator/Hermes diagnostic only; physical Android, iOS, product lifecycle and actual user confirmation not verified.', 'Professional wallet/cryptographic review, full protocol freeze, mainnet and milestone release remain uncompleted; this AI engineering review is not a substitute.', 'Initial 74/75 consumer and map-location inspection failures remain retained; fixes only changed new test expectations or evidence lookup, not product acceptance.']
+}
+with (DIR / 'engineering-review.json').open('x', encoding='utf-8', newline='\n') as file: json.dump(output, file, ensure_ascii=False, indent=2); file.write('\n')
+md = '''# 账户声明核对证据工程审查
+
+2026-10-13，独立 Agent `/root/declaration_evidence_review`。结论：本批已保存证据与实际执行相符，无未关闭的工程证据问题。对应 `engineering-review.json` 绑定 14 项源输入、10 项报告/快照/截图、12 项辅助程序、62 项原始输出、APK/HBC/已安装 APK 和三个 source map。只读检查，不重跑功能、构建或设备操作，不改旧 209 产物、登记或进度。
+
+首次 Node 新消费者真实 74/75、exit 1 与原测试快照保留。失败原因是测试将全局 TypedArray length getter 篡改错误地要求成功；修正后分别要求 iterator 不影响字节和全局 length 篡改固定拒绝、旧核对失效。新增全部三 carrier 核对，未修改模块或放宽权限。修订真实 76/76、exit 0；其他 13 输入不变，已有三项类型检查可复用。实际 RN Babel 三个 JS 与 map 均绑定原 TypeScript 和 Node v24.16.0。
+
+Android 构建六命令均真实 exit 0，首次工程检查因 map 路径错误仍标 failed。packager/compiler 位于 intermediates，composed 位于 generated；修正检查单独保存，复用同六命令且未重编译。实际 Metro map 包含完整五项源码及公共 raw corpus；相同 HBC98 在生成 bundle、APK 资源和已安装 APK 中精确一致。独立 AppId、x86_64、无 INTERNET、公开模板 debug 签名与产品配置保留边界成立。
+
+模拟器 emulator-5554 / superfast-m0-preview，Android 16 API 36 x86_64，15 个实际 ADB 命令中 14 个 exit 0；预装包不存在的 pm path 为预期 exit 1。仅操作选定模拟器与独立诊断，不操作实体手机或产品钱包。PID 4075 的一次标记 logcat 与 native-result.json 完全相同：实际 Hermes Release 250829098.0.9 / HBC98，14/14 案例、275 assertions、4 条完整 raw，errors 空。截图二进制与记录哈希一致；视觉核对由主 Agent 完成。
+
+该结论只涵盖未认证声明、完整详情和核对失效的证据。未认证链状态、真实模拟、资金授权、原生密钥签名、提交、产品生命周期、实体 Android 和 iOS 仍未完成。此为 AI 工程审查，`professionalReview=false`，不替代钱包/密码学专业审查、完整协议冻结、里程碑发行或上线验收。
+'''
+with (DIR / 'engineering-review.md').open('x', encoding='utf-8', newline='\n') as file: file.write(md)
+print(json.dumps({'status': 'passed', 'checks': len(checks), 'sources': len(output['sourceBindings']), 'reports': len(output['reportBindings']), 'helpers': len(output['helperBindings']), 'rawOutputs': len(output['rawBindings'])}))

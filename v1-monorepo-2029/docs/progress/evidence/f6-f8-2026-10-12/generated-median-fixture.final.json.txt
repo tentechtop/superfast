@@ -1,0 +1,775 @@
+{
+  "format": "superfast.f6.weighted-median-vectors.v1",
+  "version": "0.1.0",
+  "status": "arithmetic_candidate_not_authenticated_oracle_or_protocol_freeze",
+  "toolLimits": {
+    "hardMaxPositions": 16384,
+    "hardMaxReports": 16384
+  },
+  "definition": {
+    "lower": "first price for which twice cumulative reporting weight is at least total reporting weight",
+    "upper": "first price for which twice cumulative reporting weight is strictly greater than total reporting weight",
+    "denominators": "all supplied eligible positive position weight and reporting eligible weight returned separately",
+    "validatorWeights": "positive eligible weights only, sorted by fixed validator ID",
+    "scope": "No authentication, completeness, eligibility authority, coverage, freshness, source proof, tie choice, finality or funds permission."
+  },
+  "cases": [
+    {
+      "id": "unequal-stake-same-price",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "45",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "45",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000003",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "amountDecimal": "10",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "100"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "100"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "priceDecimal": "1000"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "100",
+        "reportingWeightDecimal": "100",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "45"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "45"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+            "weightDecimal": "10"
+          }
+        ],
+        "lowerPriceDecimal": "100",
+        "upperPriceDecimal": "100",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "delegated-positions-one-validator",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "10",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "30",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000003",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "5",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000004",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "20",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "7"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "9"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "65",
+        "reportingWeightDecimal": "65",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "45"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "20"
+          }
+        ],
+        "lowerPriceDecimal": "7",
+        "upperPriceDecimal": "7",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "exact-half-different-price",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "50",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "50",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "100"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "200"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "100",
+        "reportingWeightDecimal": "100",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "50"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "50"
+          }
+        ],
+        "lowerPriceDecimal": "100",
+        "upperPriceDecimal": "200",
+        "requiresTieRule": true
+      },
+      "expectedError": null
+    },
+    {
+      "id": "exact-half-same-price",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "50",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "50",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "100"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "100"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "100",
+        "reportingWeightDecimal": "100",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "50"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "50"
+          }
+        ],
+        "lowerPriceDecimal": "100",
+        "upperPriceDecimal": "100",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "input-order-permutation",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000003",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "amountDecimal": "10",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "45",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "45",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "priceDecimal": "1000"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "100"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "100"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "100",
+        "reportingWeightDecimal": "100",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "45"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "45"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+            "weightDecimal": "10"
+          }
+        ],
+        "lowerPriceDecimal": "100",
+        "upperPriceDecimal": "100",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "zero-amount-and-ineligible-excluded",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "0",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "2",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000003",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "0",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000004",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "amountDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "eligible": false
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "2",
+        "reportingWeightDecimal": "2",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "2"
+          }
+        ],
+        "lowerPriceDecimal": "5",
+        "upperPriceDecimal": "5",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "zero-price-syntax-only",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "1",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "3",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "10"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "0"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "4",
+        "reportingWeightDecimal": "4",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "1"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "3"
+          }
+        ],
+        "lowerPriceDecimal": "0",
+        "upperPriceDecimal": "0",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "totals-above-uint256",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000003",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "0"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "347376267711948586270712955026063723559809953996921692118372752023739388919805",
+        "reportingWeightDecimal": "347376267711948586270712955026063723559809953996921692118372752023739388919805",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "231584178474632390847141970017375815706539969331281128078915168015826259279870"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+          }
+        ],
+        "lowerPriceDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "upperPriceDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "reporting-subset-not-coverage",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "80",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "20",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "500"
+        }
+      ],
+      "expected": {
+        "eligibleWeightDecimal": "100",
+        "reportingWeightDecimal": "20",
+        "validatorWeights": [
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+            "weightDecimal": "80"
+          },
+          {
+            "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+            "weightDecimal": "20"
+          }
+        ],
+        "lowerPriceDecimal": "500",
+        "upperPriceDecimal": "500",
+        "requiresTieRule": false
+      },
+      "expectedError": null
+    },
+    {
+      "id": "duplicate-eligible-position",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "4",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "5",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "8"
+        }
+      ],
+      "expected": null,
+      "expectedError": "duplicate_position"
+    },
+    {
+      "id": "duplicate-ineligible-zero-position",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "0",
+          "eligible": false
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "0",
+          "eligible": false
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "amountDecimal": "3",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000067",
+          "priceDecimal": "8"
+        }
+      ],
+      "expected": null,
+      "expectedError": "duplicate_position"
+    },
+    {
+      "id": "duplicate-validator-report",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": null,
+      "expectedError": "duplicate_report"
+    },
+    {
+      "id": "unknown-validator-report",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "00000000000000000000000000000000000000000000000000000000000003e7",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": null,
+      "expectedError": "ineligible_report"
+    },
+    {
+      "id": "known-ineligible-validator-report",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "11",
+          "eligible": false
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": null,
+      "expectedError": "ineligible_report"
+    },
+    {
+      "id": "no-eligible-positive-weight",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "0",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "eligible": false
+        }
+      ],
+      "reports": [],
+      "expected": null,
+      "expectedError": "no_eligible_weight"
+    },
+    {
+      "id": "no-reports",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        }
+      ],
+      "reports": [],
+      "expected": null,
+      "expectedError": "no_reports"
+    },
+    {
+      "id": "zero-tool-budget",
+      "limits": {
+        "maxPositions": 0,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": null,
+      "expectedError": "limits"
+    },
+    {
+      "id": "tightened-position-budget",
+      "limits": {
+        "maxPositions": 1,
+        "maxReports": 16384
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "1",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        }
+      ],
+      "expected": null,
+      "expectedError": "limits"
+    },
+    {
+      "id": "tightened-report-budget",
+      "limits": {
+        "maxPositions": 16384,
+        "maxReports": 1
+      },
+      "positions": [
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000001",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "amountDecimal": "9",
+          "eligible": true
+        },
+        {
+          "idHex": "0000000000000000000000000000000000000000000000000000000000000002",
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "amountDecimal": "1",
+          "eligible": true
+        }
+      ],
+      "reports": [
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000065",
+          "priceDecimal": "5"
+        },
+        {
+          "validatorHex": "0000000000000000000000000000000000000000000000000000000000000066",
+          "priceDecimal": "7"
+        }
+      ],
+      "expected": null,
+      "expectedError": "limits"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Android public RN journal runtime candidate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Check only the new public runtime sources
+        run: |
+          node node_modules/prettier/bin/prettier.cjs --check tests/native/task-journal-rn/runtime.ts tests/native/task-journal-rn/product-wallet-entry.js tests/native/task-journal-rn/product-admin-entry.js tests/native/task-journal-rn/tsconfig.json .github/workflows/android-rn-journal-runtime.yml
+          node node_modules/typescript/bin/tsc -p tests/native/task-journal-rn/tsconfig.json
+      # This typecheck imports the real shared/native transport types. It does
+      # not run the old scripted 45-case consumer or any device behavior.
+
+  paired-test-entry-build:
+    needs: runtime-static
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [wallet, admin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Install the existing locked Android SDK components
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Build only the temporary x86_64 product test entry
+        working-directory: superfast-${{ matrix.product }}/android
+        run: |
+          bash ./gradlew :app:assemblePreview --no-daemon --max-workers=2 --console=plain -PreactNativeArchitectures=x86_64 -PsuperfastJournalProduct=${{ matrix.product }} -I "$GITHUB_WORKSPACE/tests/native/task-journal-rn/product-build.init.gradle"
+      # Only the explicit -I invocation selects this candidate entry and sets
+      # its temporary preview debuggable bit. No APK is installed or published.
+      # A build is not a Hermes/device/UID/SIGKILL/reopen acceptance result.
+      # Default product bundles and Windows delivery are outside this workflow.

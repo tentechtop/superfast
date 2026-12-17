@@ -1,0 +1,121 @@
+=== RUN   TestProofJournalBootstrapDomainFacts
+=== RUN   TestProofJournalBootstrapDomainFacts/base
+    proof_linux_test.go:387: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+--- PASS: TestProofJournalBootstrapDomainFacts (0.06s)
+    --- PASS: TestProofJournalBootstrapDomainFacts/base (0.03s)
+=== RUN   TestProofJournalIndependentFullImagesAndReplay
+=== RUN   TestProofJournalIndependentFullImagesAndReplay/tc-and-qc1-then-terminal-conflict
+    proof_linux_test.go:421: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentFullImagesAndReplay/archived-lower-view-conflict-preserves-highest
+    proof_linux_test.go:421: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== NAME  TestProofJournalIndependentFullImagesAndReplay
+    proof_linux_test.go:483: new full TC/QC1/history-view conflict images; highest QC observation retained, no protocol lock/finality
+--- PASS: TestProofJournalIndependentFullImagesAndReplay (0.15s)
+    --- PASS: TestProofJournalIndependentFullImagesAndReplay/tc-and-qc1-then-terminal-conflict (0.07s)
+    --- PASS: TestProofJournalIndependentFullImagesAndReplay/archived-lower-view-conflict-preserves-highest (0.07s)
+=== RUN   TestProofJournalIndependentRefusalsNoWrite
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/future-qc1-no-floor-entry
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/unaccepted-lower-qc1-no-replace
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/same-id-different-valid-proof-no-replace
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/same-tc-no-write-or-qc-clear
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/terminal-refuses-later-tc
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/bad-signature-does-not-halt
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/complete-chain-context-does-not-halt
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentRefusalsNoWrite/one-record-cap-no-observation
+    proof_linux_test.go:491: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== NAME  TestProofJournalIndependentRefusalsNoWrite
+    proof_linux_test.go:507: 8 fixed new observation refusals, whole images/files unchanged
+--- PASS: TestProofJournalIndependentRefusalsNoWrite (0.29s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/future-qc1-no-floor-entry (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/unaccepted-lower-qc1-no-replace (0.03s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/same-id-different-valid-proof-no-replace (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/same-tc-no-write-or-qc-clear (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/terminal-refuses-later-tc (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/bad-signature-does-not-halt (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/complete-chain-context-does-not-halt (0.04s)
+    --- PASS: TestProofJournalIndependentRefusalsNoWrite/one-record-cap-no-observation (0.02s)
+=== RUN   TestProofJournalIndependentBadReplayNoRepair
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/old-tc-only-domain-cannot-open
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/terminal-file-truncated-tail
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-unknown-kind
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-bad-qc-signature
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-future-qc1
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-same-id-new-proof
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-single-conflict-not-kind3
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-without-stored-qc
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-first-proof-not-stored
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-mismatched-view
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-same-prepare-id
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/canonical-outer-record-after-terminal
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalIndependentBadReplayNoRepair/maximum-payload1771-trailing-qc1
+    proof_linux_test.go:515: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+--- PASS: TestProofJournalIndependentBadReplayNoRepair (0.22s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/old-tc-only-domain-cannot-open (0.01s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/terminal-file-truncated-tail (0.01s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-unknown-kind (0.01s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-bad-qc-signature (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-future-qc1 (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-same-id-new-proof (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-single-conflict-not-kind3 (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-without-stored-qc (0.01s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-first-proof-not-stored (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-mismatched-view (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-conflict-same-prepare-id (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/canonical-outer-record-after-terminal (0.02s)
+    --- PASS: TestProofJournalIndependentBadReplayNoRepair/maximum-payload1771-trailing-qc1 (0.01s)
+=== RUN   TestProofJournalMaximumFrameIndependentDigest
+    proof_linux_test.go:539: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+    proof_linux_test.go:568: 1771 outer capacity/digest only; no claim of 4096-member PoP/BLS acceptance
+--- PASS: TestProofJournalMaximumFrameIndependentDigest (0.02s)
+=== RUN   TestProofJournalDetachedCopiesConcurrentFirstProofAndSharedClose
+    proof_linux_test.go:586: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+    proof_linux_test.go:699: 16 ordinary concurrent copied consumers: one full first-QC append; not race evidence
+--- PASS: TestProofJournalDetachedCopiesConcurrentFirstProofAndSharedClose (0.06s)
+=== RUN   TestProofJournalUnknownAppendNoMapPublication
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/exact-preio-limit
+    proof_linux_test.go:740: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/mixed-limit-io
+    proof_linux_test.go:740: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/unknown
+    proof_linux_test.go:740: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/invalid-ack
+    proof_linux_test.go:740: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/actual-foreign-header-receipt
+    proof_linux_test.go:780: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+    proof_linux_test.go:812: private scripted foreign-header real ACK negative, not an observed I/O failure
+=== RUN   TestProofJournalUnknownAppendNoMapPublication/actual-directory-guard
+    proof_linux_test.go:815: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+--- PASS: TestProofJournalUnknownAppendNoMapPublication (0.14s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/exact-preio-limit (0.02s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/mixed-limit-io (0.03s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/unknown (0.02s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/invalid-ack (0.02s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/actual-foreign-header-receipt (0.02s)
+    --- PASS: TestProofJournalUnknownAppendNoMapPublication/actual-directory-guard (0.02s)
+=== RUN   TestProofJournalKillHelper
+    proof_linux_test.go:867: subprocess-only full-image helper; not an acceptance pass
+--- SKIP: TestProofJournalKillHelper (0.00s)
+=== RUN   TestProofJournalDurableFullImageSIGKILL
+    proof_linux_test.go:898: this execution fixture pre-chmod mode=0755 uid=0; prepared actual mode=0700 uid=0 euid=0
+    proof_linux_test.go:987: actual child pid42 full image ACK→SIGKILL→full crypto replay; no physical-power-loss/finality claim
+--- PASS: TestProofJournalDurableFullImageSIGKILL (0.10s)
+PASS

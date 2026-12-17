@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "status": "draft",
+  "scope": "Semantic requirements inventory only, not serializer schema, selected cryptographic suite, byte layout, frozen protocol or implementation.",
+  "sources": [
+    {
+      "path": "docs/protocol-v1.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f"
+    },
+    {
+      "path": "docs/p2p-baseline.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "9ee06428194468dbf81834f43c9c665106d2117b8c086346c7c238330dcdbcd3"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-primitives.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "8a2efc608f0373080cdd635de26f3f59ac73e3cc07585ef3e117762945f9d341"
+    }
+  ],
+  "p2pMessages": [
+    {
+      "id": "identity.HELLO",
+      "family": "identity",
+      "name": "HELLO",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "identity.AUTH",
+      "family": "identity",
+      "name": "AUTH",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "identity.PING",
+      "family": "identity",
+      "name": "PING",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "identity.PONG",
+      "family": "identity",
+      "name": "PONG",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "identity.PEER_RECORD",
+      "family": "identity",
+      "name": "PEER_RECORD",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "identity.FIND_NODE",
+      "family": "identity",
+      "name": "FIND_NODE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "routing.RELAY_RESERVE",
+      "family": "routing",
+      "name": "RELAY_RESERVE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "routing.RELAY_OPEN",
+      "family": "routing",
+      "name": "RELAY_OPEN",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "routing.RELAY_DATA",
+      "family": "routing",
+      "name": "RELAY_DATA",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "routing.PUNCH_COORDINATE",
+      "family": "routing",
+      "name": "PUNCH_COORDINATE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "transaction.TX_ANNOUNCE",
+      "family": "transaction",
+      "name": "TX_ANNOUNCE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "transaction.TX_GET",
+      "family": "transaction",
+      "name": "TX_GET",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "transaction.TX_DATA",
+      "family": "transaction",
+      "name": "TX_DATA",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.STATUS",
+      "family": "chain",
+      "name": "STATUS",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.HEADER_RANGE",
+      "family": "chain",
+      "name": "HEADER_RANGE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.BLOCK_GET",
+      "family": "chain",
+      "name": "BLOCK_GET",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.BLOCK_CHUNK",
+      "family": "chain",
+      "name": "BLOCK_CHUNK",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.SNAPSHOT_MANIFEST",
+      "family": "chain",
+      "name": "SNAPSHOT_MANIFEST",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.SNAPSHOT_CHUNK",
+      "family": "chain",
+      "name": "SNAPSHOT_CHUNK",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "chain.SET_PROOF",
+      "family": "chain",
+      "name": "SET_PROOF",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.PROPOSE",
+      "family": "consensus",
+      "name": "PROPOSE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.FIRST_VOTE",
+      "family": "consensus",
+      "name": "FIRST_VOTE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.FIRST_QC",
+      "family": "consensus",
+      "name": "FIRST_QC",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.SECOND_VOTE",
+      "family": "consensus",
+      "name": "SECOND_VOTE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.COMMIT_QC",
+      "family": "consensus",
+      "name": "COMMIT_QC",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.NEW_VIEW",
+      "family": "consensus",
+      "name": "NEW_VIEW",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.TIMEOUT",
+      "family": "consensus",
+      "name": "TIMEOUT",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "consensus.VIEW_PROOF",
+      "family": "consensus",
+      "name": "VIEW_PROOF",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "evidence.EVIDENCE_ANNOUNCE",
+      "family": "evidence",
+      "name": "EVIDENCE_ANNOUNCE",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    },
+    {
+      "id": "evidence.EVIDENCE_GET",
+      "family": "evidence",
+      "name": "EVIDENCE_GET",
+      "source": "docs/p2p-baseline.md#3",
+      "wireStatus": "not_defined",
+      "byteVectors": "not_run"
+    }
+  ],
+  "f1SemanticRows": [
+    {
+      "name": "PROPOSE",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": [
+        "C_H",
+        "view",
+        "blockHash",
+        "justifyQC1_or_BASE",
+        "entryRef",
+        "block_and_proofs"
+      ],
+      "candidateWireMessages": ["consensus.PROPOSE"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "VOTE1",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": ["PREPARE", "C_H", "view", "blockHash", "signer", "signature"],
+      "candidateWireMessages": ["consensus.FIRST_VOTE"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "QC1",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": [
+        "PREPARE_proposition",
+        "unique_signers",
+        "aggregate_signature",
+        "set_weight_proof"
+      ],
+      "candidateWireMessages": ["consensus.FIRST_QC"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "VOTE2",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": ["COMMIT", "C_H", "view", "blockHash", "qc1ID", "signer", "signature"],
+      "candidateWireMessages": ["consensus.SECOND_VOTE"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "DECIDE",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": ["complete_block", "QC1", "QC2", "parent_final_proof_or_reference"],
+      "candidateWireMessages": ["consensus.COMMIT_QC"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "ADVANCE",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": ["EXIT", "C_H", "targetView", "signer", "signature"],
+      "candidateWireMessages": ["consensus.TIMEOUT"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "STATUS",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": [
+        "C_H",
+        "targetView",
+        "highest_QC1_proposition_and_proof_reference",
+        "known_final_proof_reference",
+        "signer",
+        "signature"
+      ],
+      "candidateWireMessages": ["consensus.NEW_VIEW"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "TC",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": [
+        "same_EXIT_proposition",
+        "unique_signers",
+        "aggregate_signature",
+        "separately_authenticated_status_attachments"
+      ],
+      "candidateWireMessages": ["consensus.VIEW_PROOF"],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    },
+    {
+      "name": "FETCH/REPLY",
+      "source": "docs/protocol-freeze/consensus-state-machine.md#3",
+      "requiredSemantics": [
+        "request_family",
+        "request_id",
+        "object_type",
+        "object_hash",
+        "bounded_content",
+        "response_source"
+      ],
+      "candidateWireMessages": [],
+      "wireBinding": "unresolved",
+      "bindingIsAuthorProposal": true
+    }
+  ],
+  "openItems": [
+    {
+      "id": "CI-01",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F1", "F2", "F6", "F7"],
+      "detail": "chainID binding missing from current F1 C_H tuple; explicit field or verified fixed-binding rule and coordinated F1 revision required"
+    },
+    {
+      "id": "CI-02",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F7"],
+      "detail": "networkID/chainID/genesis canonical representation, fixed-width bounds, message namespaces/IDs and format-version dispatch"
+    },
+    {
+      "id": "CI-03",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F3", "F6"],
+      "detail": "explicit supported EVM transaction envelope/signed bytes/hash and separation from Borsh transport"
+    },
+    {
+      "id": "CI-04",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F3", "F6", "F8"],
+      "detail": "account nonce width, failed execution, concurrent submissions, native/EVM relation and close/reactivation tombstones"
+    },
+    {
+      "id": "CI-05",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F1", "F2", "F5", "F7"],
+      "detail": "height-specific rule/set version, historical verification and unsupported-upgrade stop/recovery"
+    },
+    {
+      "id": "CI-06",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F4", "F7", "F8"],
+      "detail": "hash algorithms, signing/prehash variant, key/point encodings, BLS suite/PoP/DST and independent invalid crypto vectors"
+    },
+    {
+      "id": "CI-07",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F1", "F2", "F4", "F7"],
+      "detail": "production frame/object limits, unique membership/weight, proof segmentation/reassembly with no validator count cap"
+    },
+    {
+      "id": "CI-08",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F3", "F4", "F5", "F6"],
+      "detail": "native account/PoS/governance/spot/perpetual actions, deterministic payload/order/fee and execution-layer asset mapping"
+    },
+    {
+      "id": "CI-09",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F7", "F8"],
+      "detail": "node-bound pairing/login/revocation schemas, challenge lifecycle, management permissions separated from funds"
+    },
+    {
+      "id": "CI-10",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F1", "F2", "F4", "F5", "F7"],
+      "detail": "block/state/receipt/transition commitments, snapshots, trusted starting point and complete historical proofs"
+    },
+    {
+      "id": "CI-11",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F1", "F2", "F4", "F7"],
+      "detail": "nine F1 semantic rows to wire dispatch, phase-separated propositions/IDs versus signer-subset proof bytes"
+    },
+    {
+      "id": "CI-12",
+      "status": "open",
+      "blocking": true,
+      "dependsOn": ["F2", "F4", "F6", "F7", "F8"],
+      "detail": "validator price-report purpose/market/round/unit/snapshot/eligibility/coverage/time and exact-stake-once accounting"
+    }
+  ],
+  "validation": {
+    "byteVectors": "not_run",
+    "nativeSendReceive": "not_run",
+    "independentEngineeringReview": "not_run",
+    "professionalReview": "not_run"
+  }
+}

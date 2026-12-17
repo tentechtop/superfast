@@ -1,0 +1,86 @@
+{
+  "format": "superfast.market.primary-source-record.v1",
+  "version": "0.1.0",
+  "observedAtUTC": "2026-10-12T06:27:27Z",
+  "method": "web__run open/find; documentation only; no market API request, deployment, service purchase or receiver execution",
+  "sources": [
+    {
+      "id": "HL-PERP-INFO",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals",
+      "publisher": "Hyperliquid official documentation",
+      "result": "retrieved",
+      "contentType": "text/plain",
+      "toolObservedTotalLines": 990,
+      "supportLines": ["117-130", "170-210"],
+      "supportedClaims": [
+        "The official info endpoint documents metaAndAssetCtxs with a dex selector.",
+        "Asset contexts include separate oraclePx and markPx decimal-string fields."
+      ],
+      "unsupportedClaims": [
+        "This is a cryptographically verifiable cross-chain state proof.",
+        "An unchanged array position or symbol is sufficient long-term market identity.",
+        "A local receive time establishes source publication time."
+      ]
+    },
+    {
+      "id": "HL-ORACLE",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/oracle",
+      "publisher": "Hyperliquid official documentation",
+      "result": "retrieved",
+      "contentType": "text/plain",
+      "toolObservedTotalLines": 7,
+      "supportLines": ["3-6"],
+      "supportedClaims": [
+        "Validators form per-asset source medians and the clearinghouse aggregates validator reports by stake-weighted median.",
+        "Oracle and mark-price usage have different roles."
+      ],
+      "unsupportedClaims": [
+        "Hyperliquid source weights or update cadence are selected Superfast parameters.",
+        "Oracle aggregation itself is full HotStuff-2 confirmation.",
+        "Every Superfast validator must report every market."
+      ]
+    },
+    {
+      "id": "PYTH-FETCH",
+      "url": "https://docs.pyth.network/price-feeds/core/fetch-price-updates",
+      "publisher": "Pyth official Developer Hub",
+      "result": "retrieved",
+      "contentType": "text/html",
+      "toolObservedTotalLines": 178,
+      "supportLines": ["0", "37-60", "65-91"],
+      "supportedClaims": [
+        "Hermes fetches updates by feed ID and returns binary update data alongside parsed price metadata.",
+        "The currently retrieved documentation identifies API-key access and an August 2026 upgrade."
+      ],
+      "unsupportedClaims": [
+        "Parsed JSON alone validates an update.",
+        "Superfast has subscribed to or integrated the service.",
+        "The documents prove the Superfast Go receiver works."
+      ]
+    },
+    {
+      "id": "PYTH-VERIFY",
+      "url": "https://docs.pyth.network/price-feeds/core/upgrade/how-it-works",
+      "publisher": "Pyth official Developer Hub",
+      "result": "retrieved",
+      "contentType": "text/html",
+      "toolObservedTotalLines": 75,
+      "supportLines": ["43-46", "49-58", "64-74"],
+      "supportedClaims": [
+        "Current upgraded contracts verify the router signature quorum and the requested price aggregate against a Merkle root.",
+        "Signer architecture, external quorum and contract addresses differ from the legacy configuration and must be versioned."
+      ],
+      "unsupportedClaims": [
+        "External proof grants local validator stake weight.",
+        "A verified price proves objective market truth.",
+        "The current documented threshold is a permanently frozen Superfast source setting."
+      ]
+    }
+  ],
+  "failedReads": [],
+  "limitations": [
+    "Only primary documentation was browsed; no raw page snapshot is claimed.",
+    "Tool observations and support locations are recorded, not a performance, service-access, source independence, cryptographic or financial-risk test.",
+    "No real credentials, production market inputs, external network keys or old sol deployment configuration were imported."
+  ]
+}

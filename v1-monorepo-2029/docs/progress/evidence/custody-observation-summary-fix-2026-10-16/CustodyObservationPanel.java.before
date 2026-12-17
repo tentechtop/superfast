@@ -1,0 +1,164 @@
+package com.superfast.walletcustody;
+
+import android.app.Activity;
+import android.app.Application;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+
+/** Reusable, unregistered read-only view. No Activity/Intent/RN/product entry. */
+public final class CustodyObservationPanel extends LinearLayout implements AutoCloseable {
+  private static final int BG = 0xff080d0e, FG = 0xffebf2e8, GREEN = 0xffbbff28;
+  private final CustodyObservationRequest requests = new CustodyObservationRequest();
+  private final Handler main = new Handler(Looper.getMainLooper());
+  private final ExecutorService worker = Executors.newSingleThreadExecutor();
+  private final Activity host;
+  private final TextView headline, note, age, details;
+  private final Button refresh, expand;
+  private boolean attached, paused, registered, expanded;
+  private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
+    @Override public void onActivityPaused(Activity a) { if (a == host) { paused = true; visibilityChanged(); } }
+    @Override public void onActivityStopped(Activity a) { if (a == host) { paused = true; visibilityChanged(); } }
+    @Override public void onActivityResumed(Activity a) { if (a == host) { paused = false; visibilityChanged(); } }
+    @Override public void onActivityDestroyed(Activity a) { if (a == host) close(); }
+    @Override public void onActivityCreated(Activity a, Bundle b) {}
+    @Override public void onActivityStarted(Activity a) {}
+    @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
+  };
+
+  public CustodyObservationPanel(Context context) {
+    super(context);
+    requireMain(); host = activity(context);
+    setOrientation(VERTICAL); setBackgroundColor(BG); setPadding(dp(20), dp(20), dp(20), dp(20));
+    setSaveEnabled(false);
+    label("本地钱包状态", 14, 0xff97a59e);
+    headline = label("尚未读取", 23, FG);
+    headline.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    note = label("", 14, GREEN); age = label("", 12, 0xff97a59e);
+    LinearLayout actions = new LinearLayout(context);
+    addView(actions, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+    refresh = button("刷新"); expand = button("详情");
+    actions.addView(refresh, new LayoutParams(0, dp(48), 1));
+    LayoutParams second = new LayoutParams(0, dp(48), 1); second.setMarginStart(dp(12));
+    actions.addView(expand, second);
+    refresh.setOnClickListener(v -> refresh());
+    expand.setOnClickListener(v -> { expanded = !expanded; render(); });
+    ScrollView scroll = new ScrollView(context); scroll.setFillViewport(false); scroll.setSaveEnabled(false);
+    details = new TextView(context); details.setTextColor(0xffb7c3bc); details.setTextSize(14);
+    details.setPadding(0, dp(16), 0, dp(12)); details.setSaveEnabled(false); details.setLineSpacing(dp(5), 1);
+    scroll.addView(details); addView(scroll, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+    render();
+  }
+
+  /** Manual only: duplicate/busy/inactive requests never queue more reads. */
+  public void refresh() {
+    requireMain();
+    long ticket = requests.begin();
+    if (ticket == 0) return;
+    render();
+    try {
+      // Context validation, alias metadata, disk and JNI all remain in the observer.
+      // Constructing it canonicalizes its data path, so that also runs off UI.
+      worker.execute(() -> {
+        CustodyObservationSummary result;
+        try { result = CustodyObservationSummary.from(new CustodyObservation(getContext()).observe()); }
+        catch (IOException e) {
+          result = CustodyObservationSummary.failure("OBSERVATION".equals(e.getMessage())
+              ? CustodyObservationSummary.Failure.FORMAT : "CONTEXT".equals(e.getMessage())
+              ? CustodyObservationSummary.Failure.CONTEXT : CustodyObservationSummary.Failure.READ);
+        } catch (SecurityException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.ACCESS); }
+        catch (LinkageError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.COMPONENT); }
+        catch (OutOfMemoryError e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.RESOURCE); }
+        catch (RuntimeException e) { result = CustodyObservationSummary.failure(CustodyObservationSummary.Failure.READ); }
+        CustodyObservationSummary observed = result;
+        if (!main.post(() -> deliver(ticket, observed))) requests.close();
+      });
+    } catch (RejectedExecutionException e) {
+      deliver(ticket, CustodyObservationSummary.failure(CustodyObservationSummary.Failure.COMPONENT));
+    }
+  }
+
+  private void deliver(long ticket, CustodyObservationSummary result) {
+    requireMain(); requests.complete(ticket, result);
+    if (!requests.state().closed) render();
+  }
+  private void visibilityChanged() {
+    if (refresh == null) return; // Android may invoke visibility callbacks in super().
+    boolean visible = attached && host != null && !host.isFinishing() && !host.isDestroyed()
+        && !paused && getWindowVisibility() == VISIBLE && isShown() && hasWindowFocus();
+    requests.setActive(visible); render(); // Never refresh automatically on return.
+  }
+  @Override protected void onAttachedToWindow() {
+    super.onAttachedToWindow(); attached = true;
+    if (host != null && !requests.state().closed && !registered) {
+      host.getApplication().registerActivityLifecycleCallbacks(lifecycle); registered = true;
+    }
+    visibilityChanged();
+  }
+  @Override protected void onDetachedFromWindow() {
+    close(); attached = false; super.onDetachedFromWindow();
+  }
+  @Override public void onWindowFocusChanged(boolean focused) { super.onWindowFocusChanged(focused); visibilityChanged(); }
+  @Override protected void onWindowVisibilityChanged(int value) { super.onWindowVisibilityChanged(value); visibilityChanged(); }
+  @Override public void onVisibilityAggregated(boolean visible) { super.onVisibilityAggregated(visible); visibilityChanged(); }
+  @Override public void close() {
+    requireMain(); requests.close(); worker.shutdown(); // No interrupt/false cancellation of in-flight local IO.
+    if (registered) { host.getApplication().unregisterActivityLifecycleCallbacks(lifecycle); registered = false; }
+    render();
+  }
+
+  private void render() {
+    CustodyObservationRequest.State state = requests.state();
+    CustodyObservationSummary summary = state.summary;
+    headline.setText(summary == null ? host == null ? "无法确认应用环境" : "尚未读取" : summary.headline);
+    String hint = summary == null ? "" : summary.note;
+    note.setText(hint); note.setVisibility(hint.isEmpty() ? GONE : VISIBLE);
+    age.setText(state.closed ? summary == null ? "已关闭" : "上次观察 · 已关闭"
+        : state.stale ? state.busy ? "上次观察 · 读取仍在结束" : "上次观察 · 请刷新"
+        : state.busy ? "正在读取" : "");
+    age.setVisibility(age.getText().length() == 0 ? GONE : VISIBLE);
+    refresh.setText(state.busy ? "读取中" : "刷新");
+    refresh.setEnabled(state.active && !state.busy && !state.closed);
+    refresh.setAlpha(refresh.isEnabled() ? 1f : .45f);
+    expand.setEnabled(summary != null && !state.closed); expand.setText(expanded ? "收起" : "详情");
+    details.setVisibility(expanded && summary != null ? VISIBLE : GONE);
+    details.setText(summary == null ? "" : String.join("\n", summary.details));
+  }
+  private TextView label(String text, int size, int color) {
+    TextView view = new TextView(getContext()); view.setText(text); view.setTextSize(size); view.setTextColor(color);
+    view.setPadding(0, 0, 0, dp(12)); view.setSaveEnabled(false);
+    addView(view, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)); return view;
+  }
+  private Button button(String text) {
+    Button view = new Button(getContext()); view.setText(text); view.setTextColor(GREEN); view.setTextSize(15); view.setAllCaps(false);
+    GradientDrawable surface = new GradientDrawable(); surface.setColor(0xff121c17); surface.setCornerRadius(dp(14)); surface.setStroke(dp(1), 0xff435333);
+    view.setBackground(surface); view.setSaveEnabled(false); return view;
+  }
+  private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+  private static void requireMain() { if (Looper.myLooper() != Looper.getMainLooper()) throw new IllegalStateException("UI_THREAD"); }
+  private static Activity activity(Context context) {
+    Set<Context> seen = Collections.newSetFromMap(new IdentityHashMap<Context, Boolean>());
+    while (context != null && seen.add(context)) {
+      if (context instanceof Activity) return (Activity) context;
+      if (!(context instanceof ContextWrapper)) break;
+      context = ((ContextWrapper) context).getBaseContext();
+    }
+    return null;
+  }
+}

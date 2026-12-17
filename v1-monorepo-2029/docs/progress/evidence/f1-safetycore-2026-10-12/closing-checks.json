@@ -1,0 +1,465 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-10-11T18:19:29.483Z",
+  "scope": "Formatting, module boundaries, diff, local references and Linux-only CI configuration; no build or scientific approval",
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "."
+      ],
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "source",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "linux-ci-config",
+      "command": [
+        "F:/anaconda/anaconda3/python.exe",
+        "-c",
+        "import pathlib,yaml; p=pathlib.Path('.github/workflows/foundation.yml'); d=yaml.safe_load(p.read_text(encoding='utf-8')); jobs=d['jobs']; matrices=[j['strategy']['matrix']['os'] for j in jobs.values() if 'strategy' in j and 'matrix' in j['strategy'] and 'os' in j['strategy']['matrix']]; assert matrices == [['ubuntu-latest']], matrices; print('Foundation matrix: ubuntu-latest only; configuration check, no remote CI run.')"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    }
+  ],
+  "links": [
+    {
+      "file": "README.md",
+      "reference": "docs/development-plan.md",
+      "target": "docs/development-plan.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/protocol-v1.md#16-集中冻结包与上线阻断项",
+      "target": "docs/protocol-v1.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "AI_HANDOFF.md",
+      "target": "AI_HANDOFF.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/progress/NEXT_TASK.md",
+      "target": "docs/progress/NEXT_TASK.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/development-plan.md",
+      "target": "docs/development-plan.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/progress/MILESTONES.md",
+      "target": "docs/progress/MILESTONES.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/progress/SESSION_TEMPLATE.md",
+      "target": "docs/progress/SESSION_TEMPLATE.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "docs/native-preview-build.md",
+      "target": "docs/native-preview-build.md",
+      "result": "passed"
+    },
+    {
+      "file": "README.md",
+      "reference": "AI_HANDOFF.md",
+      "target": "AI_HANDOFF.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../development-plan.md#m004完整协议冻结包",
+      "target": "docs/development-plan.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/current.json",
+      "target": "docs/progress/current.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "manifest.json",
+      "target": "docs/protocol-freeze/manifest.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "weighted-quorum-argument.md",
+      "target": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/README.md",
+      "target": "tests/models/consensus/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "consensus-source-map.md",
+      "target": "docs/protocol-freeze/consensus-source-map.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "reference": "consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "reference": "consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "reference": "consensus-model-spec.md#3-必检不变量",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "reference": "consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "reference": "consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "reference": "weighted-quorum-argument.md",
+      "target": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "tests/models/consensus/README.md",
+      "reference": "../../../docs/protocol-freeze/consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "tests/models/consensus/README.md",
+      "reference": "../../../docs/protocol-freeze/consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "../../protocol-freeze/weighted-quorum-argument.md",
+      "target": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "f1-safetycore-2026-10-12/root-checks.json",
+      "target": "docs/progress/evidence/f1-safetycore-2026-10-12/root-checks.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "f1-safetycore-2026-10-12/weighted-intersection.json",
+      "target": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "consensus-model-2026-10-12/fork-clear-lock.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/fork-clear-lock.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "consensus-model-2026-10-12/fork-clear-lock-probe.mjs",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/fork-clear-lock-probe.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "consensus-model-2026-10-12/README.md",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "../../protocol-freeze/consensus-source-map.md",
+      "target": "docs/protocol-freeze/consensus-source-map.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "../../protocol-freeze/cross-view-safety-argument.md",
+      "target": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "reference": "consensus-model-2026-10-12/review.md",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/README.md",
+      "target": "tests/models/consensus/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "run-summary.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/run-summary.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "review.md",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-single-view.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-single-view.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-three-view-budget.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-three-view-budget.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-witnesses.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-witnesses.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-mutations.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-mutations.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-format.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-format.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-source-freshness.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-source-freshness.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "single-view.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/single-view.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "three-view-budget.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/three-view-budget.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "witnesses.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "mutations.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "reference": "final-v011-processes-end.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-processes-end.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "reference": "fork-clear-lock-probe.mjs",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/fork-clear-lock-probe.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "reference": "fork-clear-lock.json",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/fork-clear-lock.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "reference": "../../../protocol-freeze/cross-view-safety-argument.md",
+      "target": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "reference": "README.md",
+      "target": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "result": "passed"
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-source-map-2026-10-12/source-index.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/registry-check.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    }
+  ],
+  "observedSourceHashes": [
+    {
+      "path": "README.md",
+      "sha256": "9122e77f8b78447bd92bc819cd881f70744fa643e7412b38c83a281cb39d9196"
+    },
+    {
+      "path": "docs/protocol-freeze/README.md",
+      "sha256": "48b88a06274a58680747926095beaa4b0e1641e75d0faeb4f22d2bf48b993c71"
+    },
+    {
+      "path": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "sha256": "17f2278d726f8dc69d0277b070d3c2dedc09ef1bffc4c8af2d37ad8f3524f05b"
+    },
+    {
+      "path": "docs/protocol-freeze/cross-view-safety-argument.md",
+      "sha256": "d8bb9af9ffa7c26c3af75314f21535072b2c995f39c8a4deb5c786c1a272f82d"
+    },
+    {
+      "path": "tests/models/consensus/README.md",
+      "sha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12.md",
+      "sha256": "fe5520edc24560e51db4dcaf28941619d10416c47af61a1f79b13a96ca22a674"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/README.md",
+      "sha256": "fdc5c7a3aba9587bb2d11b975ed72f248f1cdbfa49a530a0801bae577ece3f90"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/review.md",
+      "sha256": "7a7affd436e58f621946ca644c0ab0aef19df37d0ffa8c46294e753c46287f32"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "bounded_internal_source_and_retained_evidence_review",
+  "disposition": "bounded_internal_source_review_no_new_actionable_finding",
+  "reviewer": "/root/review_q2_cleanup",
+  "result": "no_new_definite_issue_found_within_reviewed_scope",
+  "authorshipDisclosure": "Reviewer authored certificates.go. Root separately read that complete adapter and reused interfaces. This is internal assisted engineering review, not external independent or professional cryptographic approval.",
+  "reviewerExecutedTests": 0,
+  "reviewerModifiedFilesDuringFinalReview": 0,
+  "hashMode": "sha256-raw-bytes",
+  "reviewedGoSources": [
+    {"path":"tests/protocol/consensus-core-candidate/certificates.go","sha256":"98538dde50718f458ff08b74012572175415a958146ff60a232661232624d237"},
+    {"path":"tests/protocol/consensus-core-candidate/kernel.go","sha256":"90c073281b2b7dff7912cb1003efc66158a40155002f118013dff780ab84ccfc"},
+    {"path":"tests/protocol/consensus-core-candidate/responsibility.go","sha256":"2bde10e17b508ab89fb2415a6a393385413f69f91ec5a3e9ad08349d23d8da5f"},
+    {"path":"tests/protocol/consensus-core-candidate/kernel_external_test.go","sha256":"2d1f3a969886c95952c2fc9ae7d011f4b091d0f120eb0d5d2efc2b0132883047"}
+  ],
+  "associationChecks": {
+    "localSourceManifestFilesIndependentlyHashed": 8,
+    "localManifestMismatches": [],
+    "fourGoHashesMatchStagedRuntimeManifest": true,
+    "savedElfHashMatchesRuntimeResult": true,
+    "retainedRuntimeSourceChecks": {"beforeChecked":89,"afterChecked":89,"mismatches":[],"meaning":"Read retained raw checks; reviewer did not rehash the complete old dependency closure."}
+  },
+  "resolvedFindings": [
+    {"id":"CORE-Q1","conclusion":"Only external store callback panic is contained. Fixed error omits payload; an active request enters UNKNOWN and retains pending. Existing Stop/HALT stays terminal.","executedCase":"TestReceiptIdentityContentAndUnknownCompletion/panicking-assumed-store-is-unknown-without-payload"},
+    {"id":"CORE-Q2","conclusion":"Conflicting QC1 retains both complete immutable proof handles in memory, halts without applying a lock or revision, and returns independent copied public evidence.","executedCase":"TestDuplicatesPhaseConflictAndConflictingQC1Halt plus conflictEvidence copy assertions"},
+    {"id":"CORE-Q3","conclusion":"Common complete-context QC check detects known same-view conflicting IDs before Prepare Safe1 and Commit old-view/link rejection.","executedCases":["TestDuplicatesPhaseConflictAndConflictingQC1Halt","TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-prepare","TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-old-commit"]}
+  ],
+  "observedExecution": {
+    "phase": "new-01",
+    "basis": "Retained metadata, build-info, raw stdout/stderr and saved ELF; no reviewer rerun",
+    "target": "Go1.24.6 linux/amd64 CGO_ENABLED=1 -race=true",
+    "selector": "^Test",
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "topLevelPasses": 14,
+    "subcasePasses": 28,
+    "raceReportsInThisRaw": 0,
+    "stderrMeaning": "Nonempty UTF-16 WSL localhost proxy diagnostic preserved; stderr not claimed empty.",
+    "mapping": "Five Safe1 expectedAccept values and ten selected sequence state mappings; not every table event/field. Late-final initialization remains unmapped."
+  },
+  "fixtureAndAuthorityLimits": [
+    "Real public QC1/TC BLS proofs against a supplied unverified member/context set; no authenticated historical membership/stake/keyID eligibility",
+    "A/B complete-valid-block, parent history and initial entry are premises, not actual block execution",
+    "Positive full-state ACK is an assumed structural echo, not physical durability or production receipt",
+    "Actual old safetylog test proves bounded preflight rejection without AppendIntent; no positive full-state adapter exists",
+    "HALT evidence is memory-only; Stop invalidates local actions and old receipts without interrupting/draining IO",
+    "No trusted recovery, Sign/Permit, QC2/FinalProof, voting network, block/finality/cross-height/leader handover/liveness established",
+    "One race process does not cover all schedules/platforms; professional/full freeze, wallet015/F001, Android/auth/device and funds remain unvalidated"
+  ],
+  "evidenceAnchors": [
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/source-manifest.json","sha256":"2a59f73c31d28f39346b1f98e187a6f94150f467fe7b042f38363c2e2771206d"},
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/execution-association.json","sha256":"e99bd337c44c207932ca1136717d5e13e191c980677c92b51ebc1b7c771ccaeb"},
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/runtime-new-01-result.json","sha256":"777b3cc208f4cae1058d4a1ca99831100acfe5af9e2f82fe1f6044dcf286e5e4"},
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/runtime-new-01-source-manifest.json","sha256":"4b338dcbfc529908cd0c3f990aba86d6ec2c69e0c97e4df1860beb3d554d41b7"},
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/runtime-new-01-execute.stdout.raw","sha256":"553874cd97b642e6028cb894a0db86ee46f74c7414002fa021a27289bf202acb"},
+    {"path":"docs/progress/evidence/consensus-core-candidate-2026-10-16/runtime-new-01-execute.stderr.raw","sha256":"b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"},
+    {"path":".build/consensus-core-candidate-2026-10-16/runtime-new-01/consensus-core.test","sha256":"74258b3a1aa3d1eb5c43dc8bac8d05d22f5a85256a85326a29c6c7485d95032d"}
+  ],
+  "externalIndependentReview": "pending",
+  "productionAuthority": false,
+  "professionalApproval": false,
+  "fullFreezeApproval": false
+}

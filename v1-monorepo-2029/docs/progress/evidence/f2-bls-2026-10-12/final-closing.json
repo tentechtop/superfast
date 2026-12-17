@@ -1,0 +1,167 @@
+{
+  "recordedAt": "2026-10-12T02:38:09.952Z",
+  "scope": "Draft source/raw/format/registry/handoff consistency only; zero executed crypto cases, no native crypto or independent/professional approval.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "commands": [
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-freeze-check.stdout.txt",
+        "sha256": "2145381cb05bb47da212c4a95806e1df436f33bde8829b7f5115211b38a1f249",
+        "bytes": 11832
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-freeze-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-freeze-ready.stdout.txt",
+        "sha256": "2145381cb05bb47da212c4a95806e1df436f33bde8829b7f5115211b38a1f249",
+        "bytes": 11832
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-freeze-ready.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "package.json",
+        "scripts/check.mjs",
+        "scripts/check-certificate-contract.mjs",
+        "tests/protocol/certificate-contract.test.mjs",
+        "docs/module-map.md",
+        "docs/protocol-freeze/bls-suite-v1.md",
+        "docs/protocol-freeze/complete-certificates.md",
+        "docs/protocol-freeze/certificate-validation-contract.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/f2-bls-2026-10-12.md",
+        "docs/progress/evidence/f2-bls-2026-10-12/self-review.md"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-format.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-format.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-source-check.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-source-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-handoff-sync.stdout.txt",
+        "sha256": "737378f0bb2e44f66e9e93b85fe80621f2e9be9c13a6092c65cc9f692bcbdc07",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-handoff-check.stdout.txt",
+        "sha256": "d24f5ec3bcc3a8a5a5cd9617573a6df9b3c16100bb5f2171c1e9ffad675df29c",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "sourceBindings": 14,
+  "primaryBindings": 7,
+  "oldArtifactsPreserved": 62,
+  "rawOutputs": 8,
+  "links": 21,
+  "selfReferences": 2,
+  "selfReferencePolicy": "Links to this report resolve to the exclusive report created after these checks, not to prior evidence.",
+  "registry": {
+    "artifacts": 67,
+    "ready": false,
+    "pending": 41
+  },
+  "handoff": "交接一致性通过: 10 里程碑/27 工作包；275 源文件未漂移。\n源摘要 37de7c9ffb127d38329bf39fdf262e5b5e6a95aec03af0676e8caef198621080；业务/平台/安全状态没有自动提升。",
+  "finishedAt": "2026-10-12T02:38:12.114Z"
+}

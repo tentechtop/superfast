@@ -1,0 +1,229 @@
+{
+  "oldReproduction": {
+    "sourceBasis": "021 owner-fixed eight preimages, exact matching 020 dependency snapshot, plus the new kernel_test.go only",
+    "binary": {
+      "path": ".build/consensus-core-boundary-fix-2026-10-16/runtime-before-01/consensus-boundary.test",
+      "bytes": 8014832,
+      "sha256": "580fcdcd423f097ed20b72a4d53085d475747c29fe672f9768413f89b7069e85"
+    },
+    "regressionInput": {
+      "path": "tests/protocol/consensus-core-candidate/kernel_test.go",
+      "bytes": 20501,
+      "sha256": "9536396c61393ab1199b758b35374b548a6f09422124196c7141792e93c8457a"
+    },
+    "executions": [
+      {
+        "selector": "^TestBoundaryErrorIsPanicIsContained$",
+        "exitCode": 1,
+        "classification": "new_regression_on_fixed_020_source_expected_failure",
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-execute-1.stdout.raw",
+          "bytes": 169,
+          "sha256": "ac78a9d333ca6747cdf5296595b56d4359ec92d92f6a131f662e2e70a7593dfe"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-execute-1.stderr.raw",
+          "bytes": 132,
+          "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        },
+        "actualFailure": "=== RUN   TestBoundaryErrorIsPanicIsContained\n    kernel_test.go:105: external error Is panic escaped Persist\n--- FAIL: TestBoundaryErrorIsPanicIsContained (0.08s)\nFAIL"
+      },
+      {
+        "selector": "^TestPendingConflictRevokesPreparedRequest$",
+        "exitCode": 1,
+        "classification": "new_regression_on_fixed_020_source_expected_failure",
+        "stdout": {
+          "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-execute-2.stdout.raw",
+          "bytes": 213,
+          "sha256": "7e4a29ba7612b7f910fbc7d8b3b04765f17c8112cc39f4c048858f6486a36c5f"
+        },
+        "stderr": {
+          "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-execute-2.stderr.raw",
+          "bytes": 132,
+          "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+        },
+        "actualFailure": "=== RUN   TestPendingConflictRevokesPreparedRequest\n    kernel_test.go:216: pending conflict was ignored and the old candidate still passed Recheck\n--- FAIL: TestPendingConflictRevokesPreparedRequest (0.07s)\nFAIL"
+      }
+    ],
+    "old020GroupsExecuted": 0,
+    "meaning": "Two new public regressions fail on fixed020 final production sources; panic escaped was observed, reentrant deadlock not dynamically reproduced on old source"
+  },
+  "repairedExecution": {
+    "phase": "after-01",
+    "binary": {
+      "path": ".build/consensus-core-boundary-fix-2026-10-16/runtime-after-01/consensus-boundary.test",
+      "bytes": 8041656,
+      "sha256": "2560b89411c8bd04c3a6bf2df78c6808dc42f6e2cbedc8d20aaa664d1c729752"
+    },
+    "exitCode": 0,
+    "topLevelPasses": 28,
+    "subcasePasses": 79,
+    "topLevelTests": [
+      "TestIndependentSafe1TableUsesRealPrepareRequests",
+      "TestPrepareCommitProgressIsCandidateOnlyAndAckSeparated",
+      "TestOldFutureQCAndTCBoundaries",
+      "TestDuplicatesPhaseConflictAndConflictingQC1Halt",
+      "TestPrepareRecheckRejectsAfterLearningHigherConflictingLock",
+      "TestExitAndTCNeverClearLockOrAdvanceHeight",
+      "TestCompleteContextPhaseAndCommitReferenceReject",
+      "TestReceiptIdentityContentAndUnknownCompletion",
+      "TestConcurrentPersistEntersAssumedStoreExactlyOnce",
+      "TestStopAndLateAcknowledgementCannotReactivate",
+      "TestSnapshotsCandidatesAndGivenMembersHaveNoInputAliases",
+      "TestRealLegacyIntentLogRejectsBeforeAnyAppend",
+      "TestZeroHandlesMalformedGivenProofsAndMemberInputsReject",
+      "TestUnsupportedEventsAndUint64ViewBoundaryDoNotAdvance",
+      "TestBoundaryErrorIsPanicIsContained",
+      "TestBoundaryErrorUnwrapPanicIsContained",
+      "TestBoundaryErrorMethodsCanReenterStopAndSnapshot",
+      "TestBoundaryStoppedClassificationCannotReplaceTerminalReason",
+      "TestBoundaryWrappedUnsupportedAndUnknownErrorsAreNormalizedOnce",
+      "TestPendingConflictRevokesPreparedRequest",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses",
+      "TestPendingOnlyLearnedProofConflictStopsBeforeFirstACK",
+      "TestPendingConflictDuringBlockedPersistCannotIssueReceipt",
+      "TestPendingConflictAfterReceiptIssuanceCannotAcknowledge",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending",
+      "TestPendingMachineRejectsRealProofFromOtherCompleteContext",
+      "TestAcknowledgementAndConflictLinearization",
+      "TestBoundaryHaltedAndUnknownModesStaySticky"
+    ],
+    "subcases": [
+      "TestIndependentSafe1TableUsesRealPrepareRequests/base-cannot-replace-lock",
+      "TestIndependentSafe1TableUsesRealPrepareRequests/base-same-block-retains-lock",
+      "TestIndependentSafe1TableUsesRealPrepareRequests/equal-view-justify-cannot-replace-lock",
+      "TestIndependentSafe1TableUsesRealPrepareRequests/strictly-newer-matching-older-than-current-justify",
+      "TestIndependentSafe1TableUsesRealPrepareRequests/justify-not-older-than-current-rejected",
+      "TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-prepare",
+      "TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-old-commit",
+      "TestCompleteContextPhaseAndCommitReferenceReject/network",
+      "TestCompleteContextPhaseAndCommitReferenceReject/chainID-high-bit",
+      "TestCompleteContextPhaseAndCommitReferenceReject/genesis",
+      "TestCompleteContextPhaseAndCommitReferenceReject/height",
+      "TestCompleteContextPhaseAndCommitReferenceReject/rules",
+      "TestCompleteContextPhaseAndCommitReferenceReject/set",
+      "TestCompleteContextPhaseAndCommitReferenceReject/parent",
+      "TestReceiptIdentityContentAndUnknownCompletion/zero-cross-owner-duplicate",
+      "TestReceiptIdentityContentAndUnknownCompletion/cross-request-persist-rejected-before-port",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-request",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-binding",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-before",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-after",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-intent-bytes",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-known-proof",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-intent-justify",
+      "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-entry",
+      "TestReceiptIdentityContentAndUnknownCompletion/failed-unknown-store",
+      "TestReceiptIdentityContentAndUnknownCompletion/panicking-assumed-store-is-unknown-without-payload",
+      "TestStopAndLateAcknowledgementCannotReactivate/inside=false",
+      "TestStopAndLateAcknowledgementCannotReactivate/inside=true",
+      "TestBoundaryErrorMethodsCanReenterStopAndSnapshot/Is-Stop",
+      "TestBoundaryErrorMethodsCanReenterStopAndSnapshot/Is-Snapshot",
+      "TestBoundaryErrorMethodsCanReenterStopAndSnapshot/Unwrap-Stop",
+      "TestBoundaryErrorMethodsCanReenterStopAndSnapshot/Unwrap-Snapshot",
+      "TestBoundaryStoppedClassificationCannotReplaceTerminalReason/Is",
+      "TestBoundaryStoppedClassificationCannotReplaceTerminalReason/Unwrap",
+      "TestBoundaryWrappedUnsupportedAndUnknownErrorsAreNormalizedOnce/ordinary-unknown",
+      "TestBoundaryWrappedUnsupportedAndUnknownErrorsAreNormalizedOnce/standard-wrapped-unsupported",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/prepare-qc1",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/prepare-prepare",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/prepare-commit",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/commit-qc1",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/commit-prepare",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/commit-commit",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/exit-qc1",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/exit-prepare",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/exit-commit",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/tc-qc1",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/tc-prepare",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/tc-commit",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/learn-qc1",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/learn-prepare",
+      "TestPendingConflictRevokesEveryPlanThroughAllQCIngresses/learn-commit",
+      "TestPendingOnlyLearnedProofConflictStopsBeforeFirstACK/qc1",
+      "TestPendingOnlyLearnedProofConflictStopsBeforeFirstACK/prepare",
+      "TestPendingOnlyLearnedProofConflictStopsBeforeFirstACK/commit",
+      "TestPendingConflictDuringBlockedPersistCannotIssueReceipt/qc1",
+      "TestPendingConflictDuringBlockedPersistCannotIssueReceipt/prepare",
+      "TestPendingConflictDuringBlockedPersistCannotIssueReceipt/commit",
+      "TestPendingConflictAfterReceiptIssuanceCannotAcknowledge/qc1",
+      "TestPendingConflictAfterReceiptIssuanceCannotAcknowledge/prepare",
+      "TestPendingConflictAfterReceiptIssuanceCannotAcknowledge/commit",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/qc1-same",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/qc1-new-nonconflict",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/qc1-zero",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/qc1-bad-signature",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/prepare-same",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/prepare-new-nonconflict",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/prepare-zero",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/prepare-bad-signature",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/commit-same",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/commit-new-nonconflict",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/commit-zero",
+      "TestPendingNonconflictingAndInvalidEvidencePreservePending/commit-bad-signature",
+      "TestPendingMachineRejectsRealProofFromOtherCompleteContext/qc1",
+      "TestPendingMachineRejectsRealProofFromOtherCompleteContext/prepare",
+      "TestPendingMachineRejectsRealProofFromOtherCompleteContext/commit",
+      "TestAcknowledgementAndConflictLinearization/ack-first-then-conflict-revokes-new-candidate",
+      "TestAcknowledgementAndConflictLinearization/single-barrier-race-allows-either-serial-order",
+      "TestBoundaryHaltedAndUnknownModesStaySticky/halted",
+      "TestBoundaryHaltedAndUnknownModesStaySticky/unknown"
+    ],
+    "old020RelatedGroups": 14,
+    "newBoundaryGroups": 14,
+    "reasonForRelatedRerun": "Both shared QC ingress and Persist/failure paths changed; all existing fourteen local groups are affected. No external crypto/model/runtime/wallet suite executed.",
+    "observedConcurrentOrder": "ACK before conflict",
+    "raceWarnings": 0,
+    "raceMeaning": "One actual concurrent ACK/conflict schedule plus controlled serial-order windows, not exhaustive scheduling",
+    "stdout": {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-after-01-execute-1.stdout.raw",
+      "bytes": 17284,
+      "sha256": "3114c46bdb4f234f2cd3ef236a76de161780037399dd7f22fea284e0d1b77dc3"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-after-01-execute-1.stderr.raw",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "metadata": {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-after-01-execute-1.metadata.json",
+      "bytes": 1902,
+      "sha256": "a30f647e91fcee98251ab41083b1a90da0fcc989a09bc1e6453e86562faad776"
+    }
+  },
+  "regressionPredicateAssociation": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/regression-association.json",
+    "bytes": 839,
+    "sha256": "2016eb7f509151814a92ffe2a7a37f75ba4e1818174784640c7bc594649c2f58"
+  },
+  "sourceInputs": 90,
+  "stagedSourceManifest": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-after-01-source-manifest.json",
+    "bytes": 16103,
+    "sha256": "07497a7069b676a1c7bf03a4f166d2a4a40cc5dfbedc96b017f5ec75c0f3efca"
+  },
+  "beforeResult": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-before-01-result.json",
+    "bytes": 28823,
+    "sha256": "9f43dbe8d6cfc57284b9f81f168f71f4dc97151125f833f626a8c6433560f200"
+  },
+  "afterResult": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-after-01-result.json",
+    "bytes": 23815,
+    "sha256": "e0943bee46b7948c4602ec787adc1d86c6978ac687d7cb994226df10d830645a"
+  },
+  "notRun": [
+    "external old suites",
+    "physical full-state transaction/recovery",
+    "production Sign/QC2/finality/network",
+    "Android/device/auth/wallet015/F001",
+    "funds",
+    "professional/full freeze"
+  ],
+  "storePremise": "Positive ACK remains an explicit public in-memory structural echo, not physical durability or production permission",
+  "collector": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/collect.cjs",
+    "bytes": 6068,
+    "sha256": "ce0537c7551737cfbf701d44074de0954ebc50257443f7da894d8137a3007ed5"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "superfast.consensus-core.protocol-map.v1",
+  "normativeInput": "docs/protocol-freeze/consensus-state-machine.md",
+  "normativeInputSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299",
+  "scope": "Given single-height seven-field context; no authenticated history/block/leader/production permissions",
+  "mappings": [
+    {"clause":"4 Safe1","source":"kernel.go: safe1 / PlanPrepare / Recheck","implemented":"current view/floor/EXIT, older matching justify, same block or strictly higher lock; original candidate recheck","missing":"ValidBlock, authenticated parent, legal leader/handover"},
+    {"clause":"4/5 valid same-view conflicting QC1","source":"kernel.go: qc / learn","implemented":"all QC consumers check known canonical ID immediately after exact context; old+incoming complete proofs retained and HALT","missing":"durable conflict/HALT journal and trusted recovery"},
+    {"clause":"5 receive QC1 and old QC1","source":"kernel.go: PlanQC1 / PlanCommit","implemented":"candidate high/lock update at entered current or older view; no view regression/old vote; canonical second-stage linkage","missing":"block retrieval/execution, actual vote collection/broadcast; PlanQC1 itself returns no second-stage action"},
+    {"clause":"5 future QC entry clarification","source":"kernel.go: learn / PlanTC","implemented":"future QC1 rejected until entry; TC transition is acknowledged before higher-view QC acceptance","missing":"quarantine cache, FETCH, other entry forms"},
+    {"clause":"5 phase uniqueness","source":"kernel.go: addIntent / request","implemented":"one exact canonical intent per phase/view, cross-phase same block, original intent cannot be replaced","missing":"idempotent generated-signature retransmission/outbox"},
+    {"clause":"5/6 timeout and TC","source":"kernel.go: PlanTimeout / PlanTC","implemented":"EXIT(v+1), overflow HALT, separate exitedBelow and view/floor; TC monotonic entry retains locks","missing":"real monotonic timer/pacemaker, one-third amplification, individual EXIT collection/STATUS/leader slow handover/GST liveness"},
+    {"clause":"5/8 persistence before action and recheck","source":"responsibility.go: Persist / Acknowledge; kernel.go: Recheck","implemented":"full typed responsibility image, exact private request/receipt/owner/epoch/revision, once-only apply, no candidate before ACK, fixed panic error/unknown and stale completion rejection","missing":"physical positive full-state transaction, signer exclusivity, signature/outbox, recovery/fencing/rollback guarantees"},
+    {"clause":"7 FinalProof and apply","source":"kernel.go: Unsupported","implemented":"explicit unsupported rejection only","missing":"QC2/FinalProof admission including valid late proof, block execution/apply/receipt and height/rule/set transition"},
+    {"clause":"2/3/6 certificate context and strict quorum","source":"certificates.go: NewGivenCertificates / InspectQC1 / InspectTC","implemented":"given complete owned member set and positive integer weights, all PoPs, seven-field old codec/ID, old exact strict >2/3 tally, actual BLS verifier","missing":"authenticated historical membership, stake uniqueness/history, key eligibility, production suite approval"}
+  ],
+  "reuse": ["contextwire", "contextbinding", "contextid", "certwire", "quorumbitmap", "bls-point-candidate/verify", "safetyrecord", "safetylog read-only unsupported adapter"],
+  "minimalNextNodeInterfaces": [
+    "Reviewed complete atomic safety-state transaction and unforgeable durable receipt; full proof/lock/floor/intent/context tuple, exclusive writer, unknown write and stop/restart recovery",
+    "Authenticated parent/history and exact rules/member-set context provider plus complete ValidBlock result; no default chainID or AcceptAll trusted provider",
+    "Legal view/leader handover input with separately reviewed slow-path timing/liveness",
+    "Exclusive production signer with final current-state recheck and original signature/outbox persistence; no candidate snapshot as signing permission",
+    "Complete QC2/FinalProof, deterministic block execution/atomic applied-head and cross-height transition, then real P2P and mult-node validation"
+  ],
+  "professionalReview": "not_run",
+  "fullProtocolFreeze": false,
+  "productionNodeIntegrated": false,
+  "softwareMilestoneCompleted": false
+}

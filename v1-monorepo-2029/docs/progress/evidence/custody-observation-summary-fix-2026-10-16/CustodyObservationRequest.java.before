@@ -1,0 +1,55 @@
+package com.superfast.walletcustody;
+
+/** One read at a time. Epoch invalidation discards delivery, never interrupts IO. */
+final class CustodyObservationRequest {
+  static final class State {
+    final boolean active, busy, closed, stale;
+    final CustodyObservationSummary summary;
+    State(boolean active, boolean busy, boolean closed, boolean stale,
+        CustodyObservationSummary summary) {
+      this.active = active; this.busy = busy; this.closed = closed;
+      this.stale = stale; this.summary = summary;
+    }
+  }
+  private long epoch, running;
+  private boolean active, closed, stale;
+  private CustodyObservationSummary summary;
+
+  synchronized void setActive(boolean value) {
+    if (closed || active == value) return;
+    advance();
+    if (!closed) active = value;
+    if (!value && summary != null) stale = true;
+  }
+
+  synchronized long begin() {
+    if (closed || !active || running != 0) return 0;
+    advance();
+    if (closed) return 0;
+    running = epoch;
+    return running;
+  }
+
+  synchronized boolean complete(long ticket, CustodyObservationSummary value) {
+    if (ticket == 0 || ticket != running) return false;
+    running = 0; // A discarded read still drains the single worker reservation.
+    if (closed || !active || ticket != epoch) return false;
+    summary = value == null ? CustodyObservationSummary.failure(
+        CustodyObservationSummary.Failure.FORMAT) : value;
+    stale = false;
+    return true;
+  }
+
+  synchronized void close() {
+    if (closed) return;
+    advance(); closed = true; active = false;
+    if (summary != null) stale = true;
+    // running remains reserved until its callback drains; no claim/pointer exists.
+  }
+
+  synchronized State state() { return new State(active, running != 0, closed, stale, summary); }
+  private void advance() {
+    if (epoch == Long.MAX_VALUE) { closed = true; active = false; stale = summary != null; }
+    else ++epoch;
+  }
+}

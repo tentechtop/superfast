@@ -1,0 +1,234 @@
+{
+  "id": "F8-ANDROID-JOURNAL-HOST-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T06:00:13.474Z",
+  "status": "passed_scoped_static_review",
+  "reviewerRole": "Independent finite AI engineering reviewer, distinct from host and probe authors",
+  "method": "Complete source/schema/API/resource review and original raw metadata comparison only; no new/old suite/generator/build/ADB/native execution by reviewer.",
+  "sourceBindings": [
+    {
+      "path": "native/wallet-task-journal/android/CMakeLists.txt",
+      "bytes": 1056,
+      "rawSha256": "bbb639feb35ed06ee2926be91a5daa8f3e278f4d4b275604311e3d357601d336"
+    },
+    {
+      "path": "native/wallet-task-journal/android/jni/task_journal_jni.c",
+      "bytes": 15364,
+      "rawSha256": "d14ece63e822149f4c52f4ead4d207fde3fcd0206ecf024210f65bc3d652c090"
+    },
+    {
+      "path": "native/wallet-task-journal/android/src/main/java/com/superfast/taskjournal/NativeTaskJournal.java",
+      "bytes": 8724,
+      "rawSha256": "8ea0219b3ea6a10b28571de8cb712f718bec10db4e8ee4c3067f7bd10b539813"
+    },
+    {
+      "path": "native/wallet-task-journal/android/README.md",
+      "bytes": 2644,
+      "rawSha256": "79ee34adf078bcba13c6fab4629ef1d3d961283fee3879c1104e3adb0fa95ab3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+      "bytes": 8551,
+      "rawSha256": "167b4a9cd01a416e92defb4b2c743d30df4a93032597c3dc06788f6762972de3"
+    },
+    {
+      "path": "tests/native/task-journal-jni/ProbeReceiver.java",
+      "bytes": 20342,
+      "rawSha256": "2dbdc2662542127f81ba035fc13aed9abc5353a3b7842a64001d6caeb861fd4e"
+    },
+    {
+      "path": "tests/native/task-journal-jni/AndroidManifest.xml",
+      "bytes": 889,
+      "rawSha256": "a5639b0ce599013b1219ee0ef5298a35a3ee88c50365d6065182aea205b9aaea"
+    },
+    {
+      "path": "tests/native/task-journal-jni/README.md",
+      "bytes": 8253,
+      "rawSha256": "a57ea4134d664dd1c4187b8368d34e8878973fc962d4355a89b622524edd366a"
+    },
+    {
+      "path": "tests/native/task-journal-jni/backup_rules.xml",
+      "bytes": 671,
+      "rawSha256": "8b55ff5489071bb19a4e89967b604a16c0e4d1e87a2df3c73c64417314a59f22"
+    }
+  ],
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/start.json",
+      "bytes": 96101,
+      "rawSha256": "aa02a0d065724bb2fe31744da82b9ffc4b480260fa0f4946d7f796131fee047b"
+    },
+    "registeredBaselineCount": 377,
+    "currentRawPreservedCount": 377,
+    "revisedOldArtifacts": 0,
+    "allRawChecked": true,
+    "listDigest": "000e2b7186499a8d51b6a32369f108f65c73f4818d98933d530cf247beab4560"
+  },
+  "oldJournalBindings": [
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "rawSha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "rawSha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/CMakeLists.txt",
+      "bytes": 2052,
+      "rawSha256": "f82580bfa80446b83410bc04324ec7f95c9373553a870c4cfc0cf3f355717da5"
+    },
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "rawSha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    }
+  ],
+  "platformFindings": {
+    "report": {
+      "path": "docs/progress/evidence/android-journal-host-2026-10-14/platform-pre-execution-findings.json",
+      "bytes": 5901,
+      "rawSha256": "6158287ca947ffda746345ac74c682dcf13b0a53f5ac369275114902bb2b7fae"
+    },
+    "resolvedInFinalSource": true,
+    "runtimeFailureObserved": false,
+    "initialDraftHashOrigin": "Author reported8b7f17...1609; full initial text was read, but initial raw snapshot/hash was not independently captured before revision. No bytes or failure are reconstructed.",
+    "primaryReferences": [
+      {
+        "title": "AOSP ContextImpl framework private directory mode",
+        "url": "https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/java/android/app/ContextImpl.java"
+      },
+      {
+        "title": "AOSP Zygote platform alias",
+        "url": "https://android.googlesource.com/platform/frameworks/base/+/master/core/jni/com_android_internal_os_Zygote.cpp"
+      },
+      {
+        "title": "Linux open(2) O_PATH versus O_RDONLY",
+        "url": "https://man7.org/linux/man-pages/man2/open.2.html"
+      }
+    ]
+  },
+  "probeSourceFacts": {
+    "resultFields": [
+      "present",
+      "revision",
+      "payload",
+      "durable",
+      "errorCode"
+    ],
+    "dataProjectionFields": [
+      "present",
+      "revision",
+      "payload",
+      "durable"
+    ],
+    "runSuiteCases": [
+      "main_thread_rejected_before_jni",
+      "actual_app_uid_nobackup_backup_configuration",
+      "missing_exact_four_data_fields",
+      "create_revision0_complete_ack",
+      "update_revision1_complete_ack",
+      "new_host_reopen_is_not_new_ack",
+      "stale_conflict_exact_file_unchanged",
+      "strict_lowercase16byte_nonzero_id",
+      "signed_long_expected_safe_range",
+      "embedded_nul_rejected_before_modified_utf_jni",
+      "nonascii_and_surrogate_rejected",
+      "ascii_length_null_empty_over_budget",
+      "maximum_ascii_complete_payload_and_owned_results",
+      "two_instances_real_cas_one_ack_busy_or_conflict"
+    ],
+    "runSuiteGroupCount": 14,
+    "childPhaseCases": [
+      "child_prepare_ack",
+      "child_reopen_full_record"
+    ],
+    "totalMeaningfulGroupCount": 16,
+    "syntheticPayloadOnly": true,
+    "oldSuiteBehaviorReplayed": false,
+    "actualAppUIDOrCasesExecutedByReviewer": false
+  },
+  "checks": [
+    {
+      "id": "trusted-context-and-main-thread",
+      "finding": "Both supplied and application device-protected Context are rejected. Only credential application framework data/noBackup paths are canonicalized; their fixed parent/name relation is checked. All operations refuse the main Looper before acquiring the instance monitor or loading the library. Constructor framework directory lookup may create noBackup and is recommended on a worker, not claimed wholly free of I/O.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "platform-pre-execution-findings-closed-in-source",
+      "finding": "Final source replaces direct framework0700 assumption with fixed child. Intermediate O_PATH traversal avoids requiring ancestor read permission after trusted framework canonical alias resolution. Final app-data/noBackup/child NOFOLLOW directory descriptors are pinned within the synchronous call; no public raw FD/path or long-lived handle is exposed.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "owned-directory-and-parent-sync",
+      "finding": "Framework parents must match effective UID/GID and not be others-write, without a false0700 claim. mkdirat creates only the fixed child0700; only a just-created named/pinned dev/ino-checked inode can be fchmodded. Existing bad child directories are refused, not repaired or deleted. Named/pinned identity and exact0700 are checked. Both app-data and noBackup parents fsync before unchanged C. Installation/ancestor stability remains assumed; same-UID malicious replacement between mkdir and first stat is explicitly outside the guarantee.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "old-real-c-source-and-io",
+      "finding": "New CMake directly compiles unchanged task_journal.c plus JNI; JNI calls original tj_load/tj_compare_and_swap using its pinned0700 child. Old full header/CRC/length/revision checking, own UID0600 single-link NOFOLLOW files, nonblocking persistent flock, file fsync/rename/directory fsync and failure-zero behavior remain the sole journal implementation. No copied CRC/storage fallback or memory journal.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "bounded-owned-jni-input-and-resource-order",
+      "finding": "Java Strings are immutable, ID32lowerhex/nonzero, nullable safe Long expected revision and printableASCII1..140000 are checked. JNI independently bounds/copies ID/path/payload and releases every GetStringChars borrow before its first file I/O. Native tj_record and load output buffers are bounded heap allocations; CAS immutable String/Long/Result is prepared before I/O but kept private. No JNIEnv/global borrowed buffer is retained.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "five-field-result-and-exact-ack",
+      "finding": "Result is exactly five immutable public final fields. Old C success is independently checked for present/durable/safe revision/full payload length+ASCII, and CAS expected+1 or0 plus complete payload equality. Only the same checked tj_record and successful descriptor closes release the provisional success. Missing and successful load durable=false; no read becomes a new ACK or an authentication/funds token.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "unknown-write-and-fixed-error",
+      "finding": "Every ordinary failure returns a precreated fixed error with false/null/null/false record fields; no errno/path/cause or rejected payload text is returned. Post-C success association/close/output ambiguity gives WRITE_UNKNOWN and stops the instance; native/Java IO/MEMORY/INTERNAL outcomes are conservatively stopped too. New-host load is required to investigate, with no blind resend. Fatal VM inability to return a fixed object and all I/O cuts remain unverified; no success/nonwrite conclusion is claimed.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "descriptor-cleanup-and-java-lifetime",
+      "finding": "Intermediate and final native descriptors are call-owned and each close is attempted once without EINTR retry; no raw descriptor can outlive or be re-used through a public host handle. Instance operations serialize on a private monitor; main-thread callers refuse before waiting. Native locals are bounded and VM-released at return, heap copies/record are freed and normal record output cleared.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "probe-independent-complete-observations",
+      "finding": "Separate author supplied no-Activity diagnostic consumer with closed actions and one fresh public runID extra, bounded one-worker/one-queue execution and fixed synthetic payloads. It checks exact five Result fields, separate four data fields, zero records with fixed errors, complete create/update/reopen/stale files, NUL/nonASCII/surrogate/safe-long/length precedence, exact140000 payload and old immutable result retention. No new mathematical generator or old126 C/delivery tests are run by this author/reviewer.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "two-independent-hosts-and-child-phases",
+      "finding": "Probe races two independent NativeTaskJournal instances in two threads at the same expected revision. It requires one full ACK and independently counts the other BUSY or CONFLICT, then verifies a specific stale CONFLICT and the final winner record. Separate prepare/reopen actions report complete public revision0 ACK versus load durable=false and real process PID/UID; root must wait for ACK and identify/kill only the diagnostic process. This is not all crash cuts or power loss/race-detector evidence.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "manifest-permission-backup-and-abi-scope",
+      "finding": "Manifest is min24/target36, testOnly/debuggable, native extraction enabled, no Activity/service/network permission/shared UID, DUMP-protected exported receiver and directBootAware=false. Backup/transfer exclusions for five eligible domains and noBackup placement are configuration, not executed backup/restore. New Android-only CMake targets x86_64/arm64-v8a API24 and16KB link alignment; real APK/ELF/permission/ABI/device page size/APP UID are separate root evidence, not yet asserted here.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "product-and-authority-limits",
+      "finding": "This host is opaque public ASCII persistence only. ASCII does not detect secrets or validate DeliveryRecord/revision/identity/approved recovery state. Shared TS adapter/RN/AI tool and wallet/admin products are not wired or changed; no native secret custody/signature, trusted chain receipt, full wallet/F8 freeze, funds or professional approval. Windows product builds/installations stay cancelled.",
+      "status": "reviewed_no_unresolved_finding"
+    }
+  ],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "completeWallet": false,
+  "completeF8Freeze": false,
+  "financialDeliveryRecordValidated": false,
+  "sharedAdapterIntegrated": false,
+  "productionEntryConnected": false,
+  "secretCustodyImplemented": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "reviewerBuildsExecuted": false,
+  "reviewerAdbExecuted": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "oldSuitesReplayed": false,
+  "physicalPowerFailureTested": false,
+  "actualBackupRestoreTested": false,
+  "remoteCIExecuted": false,
+  "remaining": "Actual root-only build/ELF/APK/ABI/manifest/resources/shell DUMP access and APP UID/noBackup/child/file/case/kill evidence must be independently associated. Full financial DeliveryRecord/revision/identity native bridge, shared adapter/RN/product and wallet execution, secret custody/signing/chain receipts/funds, all I/O cuts/power loss/rollback/fencing/race/security review/other platforms/complete F8 freeze remain unverified."
+}

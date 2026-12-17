@@ -1,0 +1,102 @@
+// Independent source/record association only. Does not load the candidate or run Java/ADB.
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const folder = 'docs/progress/evidence/android-vault-key-2026-10-13';
+const paths = [
+  'docs/protocol-freeze/android-vault-key-candidate.md',
+  'native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java',
+  'native/wallet-custody/android/README.md',
+  'tests/native/android-vault-key/AndroidVaultKeyPublicTest.java',
+  'tests/native/android-vault-key/README.md',
+];
+const read = p => fs.readFileSync(path.isAbsolute(p) ? p : path.join(root, p));
+const hash = b => crypto.createHash('sha256').update(b).digest('hex');
+const binding = p => { const b = read(p); return {path:p, bytes:b.length, rawSha256:hash(b), sha256LF:hash(b.toString('utf8').replace(/\r\n?/g,'\n'))}; };
+const parse = p => JSON.parse(read(p));
+function checkRecorded(b) {
+  const actual = binding(b.path);
+  assert.equal(actual.bytes, b.bytes);
+  assert.equal(actual.rawSha256, b.rawSha256);
+  return actual;
+}
+const bindings = paths.map(binding);
+assert.equal(bindings[1].rawSha256, '5ef02403aab8a67017ce8ff233da907af09a588ad398621b09d7bcee7104fcd0');
+assert.equal(bindings[3].rawSha256, '171015815adc8a2ac557104c5dce70dde2527a1331d423ae8524185d90e04051');
+const casePlanPath = folder+'/public-case-plan.json';
+const casePlan = parse(casePlanPath), casePlanBinding = binding(casePlanPath);
+assert.equal(casePlan.status, 'not_run');
+assert.deepEqual(casePlan.perUsePolicy.acceptedDurationSeconds, [0,-1]);
+assert.equal(casePlan.perUsePolicy.userAuthenticationRequired, true);
+assert.equal(casePlan.keyInfoFields.length, 15);
+assert(Object.values(casePlan.flags).every(x=>x===false));
+const formatPath = folder+'/material-format.json';
+const format = parse(formatPath);
+assert.equal(format.actualExitCode, 0);
+assert.equal(format.jsonCompleteParsedEquality, true);
+const formatSnapshots = format.before.map(b=> {
+  const actual = binding(b.snapshot);
+  assert.equal(actual.bytes,b.bytes); assert.equal(actual.rawSha256,b.rawSha256);
+  return actual;
+});
+format.after.forEach(checkRecorded);
+assert.deepEqual(parse(folder+'/pre-format-3.snapshot'),casePlan);
+const formatRaw = [format.stdout,format.stderr].map(checkRecorded);
+const sdkPath = folder+'/sdk-source-observation.json';
+const sdk = parse(sdkPath);
+assert.equal(sdk.deviceProviderObserved,false);
+const sdkSources = sdk.sources.map(b=> {
+  const actual = checkRecorded(b);
+  const saved = binding(b.snapshot);
+  assert.equal(saved.bytes,b.bytes); assert.equal(saved.rawSha256,b.rawSha256);
+  assert(read(b.path).equals(read(b.snapshot)));
+  return {source:actual,snapshot:saved};
+});
+const utilsPath = 'F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore2/KeyStore2ParameterUtils.java';
+const utilsSnapshot = folder+'/reviewer-sdk36-KeyStore2ParameterUtils.snapshot';
+const utils = read(utilsPath);
+const utilsBinding = binding(utilsPath);
+const javaDraft = binding(folder+'/code-author-keyinfo-minus-one.java.raw');
+const readmeDraft = binding(folder+'/code-author-keyinfo-minus-one.readme.raw');
+assert.equal(javaDraft.rawSha256,'fe798168e0731df63690d08186ef324d4084d75f78ad418526e745ce8f67667f');
+assert.equal(readmeDraft.rawSha256,'1d11500b1010c67d98f3e45d68f97185d2013a89790644f9973837de185f88ac');
+assert(read(javaDraft.path).toString('utf8').includes('seconds == -1'));
+assert(read(paths[1]).toString('utf8').includes('return seconds == 0 || seconds == -1;'));
+const start = parse(folder+'/start.json');
+const startRaw = [start.checkAfterContract.stdout,start.checkAfterContract.stderr].map(checkRecorded);
+assert.equal(start.checkAfterContract.actualExitCode,1);
+const report = {
+  format:'superfast.android-vault-key.source-review.v1',
+  reviewedAt:new Date().toISOString(),reviewer:'/root/native_review_lifecycle_review',
+  status:'passed',professionalApproval:false,unresolvedFindings:[],sourceStable:true,
+  scope:'Independent static review of the internal API30+ Android wrapping-key adapter, public shell-UID consumer, fixed contract and exact source/record association. No compile or runtime execution by this reviewer.',
+  bindings,sha256LFBindingDigest:hash(bindings.map(b=>`${b.path}\n${b.sha256LF}`).join('\n')),
+  publicCasePlan:{binding:casePlanBinding,status:'not_run',keyInfoFieldCount:15,guards:'Null Context and five invalid ID forms for four methods; conditional device/creation observations are separate from assertions and coverage'},
+  materialFormat:{binding:binding(formatPath),actualExitCode:0,snapshots:formatSnapshots,raw:formatRaw,completeCasePlanParsedEquality:true,JavaFormattedOrExecuted:false},
+  sdkObservation:{binding:binding(sdkPath),installedSourceOnly:true,deviceFrameworkBinaryBinding:false,deviceProviderObserved:false,sources:sdkSources,additionalReadOnlySource:{binding:utilsBinding,snapshot:utilsSnapshot},
+    conclusion:'SDK36 Builder stores timeout0; KeyStore2ParameterUtils omits AUTH_TIMEOUT for timeout0. Factory initializes duration0, reads timeout only when present, then passes it unchanged to KeyInfo. KeyInfo documentation describes -1. Candidate accepts only0/-1 together with authentication-required and exact authentication types; no device KeyInfo result is inferred.',
+    primaryDocumentation:sdk.officialDocumentation},
+  preservedInitialDraft:{java:javaDraft,readme:readmeDraft,scope:'Strict -1 draft revised before the first compile or runtime. This source/documentation correction is not a measured device failure.'},
+  startupObservation:{binding:binding(folder+'/start.json'),checkActualExitCode:1,raw:startRaw,scope:'Recorded handoff drift after the new contract source was saved; not a Java compile, key-generation or functional-test result.'},
+  findings:[
+    {topic:'ID and alias isolation',conclusion:'Only a cloned exactly16-byte nonzero public ID derives the fixed wallet-custody alias prefix and32 lowercase hex characters. No free alias/path, API-key store, secrets, bridge, delete or automatic migration input exists. Invalid IDs reject before store mutation.'},
+    {topic:'Create and open',conclusion:'API30+ and actual native Keyguard.isDeviceSecure precede generation/open. Create refuses an existing alias; open only loads an existing key. A private static lock serializes this class in one process. Other processes/class loaders/same-UID namespace writers remain explicitly outside atomic-collision guarantees; a post-generation failure may leave an orphan.'},
+    {topic:'Key policy',conclusion:'Every open/facts/prepare obtains a fresh AndroidKeyStore instance and validates exact alias, nonexportability, generated AES256, exact encrypt+decrypt purposes, exactly GCM/NoPadding, auth-required, only0/-1 per-use duration, exact strong-biometric|device-credential authentication and no on-body extension. A zero-duration unauthenticated key fails auth-required/type checks.'},
+    {topic:'Public observations',conclusion:'Immutable primitive/String facts preserve actual security level and hardware-auth enforcement separately. getSecurityLevel is guarded at API31; API30 reports unavailable/UNKNOWN without guessing hardware level. The previously checked official API reference adds the getter at API31. Hardware residence does not confer production approval.'},
+    {topic:'Prepared Cipher',conclusion:'Encrypt obtains provider IV and rejects a non12-byte IV; decrypt first copies exactly12 supplied bytes and checks returned IV equality. Returned nonce access clones the owned value. One stable CryptoObject wraps the same initialized Cipher. Preparation is not authentication, cancellation, one-use permission or wallet AEAD; those are expressly unfinished.'},
+    {topic:'Errors',conclusion:'Normal adapter failures expose only fixed enum names without provider messages/causes or logging. Private Failure construction cannot be used as caller authority. Fatal Error, hostile Context/dependencies/reflection and concurrent external namespace mutation are not claimed to be isolated.'},
+    {topic:'Consumer provenance',conclusion:'Framework reflection/bootstrap is confined to the isolated CLI. Actual API/PID/UID/device-lock state and alias presence are recorded. No-lock mode checks refusal/alias absence and marks generation/KeyInfo/auth/AEAD not_run. Secure-lock mode records actual fixed-code outcomes without assuming positive provider success. Prepared doFinal uses the same Cipher and public bytes; any unauthenticated success fails, while refusal class observation is not authenticated success.'},
+    {topic:'Bounded coverage',conclusion:'The consumer is not a product APP or per-transaction UI. Device-dependent positive/negative paths, nonce checks and policy assertions execute only when their prerequisites actually succeed. Source inspection does not supply an unexecuted branch result or prove auth enforcement by a different failure.'},
+  ],
+  reviewerActivity:{fileReadsAndHashesOnly:true,candidateFunctionsLoaded:false,javac:false,D8:false,java:false,ADB:false,oldSuites:false,deviceOperations:false,productOrGlobalFilesEdited:false},
+  remainingAcceptance:['Actual compile/DEX and bounded shell-UID observations owned by root','Actual generated-key KeyInfo and authorized cryptographic operation when prerequisite secure lock/provider supports them','Real product APP UID, native authentication UI, exact transaction content, cancellation/lifecycle and one-use approval','Key invalidation/enrollment/device-lock changes, cross-UID and concurrent external namespace behavior','Recovery secrets/payload, AEAD publication/atomic key-file recovery/rollback/durability','API24-29/iOS, qualified professional review and full wallet/system milestone'],
+  actualKeyGenerationVerified:false,actualKeyInfoVerified:false,authenticatedOperationVerified:false,AEADVerified:false,realAppUIDVerified:false,secretsAvailable:false,fundsAuthorized:false,productionAccepted:false,completeProtocolFrozen:false,fullWalletComplete:false,milestoneAcceptance:false,
+};
+assert.deepEqual(paths.map(binding),bindings);
+assert.deepEqual(binding(casePlanPath),casePlanBinding);
+fs.writeFileSync(path.join(root,utilsSnapshot),utils,{flag:'wx'});
+fs.writeFileSync(path.join(root,folder,'source-review.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+fs.writeFileSync(path.join(root,folder,'source-review.md'),`# Android 包装钥匙独立源码审查\n\n本批有界静态范围 passed，专业批准 false。五份当前来源与公开计划精确绑定，未编译 Java、运行 D8/Java/ADB、旧套件或设备。完整哈希和覆盖见 [JSON](source-review.json)。\n\n逐次认证期限仅接受 0/-1，同时仍要求 auth-required、精确 strong-biometric/device-credential 类型和全部钥匙策略。已核对既有 SDK36 的 Builder、Factory、KeyInfo 与 KeyStore2ParameterUtils：timeout0 不写 AUTH_TIMEOUT，Factory 初始化0并直接返回；[KeyInfo文档](https://developer.android.com/reference/android/security/keystore/KeyInfo)写 -1。这是源码与文档表达差异，修订在首次编译前，原严格 -1 草稿已保留，不能称为实际设备失败或 KeyInfo 返回值测量。[认证参数](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationParameters(int,%20int))仍按每操作 duration0 创建。\n\n固定ID/别名、实际安全锁检查、碰撞与缺失拒绝、每次重开重查、无导出和原生错误清理均一致。static lock 只保证本类同进程串行，跨进程/classloader/外部同UID写入没有原子创建保证。CryptoObject 包含同一个已初始化 Cipher，nonce 返回副本；没有内容授权、实际认证、doFinal、取消或一次消费。\n\n公开 CLI 使用 shell UID 和仅测试的框架 Context 反射，记录实际事实。无安全锁时只检查拒绝及 alias 不存在，创建/KeyInfo/认证/AEAD 均未执行；有锁时也逐项记录观察和未执行，不从初始化或其他拒绝推定认证成功。真实 APP UID、秘密宿主、密文发布/防回滚、失效和生命周期、其他平台、资金许可与专业验收仍未完成。\n`,{flag:'wx'});
+console.log(JSON.stringify({status:report.status,bindings:bindings.length,casePlanKeyInfoFields:15,sourceStable:true,digest:report.sha256LFBindingDigest,javacOrDeviceExecuted:false}));

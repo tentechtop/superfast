@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "batch": "F2-CODEC-20261012",
+  "scope": "Primary-source facts for the draft bounded Borsh primitive subset; no third-party implementation imported or executed.",
+  "retrievalMethod": "Browser web open plus PowerShell Invoke-WebRequest of commit-pinned raw text. SHA256 covers retrieved UTF-8 text after CRLF-to-LF normalization. Only metadata and original project analysis are retained, not copied upstream source files.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Official Borsh specification",
+      "repository": "near/borsh",
+      "revision": "694a5b447ed1a20169e5cb524c1f9117c15a220d",
+      "revisionCommittedAt": "2026-03-21T12:03:54Z",
+      "url": "https://github.com/near/borsh/blob/694a5b447ed1a20169e5cb524c1f9117c15a220d/README.md#specification",
+      "rawUrl": "https://raw.githubusercontent.com/near/borsh/694a5b447ed1a20169e5cb524c1f9117c15a220d/README.md",
+      "httpStatus": 200,
+      "retrievedAt": "2026-10-11T19:44:05.5620028Z",
+      "lfSha256": "f54edcf00fe05090910d3d529762ecc7caf6119a59e85bbe6cad76ebfaf91fb4",
+      "lfUtf8Bytes": 11736,
+      "lineCountIncludingFinalEmptyLine": 236,
+      "facts": [
+        "Integer little-endian representation; dynamic container length uses u32.",
+        "Fixed arrays have no dynamic length marker; enum ordinal is u8; Option uses 0 or 1.",
+        "Format requires known schema; the String pseudocode is checked against S2 to resolve the length-marker ambiguity."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Official Rust Borsh serializer",
+      "repository": "near/borsh-rs",
+      "revision": "c9a2ed48927612db0d1329d54a12ced2035b4f20",
+      "revisionCommittedAt": "2026-09-10T08:17:39Z",
+      "url": "https://github.com/near/borsh-rs/blob/c9a2ed48927612db0d1329d54a12ced2035b4f20/borsh/src/ser/mod.rs",
+      "rawUrl": "https://raw.githubusercontent.com/near/borsh-rs/c9a2ed48927612db0d1329d54a12ced2035b4f20/borsh/src/ser/mod.rs",
+      "httpStatus": 200,
+      "retrievedAt": "2026-10-11T19:44:06.2882161Z",
+      "lfSha256": "75418f32268e2cd397a07464d4b3404611af660877b5558e18e6a62e6f9eee9b",
+      "lfUtf8Bytes": 21161,
+      "lineCountIncludingFinalEmptyLine": 731,
+      "symbolsChecked": [
+        "impl_for_integer",
+        "BorshSerialize for bool",
+        "BorshSerialize for Option<T>",
+        "BorshSerialize for str",
+        "BorshSerialize for String",
+        "BorshSerialize for [T]",
+        "serialize_slice"
+      ],
+      "facts": [
+        "String and str serialize their UTF-8 byte slice.",
+        "The byte slice writes exactly one u32 little-endian byte length followed by raw bytes.",
+        "String length is checked through u32 conversion; integers use fixed-width little-endian bytes."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Official Rust Borsh deserializer",
+      "repository": "near/borsh-rs",
+      "revision": "c9a2ed48927612db0d1329d54a12ced2035b4f20",
+      "revisionCommittedAt": "2026-09-10T08:17:39Z",
+      "url": "https://github.com/near/borsh-rs/blob/c9a2ed48927612db0d1329d54a12ced2035b4f20/borsh/src/de/mod.rs",
+      "rawUrl": "https://raw.githubusercontent.com/near/borsh-rs/c9a2ed48927612db0d1329d54a12ced2035b4f20/borsh/src/de/mod.rs",
+      "httpStatus": 200,
+      "retrievedAt": "2026-10-11T19:44:06.9927405Z",
+      "lfSha256": "daea5a2fa8f3fafe6f6f6f839a6ef6417cedf20cdb9262f40074345bb8841064",
+      "lfUtf8Bytes": 37632,
+      "lineCountIncludingFinalEmptyLine": 1078,
+      "symbolsChecked": [
+        "BorshDeserialize::try_from_slice",
+        "BorshDeserialize for bool",
+        "BorshDeserialize for Option<T>",
+        "BorshDeserialize for String"
+      ],
+      "facts": [
+        "try_from_slice rejects remaining bytes after one object.",
+        "Boolean and Option flags reject values other than 0 or 1.",
+        "String::from_utf8 rejects invalid UTF-8 rather than replacing malformed input."
+      ]
+    }
+  ],
+  "projectDecisionsNotUpstreamClaims": [
+    "Unsigned primitive subset, single-level Option/Enum, explicit JS host values and no recursive schema.",
+    "Reference-only limits of 65536 input/output bytes, 16384 byte/fixed-byte content, 8192 string bytes and 64 enum variants.",
+    "No Number-to-BigInt fallback, no Unicode normalization, preserve BOM and reject unpaired JS surrogates.",
+    "Node-only ordinary host objects and Uint8Array boundaries reject Proxy, accessor, extra fields, Buffer/subclass, shared or detached buffers; Python byte-vector comparison does not cover those JS host probes.",
+    "Stable reference-tool error categories and full object consumption; real P2P framing remains unimplemented."
+  ],
+  "notRun": [
+    "Upstream Rust execution",
+    "Go or RN/Hermes codec",
+    "Android/iOS/native cross-platform codec",
+    "Real network framing and send/receive paths",
+    "Professional protocol or cryptographic review"
+  ]
+}

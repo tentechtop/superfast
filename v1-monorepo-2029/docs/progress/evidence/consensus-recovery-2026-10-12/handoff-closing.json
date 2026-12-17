@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-10-11T18:52:07.752Z",
+  "result": "passed",
+  "scope": "Handoff source and generated view consistency only; no business release approval",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "handoff:sync"
+      ],
+      "resolvedCommand": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "stdout": "交接视图已生成，源码 233 文件，SHA256 16cea19337dfcd0d72ae504302898d468f6f3b7dea48961aa8918b8efc83388e。未运行业务测试。\n",
+      "stderr": "",
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "handoff:check"
+      ],
+      "resolvedCommand": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "stdout": "交接一致性通过: 10 里程碑/27 工作包；233 源文件未漂移。\n源摘要 16cea19337dfcd0d72ae504302898d468f6f3b7dea48961aa8918b8efc83388e；业务/平台/安全状态没有自动提升。\n",
+      "stderr": "",
+      "error": null,
+      "result": "passed"
+    }
+  ]
+}

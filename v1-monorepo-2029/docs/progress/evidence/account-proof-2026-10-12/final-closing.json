@@ -1,0 +1,532 @@
+{
+  "startedAt": "2026-10-13T01:07:51.555Z",
+  "result": "passed",
+  "scope": "Only source/raw/provider/ELF/reference-generation stages/reviews/old201 guards and static/progress/handoff closure; no functional reruns, native signing/funds or milestone completion.",
+  "commands": [
+    {
+      "id": "format-progress",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/account-proof-2026-10-12.md",
+        "docs/progress/evidence/account-proof-2026-10-12/source-review.json",
+        "docs/progress/evidence/account-proof-2026-10-12/source-review.md",
+        "docs/progress/evidence/account-proof-2026-10-12/engineering-review.json",
+        "docs/progress/evidence/account-proof-2026-10-12/engineering-review.md"
+      ],
+      "startedAt": "2026-10-13T01:07:51.786Z",
+      "finishedAt": "2026-10-13T01:07:52.392Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-format-progress.stdout.raw",
+        "rawSha256": "1c4685e651d67ad77f411f38f25df38de19ace9a13a2fa06424c946244305f28",
+        "bytes": 549
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-format-progress.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format-progress-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/account-proof-2026-10-12.md",
+        "docs/progress/evidence/account-proof-2026-10-12/source-review.json",
+        "docs/progress/evidence/account-proof-2026-10-12/source-review.md",
+        "docs/progress/evidence/account-proof-2026-10-12/engineering-review.json",
+        "docs/progress/evidence/account-proof-2026-10-12/engineering-review.md"
+      ],
+      "startedAt": "2026-10-13T01:07:52.393Z",
+      "finishedAt": "2026-10-13T01:07:52.949Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-format-progress-check.stdout.raw",
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-format-progress-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "startedAt": "2026-10-13T01:07:52.952Z",
+      "finishedAt": "2026-10-13T01:07:53.836Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-source-check.stdout.raw",
+        "rawSha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-source-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "startedAt": "2026-10-13T01:07:53.836Z",
+      "finishedAt": "2026-10-13T01:07:54.137Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-freeze-check.stdout.raw",
+        "rawSha256": "b2d66a7f32936d2cb73a63b3b988406ee7d1173f12ec35df682c1c10a38c341f",
+        "bytes": 35006
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-freeze-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "startedAt": "2026-10-13T01:07:54.137Z",
+      "finishedAt": "2026-10-13T01:07:54.485Z",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-freeze-ready.stdout.raw",
+        "rawSha256": "b2d66a7f32936d2cb73a63b3b988406ee7d1173f12ec35df682c1c10a38c341f",
+        "bytes": 35006
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-freeze-ready.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "startedAt": "2026-10-13T01:07:54.486Z",
+      "finishedAt": "2026-10-13T01:07:56.594Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-handoff-sync.stdout.raw",
+        "rawSha256": "5a76dfdae2aba93f7e4e0658783fcf2ca72f6230125fbb18a1400ad8567111dd",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-handoff-sync.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "startedAt": "2026-10-13T01:07:56.595Z",
+      "finishedAt": "2026-10-13T01:07:57.000Z",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-handoff-check.stdout.raw",
+        "rawSha256": "f5102bdffdbea92765cda7c3fffa63c146770d9ff7b4f81a039ff2436ec6f64d",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/closing-handoff-check.stderr.raw",
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "oldArtifactsPreserved": 201,
+  "newArtifacts": [
+    {
+      "path": "tests/protocol/account-proof-candidate/go.mod",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "f8b1e3af8751fab2be61075432d822c3eb5b2a5142a882d3ceb2ccf598770fa8"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.sum",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof_test.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "e5dc4f199fbbd87a2ba2bff00f1ebe3c226aa29cc55cb3ac096454fb1e5fea39"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/README.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "0c84e750084c540dc33d14f75b621ec677fea86beababd9437713268970b4be8"
+    },
+    {
+      "path": "tests/vectors/transactions/account_proof_reference.py",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e"
+    },
+    {
+      "path": "tests/vectors/transactions/account-proof-v0.1.json",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+    },
+    {
+      "path": "docs/protocol-freeze/account-proof-candidate.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "dbb7aefb55b8015fb94ad29e1dae177933931b918fb8b827d917035fdcb7b4fd"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/account-proof-candidate/go.mod",
+      "sha256LF": "f8b1e3af8751fab2be61075432d822c3eb5b2a5142a882d3ceb2ccf598770fa8"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.sum",
+      "sha256LF": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof.go",
+      "sha256LF": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof_test.go",
+      "sha256LF": "e5dc4f199fbbd87a2ba2bff00f1ebe3c226aa29cc55cb3ac096454fb1e5fea39"
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/README.md",
+      "sha256LF": "0c84e750084c540dc33d14f75b621ec677fea86beababd9437713268970b4be8"
+    },
+    {
+      "path": "tests/vectors/transactions/account_proof_reference.py",
+      "sha256LF": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e"
+    },
+    {
+      "path": "tests/vectors/transactions/account-proof-v0.1.json",
+      "sha256LF": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b"
+    },
+    {
+      "path": "docs/protocol-freeze/account-proof-candidate.md",
+      "sha256LF": "dbb7aefb55b8015fb94ad29e1dae177933931b918fb8b827d917035fdcb7b4fd"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "0eaa8f3e47e492000953c14cfd3993acc9088aa134463b0795b24b719de3198f"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "sha256LF": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "sha256LF": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "sha256LF": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/edpoint.go",
+      "sha256LF": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "sha256LF": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    }
+  ],
+  "tests": {
+    "topLevel": 7,
+    "passNames": 85,
+    "fixedCases": 70,
+    "fullFixtures": 4,
+    "prefixChecks": 1528
+  },
+  "binary": {
+    "path": ".build/ap-1791853134537/accountproof.test",
+    "bytes": 6407841,
+    "rawSha256": "455bc7a24ddf880087047b1f89f4270727b03eda583c2b02baad8ef273ddac03",
+    "format": "ELF64-LE-x86_64"
+  },
+  "loadedPackages": 150,
+  "loadedFiles": 939,
+  "providers": [
+    {
+      "path": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "version": "v4.4.0",
+      "sum": "h1:NMZiJj8QnKe1LgsbDayM4UoHwbvwDRwnI3hwNaAHRnc=",
+      "goModSum": "h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40=",
+      "zip": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4\\@v\\v4.4.0.zip",
+        "bytes": 700939,
+        "rawSha256": "5f6308047f5dc0175d4021e3a9eff909aa276bf890e4c62672fc104f4a3133c6"
+      },
+      "license": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\github.com\\decred\\dcrd\\dcrec\\secp256k1\\v4@v4.4.0\\LICENSE",
+        "bytes": 854,
+        "rawSha256": "480be5fb1be03ff19fd71d863f453f16262e98d4e568f5bccfcb7aa3ccf8cf0d"
+      }
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.33.0",
+      "sum": "h1:IOBPskki6Lysi0lo9qQvbxiQ+FvsCC/YWOecCHAixus=",
+      "goModSum": "h1:bVdXmD7IV/4GdElGPozy6U7lWdRXA4qyRVGJV57uQ5M=",
+      "zip": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\crypto\\@v\\v0.33.0.zip",
+        "bytes": 1793598,
+        "rawSha256": "3b0c19c1d259e93464f540165470de872721e5fc66ce3f0d36ffd27d307ec5bb"
+      },
+      "license": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\crypto@v0.33.0\\LICENSE",
+        "bytes": 1453,
+        "rawSha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      }
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.30.0",
+      "sum": "h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc=",
+      "goModSum": "h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=",
+      "zip": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\cache\\download\\golang.org\\x\\sys\\@v\\v0.30.0.zip",
+        "bytes": 1987982,
+        "rawSha256": "f5214bfec98f00e5432da68bbece03e98600fa41594ed026556cbde8fcb6f7c9"
+      },
+      "license": {
+        "path": "F:\\DependencyLibrary\\golang\\workspace\\pkg\\mod\\golang.org\\x\\sys@v0.30.0\\LICENSE",
+        "bytes": 1453,
+        "rawSha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      }
+    }
+  ],
+  "dependencyStages": {
+    "initialExit": 1,
+    "repairedExit": 0,
+    "checksumTrustName": "sum.golang.org",
+    "initialSourceSnapshot": "docs/progress/evidence/account-proof-2026-10-12/initial-dependency-helper.cjs.snapshot",
+    "offlineModuleVerify": {
+      "id": "module-verify",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "mod",
+        "verify"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\tests\\protocol\\account-proof-candidate",
+      "startedAt": "2026-10-13T00:58:59.305Z",
+      "finishedAt": "2026-10-13T00:59:07.454Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/final-module-verify.stdout.raw",
+        "bytes": 21,
+        "rawSha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/final-module-verify.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "python": [
+    {
+      "stage": "generation",
+      "result": "passed",
+      "counts": {
+        "verify": 60,
+        "digest": 10,
+        "positive": 7,
+        "refused": 63,
+        "anchors": 6
+      },
+      "runtimeFiles": 127,
+      "executable": {
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "bytes": 106448,
+        "rawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1",
+        "sha256LF": "216cd34c19e6025492503d9f0a84c0a2c28e2dc69f99e52585f8fe4f8be533e4"
+      }
+    },
+    {
+      "stage": "formal",
+      "result": "passed",
+      "counts": {
+        "verify": 60,
+        "digest": 10,
+        "positive": 7,
+        "refused": 63,
+        "anchors": 6
+      },
+      "runtimeFiles": 127,
+      "executable": {
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "bytes": 106448,
+        "rawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1",
+        "sha256LF": "216cd34c19e6025492503d9f0a84c0a2c28e2dc69f99e52585f8fe4f8be533e4"
+      }
+    }
+  ],
+  "referenceSemanticUnchanged": true,
+  "reviews": [
+    {
+      "path": "docs/progress/evidence/account-proof-2026-10-12/source-review.json",
+      "rawSha256": "cde5d97a2391e932117406ce5190946023b604ee31214261018f57dd47218f6f",
+      "status": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/account-proof-2026-10-12/engineering-review.json",
+      "rawSha256": "5f984626c24b5283e1543ec238f702a7e585ca84f872bb6f5d56e24a1d1db081",
+      "status": "passed"
+    }
+  ],
+  "freeze": {
+    "ready": false,
+    "artifacts": 209,
+    "pending": [
+      "F1-01: open",
+      "F1-02: open",
+      "F1-03: open",
+      "F1-04: open",
+      "F1-05: open",
+      "F1-06: open",
+      "F1-07: open",
+      "F1.modelCheck: not_run",
+      "F1.professionalReview: not_run",
+      "F1: draft",
+      "F2-01: open",
+      "F2.modelCheck: not_run",
+      "F2.professionalReview: not_run",
+      "F2: draft",
+      "F3-01: open",
+      "F3.modelCheck: not_run",
+      "F3.professionalReview: not_run",
+      "F3: draft",
+      "F4-01: open",
+      "F4.modelCheck: not_run",
+      "F4.professionalReview: not_run",
+      "F4: draft",
+      "F5-01: open",
+      "F5.modelCheck: not_run",
+      "F5.professionalReview: not_run",
+      "F5: draft",
+      "F6-01: open",
+      "F6.modelCheck: not_run",
+      "F6.professionalReview: not_run",
+      "F6: draft",
+      "F7-01: open",
+      "F7.modelCheck: not_run",
+      "F7.professionalReview: not_run",
+      "F7: draft",
+      "F8-01: open",
+      "F8.modelCheck: not_run",
+      "F8.professionalReview: not_run",
+      "F8: draft",
+      "checks.model: not_run",
+      "checks.crossPlatformVectors: not_run",
+      "checks.professionalReview: not_run"
+    ]
+  },
+  "sourceSnapshot": {
+    "path": "docs/progress/source-snapshot.json",
+    "rawSha256": "feebb135c0e26f2bac55d6933dc4b821ab9e1124e90a995129776f2345ce0cfa",
+    "entries": 405,
+    "sourceDigest": "cb34deb03717149fb8f54577ac73aa098ead2a9086f5cc25c41cdd3edcb880e8",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "helperObservationsAtClosingOnly": [
+    {
+      "path": ".build/ap-dependencies.cjs",
+      "sha256LF": "cd2c8c50e9c2df3317539b58ea11927becc30d6bdd586352678a68b0dc83b035"
+    },
+    {
+      "path": ".build/ap-revised-dependencies.cjs",
+      "sha256LF": "4d960e4449917f0aa676649a2847ffea274b6c295958d85e0f0abf43cc9507b3"
+    },
+    {
+      "path": ".build/ap-run.cjs",
+      "sha256LF": "c0fb819034f359f3fba848389e778ba6b6dbe677826e18387a05a0f818795dcf"
+    },
+    {
+      "path": ".build/ap-register.cjs",
+      "sha256LF": "f5f14f7b3123d8f38f51c1f6a0f222136445f7c98df49a5beb562a5525a15770"
+    },
+    {
+      "path": ".build/ap-close.cjs",
+      "sha256LF": "4234633aafc7c1de6222136c23c2df75dfba0ea47708624d68529de7b83488d8"
+    }
+  ],
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-13T01:07:57.004Z"
+}

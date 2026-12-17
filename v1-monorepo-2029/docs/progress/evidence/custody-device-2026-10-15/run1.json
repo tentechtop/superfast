@@ -1,0 +1,275 @@
+{
+  "format": "superfast.vault-aead-run.v1",
+  "startedAt": "2026-10-15T11:27:58.540Z",
+  "commands": [
+    {
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "tests/native/android-vault-key/generate-aead-fixtures.mjs",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\fixtures"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\javac.exe",
+      "args": [
+        "-Xlint:all",
+        "-Werror",
+        "--release",
+        "17",
+        "-d",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+        "tests/native/android-vault-key/VaultAeadPublicTest.java"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\java.exe",
+      "args": [
+        "-cp",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes",
+        "com.superfast.walletcustody.VaultAeadPublicTest",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\fixtures"
+      ],
+      "status": 0,
+      "stdout": "SUPERFAST_VAULT_AEAD_RESULT:{\"passedGroups\":14,\"assertions\":7663,\"softwareCipherOnly\":true,\"deviceAuthenticationVerified\":false,\"fundsAuthorized\":false}\r\n",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\javac.exe",
+      "args": [
+        "-Xlint:all",
+        "-Werror",
+        "--release",
+        "17",
+        "-cp",
+        "F:\\DependencyLibrary\\AndroidSdk\\platforms\\android-36\\android.jar;F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes",
+        "-d",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+        "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+        "tests/native/android-vault-key/WalletCustodyInstrumentation.java"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\java.exe",
+      "args": [
+        "-cp",
+        "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--lib",
+        "F:\\DependencyLibrary\\AndroidSdk\\platforms\\android-36\\android.jar",
+        "--min-api",
+        "30",
+        "--output",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultAead.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$Code.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$Failure.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$KeyFacts.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$KeyHandle.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$LoadedKey.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys$PreparedOperation.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\AndroidVaultKeys.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadOperation$Clock.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadOperation$Code.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadOperation$Failure.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadOperation.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadPublicTest$1.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadPublicTest$2.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadPublicTest$Checked.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadPublicTest$Time.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\VaultAeadPublicTest.class",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\classes\\com\\superfast\\walletcustody\\WalletCustodyInstrumentation.class"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\jar.exe",
+      "args": [
+        "--create",
+        "--file",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\public-tests.jar",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1",
+        "classes.dex"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "get-state"
+      ],
+      "status": 0,
+      "stdout": "device\r\n",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "shell",
+        "mkdir",
+        "-p",
+        "/data/local/tmp/superfast-vault-aead-5424f117aa852c46"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\public-tests.jar",
+        "/data/local/tmp/superfast-vault-aead-5424f117aa852c46/public-tests.jar"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\public-tests.jar: 1 file pushed, 0 skipped. 52.1 MB/s (15520 bytes in 0.000s)\r\n",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "shell",
+        "sha256sum",
+        "/data/local/tmp/superfast-vault-aead-5424f117aa852c46/public-tests.jar"
+      ],
+      "status": 0,
+      "stdout": "5424f117aa852c46cb5ea1c65de61d76c77220508819e64e4913d83aea229b8c  /data/local/tmp/superfast-vault-aead-5424f117aa852c46/public-tests.jar\r\n",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "push",
+        "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\fixtures",
+        "/data/local/tmp/superfast-vault-aead-5424f117aa852c46"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "F:\\workSpace2029\\superfast\\.build\\custody-device-2026-10-15\\run1\\fixtures\\: 4 files pushed, 0 skipped. 0.2 MB/s (4721 bytes in 0.026s)\r\n",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "shell",
+        "env",
+        "CLASSPATH=/data/local/tmp/superfast-vault-aead-5424f117aa852c46/public-tests.jar",
+        "app_process",
+        "/",
+        "com.superfast.walletcustody.WalletCustodyInstrumentation"
+      ],
+      "status": 0,
+      "stdout": "SUPERFAST_CUSTODY_CAPABILITY:{\"format\":\"superfast.custody-shell-capability.v1\",\"uid\":2000,\"api\":36,\"deviceSecure\":false,\"appUidVerified\":false,\"keyCreated\":false,\"authenticated\":false,\"fundsAuthorized\":false}\r\n",
+      "stderr": "",
+      "errorCode": null
+    },
+    {
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "11785d69",
+        "shell",
+        "env",
+        "CLASSPATH=/data/local/tmp/superfast-vault-aead-5424f117aa852c46/public-tests.jar",
+        "app_process",
+        "/",
+        "com.superfast.walletcustody.VaultAeadPublicTest",
+        "/data/local/tmp/superfast-vault-aead-5424f117aa852c46/fixtures"
+      ],
+      "status": 0,
+      "stdout": "SUPERFAST_VAULT_AEAD_RESULT:{\"passedGroups\":14,\"assertions\":7663,\"softwareCipherOnly\":true,\"deviceAuthenticationVerified\":false,\"fundsAuthorized\":false}\r\n",
+      "stderr": "",
+      "errorCode": null
+    }
+  ],
+  "sources": [
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "sha256": "329ffe5b45bdd02510ae35db1faf13c53d106142e2252f30a6cafe978ff8f765"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/VaultAeadOperation.java",
+      "sha256": "819aad312f141297cdf1faf4378ab86c6379b8fe3053796f74fcbaa025fad1cd"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultAead.java",
+      "sha256": "21bc319c70e1710d222bea065827df0e9623317c48d59f083eefe6f8c583bf77"
+    },
+    {
+      "path": "tests/native/android-vault-key/VaultAeadPublicTest.java",
+      "sha256": "34d6e8121597a181a5bde975584e124ff77d1b8cff2738056cd5743775e43cba"
+    },
+    {
+      "path": "tests/native/android-vault-key/WalletCustodyInstrumentation.java",
+      "sha256": "86c6fb04eb0b75144fd1c88f5d2708ab4658e21e50d942ea95d6bd3b07d8e334"
+    },
+    {
+      "path": "tests/native/android-vault-key/generate-aead-fixtures.mjs",
+      "sha256": "c8ca0664c78a2aef718e2c42664a61336178339eb1e97d1df44b3b1508390714"
+    },
+    {
+      "path": "tests/native/android-vault-key/run-aead.mjs",
+      "sha256": "876ec75caa2058506288542a6d0615f7d6843cf51aa5c674a8641bd0041addcb"
+    }
+  ],
+  "result": "passed_scoped",
+  "appUidVerified": false,
+  "deviceAuthenticationVerified": false,
+  "fundsAuthorized": false,
+  "jdk": {
+    "passedGroups": 14,
+    "assertions": 7663,
+    "softwareCipherOnly": true,
+    "deviceAuthenticationVerified": false,
+    "fundsAuthorized": false
+  },
+  "shellCapability": "SUPERFAST_CUSTODY_CAPABILITY:{\"format\":\"superfast.custody-shell-capability.v1\",\"uid\":2000,\"api\":36,\"deviceSecure\":false,\"appUidVerified\":false,\"keyCreated\":false,\"authenticated\":false,\"fundsAuthorized\":false}\r\n",
+  "android": {
+    "passedGroups": 14,
+    "assertions": 7663,
+    "softwareCipherOnly": true,
+    "deviceAuthenticationVerified": false,
+    "fundsAuthorized": false
+  },
+  "device": "11785d69",
+  "deviceJarSha256": "5424f117aa852c46cb5ea1c65de61d76c77220508819e64e4913d83aea229b8c",
+  "remoteDirectory": "/data/local/tmp/superfast-vault-aead-5424f117aa852c46",
+  "finishedAt": "2026-10-15T11:28:05.924Z"
+}

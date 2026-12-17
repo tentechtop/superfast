@@ -1,0 +1,16 @@
+const fs=require('node:fs'),p='packages/wallet-ui/src/AiChatPanel.tsx';
+let s=fs.readFileSync(p,'utf8');
+const start=s.indexOf('    stopOperation();',s.indexOf('  async function send()'));
+const end=s.indexOf('  async function executeWork',start);
+if(start<0||end<0)throw Error('send anchors');
+s=s.slice(0,start)+"    void executeWork(undefined, text.trim());\n  }\n"+s.slice(end);
+const a=s.indexOf('  if (render)\n    return (\n      <>\n        {render({');
+const b=s.indexOf('        })}\n      </>\n    );',a);
+if(a<0||b<0)throw Error('view anchors');
+const content=s.slice(a+'  if (render)\n    return (\n      <>\n        {render({'.length,b);
+s=s.slice(0,a)+'  const view: AiChatView = {'+content+'  };\n  if (render) return <>{render(view)}</>;'+s.slice(b+'        })}\n      </>\n    );'.length);
+const at=s.indexOf('          {messages.map(');
+if(at<0)throw Error('standard work panel anchor');
+s=s.slice(0,at)+'          <AgentWorkPanel chat={view} appearance="studio" />\n'+s.slice(at);
+fs.writeFileSync(p,s);
+console.log('Both shared presentations now use the same Agent runner/view;no duplicated signing logic');

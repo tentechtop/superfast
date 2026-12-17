@@ -1,0 +1,13 @@
+Actual tool-history failures retained here as retrospective text, not independent raw:
+- Three apply_patch attempts failed verification/patch-format checks before changing files.
+- A PowerShell-quoted node -e edit for phase-specific bundle logging failed with
+  SyntaxError: Invalid or unexpected token / Expected unicode escape.
+  The shell continued to the invoked formatter/TS/tests, which passed.
+- Because that edit failed, the write-fence bundle run used original log/output names
+  and replaced the initial passing bundle records. Initial pass is tool-history only;
+  do not claim an independent fixed initial raw/artifact set.
+- Completed write-fence records and six artifacts were preserved in before-label-fix
+  before the final error-label correction and recompilation. Final wrapper uses a
+  separate .final suffix and refuses log overwrites.
+No failed domain-test raw was overwritten. These tooling failures are not Android,
+API, native custody, signing or node runtime executions.

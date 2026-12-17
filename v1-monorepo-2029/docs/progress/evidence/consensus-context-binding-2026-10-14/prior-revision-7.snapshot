@@ -1,0 +1,562 @@
+{
+  "format": "superfast.f2.certificate-validation-contract.v1",
+  "version": "0.1.0",
+  "status": "draft",
+  "scope": "Material contract only; no cryptographic verification, production certificate parser, actual communication or independent/professional approval.",
+  "suite": {
+    "curve": "BLS12-381",
+    "variant": "minimal-pubkey-size",
+    "scheme": "proof-of-possession",
+    "publicKeyGroup": "G1",
+    "signatureGroup": "G2",
+    "publicKeyBytes": 48,
+    "signatureBytes": 96,
+    "popBytes": 96,
+    "signatureDST": "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_",
+    "popDST": "BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_",
+    "consensusMessage": "full-canonical-preimage-bytes",
+    "popMessage": "canonical-public-key-bytes",
+    "popRequired": true,
+    "canonicalPointsRequired": true,
+    "subgroupRequired": true,
+    "identityRejected": true,
+    "keyGeneration": "not_defined",
+    "librarySelection": "not_selected"
+  },
+  "layouts": {
+    "magicHex": "5346434345523031",
+    "formatVersion": 1,
+    "suiteTag": 1,
+    "headerBytes": 13,
+    "bitmapLengthBasis": "entire-authenticated-historical-set",
+    "bitmapPrefix": "u32LE-byte-length",
+    "kinds": [
+      {
+        "id": "QC1",
+        "tag": 1,
+        "preimage": "PREPARE",
+        "preimageBytes": 251,
+        "constantBytes": 364,
+        "bitmapCopies": 1,
+        "embeddedQC1": false
+      },
+      {
+        "id": "QC2",
+        "tag": 2,
+        "preimage": "COMMIT",
+        "preimageBytes": 283,
+        "constantBytes": 760,
+        "bitmapCopies": 2,
+        "embeddedQC1": true
+      },
+      {
+        "id": "TC",
+        "tag": 3,
+        "preimage": "EXIT",
+        "preimageBytes": 219,
+        "constantBytes": 332,
+        "bitmapCopies": 1,
+        "embeddedQC1": false
+      }
+    ],
+    "wireImplementation": "not_run",
+    "byteVectors": "not_run"
+  },
+  "policies": {
+    "contextFields": [
+      "networkID",
+      "chainID",
+      "genesisHash",
+      "height",
+      "rulesDigest",
+      "setDigest",
+      "parentHash"
+    ],
+    "weight": "3Y>2W",
+    "denominator": "entire-effective-set-including-offline",
+    "uniqueMembers": true,
+    "uniqueCanonicalKeys": true,
+    "uniqueEffectiveStake": true,
+    "authenticatedHistoryRequired": true,
+    "eachQC2PhaseVerified": true,
+    "commitPrepareRelationRequired": true,
+    "statusFastAggregation": false,
+    "certificateAloneFinalizes": false,
+    "unknownSuiteFallback": false,
+    "missingDependencyCanVerify": false
+  },
+  "gates": [
+    {
+      "id": "structure",
+      "execution": "not_run"
+    },
+    {
+      "id": "context-history",
+      "execution": "not_run"
+    },
+    {
+      "id": "members",
+      "execution": "not_run"
+    },
+    {
+      "id": "keys-pop",
+      "execution": "not_run"
+    },
+    {
+      "id": "weight",
+      "execution": "not_run"
+    },
+    {
+      "id": "proof",
+      "execution": "not_run"
+    },
+    {
+      "id": "relation",
+      "execution": "not_run"
+    },
+    {
+      "id": "final-proof",
+      "execution": "not_run"
+    }
+  ],
+  "cases": [
+    {
+      "id": "unknown-suite",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "unknown-version",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "truncated-object",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "trailing-bytes",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "bitmap-padding",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "wrong-set-width",
+      "gate": "structure",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "public-key-length",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "public-key-noncanonical",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "public-key-identity",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "public-key-off-curve",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "public-key-off-subgroup",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "signature-length",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "signature-identity",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "signature-off-subgroup",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "aggregate-key-identity",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "missing-pop",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "wrong-pop-domain",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "signature-used-as-pop",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "rogue-key-without-pop",
+      "gate": "keys-pop",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "duplicate-canonical-key",
+      "gate": "members",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "duplicate-effective-stake",
+      "gate": "members",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "empty-signers",
+      "gate": "weight",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "exact-two-thirds",
+      "gate": "weight",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "visible-only-denominator",
+      "gate": "weight",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-network",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-chain-id",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-genesis",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-height",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-rules",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-set",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "cross-parent",
+      "gate": "context-history",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "wrong-phase",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "preimage-id-substitution",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "wrong-prepare-id",
+      "gate": "relation",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "different-prepare-view",
+      "gate": "relation",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "different-prepare-block",
+      "gate": "relation",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "unverified-embedded-qc1",
+      "gate": "relation",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "status-fast-aggregate",
+      "gate": "proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "bare-qc2-finalize",
+      "gate": "final-proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "tc-finalize",
+      "gate": "final-proof",
+      "expected": "reject",
+      "execution": "not_run"
+    },
+    {
+      "id": "missing-trusted-set",
+      "gate": "context-history",
+      "expected": "dependency_required",
+      "execution": "not_run"
+    },
+    {
+      "id": "missing-parent-proof",
+      "gate": "final-proof",
+      "expected": "dependency_required",
+      "execution": "not_run"
+    },
+    {
+      "id": "missing-block-execution",
+      "gate": "final-proof",
+      "expected": "dependency_required",
+      "execution": "not_run"
+    },
+    {
+      "id": "missing-durable-commit",
+      "gate": "final-proof",
+      "expected": "dependency_required",
+      "execution": "not_run"
+    },
+    {
+      "id": "incomplete-fragments",
+      "gate": "structure",
+      "expected": "dependency_required",
+      "execution": "not_run"
+    },
+    {
+      "id": "qc1-complete-valid-proof",
+      "gate": "proof",
+      "expected": "qualified-certificate-only",
+      "execution": "not_run"
+    },
+    {
+      "id": "qc2-different-valid-signer-subsets",
+      "gate": "relation",
+      "expected": "qualified-certificate-only",
+      "execution": "not_run"
+    },
+    {
+      "id": "tc-valid-exit-only",
+      "gate": "proof",
+      "expected": "qualified-certificate-only",
+      "execution": "not_run"
+    }
+  ],
+  "libraryCandidates": [
+    {
+      "id": "circl",
+      "version": "v1.6.1",
+      "sourceIds": ["circl-bls", "circl-mod"],
+      "assessment": "basic-only-api-not-pop",
+      "selected": false,
+      "execution": "not_run"
+    },
+    {
+      "id": "gnark-crypto",
+      "version": "v0.19.2",
+      "sourceIds": ["gnark-hash", "gnark-pairing", "gnark-mod"],
+      "assessment": "primitives-need-validated-pop-wrapper",
+      "selected": false,
+      "execution": "not_run"
+    },
+    {
+      "id": "blst",
+      "version": "v0.3.16",
+      "sourceIds": ["blst-go"],
+      "assessment": "cgo-binding-needs-native-evaluation",
+      "selected": false,
+      "execution": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "KG-01-keygen-salt-storage",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-01-library-wrapper-native",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-02-canonical-point-key-id-vectors",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-03-historical-set-stake-proof",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-04-wire-and-fragment-path",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-05-complete-decide-f1-composition",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-06-independent-engineering",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "id": "CP-07-professional-cryptography",
+      "blocking": true,
+      "status": "open"
+    }
+  ],
+  "reviews": {
+    "independentEngineering": "not_run",
+    "professional": "not_run"
+  },
+  "sources": [
+    {
+      "id": "bls07",
+      "url": "https://www.ietf.org/archive/id/draft-irtf-cfrg-bls-signature-07.txt",
+      "path": "docs/progress/evidence/f2-catalog-2026-10-12/bls-signature-07.txt",
+      "mode": "raw",
+      "sha256": "917572fe675c9f6789428bcb78f35e6f6463310e24801b8d6ab97bd674def35d"
+    },
+    {
+      "id": "circl-bls",
+      "url": "https://raw.githubusercontent.com/cloudflare/circl/v1.6.1/sign/bls/bls.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/circl-bls.go.txt",
+      "mode": "raw",
+      "sha256": "64194f55c0403a7d13c43aed49c231d636ecd3e9cf2548188de0d9ae48e3cd34"
+    },
+    {
+      "id": "circl-mod",
+      "url": "https://raw.githubusercontent.com/cloudflare/circl/v1.6.1/go.mod",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/circl-go.mod.txt",
+      "mode": "raw",
+      "sha256": "0ae230b3aa8a3da22e98897923d64015417c1fc96b54bb9fbad77b150a10dd06"
+    },
+    {
+      "id": "gnark-hash",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/ecc/bls12-381/hash_to_g2.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-hash_to_g2.go.txt",
+      "mode": "raw",
+      "sha256": "3041d093c384acabf2897fca702e994bf9b65a8fbf30e55eba1c784c7dc1bc3c"
+    },
+    {
+      "id": "gnark-pairing",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/ecc/bls12-381/pairing.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-pairing.go.txt",
+      "mode": "raw",
+      "sha256": "3d192619bd2581fa349dfca6ec4164a88d01d8fb91ecdb50b663c7293489dd36"
+    },
+    {
+      "id": "gnark-mod",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/go.mod",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-go.mod.txt",
+      "mode": "raw",
+      "sha256": "9db89920d2e8abb143b10d662ebe9e1dda03e423a1828ca63255d26807294310"
+    },
+    {
+      "id": "blst-go",
+      "url": "https://raw.githubusercontent.com/supranational/blst/v0.3.16/bindings/go/blst.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/blst-go.go.txt",
+      "mode": "raw",
+      "sha256": "bebe9f11c04268b36b9ece71eaf3b7fa843aa563efe0ec32f4f86e42215635e2"
+    }
+  ],
+  "dependencyBindings": [
+    {
+      "path": "docs/protocol-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextid/id.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "45bf582e91a3a50201f1e2547b9bf41eaa61f256f9020bddef1980be4abe72e4"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+    }
+  ]
+}

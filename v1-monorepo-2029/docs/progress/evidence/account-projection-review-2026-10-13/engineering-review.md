@@ -1,0 +1,19 @@
+# Account projection review independent engineering review
+
+Status: **passed** for the bounded new-composition packet, 2026-10-13T05:20:00.501Z. Reviewer:/root/native_review_lifecycle_review. Professional approval, full protocol freeze, production acceptance and milestone completion are **false**. Unresolved findings:0.
+
+All21 producer bindings agree across final validation, current Android-b build, native run and current source; the independent source review's23 bindings remain exact. Node110/110 was inherited unchanged. Nine validation commands, six current-build commands and six historical first-build commands exited0. The current16 device commands include15 exit0 and one expected exit1 for initial package absence. All74 command raw streams were verified; the reviewer did not run them again.
+
+Current APK 17440305 bytes, SHA-256 7f5f665e49e4a809413208dd8e8bb473ae3fb609ff0809d970921aa9cd0c2fdc, is byte-for-byte equal to the pulled installed base.apk. Independent extraction verifies478 ZIP entries, exact HBC98 1216636 bytes (eca240d925fcde6eba7bb69e64a57043b960a047029d7b825c4fcac5cf155024) and ten x86_64 ELF libraries including Hermes. Actual aapt/apksigner raw records identify the isolated AppId, debug v2 signature and no INTERNET permission. Product configuration hashes remain unchanged.
+
+Packager/compiler/composed map bytes match and recomputed composition equals the composed map. Ten mapped source files plus complete unchanged75-plan fact corpus exactly match current files. Historical first package/HBC/maps also match its preserved before-TTL-tightening runner; they are retained and are not current precise-expiry evidence.
+
+Selected emulator-5554 / superfast-m0-preview / Android16 API36 x86_64 installs and cold-launches com.superfastwallet.projectionreviewdiagnosticb. Raw PID is6452. One complete PID6452 RESULT line equals both result JSON records: Release Hermes HBC98 and nativePerformanceNow present, **78/78 cases**, **2797 assertions**,75 facts (16 successes/59 refusals), zero errors. All trust/application/signature/funds boundary flags remain unverified/unavailable/false.
+
+The current mapped source's exact expiry case uses120ms startup yield before creating a700ms review, waits1100ms, checks now>=expiresAtMs and accepts **only NATIVE_DECL_AUTH_EXPIRED**. Actual clock samples12882226.254→12883341.7101 span1115.4561ms. The strict78-case pass therefore supports precise expiry rejection; generic invalidation cannot pass this version. This association comes from exact mapped assertion source plus actual aggregate result, not a separately logged error-code field. The tightening was a diagnostic observation improvement, not a proven product defect.
+
+The reviewer viewed the screenshot: visible78/78,75 facts16 successes59 refusals,Hermes=true, complete JSON and unverified/no-signing wording match the raw record. Screenshot bytes equal actual screencap stdout. New-composition real HOME/background/blur-focus is explicitly **not exercised** in this run. Node port events and prior same-version lifecycle evidence remain distinct; no synthetic event is relabeled as actual. Successful native case names are explicitly omitted.
+
+Initial source-drift failure, author typing/error observations, unchanged Node inheritance and original missing runner-byte limitation remain preserved. Source binding digest:39278e2ed470bb8e36fe115b380c3687ba5210732a3b7d11d0572539541e61f0. Precise commands, raw hashes, map/source associations, APK/HBC/libraries and historical first-version association are in engineering-review.json.
+
+Only read-only file hashes, archive extraction, map data composition and screenshot inspection ran in this review. No app function, suite, build, ADB, Go or Python execution was repeated. This evidence does not finish real wallet funds, trusted ledger history, durable blockchain execution, professional security review or the full protocol freeze.

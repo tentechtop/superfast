@@ -1,0 +1,123 @@
+{
+  "format": "superfast.f3f6.account-sequence-direction.v1",
+  "version": "0.1.0",
+  "status": "awaiting_user_direction",
+  "selectedOption": null,
+  "humanDecision": null,
+  "recommendedOption": "A",
+  "professionalApproval": false,
+  "productionFundingEnabled": false,
+  "ruleIds": ["F3-O-EVM-SEQUENCE", "F6-EV-O-REPLAY"],
+  "sourceSpecifications": [
+    "docs/protocol-freeze/accounts-transactions-v1.md",
+    "docs/protocol-freeze/superevm-compatibility-rules.md",
+    "AGENTS.md"
+  ],
+  "externalPrimarySources": [
+    "https://eips.ethereum.org/EIPS/eip-155#specification",
+    "https://eips.ethereum.org/EIPS/eip-1559#specification"
+  ],
+  "options": [
+    {
+      "id": "A",
+      "status": "proposed",
+      "title": "共同序列与本链封装",
+      "nativeAndEvmSequence": "shared_persistent_nonce",
+      "evmFundingEntry": "owner_signed_native_envelope",
+      "ordinaryCloseInvalidatesOldUnexecutedEnvelopeGeneration": true,
+      "bareEthereumRawDirectFunding": false,
+      "alreadyExecutedTransactionsCannotReplay": true,
+      "ordinaryCloseAutomaticallyRevokesAssociatedRights": false,
+      "toolingDifference": "Submission requires Superfast wallet/SDK adapter; bytecode/Solidity/ABI scope retained. Exact wire/suite/fork not selected."
+    },
+    {
+      "id": "B",
+      "status": "proposed",
+      "title": "独立序列与原始 EVM 提交",
+      "nativeAndEvmSequence": "separate_persistent_nonces",
+      "evmFundingEntry": "selected_standard_raw_ethereum_types",
+      "ordinaryCloseInvalidatesOldUnexecutedEnvelopeGeneration": "native_envelope_only",
+      "bareEthereumRawDirectFunding": "proposed_not_enabled",
+      "alreadyExecutedTransactionsCannotReplay": true,
+      "ordinaryCloseAutomaticallyRevokesAssociatedRights": false,
+      "toolingDifference": "Raw submission compatibility only after full validation; ordinary close does not invalidate unused old raw EVM signatures or add unsigned generation/network/rules fields."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SEQ-01",
+      "scope": "A",
+      "given": "g0 n10; old EVM envelope g0 n11; confirmed close and reopen",
+      "expectedDirectionalPredicate": "g1 n11 retained; old generation refuses",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-02",
+      "scope": "A",
+      "given": "old envelope g0 n15; later current g1 n15",
+      "expectedDirectionalPredicate": "old generation still refuses despite matching nonce",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-03",
+      "scope": "B",
+      "given": "native g0 n10 and EVM e7; close and reopen",
+      "expectedDirectionalPredicate": "native g1 n11, EVM e7; unused old/new raw e7 compete for first valid inclusion",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-04",
+      "scope": "B",
+      "given": "old unused raw e12; EVM advances7to12 after ordinary reopen",
+      "expectedDirectionalPredicate": "may first execute under unchanged raw authority; not already-executed replay",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-05",
+      "scope": "both",
+      "given": "previously executed nonce followed by ordinary close/reopen/recovery",
+      "expectedDirectionalPredicate": "permanent corresponding sequence never resets",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-06",
+      "scope": "both",
+      "given": "RPC adds unsigned generation or trusted=true to old raw",
+      "expectedDirectionalPredicate": "does not add signed fields or new owner authority",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-07",
+      "scope": "both",
+      "given": "already onchain allowances/orders/stake/governance/contract rights",
+      "expectedDirectionalPredicate": "ordinary close is not automatic revocation/deletion",
+      "result": "not_run"
+    },
+    {
+      "id": "SEQ-08",
+      "scope": "both",
+      "given": "user chooses direction while trusted state/execution/signing/professional freeze incomplete",
+      "expectedDirectionalPredicate": "choice is not funds permission, applied state or complete freeze",
+      "result": "not_run"
+    }
+  ],
+  "blockedUntilDirection": [
+    "production_evm_funding_entry",
+    "native_evm_sequence_mapping",
+    "ordinary_reopen_acceptance_of_raw_presignatures",
+    "final_wallet_signature_carrier_and_create_nonce_mapping"
+  ],
+  "independentAuthorizedWork": [
+    "trusted_state_commitment_and_account_proof_prerequisites",
+    "complete_recovery_and_fencing_prerequisites",
+    "readonly_query_and_simulation_context_prerequisites",
+    "shared_native_review_lifecycle_integration"
+  ],
+  "unchangedGates": [
+    "complete_F1_F8_protocol_freeze",
+    "named_professional_review",
+    "actual_native_secret_and_per_transaction_authorization",
+    "trusted_account_and_atomic_ledger_commit",
+    "milestone_acceptance_before_software_completion_tag"
+  ]
+}

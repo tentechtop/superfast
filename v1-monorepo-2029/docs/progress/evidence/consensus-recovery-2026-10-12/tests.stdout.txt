@@ -1,0 +1,36 @@
+✔ nonempty pipelines and all crash cuts: A (37.0141ms)
+✔ nonempty pipelines and all crash cuts: B (24.598ms)
+✔ independent negative assertion: sign-before-durable (1.2149ms)
+✔ independent negative assertion: restart-clear-journal (1.3907ms)
+✔ independent negative assertion: restart-clear-lock (0.7324ms)
+✔ independent negative assertion: restart-clear-exit (0.6257ms)
+✔ independent negative assertion: publish-before-commit (0.6138ms)
+✔ independent negative assertion: recovery-reapply (1.0333ms)
+✔ independent negative assertion: send-before-outbox (0.8282ms)
+✔ hidden rollback/clone visibly break assumptions without a node oracle (3.7239ms)
+✔ observer catches lost applied image before publication and before caller ACK (3.4855ms)
+✔ flush-before-ack recovery retains new full image, begin-only retains old (0.9304ms)
+✔ sign cannot use only flushed intent before caller acknowledgement (0.4487ms)
+✔ one pending write prevents old snapshot overwriting newer safety promises (0.3609ms)
+✔ new signing rechecks EXIT despite an acknowledged old intent (0.7521ms)
+✔ new signing rechecks later lock independently of stored intent (22.9947ms)
+✔ COMMIT can be issued without own PREPARE using valid typed QC1 (0.6145ms)
+✔ durable resend after EXIT has identical bytes and does not produce a signature (1.4074ms)
+✔ global signed history cannot retrieve a lost non-outboxed signature (0.9529ms)
+✔ restart and verification never enable known-hazard signer (0.6467ms)
+✔ malformed local durable context is rejected without global observer access (0.1453ms)
+✔ post-flush pre-ACK apply is recovered exactly once before publish (0.7324ms)
+✔ valid TC entry is a distinct atomic write and does not erase journal (0.7788ms)
+✔ state and depth budgets are interrupted, never completed (0.7526ms)
+✔ CLI exposes real interruption exit 2 and tool validation exit 1 (685.3191ms)
+✔ CLI help returns without filesystem mutations (285.8243ms)
+✔ CLI replay reports actual configurations separately from unused requested bounds (339.5748ms)
+✔ prepare slice refuses unsupported view1 rather than misreporting exclusions (0.5235ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1770.2312

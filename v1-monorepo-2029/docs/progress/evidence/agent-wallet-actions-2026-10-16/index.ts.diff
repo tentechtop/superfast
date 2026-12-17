@@ -1,0 +1,22 @@
+diff --git a/docs/progress/evidence/agent-wallet-actions-2026-10-16/index.ts.before b/packages/wallet-ui/src/index.ts
+index 97120a1..710b03e 100644
+--- a/docs/progress/evidence/agent-wallet-actions-2026-10-16/index.ts.before
++++ b/packages/wallet-ui/src/index.ts
+@@ -3,6 +3,17 @@ export { AgentWalletApp } from './AgentWalletApp';
+ export { CustodyObservationScreen } from './CustodyObservationScreen';
+ export { WalletHome } from './WalletHome';
+ export { AiChatPanel } from './AiChatPanel';
++export {
++  createAgentWalletActions,
++  validateAgentWalletAction,
++  restoreAgentWalletAction,
++} from './agentWalletActions';
++export type {
++  AgentWalletAction,
++  AgentWalletIntent,
++  AgentWalletTarget,
++  AgentWalletStage,
++} from './agentWalletActions';
+ export { ConnectionPanel } from './ConnectionPanel';
+ export { Button } from './Button';
+ export { colors } from './theme';

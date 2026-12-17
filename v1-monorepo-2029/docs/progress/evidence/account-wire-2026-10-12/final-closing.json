@@ -1,0 +1,530 @@
+{
+  "startedAt": "2026-10-12T10:12:20.208Z",
+  "result": "passed",
+  "scope": "Only source/raw/ELF/runtime/initial→reference-revision→formal/review/artifact association and progress/static/freeze/handoff; no functional rerun or milestone completion.",
+  "commands": [
+    {
+      "id": "format-progress",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/account-wire-2026-10-12.md",
+        "docs/progress/evidence/account-wire-2026-10-12/cross-review.md",
+        "docs/progress/evidence/account-wire-2026-10-12/cross-review.json",
+        "docs/progress/evidence/account-wire-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/account-wire-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-format-progress.stdout.txt",
+        "sha256": "759b289fce433a02b3b26d51e21a54786e883065b174ccfb524ca706e8cee179",
+        "bytes": 530
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-format-progress.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format-progress-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "docs/progress/current.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/module-map.md",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/account-wire-2026-10-12.md",
+        "docs/progress/evidence/account-wire-2026-10-12/cross-review.md",
+        "docs/progress/evidence/account-wire-2026-10-12/cross-review.json",
+        "docs/progress/evidence/account-wire-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/account-wire-2026-10-12/engineering-review.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-format-progress-check.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-format-progress-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-source-check.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-source-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-freeze-check.stdout.txt",
+        "sha256": "c02cc95804f0c32e6421180ea2372cb693f99c456966bbabd31190285af6eb17",
+        "bytes": 32253
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-freeze-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-freeze-ready.stdout.txt",
+        "sha256": "c02cc95804f0c32e6421180ea2372cb693f99c456966bbabd31190285af6eb17",
+        "bytes": 32253
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-freeze-ready.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-handoff-sync.stdout.txt",
+        "sha256": "1fa33c812404774c49975daf35a215bb0e4f099da3f8dfabe9e61c5c5516921e",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-handoff-check.stdout.txt",
+        "sha256": "187430cc905575bd7867a54a612edacf19b40d4d50b7eca283decb49bbe5a160",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-wire-2026-10-12/closing-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "oldArtifactsPreserved": 186,
+  "newArtifacts": [
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire_test.go",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "92b0e4c28ec83120323fd8477906cfa2ca840716ebf0b2a691bb11f6d0cbeda5"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/README.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "5772616e890c16ac00563464b58be1352c0c0ab0ed49d05c8ec718603fa5f4fa"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "version": "0.1.0",
+      "status": "draft",
+      "sha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    }
+  ],
+  "rawStreams": [
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-format-write.stdout.txt",
+      "sha256": "dcf20d17150ae63bf9646ccf89dc2387c86f20631bdaa55fc70978caa036e780",
+      "bytes": 228
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-format-write.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-format-check.stdout.txt",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-format-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-python.stdout.txt",
+      "sha256": "01c7b2ef30f34f5452519d519107d6944a494e4d0582ca70f4655459a36b54f6",
+      "bytes": 140
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-python.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-version.stdout.txt",
+      "sha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+      "bytes": 34
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-go-env.stdout.txt",
+      "sha256": "984443e4e8f364565772dbf4326f125c471b1cbbd4280d33715b5237c1379e79",
+      "bytes": 224
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-go-env.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-gofmt.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-gofmt.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-vet.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-vet.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-build.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-build.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-uname.stdout.txt",
+      "sha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+      "bytes": 139
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-uname.stderr.txt",
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-runtime.stdout.txt",
+      "sha256": "2f45955e2a3c5890ea44374ae986e83f167b5ea5065e1afe6f171b53005a7c6d",
+      "bytes": 18481
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-runtime.stderr.txt",
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "bytes": 132
+    }
+  ],
+  "currentSourceBindings": [
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "92b0e4c28ec83120323fd8477906cfa2ca840716ebf0b2a691bb11f6d0cbeda5"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "5772616e890c16ac00563464b58be1352c0c0ab0ed49d05c8ec718603fa5f4fa"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/edpoint.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "mode": "sha256-utf8-LF",
+      "sha256": "101d59721ec2b2a304038ec226bf4f69e966c525a1a0a361b589a59b3740d0b3"
+    }
+  ],
+  "tests": {
+    "topLevel": 4,
+    "passNames": 107
+  },
+  "binary": {
+    "path": ".build/aw-1791799591970/accountwire.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 4890469,
+    "sha256": "a0eec32d087b441c01d80817aa68fef4159c3683875e0884102850db0ae9232f"
+  },
+  "generationSnapshots": [
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-account_wire_reference.py.snapshot",
+      "rawSha256": "d828bb71802f403bf3ad2b74af86a26573b42e20979243b8d74475eba7fd119f"
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-account-wire-v0.1.json.snapshot",
+      "rawSha256": "190503270321d345b8e598593354c1f6fcdd105f696f8ffdeff99fa75cc63faf"
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-written-contract.md.snapshot",
+      "rawSha256": "4c303395fb91001286d24150654cc81878bad1204c53cc8c12125b8fda178bf7"
+    }
+  ],
+  "stageHistory": {
+    "generatedOnce": true,
+    "initialSource": {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "snapshot": "generation-account_wire_reference.py.snapshot",
+      "rawSha256": "d828bb71802f403bf3ad2b74af86a26573b42e20979243b8d74475eba7fd119f"
+    },
+    "revisedSource": {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "snapshot": "pre-formal-account_wire_reference.py.snapshot",
+      "rawSha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b",
+      "sha256LF": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b"
+    },
+    "referenceRevisionBeforeGo": true,
+    "semanticCorpusUnchanged": true,
+    "statements": 4,
+    "decodeCases": 63,
+    "encodeCases": 24
+  },
+  "python": [
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-python.json",
+      "rawSha256": "e09cda25d6a1e35689659fc7c0885ae259244f341e7ad8cc1d7d78fac9d053e9",
+      "caseCount": 87,
+      "runtimeFiles": 62,
+      "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "executableRawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1",
+      "sourceAssociation": "original source/corpus snapshot"
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-python.json",
+      "rawSha256": "a9b8cf53e800115b04c573b430343a0088bf39d5f1e4e418f7f3d91cd81b7ac7",
+      "caseCount": 87,
+      "runtimeFiles": 62,
+      "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "executableRawSha256": "10d845f50a2af64e3500bb2fcb348b5bc98a75d8ddada63e45ba1da6a1fc79d1",
+      "sourceAssociation": "revised current source/formatted corpus"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/cross-review.json",
+      "rawSha256": "907849814702ad726c2e37e7451cfad798143e6834742db3f52b14e05fdc020f",
+      "status": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/engineering-review.json",
+      "rawSha256": "65efed05a32a66ffa0224b53375309c3e8eed829f8f5ab8ae2e73dcf58f489f3",
+      "status": "passed"
+    }
+  ],
+  "freeze": {
+    "result": "passed",
+    "ready": false,
+    "artifacts": 192,
+    "pending": [
+      "F1-01: open",
+      "F1-02: open",
+      "F1-03: open",
+      "F1-04: open",
+      "F1-05: open",
+      "F1-06: open",
+      "F1-07: open",
+      "F1.modelCheck: not_run",
+      "F1.professionalReview: not_run",
+      "F1: draft",
+      "F2-01: open",
+      "F2.modelCheck: not_run",
+      "F2.professionalReview: not_run",
+      "F2: draft",
+      "F3-01: open",
+      "F3.modelCheck: not_run",
+      "F3.professionalReview: not_run",
+      "F3: draft",
+      "F4-01: open",
+      "F4.modelCheck: not_run",
+      "F4.professionalReview: not_run",
+      "F4: draft",
+      "F5-01: open",
+      "F5.modelCheck: not_run",
+      "F5.professionalReview: not_run",
+      "F5: draft",
+      "F6-01: open",
+      "F6.modelCheck: not_run",
+      "F6.professionalReview: not_run",
+      "F6: draft",
+      "F7-01: open",
+      "F7.modelCheck: not_run",
+      "F7.professionalReview: not_run",
+      "F7: draft",
+      "F8-01: open",
+      "F8.modelCheck: not_run",
+      "F8.professionalReview: not_run",
+      "F8: draft",
+      "checks.model: not_run",
+      "checks.crossPlatformVectors: not_run",
+      "checks.professionalReview: not_run"
+    ]
+  },
+  "sourceSnapshot": {
+    "path": "docs/progress/source-snapshot.json",
+    "rawSha256": "33a50f52f52d5b8abeefdfc3789cfe96fd37705df3debdc7127e9b7f673568bb",
+    "entries": 389,
+    "sourceDigest": "b98628caf78038a389cc8f79d4ad3e9138b4ec6e9426a0c48a98a86d3a70b0b8",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108"
+  },
+  "helperObservationsAtClosingOnly": [
+    {
+      "path": ".build/aw-run.cjs",
+      "sha256": "67af0c5f3512008769ba058acfeece5a2cfcc75b87b0d537c70cca4025221391"
+    },
+    {
+      "path": ".build/aw-register.cjs",
+      "sha256": "4392f04f57ef1316813a594d6f18efcbb1402e2f72524890f6bb2b01d3064afb"
+    },
+    {
+      "path": ".build/aw-close.cjs",
+      "sha256": "91e9ba33348d8415776cf1ff9dc0a1316c1582e8000e5525f0e346482405f8a6"
+    }
+  ],
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T10:12:23.447Z"
+}

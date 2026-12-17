@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-10-12T12:10:43.591Z",
+  "result": "failed",
+  "scope": "Fetch/checksum only isolated candidate public libraries with existing Go; no toolchain download, Windows artifact, production dependency or test.",
+  "commands": [
+    {
+      "id": "secp",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "mod",
+        "download",
+        "-json",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4@v4.4.0"
+      ],
+      "startedAt": "2026-10-12T12:10:43.593Z",
+      "finishedAt": "2026-10-12T12:10:51.242Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/dependency-secp.stdout.raw",
+        "bytes": 454,
+        "rawSha256": "78d848e02b0ed16383405b7a749156ae329e43a449e758071830990cbed64497"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/account-proof-2026-10-12/dependency-secp.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "modules": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\ap-dependencies.cjs:4:714)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "actualExitCode": 1,
+  "finishedAt": "2026-10-12T12:10:51.243Z"
+}

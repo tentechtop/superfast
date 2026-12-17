@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T18:39:41.027Z",
+  "mode": "explore",
+  "result": "interrupted",
+  "actualExitCode": 2,
+  "completeWithinBounds": false,
+  "model": {
+    "name": "IndependentFiniteRecovery",
+    "version": "0.1.0",
+    "tool": {
+      "name": "Node.js explicit DFS / stdlib scenario replay",
+      "version": "v24.16.0",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+    },
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\recovery\\run.mjs",
+      "--mode",
+      "explore",
+      "--slice",
+      "recovery",
+      "--max-view",
+      "1",
+      "--max-crashes",
+      "1",
+      "--max-states",
+      "100000",
+      "--max-ms",
+      "30000",
+      "--output",
+      "docs/progress/evidence/consensus-recovery-2026-10-12/development-main-explore.json"
+    ],
+    "sourceHashes": [
+      {
+        "path": "tests/models/consensus/recovery/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5f1b9f3e45e6e72e8aeaaaa65c109115dbd1b0067dad50c20d82e2ceafd68358"
+      },
+      {
+        "path": "tests/models/consensus/recovery/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "233a1cd1357d14c14c94e7920e478bd28d521f748ae8cefee0a8f8d1062ed23b"
+      },
+      {
+        "path": "tests/models/consensus/recovery/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f087378fa063918649c101596ab83279647c49be9a15d5d3039121e2fd4f4cd5"
+      },
+      {
+        "path": "tests/models/consensus/recovery/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "282707c42cee735ec95dedeb68fa56cd6473e3574d267deaf99d180c9cd81ddf"
+      },
+      {
+        "path": "tests/models/consensus/recovery/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "fcd38962a764c8808e9b7bc34d24b898724c33b813871c6777b245f60f992099"
+      },
+      {
+        "path": "tests/models/consensus/recovery/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67"
+      },
+      {
+        "path": "tests/models/consensus/recovery/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "09211b6c8195af1c14cf3f7a4e160dbd74ecaded201842791fd4b61b5f03fae5"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+      },
+      {
+        "path": "docs/protocol-freeze/recovery-contract.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e"
+      }
+    ],
+    "configurations": [
+      {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      },
+      {
+        "world": "B",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      }
+    ],
+    "semanticBounds": {
+      "keyCount": 1,
+      "contextCount": 1,
+      "heightCount": 1,
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "viewRange": [
+        0,
+        1
+      ],
+      "maxCrashes": 1,
+      "maxSendsPerAtom": 2
+    },
+    "assumptions": [
+      "atomic durable storage with no rollback",
+      "single exclusive same-key signer",
+      "context/parent/rules known",
+      "typed QC1/TC/complete FinalProof already valid",
+      "injective repeatable abstract signature bytes"
+    ],
+    "exclusions": [
+      "full SafetyCore network composition and certificate feasibility",
+      "weighted/cryptographic certificate verification",
+      "real disk/fsync/power loss/locking",
+      "real ledger/state roots/receipts/query API",
+      "async old-instance callbacks/request generations",
+      "unbounded crashes/sends/views/heights",
+      "Pacemaker/Handoff/fairness/liveness",
+      "undetectable rollback/clone under normal assumptions",
+      "F1 complete I01-I12/T01-T16 and professional review",
+      "real node/wallet consensus or funds"
+    ],
+    "sliceExclusions": [],
+    "signatureRetrieval": "none; only local durable original-byte outbox resend; global signature history is checker-only",
+    "appliedPublication": "apply FlushCommit atomically writes toy state/receipt/completion/applied; caller ACK or successful restart-local verification precedes publication"
+  },
+  "reports": [
+    {
+      "result": "interrupted",
+      "completeWithinBounds": false,
+      "configuration": {
+        "world": "A",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      },
+      "budgets": {
+        "maxStates": 100000,
+        "maxMs": 30000,
+        "maxDepth": null
+      },
+      "states": 100000,
+      "transitions": 118731,
+      "depth": 57,
+      "elapsedMs": 5345,
+      "interruption": "state_budget",
+      "nonvacuity": {
+        "signed": 848,
+        "sent": 848,
+        "resent": 848,
+        "enteredView1": true,
+        "exited": true,
+        "applied": true,
+        "published": true,
+        "restartedReady": true,
+        "crashCuts": {
+          "recovering": 1
+        }
+      },
+      "counterexample": null
+    },
+    {
+      "result": "interrupted",
+      "completeWithinBounds": false,
+      "configuration": {
+        "world": "B",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "recovery",
+        "mutation": null,
+        "assumption": null
+      },
+      "budgets": {
+        "maxStates": 100000,
+        "maxMs": 30000,
+        "maxDepth": null
+      },
+      "states": 100000,
+      "transitions": 118731,
+      "depth": 57,
+      "elapsedMs": 5351,
+      "interruption": "state_budget",
+      "nonvacuity": {
+        "signed": 928,
+        "sent": 928,
+        "resent": 928,
+        "enteredView1": true,
+        "exited": true,
+        "applied": true,
+        "published": true,
+        "restartedReady": true,
+        "crashCuts": {
+          "recovering": 1
+        }
+      },
+      "counterexample": null
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+import org.gradle.api.GradleException
+import org.gradle.api.Action
+
+// Loaded only by root's explicit -I test-build invocation. No production file
+// is changed, and an ordinary build never evaluates this source.
+def selectedProduct = gradle.startParameter.projectProperties.get('superfastJournalProduct')
+if (selectedProduct != 'wallet' && selectedProduct != 'admin') {
+    throw new GradleException('SF_JOURNAL_PUBLIC_PRODUCT_REQUIRED')
+}
+if (System.getenv('ENTRY_FILE') != null) {
+    throw new GradleException('SF_JOURNAL_PUBLIC_ENTRY_ENV_UNSUPPORTED')
+}
+
+gradle.beforeProject { app ->
+    if (app.path != ':app') return
+    def repositoryRoot = app.rootProject.projectDir.parentFile.parentFile.canonicalFile
+    def expectedAndroidRoot = new File(repositoryRoot, "superfast-${selectedProduct}/android").canonicalFile
+    if (app.rootProject.projectDir.canonicalFile != expectedAndroidRoot) {
+        throw new GradleException('SF_JOURNAL_PUBLIC_PRODUCT_MISMATCH')
+    }
+    def entry = new File(repositoryRoot,
+        "tests/native/task-journal-rn/product-${selectedProduct}-entry.js")
+    if (!entry.isFile()) {
+        throw new GradleException('SF_JOURNAL_PUBLIC_ENTRY_REQUIRED')
+    }
+
+    app.plugins.withId('com.facebook.react') {
+        def react = app.extensions.getByName('react')
+        react.entryFile.set(entry)
+        react.entryFile.disallowChanges()
+    }
+    app.plugins.withId('com.android.application') {
+        app.extensions.getByName('androidComponents').finalizeDsl({ android ->
+            def preview = android.buildTypes.findByName('preview')
+            if (preview == null) {
+                throw new GradleException('SF_JOURNAL_PUBLIC_PREVIEW_REQUIRED')
+            }
+            def react = app.extensions.findByName('react')
+            if (react == null || react.debuggableVariants.get().any { it.equalsIgnoreCase('preview') }) {
+                throw new GradleException('SF_JOURNAL_PUBLIC_BUNDLED_PREVIEW_REQUIRED')
+            }
+            // Keep the normal App, package, version/suffix and signing config.
+            // RN's preview asset remains bundled; only this temporary APK's
+            // Android debuggable bit changes for root's same-UID run-as check.
+            preview.debuggable = true
+        } as Action)
+    }
+}

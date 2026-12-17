@@ -1,0 +1,62 @@
+{
+  "workPackage": "F1-F7-CONSENSUS-PROOF-IMAGE-20261014",
+  "kind": "author_actual_formatting_record",
+  "formatWriteResult": "passed",
+  "gofmtLCheck": {
+    "result": "not_run",
+    "reason": "The author executed gofmt -w, not gofmt -l. No -l command or result is reconstructed, and formatting was not repeated to write this record."
+  },
+  "toolPath": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+  "toolPathObservation": "Read using Get-Command gofmt while documenting the completed calls; the executable path was not separately captured at their dispatch time.",
+  "workingDirectory": "F:/workSpace2029/superfast",
+  "streamObservation": "exec_command returned one combined output string, not separate stdout and stderr. Null separate streams mean unavailable, not fabricated empty output.",
+  "calls": [
+    {
+      "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_journal.go tests/protocol/timeout-journal-candidate/proof_codec.go",
+      "exitCode": 0,
+      "combinedOutput": "",
+      "stdout": null,
+      "stderr": null,
+      "toolChunkId": "2f4d66",
+      "lastFormattingFor": ["tests/protocol/timeout-journal-candidate/proof_codec.go"]
+    },
+    {
+      "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_journal.go; (Get-FileHash -Algorithm SHA256 -LiteralPath docs/protocol-freeze/consensus-proof-journal-candidate.md).Hash.ToLowerInvariant()",
+      "exitCode": 0,
+      "combinedOutput": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100\r\n",
+      "stdout": null,
+      "stderr": null,
+      "toolChunkId": "ed01c8",
+      "lastFormattingFor": ["tests/protocol/timeout-journal-candidate/proof_journal.go"],
+      "note": "The original call appended a Get-FileHash query. The combined output is the then-current contract hash; gofmt's separate stream was not captured."
+    },
+    {
+      "command": "gofmt -w tests/protocol/timeout-journal-candidate/proof_linux_test.go",
+      "exitCode": 0,
+      "combinedOutput": "",
+      "stdout": null,
+      "stderr": null,
+      "toolChunkId": "2a556a",
+      "lastFormattingFor": ["tests/protocol/timeout-journal-candidate/proof_linux_test.go"]
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_journal.go",
+      "bytes": 14761,
+      "sha256": "72c8f5f13751272e5d7949c91c61254eda4725b2eaf684453a899a2950374e58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_codec.go",
+      "bytes": 3154,
+      "sha256": "aa05c0e8c5ebad130ec075baa8382d1df0afea9e0dc040b855f2df023eb2fe58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_linux_test.go",
+      "bytes": 36479,
+      "sha256": "f321e0af9a22dd7f1b07a98ae38091a1a3b5effc39dae8850690adde92995fc5"
+    }
+  ],
+  "sourceHashObservation": "The final source hashes were read after the last formatting calls and before SourceReady. No before/after timestamps or prior source hashes were reconstructed.",
+  "authorNotRun": ["gofmt -l", "Go compilation", "Go vet", "behavior tests", "old suites"]
+}

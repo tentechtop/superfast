@@ -1,0 +1,19 @@
+{
+  "scope": "Observed exec tool results; not raw subprocess stream archives",
+  "first": {
+    "toolChunk": "f1d907",
+    "actualExitCode": 1,
+    "observedError": "TypeError: Cannot read properties of undefined (reading 'rawSha256')",
+    "cause": "The helper assumed protocol-v1 was a freeze artifact; it is a handoff context source. Failure occurred before either JSON was modified.",
+    "sourceSnapshot": "dependency-fix-first-helper.snapshot"
+  },
+  "correction": {
+    "toolChunk": "038f4d",
+    "actualExitCode": 0,
+    "checks": "Current normalized protocol-v1 SHA256 equals the still-preserved 538-entry handoff source snapshot entry and start sourceDigest; only two dependency digest fields changed.",
+    "report": "stale-dependency-fix.json"
+  },
+  "beforeBatchProtocolV1RawHashObserved": false,
+  "implementationOrModelTestsExecutedByHelper": false,
+  "professionalApproval": false
+}

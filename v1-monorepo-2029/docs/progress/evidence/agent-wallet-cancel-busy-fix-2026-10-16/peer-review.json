@@ -1,0 +1,34 @@
+{
+  "scope": "Internal read-only engineering subreviews; not manager followup independent fixed-source acceptance or professional/runtime approval",
+  "sources": [
+    {
+      "path": "packages/wallet-ui/src/AiChatPanel.tsx",
+      "sha256": "cd1063db096e1ce275afb3c509c4a13fee2688c620d9596e84ac130dd26c9251"
+    },
+    {
+      "path": "packages/wallet-ui/src/agentWork.ts",
+      "sha256": "9717ad0d6f1b92ee560a78b88154af9862c50889751309e8020b40ac61880a3e"
+    }
+  ],
+  "sourceReviewer": "/root/review_q2_cleanup",
+  "sourceConclusion": "No definite new issue in bounded delta. Five storage begin/finally pairs use opaque ownership; old finally only finish(expected). Active stopOperation alone cancels current UI owner and advances epoch. Unconditional cancel callback reconciles same-ref setup state after mounted=false cleanup skipped setter. CAS fence/workWriteBusy and result/cache/navigation epoch checks retained.",
+  "testReviewer": "/root/native_observation_bridge",
+  "reviewedEightPassTestSha256": "0b0c48ebff8093b1b207bc2296440b7e773beb8b0e440a10984b436d332db40d",
+  "testConclusion": "Actual AST-extracted production handlers/cancel/reload/busy/lifecycle with actual helpers; no copied state machine. Final action late-finally case checks pending=false,workWriteBusy=true,finish count0 before real updateVisibility starts new read. Actual old finish then returns false with new owner active. Settings/read promises exercise late completion without delayed or replaced production finish.",
+  "testReviewCorrection": "First 5/6 run's prior outer-Promise notification window did not prove old finally was still pending. It is not credited as that race; final eight-pass test adds actual pre-finally state and finish instrumentation. Original first-run files retained.",
+  "rootFollowupReview": {
+    "testSha256": "4a4402fda1f26123ca2da1c9f14c11a6a2233c5ab6687d2bc2417861bcf609b5",
+    "scope": "Only expanded first test reviewed: after actual public reload returns revision23, local public write fixture gets a fresh Promise;actual changeWork supplies expected23,accepts24 and releases busy. No production/harness/other seven test edits; prior eight-pass record retained,only expanded first item executed again.",
+    "metadata": "handlers-followup-final.metadata.json"
+  },
+  "dynamicLimits": [
+    "Refs/setState, AppState/listeners and persistence Promise fixtures",
+    "No React render or actual AppState/Android lifecycle events",
+    "Late-setter counts cover the instrumented busy/data/status setters",
+    "No native CAS/config access, API/model, credentials, device or funds",
+    "Subreviewers did not execute tests or compile"
+  ],
+  "original027": "needs_changes retained for original014",
+  "fixed016IndependentReview": "pending manager followup",
+  "professionalReview": "not_run"
+}

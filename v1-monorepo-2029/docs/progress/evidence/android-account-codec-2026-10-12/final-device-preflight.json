@@ -1,0 +1,94 @@
+{
+  "startedAt": "2026-10-12T11:28:48.960Z",
+  "scope": "Read-only inventory and preflight of explicitly selected owned emulator; no phone command, install, trust-key change or authorization bypass.",
+  "serial": "emulator-5554",
+  "expectedAvd": "superfast-m0-preview",
+  "commands": [
+    {
+      "id": "inventory",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "devices",
+        "-l"
+      ],
+      "startedAt": "2026-10-12T11:28:48.961Z",
+      "finishedAt": "2026-10-12T11:28:49.028Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-inventory.stdout.raw",
+        "bytes": 166,
+        "rawSha256": "ab0a4f30212f9c45c09e08aad9ef318a067f850895b9ddb2a57bf02a9f0590b2"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-inventory.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "avd-name",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "startedAt": "2026-10-12T11:28:49.029Z",
+      "finishedAt": "2026-10-12T11:28:49.080Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-avd-name.stdout.raw",
+        "bytes": 28,
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-avd-name.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "shell-boot",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "startedAt": "2026-10-12T11:29:13.290Z",
+      "finishedAt": "2026-10-12T11:29:13.347Z",
+      "actualExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-shell-boot.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/device-shell-boot.stderr.raw",
+        "bytes": 181,
+        "rawSha256": "6623bdd9d488dfee31de97e0d36508e6e5e1e588a24d58064a2efed6c7d22d21"
+      }
+    }
+  ],
+  "installation": "not_run",
+  "nativeExecution": "not_run",
+  "inventoryLine": "emulator-5554          unauthorized transport_id:4",
+  "deviceState": "unauthorized",
+  "observedAvd": "superfast-m0-preview",
+  "result": "blocked",
+  "reason": "ADB unauthorized; explicit user authorization required before installation/execution.",
+  "finishedAt": "2026-10-12T11:29:13.348Z",
+  "preliminaryReport": "docs/progress/evidence/android-account-codec-2026-10-12/device-preflight.json",
+  "parserCorrection": "Console output first line contains CRCRLF; trimmed public AVD name from preserved raw bytes. No inventory replay or trust change.",
+  "bootCompleted": null
+}

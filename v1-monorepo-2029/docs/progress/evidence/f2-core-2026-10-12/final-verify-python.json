@@ -1,0 +1,182 @@
+{
+  "result": "passed",
+  "actualExitCode": 0,
+  "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "tests\\vectors\\cryptography\\bls\\verify_reference.py",
+    "--library-root",
+    ".build\\f2-core-py-ecc",
+    "--output",
+    "docs\\progress\\evidence\\f2-core-2026-10-12\\final-verify-python.json"
+  ],
+  "provider": "py-ecc==8.0.0",
+  "providerFiles": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\f2-core-py-ecc\\py_ecc\\bls\\ciphersuites.py",
+      "sha256": "17963b6adb857f26885f081b4f98835d46dc3c6ba9fb12cf6de1e4e8e89893ba"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\f2-core-py-ecc\\py_ecc\\bls\\hash_to_curve.py",
+      "sha256": "5fe6cd52a3cf63b49db83659fd80ed031af1aaa272f4af0913144ed45ab71aa1"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\f2-core-py-ecc\\py_ecc\\bls\\point_compression.py",
+      "sha256": "a817d3e548cea23624f3b04f218a35d14b000049b7c49c5b37b5284849792d30"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\.build\\f2-core-py-ecc\\py_ecc\\bls\\g2_primitives.py",
+      "sha256": "470c5739d0b527a0c468b14fc510c31e16f0ba3bc9412b2a8158e60498d15cda"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/vectors/cryptography/bls/verify_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3551aa1496d2af401212a917a21173b0636e763fe1906386f8c3b063cec61fe2"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/verify-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "23057eaf0631dd1fd753efbe8b777510956086025b5cc3b54e77dc587e27aa81"
+    },
+    {
+      "path": "tests/vectors/encoding/context-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+    }
+  ],
+  "keyPoPs": 5,
+  "rows": [
+    {
+      "id": "valid-one",
+      "accepted": true
+    },
+    {
+      "id": "valid-two",
+      "accepted": true
+    },
+    {
+      "id": "valid-three",
+      "accepted": true
+    },
+    {
+      "id": "valid-forty-two",
+      "accepted": true
+    },
+    {
+      "id": "valid-minus-one",
+      "accepted": true
+    },
+    {
+      "id": "wrong-key-proof",
+      "accepted": false
+    },
+    {
+      "id": "composite-key-wrong-proof",
+      "accepted": false
+    },
+    {
+      "id": "sig-domain-not-pop",
+      "accepted": false
+    },
+    {
+      "id": "identity-proof",
+      "accepted": false
+    },
+    {
+      "id": "short-proof",
+      "accepted": false
+    },
+    {
+      "id": "valid-empty-1",
+      "accepted": true
+    },
+    {
+      "id": "valid-empty-3",
+      "accepted": true
+    },
+    {
+      "id": "valid-ordinary-1",
+      "accepted": true
+    },
+    {
+      "id": "valid-ordinary-3",
+      "accepted": true
+    },
+    {
+      "id": "valid-prepare-1",
+      "accepted": true
+    },
+    {
+      "id": "valid-prepare-3",
+      "accepted": true
+    },
+    {
+      "id": "valid-commit-1",
+      "accepted": true
+    },
+    {
+      "id": "valid-commit-3",
+      "accepted": true
+    },
+    {
+      "id": "valid-exit-1",
+      "accepted": true
+    },
+    {
+      "id": "valid-exit-3",
+      "accepted": true
+    },
+    {
+      "id": "altered-context",
+      "accepted": false
+    },
+    {
+      "id": "wrong-stage-message",
+      "accepted": false
+    },
+    {
+      "id": "prehash-signature-substitution",
+      "accepted": false
+    },
+    {
+      "id": "basic-domain-signature",
+      "accepted": false
+    },
+    {
+      "id": "pop-not-message-signature",
+      "accepted": false
+    },
+    {
+      "id": "mixed-message-aggregate",
+      "accepted": false
+    },
+    {
+      "id": "wrong-signer-subset",
+      "accepted": false
+    },
+    {
+      "id": "duplicate-key-policy",
+      "accepted": false
+    },
+    {
+      "id": "empty-signers",
+      "accepted": false
+    },
+    {
+      "id": "identity-aggregate-public-key",
+      "accepted": false
+    },
+    {
+      "id": "identity-signature",
+      "accepted": false
+    },
+    {
+      "id": "short-signature",
+      "accepted": false
+    }
+  ],
+  "seconds": 10.628012895584106,
+  "scope": "Independent fixed library oracle + project duplicate-key policy; public TEST scalars only, no KeyGen, gnark input, trusted history, stake or professional approval."
+}

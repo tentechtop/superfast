@@ -1,0 +1,566 @@
+{
+  "format": "superfast.f8.android-journal-host-build.v1",
+  "result": "passed_build_only",
+  "startedAtUtc": "2026-10-14T06:03:58.961Z",
+  "commands": [
+    {
+      "id": "javac-version",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\javac.exe",
+      "args": [
+        "-version"
+      ],
+      "startedAtUtc": "2026-10-14T06:03:58.962Z",
+      "completedAtUtc": "2026-10-14T06:03:59.205Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\javac-version.stdout.raw",
+        "bytes": 14,
+        "rawSha256": "d0e3d45dc7b54c9c3f3a9317928a030bbde0cb13623feb8dad17859845c1c9b0"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\javac-version.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-x86_64",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\cmake.exe",
+      "args": [
+        "-S",
+        "F:\\workSpace2029\\superfast\\native\\wallet-task-journal\\android",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\x86_64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\build\\cmake\\android.toolchain.cmake",
+        "-DANDROID_ABI=x86_64",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "startedAtUtc": "2026-10-14T06:03:59.208Z",
+      "completedAtUtc": "2026-10-14T06:04:00.881Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\configure-x86_64.stdout.raw",
+        "bytes": 492,
+        "rawSha256": "2ddf8b2e173318b675b0166d182005b1d1844bf007c5e124967a605c7acd4f4c"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\configure-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-x86_64",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\cmake.exe",
+      "args": [
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\x86_64",
+        "--parallel",
+        "4"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:00.882Z",
+      "completedAtUtc": "2026-10-14T06:04:01.726Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\build-x86_64.stdout.raw",
+        "bytes": 295,
+        "rawSha256": "1450f937d5badd76dfb1ae74c05138baf49bf5d51c36728a2c558903c9b10fd4"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\build-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-x86_64",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "args": [
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\x86_64",
+        "-t",
+        "deps"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:01.727Z",
+      "completedAtUtc": "2026-10-14T06:04:01.771Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dependencies-x86_64.stdout.raw",
+        "bytes": 27795,
+        "rawSha256": "678170294056fe42019fb95b6875e790fc28aa7b29ecad060556a175e7ef6efd"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dependencies-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-x86_64",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        "-d",
+        "--dyn-syms",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\x86_64\\libsuperfast_task_journal_jni.so"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:01.781Z",
+      "completedAtUtc": "2026-10-14T06:04:01.831Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\readelf-x86_64.stdout.raw",
+        "bytes": 6779,
+        "rawSha256": "5a316400b0cded603f1b6cb3bce31480de7f9e5cdfbf2efad0d9d6ade9b748ba"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\readelf-x86_64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "configure-arm64-v8a",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\cmake.exe",
+      "args": [
+        "-S",
+        "F:\\workSpace2029\\superfast\\native\\wallet-task-journal\\android",
+        "-B",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\arm64-v8a",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\ninja.exe",
+        "-DCMAKE_TOOLCHAIN_FILE=F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\build\\cmake\\android.toolchain.cmake",
+        "-DANDROID_ABI=arm64-v8a",
+        "-DANDROID_PLATFORM=android-24",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:01.833Z",
+      "completedAtUtc": "2026-10-14T06:04:03.232Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\configure-arm64-v8a.stdout.raw",
+        "bytes": 495,
+        "rawSha256": "2882df20757f5de9f73ba4b4492981d9a32dfa8b72a3cb79333e4f1a3ceaeaa0"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\configure-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build-arm64-v8a",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\cmake.exe",
+      "args": [
+        "--build",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\arm64-v8a",
+        "--parallel",
+        "4"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:03.233Z",
+      "completedAtUtc": "2026-10-14T06:04:04.046Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\build-arm64-v8a.stdout.raw",
+        "bytes": 295,
+        "rawSha256": "1450f937d5badd76dfb1ae74c05138baf49bf5d51c36728a2c558903c9b10fd4"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\build-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "dependencies-arm64-v8a",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "args": [
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\arm64-v8a",
+        "-t",
+        "deps"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:04.048Z",
+      "completedAtUtc": "2026-10-14T06:04:04.093Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dependencies-arm64-v8a.stdout.raw",
+        "bytes": 28079,
+        "rawSha256": "49d4948d14a71b6d131027597773559307841bb919d449c2c34ab3859b5289ee"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dependencies-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "readelf-arm64-v8a",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\ndk\\27.1.12297006\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-readelf.exe",
+      "args": [
+        "-h",
+        "-l",
+        "-d",
+        "--dyn-syms",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\arm64-v8a\\libsuperfast_task_journal_jni.so"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:04.100Z",
+      "completedAtUtc": "2026-10-14T06:04:04.147Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\readelf-arm64-v8a.stdout.raw",
+        "bytes": 6757,
+        "rawSha256": "239a78bb5e41c1f264623854f8271fe3a5e55d39abd591aaa26e4f9d36789d25"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\readelf-arm64-v8a.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "resources",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\aapt2.exe",
+      "args": [
+        "compile",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\source-res\\xml\\backup_rules.xml",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\res"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:04.151Z",
+      "completedAtUtc": "2026-10-14T06:04:04.198Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\resources.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\resources.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "manifest-link",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\aapt2.exe",
+      "args": [
+        "link",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\unsigned.apk",
+        "-I",
+        "F:\\DependencyLibrary\\AndroidSdk\\platforms\\android-36\\android.jar",
+        "--manifest",
+        "F:\\workSpace2029\\superfast\\tests\\native\\task-journal-jni\\AndroidManifest.xml",
+        "--min-sdk-version",
+        "24",
+        "--target-sdk-version",
+        "36",
+        "--java",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\generated",
+        "--debug-mode",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\res\\xml_backup_rules.xml.flat"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:04.199Z",
+      "completedAtUtc": "2026-10-14T06:04:04.374Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\manifest-link.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\manifest-link.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "javac",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\javac.exe",
+      "args": [
+        "-source",
+        "17",
+        "-target",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-classpath",
+        "F:\\DependencyLibrary\\AndroidSdk\\platforms\\android-36\\android.jar",
+        "-d",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes",
+        "F:\\workSpace2029\\superfast\\native\\wallet-task-journal\\android\\src\\main\\java\\com\\superfast\\taskjournal\\NativeTaskJournal.java",
+        "F:\\workSpace2029\\superfast\\tests\\native\\task-journal-jni\\ProbeReceiver.java"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:04.375Z",
+      "completedAtUtc": "2026-10-14T06:04:05.763Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\javac.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\javac.stderr.raw",
+        "bytes": 227,
+        "rawSha256": "4405a7c16f83fe3fb3b31d8e47bbcd9c050f2722a5ce163161a8c7b19b9322b1"
+      }
+    },
+    {
+      "id": "classes-jar",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\jar.exe",
+      "args": [
+        "cf",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes.jar",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes",
+        "."
+      ],
+      "startedAtUtc": "2026-10-14T06:04:05.765Z",
+      "completedAtUtc": "2026-10-14T06:04:06.043Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes-jar.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes-jar.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "d8",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\java.exe",
+      "args": [
+        "-cp",
+        "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "24",
+        "--lib",
+        "F:\\DependencyLibrary\\AndroidSdk\\platforms\\android-36\\android.jar",
+        "--output",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dex",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\classes.jar"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:06.044Z",
+      "completedAtUtc": "2026-10-14T06:04:07.464Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\d8.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\d8.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "archive-update",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\jar.exe",
+      "args": [
+        "uf",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\unsigned.apk",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\dex",
+        "classes.dex",
+        "-C",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\archive",
+        "lib"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:07.465Z",
+      "completedAtUtc": "2026-10-14T06:04:07.677Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\archive-update.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\archive-update.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "zipalign",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\zipalign.exe",
+      "args": [
+        "-p",
+        "-f",
+        "4",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\unsigned.apk",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\aligned.apk"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:07.678Z",
+      "completedAtUtc": "2026-10-14T06:04:07.735Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\zipalign.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\zipalign.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "sign-test",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\java.exe",
+      "args": [
+        "-jar",
+        "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\lib\\apksigner.jar",
+        "sign",
+        "--ks",
+        "F:\\workSpace2029\\superfast\\superfast-wallet\\android\\app\\debug.keystore",
+        "--ks-pass",
+        "pass:android",
+        "--key-pass",
+        "pass:android",
+        "--out",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\task-journal-host-public-test.apk",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\aligned.apk"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:07.736Z",
+      "completedAtUtc": "2026-10-14T06:04:08.144Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\sign-test.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\sign-test.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "verify-test-signature",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\java.exe",
+      "args": [
+        "-jar",
+        "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\lib\\apksigner.jar",
+        "verify",
+        "--verbose",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\task-journal-host-public-test.apk"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:08.145Z",
+      "completedAtUtc": "2026-10-14T06:04:08.409Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\verify-test-signature.stdout.raw",
+        "bytes": 350,
+        "rawSha256": "abffd6e5138d1a98d38fee6078c789fde4407b2431324bd964f03bcf65ac73e4"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\verify-test-signature.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "packaged-metadata",
+      "command": "F:\\DependencyLibrary\\AndroidSdk\\build-tools\\36.0.0\\aapt2.exe",
+      "args": [
+        "dump",
+        "badging",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\task-journal-host-public-test.apk"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:08.410Z",
+      "completedAtUtc": "2026-10-14T06:04:08.450Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\packaged-metadata.stdout.raw",
+        "bytes": 753,
+        "rawSha256": "2cb701072ae6750146ab3a78be812c149b7d47fe80d6181da58bb36d460638d5"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\packaged-metadata.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "packaged-entries",
+      "command": "D:\\SoftwareSpace\\JAVA\\java21\\jdk21\\bin\\jar.exe",
+      "args": [
+        "tf",
+        "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\task-journal-host-public-test.apk"
+      ],
+      "startedAtUtc": "2026-10-14T06:04:08.451Z",
+      "completedAtUtc": "2026-10-14T06:04:08.589Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\packaged-entries.stdout.raw",
+        "bytes": 236,
+        "rawSha256": "9d8beab78d0eb2d89542e53d0fe8b2d0964d803736c3c4ca16abebca4e84342b"
+      },
+      "stderr": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\packaged-entries.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binaries": [
+    {
+      "abi": "x86_64",
+      "file": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\x86_64\\libsuperfast_task_journal_jni.so",
+      "bytes": 92856,
+      "rawSha256": "2e76af1e4c7f3172f7c08db4ac26b0d9aa80e70954f30a9f05b18055af619ab5",
+      "runtime": "not_run"
+    },
+    {
+      "abi": "arm64-v8a",
+      "file": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\arm64-v8a\\libsuperfast_task_journal_jni.so",
+      "bytes": 101544,
+      "rawSha256": "6cabd291a177c6fe0a957c9404a6d3fee65c4af274ccd17475a1c0f656492960",
+      "runtime": "not_run"
+    }
+  ],
+  "runtimeExecuted": false,
+  "oldSuitesExecuted": false,
+  "productionEntryConnected": false,
+  "fundsAuthorized": false,
+  "apk": {
+    "path": "F:\\workSpace2029\\superfast\\.build\\android-journal-host-1791957838803\\task-journal-host-public-test.apk",
+    "bytes": 98962,
+    "rawSha256": "e8feaf42d2274a0978795a8d705c2578a2419376fa1f0fdaf0b6e0a617f01acc",
+    "meaning": "Public isolated no-Activity test APK, not a wallet product or release"
+  },
+  "finishedAtUtc": "2026-10-14T06:04:08.591Z"
+}

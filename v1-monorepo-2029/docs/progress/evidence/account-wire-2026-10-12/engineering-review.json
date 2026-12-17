@@ -1,0 +1,201 @@
+{
+  "format": "superfast.f2f3.account-wire-engineering-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-12T10:09:34.389Z",
+  "reviewer": "/root/account_wire_reviewer",
+  "status": "passed",
+  "kind": "Independent AI engineering review of other authors; not named professional protocol, funds or key approval",
+  "scope": "Read-only static code/contract/facts and existing command/raw/ELF/runtime/source association review. Reviewer executed no Go, Python, account, wallet, native signing or feature test; only read/hash/assert association checks and saved this review.",
+  "findings": [
+    {
+      "id": "AW-REVIEW-01",
+      "status": "resolved-before-formal-Go",
+      "detail": "The initially generated corpus included contract metadata omitted from the provisional Go loader. Final typed contractFields consumes and compares all 17 metadata fields under strict unknown-field rejection, and pins 4 full statements, 63 decode cases, 24 encode cases, 12 positives and nonempty unique family IDs. Intent fields themselves number 16. Corpus was not regenerated or semantically changed."
+    },
+    {
+      "id": "AW-REVIEW-02",
+      "status": "resolved-before-formal-Go",
+      "detail": "Initial reference executed six literal anchors only during generation while every result reported six. Revised verify_anchors runs them on every verify; source revision and both complete original/revised sources are preserved. This pre-Go static repair is not a Go test failure."
+    },
+    {
+      "id": "AW-REVIEW-03",
+      "status": "scope-verified",
+      "detail": "SFTXPRE1 purpose/entry/kind and full three-part network, rules, sender, generation, nonce, height endpoints, fee/resource limits, recipient and transfer amount are complete for the two unsigned native-account variants. Close rejects hidden nonzero host AmountLE. Fixed syntax permits zero, self recipient, maximum carriers and reversed height intervals without semantic validity. No signing, TxID/hash, acceptance, native/EVM sequence, account state or funds authority exists."
+    }
+  ],
+  "unresolvedFindings": [],
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "rawSha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "bytes": 8384
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire_test.go",
+      "sha256LF": "92b0e4c28ec83120323fd8477906cfa2ca840716ebf0b2a691bb11f6d0cbeda5",
+      "rawSha256": "92b0e4c28ec83120323fd8477906cfa2ca840716ebf0b2a691bb11f6d0cbeda5",
+      "bytes": 9478
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/README.md",
+      "sha256LF": "5772616e890c16ac00563464b58be1352c0c0ab0ed49d05c8ec718603fa5f4fa",
+      "rawSha256": "5772616e890c16ac00563464b58be1352c0c0ab0ed49d05c8ec718603fa5f4fa",
+      "bytes": 3032
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "rawSha256": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d",
+      "bytes": 84368
+    },
+    {
+      "path": "tests/vectors/transactions/account_wire_reference.py",
+      "sha256LF": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b",
+      "rawSha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b",
+      "bytes": 19842
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "sha256LF": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a",
+      "rawSha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a",
+      "bytes": 5880
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "sha256LF": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "rawSha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "bytes": 39
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "sha256LF": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7",
+      "rawSha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7",
+      "bytes": 10980
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "sha256LF": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a",
+      "rawSha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a",
+      "bytes": 10478
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/edpoint.go",
+      "sha256LF": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0",
+      "rawSha256": "80ddf59b8aacd8854460586b8acfcb8f3902d2eaa5e9a0cc97630db9ca7b68e0",
+      "bytes": 3366
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "sha256LF": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a",
+      "rawSha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a",
+      "bytes": 6002
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "101d59721ec2b2a304038ec226bf4f69e966c525a1a0a361b589a59b3740d0b3",
+      "rawSha256": "101d59721ec2b2a304038ec226bf4f69e966c525a1a0a361b589a59b3740d0b3",
+      "bytes": 8256
+    }
+  ],
+  "evidenceBindings": [
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-native.json",
+      "rawSha256": "cc0b7e4a3f75da324ad8b79487e477d3d53a8aa590c3987e4053fb0f70d3b36b",
+      "bytes": 33559
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/final-python.json",
+      "rawSha256": "a9b8cf53e800115b04c573b430343a0088bf39d5f1e4e418f7f3d91cd81b7ac7",
+      "bytes": 16970
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-command.json",
+      "rawSha256": "e4621aea29ca3c78a0061aeaec4520337d8b3c8d4d5bf774d8d4c205a62a3f9c",
+      "bytes": 1610
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-python.json",
+      "rawSha256": "e09cda25d6a1e35689659fc7c0885ae259244f341e7ad8cc1d7d78fac9d053e9",
+      "bytes": 16970
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/reference-revision.json",
+      "rawSha256": "2f32e219ee1afff0ef7de19a13089977dcc7ce523fe9b2bca48132ebe4b22a73",
+      "bytes": 1993
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-account_wire_reference.py.snapshot",
+      "rawSha256": "d828bb71802f403bf3ad2b74af86a26573b42e20979243b8d74475eba7fd119f",
+      "bytes": 19479
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-account-wire-v0.1.json.snapshot",
+      "rawSha256": "190503270321d345b8e598593354c1f6fcdd105f696f8ffdeff99fa75cc63faf",
+      "bytes": 84404
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/generation-written-contract.md.snapshot",
+      "rawSha256": "4c303395fb91001286d24150654cc81878bad1204c53cc8c12125b8fda178bf7",
+      "bytes": 5197
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/pre-formal-account_wire_reference.py.snapshot",
+      "rawSha256": "918a1f4d0290a1fcf7ef245d2b790547ae484e061293ac02cabdb8df64c6982b",
+      "bytes": 19842
+    },
+    {
+      "path": "docs/progress/evidence/account-wire-2026-10-12/pre-format-corpus.json.snapshot",
+      "rawSha256": "190503270321d345b8e598593354c1f6fcdd105f696f8ffdeff99fa75cc63faf",
+      "bytes": 84404
+    }
+  ],
+  "association": {
+    "formalCommands": 10,
+    "formalCommandExitCodes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "finalRawStreams": 20,
+    "generationRawStreams": 2,
+    "stableSourceBindings": 12,
+    "compiler": "go version go1.24.6 windows/amd64",
+    "targetEnvironment": {
+      "CGO_ENABLED": "0",
+      "GOARCH": "amd64",
+      "GOFLAGS": "-mod=readonly",
+      "GOHOSTOS": "windows",
+      "GOMOD": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+      "GOOS": "linux",
+      "GOVERSION": "go1.24.6",
+      "GOWORK": "off"
+    },
+    "binary": {
+      "path": ".build/aw-1791799591970/accountwire.test",
+      "format": "ELF64-LE-x86_64",
+      "bytes": 4890469,
+      "sha256": "a0eec32d087b441c01d80817aa68fef4159c3683875e0884102850db0ae9232f"
+    },
+    "linuxTopLevel": 4,
+    "passNames": 107,
+    "noFailOrSkip": true,
+    "python": {
+      "cases": 87,
+      "decodeCases": 63,
+      "encodeCases": 24,
+      "positiveCases": 12,
+      "negativeCases": 75,
+      "fullStatements": 4,
+      "literalAnchorsInRevisedReplay": 6,
+      "runtimeFilesPerExecution": 62,
+      "algorithmExternalLibraries": [],
+      "startupModuleNote": "_distutils_hack was loaded by interpreter startup, is fully raw-bound among runtimeFiles, and is not a byte-reference algorithm dependency."
+    },
+    "generationAssociation": "Generation __main__ and sources bind to generation snapshots, not to revised live Python source. Other actual runtime files and executable raw SHA256 matched; original generation was not overwritten.",
+    "corpusSemanticUnchangedByRevisionAndFormatting": true,
+    "oldArtifactMetadataVersionAndLFHashesPreserved": 186
+  },
+  "boundaries": [
+    "All applicable full F1-F8 protocol/funds/professional/native-signing gates remain incomplete.",
+    "No final ledger widths, signature/prehash/envelope, real address ownership, native/EVM nonce mapping or account operation validity were selected.",
+    "No genuine blockchain, wallet funds/signing, fee or minimum-balance/close execution, RPC/P2P dispatch, remote CI or Windows delivery was executed or approved.",
+    "M0.04 remains partial; no completed-milestone tag, software release or mainnet approval is implied."
+  ]
+}

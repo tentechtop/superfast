@@ -1,0 +1,96 @@
+{
+  "format": "superfast.f2f3.account-proof-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T01:01:01Z",
+  "reviewer": "/root/proof_source_finish_review",
+  "secondaryReviewer": "/root/proof_source_finish_review/python_static_check",
+  "status": "passed",
+  "kind": "Independent AI engineering source review of other authors; not named professional protocol, funds or key approval",
+  "scope": "Read-only static review of the isolated account-proof candidate, its complete contract and fixed facts, and the account-proof increments in foundation CI. Reviewer executed no Go/Python feature tests, builds, ADB or old suites; only read files, inspected JSON data and computed source hashes. Actual Linux command, provider and ELF validation belongs to separate root evidence.",
+  "findings": [],
+  "unresolvedFindings": [],
+  "checkedProperties": [
+    "The three distinct eight-byte domains, little-endian version/suite/raw-length header, complete 285/317-byte strict unsigned intent and exact 366/398-byte envelope are consistent across contract, Go, reference and fixed corpus; no fallback format exists.",
+    "Limits and exact widths precede allocation, strict intent decoding and cryptography; fixed refusal order, whole zero Match/digest failures and fixed errors do not expose partial facts or provider error text.",
+    "R and S are strictly in curve range, high-S is rejected, parity is only 0/1, the compact provider adapter selects uncompressed x=r recovery, signature verification follows recovery, and the full recovered legacy-Keccak address must equal raw Sender.",
+    "Match state is private and successful state can only be constructed by VerifyEnvelope. Input ownership and fresh Snapshot envelopes protect mutable aliases; inherited Intent and NetworkContext members are value types. Existing codec algorithms were not re-audited.",
+    "Go tests strictly bind complete contract/layout metadata, all six literal anchors, all sixteen explicitly present intent fields, four complete fixtures, unique case IDs, 60 envelope plus 10 digest facts, seven positives and all sixteen signed-field tamper names.",
+    "Go source enumerates every proper prefix of the four fixed envelopes: 398+398+366+366=1528. Prefix and ownership/concurrency checks are source-reviewed coverage, not test executions by this reviewer.",
+    "The independent Python Keccak uses only Python standard-library arithmetic, correct legacy suffix/padding, 24 round constants and rotation/permutation order. Its two Keccak and four public-key/address literal anchors run on generation and fixed replay. py_ecc is used separately for public secp256k1 test mathematics.",
+    "The isolated Go module pins Decred secp256k1 v4.4.0, x/crypto v0.33.0 and x/sys v0.30.0 without changing the production node module. The new account-proof Go CI step is explicitly Linux-only, with separate reference replay and artifact upload configuration. Remote CI execution was not reviewed as passed."
+  ],
+  "staticCorpusCounts": {
+    "fixtures": 4,
+    "verifyFacts": 60,
+    "digestFacts": 10,
+    "positiveFacts": 7,
+    "refusedFacts": 63,
+    "signedFieldTampers": 16,
+    "literalAnchors": 6,
+    "goProperPrefixCoverage": 1528
+  },
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/account-proof-candidate.md",
+      "sha256LF": "dbb7aefb55b8015fb94ad29e1dae177933931b918fb8b827d917035fdcb7b4fd",
+      "rawSha256": "dbb7aefb55b8015fb94ad29e1dae177933931b918fb8b827d917035fdcb7b4fd",
+      "bytes": 5443
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof.go",
+      "sha256LF": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea",
+      "rawSha256": "c9863064afb2df5c3e74a3e1a6e447bb5e615c6130d6bf02fbbb2f88238d6cea",
+      "bytes": 9198
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/proof_test.go",
+      "sha256LF": "e5dc4f199fbbd87a2ba2bff00f1ebe3c226aa29cc55cb3ac096454fb1e5fea39",
+      "rawSha256": "e5dc4f199fbbd87a2ba2bff00f1ebe3c226aa29cc55cb3ac096454fb1e5fea39",
+      "bytes": 14639
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.mod",
+      "sha256LF": "f8b1e3af8751fab2be61075432d822c3eb5b2a5142a882d3ceb2ccf598770fa8",
+      "rawSha256": "f8b1e3af8751fab2be61075432d822c3eb5b2a5142a882d3ceb2ccf598770fa8",
+      "bytes": 286
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/go.sum",
+      "sha256LF": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a",
+      "rawSha256": "71930bd6bbd3d2683226843daa27292469b916ecf5588f183c79167a4844787a",
+      "bytes": 513
+    },
+    {
+      "path": "tests/protocol/account-proof-candidate/README.md",
+      "sha256LF": "0c84e750084c540dc33d14f75b621ec677fea86beababd9437713268970b4be8",
+      "rawSha256": "0c84e750084c540dc33d14f75b621ec677fea86beababd9437713268970b4be8",
+      "bytes": 2451
+    },
+    {
+      "path": "tests/vectors/transactions/account_proof_reference.py",
+      "sha256LF": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e",
+      "rawSha256": "fbc76dcc2b7fb6ea4c73364726466b52e01c192c1b5e1638ac5c6c34ff5f878e",
+      "bytes": 22221
+    },
+    {
+      "path": "tests/vectors/transactions/account-proof-v0.1.json",
+      "sha256LF": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b",
+      "rawSha256": "fe8e275f82f22048da06643b8c1d4a74e548aa43df0fa98c8bbfbb06427be72b",
+      "bytes": 87924
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256LF": "0eaa8f3e47e492000953c14cfd3993acc9088aa134463b0795b24b719de3198f",
+      "rawSha256": "0eaa8f3e47e492000953c14cfd3993acc9088aa134463b0795b24b719de3198f",
+      "bytes": 9311
+    }
+  ],
+  "functionalTestsExecutedByReviewer": false,
+  "professionalApproval": false,
+  "limitations": [
+    "Static source acceptance is separate from actual Linux tests, builds, provider/source loading, ELF and command stream associations; those must remain separately evidenced.",
+    "Python replay validates 70 branch facts and six literal anchors; complete metadata and 1528 proper prefixes are bound by Go tests, not claimed as Python coverage.",
+    "No production signature suite/address derivation, protocol freeze, account authority, balance/nonce checks, signing permission, trusted simulation, AcceptedTransaction, network submission or finality is supplied by this candidate.",
+    "Android/iOS secure-device signing, real wallet/admin flows and named professional review remain unpassed; Windows delivery stays suspended. Old 201 artifacts and production-node dependencies were not modified."
+  ]
+}

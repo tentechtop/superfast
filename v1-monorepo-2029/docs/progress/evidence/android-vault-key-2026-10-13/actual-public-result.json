@@ -1,0 +1,138 @@
+{
+  "format": "superfast.f8.android-vault-key-public-result.v1",
+  "result": "passed",
+  "publicTestDataOnly": true,
+  "environment": {
+    "apiLevel": 36,
+    "pid": 8156,
+    "uid": 2000,
+    "bootstrap": "test-only ActivityThread.systemMain/getSystemContext",
+    "publicTestWalletIDHex": "cb6a9170a73387550d2ab7e93ed7c836",
+    "validationMode": "security-continuation",
+    "skippedInputGuards": 21,
+    "reusedInputGuardEvidence": "actual-r3-device-run.stdout.raw",
+    "testBootstrap": {
+      "stage": "complete",
+      "threadLooperWasNull": true,
+      "mainLooperWasNull": true,
+      "preparedThreadLooper": true,
+      "preparedMainLooper": true,
+      "complete": true,
+      "threadLooperPresentAfterPreparation": true,
+      "mainLooperPresentAfterPreparation": true
+    },
+    "deviceSecure": false,
+    "publicTestAlias": "superfast.wallet.custody.v1.cb6a9170a73387550d2ab7e93ed7c836",
+    "testProviderInitialization": {
+      "stage": "complete",
+      "providerPresentBefore": false,
+      "providerClassBefore": null,
+      "installAttempted": true,
+      "complete": true,
+      "frameworkInstallClass": "android.security.keystore2.AndroidKeyStoreProvider",
+      "providerPresentAfter": true,
+      "providerClassAfter": "android.security.keystore2.AndroidKeyStoreProvider"
+    },
+    "testStage": "alias-before-create",
+    "aliasExistedBefore": false,
+    "aliasExistedAfter": false
+  },
+  "counts": {
+    "cases": 12,
+    "passed": 6,
+    "failed": 0,
+    "observations": 0,
+    "notRun": 6
+  },
+  "coverage": {
+    "actualKeyCreated": false,
+    "actualKeyInfoRead": false,
+    "sameCipherUnauthenticatedAttempt": false,
+    "unexpectedUnauthenticatedSuccess": false,
+    "authenticatedOperationSucceeded": false
+  },
+  "flags": {
+    "productionAccepted": false,
+    "secretsAvailable": false,
+    "fundsAuthorized": false,
+    "professionalReview": false,
+    "realAppUIDRun": false
+  },
+  "cases": [
+    {
+      "id": "previously-passed-input-guards",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "SECURITY_CONTINUATION_REUSES_R3_21_INPUT_GUARDS"
+    },
+    {
+      "id": "keyguard-observation-agrees",
+      "kind": "assertion",
+      "status": "passed",
+      "actualCode": "OK"
+    },
+    {
+      "id": "fresh-alias-absent",
+      "kind": "assertion",
+      "status": "passed",
+      "actualCode": "OK"
+    },
+    {
+      "id": "candidate-exists-before-create",
+      "kind": "assertion",
+      "status": "passed",
+      "actualCode": "OK"
+    },
+    {
+      "id": "insecure-device-create",
+      "kind": "assertion",
+      "status": "passed",
+      "expectedCode": "DEVICE_LOCK_REQUIRED",
+      "actualCode": "DEVICE_LOCK_REQUIRED"
+    },
+    {
+      "id": "insecure-device-open",
+      "kind": "assertion",
+      "status": "passed",
+      "expectedCode": "DEVICE_LOCK_REQUIRED",
+      "actualCode": "DEVICE_LOCK_REQUIRED"
+    },
+    {
+      "id": "insecure-create-leaves-alias-absent",
+      "kind": "assertion",
+      "status": "passed",
+      "actualCode": "OK"
+    },
+    {
+      "id": "key-create-positive",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+    },
+    {
+      "id": "key-info",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+    },
+    {
+      "id": "authentication-positive",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+    },
+    {
+      "id": "aead-positive",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+    },
+    {
+      "id": "same-cipher-unauthenticated-operation",
+      "kind": "coverage",
+      "status": "not_run",
+      "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+    }
+  ],
+  "errors": []
+}

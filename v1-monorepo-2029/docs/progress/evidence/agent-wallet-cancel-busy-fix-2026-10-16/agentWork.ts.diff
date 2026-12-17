@@ -1,0 +1,35 @@
+diff --git "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\agent-wallet-cancel-busy-fix-2026-10-16\\agentWork.ts.before" "b/F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\agentWork.ts"
+index 27f0a1e..472d80d 100644
+--- "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\agent-wallet-cancel-busy-fix-2026-10-16\\agentWork.ts.before"
++++ "b/F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\agentWork.ts"
+@@ -42,6 +42,30 @@ export const emptyAgentData = (): AgentData => ({
+   memories: [],
+   tasks: [],
+ });
++/** Owns UI waiting only; cancelling it does not settle or unlock a storage write. */
++export function createAgentStorageBusyOwner(onChange: (busy: boolean) => void) {
++  let owner: object | null = null;
++  return {
++    active: () => owner !== null,
++    begin(): object | null {
++      if (owner !== null) return null;
++      owner = Object.freeze({});
++      onChange(true);
++      return owner;
++    },
++    finish(expected: object): boolean {
++      if (owner !== expected) return false;
++      owner = null;
++      onChange(false);
++      return true;
++    },
++    cancel(): void {
++      owner = null;
++      // Effect setup may retain state after an unmounted cleanup skipped its setter.
++      onChange(false);
++    },
++  };
++}
+ /** Public task CAS cache ownership only. It is not a financial journal or permit. */
+ export function createAgentWorkWriteFence() {
+   let pending = false;

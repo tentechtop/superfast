@@ -1,0 +1,18 @@
+{
+  "kind": "internal_bounded_pre_execution_source_review",
+  "reviewer": "/root/review_q2_cleanup",
+  "productionReview": "No additional definite bypass found after root Q1/Q2 edits; outcome classification is outside the mutex/recover-protected, terminal observation precedes busy, accepted and pending verified proof sets are compared, request images remain immutable.",
+  "notIndependentProfessionalApproval": true,
+  "fixtureFinding": {
+    "id": "021-TEST-Q1",
+    "source": "First new kernel_test.go raw9536396c61393ab1199b758b35374b548a6f09422124196c7141792e93c8457a",
+    "finding": "complete-chain-context-does-not-halt corpus entry changes context bytes while retaining original signature; it is not a valid BLS proof under the altered context. The initial foreign helper premise cannot pass InspectQC1.",
+    "observation": "source review only; full repaired-package execution had not started",
+    "preimage": ".build/consensus-core-boundary-fix-2026-10-16/runtime-before-01/source/tests/protocol/consensus-core-candidate/kernel_test.go",
+    "oldExecutionScope": "Only the two explicit old-regression selectors ran on that source; the flawed foreign helper never ran and is not an old dynamic failure.",
+    "correction": "Invert the machine context: use the existing real original-context opaque QC against a different-context Machine with its own canonical BASE pending request. No signature generation or fake certificate."
+  },
+  "additionalVerification": "Add ACK-first and one actual ACK/conflict race schedule, retaining explicit mutex-linearization limits; do not claim every schedule or erase earlier returned candidates.",
+  "externalSourceReview": "pending final fixed-source review",
+  "professional": "not_run"
+}

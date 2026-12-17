@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T19:56:16.848Z",
+  "result": "passed",
+  "actualExitCode": 0,
+  "codec": {
+    "name": "BoundedBorshPrimitivesReference",
+    "version": "0.1.0",
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\protocol\\encoding\\run.mjs",
+      "--output",
+      "docs/progress/evidence/f2-codec-2026-10-12/final-node.json"
+    ],
+    "runtime": {
+      "version": "v24.16.0",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "platform": "win32",
+      "architecture": "x64"
+    },
+    "sourceHashes": [
+      {
+        "path": "tests/protocol/encoding/codec.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "526bf3ae0084656cf3d7582432963571c9763ab64cfeab1f85958a1cab3cbde7"
+      },
+      {
+        "path": "tests/protocol/encoding/codec.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f087a5abc16f9e5dee0179f4338ddb3cf2dab342bb1d30e6bc2c1e9512fd6d97"
+      },
+      {
+        "path": "tests/protocol/encoding/vectors.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "21e67e5e9627aa5f55f2dc4eaeb9973d277ff989fbfb5cb69bd0a1e1ee832e6b"
+      },
+      {
+        "path": "tests/protocol/encoding/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "641341809a45518e1d081d986aa2bd2d6c246490151d10739fcbc873bc340c7a"
+      },
+      {
+        "path": "tests/protocol/encoding/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "77542728439fffc0fe282591a18624490298b4125e65d0150d2ec1e582c3db7a"
+      },
+      {
+        "path": "docs/protocol-freeze/encoding-primitives.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "8a2efc608f0373080cdd635de26f3f59ac73e3cc07585ef3e117762945f9d341"
+      }
+    ],
+    "sourcesUnchangedDuringRun": true,
+    "hardLimits": {
+      "maxInputBytes": 65536,
+      "maxOutputBytes": 65536,
+      "maxCollectionBytes": 16384,
+      "maxStringBytes": 8192,
+      "maxFixedBytes": 16384,
+      "maxEnumVariants": 64
+    }
+  },
+  "unitTests": {
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "--test",
+      "--test-reporter=tap",
+      "F:\\workSpace2029\\superfast\\tests\\protocol\\encoding\\codec.test.mjs"
+    ],
+    "actualExitCode": 0,
+    "signal": null,
+    "result": "passed",
+    "counts": {
+      "tests": 137,
+      "pass": 137,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "error": null,
+    "stdout": "TAP version 13\n# Subtest: literal fixtures have unique identifiers and strict nonempty expectations\nok 1 - literal fixtures have unique identifiers and strict nonempty expectations\n  ---\n  duration_ms: 3.0474\n  type: 'test'\n  ...\n# Subtest: literal valid: u8-zero\nok 2 - literal valid: u8-zero\n  ---\n  duration_ms: 1.5628\n  type: 'test'\n  ...\n# Subtest: literal valid: u8-max\nok 3 - literal valid: u8-max\n  ---\n  duration_ms: 0.1956\n  type: 'test'\n  ...\n# Subtest: literal valid: u16-zero\nok 4 - literal valid: u16-zero\n  ---\n  duration_ms: 0.182\n  type: 'test'\n  ...\n# Subtest: literal valid: u16-little-endian\nok 5 - literal valid: u16-little-endian\n  ---\n  duration_ms: 0.1852\n  type: 'test'\n  ...\n# Subtest: literal valid: u16-max\nok 6 - literal valid: u16-max\n  ---\n  duration_ms: 0.163\n  type: 'test'\n  ...\n# Subtest: literal valid: u32-zero\nok 7 - literal valid: u32-zero\n  ---\n  duration_ms: 0.1559\n  type: 'test'\n  ...\n# Subtest: literal valid: u32-little-endian\nok 8 - literal valid: u32-little-endian\n  ---\n  duration_ms: 0.1417\n  type: 'test'\n  ...\n# Subtest: literal valid: u32-max\nok 9 - literal valid: u32-max\n  ---\n  duration_ms: 0.1648\n  type: 'test'\n  ...\n# Subtest: literal valid: u64-zero\nok 10 - literal valid: u64-zero\n  ---\n  duration_ms: 1.0666\n  type: 'test'\n  ...\n# Subtest: literal valid: u64-above-number-safe-range\nok 11 - literal valid: u64-above-number-safe-range\n  ---\n  duration_ms: 0.3186\n  type: 'test'\n  ...\n# Subtest: literal valid: u64-high-bit\nok 12 - literal valid: u64-high-bit\n  ---\n  duration_ms: 0.1804\n  type: 'test'\n  ...\n# Subtest: literal valid: u64-max\nok 13 - literal valid: u64-max\n  ---\n  duration_ms: 0.1821\n  type: 'test'\n  ...\n# Subtest: literal valid: u128-zero\nok 14 - literal valid: u128-zero\n  ---\n  duration_ms: 0.1088\n  type: 'test'\n  ...\n# Subtest: literal valid: u128-two-to-64\nok 15 - literal valid: u128-two-to-64\n  ---\n  duration_ms: 0.1076\n  type: 'test'\n  ...\n# Subtest: literal valid: u128-high-bit\nok 16 - literal valid: u128-high-bit\n  ---\n  duration_ms: 0.0951\n  type: 'test'\n  ...\n# Subtest: literal valid: u128-max\nok 17 - literal valid: u128-max\n  ---\n  duration_ms: 0.1065\n  type: 'test'\n  ...\n# Subtest: literal valid: bool-false\nok 18 - literal valid: bool-false\n  ---\n  duration_ms: 0.0898\n  type: 'test'\n  ...\n# Subtest: literal valid: bool-true\nok 19 - literal valid: bool-true\n  ---\n  duration_ms: 0.0592\n  type: 'test'\n  ...\n# Subtest: literal valid: unit-zero-limits\nok 20 - literal valid: unit-zero-limits\n  ---\n  duration_ms: 0.1063\n  type: 'test'\n  ...\n# Subtest: literal valid: bytes-empty\nok 21 - literal valid: bytes-empty\n  ---\n  duration_ms: 0.2202\n  type: 'test'\n  ...\n# Subtest: literal valid: bytes-three-exact-budget\nok 22 - literal valid: bytes-three-exact-budget\n  ---\n  duration_ms: 0.1245\n  type: 'test'\n  ...\n# Subtest: literal valid: fixedbytes-prefixless\nok 23 - literal valid: fixedbytes-prefixless\n  ---\n  duration_ms: 1.5217\n  type: 'test'\n  ...\n# Subtest: literal valid: fixedbytes-empty\nok 24 - literal valid: fixedbytes-empty\n  ---\n  duration_ms: 0.1708\n  type: 'test'\n  ...\n# Subtest: literal valid: string-empty\nok 25 - literal valid: string-empty\n  ---\n  duration_ms: 0.2471\n  type: 'test'\n  ...\n# Subtest: literal valid: string-ascii\nok 26 - literal valid: string-ascii\n  ---\n  duration_ms: 0.1504\n  type: 'test'\n  ...\n# Subtest: literal valid: string-nul\nok 27 - literal valid: string-nul\n  ---\n  duration_ms: 0.0688\n  type: 'test'\n  ...\n# Subtest: literal valid: string-two-byte-exact-budget\nok 28 - literal valid: string-two-byte-exact-budget\n  ---\n  duration_ms: 0.0775\n  type: 'test'\n  ...\n# Subtest: literal valid: string-composed-is-distinct\nok 29 - literal valid: string-composed-is-distinct\n  ---\n  duration_ms: 0.1126\n  type: 'test'\n  ...\n# Subtest: literal valid: string-decomposed-is-distinct\nok 30 - literal valid: string-decomposed-is-distinct\n  ---\n  duration_ms: 0.0978\n  type: 'test'\n  ...\n# Subtest: literal valid: string-cjk\nok 31 - literal valid: string-cjk\n  ---\n  duration_ms: 0.0724\n  type: 'test'\n  ...\n# Subtest: literal valid: string-astral\nok 32 - literal valid: string-astral\n  ---\n  duration_ms: 0.0559\n  type: 'test'\n  ...\n# Subtest: literal valid: string-preserve-leading-bom\nok 33 - literal valid: string-preserve-leading-bom\n  ---\n  duration_ms: 0.0478\n  type: 'test'\n  ...\n# Subtest: literal valid: option-none\nok 34 - literal valid: option-none\n  ---\n  duration_ms: 0.0699\n  type: 'test'\n  ...\n# Subtest: literal valid: option-some-u16\nok 35 - literal valid: option-some-u16\n  ---\n  duration_ms: 0.149\n  type: 'test'\n  ...\n# Subtest: literal valid: option-some-false\nok 36 - literal valid: option-some-false\n  ---\n  duration_ms: 0.0867\n  type: 'test'\n  ...\n# Subtest: literal valid: option-some-unit\nok 37 - literal valid: option-some-unit\n  ---\n  duration_ms: 0.0636\n  type: 'test'\n  ...\n# Subtest: literal valid: option-some-string\nok 38 - literal valid: option-some-string\n  ---\n  duration_ms: 0.0845\n  type: 'test'\n  ...\n# Subtest: literal valid: enum-unit\nok 39 - literal valid: enum-unit\n  ---\n  duration_ms: 0.206\n  type: 'test'\n  ...\n# Subtest: literal valid: enum-u16\nok 40 - literal valid: enum-u16\n  ---\n  duration_ms: 0.0795\n  type: 'test'\n  ...\n# Subtest: literal valid: enum-string\nok 41 - literal valid: enum-string\n  ---\n  duration_ms: 0.097\n  type: 'test'\n  ...\n# Subtest: literal valid: enum-u128-max\nok 42 - literal valid: enum-u128-max\n  ---\n  duration_ms: 0.1064\n  type: 'test'\n  ...\n# Subtest: literal valid: enum-fixedbytes\nok 43 - literal valid: enum-fixedbytes\n  ---\n  duration_ms: 0.1055\n  type: 'test'\n  ...\n# Subtest: literal reject: u8-overflow\nok 44 - literal reject: u8-overflow\n  ---\n  duration_ms: 0.6356\n  type: 'test'\n  ...\n# Subtest: literal reject: u16-overflow\nok 45 - literal reject: u16-overflow\n  ---\n  duration_ms: 0.0914\n  type: 'test'\n  ...\n# Subtest: literal reject: u32-overflow\nok 46 - literal reject: u32-overflow\n  ---\n  duration_ms: 0.0562\n  type: 'test'\n  ...\n# Subtest: literal reject: negative-uint\nok 47 - literal reject: negative-uint\n  ---\n  duration_ms: 0.0497\n  type: 'test'\n  ...\n# Subtest: literal reject: fraction-uint\nok 48 - literal reject: fraction-uint\n  ---\n  duration_ms: 0.0485\n  type: 'test'\n  ...\n# Subtest: literal reject: bool-not-uint\nok 49 - literal reject: bool-not-uint\n  ---\n  duration_ms: 0.0462\n  type: 'test'\n  ...\n# Subtest: literal reject: text-not-uint\nok 50 - literal reject: text-not-uint\n  ---\n  duration_ms: 0.0473\n  type: 'test'\n  ...\n# Subtest: literal reject: u64-overflow\nok 51 - literal reject: u64-overflow\n  ---\n  duration_ms: 0.0592\n  type: 'test'\n  ...\n# Subtest: literal reject: u128-overflow\nok 52 - literal reject: u128-overflow\n  ---\n  duration_ms: 0.0882\n  type: 'test'\n  ...\n# Subtest: literal reject: u64-number-even-if-small\nok 53 - literal reject: u64-number-even-if-small\n  ---\n  duration_ms: 0.0776\n  type: 'test'\n  ...\n# Subtest: literal reject: u64-unsafe-number\nok 54 - literal reject: u64-unsafe-number\n  ---\n  duration_ms: 0.084\n  type: 'test'\n  ...\n# Subtest: literal reject: u128-number\nok 55 - literal reject: u128-number\n  ---\n  duration_ms: 0.0538\n  type: 'test'\n  ...\n# Subtest: literal reject: decimal-leading-zero\nok 56 - literal reject: decimal-leading-zero\n  ---\n  duration_ms: 0.0499\n  type: 'test'\n  ...\n# Subtest: literal reject: decimal-negative\nok 57 - literal reject: decimal-negative\n  ---\n  duration_ms: 0.0456\n  type: 'test'\n  ...\n# Subtest: literal reject: decimal-exponent\nok 58 - literal reject: decimal-exponent\n  ---\n  duration_ms: 0.0447\n  type: 'test'\n  ...\n# Subtest: literal reject: decimal-plus\nok 59 - literal reject: decimal-plus\n  ---\n  duration_ms: 0.0454\n  type: 'test'\n  ...\n# Subtest: literal reject: decimal-wrapper-extra-field\nok 60 - literal reject: decimal-wrapper-extra-field\n  ---\n  duration_ms: 0.052\n  type: 'test'\n  ...\n# Subtest: literal reject: bool-number\nok 61 - literal reject: bool-number\n  ---\n  duration_ms: 0.0509\n  type: 'test'\n  ...\n# Subtest: literal reject: string-number\nok 62 - literal reject: string-number\n  ---\n  duration_ms: 0.0476\n  type: 'test'\n  ...\n# Subtest: literal reject: unit-not-null\nok 63 - literal reject: unit-not-null\n  ---\n  duration_ms: 0.0444\n  type: 'test'\n  ...\n# Subtest: literal reject: lone-high-surrogate\nok 64 - literal reject: lone-high-surrogate\n  ---\n  duration_ms: 0.0972\n  type: 'test'\n  ...\n# Subtest: literal reject: lone-low-surrogate\nok 65 - literal reject: lone-low-surrogate\n  ---\n  duration_ms: 0.0627\n  type: 'test'\n  ...\n# Subtest: literal reject: high-followed-by-ascii\nok 66 - literal reject: high-followed-by-ascii\n  ---\n  duration_ms: 0.0605\n  type: 'test'\n  ...\n# Subtest: literal reject: string-code-unit-budget\nok 67 - literal reject: string-code-unit-budget\n  ---\n  duration_ms: 0.0686\n  type: 'test'\n  ...\n# Subtest: literal reject: string-byte-budget\nok 68 - literal reject: string-byte-budget\n  ---\n  duration_ms: 0.0845\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-budget\nok 69 - literal reject: bytes-budget\n  ---\n  duration_ms: 0.1018\n  type: 'test'\n  ...\n# Subtest: literal reject: output-budget-prefix-counted\nok 70 - literal reject: output-budget-prefix-counted\n  ---\n  duration_ms: 0.1238\n  type: 'test'\n  ...\n# Subtest: literal reject: empty-string-still-prefix\nok 71 - literal reject: empty-string-still-prefix\n  ---\n  duration_ms: 0.0566\n  type: 'test'\n  ...\n# Subtest: literal reject: fixedbytes-wrong-size\nok 72 - literal reject: fixedbytes-wrong-size\n  ---\n  duration_ms: 0.0656\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-invalid-hex\nok 73 - literal reject: bytes-invalid-hex\n  ---\n  duration_ms: 0.0579\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-odd-hex\nok 74 - literal reject: bytes-odd-hex\n  ---\n  duration_ms: 0.045\n  type: 'test'\n  ...\n# Subtest: literal reject: option-bare-value\nok 75 - literal reject: option-bare-value\n  ---\n  duration_ms: 0.0484\n  type: 'test'\n  ...\n# Subtest: literal reject: option-extra-field\nok 76 - literal reject: option-extra-field\n  ---\n  duration_ms: 0.0541\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-unknown-index\nok 77 - literal reject: enum-unknown-index\n  ---\n  duration_ms: 0.0661\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-negative-index\nok 78 - literal reject: enum-negative-index\n  ---\n  duration_ms: 0.058\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-fraction-index\nok 79 - literal reject: enum-fraction-index\n  ---\n  duration_ms: 0.0484\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-extra-field\nok 80 - literal reject: enum-extra-field\n  ---\n  duration_ms: 0.0486\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-float-unsupported\nok 81 - literal reject: schema-float-unsupported\n  ---\n  duration_ms: 0.0458\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-map-unsupported\nok 82 - literal reject: schema-map-unsupported\n  ---\n  duration_ms: 0.045\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-vector-unsupported\nok 83 - literal reject: schema-vector-unsupported\n  ---\n  duration_ms: 0.0443\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-option-recursion-unsupported\nok 84 - literal reject: schema-option-recursion-unsupported\n  ---\n  duration_ms: 0.0435\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-enum-recursion-unsupported\nok 85 - literal reject: schema-enum-recursion-unsupported\n  ---\n  duration_ms: 0.0534\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-enum-empty\nok 86 - literal reject: schema-enum-empty\n  ---\n  duration_ms: 0.0564\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-enum-over-caller-bound\nok 87 - literal reject: schema-enum-over-caller-bound\n  ---\n  duration_ms: 0.0486\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-fixed-negative\nok 88 - literal reject: schema-fixed-negative\n  ---\n  duration_ms: 0.1285\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-fixed-fraction\nok 89 - literal reject: schema-fixed-fraction\n  ---\n  duration_ms: 0.0524\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-fixed-over-hard-bound\nok 90 - literal reject: schema-fixed-over-hard-bound\n  ---\n  duration_ms: 0.0487\n  type: 'test'\n  ...\n# Subtest: literal reject: schema-extra-field\nok 91 - literal reject: schema-extra-field\n  ---\n  duration_ms: 0.0482\n  type: 'test'\n  ...\n# Subtest: literal reject: limits-unknown-field\nok 92 - literal reject: limits-unknown-field\n  ---\n  duration_ms: 0.0503\n  type: 'test'\n  ...\n# Subtest: literal reject: limits-increase-hard-cap\nok 93 - literal reject: limits-increase-hard-cap\n  ---\n  duration_ms: 0.0444\n  type: 'test'\n  ...\n# Subtest: literal reject: limits-negative\nok 94 - literal reject: limits-negative\n  ---\n  duration_ms: 0.047\n  type: 'test'\n  ...\n# Subtest: literal reject: limits-fraction\nok 95 - literal reject: limits-fraction\n  ---\n  duration_ms: 0.0528\n  type: 'test'\n  ...\n# Subtest: literal reject: limits-enum-zero\nok 96 - literal reject: limits-enum-zero\n  ---\n  duration_ms: 0.0466\n  type: 'test'\n  ...\n# Subtest: literal reject: u8-truncated\nok 97 - literal reject: u8-truncated\n  ---\n  duration_ms: 0.0661\n  type: 'test'\n  ...\n# Subtest: literal reject: u16-truncated\nok 98 - literal reject: u16-truncated\n  ---\n  duration_ms: 0.0664\n  type: 'test'\n  ...\n# Subtest: literal reject: u32-truncated\nok 99 - literal reject: u32-truncated\n  ---\n  duration_ms: 0.0442\n  type: 'test'\n  ...\n# Subtest: literal reject: u64-truncated\nok 100 - literal reject: u64-truncated\n  ---\n  duration_ms: 0.0432\n  type: 'test'\n  ...\n# Subtest: literal reject: u128-truncated\nok 101 - literal reject: u128-truncated\n  ---\n  duration_ms: 0.0967\n  type: 'test'\n  ...\n# Subtest: literal reject: u8-trailing\nok 102 - literal reject: u8-trailing\n  ---\n  duration_ms: 0.059\n  type: 'test'\n  ...\n# Subtest: literal reject: unit-trailing\nok 103 - literal reject: unit-trailing\n  ---\n  duration_ms: 0.3663\n  type: 'test'\n  ...\n# Subtest: literal reject: bool-tag-two\nok 104 - literal reject: bool-tag-two\n  ---\n  duration_ms: 0.1319\n  type: 'test'\n  ...\n# Subtest: literal reject: bool-tag-ff\nok 105 - literal reject: bool-tag-ff\n  ---\n  duration_ms: 0.0614\n  type: 'test'\n  ...\n# Subtest: literal reject: option-tag-two\nok 106 - literal reject: option-tag-two\n  ---\n  duration_ms: 0.071\n  type: 'test'\n  ...\n# Subtest: literal reject: option-tag-ff\nok 107 - literal reject: option-tag-ff\n  ---\n  duration_ms: 0.0488\n  type: 'test'\n  ...\n# Subtest: literal reject: option-some-truncated\nok 108 - literal reject: option-some-truncated\n  ---\n  duration_ms: 0.0503\n  type: 'test'\n  ...\n# Subtest: literal reject: option-none-trailing\nok 109 - literal reject: option-none-trailing\n  ---\n  duration_ms: 0.0453\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-tag-unknown\nok 110 - literal reject: enum-tag-unknown\n  ---\n  duration_ms: 0.0529\n  type: 'test'\n  ...\n# Subtest: literal reject: enum-payload-truncated\nok 111 - literal reject: enum-payload-truncated\n  ---\n  duration_ms: 0.0599\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-prefix-truncated\nok 112 - literal reject: bytes-prefix-truncated\n  ---\n  duration_ms: 0.0498\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-payload-truncated\nok 113 - literal reject: bytes-payload-truncated\n  ---\n  duration_ms: 0.0482\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-declared-huge-before-truncation\nok 114 - literal reject: bytes-declared-huge-before-truncation\n  ---\n  duration_ms: 0.046\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-declared-caller-limit-before-truncation\nok 115 - literal reject: bytes-declared-caller-limit-before-truncation\n  ---\n  duration_ms: 0.0541\n  type: 'test'\n  ...\n# Subtest: literal reject: bytes-empty-trailing\nok 116 - literal reject: bytes-empty-trailing\n  ---\n  duration_ms: 0.0471\n  type: 'test'\n  ...\n# Subtest: literal reject: fixedbytes-truncated\nok 117 - literal reject: fixedbytes-truncated\n  ---\n  duration_ms: 0.0446\n  type: 'test'\n  ...\n# Subtest: literal reject: fixedbytes-trailing\nok 118 - literal reject: fixedbytes-trailing\n  ---\n  duration_ms: 0.0447\n  type: 'test'\n  ...\n# Subtest: literal reject: input-budget-before-parse\nok 119 - literal reject: input-budget-before-parse\n  ---\n  duration_ms: 0.0453\n  type: 'test'\n  ...\n# Subtest: literal reject: string-prefix-truncated\nok 120 - literal reject: string-prefix-truncated\n  ---\n  duration_ms: 0.0467\n  type: 'test'\n  ...\n# Subtest: literal reject: string-payload-truncated\nok 121 - literal reject: string-payload-truncated\n  ---\n  duration_ms: 0.0462\n  type: 'test'\n  ...\n# Subtest: literal reject: string-declared-huge-before-truncation\nok 122 - literal reject: string-declared-huge-before-truncation\n  ---\n  duration_ms: 0.0467\n  type: 'test'\n  ...\n# Subtest: literal reject: string-declared-caller-limit-before-utf8\nok 123 - literal reject: string-declared-caller-limit-before-utf8\n  ---\n  duration_ms: 0.1106\n  type: 'test'\n  ...\n# Subtest: literal reject: utf8-overlong\nok 124 - literal reject: utf8-overlong\n  ---\n  duration_ms: 0.0914\n  type: 'test'\n  ...\n# Subtest: literal reject: utf8-surrogate\nok 125 - literal reject: utf8-surrogate\n  ---\n  duration_ms: 0.0628\n  type: 'test'\n  ...\n# Subtest: literal reject: utf8-out-of-range\nok 126 - literal reject: utf8-out-of-range\n  ---\n  duration_ms: 0.0631\n  type: 'test'\n  ...\n# Subtest: literal reject: utf8-incomplete-sequence\nok 127 - literal reject: utf8-incomplete-sequence\n  ---\n  duration_ms: 0.0592\n  type: 'test'\n  ...\n# Subtest: literal reject: utf8-lone-continuation\nok 128 - literal reject: utf8-lone-continuation\n  ---\n  duration_ms: 0.0557\n  type: 'test'\n  ...\n# Subtest: all unsupported Boolean and Option discriminants reject, including wrapped roots\nok 129 - all unsupported Boolean and Option discriminants reject, including wrapped roots\n  ---\n  duration_ms: 10.0705\n  type: 'test'\n  ...\n# Subtest: direct integer domains reject negative zero, nonfinite values, wrong JS types and signed BigInt\nok 130 - direct integer domains reject negative zero, nonfinite values, wrong JS types and signed BigInt\n  ---\n  duration_ms: 0.7216\n  type: 'test'\n  ...\n# Subtest: output, decoded collections and source storage do not alias\nok 131 - output, decoded collections and source storage do not alias\n  ---\n  duration_ms: 0.1932\n  type: 'test'\n  ...\n# Subtest: hidden fields, symbols, accessor values and exotic prototypes reject without invoking getters\nok 132 - hidden fields, symbols, accessor values and exotic prototypes reject without invoking getters\n  ---\n  duration_ms: 0.5007\n  type: 'test'\n  ...\n# Subtest: Proxy inputs reject before reading any traps\nok 133 - Proxy inputs reject before reading any traps\n  ---\n  duration_ms: 0.3975\n  type: 'test'\n  ...\n# Subtest: byte arrays reject subclass, Buffer, own shadow methods, shared and detached memory\nok 134 - byte arrays reject subclass, Buffer, own shadow methods, shared and detached memory\n  ---\n  duration_ms: 1.1849\n  type: 'test'\n  ...\n# Subtest: enum schema arrays are dense, bounded, data-only and reject undeclared properties\nok 135 - enum schema arrays are dense, bounded, data-only and reject undeclared properties\n  ---\n  duration_ms: 0.8728\n  type: 'test'\n  ...\n# Subtest: resource bounds reject before declared huge payload traversal and cannot be enlarged\nok 136 - resource bounds reject before declared huge payload traversal and cannot be enlarged\n  ---\n  duration_ms: 3.8047\n  type: 'test'\n  ...\n# Subtest: report CLI rejects source-like, wrong-case and out-of-batch outputs before tests or writes\nok 137 - report CLI rejects source-like, wrong-case and out-of-batch outputs before tests or writes\n  ---\n  duration_ms: 1641.1605\n  type: 'test'\n  ...\n1..137\n# tests 137\n# suites 0\n# pass 137\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2045.2521\n",
+    "stderr": ""
+  },
+  "vectors": {
+    "valid": 42,
+    "invalid": 85,
+    "passed": 127,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "u8-zero",
+        "kind": "valid",
+        "expectedHex": "00",
+        "expectedValue": 0,
+        "actualHex": "00",
+        "actualValue": 0,
+        "result": "passed"
+      },
+      {
+        "id": "u8-max",
+        "kind": "valid",
+        "expectedHex": "ff",
+        "expectedValue": 255,
+        "actualHex": "ff",
+        "actualValue": 255,
+        "result": "passed"
+      },
+      {
+        "id": "u16-zero",
+        "kind": "valid",
+        "expectedHex": "0000",
+        "expectedValue": 0,
+        "actualHex": "0000",
+        "actualValue": 0,
+        "result": "passed"
+      },
+      {
+        "id": "u16-little-endian",
+        "kind": "valid",
+        "expectedHex": "3412",
+        "expectedValue": 4660,
+        "actualHex": "3412",
+        "actualValue": 4660,
+        "result": "passed"
+      },
+      {
+        "id": "u16-max",
+        "kind": "valid",
+        "expectedHex": "ffff",
+        "expectedValue": 65535,
+        "actualHex": "ffff",
+        "actualValue": 65535,
+        "result": "passed"
+      },
+      {
+        "id": "u32-zero",
+        "kind": "valid",
+        "expectedHex": "00000000",
+        "expectedValue": 0,
+        "actualHex": "00000000",
+        "actualValue": 0,
+        "result": "passed"
+      },
+      {
+        "id": "u32-little-endian",
+        "kind": "valid",
+        "expectedHex": "78563412",
+        "expectedValue": 305419896,
+        "actualHex": "78563412",
+        "actualValue": 305419896,
+        "result": "passed"
+      },
+      {
+        "id": "u32-max",
+        "kind": "valid",
+        "expectedHex": "ffffffff",
+        "expectedValue": 4294967295,
+        "actualHex": "ffffffff",
+        "actualValue": 4294967295,
+        "result": "passed"
+      },
+      {
+        "id": "u64-zero",
+        "kind": "valid",
+        "expectedHex": "0000000000000000",
+        "expectedValue": {
+          "decimal": "0"
+        },
+        "actualHex": "0000000000000000",
+        "actualValue": {
+          "decimal": "0"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u64-above-number-safe-range",
+        "kind": "valid",
+        "expectedHex": "0100000000002000",
+        "expectedValue": {
+          "decimal": "9007199254740993"
+        },
+        "actualHex": "0100000000002000",
+        "actualValue": {
+          "decimal": "9007199254740993"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u64-high-bit",
+        "kind": "valid",
+        "expectedHex": "0000000000000080",
+        "expectedValue": {
+          "decimal": "9223372036854775808"
+        },
+        "actualHex": "0000000000000080",
+        "actualValue": {
+          "decimal": "9223372036854775808"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u64-max",
+        "kind": "valid",
+        "expectedHex": "ffffffffffffffff",
+        "expectedValue": {
+          "decimal": "18446744073709551615"
+        },
+        "actualHex": "ffffffffffffffff",
+        "actualValue": {
+          "decimal": "18446744073709551615"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u128-zero",
+        "kind": "valid",
+        "expectedHex": "00000000000000000000000000000000",
+        "expectedValue": {
+          "decimal": "0"
+        },
+        "actualHex": "00000000000000000000000000000000",
+        "actualValue": {
+          "decimal": "0"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u128-two-to-64",
+        "kind": "valid",
+        "expectedHex": "00000000000000000100000000000000",
+        "expectedValue": {
+          "decimal": "18446744073709551616"
+        },
+        "actualHex": "00000000000000000100000000000000",
+        "actualValue": {
+          "decimal": "18446744073709551616"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u128-high-bit",
+        "kind": "valid",
+        "expectedHex": "00000000000000000000000000000080",
+        "expectedValue": {
+          "decimal": "170141183460469231731687303715884105728"
+        },
+        "actualHex": "00000000000000000000000000000080",
+        "actualValue": {
+          "decimal": "170141183460469231731687303715884105728"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u128-max",
+        "kind": "valid",
+        "expectedHex": "ffffffffffffffffffffffffffffffff",
+        "expectedValue": {
+          "decimal": "340282366920938463463374607431768211455"
+        },
+        "actualHex": "ffffffffffffffffffffffffffffffff",
+        "actualValue": {
+          "decimal": "340282366920938463463374607431768211455"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bool-false",
+        "kind": "valid",
+        "expectedHex": "00",
+        "expectedValue": false,
+        "actualHex": "00",
+        "actualValue": false,
+        "result": "passed"
+      },
+      {
+        "id": "bool-true",
+        "kind": "valid",
+        "expectedHex": "01",
+        "expectedValue": true,
+        "actualHex": "01",
+        "actualValue": true,
+        "result": "passed"
+      },
+      {
+        "id": "unit-zero-limits",
+        "kind": "valid",
+        "expectedHex": "",
+        "expectedValue": null,
+        "actualHex": "",
+        "actualValue": null,
+        "result": "passed"
+      },
+      {
+        "id": "bytes-empty",
+        "kind": "valid",
+        "expectedHex": "00000000",
+        "expectedValue": {
+          "hexBytes": ""
+        },
+        "actualHex": "00000000",
+        "actualValue": {
+          "hexBytes": ""
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bytes-three-exact-budget",
+        "kind": "valid",
+        "expectedHex": "0300000000feff",
+        "expectedValue": {
+          "hexBytes": "00feff"
+        },
+        "actualHex": "0300000000feff",
+        "actualValue": {
+          "hexBytes": "00feff"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "fixedbytes-prefixless",
+        "kind": "valid",
+        "expectedHex": "1234ab",
+        "expectedValue": {
+          "hexBytes": "1234ab"
+        },
+        "actualHex": "1234ab",
+        "actualValue": {
+          "hexBytes": "1234ab"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "fixedbytes-empty",
+        "kind": "valid",
+        "expectedHex": "",
+        "expectedValue": {
+          "hexBytes": ""
+        },
+        "actualHex": "",
+        "actualValue": {
+          "hexBytes": ""
+        },
+        "result": "passed"
+      },
+      {
+        "id": "string-empty",
+        "kind": "valid",
+        "expectedHex": "00000000",
+        "expectedValue": "",
+        "actualHex": "00000000",
+        "actualValue": "",
+        "result": "passed"
+      },
+      {
+        "id": "string-ascii",
+        "kind": "valid",
+        "expectedHex": "0100000041",
+        "expectedValue": "A",
+        "actualHex": "0100000041",
+        "actualValue": "A",
+        "result": "passed"
+      },
+      {
+        "id": "string-nul",
+        "kind": "valid",
+        "expectedHex": "0100000000",
+        "expectedValue": "\u0000",
+        "actualHex": "0100000000",
+        "actualValue": "\u0000",
+        "result": "passed"
+      },
+      {
+        "id": "string-two-byte-exact-budget",
+        "kind": "valid",
+        "expectedHex": "02000000c3a9",
+        "expectedValue": "é",
+        "actualHex": "02000000c3a9",
+        "actualValue": "é",
+        "result": "passed"
+      },
+      {
+        "id": "string-composed-is-distinct",
+        "kind": "valid",
+        "expectedHex": "02000000c3a9",
+        "expectedValue": "é",
+        "actualHex": "02000000c3a9",
+        "actualValue": "é",
+        "result": "passed"
+      },
+      {
+        "id": "string-decomposed-is-distinct",
+        "kind": "valid",
+        "expectedHex": "0300000065cc81",
+        "expectedValue": "é",
+        "actualHex": "0300000065cc81",
+        "actualValue": "é",
+        "result": "passed"
+      },
+      {
+        "id": "string-cjk",
+        "kind": "valid",
+        "expectedHex": "03000000e993be",
+        "expectedValue": "链",
+        "actualHex": "03000000e993be",
+        "actualValue": "链",
+        "result": "passed"
+      },
+      {
+        "id": "string-astral",
+        "kind": "valid",
+        "expectedHex": "04000000f09f9880",
+        "expectedValue": "😀",
+        "actualHex": "04000000f09f9880",
+        "actualValue": "😀",
+        "result": "passed"
+      },
+      {
+        "id": "string-preserve-leading-bom",
+        "kind": "valid",
+        "expectedHex": "04000000efbbbf41",
+        "expectedValue": "﻿A",
+        "actualHex": "04000000efbbbf41",
+        "actualValue": "﻿A",
+        "result": "passed"
+      },
+      {
+        "id": "option-none",
+        "kind": "valid",
+        "expectedHex": "00",
+        "expectedValue": null,
+        "actualHex": "00",
+        "actualValue": null,
+        "result": "passed"
+      },
+      {
+        "id": "option-some-u16",
+        "kind": "valid",
+        "expectedHex": "013412",
+        "expectedValue": {
+          "some": 4660
+        },
+        "actualHex": "013412",
+        "actualValue": {
+          "some": 4660
+        },
+        "result": "passed"
+      },
+      {
+        "id": "option-some-false",
+        "kind": "valid",
+        "expectedHex": "0100",
+        "expectedValue": {
+          "some": false
+        },
+        "actualHex": "0100",
+        "actualValue": {
+          "some": false
+        },
+        "result": "passed"
+      },
+      {
+        "id": "option-some-unit",
+        "kind": "valid",
+        "expectedHex": "01",
+        "expectedValue": {
+          "some": null
+        },
+        "actualHex": "01",
+        "actualValue": {
+          "some": null
+        },
+        "result": "passed"
+      },
+      {
+        "id": "option-some-string",
+        "kind": "valid",
+        "expectedHex": "010100000041",
+        "expectedValue": {
+          "some": "A"
+        },
+        "actualHex": "010100000041",
+        "actualValue": {
+          "some": "A"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "enum-unit",
+        "kind": "valid",
+        "expectedHex": "00",
+        "expectedValue": {
+          "index": 0,
+          "value": null
+        },
+        "actualHex": "00",
+        "actualValue": {
+          "index": 0,
+          "value": null
+        },
+        "result": "passed"
+      },
+      {
+        "id": "enum-u16",
+        "kind": "valid",
+        "expectedHex": "013412",
+        "expectedValue": {
+          "index": 1,
+          "value": 4660
+        },
+        "actualHex": "013412",
+        "actualValue": {
+          "index": 1,
+          "value": 4660
+        },
+        "result": "passed"
+      },
+      {
+        "id": "enum-string",
+        "kind": "valid",
+        "expectedHex": "0202000000c3a9",
+        "expectedValue": {
+          "index": 2,
+          "value": "é"
+        },
+        "actualHex": "0202000000c3a9",
+        "actualValue": {
+          "index": 2,
+          "value": "é"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "enum-u128-max",
+        "kind": "valid",
+        "expectedHex": "01ffffffffffffffffffffffffffffffff",
+        "expectedValue": {
+          "index": 1,
+          "value": {
+            "decimal": "340282366920938463463374607431768211455"
+          }
+        },
+        "actualHex": "01ffffffffffffffffffffffffffffffff",
+        "actualValue": {
+          "index": 1,
+          "value": {
+            "decimal": "340282366920938463463374607431768211455"
+          }
+        },
+        "result": "passed"
+      },
+      {
+        "id": "enum-fixedbytes",
+        "kind": "valid",
+        "expectedHex": "01ab00",
+        "expectedValue": {
+          "index": 1,
+          "value": {
+            "hexBytes": "ab00"
+          }
+        },
+        "actualHex": "01ab00",
+        "actualValue": {
+          "index": 1,
+          "value": {
+            "hexBytes": "ab00"
+          }
+        },
+        "result": "passed"
+      },
+      {
+        "id": "u8-overflow",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u8 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "u16-overflow",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u16 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "u32-overflow",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u32 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "negative-uint",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u32 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "fraction-uint",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u16 requires an integer Number"
+        }
+      },
+      {
+        "id": "bool-not-uint",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u8 requires an integer Number"
+        }
+      },
+      {
+        "id": "text-not-uint",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u32 requires an integer Number"
+        }
+      },
+      {
+        "id": "u64-overflow",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u64 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "u128-overflow",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: u128 is outside its unsigned range"
+        }
+      },
+      {
+        "id": "u64-number-even-if-small",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u64 requires BigInt"
+        }
+      },
+      {
+        "id": "u64-unsafe-number",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u64 requires BigInt"
+        }
+      },
+      {
+        "id": "u128-number",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: u128 requires BigInt"
+        }
+      },
+      {
+        "id": "decimal-leading-zero",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: decimal fixture must be canonical nonnegative text"
+        }
+      },
+      {
+        "id": "decimal-negative",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: decimal fixture must be canonical nonnegative text"
+        }
+      },
+      {
+        "id": "decimal-exponent",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: decimal fixture must be canonical nonnegative text"
+        }
+      },
+      {
+        "id": "decimal-plus",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: decimal fixture must be canonical nonnegative text"
+        }
+      },
+      {
+        "id": "decimal-wrapper-extra-field",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: large integer fixture requires exactly decimal"
+        }
+      },
+      {
+        "id": "bool-number",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: bool requires a Boolean"
+        }
+      },
+      {
+        "id": "string-number",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: string requires a String"
+        }
+      },
+      {
+        "id": "unit-not-null",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: unit requires null"
+        }
+      },
+      {
+        "id": "lone-high-surrogate",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SURROGATE",
+        "actualErrorCode": "SURROGATE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SURROGATE",
+          "message": "SURROGATE: unpaired high surrogate"
+        }
+      },
+      {
+        "id": "lone-low-surrogate",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SURROGATE",
+        "actualErrorCode": "SURROGATE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SURROGATE",
+          "message": "SURROGATE: unpaired low surrogate"
+        }
+      },
+      {
+        "id": "high-followed-by-ascii",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SURROGATE",
+        "actualErrorCode": "SURROGATE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SURROGATE",
+          "message": "SURROGATE: unpaired high surrogate"
+        }
+      },
+      {
+        "id": "string-code-unit-budget",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_STRING",
+        "actualErrorCode": "LIMIT_STRING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_STRING",
+          "message": "LIMIT_STRING: string exceeds its byte budget"
+        }
+      },
+      {
+        "id": "string-byte-budget",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_STRING",
+        "actualErrorCode": "LIMIT_STRING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_STRING",
+          "message": "LIMIT_STRING: string exceeds its UTF-8 byte budget"
+        }
+      },
+      {
+        "id": "bytes-budget",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_COLLECTION",
+        "actualErrorCode": "LIMIT_COLLECTION",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_COLLECTION",
+          "message": "LIMIT_COLLECTION: byte fixture exceeds budget"
+        }
+      },
+      {
+        "id": "output-budget-prefix-counted",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_OUTPUT",
+        "actualErrorCode": "LIMIT_OUTPUT",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_OUTPUT",
+          "message": "LIMIT_OUTPUT: encoded value exceeds output budget"
+        }
+      },
+      {
+        "id": "empty-string-still-prefix",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_OUTPUT",
+        "actualErrorCode": "LIMIT_OUTPUT",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_OUTPUT",
+          "message": "LIMIT_OUTPUT: encoded value exceeds output budget"
+        }
+      },
+      {
+        "id": "fixedbytes-wrong-size",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "RANGE",
+        "actualErrorCode": "RANGE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "RANGE",
+          "message": "RANGE: fixedbytes length does not match schema"
+        }
+      },
+      {
+        "id": "bytes-invalid-hex",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: byte fixture must be lowercase even-length hex"
+        }
+      },
+      {
+        "id": "bytes-odd-hex",
+        "kind": "invalid",
+        "operation": "fromJsonValue",
+        "expectedErrorCode": "VALUE_JSON",
+        "actualErrorCode": "VALUE_JSON",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "VALUE_JSON",
+          "message": "VALUE_JSON: byte fixture must be lowercase even-length hex"
+        }
+      },
+      {
+        "id": "option-bare-value",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: Some fixture requires exactly some"
+        }
+      },
+      {
+        "id": "option-extra-field",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: Some fixture requires exactly some"
+        }
+      },
+      {
+        "id": "enum-unknown-index",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: enum index is not a declared variant"
+        }
+      },
+      {
+        "id": "enum-negative-index",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: enum index is not a declared variant"
+        }
+      },
+      {
+        "id": "enum-fraction-index",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: enum index is not a declared variant"
+        }
+      },
+      {
+        "id": "enum-extra-field",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "TYPE",
+        "actualErrorCode": "TYPE",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TYPE",
+          "message": "TYPE: enum value requires exactly index, value"
+        }
+      },
+      {
+        "id": "schema-float-unsupported",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "schema-map-unsupported",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "schema-vector-unsupported",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "schema-option-recursion-unsupported",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "schema-enum-recursion-unsupported",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "schema-enum-empty",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: enum variants exceed schema bounds"
+        }
+      },
+      {
+        "id": "schema-enum-over-caller-bound",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: enum variants exceed schema bounds"
+        }
+      },
+      {
+        "id": "schema-fixed-negative",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: invalid fixedbytes length or unsupported leaf"
+        }
+      },
+      {
+        "id": "schema-fixed-fraction",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: invalid fixedbytes length or unsupported leaf"
+        }
+      },
+      {
+        "id": "schema-fixed-over-hard-bound",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: invalid fixedbytes length or unsupported leaf"
+        }
+      },
+      {
+        "id": "schema-extra-field",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "SCHEMA",
+        "actualErrorCode": "SCHEMA",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "SCHEMA",
+          "message": "SCHEMA: fixedbytes schema requires exactly type, length"
+        }
+      },
+      {
+        "id": "limits-unknown-field",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_CONFIG",
+        "actualErrorCode": "LIMIT_CONFIG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_CONFIG",
+          "message": "LIMIT_CONFIG: unknown or accessor limit field"
+        }
+      },
+      {
+        "id": "limits-increase-hard-cap",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_CONFIG",
+        "actualErrorCode": "LIMIT_CONFIG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_CONFIG",
+          "message": "LIMIT_CONFIG: invalid or increased maxInputBytes"
+        }
+      },
+      {
+        "id": "limits-negative",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_CONFIG",
+        "actualErrorCode": "LIMIT_CONFIG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_CONFIG",
+          "message": "LIMIT_CONFIG: invalid or increased maxOutputBytes"
+        }
+      },
+      {
+        "id": "limits-fraction",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_CONFIG",
+        "actualErrorCode": "LIMIT_CONFIG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_CONFIG",
+          "message": "LIMIT_CONFIG: invalid or increased maxOutputBytes"
+        }
+      },
+      {
+        "id": "limits-enum-zero",
+        "kind": "invalid",
+        "operation": "encode",
+        "expectedErrorCode": "LIMIT_CONFIG",
+        "actualErrorCode": "LIMIT_CONFIG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_CONFIG",
+          "message": "LIMIT_CONFIG: invalid or increased maxEnumVariants"
+        }
+      },
+      {
+        "id": "u8-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "u16-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "u32-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "u64-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "u128-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "u8-trailing",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRAILING",
+        "actualErrorCode": "TRAILING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRAILING",
+          "message": "TRAILING: bytes remain after the root value"
+        }
+      },
+      {
+        "id": "unit-trailing",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRAILING",
+        "actualErrorCode": "TRAILING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRAILING",
+          "message": "TRAILING: bytes remain after the root value"
+        }
+      },
+      {
+        "id": "bool-tag-two",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: bool tag must be zero or one"
+        }
+      },
+      {
+        "id": "bool-tag-ff",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: bool tag must be zero or one"
+        }
+      },
+      {
+        "id": "option-tag-two",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: option tag must be zero or one"
+        }
+      },
+      {
+        "id": "option-tag-ff",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: option tag must be zero or one"
+        }
+      },
+      {
+        "id": "option-some-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "option-none-trailing",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRAILING",
+        "actualErrorCode": "TRAILING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRAILING",
+          "message": "TRAILING: bytes remain after the root value"
+        }
+      },
+      {
+        "id": "enum-tag-unknown",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TAG",
+        "actualErrorCode": "TAG",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TAG",
+          "message": "TAG: unknown enum discriminant"
+        }
+      },
+      {
+        "id": "enum-payload-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "bytes-prefix-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "bytes-payload-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "bytes-declared-huge-before-truncation",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "LIMIT_COLLECTION",
+        "actualErrorCode": "LIMIT_COLLECTION",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_COLLECTION",
+          "message": "LIMIT_COLLECTION: declared bytes exceed budget"
+        }
+      },
+      {
+        "id": "bytes-declared-caller-limit-before-truncation",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "LIMIT_COLLECTION",
+        "actualErrorCode": "LIMIT_COLLECTION",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_COLLECTION",
+          "message": "LIMIT_COLLECTION: declared bytes exceed budget"
+        }
+      },
+      {
+        "id": "bytes-empty-trailing",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRAILING",
+        "actualErrorCode": "TRAILING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRAILING",
+          "message": "TRAILING: bytes remain after the root value"
+        }
+      },
+      {
+        "id": "fixedbytes-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "fixedbytes-trailing",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRAILING",
+        "actualErrorCode": "TRAILING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRAILING",
+          "message": "TRAILING: bytes remain after the root value"
+        }
+      },
+      {
+        "id": "input-budget-before-parse",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "LIMIT_INPUT",
+        "actualErrorCode": "LIMIT_INPUT",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_INPUT",
+          "message": "LIMIT_INPUT: bytes exceed their budget"
+        }
+      },
+      {
+        "id": "string-prefix-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "string-payload-truncated",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "TRUNCATED",
+        "actualErrorCode": "TRUNCATED",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "TRUNCATED",
+          "message": "TRUNCATED: missing encoded bytes"
+        }
+      },
+      {
+        "id": "string-declared-huge-before-truncation",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "LIMIT_STRING",
+        "actualErrorCode": "LIMIT_STRING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_STRING",
+          "message": "LIMIT_STRING: declared string exceeds budget"
+        }
+      },
+      {
+        "id": "string-declared-caller-limit-before-utf8",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "LIMIT_STRING",
+        "actualErrorCode": "LIMIT_STRING",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "LIMIT_STRING",
+          "message": "LIMIT_STRING: declared string exceeds budget"
+        }
+      },
+      {
+        "id": "utf8-overlong",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "UTF8",
+        "actualErrorCode": "UTF8",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "UTF8",
+          "message": "UTF8: invalid UTF-8 sequence"
+        }
+      },
+      {
+        "id": "utf8-surrogate",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "UTF8",
+        "actualErrorCode": "UTF8",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "UTF8",
+          "message": "UTF8: invalid UTF-8 sequence"
+        }
+      },
+      {
+        "id": "utf8-out-of-range",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "UTF8",
+        "actualErrorCode": "UTF8",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "UTF8",
+          "message": "UTF8: invalid UTF-8 sequence"
+        }
+      },
+      {
+        "id": "utf8-incomplete-sequence",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "UTF8",
+        "actualErrorCode": "UTF8",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "UTF8",
+          "message": "UTF8: invalid UTF-8 sequence"
+        }
+      },
+      {
+        "id": "utf8-lone-continuation",
+        "kind": "invalid",
+        "operation": "decode",
+        "expectedErrorCode": "UTF8",
+        "actualErrorCode": "UTF8",
+        "result": "passed",
+        "error": {
+          "name": "CodecError",
+          "code": "UTF8",
+          "message": "UTF8: invalid UTF-8 sequence"
+        }
+      }
+    ]
+  },
+  "scope": "Offline primitive literal bytes and strict Node host/limit checks; no production messages, network, cryptography, Go/native platform verification, complete Borsh implementation or F2 freeze approval."
+}

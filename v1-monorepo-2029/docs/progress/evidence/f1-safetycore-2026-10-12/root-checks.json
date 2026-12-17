@@ -1,0 +1,114 @@
+{
+  "result": "passed",
+  "scope": "Root arithmetic, 17 model regressions and registry gates only; no Windows build, model-wide completion or review approval",
+  "recordedAt": "2026-10-11T18:18:25.587Z",
+  "node": "v24.16.0",
+  "checks": [
+    {
+      "name": "freeze-tests",
+      "command": "node --test tests/protocol-freeze.test.cjs",
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "consensus-model-tests",
+      "command": "node --test tests/models/consensus/model.test.mjs",
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "weighted-intersection",
+      "command": "node tests/models/quorum/weighted-intersection.mjs",
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "registry-check",
+      "command": "node scripts/check-protocol-freeze.mjs",
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "registry-ready-rejection",
+      "command": "node scripts/check-protocol-freeze.mjs --require-frozen",
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "error": null,
+      "result": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/check-protocol-freeze.mjs",
+      "sha256": "8acc30147d1a8962d150dd529661598f543fdfc3a9f767271d7001dabdc266b1"
+    },
+    {
+      "path": "tests/protocol-freeze.test.cjs",
+      "sha256": "7e6240acadf51a49350e3f98d12c28ac1821a1167018ef6af76aa4262cf6baab"
+    },
+    {
+      "path": "tests/models/quorum/weighted-intersection.mjs",
+      "sha256": "65bdccaabd773af257d71bfd25bcf61eadd3e651b021959e78dca53459037656"
+    },
+    {
+      "path": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "sha256": "17f2278d726f8dc69d0277b070d3c2dedc09ef1bffc4c8af2d37ad8f3524f05b"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "sha256": "e67daab18c61ca60f44e0681d0df9122e97a304110e12e062042c030d9d96b2e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a5702d2856024a0f8ca40d39855f7c8e483868c9cb860b7b9790c0f1306dfe31"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "sha256": "d6ab2097b8959ec91c1ebf84c4223f7d4c696e421e3d686e96aea9410bbd44fb"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+    },
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970"
+    },
+    {
+      "path": "tests/models/consensus/checker.mjs",
+      "sha256": "53367e972dc58a235a5de0000a4fe0a25241449b01da8667c017a7926f7384c4"
+    },
+    {
+      "path": "tests/models/consensus/scenarios.mjs",
+      "sha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb"
+    },
+    {
+      "path": "tests/models/consensus/run.mjs",
+      "sha256": "56f228e877216b0d533d78b1b93f94b84e7e393d612b6796acd815411f28fff7"
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "sha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854"
+    },
+    {
+      "path": "tests/models/consensus/configs.json",
+      "sha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30"
+    },
+    {
+      "path": "tests/models/consensus/README.md",
+      "sha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80"
+    }
+  ]
+}

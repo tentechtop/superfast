@@ -1,0 +1,289 @@
+{
+  "id": "F1-F7-CONSENSUS-PROOF-IMAGE-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T05:17:51.332Z",
+  "status": "passed_scoped_static_review",
+  "reviewerRole": "Independent finite AI engineering reviewer, distinct from implementation/reference/consumer authors",
+  "method": "Read-only source/schema review plus raw hashes and complete saved JSON/text association; no new/old model/suite/generator/build/behavior execution by reviewer.",
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_journal.go",
+      "bytes": 14761,
+      "rawSha256": "72c8f5f13751272e5d7949c91c61254eda4725b2eaf684453a899a2950374e58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_codec.go",
+      "bytes": 3154,
+      "rawSha256": "aa05c0e8c5ebad130ec075baa8382d1df0afea9e0dc040b855f2df023eb2fe58"
+    },
+    {
+      "path": "tests/protocol/timeout-journal-candidate/proof_linux_test.go",
+      "bytes": 36479,
+      "rawSha256": "f321e0af9a22dd7f1b07a98ae38091a1a3b5effc39dae8850690adde92995fc5"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+      "bytes": 11713,
+      "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+    },
+    {
+      "path": "tests/vectors/consensus/proof_image_reference.py",
+      "bytes": 25727,
+      "rawSha256": "937192501ed97f45e2a9aa6d6d5556abac53f1ebe723f36071aaebe8064e80b3"
+    },
+    {
+      "path": "tests/vectors/consensus/proof-image-v0.1.json",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    {
+      "path": "tests/native/consensus-proof-image/README.md",
+      "bytes": 7925,
+      "rawSha256": "a1004b9b3c08cd364594267c5120195a1dcee85684f8622f30bcbb92461a79f8"
+    },
+    {
+      "path": ".github/workflows/consensus-proof-journal.yml",
+      "bytes": 708,
+      "rawSha256": "38d72966537d0ac168d348061c28e1066e9c6deb6c42fffbb63ba1cf19d21311"
+    }
+  ],
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/start.json",
+      "bytes": 93770,
+      "rawSha256": "03b46b2b86bd466e8d6b42621bba35642b64a4b22b6478bb12ff7ffba8b55ca9"
+    },
+    "registeredBaselineCount": 369,
+    "rawPreservedCount": 369,
+    "revisedOldSources": 0,
+    "allRawChecked": true,
+    "listDigest": "b37523850207230d557f9e302aacb38b978ab2b20411644e1579c2e3fcbe5cec"
+  },
+  "scopeOnlyContractBridge": {
+    "record": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-scope-bridge.json",
+      "bytes": 1654,
+      "rawSha256": "455502ee5d14b24588c6c130ab2ee28a7f8d6d7dee1a36a30a81e44a16372721"
+    },
+    "generationContract": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-before-reference.snapshot",
+      "bytes": 11477,
+      "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100"
+    },
+    "currentContract": {
+      "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+      "bytes": 11713,
+      "rawSha256": "2d75db7e3f7232a4d283125bc60e5708e7c44ff85241eff1457ff960c6d289c5"
+    },
+    "exactNormalizedTextDelta": true,
+    "oldText": "3. 先查每个已实际接受 view 的第一份完整 QC1 proof/PrepareID。有界表只来自本\n   日志已经 ACK 的记录，最多 256 records，不被更高 observedView 或 TC 清除。",
+    "newText": "3. 先查每个本映像已接受 view 的第一份完整 QC1 proof/PrepareID。有界表在 live\n   路径仅由已 ACK 的追加更新；Open 从全部完整重验且建立本次 Sync 边界的记录\n   重建，不能证明这些记录曾获原 Append ACK，也不制造原 live receipt。最多\n   256 records，不被更高 observedView 或 TC 清除；此重建不证明既有 known HALT\n   可解除，也不授权签票。",
+    "generationInputsStayHistorical": true,
+    "referenceOrFactsRegenerated": false,
+    "byteMathOrStateRulesChanged": false
+  },
+  "resolvedDesignChecksBeforeBehavior": [
+    "Fixed new251/876/1771 budgets instead of old219/844/866 helper reuse",
+    "Per-accepted-view first-proof map detects archived conflict before lower rejection, highest observation retained",
+    "Replay complete records at a fresh sync boundary do not prove original Append ACK or remove known HALT"
+  ],
+  "referenceAssociation": {
+    "command": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-command.json",
+      "bytes": 7651,
+      "rawSha256": "8fedae4adccf7e431163c4bda90138fd46bbba34007772f6c6a465a7a8251a08"
+    },
+    "report": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-generation.json",
+      "bytes": 4485,
+      "rawSha256": "baeba88035fe8e21f99c2b17d30b0405cfaf538d6ced33d0cb0fa1b8a9ff6867"
+    },
+    "stdout": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-stdout.raw",
+      "bytes": 115,
+      "rawSha256": "8b81f57380481a0e458a523f10d23fb5d8c808055137fda4dec27da100737e6b"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/reference-stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corpus": {
+      "path": "tests/vectors/consensus/proof-image-v0.1.json",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    "originalCorpus": {
+      "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/generated-corpus-original.snapshot",
+      "bytes": 330399,
+      "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+    },
+    "facts": 24,
+    "bootstraps": 1,
+    "histories": 2,
+    "historySteps": 10,
+    "observeRefusals": 8,
+    "replayRefusals": 13,
+    "imageFields": 25,
+    "entryFields": 3,
+    "newPrepareMessagesSigned": 5,
+    "newPublicTestSignatures": 11,
+    "newQC1Aggregates": 6,
+    "newTCSignatures": 0,
+    "oldTCBytesReused": 3,
+    "givenBootstrapPoPsChecked": 4,
+    "maximumPayloadFact": 1771,
+    "generationSourceBindings": [
+      {
+        "path": "tests/vectors/consensus/proof_image_reference.py",
+        "bytes": 25727,
+        "rawSha256": "937192501ed97f45e2a9aa6d6d5556abac53f1ebe723f36071aaebe8064e80b3"
+      },
+      {
+        "path": "tests/vectors/consensus/proof-image-v0.1.json",
+        "bytes": 330399,
+        "rawSha256": "e62afede78614b3d57b110e3d422075d782520a8bca065759271bd7a8a1aa7e5"
+      },
+      {
+        "sourcePath": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+        "path": "docs/progress/evidence/consensus-proof-image-2026-10-14/contract-before-reference.snapshot",
+        "bytes": 11477,
+        "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100",
+        "meaning": "Actual generation used this archived contract; current scope-only wording is separately bound"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "bytes": 21396,
+        "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+      },
+      {
+        "path": "docs/protocol-freeze/encoding-layouts-v1.md",
+        "bytes": 6154,
+        "rawSha256": "a72ece17918c6e6219478cde79cbc349426f262c59bdb575b2f5785b926efd7a"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-identity-v1.md",
+        "bytes": 5438,
+        "rawSha256": "82f63053bfcec96dc9fd86f5dc1e94a84b6b09844db7f06061e8c84f24f4aa9e"
+      },
+      {
+        "path": "docs/protocol-freeze/complete-certificates.md",
+        "bytes": 5762,
+        "rawSha256": "0dd0dddbf997818c71a4880d33c86093d9e6573ac355bec1c74ce284f71f8898"
+      },
+      {
+        "path": "docs/protocol-freeze/bls-suite-v1.md",
+        "bytes": 8031,
+        "rawSha256": "bac7c18c7f73630961b8b920ab549d32dee5048e3b953fe749d0760a73227b80"
+      },
+      {
+        "path": "docs/protocol-freeze/durable-log-candidate.md",
+        "bytes": 8975,
+        "rawSha256": "5a5b789808729c9645b317484be81a0b5c044f76fb7099f911983cab2ad24edf"
+      },
+      {
+        "path": "tests/vectors/encoding/context-v0.1.json",
+        "bytes": 13355,
+        "rawSha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+      },
+      {
+        "path": "tests/vectors/consensus/timeout-journal-v0.1.json",
+        "bytes": 155396,
+        "rawSha256": "e3a60161d0e94d009f7c4cdb1af7aa24c70e3a760c731541ce2f03f9fdf0fb00"
+      },
+      {
+        "path": "tests/vectors/consensus/timeout_journal_reference.py",
+        "bytes": 21888,
+        "rawSha256": "e9abb09b17b17e3387e1959d0051f68667795fc5a4b05e12ec5f9a4f0d2a6d7e"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "single-received-proof-image",
+      "finding": "One default real durablelog and one private proof state combine received TC floor, highest received QC1, first accepted proof per view and terminal conflict evidence. No second state file, own EXIT/signing intent, protocol lock, complete view entry or production connection.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "full-bootstrap-domain",
+      "finding": "Reuses complete copied Bootstrap, all-member PoP, ID/KeyID/canonical PK uniqueness and full W including nonselected members. SFCPJID1+u16format1+u16suite1+base full bootstrapID32 is44 bytes; new header cannot reopen TC-only domain. Full seven context fields/all chainID bits/member weights/keys/proofs remain bound, history unauthenticated.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "new-bounded-budgets",
+      "finding": "Review identified old timeout219 verifier/844 certificate/866 digest helper could not cover QC1. Final new verifier is fixed251, QC1 cap876/bitmap516, maxframe1771 and new bounded digest helper follows identical old record SHA rules; old helpers untouched. Local4096/256 budgets never become protocol count caps. 1771 fact is byte/hash capacity with four-member malformed innerQC, not4096-member crypto acceptance.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "raw-prepare-and-tc-crypto",
+      "finding": "TC reuses strict old checkTC/EXIT219. New QC1 uses strict whole DecodeQC1, original PREPARE251 BindPrepare/value/ID, full-W strict3Y>2W and exact selected PoP VerifiedKeys FastAggregateVerify over complete raw original bytes. No prehash/new signature algorithm or external verified/store/verifier permission substitute.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "accepted-view-history-before-lower",
+      "finding": "Review exposed prior current-highest-only conflict gap. Final bounded immutable known map retains first full accepted proof of every saved view, persists via same image/log, and checks known-view ID conflict before lower refusal. TC and higher QC leave old accepted view proofs intact. Unknown lower view remains NO_ADVANCE; only saved views/full-given history are covered.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "canonical-id-not-proof-identity",
+      "finding": "Fully verified same canonical PrepareID yields zero receipt/NO_ADVANCE without replacing first raw, even valid alternative signer subset/aggregate bytes. New higher view changes received observation only. A valid historical conflict keeps highest observed unchanged and saves first stored raw plus new raw; invalid input never automatically halts.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "two-proof-terminal-and-replay",
+      "finding": "Live conflict rechecks original stored full QC1 and new full QC1 before kind3; replay verifies A then B, then exact accepted-view first raw/view/distinct canonical ID. Kind2 conflicting proof is rejected as CONFLICT_REQUIRED, not silently terminal. After terminal any extra record rejects entire Open; no selected prefix/repair/truncation or slash/rollback/clear.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "immutable-map-and-historical-receipt",
+      "finding": "Published per-view maps and proof data are immutable. New-view updates clone the map before Append; old records/receipts retain prior images. Journal copies share one mutex/closed/poison/terminal; all exposed raw slices are fresh copies, arrays/values copied. A zero receipt fails with zero Entry.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "precompute-exact-ack-before-publish",
+      "finding": "New image/map/record/payload/digest/sequence are prepared before single Append; full headerSHA or prior recordSHA/sequence/length/payload digest precomputed and ACK sequence/payload/digest compared exactly before pointer publication. Exact old ErrLimits is known pre-IO; mixed/unknown/guard/error/mismatch poison without map/state publication. Old post-sync allocations remain explicitly excluded from zero-allocation/OOM guarantees.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "complete-replay-and-ack-wording",
+      "finding": "Whole old container validation precedes ordered semantic replay. Current sole wording correction clarifies live map derives from ACK appends, while Open reconstructs complete verified records at its fresh Sync boundary; it cannot prove original Append ACK, create live receipt, remove known HALT or authorize signing. Generation contract04e2 archived, current2d75 single normalized text delta exact; no math/source oracle regeneration.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "complete-fixed-schema-consumer",
+      "finding": "Strict required root/nested maps/unknown fields/EOF/canonical hex/u64/weights/UTC/counts consumes24 independent facts. Complete25 image fields (all7 context fields) and3 Entry fields/payloads/images are compared for two five-ACK histories,8 no-write refusals and13 full-file no-prefix refusals; all five history/block/signing/finality/funds flags false.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "native-test-boundaries",
+      "finding": "All new fixture setup calls frozen ownedPrivateDir with real0700/euid observation. Source covers full files/reopens/terminal reads,16 ordinary concurrent first-QC calls (one append), copied views/close, scripted no-map error/ACK/foreign-header paths versus real chmod guard. New child selects archived-view conflict below highest, emits complete fifth ACK, uses20s wait and actual SIGKILL status then full25-field/file/all replay comparisons. Main helper SKIP is not acceptance PASS.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "independent-reference-origin",
+      "finding": "Python imports old helper definitions/byte routines/current-composition TC verifier but never old main/suites, new Go or real secrets. Eleven public TEST Sign calls over five new PREPARE messages produce six QC aggregates; three fixed TC bytes are copied, not re-signed; four given PoPs checked. Generation remains one captured0, original330399B corpus preserved. Only selected provider hashes, not full bytecode trace.",
+      "status": "reviewed_no_unresolved_finding"
+    },
+    {
+      "id": "ci-and-scope",
+      "finding": "New Ubuntu workflow executes only ^TestProofJournal runtime filter, readonly/local toolchain and supplied fixture; old tests are not runtime replayed, though same-package test sources necessarily compile. Local configuration is not remote CI execution. All369 old artifacts remain raw-protected; full history/block/lock/Safe1/signing/finality/funds/network/other platforms/race/power/professional gates remain unverified.",
+      "status": "reviewed_no_unresolved_finding"
+    }
+  ],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "historyAuthenticated": false,
+  "blockValidated": false,
+  "protocolLockImplemented": false,
+  "completeViewEntry": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "localExitIntentImplemented": false,
+  "productionEntryConnected": false,
+  "wholeConsensusImplemented": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "oldSuitesReplayed": false,
+  "remoteCIExecuted": false,
+  "remaining": "F1/F7 still incomplete: trusted history/unique stake ownership, validated blocks/parents/execution, protocol lock/Safe1/view entry/local EXIT/vote/signing/finality/commit, known HALT/freshness/rollback/clone fencing, real timers/network/chain/wallet funds, race/power/all I/O cuts/additional platforms and professional review."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "F8-ANDROID-JOURNAL-HOST-20261014",
+  "workPackage": "M0.04",
+  "recordedAtUtc": "2026-10-14T05:51:09.968Z",
+  "status": "pre_execution_platform_findings_design_selected_pending_final_source_and_actual_run",
+  "reviewerRole": "Independent read-only AI engineering reviewer",
+  "method": "Read old C contract/source and draft Android contract/manifest, consult primary AOSP and Linux open documentation, message findings before any new host execution.",
+  "initialDraft": {
+    "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+    "rawSha256ReportedByAuthor": "8b7f17f50878affbcabf7111043a2654903514787647ec907fc659b655df1609",
+    "observation": "The initial source was read in full before these platform findings. Its hash was reported by its author, not independently raw-recomputed before its revision. No original raw snapshot was available when recording this report; no snapshot or raw bytes are reconstructed."
+  },
+  "currentDraftObserved": {
+    "path": "docs/protocol-freeze/android-task-journal-host-candidate.md",
+    "bytes": 8551,
+    "rawSha256": "167b4a9cd01a416e92defb4b2c743d30df4a93032597c3dc06788f6762972de3"
+  },
+  "protectedOldSources": [
+    {
+      "path": "native/wallet-task-journal/task_journal.h",
+      "bytes": 1846,
+      "rawSha256": "b361715e50573d09fb0bf4ed84a3a21c6aece21db5335f4d2e1a5f5fa0dc8a51"
+    },
+    {
+      "path": "native/wallet-task-journal/task_journal.c",
+      "bytes": 14441,
+      "rawSha256": "320f65adc3cce83c8a855959cfc47df5b5c3ee113b31c1ac9ea5af5d00f4fafa"
+    },
+    {
+      "path": "docs/protocol-freeze/native-task-journal-candidate.md",
+      "bytes": 4624,
+      "rawSha256": "0f363a847f0ae58744d260d54fdd8cf40f2cb2436949f1a669d0ba9570d3a528"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FRAMEWORK_NO_BACKUP_MODE",
+      "phase": "pre_execution_design",
+      "runtimeFailureObserved": false,
+      "issue": "The initial plan passes the framework noBackup root directly to old C and requires0700 without creating or changing directories. AOSP ContextImpl normally creates noBackup with0771, while the unchanged old C requires exact0700. Framework-private does not imply this stricter mode.",
+      "primarySource": {
+        "title": "AOSP ContextImpl getNoBackupFilesDir / ensurePrivateDirExists",
+        "url": "https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/java/android/app/ContextImpl.java",
+        "gitBlobObserved": "dcbdc2348fbc244e9b84dbc39a24c3838552137d",
+        "meaning": "Published source reference, not the observed emulator source tree or runtime directory mode."
+      },
+      "rootSelectedDesign": "Use a single fixed superfast-task-journal-v1 child within trusted framework noBackup. Only a newly created child may be adjusted to0700; existing bad child directories are rejected, never repaired. Parent app-data/noBackup modes are checked for actual ownership and non-world-write, not claimed0700. Synchronize app-data/noBackup/child directory entries before old C. Old C/its strict directory policy remain unchanged.",
+      "status": "addressed_in_selected_design_pending_final_source_and_actual_evidence"
+    },
+    {
+      "id": "APP_ANCESTOR_OPEN_AND_PLATFORM_ALIAS",
+      "phase": "pre_execution_design",
+      "runtimeFailureObserved": false,
+      "issue": "Opening every ancestor O_RDONLY can require directory read permissions unavailable to APP_UID despite sufficient search permissions. Android also uses a platform-owned /data/user/0 alias; an unconditional symlink ban applied to the uncanonicalized trusted Context path may reject that platform path.",
+      "primarySources": [
+        {
+          "title": "Linux open(2) O_PATH versus O_RDONLY permissions",
+          "url": "https://man7.org/linux/man-pages/man2/open.2.html"
+        },
+        {
+          "title": "AOSP Zygote app data namespace aliases",
+          "url": "https://android.googlesource.com/platform/frameworks/base/+/master/core/jni/com_android_internal_os_Zygote.cpp"
+        }
+      ],
+      "meaning": "The access/alias risks follow primary source semantics. They are not an actual APP_UID EACCES or an observed emulator symlink result.",
+      "rootSelectedDesign": "Canonicalize only paths derived from the trusted credential-protected framework Context, then use O_PATH for intermediate components and final pinned NOFOLLOW/UID checks. Preserve fixed owned noBackup/child identity and no arbitrary caller paths/FDs. Actual device/APP namespace/path and modes must be recorded separately.",
+      "status": "addressed_in_selected_design_pending_final_source_and_actual_evidence"
+    }
+  ],
+  "additionalBoundaries": [
+    "No existing bad directory/file repair or old C policy relaxation",
+    "Only trusted credential-protected application Context; no device-protected data, public FD, filename or caller path",
+    "Pinned descriptors owned within each synchronous call, released once without retrying close, no FD reuse race via external handle",
+    "JNI budgets/owned input/provisional CAS result before I/O; post-publication output/close failure is unknown, stops the host and requires new-host load, never blind retry",
+    "Load durable=false; only complete original C CAS plus exact associated result and close success can return a local durable ACK",
+    "ASCII opaque data is not strict DeliveryRecord or a secret/authorization validator",
+    "Diagnostic exported receiver is DUMP-protected and public-test-only; debug APK and backup-exclude configuration are not production wallet or actual backup/restore approval"
+  ],
+  "newHostBehaviorExecuted": false,
+  "oldSuitesExecuted": false,
+  "buildsExecuted": false,
+  "adbExecuted": false,
+  "sourceImplementationEdited": false,
+  "professionalApproval": false,
+  "completeWallet": false,
+  "productionEntryConnected": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false
+}

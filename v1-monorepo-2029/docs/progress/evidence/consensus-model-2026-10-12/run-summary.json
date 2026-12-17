@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "batch": "M0.04/F1 finite SafetyCore first executable batch",
+  "generatedAt": "2026-10-11T18:09:38.406Z",
+  "modelVersion": "0.1.0",
+  "specificationInputs": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "title": "# F1：质押加权 HotStuff-2 状态机候选 v0.1.1"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "title": "# F1：模型检查与反例任务规格 v0.1.1"
+    }
+  ],
+  "sourceHashMode": "SHA256 of UTF-8 source normalized to LF",
+  "sourceHashes": [
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970"
+    },
+    {
+      "path": "tests/models/consensus/checker.mjs",
+      "sha256": "53367e972dc58a235a5de0000a4fe0a25241449b01da8667c017a7926f7384c4"
+    },
+    {
+      "path": "tests/models/consensus/scenarios.mjs",
+      "sha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb"
+    },
+    {
+      "path": "tests/models/consensus/run.mjs",
+      "sha256": "56f228e877216b0d533d78b1b93f94b84e7e393d612b6796acd815411f28fff7"
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "sha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854"
+    },
+    {
+      "path": "tests/models/consensus/configs.json",
+      "sha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30"
+    },
+    {
+      "path": "tests/models/consensus/README.md",
+      "sha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+    }
+  ],
+  "runs": [
+    {
+      "report": "final-v011-single-view.json",
+      "stdout": "final-v011-single-view.stdout.txt",
+      "actualExitCode": 0,
+      "result": "passed_within_bounds",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\run.mjs",
+        "--max-view",
+        "0",
+        "--max-states",
+        "1000000",
+        "--max-ms",
+        "60000",
+        "--output",
+        "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json"
+      ],
+      "tool": {
+        "name": "Node.js standard library depth-first checker",
+        "version": "v24.16.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "generatedAt": "2026-10-11T18:05:18.843Z",
+      "configurations": [
+        {
+          "configuration": {
+            "id": "C01",
+            "weights": [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..0",
+            "byzantineWeight": "1",
+            "totalWeight": "4",
+            "mutation": null
+          },
+          "result": "passed_within_bounds",
+          "completeWithinBounds": true,
+          "uniqueStateCount": 329925,
+          "examinedTransitionCount": 1046563,
+          "maxReachedDepth": 34,
+          "elapsedMs": 4138,
+          "interruptionReason": null
+        },
+        {
+          "configuration": {
+            "id": "C02",
+            "weights": [
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..0",
+            "byzantineWeight": "1",
+            "totalWeight": "10",
+            "mutation": null
+          },
+          "result": "passed_within_bounds",
+          "completeWithinBounds": true,
+          "uniqueStateCount": 149075,
+          "examinedTransitionCount": 471785,
+          "maxReachedDepth": 34,
+          "elapsedMs": 1769,
+          "interruptionReason": null
+        },
+        {
+          "configuration": {
+            "id": "C04",
+            "weights": [
+              "2",
+              "2",
+              "1",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..0",
+            "byzantineWeight": "1",
+            "totalWeight": "6",
+            "mutation": null
+          },
+          "result": "passed_within_bounds",
+          "completeWithinBounds": true,
+          "uniqueStateCount": 49929,
+          "examinedTransitionCount": 156247,
+          "maxReachedDepth": 34,
+          "elapsedMs": 587,
+          "interruptionReason": null
+        }
+      ]
+    },
+    {
+      "report": "final-v011-three-view-budget.json",
+      "stdout": "final-v011-three-view-budget.stdout.txt",
+      "actualExitCode": 2,
+      "result": "interrupted",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\run.mjs",
+        "--max-view",
+        "2",
+        "--max-states",
+        "100000",
+        "--max-ms",
+        "30000",
+        "--output",
+        "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json"
+      ],
+      "tool": {
+        "name": "Node.js standard library depth-first checker",
+        "version": "v24.16.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "generatedAt": "2026-10-11T18:05:25.573Z",
+      "configurations": [
+        {
+          "configuration": {
+            "id": "C01",
+            "weights": [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..2",
+            "byzantineWeight": "1",
+            "totalWeight": "4",
+            "mutation": null
+          },
+          "result": "interrupted",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 100000,
+          "examinedTransitionCount": 277462,
+          "maxReachedDepth": 70,
+          "elapsedMs": 1573,
+          "interruptionReason": "state_budget"
+        },
+        {
+          "configuration": {
+            "id": "C02",
+            "weights": [
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..2",
+            "byzantineWeight": "1",
+            "totalWeight": "10",
+            "mutation": null
+          },
+          "result": "interrupted",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 100000,
+          "examinedTransitionCount": 277379,
+          "maxReachedDepth": 70,
+          "elapsedMs": 1546,
+          "interruptionReason": "state_budget"
+        },
+        {
+          "configuration": {
+            "id": "C04",
+            "weights": [
+              "2",
+              "2",
+              "1",
+              "1"
+            ],
+            "byzantine": [
+              4
+            ],
+            "height": 1,
+            "blocks": [
+              "A",
+              "B"
+            ],
+            "views": "0..2",
+            "byzantineWeight": "1",
+            "totalWeight": "6",
+            "mutation": null
+          },
+          "result": "interrupted",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 100000,
+          "examinedTransitionCount": 280051,
+          "maxReachedDepth": 56,
+          "elapsedMs": 1596,
+          "interruptionReason": "state_budget"
+        }
+      ]
+    },
+    {
+      "report": "final-v011-witnesses.json",
+      "stdout": "final-v011-witnesses.stdout.txt",
+      "actualExitCode": 0,
+      "result": "witnesses_replayed",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\run.mjs",
+        "--mode",
+        "witness",
+        "--output",
+        "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json"
+      ],
+      "tool": {
+        "name": "Node.js standard library depth-first checker",
+        "version": "v24.16.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "generatedAt": "2026-10-11T18:05:27.651Z",
+      "configurations": [
+        {
+          "configuration": "C01",
+          "result": "passed_within_scope",
+          "completeWithinBounds": false
+        },
+        {
+          "configuration": "C02",
+          "result": "passed_within_scope",
+          "completeWithinBounds": false
+        },
+        {
+          "configuration": "C04",
+          "result": "passed_within_scope",
+          "completeWithinBounds": false
+        }
+      ]
+    },
+    {
+      "report": "final-v011-mutations.json",
+      "stdout": "final-v011-mutations.stdout.txt",
+      "actualExitCode": 0,
+      "result": "expected_counterexamples_found",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\run.mjs",
+        "--mode",
+        "mutations",
+        "--output",
+        "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.json"
+      ],
+      "tool": {
+        "name": "Node.js standard library depth-first checker",
+        "version": "v24.16.0",
+        "platform": "win32",
+        "architecture": "x64"
+      },
+      "generatedAt": "2026-10-11T18:05:29.514Z",
+      "configurations": [
+        {
+          "configuration": "C01",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 10,
+          "maxReachedDepth": 9,
+          "elapsedMs": 3,
+          "mutation": "one-phase-final",
+          "expectedInvariant": "I05"
+        },
+        {
+          "configuration": "C04",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 7,
+          "maxReachedDepth": 6,
+          "elapsedMs": 1,
+          "mutation": "quorum-ge",
+          "expectedInvariant": "I04"
+        },
+        {
+          "configuration": "C01",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 2,
+          "maxReachedDepth": 1,
+          "elapsedMs": 0,
+          "mutation": "count-duplicates",
+          "expectedInvariant": "I04"
+        },
+        {
+          "configuration": "C01",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 3,
+          "maxReachedDepth": 2,
+          "elapsedMs": 0,
+          "mutation": "sign-before-persist",
+          "expectedInvariant": "I03"
+        },
+        {
+          "configuration": "C01",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 11,
+          "maxReachedDepth": 10,
+          "elapsedMs": 0,
+          "mutation": "timeout-clear-lock",
+          "expectedInvariant": "I07"
+        },
+        {
+          "configuration": "C01",
+          "result": "counterexample_found",
+          "completeWithinBounds": false,
+          "uniqueStateCount": 5,
+          "maxReachedDepth": 4,
+          "elapsedMs": 0,
+          "mutation": "old-vote-after-exit",
+          "expectedInvariant": "I06"
+        }
+      ]
+    }
+  ],
+  "regressions": {
+    "command": [
+      "node",
+      "--test",
+      "tests/models/consensus/model.test.mjs"
+    ],
+    "actualExitCode": 0,
+    "passed": 17,
+    "failed": 0,
+    "stdout": "final-v011-tests.stdout.txt",
+    "previousRegression": {
+      "passed": 15,
+      "failed": 0,
+      "actualExitCode": 0,
+      "stdout": "tests.stdout.txt"
+    }
+  },
+  "format": {
+    "actualExitCode": 0,
+    "stdout": "final-v011-format.stdout.txt"
+  },
+  "sourceFreshness": {
+    "result": "passed",
+    "report": "final-v011-source-freshness.json"
+  },
+  "historicalReportsRetained": [
+    "single-view.json",
+    "three-view-budget.json",
+    "witnesses.json",
+    "mutations.json",
+    "tests.log"
+  ],
+  "review": "review.md",
+  "fullF1Acceptance": "not_run",
+  "exclusions": [
+    "Full reachable three-view space if any report is interrupted",
+    "Actual message multiset multiplicities and bounded wire/resources",
+    "Production BLS/signature/encoding; typed unforgeable atoms only",
+    "Crash/restart/rollback, durable disk semantics and all T07 positions",
+    "GST, clocks, STATUS, fast/slow handover gates, fairness and liveness",
+    "Multiple heights, validator/rule transition and I08-I12 in full",
+    "F2/F4/F5/F7/F8 integrations, full T01-T16 matrix, weighted induction, original manuscript and professional review",
+    "Real node, wallet, chain, signing or ledger implementation"
+  ],
+  "abstraction": {
+    "byzantine": "All Byzantine vote/EXIT atoms may exist initially and be revealed selectively; honest atoms cannot be forged.",
+    "network": "Historical signed atoms and built certificates stay available. Each receiver may consume any available matching proof independently or never consume it. Delay/drop/repetition are stuttering or omitted delivery, with no fairness or synchrony assumption. This is a safety over-approximation, not a message-multiset equivalence or liveness model.",
+    "timing": "Leader gate opened nondeterministically on entry; no claim about fast/slow handover or timeouts.",
+    "stateReduction": "Only valid, complete fixed-parent A/B blocks; identical logical QC propositions merge signer subsets after independent weight checks; no old signed/journal/QC history is pruned.",
+    "commit": "CommitAbstract records accepted block only, with no execution, ledger, receipts, storage or height transition."
+  },
+  "processEvidence": "final-v011-processes-end.json",
+  "ownedPaths": [
+    "tests/models/consensus/**",
+    "docs/progress/evidence/consensus-model-2026-10-12/** excluding independently owned review.md, fork-clear-lock-probe.mjs and fork-clear-lock.json"
+  ],
+  "parentOwns": "manifest, current state, session log, root package scripts and handoff sync/check",
+  "windowsAndPhoneOperations": "not_run",
+  "independentReview": {
+    "report": "review.md",
+    "status": "engineering review completed for fixed finite scope; professionalReview remains not_run",
+    "additionalNegativeProbe": {
+      "script": "fork-clear-lock-probe.mjs",
+      "report": "fork-clear-lock.json",
+      "scope": "Separate independent extended clear-lock trace, not the six original first-violation probes"
+    }
+  }
+}

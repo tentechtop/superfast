@@ -1,0 +1,51 @@
+{
+  "result": "passed",
+  "checks": [
+    {
+      "id": "no-implicit-platform-build",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/verify-go-encoding.mjs",
+        "--output",
+        "docs/progress/evidence/f2-go-2026-10-12/guard-should-not-exist.json"
+      ],
+      "actualExitCode": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: explicit --mode is required\r\n    at file:///F:/workSpace2029/superfast/scripts/verify-go-encoding.mjs:31:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\r\n    at async node:internal/modules/esm/loader:633:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.16.0\r\n",
+      "result": "passed"
+    },
+    {
+      "id": "windows-cannot-use-native-linux-mode",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/verify-go-encoding.mjs",
+        "--mode",
+        "native-linux",
+        "--output",
+        "docs/progress/evidence/f2-go-2026-10-12/guard-should-not-exist.json"
+      ],
+      "actualExitCode": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n\r\n'win32' !== 'linux'\r\n\r\n    at file:///F:/workSpace2029/superfast/scripts/verify-go-encoding.mjs:33:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\r\n    at async node:internal/modules/esm/loader:633:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'win32',\r\n  expected: 'linux',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.16.0\r\n",
+      "result": "passed"
+    },
+    {
+      "id": "cross-wsl-requires-explicit-existing-go",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/verify-go-encoding.mjs",
+        "--mode",
+        "cross-wsl",
+        "--output",
+        "docs/progress/evidence/f2-go-2026-10-12/guard-should-not-exist.json"
+      ],
+      "actualExitCode": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: cross-wsl requires an existing Go path\r\n    at file:///F:/workSpace2029/superfast/scripts/verify-go-encoding.mjs:35:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\r\n    at async node:internal/modules/esm/loader:633:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.16.0\r\n",
+      "result": "passed"
+    }
+  ]
+}

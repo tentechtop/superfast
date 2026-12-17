@@ -1,0 +1,6072 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T19:21:35.863Z",
+  "mode": "witness",
+  "result": "passed",
+  "actualExitCode": 0,
+  "completeWithinBounds": null,
+  "requestedOptions": {
+    "mode": "witness",
+    "fixtures": [
+      "C06",
+      "OVERLAP",
+      "BOUNDARY"
+    ],
+    "role": "newcomer",
+    "catalog": "minimal",
+    "supportedR2": true,
+    "dataProfile": "complete",
+    "maxView": 1,
+    "maxCrashes": 1,
+    "maxStates": 100000,
+    "maxMs": 30000,
+    "maxDepth": null,
+    "output": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-witnesses.json"
+  },
+  "optionApplicability": "fixed scenario/input configurations; requested exploration bounds not used",
+  "model": {
+    "name": "IndependentFiniteHandoff",
+    "version": "0.1.0",
+    "tool": {
+      "name": "Node.js stdlib DFS and enabled-edge replay",
+      "version": "v24.16.0",
+      "platform": "win32",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+    },
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+      "--mode",
+      "witness",
+      "--output",
+      "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-witnesses.json"
+    ],
+    "sourceHashes": [
+      {
+        "path": "tests/models/consensus/handoff/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "a7669d656b26dc8297971c2949ef5c6ceb23f657842b9169e77d200da1522ab9"
+      },
+      {
+        "path": "tests/models/consensus/handoff/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5452849bcd83bec5d013e064fa27758a524d3f48cfbff15234e2f895773c5c64"
+      },
+      {
+        "path": "tests/models/consensus/handoff/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "db63d8a675eb10b1cfe395b28c799e096cca238426eed8f00a8ec844b65ce497"
+      },
+      {
+        "path": "tests/models/consensus/handoff/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "12c656456a37f3c2af3a2d409912408815b3d575746da131b44c9cccc9d0e053"
+      },
+      {
+        "path": "tests/models/consensus/handoff/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "1be0b73131e50292812925c729f357f3ca247278204261c0305a8c000459b732"
+      },
+      {
+        "path": "tests/models/consensus/handoff/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5a0aa69a10dc2d5f222fd98a1a56461c8c6170bd3ebe48e105df21f958bef0f8"
+      },
+      {
+        "path": "tests/models/consensus/handoff/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "5cd702981d522eabb61917f944051c7dbeae8887903650a94faa92881922f8db"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+      },
+      {
+        "path": "docs/protocol-freeze/handoff-contract.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "fd03dda78a541aebdb6c1db40db24d8235b85baf2036e1c47a124a9be158519c"
+      }
+    ],
+    "configurations": [
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      {
+        "fixture": "C06",
+        "role": "exiting",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "o0"
+      },
+      {
+        "fixture": "OVERLAP",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "a4"
+      },
+      {
+        "fixture": "OVERLAP",
+        "role": "exiting",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "a3"
+      },
+      {
+        "fixture": "BOUNDARY",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "c0"
+      },
+      {
+        "fixture": "BOUNDARY",
+        "role": "exiting",
+        "maxView": 1,
+        "maxCrashes": 2,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "b0"
+      },
+      {
+        "fixture": "OVERLAP",
+        "role": "retained",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "a0"
+      },
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": false,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": true,
+        "dataProfile": "complete",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": false,
+        "dataProfile": "missing-history",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": false,
+        "dataProfile": "missing-block",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      },
+      {
+        "fixture": "C06",
+        "role": "newcomer",
+        "maxView": 1,
+        "maxCrashes": 1,
+        "supportedR2": false,
+        "dataProfile": "missing-execution",
+        "catalog": "minimal",
+        "mutation": null,
+        "key": "n0"
+      }
+    ],
+    "semanticBounds": {
+      "hostCountPerGraph": 1,
+      "heights": [
+        0,
+        1,
+        2
+      ],
+      "maxView": 1,
+      "maxCrashes": 2,
+      "scope": "H1 old-set final proof and application; H2 readiness/eligibility only; no H2 consensus finality/application"
+    },
+    "assumptions": [
+      "trusted fixed H0 anchor and supplied history",
+      "typed signature validity/no cryptographic forgery",
+      "typed deterministic R1 execution/end-state correct",
+      "exclusive host/key and atomic nonrollback durable images",
+      "fixed positive unique-key old/new snapshots; chosen typed certificate feasibility not proven"
+    ],
+    "exclusions": [
+      "I03/signJournal/real signatures/locks/Safe1/EXIT/Pacemaker",
+      "full SafetyCore/Recovery/all-host/network composition",
+      "cryptographic and F2 binary wire validity",
+      "real deterministic execution/ledger/fsync/WAL/IO faults",
+      "empty/zero/negative/alias-key derived sets and full F4/F5 governance/migration",
+      "unbounded views/heights/crashes/async old-instance callbacks",
+      "long-range/snapshot/rollback trust and complete sync",
+      "complete I01-I12/T01-T16 and professional review",
+      "wallet/funds/real consensus and Windows build"
+    ],
+    "proofDomain": "H1 every bounded view uses historical V1/R1/parent B0; strict BigInt quorum ignores self-reported weights and rejects raw duplicate/alias keys",
+    "transitionDomain": "new V2/R2 only from old-FinalProof-bound toy end-state; no extra new-set approval/governance wait",
+    "output": "EmitVoteEligibility is an irreversible abstract context/member/weight qualification atom, not a signature/vote implementation"
+  },
+  "reports": [
+    {
+      "result": "passed",
+      "witnessCount": 35,
+      "results": [
+        {
+          "name": "C06:disjoint-or-new-member-enters-without-new-approval",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 16,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 1,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 1,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "C06:H1-view1-still-old-proof-and-rules",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 14,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v1"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v1",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v1"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "C06:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "configuration": {
+            "fixture": "C06",
+            "role": "exiting",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "o0"
+          },
+          "steps": 17,
+          "trace": [
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "o0",
+              "height": 1,
+              "view": 0,
+              "weight": "4",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "d285e428711b55c8ee904e52fd9c7706ea71bce1bbeeb9179e684590373d7dd7",
+                "parent": "B0",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "o0",
+              "height": 1,
+              "view": 1,
+              "weight": "4",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "d285e428711b55c8ee904e52fd9c7706ea71bce1bbeeb9179e684590373d7dd7",
+                "parent": "B0",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3"
+              }
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "o0",
+                "height": 1,
+                "view": 0,
+                "weight": "4",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "d285e428711b55c8ee904e52fd9c7706ea71bce1bbeeb9179e684590373d7dd7",
+                  "parent": "B0",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "o0",
+                "height": 1,
+                "view": 1,
+                "weight": "4",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "d285e428711b55c8ee904e52fd9c7706ea71bce1bbeeb9179e684590373d7dd7",
+                  "parent": "B0",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:disjoint-or-new-member-enters-without-new-approval",
+          "configuration": {
+            "fixture": "OVERLAP",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "a4"
+          },
+          "steps": 16,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a4",
+              "height": 2,
+              "view": 0,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a4",
+              "height": 2,
+              "view": 1,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a4",
+                "height": 2,
+                "view": 0,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                  "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a4",
+                "height": 2,
+                "view": 1,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                  "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:H1-view1-still-old-proof-and-rules",
+          "configuration": {
+            "fixture": "OVERLAP",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "a4"
+          },
+          "steps": 14,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v1"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a4",
+              "height": 2,
+              "view": 0,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v1",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v1"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a4",
+                "height": 2,
+                "view": 0,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                  "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "configuration": {
+            "fixture": "OVERLAP",
+            "role": "exiting",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "a3"
+          },
+          "steps": 17,
+          "trace": [
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a3",
+              "height": 1,
+              "view": 0,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                "parent": "B0",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a3",
+              "height": 1,
+              "view": 1,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                "parent": "B0",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+              }
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a3",
+                "height": 1,
+                "view": 0,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                  "parent": "B0",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a3",
+                "height": 1,
+                "view": 1,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                  "parent": "B0",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:disjoint-or-new-member-enters-without-new-approval",
+          "configuration": {
+            "fixture": "BOUNDARY",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "c0"
+          },
+          "steps": 16,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "c0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "c0",
+              "height": 2,
+              "view": 1,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "c0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                  "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "c0",
+                "height": 2,
+                "view": 1,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                  "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:H1-view1-still-old-proof-and-rules",
+          "configuration": {
+            "fixture": "BOUNDARY",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "c0"
+          },
+          "steps": 14,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v1"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v1",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "c0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v1",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v1",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v1"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "c0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "75452096fb799f129181523316adb3f52e92d0644cf14754111f4b28942969e5",
+                  "parent": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "configuration": {
+            "fixture": "BOUNDARY",
+            "role": "exiting",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "b0"
+          },
+          "steps": 17,
+          "trace": [
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "b0",
+              "height": 1,
+              "view": 0,
+              "weight": "2",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "2f7a715df7db730b92eaa1393ddf230608f991f4642fc29a52d262843a0675db",
+                "parent": "B0",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "b0",
+              "height": 1,
+              "view": 1,
+              "weight": "2",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "2f7a715df7db730b92eaa1393ddf230608f991f4642fc29a52d262843a0675db",
+                "parent": "B0",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520"
+              }
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "EnableH2"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "b0",
+                "height": 1,
+                "view": 0,
+                "weight": "2",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "2f7a715df7db730b92eaa1393ddf230608f991f4642fc29a52d262843a0675db",
+                  "parent": "B0",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "b0",
+                "height": 1,
+                "view": 1,
+                "weight": "2",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "2f7a715df7db730b92eaa1393ddf230608f991f4642fc29a52d262843a0675db",
+                  "parent": "B0",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "1e538b580a3d2730a4c1406bcdfff18b0a244432030b3a7f992988fce639f520"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:retained-key-historical-weights-change-by-height",
+          "configuration": {
+            "fixture": "OVERLAP",
+            "role": "retained",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "a0"
+          },
+          "steps": 18,
+          "trace": [
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a0",
+              "height": 1,
+              "view": 0,
+              "weight": "4",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                "parent": "B0",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a0",
+              "height": 1,
+              "view": 1,
+              "weight": "4",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 1,
+                "rules": "R1",
+                "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                "parent": "B0",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+              }
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a0",
+              "height": 2,
+              "view": 0,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "a0",
+              "height": 2,
+              "view": 1,
+              "weight": "1",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                "view": 1,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a0",
+                "height": 1,
+                "view": 0,
+                "weight": "4",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                  "parent": "B0",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a0",
+                "height": 1,
+                "view": 1,
+                "weight": "4",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 1,
+                  "rules": "R1",
+                  "setId": "7a95f64ed9e8e18e8849c7d35046211d06a9b1d42e0fad0affaa2e4967888aee",
+                  "parent": "B0",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a0",
+                "height": 2,
+                "view": 0,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                  "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              },
+              {
+                "type": "EmitVoteEligibility",
+                "key": "a0",
+                "height": 2,
+                "view": 1,
+                "weight": "1",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "ed517cdacb614be62b53d813d8d5545eaa9ac05de0bfec3e5187abe79d551057",
+                  "parent": "fda9e7f994ce2e6a09e4fc6dfbc2842cb058680f4476724cf178849a651caab7",
+                  "view": 1,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "unsupported-R2-preserves-H1-publishes-then-reverifies-upgrade",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 18,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "StopUnsupported"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "untrusted-leader-list-ignored-in-favor-of-authenticated-end-state",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 14,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "leader-claim"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "leader-claim",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "leader-claim",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "leader-claim",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "leader-claim",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "leader-claim",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "leader-claim",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "leader-claim",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "leader-claim"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:history:software-install-does-not-fill-data",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-history",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 2,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "syncing",
+            "disk": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": null,
+            "executionVerified": false,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": false,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:history:trusted-fetch-reverify-then-unique-H2-entry",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-history",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 18,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "FetchTrustedHistory"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:block:software-install-does-not-fill-data",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-block",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 2,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "syncing",
+            "disk": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": null,
+            "executionVerified": false,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": false,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:block:trusted-fetch-reverify-then-unique-H2-entry",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-block",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 18,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "FetchBlock"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:execution:software-install-does-not-fill-data",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-execution",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 2,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "syncing",
+            "disk": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": null,
+            "executionVerified": false,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": false,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": false
+            },
+            "supportedR2": true,
+            "accepted": [],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:execution:trusted-fetch-reverify-then-unique-H2-entry",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": false,
+            "dataProfile": "missing-execution",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 18,
+          "trace": [
+            {
+              "type": "InstallR2"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "FetchExecution"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 0
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:final-proof-before-intent",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 4,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": null,
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-begun-before-flush",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 5,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": null,
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-flushed-before-ack",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 6,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": null,
+              "intent": false,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-ack-before-execution",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 7,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:execution-verified-before-apply",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 8,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-begun-before-flush",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 9,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 0,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-flushed-before-ack",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 10,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": false,
+              "receipt": false,
+              "complete": false,
+              "historyR1": false,
+              "transition": null,
+              "head": 0
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-ack-before-publish",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 11,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:published-before-transition",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 12,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": true,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-verified-before-write",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 12,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-begun-before-flush",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 13,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-flushed-before-ack",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 14,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-ack-before-enable",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 15,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:H2-enabled-before-output",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 16,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:H2-output-before-crash",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 17,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": false,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "flush-unacked-apply-recovers-publishes-and-enters-H2",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 17,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "PublishApplied"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "transition"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": "expected",
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": true,
+            "crashes": 1
+          },
+          "result": "passed"
+        },
+        {
+          "name": "flush-unacked-transition-recovers-and-enters-H2",
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 2,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "steps": 16,
+          "trace": [
+            {
+              "type": "VerifyFinal",
+              "proof": "valid-v0"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "commitIntent",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": false,
+                "receipt": false,
+                "complete": false,
+                "historyR1": false,
+                "transition": null,
+                "head": 0
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "commitIntent"
+            },
+            {
+              "type": "VerifyExecution"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "apply",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": null,
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "apply"
+            },
+            {
+              "type": "ReceiveAck",
+              "kind": "apply"
+            },
+            {
+              "type": "VerifyTransition",
+              "source": "authenticated-end-state"
+            },
+            {
+              "type": "BeginWrite",
+              "kind": "transition",
+              "image": {
+                "proof": "valid-v0",
+                "intent": true,
+                "applied": true,
+                "receipt": true,
+                "complete": true,
+                "historyR1": true,
+                "transition": "expected",
+                "head": 1
+              }
+            },
+            {
+              "type": "FlushCommit",
+              "kind": "transition"
+            },
+            {
+              "type": "Crash"
+            },
+            {
+              "type": "Restart"
+            },
+            {
+              "type": "RestartVerify"
+            },
+            {
+              "type": "EnableH2"
+            },
+            {
+              "type": "EmitVoteEligibility",
+              "key": "n0",
+              "height": 2,
+              "view": 0,
+              "weight": "5",
+              "domain": {
+                "network": "test-network",
+                "genesis": "G0",
+                "height": 2,
+                "rules": "R2",
+                "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                "view": 0,
+                "phase": "PREPARE",
+                "blockHash": "H2-candidate"
+              }
+            }
+          ],
+          "failures": [],
+          "finalState": {
+            "mode": "running",
+            "disk": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "caller": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": "expected",
+              "head": 1
+            },
+            "pending": null,
+            "required": {
+              "proof": "valid-v0",
+              "intent": true,
+              "applied": true,
+              "receipt": true,
+              "complete": true,
+              "historyR1": true,
+              "transition": null,
+              "head": 1
+            },
+            "proofVerified": "valid-v0",
+            "executionVerified": true,
+            "transitionVerified": null,
+            "enabledH2": true,
+            "recoveredConfirmed": true,
+            "data": {
+              "history": true,
+              "block": true,
+              "execution": true
+            },
+            "supportedR2": true,
+            "accepted": [
+              "valid-v0"
+            ],
+            "outputs": [
+              {
+                "type": "EmitVoteEligibility",
+                "key": "n0",
+                "height": 2,
+                "view": 0,
+                "weight": "5",
+                "domain": {
+                  "network": "test-network",
+                  "genesis": "G0",
+                  "height": 2,
+                  "rules": "R2",
+                  "setId": "3e95788f999fd8f0096d9c5c6dbd01e61a37ba55cbc4ca32b0cf06ea111c2f2f",
+                  "parent": "aff952262bf88d9f0d07c8162867cc1d2655a5910ce1e0da141419ed75a35df3",
+                  "view": 0,
+                  "phase": "PREPARE",
+                  "blockHash": "H2-candidate"
+                }
+              }
+            ],
+            "effects": 1,
+            "published": false,
+            "crashes": 1
+          },
+          "result": "passed"
+        }
+      ]
+    }
+  ]
+}

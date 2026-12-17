@@ -1,0 +1,145 @@
+{
+  "result": "passed_same_uid_update_and_launch",
+  "commands": [
+    {
+      "name": "state",
+      "args": [
+        "get-state"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/state.raw"
+    },
+    {
+      "name": "model",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/model.raw"
+    },
+    {
+      "name": "abi",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/abi.raw"
+    },
+    {
+      "name": "sdk",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/sdk.raw"
+    },
+    {
+      "name": "page",
+      "args": [
+        "shell",
+        "getconf",
+        "PAGE_SIZE"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/page.raw"
+    },
+    {
+      "name": "uid-before",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/uid-before.raw"
+    },
+    {
+      "name": "install-update",
+      "args": [
+        "install",
+        "-r",
+        ".build/agent-wallet-home-2026-10-15/superfast-wallet-0.0.1-preview-arm64-v8a.apk"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/install-update.raw"
+    },
+    {
+      "name": "uid-after",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/uid-after.raw"
+    },
+    {
+      "name": "launch",
+      "args": [
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.preview/com.superfastwallet.MainActivity"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/launch.raw"
+    },
+    {
+      "name": "foreground",
+      "args": [
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/agent-wallet-home-2026-10-15/device-final-icons/foreground.raw"
+    }
+  ],
+  "targetSerial": "11785d69",
+  "state": "device",
+  "model": "2211133C",
+  "abi": "arm64-v8a,armeabi-v7a,armeabi",
+  "sdk": "36",
+  "pageSize": "4096",
+  "uidBefore": "package:com.superfastwallet.preview uid:10209",
+  "installOutput": "Performing Streamed Install\r\nSuccess",
+  "uidAfter": "package:com.superfastwallet.preview uid:10209",
+  "foreground": "topResumedActivity=ActivityRecord{170316162 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t143}",
+  "apk": ".build/agent-wallet-home-2026-10-15/superfast-wallet-0.0.1-preview-arm64-v8a.apk",
+  "apkSha256": "0ae311a5a009b423ce6443492ca163a2a78d9c8d6ee663e2726ca0105d596efc",
+  "configurationRead": false,
+  "dataCleared": false,
+  "APIChanged": false,
+  "deviceLockChanged": false,
+  "emulatorOperated": false,
+  "fundsAuthorized": false,
+  "completeWallet": false,
+  "finishedAt": "2026-10-15T11:08:36.139Z"
+}

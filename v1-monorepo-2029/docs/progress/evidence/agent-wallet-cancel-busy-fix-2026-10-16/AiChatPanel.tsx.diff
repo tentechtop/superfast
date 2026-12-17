@@ -1,0 +1,201 @@
+diff --git "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\agent-wallet-cancel-busy-fix-2026-10-16\\AiChatPanel.tsx.before" "b/F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\AiChatPanel.tsx"
+index 5632042..eb52158 100644
+--- "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\agent-wallet-cancel-busy-fix-2026-10-16\\AiChatPanel.tsx.before"
++++ "b/F:\\workSpace2029\\superfast\\packages\\wallet-ui\\src\\AiChatPanel.tsx"
+@@ -38,6 +38,7 @@ import { PagedText } from './PagedText';
+ import { aiProviders, providerForEndpoint, type AiProviderId } from './aiProviders';
+ import {
+   createWork,
++  createAgentStorageBusyOwner,
+   createAgentWorkWriteFence,
+   decideMemory,
+   replaceWalletAction,
+@@ -187,6 +188,11 @@ export function AiChatPanel({
+   const focusRef = useRef(true);
+   const [foreground, setForeground] = useState(false);
+   const [storageBusy, setStorageBusy] = useState(false);
++  const storageBusyOwner = useRef(
++    createAgentStorageBusyOwner((busy) => {
++      if (mounted.current) setStorageBusy(busy);
++    }),
++  );
+   const [status, setStatus] = useState<Status>({ message: '正在读取本机 AI 设置…', error: false });
+   const workWriteBusy = useRef(false);
+   const workWriteFence = useRef(createAgentWorkWriteFence());
+@@ -208,6 +214,7 @@ export function AiChatPanel({
+   }
+   function stopOperation() {
+     epoch.current++;
++    storageBusyOwner.current.cancel();
+     wallet.current?.invalidate('cancelled');
+     navigation.current = null;
+     if (workWriteFence.current.pending()) {
+@@ -246,14 +253,14 @@ export function AiChatPanel({
+   async function reloadConfig() {
+     stopOperation();
+     if (workWriteFence.current.pending()) {
+-      setStorageBusy(false);
+       setStatus({ message: '保存结果尚未确认，请稍后重新读取进度', error: true });
+       return;
+     }
++    const busyOwner = storageBusyOwner.current.begin();
++    if (busyOwner === null) return;
+     agentDataRef.current = null;
+     setAgentData(null);
+     const token = epoch.current;
+-    setStorageBusy(true);
+     setStatus({ message: '正在读取系统安全存储…', error: false });
+     try {
+       const [value, work] = await Promise.all([readAiConfig(), readAgentData()]);
+@@ -272,7 +279,7 @@ export function AiChatPanel({
+       applyConfig(null);
+       setStatus({ message: errorLabel(failure), error: true });
+     } finally {
+-      if (isCurrent(token)) setStorageBusy(false);
++      storageBusyOwner.current.finish(busyOwner);
+     }
+   }
+   async function persistWork(owner: AgentData, next: AgentData, current: () => boolean) {
+@@ -309,7 +316,6 @@ export function AiChatPanel({
+     setText('');
+     setConversation([]);
+     setSettingsOpen(false);
+-    setStorageBusy(false);
+     setForeground(false);
+     setStatus({ message: '工作区已暂停；返回后重新读取设置。', error: false });
+   }
+@@ -397,7 +403,7 @@ export function AiChatPanel({
+     setStatus({ message: '设置已修改，请读取模型并保存。', error: false });
+   }
+   function openSettings() {
+-    if (!canUse() || storageBusy) return;
++    if (!canUse() || storageBusy || storageBusyOwner.current.active()) return;
+     stopOperation();
+     const current = configRef.current;
+     setEndpoint(current?.endpoint ?? '');
+@@ -425,7 +431,7 @@ export function AiChatPanel({
+     setSettingsOpen(false);
+   }
+   async function loadModels(useDraft: boolean) {
+-    if (!canUse() || storageBusy) return;
++    if (!canUse() || storageBusy || storageBusyOwner.current.active()) return;
+     stopOperation();
+     const token = epoch.current;
+     const chosen = useDraft ? { endpoint, apiKey, model, effort } : configRef.current;
+@@ -474,7 +480,7 @@ export function AiChatPanel({
+     }
+   }
+   async function saveSettings() {
+-    if (!canUse() || storageBusy) return;
++    if (!canUse() || storageBusy || storageBusyOwner.current.active()) return;
+     stopOperation();
+     const token = epoch.current;
+     let next: AiConfig;
+@@ -484,7 +490,8 @@ export function AiChatPanel({
+       setStatus({ message: errorLabel(failure), error: true });
+       return;
+     }
+-    setStorageBusy(true);
++    const busyOwner = storageBusyOwner.current.begin();
++    if (busyOwner === null) return;
+     setStatus({ message: '正在保存到系统安全存储…', error: false });
+     try {
+       await writeAiConfig(next);
+@@ -496,14 +503,15 @@ export function AiChatPanel({
+     } catch (failure) {
+       if (isCurrent(token)) setStatus({ message: errorLabel(failure), error: true });
+     } finally {
+-      if (isCurrent(token)) setStorageBusy(false);
++      storageBusyOwner.current.finish(busyOwner);
+     }
+   }
+   async function deleteSettings() {
+-    if (!canUse() || storageBusy) return;
++    if (!canUse() || storageBusy || storageBusyOwner.current.active()) return;
+     stopOperation();
+     const token = epoch.current;
+-    setStorageBusy(true);
++    const busyOwner = storageBusyOwner.current.begin();
++    if (busyOwner === null) return;
+     setStatus({ message: '正在删除系统保存的 AI 设置…', error: false });
+     try {
+       await clearAiConfig();
+@@ -517,7 +525,7 @@ export function AiChatPanel({
+     } catch (failure) {
+       if (isCurrent(token)) setStatus({ message: errorLabel(failure), error: true });
+     } finally {
+-      if (isCurrent(token)) setStorageBusy(false);
++      storageBusyOwner.current.finish(busyOwner);
+     }
+   }
+   async function send() {
+@@ -525,6 +533,7 @@ export function AiChatPanel({
+     if (
+       !canUse() ||
+       storageBusy ||
++      storageBusyOwner.current.active() ||
+       operationRef.current !== null ||
+       chosen === null ||
+       !isTextModelCandidate(chosen.model) ||
+@@ -542,6 +551,7 @@ export function AiChatPanel({
+     if (
+       !canUse() ||
+       storageBusy ||
++      storageBusyOwner.current.active() ||
+       workWriteBusy.current ||
+       operationRef.current ||
+       !chosen ||
+@@ -630,14 +640,16 @@ export function AiChatPanel({
+     if (
+       !canUse() ||
+       storageBusy ||
++      storageBusyOwner.current.active() ||
+       workWriteBusy.current ||
+       operationRef.current ||
+       !agentDataRef.current
+     )
+       return;
+     const token = epoch.current;
++    const busyOwner = storageBusyOwner.current.begin();
++    if (busyOwner === null) return;
+     workWriteBusy.current = true;
+-    setStorageBusy(true);
+     try {
+       const saved = await persistWork(agentDataRef.current, change(agentDataRef.current), () =>
+         isCurrent(token),
+@@ -658,13 +670,14 @@ export function AiChatPanel({
+       }
+     } finally {
+       workWriteBusy.current = false;
+-      if (isCurrent(token)) setStorageBusy(false);
++      storageBusyOwner.current.finish(busyOwner);
+     }
+   }
+   async function changeWalletAction(taskId: string, id: string, mode: 'cancel' | 'resume') {
+     if (
+       !canUse() ||
+       storageBusy ||
++      storageBusyOwner.current.active() ||
+       workWriteBusy.current ||
+       operationRef.current ||
+       !agentDataRef.current
+@@ -676,8 +689,9 @@ export function AiChatPanel({
+       .find((t) => t.id === taskId)
+       ?.walletActions.find((a) => a.id === id);
+     if (!action) return;
++    const busyOwner = storageBusyOwner.current.begin();
++    if (busyOwner === null) return;
+     workWriteBusy.current = true;
+-    setStorageBusy(true);
+     setStatus({ message: mode === 'cancel' ? '正在取消本地动作…' : '正在重新检查…', error: false });
+     try {
+       const next =
+@@ -704,7 +718,7 @@ export function AiChatPanel({
+       }
+     } finally {
+       workWriteBusy.current = false;
+-      if (isCurrent(token)) setStorageBusy(false);
++      storageBusyOwner.current.finish(busyOwner);
+     }
+   }
+   const running = operation !== null;

@@ -1,0 +1,9 @@
+{
+  "reviewer": "/root/review_q2_cleanup",
+  "scope": "bounded source review only,not runtime/professional",
+  "initialFinding": "CAS started then cancel could retain stale AgentData cache;needs reread",
+  "fix": "createAgentWorkWriteFence with single pending reservation,current+owner check,owner-specific invalidation;three UI writes use it;cancel clears pending cache;reload refuses pending and clears old cache before read",
+  "afterFix": "No definite new issue in reviewed write-fence path;final error-label-only correction self-reviewed",
+  "executionByReviewer": false,
+  "financialJournalOrNativeScope": false
+}

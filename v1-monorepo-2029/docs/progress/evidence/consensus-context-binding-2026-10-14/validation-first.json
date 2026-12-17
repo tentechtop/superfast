@@ -1,0 +1,330 @@
+{
+  "id": "F1-F2-CONTEXT-BINDING-20261014",
+  "result": "failed",
+  "startedAtUtc": "2026-10-14T03:45:15.812Z",
+  "commands": [
+    {
+      "id": "new-go-format",
+      "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "args": [
+        "-l",
+        "superfas-node/internal/protocol/contextbinding/binding.go",
+        "superfas-node/internal/protocol/contextbinding/binding_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T03:45:15.823Z",
+      "completedAtUtc": "2026-10-14T03:45:15.878Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-go-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-go-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "material-format",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/consensus-state-machine.md",
+        "docs/protocol-freeze/consensus-model-spec.md",
+        "docs/protocol-freeze/handoff-contract.md",
+        "docs/protocol-freeze/recovery-contract.md",
+        "docs/protocol-freeze/encoding-and-identity.md",
+        "docs/protocol-freeze/encoding-and-identity.inventory.json",
+        "docs/protocol-freeze/identity-stake-wallet-integration.md",
+        "docs/protocol-freeze/certificate-validation-contract.json",
+        "superfas-node/internal/protocol/contextbinding/README.md",
+        "docs/protocol-freeze/consensus-context-binding.md",
+        "tests/native/context-binding/README.md",
+        ".github/workflows/context-binding.yml"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T03:45:15.880Z",
+      "completedAtUtc": "2026-10-14T03:45:16.113Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-material-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-material-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-workflow-structure",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const fs=require('node:fs'),yaml=require('yaml'),assert=require('node:assert/strict');const w=yaml.parse(fs.readFileSync('.github/workflows/context-binding.yml','utf8')),j=w.jobs['binding-candidate'];assert.equal(j['runs-on'],'ubuntu-latest');assert.equal(j.steps.at(-1)['working-directory'],'superfas-node');assert.match(j.steps.at(-1).env.CONTEXT_BINDING_VECTORS,/context-binding-v0.1.json$/);assert.match(j.steps.at(-1).run,/vet \\.\\/internal\\/protocol\\/contextbinding/);assert.match(j.steps.at(-1).run,/test -count=1 -timeout=60s \\.\\/internal\\/protocol\\/contextbinding/);console.log('new Linux-only candidate workflow structure verified; remote CI not run');"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T03:45:16.114Z",
+      "completedAtUtc": "2026-10-14T03:45:16.315Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-workflow-structure.stdout.raw",
+        "bytes": 72,
+        "rawSha256": "092d800451d11c1d189f49d5d18d69790c6f59af9302c4d0d6005f2bc22a0b99"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-workflow-structure.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "rebound-certificate-material",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-certificate-contract.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "startedAtUtc": "2026-10-14T03:45:16.317Z",
+      "completedAtUtc": "2026-10-14T03:45:16.534Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material.stderr.raw",
+        "bytes": 180,
+        "rawSha256": "f56ac8b2836d3139379a848e42a5929244e79444d1c3bd7912cf7679dd438eed"
+      }
+    }
+  ],
+  "sourceBindingsBefore": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "bytes": 21396,
+      "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "bytes": 12474,
+      "rawSha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "bytes": 23222,
+      "rawSha256": "b4f80a134052a1019dcf5523c6e9334b7af32d6cc7be6f36aa0b0d6478d416d9"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "bytes": 24493,
+      "rawSha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.md",
+      "bytes": 14563,
+      "rawSha256": "121c108b53c8619d66770f7b8ed74effd95a96fb201e92679e0a1dcab6bd7d0d"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.inventory.json",
+      "bytes": 15208,
+      "rawSha256": "0aeff545e58f51ece732a881dc585c31457b9be7db298cb0fa2a406cf9c20c46"
+    },
+    {
+      "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+      "bytes": 4581,
+      "rawSha256": "8134dec45a03ebef4aba5f8a4dcce04596cac771cfc4f94adda24945bde9d3c8"
+    },
+    {
+      "path": "docs/protocol-freeze/certificate-validation-contract.json",
+      "bytes": 14396,
+      "rawSha256": "5dcb18920d8be13136d7455a3fce333917734ca5c5efbe3dd1cea0a8b318acdd"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding.go",
+      "bytes": 6495,
+      "rawSha256": "3a0e8038cc7d0e53c345c5d4e59ff63b65f0091e96775041de8f584040e71be1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding_test.go",
+      "bytes": 20695,
+      "rawSha256": "877bc4c2c9f3079a4f7965f4facd003e51026cc1908a4e22deb682dc41eb9205"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/README.md",
+      "bytes": 1033,
+      "rawSha256": "669e4471b665107f2adeb1b3149ff80d66b5ee23697da69db103e04d2ee6dce9"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-context-binding.md",
+      "bytes": 5963,
+      "rawSha256": "c6fb6919112c2e39cd385962890fc56e2097f6fb43179fefced0f5d9c2d8f55f"
+    },
+    {
+      "path": "tests/vectors/encoding/context_binding_reference.py",
+      "bytes": 12330,
+      "rawSha256": "f5e411d24a4bd4e779e669b394cb4d13a4c12d2810e6be40f2d9fa31e3251e89"
+    },
+    {
+      "path": "tests/vectors/encoding/context-binding-v0.1.json",
+      "bytes": 110642,
+      "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+    },
+    {
+      "path": "tests/native/context-binding/README.md",
+      "bytes": 2572,
+      "rawSha256": "db5bae5a8897d1dc06f41edb450c098e69205072cd19ffd9df052f65c4fa211c"
+    },
+    {
+      "path": ".github/workflows/context-binding.yml",
+      "bytes": 714,
+      "rawSha256": "5e0effd073dc1ddce92fe05066597237bbcb36d955c97a63c53760bd39211e9e"
+    }
+  ],
+  "newPaths": [
+    "superfas-node/internal/protocol/contextbinding/binding.go",
+    "superfas-node/internal/protocol/contextbinding/binding_test.go",
+    "superfas-node/internal/protocol/contextbinding/README.md",
+    "docs/protocol-freeze/consensus-context-binding.md",
+    "tests/vectors/encoding/context_binding_reference.py",
+    "tests/vectors/encoding/context-binding-v0.1.json",
+    "tests/native/context-binding/README.md",
+    ".github/workflows/context-binding.yml"
+  ],
+  "toolBindingsBefore": [
+    {
+      "path": "F:/DependencyLibrary/golang/bin/go.exe",
+      "bytes": 14689792,
+      "rawSha256": "65839ac908894ff5dd762d8ed40162990b99a1794a2f6af2535ee61cb81d1306"
+    },
+    {
+      "path": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "bytes": 3266560,
+      "rawSha256": "730a2e1c98e04e7c3711c4d83dd575365f00ba27e8739d895a69be706cbf7fa5"
+    },
+    {
+      "path": "C:/Windows/System32/wsl.exe",
+      "bytes": 200704,
+      "rawSha256": "4d72baae271c9c282bad0ef5ddadce577e8fabcd9a33f6765df34945b957bc7b"
+    },
+    {
+      "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "bytes": 92279112,
+      "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+    }
+  ],
+  "protectedArtifactCount": 342,
+  "revisedArtifactCount": 8,
+  "distribution": "Ubuntu-22.04",
+  "buildDirectory": ".build/context-binding-1791949515811",
+  "remoteDirectory": "/tmp/superfast-context-binding-1791949515811",
+  "selectedEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOPROXY": "off"
+  },
+  "oldSuitesReplayed": false,
+  "professionalApproval": false,
+  "wholeCI01Closed": false,
+  "productionEntryConnected": false,
+  "contextAuthenticated": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "failure": "rebound-certificate-material\n\n1 !== 0\n",
+  "finishedAtUtc": "2026-10-14T03:45:16.536Z",
+  "sourceBindingsAfter": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "bytes": 21396,
+      "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "bytes": 12474,
+      "rawSha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "bytes": 23222,
+      "rawSha256": "b4f80a134052a1019dcf5523c6e9334b7af32d6cc7be6f36aa0b0d6478d416d9"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "bytes": 24493,
+      "rawSha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.md",
+      "bytes": 14563,
+      "rawSha256": "121c108b53c8619d66770f7b8ed74effd95a96fb201e92679e0a1dcab6bd7d0d"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.inventory.json",
+      "bytes": 15208,
+      "rawSha256": "0aeff545e58f51ece732a881dc585c31457b9be7db298cb0fa2a406cf9c20c46"
+    },
+    {
+      "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+      "bytes": 4581,
+      "rawSha256": "8134dec45a03ebef4aba5f8a4dcce04596cac771cfc4f94adda24945bde9d3c8"
+    },
+    {
+      "path": "docs/protocol-freeze/certificate-validation-contract.json",
+      "bytes": 14396,
+      "rawSha256": "5dcb18920d8be13136d7455a3fce333917734ca5c5efbe3dd1cea0a8b318acdd"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding.go",
+      "bytes": 6495,
+      "rawSha256": "3a0e8038cc7d0e53c345c5d4e59ff63b65f0091e96775041de8f584040e71be1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding_test.go",
+      "bytes": 20695,
+      "rawSha256": "877bc4c2c9f3079a4f7965f4facd003e51026cc1908a4e22deb682dc41eb9205"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/README.md",
+      "bytes": 1033,
+      "rawSha256": "669e4471b665107f2adeb1b3149ff80d66b5ee23697da69db103e04d2ee6dce9"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-context-binding.md",
+      "bytes": 5963,
+      "rawSha256": "c6fb6919112c2e39cd385962890fc56e2097f6fb43179fefced0f5d9c2d8f55f"
+    },
+    {
+      "path": "tests/vectors/encoding/context_binding_reference.py",
+      "bytes": 12330,
+      "rawSha256": "f5e411d24a4bd4e779e669b394cb4d13a4c12d2810e6be40f2d9fa31e3251e89"
+    },
+    {
+      "path": "tests/vectors/encoding/context-binding-v0.1.json",
+      "bytes": 110642,
+      "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+    },
+    {
+      "path": "tests/native/context-binding/README.md",
+      "bytes": 2572,
+      "rawSha256": "db5bae5a8897d1dc06f41edb450c098e69205072cd19ffd9df052f65c4fa211c"
+    },
+    {
+      "path": ".github/workflows/context-binding.yml",
+      "bytes": 714,
+      "rawSha256": "5e0effd073dc1ddce92fe05066597237bbcb36d955c97a63c53760bd39211e9e"
+    }
+  ]
+}

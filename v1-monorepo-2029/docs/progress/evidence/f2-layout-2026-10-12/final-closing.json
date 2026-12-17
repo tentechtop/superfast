@@ -1,0 +1,153 @@
+{
+  "recordedAt": "2026-10-12T01:05:46.213Z",
+  "scope": "Source/raw/format/registry/handoff consistency only; independent/professional review and complete protocol remain not_run.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "commands": [
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-freeze-check.stdout.txt",
+        "sha256": "bfb6231a265e95725d250661055f058aa0d2b36d1c419f88b60b13262b643f75"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-freeze-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-freeze-ready.stdout.txt",
+        "sha256": "bfb6231a265e95725d250661055f058aa0d2b36d1c419f88b60b13262b643f75"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-freeze-ready.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "package.json",
+        "docs/module-map.md",
+        "docs/protocol-freeze/encoding-layouts-v1.md",
+        "tests/vectors/encoding/context-v0.1.json",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/f2-layout-2026-10-12.md",
+        "docs/progress/evidence/f2-layout-2026-10-12/self-review.md"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-format.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-format.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-source-check.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-source-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-handoff-sync.stdout.txt",
+        "sha256": "f81f1d376698e42d21d26cc663541408e92444ff0097123e78598e4e29e7daaf"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-handoff-check.stdout.txt",
+        "sha256": "8cac6755e31f8efaf661b368bbaa88304dec872039296d36b92c9c116e93a286"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-layout-2026-10-12/final-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "sourceBindings": 11,
+  "rawOutputs": 18,
+  "links": 14,
+  "binary": {
+    "path": ".build/f2-layout-1791766604701/context.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 4778861,
+    "sha256": "5e07ca825e42b21c82af8eab7359f0958791354ca92a46719a32ddecc132c02d"
+  },
+  "registry": {
+    "artifacts": 52,
+    "ready": false,
+    "pending": 41
+  },
+  "handoff": "交接一致性通过: 10 里程碑/27 工作包；260 源文件未漂移。\n源摘要 ab22fcf6ae6bb9ded2aca1c09b15d38490203e5af19adbe3c43666c64e00ed31；业务/平台/安全状态没有自动提升。",
+  "finishedAt": "2026-10-12T01:05:48.388Z"
+}

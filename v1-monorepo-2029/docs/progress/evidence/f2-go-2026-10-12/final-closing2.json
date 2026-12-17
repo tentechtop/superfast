@@ -1,0 +1,183 @@
+{
+  "recordedAt": "2026-10-12T00:12:19.147Z",
+  "scope": "Closing source/raw/link/format/registry checks only; does not grant full freeze or professional/native-platform approval.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "commands": [
+    {
+      "id": "freeze-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-check.stdout.bin",
+        "sha256": "ca76ac5cc41eb768fcd0ce1584bad5acee98461e0144c7ac00b3367dcaeb0b28",
+        "bytes": 8272
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-ready.stdout.bin",
+        "sha256": "ca76ac5cc41eb768fcd0ce1584bad5acee98461e0144c7ac00b3367dcaeb0b28",
+        "bytes": 8272
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-ready.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-regression",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/protocol-freeze.test.cjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-regression.stdout.bin",
+        "sha256": "a689e91e0f860f3576d39a7dae0507ff5966ef49fb448fc26ace1155478b0482",
+        "bytes": 1808
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-freeze-regression.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-source-check.stdout.bin",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-source-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "script-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--check",
+        "scripts/check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-script-check.stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-script-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "native-gate-script-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--check",
+        "scripts/verify-go-encoding.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-native-gate-script-check.stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-native-gate-script-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "package.json",
+        "scripts/check.mjs",
+        "scripts/verify-go-encoding.mjs",
+        ".github/workflows/foundation.yml",
+        "docs/module-map.md",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/f2-go-2026-10-12.md",
+        "docs/progress/evidence/f2-go-2026-10-12/review.md",
+        "superfas-node/internal/protocol/borsh/README.md"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-format-check.stdout.bin",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/final-closing2-format-check.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "bindings": 37,
+  "rawOutputs": 67,
+  "links": 38,
+  "registry": {
+    "artifacts": 45,
+    "ready": false,
+    "pending": 41
+  },
+  "finishedAt": "2026-10-12T00:12:21.322Z"
+}

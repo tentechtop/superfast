@@ -1,0 +1,2711 @@
+{
+  "id": "F8-ANDROID-RN-JOURNAL-RUNTIME-20261014",
+  "result": "failed",
+  "startedAtUtc": "2026-10-14T08:42:23.483Z",
+  "target": "emulator-5554",
+  "commands": [
+    {
+      "id": "second-001-state",
+      "args": [
+        "get-state"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.557Z",
+      "completedAtUtc": "2026-10-14T08:42:23.606Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-001-state.stdout.raw",
+        "bytes": 8,
+        "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-001-state.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-002-avd",
+      "args": [
+        "emu",
+        "avd",
+        "name"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.609Z",
+      "completedAtUtc": "2026-10-14T08:42:23.663Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-002-avd.stdout.raw",
+        "bytes": 28,
+        "rawSha256": "766ab32d6096fc36948465fcd66871db9ea2fabd2dfdd37832d233a5f64233e4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-002-avd.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-003-sdk",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.666Z",
+      "completedAtUtc": "2026-10-14T08:42:23.732Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-003-sdk.stdout.raw",
+        "bytes": 4,
+        "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-003-sdk.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-004-abi",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.734Z",
+      "completedAtUtc": "2026-10-14T08:42:23.793Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-004-abi.stdout.raw",
+        "bytes": 18,
+        "rawSha256": "43706a7d889ae215b8d6e53fd03c4a67c77112baf381a2152c2e378cb91f60b3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-004-abi.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-005-pagesize",
+      "args": [
+        "shell",
+        "getconf",
+        "PAGE_SIZE"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.802Z",
+      "completedAtUtc": "2026-10-14T08:42:23.866Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-005-pagesize.stdout.raw",
+        "bytes": 6,
+        "rawSha256": "30f236f92d107cedc1eab7b3d6dafa316df3657ac88e59ece8df2944b6c995ca"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-005-pagesize.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-006-wallet-before-uid",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.869Z",
+      "completedAtUtc": "2026-10-14T08:42:23.943Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-006-wallet-before-uid.stdout.raw",
+        "bytes": 47,
+        "rawSha256": "0344fe71a920d496755fc16cc8cc7f431c2ba3d16e5af40e69d9d99cedde5b1d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-006-wallet-before-uid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-007-wallet-install-test",
+      "args": [
+        "install",
+        "-r",
+        "-t",
+        "F:\\workSpace2029\\superfast\\.build\\android-rn-journal-runtime-1791967172392\\superfast-wallet-public-rn-journal-test.apk"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:23.950Z",
+      "completedAtUtc": "2026-10-14T08:42:24.358Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-007-wallet-install-test.stdout.raw",
+        "bytes": 38,
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-007-wallet-install-test.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-008-wallet-test-uid",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:24.368Z",
+      "completedAtUtc": "2026-10-14T08:42:24.502Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-008-wallet-test-uid.stdout.raw",
+        "bytes": 47,
+        "rawSha256": "0344fe71a920d496755fc16cc8cc7f431c2ba3d16e5af40e69d9d99cedde5b1d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-008-wallet-test-uid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-009-wallet-runas-id",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "id"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:24.505Z",
+      "completedAtUtc": "2026-10-14T08:42:24.636Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-009-wallet-runas-id.stdout.raw",
+        "bytes": 326,
+        "rawSha256": "389f00c07ea71f591e1c80793663d82073b19031c62330acd67daba526d02bee"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-009-wallet-runas-id.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-010-wallet-config-before",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "sha256sum",
+        "no_backup/superfast-ai-config-v1.enc"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:24.645Z",
+      "completedAtUtc": "2026-10-14T08:42:24.842Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-010-wallet-config-before.stdout.raw",
+        "bytes": 104,
+        "rawSha256": "b72b8ffd404a831a37a87cbc301f6d6336525d518a02ba68528cb7f460bd66a8"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-010-wallet-config-before.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-011-wallet-create-start",
+      "args": [
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.preview/com.superfastwallet.MainActivity",
+        "-a",
+        "android.intent.action.VIEW",
+        "-d",
+        "superfast-journal-public://run/6158c4daa5443a95ed076f67262a8ebc?phase=create"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:24.859Z",
+      "completedAtUtc": "2026-10-14T08:42:26.625Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-011-wallet-create-start.stdout.raw",
+        "bytes": 303,
+        "rawSha256": "f4125814eacb690efff5fb905f5679f26c5558015c88c9346b977ff616194026"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-011-wallet-create-start.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-012-wallet-create-pid",
+      "args": [
+        "shell",
+        "pidof",
+        "com.superfastwallet.preview"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:26.635Z",
+      "completedAtUtc": "2026-10-14T08:42:26.747Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-012-wallet-create-pid.stdout.raw",
+        "bytes": 6,
+        "rawSha256": "128f8d65bbf52da8033b1e6d78274db1c7f39fe61ef8e0f5a66122196429b51a"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-012-wallet-create-pid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-013-wallet-create-report-exists-0",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:26.755Z",
+      "completedAtUtc": "2026-10-14T08:42:26.878Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-013-wallet-create-report-exists-0.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-013-wallet-create-report-exists-0.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-014-wallet-create-report-exists-1",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:27.135Z",
+      "completedAtUtc": "2026-10-14T08:42:27.232Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-014-wallet-create-report-exists-1.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-014-wallet-create-report-exists-1.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-015-wallet-create-report-exists-2",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:27.490Z",
+      "completedAtUtc": "2026-10-14T08:42:27.567Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-015-wallet-create-report-exists-2.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-015-wallet-create-report-exists-2.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-016-wallet-create-report-exists-3",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:27.832Z",
+      "completedAtUtc": "2026-10-14T08:42:27.900Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-016-wallet-create-report-exists-3.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-016-wallet-create-report-exists-3.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-017-wallet-create-report-exists-4",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:28.159Z",
+      "completedAtUtc": "2026-10-14T08:42:28.231Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-017-wallet-create-report-exists-4.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-017-wallet-create-report-exists-4.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-018-wallet-create-report-exists-5",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:28.485Z",
+      "completedAtUtc": "2026-10-14T08:42:28.547Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-018-wallet-create-report-exists-5.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-018-wallet-create-report-exists-5.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-019-wallet-create-report-exists-6",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:28.811Z",
+      "completedAtUtc": "2026-10-14T08:42:28.896Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-019-wallet-create-report-exists-6.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-019-wallet-create-report-exists-6.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-020-wallet-create-report-exists-7",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:29.152Z",
+      "completedAtUtc": "2026-10-14T08:42:29.225Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-020-wallet-create-report-exists-7.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-020-wallet-create-report-exists-7.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-021-wallet-create-report-exists-8",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:29.479Z",
+      "completedAtUtc": "2026-10-14T08:42:29.546Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-021-wallet-create-report-exists-8.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-021-wallet-create-report-exists-8.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-022-wallet-create-report-exists-9",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:29.808Z",
+      "completedAtUtc": "2026-10-14T08:42:29.873Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-022-wallet-create-report-exists-9.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-022-wallet-create-report-exists-9.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-023-wallet-create-report-exists-10",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:30.132Z",
+      "completedAtUtc": "2026-10-14T08:42:30.199Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-023-wallet-create-report-exists-10.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-023-wallet-create-report-exists-10.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-024-wallet-create-report-exists-11",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:30.462Z",
+      "completedAtUtc": "2026-10-14T08:42:30.532Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-024-wallet-create-report-exists-11.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-024-wallet-create-report-exists-11.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-025-wallet-create-report-exists-12",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:30.788Z",
+      "completedAtUtc": "2026-10-14T08:42:30.855Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-025-wallet-create-report-exists-12.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-025-wallet-create-report-exists-12.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-026-wallet-create-report-exists-13",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:31.112Z",
+      "completedAtUtc": "2026-10-14T08:42:31.178Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-026-wallet-create-report-exists-13.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-026-wallet-create-report-exists-13.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-027-wallet-create-report-exists-14",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:31.434Z",
+      "completedAtUtc": "2026-10-14T08:42:31.507Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-027-wallet-create-report-exists-14.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-027-wallet-create-report-exists-14.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-028-wallet-create-report-exists-15",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:31.772Z",
+      "completedAtUtc": "2026-10-14T08:42:31.837Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-028-wallet-create-report-exists-15.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-028-wallet-create-report-exists-15.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-029-wallet-create-report-exists-16",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:32.095Z",
+      "completedAtUtc": "2026-10-14T08:42:32.172Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-029-wallet-create-report-exists-16.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-029-wallet-create-report-exists-16.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-030-wallet-create-report-exists-17",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:32.432Z",
+      "completedAtUtc": "2026-10-14T08:42:32.513Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-030-wallet-create-report-exists-17.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-030-wallet-create-report-exists-17.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-031-wallet-create-report-exists-18",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:32.771Z",
+      "completedAtUtc": "2026-10-14T08:42:32.835Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-031-wallet-create-report-exists-18.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-031-wallet-create-report-exists-18.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-032-wallet-create-report-exists-19",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:33.098Z",
+      "completedAtUtc": "2026-10-14T08:42:33.166Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-032-wallet-create-report-exists-19.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-032-wallet-create-report-exists-19.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-033-wallet-create-report-exists-20",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:33.425Z",
+      "completedAtUtc": "2026-10-14T08:42:33.490Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-033-wallet-create-report-exists-20.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-033-wallet-create-report-exists-20.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-034-wallet-create-report-exists-21",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:33.750Z",
+      "completedAtUtc": "2026-10-14T08:42:33.815Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-034-wallet-create-report-exists-21.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-034-wallet-create-report-exists-21.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-035-wallet-create-report-exists-22",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:34.076Z",
+      "completedAtUtc": "2026-10-14T08:42:34.155Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-035-wallet-create-report-exists-22.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-035-wallet-create-report-exists-22.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-036-wallet-create-report-exists-23",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:34.417Z",
+      "completedAtUtc": "2026-10-14T08:42:34.492Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-036-wallet-create-report-exists-23.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-036-wallet-create-report-exists-23.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-037-wallet-create-report-exists-24",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:34.746Z",
+      "completedAtUtc": "2026-10-14T08:42:34.813Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-037-wallet-create-report-exists-24.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-037-wallet-create-report-exists-24.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-038-wallet-create-report-exists-25",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:35.070Z",
+      "completedAtUtc": "2026-10-14T08:42:35.135Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-038-wallet-create-report-exists-25.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-038-wallet-create-report-exists-25.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-039-wallet-create-report-exists-26",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:35.397Z",
+      "completedAtUtc": "2026-10-14T08:42:35.468Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-039-wallet-create-report-exists-26.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-039-wallet-create-report-exists-26.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-040-wallet-create-report-exists-27",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:35.724Z",
+      "completedAtUtc": "2026-10-14T08:42:35.791Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-040-wallet-create-report-exists-27.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-040-wallet-create-report-exists-27.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-041-wallet-create-report-exists-28",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:36.054Z",
+      "completedAtUtc": "2026-10-14T08:42:36.130Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-041-wallet-create-report-exists-28.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-041-wallet-create-report-exists-28.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-042-wallet-create-report-exists-29",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:36.396Z",
+      "completedAtUtc": "2026-10-14T08:42:36.457Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-042-wallet-create-report-exists-29.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-042-wallet-create-report-exists-29.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-043-wallet-create-report-exists-30",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:36.722Z",
+      "completedAtUtc": "2026-10-14T08:42:36.785Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-043-wallet-create-report-exists-30.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-043-wallet-create-report-exists-30.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-044-wallet-create-report-exists-31",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:37.049Z",
+      "completedAtUtc": "2026-10-14T08:42:37.115Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-044-wallet-create-report-exists-31.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-044-wallet-create-report-exists-31.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-045-wallet-create-report-exists-32",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:37.374Z",
+      "completedAtUtc": "2026-10-14T08:42:37.445Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-045-wallet-create-report-exists-32.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-045-wallet-create-report-exists-32.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-046-wallet-create-report-exists-33",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:37.701Z",
+      "completedAtUtc": "2026-10-14T08:42:37.780Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-046-wallet-create-report-exists-33.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-046-wallet-create-report-exists-33.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-047-wallet-create-report-exists-34",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:38.042Z",
+      "completedAtUtc": "2026-10-14T08:42:38.117Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-047-wallet-create-report-exists-34.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-047-wallet-create-report-exists-34.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-048-wallet-create-report-exists-35",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:38.383Z",
+      "completedAtUtc": "2026-10-14T08:42:38.447Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-048-wallet-create-report-exists-35.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-048-wallet-create-report-exists-35.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-049-wallet-create-report-exists-36",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:38.709Z",
+      "completedAtUtc": "2026-10-14T08:42:38.775Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-049-wallet-create-report-exists-36.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-049-wallet-create-report-exists-36.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-050-wallet-create-report-exists-37",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:39.034Z",
+      "completedAtUtc": "2026-10-14T08:42:39.104Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-050-wallet-create-report-exists-37.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-050-wallet-create-report-exists-37.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-051-wallet-create-report-exists-38",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:39.365Z",
+      "completedAtUtc": "2026-10-14T08:42:39.430Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-051-wallet-create-report-exists-38.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-051-wallet-create-report-exists-38.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-052-wallet-create-report-exists-39",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:39.694Z",
+      "completedAtUtc": "2026-10-14T08:42:39.786Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-052-wallet-create-report-exists-39.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-052-wallet-create-report-exists-39.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-053-wallet-create-report-exists-40",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:40.048Z",
+      "completedAtUtc": "2026-10-14T08:42:40.107Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-053-wallet-create-report-exists-40.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-053-wallet-create-report-exists-40.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-054-wallet-create-report-exists-41",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:40.372Z",
+      "completedAtUtc": "2026-10-14T08:42:40.439Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-054-wallet-create-report-exists-41.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-054-wallet-create-report-exists-41.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-055-wallet-create-report-exists-42",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:40.701Z",
+      "completedAtUtc": "2026-10-14T08:42:40.769Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-055-wallet-create-report-exists-42.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-055-wallet-create-report-exists-42.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-056-wallet-create-report-exists-43",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:41.025Z",
+      "completedAtUtc": "2026-10-14T08:42:41.098Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-056-wallet-create-report-exists-43.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-056-wallet-create-report-exists-43.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-057-wallet-create-report-exists-44",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:41.351Z",
+      "completedAtUtc": "2026-10-14T08:42:41.425Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-057-wallet-create-report-exists-44.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-057-wallet-create-report-exists-44.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-058-wallet-create-report-exists-45",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:41.681Z",
+      "completedAtUtc": "2026-10-14T08:42:41.751Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-058-wallet-create-report-exists-45.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-058-wallet-create-report-exists-45.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-059-wallet-create-report-exists-46",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:42.004Z",
+      "completedAtUtc": "2026-10-14T08:42:42.068Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-059-wallet-create-report-exists-46.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-059-wallet-create-report-exists-46.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-060-wallet-create-report-exists-47",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:42.326Z",
+      "completedAtUtc": "2026-10-14T08:42:42.387Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-060-wallet-create-report-exists-47.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-060-wallet-create-report-exists-47.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-061-wallet-create-report-exists-48",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:42.654Z",
+      "completedAtUtc": "2026-10-14T08:42:42.722Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-061-wallet-create-report-exists-48.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-061-wallet-create-report-exists-48.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-062-wallet-create-report-exists-49",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:42.980Z",
+      "completedAtUtc": "2026-10-14T08:42:43.046Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-062-wallet-create-report-exists-49.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-062-wallet-create-report-exists-49.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-063-wallet-create-report-exists-50",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:43.306Z",
+      "completedAtUtc": "2026-10-14T08:42:43.371Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-063-wallet-create-report-exists-50.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-063-wallet-create-report-exists-50.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-064-wallet-create-report-exists-51",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:43.630Z",
+      "completedAtUtc": "2026-10-14T08:42:43.698Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-064-wallet-create-report-exists-51.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-064-wallet-create-report-exists-51.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-065-wallet-create-report-exists-52",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:43.951Z",
+      "completedAtUtc": "2026-10-14T08:42:44.017Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-065-wallet-create-report-exists-52.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-065-wallet-create-report-exists-52.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-066-wallet-create-report-exists-53",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:44.275Z",
+      "completedAtUtc": "2026-10-14T08:42:44.345Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-066-wallet-create-report-exists-53.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-066-wallet-create-report-exists-53.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-067-wallet-create-report-exists-54",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:44.602Z",
+      "completedAtUtc": "2026-10-14T08:42:44.670Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-067-wallet-create-report-exists-54.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-067-wallet-create-report-exists-54.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-068-wallet-create-report-exists-55",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:44.930Z",
+      "completedAtUtc": "2026-10-14T08:42:44.998Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-068-wallet-create-report-exists-55.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-068-wallet-create-report-exists-55.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-069-wallet-create-report-exists-56",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:45.255Z",
+      "completedAtUtc": "2026-10-14T08:42:45.318Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-069-wallet-create-report-exists-56.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-069-wallet-create-report-exists-56.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-070-wallet-create-report-exists-57",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:45.579Z",
+      "completedAtUtc": "2026-10-14T08:42:45.654Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-070-wallet-create-report-exists-57.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-070-wallet-create-report-exists-57.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-071-wallet-create-report-exists-58",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:45.916Z",
+      "completedAtUtc": "2026-10-14T08:42:45.984Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-071-wallet-create-report-exists-58.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-071-wallet-create-report-exists-58.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-072-wallet-create-report-exists-59",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:46.242Z",
+      "completedAtUtc": "2026-10-14T08:42:46.313Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-072-wallet-create-report-exists-59.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-072-wallet-create-report-exists-59.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-073-wallet-create-report-exists-60",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:46.567Z",
+      "completedAtUtc": "2026-10-14T08:42:46.647Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-073-wallet-create-report-exists-60.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-073-wallet-create-report-exists-60.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-074-wallet-create-report-exists-61",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:46.908Z",
+      "completedAtUtc": "2026-10-14T08:42:46.971Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-074-wallet-create-report-exists-61.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-074-wallet-create-report-exists-61.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-075-wallet-create-report-exists-62",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:47.233Z",
+      "completedAtUtc": "2026-10-14T08:42:47.301Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-075-wallet-create-report-exists-62.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-075-wallet-create-report-exists-62.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-076-wallet-create-report-exists-63",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:47.558Z",
+      "completedAtUtc": "2026-10-14T08:42:47.623Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-076-wallet-create-report-exists-63.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-076-wallet-create-report-exists-63.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-077-wallet-create-report-exists-64",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:47.882Z",
+      "completedAtUtc": "2026-10-14T08:42:47.946Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-077-wallet-create-report-exists-64.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-077-wallet-create-report-exists-64.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-078-wallet-create-report-exists-65",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:48.210Z",
+      "completedAtUtc": "2026-10-14T08:42:48.281Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-078-wallet-create-report-exists-65.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-078-wallet-create-report-exists-65.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-079-wallet-create-report-exists-66",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:48.535Z",
+      "completedAtUtc": "2026-10-14T08:42:48.597Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-079-wallet-create-report-exists-66.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-079-wallet-create-report-exists-66.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-080-wallet-create-report-exists-67",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:48.862Z",
+      "completedAtUtc": "2026-10-14T08:42:48.935Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-080-wallet-create-report-exists-67.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-080-wallet-create-report-exists-67.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-081-wallet-create-report-exists-68",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:49.189Z",
+      "completedAtUtc": "2026-10-14T08:42:49.256Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-081-wallet-create-report-exists-68.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-081-wallet-create-report-exists-68.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-082-wallet-create-report-exists-69",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:49.511Z",
+      "completedAtUtc": "2026-10-14T08:42:49.578Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-082-wallet-create-report-exists-69.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-082-wallet-create-report-exists-69.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-083-wallet-create-report-exists-70",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:49.841Z",
+      "completedAtUtc": "2026-10-14T08:42:49.908Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-083-wallet-create-report-exists-70.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-083-wallet-create-report-exists-70.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-084-wallet-create-report-exists-71",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:50.168Z",
+      "completedAtUtc": "2026-10-14T08:42:50.242Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-084-wallet-create-report-exists-71.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-084-wallet-create-report-exists-71.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-085-wallet-create-report-exists-72",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:50.508Z",
+      "completedAtUtc": "2026-10-14T08:42:50.598Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-085-wallet-create-report-exists-72.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-085-wallet-create-report-exists-72.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-086-wallet-create-report-exists-73",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:50.864Z",
+      "completedAtUtc": "2026-10-14T08:42:50.925Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-086-wallet-create-report-exists-73.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-086-wallet-create-report-exists-73.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-087-wallet-create-report-exists-74",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:51.190Z",
+      "completedAtUtc": "2026-10-14T08:42:51.262Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-087-wallet-create-report-exists-74.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-087-wallet-create-report-exists-74.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-088-wallet-create-report-exists-75",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:51.516Z",
+      "completedAtUtc": "2026-10-14T08:42:51.582Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-088-wallet-create-report-exists-75.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-088-wallet-create-report-exists-75.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-089-wallet-create-report-exists-76",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:51.843Z",
+      "completedAtUtc": "2026-10-14T08:42:51.916Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-089-wallet-create-report-exists-76.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-089-wallet-create-report-exists-76.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-090-wallet-create-report-exists-77",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:52.170Z",
+      "completedAtUtc": "2026-10-14T08:42:52.233Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-090-wallet-create-report-exists-77.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-090-wallet-create-report-exists-77.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-091-wallet-create-report-exists-78",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:52.496Z",
+      "completedAtUtc": "2026-10-14T08:42:52.560Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-091-wallet-create-report-exists-78.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-091-wallet-create-report-exists-78.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-092-wallet-create-report-exists-79",
+      "args": [
+        "shell",
+        "run-as",
+        "com.superfastwallet.preview",
+        "test",
+        "-f",
+        "no_backup/superfast-task-journal-v1/task-6158c4daa5443a95ed076f67262a8eb2.sft"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:52.823Z",
+      "completedAtUtc": "2026-10-14T08:42:52.887Z",
+      "actualExitCode": 1,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-092-wallet-create-report-exists-79.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-092-wallet-create-report-exists-79.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-093-wallet-create-failure-prefix",
+      "args": [
+        "logcat",
+        "-d",
+        "-v",
+        "raw",
+        "--pid=5554",
+        "-s",
+        "ReactNativeJS:I"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:53.148Z",
+      "completedAtUtc": "2026-10-14T08:42:53.227Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": true,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-093-wallet-create-failure-prefix.stdout.raw",
+        "bytes": 2832,
+        "rawSha256": "91e5dcdb03b9faf40c93d41a243b58d7224c7a350fd40b5ef7fae3f02cdbb2d4"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-093-wallet-create-failure-prefix.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-094-admin-restore-normal",
+      "args": [
+        "install",
+        "-r",
+        "F:\\workSpace2029\\superfast\\.build\\android-delivery-bridge-1791960568755\\superfast-admin-0.0.1-preview-x86_64-journal.apk"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:53.253Z",
+      "completedAtUtc": "2026-10-14T08:42:53.945Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-094-admin-restore-normal.stdout.raw",
+        "bytes": 38,
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-094-admin-restore-normal.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-095-admin-restore-uid",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastadmin.preview"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:53.949Z",
+      "completedAtUtc": "2026-10-14T08:42:54.041Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-095-admin-restore-uid.stdout.raw",
+        "bytes": 46,
+        "rawSha256": "99ba7c26b186414408556c6be0016b0856df9728783bfd64c2cc0a7a9680cd15"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-095-admin-restore-uid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-096-wallet-restore-normal",
+      "args": [
+        "install",
+        "-r",
+        "F:\\workSpace2029\\superfast\\.build\\android-delivery-bridge-1791960568755\\superfast-wallet-0.0.1-preview-x86_64-journal.apk"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:54.066Z",
+      "completedAtUtc": "2026-10-14T08:42:54.892Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-096-wallet-restore-normal.stdout.raw",
+        "bytes": 38,
+        "rawSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-096-wallet-restore-normal.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-097-wallet-restore-uid",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:54.896Z",
+      "completedAtUtc": "2026-10-14T08:42:55.060Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-097-wallet-restore-uid.stdout.raw",
+        "bytes": 47,
+        "rawSha256": "0344fe71a920d496755fc16cc8cc7f431c2ba3d16e5af40e69d9d99cedde5b1d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-097-wallet-restore-uid.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-098-wallet-normal-front",
+      "args": [
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.preview/com.superfastwallet.MainActivity"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:55.070Z",
+      "completedAtUtc": "2026-10-14T08:42:55.818Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": false,
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-098-wallet-normal-front.stdout.raw",
+        "bytes": 231,
+        "rawSha256": "af2de3283e8dbc83e48917f9685ebcb2334818828f3e2302c693fbd082cc789c"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-098-wallet-normal-front.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "second-099-wallet-top",
+      "args": [
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "startedAtUtc": "2026-10-14T08:42:55.827Z",
+      "completedAtUtc": "2026-10-14T08:42:55.938Z",
+      "actualExitCode": 0,
+      "error": null,
+      "stdoutFilter": "top",
+      "stdout": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-099-wallet-top.stdout.raw",
+        "bytes": 117,
+        "rawSha256": "6d39255676229d97eb00725a12fbb7832adba60adb027125ee3e1ce37e9b3c2d"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/second-099-wallet-top.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "products": [
+    {
+      "product": "wallet",
+      "package": "com.superfastwallet.preview",
+      "beforeUID": 10222,
+      "runID": "6158c4daa5443a95ed076f67262a8ebc",
+      "testUID": 10222,
+      "runAsID": "uid=10222(u0_a222) gid=10222(u0_a222) groups=10222(u0_a222),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs),50222(all_a222) context=u:r:runas_app:s0:c222,c256,c512,c768",
+      "configBefore": {
+        "present": true,
+        "ciphertextSha256": "922d9db70c684b4cb0e62bb07d8379b55981d9c7767a544ab18a87fc91bfb4a1"
+      },
+      "configHashScope": "after temporary test install and before initial launch, compared to after reopen before normal restore; pre-install and post-normal-restore ciphertext not read"
+    }
+  ],
+  "restore": [
+    {
+      "product": "admin",
+      "apk": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-delivery-bridge-1791960568755\\superfast-admin-0.0.1-preview-x86_64-journal.apk",
+        "bytes": 17899378,
+        "rawSha256": "5e07ead1119132030b7da05b99ae63dcc20a0b1652e12eee72726e9c4e7a89e6"
+      },
+      "actualUID": 10223,
+      "result": "normal_original_apk_installed_same_uid"
+    },
+    {
+      "product": "wallet",
+      "apk": {
+        "path": "F:\\workSpace2029\\superfast\\.build\\android-delivery-bridge-1791960568755\\superfast-wallet-0.0.1-preview-x86_64-journal.apk",
+        "bytes": 17897226,
+        "rawSha256": "92b450dbde82aac51c370c11c3a7ab600401b67fb28b068fc5373d69698ef469"
+      },
+      "actualUID": 10222,
+      "result": "normal_original_apk_installed_same_uid"
+    }
+  ],
+  "toolsBefore": [
+    {
+      "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+      "bytes": 6641760,
+      "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+    }
+  ],
+  "sourcesBefore": [
+    {
+      "path": "tests/native/task-journal-rn/runtime.ts",
+      "bytes": 23754,
+      "rawSha256": "b66627e77d1020a0bc96de3bcfa06e641f99008b9db6566c66009dae15c420eb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/runtime.README.md",
+      "bytes": 8217,
+      "rawSha256": "011aeaf3b9b4367d97ad40c14f66ead5abd18e9514991c006391b56d39c158ad"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-build.init.gradle",
+      "bytes": 3052,
+      "rawSha256": "73e72befd2b36b27ab9c0fe091333335ef9f2a1ad6493a500acdd4f79d3cf7fd"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-wallet-entry.js",
+      "bytes": 1690,
+      "rawSha256": "a4bbae73de36c9804a93e9d052a77069a4bdb81375eb89e243336da9f15e23fc"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-admin-entry.js",
+      "bytes": 1688,
+      "rawSha256": "6249a54b05cf82a577f90ef03d4b1b5a31f3614449a5ce5882d7cd8d4e0709bb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-runtime.README.md",
+      "bytes": 4195,
+      "rawSha256": "c920bd2331c54ca035627f7b326571c4708f15e4e29c686b577ea04cc7df81e5"
+    },
+    {
+      "path": "tests/native/task-journal-rn/tsconfig.json",
+      "bytes": 135,
+      "rawSha256": "d3ad32ac1a251bd874719ad0b0dc035528ba2458737f684103e5a6c39df0cb2d"
+    },
+    {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 5001,
+      "rawSha256": "cffacc149242f167098cb7bd5c22f5fec5b1fa7460c4cfc7b8b6b2ea0681123f"
+    },
+    {
+      "path": ".github/workflows/android-rn-journal-runtime.yml",
+      "bytes": 2501,
+      "rawSha256": "5a8fd2eca37656a44fab62408c4ddaded083b4c6d714defd43ec496fa1095cb4"
+    }
+  ],
+  "completeWallet": false,
+  "fundsAuthorized": false,
+  "professionalApproval": false,
+  "globalStoppedRecoveryTested": false,
+  "nativeFinancialRevalidation": false,
+  "targetVerified": true,
+  "platform": {
+    "sdk": 36,
+    "abiList": "x86_64,arm64-v8a",
+    "pageBytes": 4096
+  },
+  "failure": "Error: PUBLIC_REPORT_NOT_CREATED\n    at phase (F:\\workSpace2029\\superfast\\.build\\android-rn-journal-device-second.cjs:26:144)\n    at async F:\\workSpace2029\\superfast\\.build\\android-rn-journal-device-second.cjs:40:15",
+  "walletForeground": true,
+  "sourcesAfter": [
+    {
+      "path": "tests/native/task-journal-rn/runtime.ts",
+      "bytes": 23754,
+      "rawSha256": "b66627e77d1020a0bc96de3bcfa06e641f99008b9db6566c66009dae15c420eb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/runtime.README.md",
+      "bytes": 8217,
+      "rawSha256": "011aeaf3b9b4367d97ad40c14f66ead5abd18e9514991c006391b56d39c158ad"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-build.init.gradle",
+      "bytes": 3052,
+      "rawSha256": "73e72befd2b36b27ab9c0fe091333335ef9f2a1ad6493a500acdd4f79d3cf7fd"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-wallet-entry.js",
+      "bytes": 1690,
+      "rawSha256": "a4bbae73de36c9804a93e9d052a77069a4bdb81375eb89e243336da9f15e23fc"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-admin-entry.js",
+      "bytes": 1688,
+      "rawSha256": "6249a54b05cf82a577f90ef03d4b1b5a31f3614449a5ce5882d7cd8d4e0709bb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-runtime.README.md",
+      "bytes": 4195,
+      "rawSha256": "c920bd2331c54ca035627f7b326571c4708f15e4e29c686b577ea04cc7df81e5"
+    },
+    {
+      "path": "tests/native/task-journal-rn/tsconfig.json",
+      "bytes": 135,
+      "rawSha256": "d3ad32ac1a251bd874719ad0b0dc035528ba2458737f684103e5a6c39df0cb2d"
+    },
+    {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 5001,
+      "rawSha256": "cffacc149242f167098cb7bd5c22f5fec5b1fa7460c4cfc7b8b6b2ea0681123f"
+    },
+    {
+      "path": ".github/workflows/android-rn-journal-runtime.yml",
+      "bytes": 2501,
+      "rawSha256": "5a8fd2eca37656a44fab62408c4ddaded083b4c6d714defd43ec496fa1095cb4"
+    }
+  ],
+  "old406RawPreservedAfter": true,
+  "completedAtUtc": "2026-10-14T08:42:56.034Z"
+}

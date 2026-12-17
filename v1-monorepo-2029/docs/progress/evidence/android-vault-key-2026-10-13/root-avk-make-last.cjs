@@ -1,0 +1,10 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+let source=fs.readFileSync('.build/avk-build-final.cjs','utf8');
+source=source.replace("read(dir+'/source-review-revised.json')","read(dir+'/review-bootstrap.json')").replaceAll('classes-r3','classes-r4').replaceAll('public-cli-r3','public-cli-r4').replaceAll('actual-r3-','actual-r4-');
+source=source.replace("fs.writeFileSync(dir+'/native-validation-final.json'","fs.writeFileSync(dir+'/native-validation-completed.json'");
+source=source.replace("earlierFailures:[dir+'/native-validation.json',dir+'/native-validation-revised.json']","earlierFailures:[dir+'/native-validation.json',dir+'/native-validation-revised.json',dir+'/native-validation-final.json']");
+source=source.replace("reusedCommands:[...prior.reusedCommands,...prior.commands.slice(0,10)]","reusedCommands:prior.reusedCommands.slice(0,3),historicalPassedCommands:[...prior.reusedCommands.slice(3),...prior.commands.slice(0,10)],reuseScope:'Only unchanged tool versions/8adapterclasses and observed prior deviceABI/API;older format only untouched contract/nativeREADME. OldDEX/push/consumer compile not currentDEX evidence'");
+const argument="r.publicTestWalletIDHex=prior.publicTestWalletIDHex;";assert(source.includes(argument));source=source.replace(argument,argument+"assert(/^[0-9a-f]{32}$/.test(r.publicTestWalletIDHex)&&r.publicTestWalletIDHex!=='0'.repeat(32));");
+const run="'+r.publicTestWalletIDHex]);";assert(source.includes(run));source=source.replace(run,"'+r.publicTestWalletIDHex+' --security-continuation']);");
+source=source.replace("Only changed public consumer bootstrap compile/newDEX and fresh actual device continuation.","Only changed public test provider setup/diagnostics and security-continuation compile/newDEX/run;21 prior input guards skipped explicitly,not counted anew.");
+fs.writeFileSync('.build/avk-build-last.cjs',source,{flag:'wx'});fs.writeFileSync('docs/progress/evidence/android-vault-key-2026-10-13/root-build-third.cjs',fs.readFileSync('.build/avk-build-final.cjs'),{flag:'wx'});console.log('Prepared targeted fourth continuation');

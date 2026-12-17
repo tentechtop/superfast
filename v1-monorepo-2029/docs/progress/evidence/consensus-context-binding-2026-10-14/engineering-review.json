@@ -1,0 +1,1454 @@
+{
+  "id": "F1-F2-CONTEXT-BINDING-20261014",
+  "workPackage": "M0.04",
+  "reviewedAtUtc": "2026-10-14T03:54:49.942Z",
+  "status": "passed_scoped_evidence_association",
+  "reviewerRole": "Independent AI engineering reviewer distinct from implementation/reference/consumer author; finite review, not professional approval",
+  "method": "Read-only static review and hashes/complete parsed JSON/raw stream association; no models/suites/generation/build/behavior re-executed by reviewer.",
+  "reviewerAssociationWriterRepair": {
+    "firstObservation": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/review-association-writer-first.json",
+      "bytes": 858,
+      "rawSha256": "389cf07575b2366df6ecbedb5b4401a3dd9a563100aa08207737387575b69230"
+    },
+    "firstSource": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/review-evidence-writer-first.cjs",
+      "bytes": 18637,
+      "rawSha256": "dfba48b20dc1b31cd6a277e939d9fdb738fa67167ccb9a095ae226fea3d52914"
+    },
+    "firstObservedExit": 1,
+    "reason": "Expected human-text reference stdout but actual stdout is JSON",
+    "correction": "Complete parsed stdout counts/status/corpusSha256 association",
+    "implementationOrExpectedFactsChanged": false,
+    "reportPreviouslyWritten": false
+  },
+  "sourceReview": {
+    "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/source-review.json",
+    "bytes": 19119,
+    "rawSha256": "f9f7e085d3dbfaa66bd9f8defd051437275282c605343b1d04380c26c8b8399e"
+  },
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "bytes": 21396,
+      "rawSha256": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "bytes": 12474,
+      "rawSha256": "9106eaacb156f2fcdd86ff55f6e76a3602ec5216c463a76d1db28d4bf0a1c2b3"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "bytes": 23222,
+      "rawSha256": "b4f80a134052a1019dcf5523c6e9334b7af32d6cc7be6f36aa0b0d6478d416d9"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "bytes": 24493,
+      "rawSha256": "18900c69a4cd5c3c05ad07beeb2db8dd5d36eb2e94d42239751f12706c3b2305"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.md",
+      "bytes": 14563,
+      "rawSha256": "121c108b53c8619d66770f7b8ed74effd95a96fb201e92679e0a1dcab6bd7d0d"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-and-identity.inventory.json",
+      "bytes": 15208,
+      "rawSha256": "85ada89444a6a75b4e861e91b138291a42826710737590b1372c9b65456f1d50"
+    },
+    {
+      "path": "docs/protocol-freeze/identity-stake-wallet-integration.md",
+      "bytes": 4581,
+      "rawSha256": "8134dec45a03ebef4aba5f8a4dcce04596cac771cfc4f94adda24945bde9d3c8"
+    },
+    {
+      "path": "docs/protocol-freeze/certificate-validation-contract.json",
+      "bytes": 14396,
+      "rawSha256": "4e8e3e3c497cd919290877464551c393a9a295f90460b5c1ff45df0ab004fcd1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding.go",
+      "bytes": 6495,
+      "rawSha256": "3a0e8038cc7d0e53c345c5d4e59ff63b65f0091e96775041de8f584040e71be1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/binding_test.go",
+      "bytes": 20695,
+      "rawSha256": "877bc4c2c9f3079a4f7965f4facd003e51026cc1908a4e22deb682dc41eb9205"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextbinding/README.md",
+      "bytes": 1033,
+      "rawSha256": "669e4471b665107f2adeb1b3149ff80d66b5ee23697da69db103e04d2ee6dce9"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-context-binding.md",
+      "bytes": 5963,
+      "rawSha256": "c6fb6919112c2e39cd385962890fc56e2097f6fb43179fefced0f5d9c2d8f55f"
+    },
+    {
+      "path": "tests/vectors/encoding/context_binding_reference.py",
+      "bytes": 12330,
+      "rawSha256": "f5e411d24a4bd4e779e669b394cb4d13a4c12d2810e6be40f2d9fa31e3251e89"
+    },
+    {
+      "path": "tests/vectors/encoding/context-binding-v0.1.json",
+      "bytes": 110642,
+      "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+    },
+    {
+      "path": "tests/native/context-binding/README.md",
+      "bytes": 2572,
+      "rawSha256": "db5bae5a8897d1dc06f41edb450c098e69205072cd19ffd9df052f65c4fa211c"
+    },
+    {
+      "path": ".github/workflows/context-binding.yml",
+      "bytes": 714,
+      "rawSha256": "5e0effd073dc1ddce92fe05066597237bbcb36d955c97a63c53760bd39211e9e"
+    }
+  ],
+  "actualReports": {
+    "first": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/validation-first.json",
+      "bytes": 13168,
+      "rawSha256": "6b04c0b032dd2bbc346d91a8657402211896a72128527c39398d9b50a3c21913"
+    },
+    "resume": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/validation-resume.json",
+      "bytes": 344040,
+      "rawSha256": "1ba78101baca081045dc2162527fd743ca6e86e8b2623b11b3913a44c93c3f58"
+    },
+    "repair": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/stale-dependency-fix.json",
+      "bytes": 2001,
+      "rawSha256": "a58ff049d837fcf5a0f718ff55f3df67893f8b2eb1c27a77f9cec4642b1c230e"
+    },
+    "dependencyRevision": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/dependency-revision.json",
+      "bytes": 792,
+      "rawSha256": "9d4b121a2940ceb11c6344823bc108d9fbaec730e481ea22ca400f7407b02cde"
+    }
+  },
+  "commandObservations": [
+    {
+      "id": "new-go-format",
+      "startedAtUtc": "2026-10-14T03:45:15.823Z",
+      "completedAtUtc": "2026-10-14T03:45:15.878Z",
+      "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "args": [
+        "-l",
+        "superfas-node/internal/protocol/contextbinding/binding.go",
+        "superfas-node/internal/protocol/contextbinding/binding_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-go-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-go-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "material-format",
+      "startedAtUtc": "2026-10-14T03:45:15.880Z",
+      "completedAtUtc": "2026-10-14T03:45:16.113Z",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/consensus-state-machine.md",
+        "docs/protocol-freeze/consensus-model-spec.md",
+        "docs/protocol-freeze/handoff-contract.md",
+        "docs/protocol-freeze/recovery-contract.md",
+        "docs/protocol-freeze/encoding-and-identity.md",
+        "docs/protocol-freeze/encoding-and-identity.inventory.json",
+        "docs/protocol-freeze/identity-stake-wallet-integration.md",
+        "docs/protocol-freeze/certificate-validation-contract.json",
+        "superfas-node/internal/protocol/contextbinding/README.md",
+        "docs/protocol-freeze/consensus-context-binding.md",
+        "tests/native/context-binding/README.md",
+        ".github/workflows/context-binding.yml"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-material-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-material-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-workflow-structure",
+      "startedAtUtc": "2026-10-14T03:45:16.114Z",
+      "completedAtUtc": "2026-10-14T03:45:16.315Z",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "const fs=require('node:fs'),yaml=require('yaml'),assert=require('node:assert/strict');const w=yaml.parse(fs.readFileSync('.github/workflows/context-binding.yml','utf8')),j=w.jobs['binding-candidate'];assert.equal(j['runs-on'],'ubuntu-latest');assert.equal(j.steps.at(-1)['working-directory'],'superfas-node');assert.match(j.steps.at(-1).env.CONTEXT_BINDING_VECTORS,/context-binding-v0.1.json$/);assert.match(j.steps.at(-1).run,/vet \\.\\/internal\\/protocol\\/contextbinding/);assert.match(j.steps.at(-1).run,/test -count=1 -timeout=60s \\.\\/internal\\/protocol\\/contextbinding/);console.log('new Linux-only candidate workflow structure verified; remote CI not run');"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-workflow-structure.stdout.raw",
+        "bytes": 72,
+        "rawSha256": "092d800451d11c1d189f49d5d18d69790c6f59af9302c4d0d6005f2bc22a0b99"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-workflow-structure.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "rebound-certificate-material",
+      "startedAtUtc": "2026-10-14T03:45:16.317Z",
+      "completedAtUtc": "2026-10-14T03:45:16.534Z",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-certificate-contract.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material.stderr.raw",
+        "bytes": 180,
+        "rawSha256": "f56ac8b2836d3139379a848e42a5929244e79444d1c3bd7912cf7679dd438eed"
+      }
+    },
+    {
+      "id": "affected-material-format",
+      "startedAtUtc": "2026-10-14T03:50:19.555Z",
+      "completedAtUtc": "2026-10-14T03:50:19.738Z",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/protocol-freeze/encoding-and-identity.inventory.json",
+        "docs/protocol-freeze/certificate-validation-contract.json"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-affected-material-format.stdout.raw",
+        "bytes": 66,
+        "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-affected-material-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "rebound-certificate-material-after-fix",
+      "startedAtUtc": "2026-10-14T03:50:19.740Z",
+      "completedAtUtc": "2026-10-14T03:50:19.892Z",
+      "command": "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "args": [
+        "scripts/check-certificate-contract.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material-after-fix.stdout.raw",
+        "bytes": 319,
+        "rawSha256": "707a05aac598d34a07ba079942d5b0206e8228060be3e9c5ce08e0694dcd7941"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-rebound-certificate-material-after-fix.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "go-environment",
+      "startedAtUtc": "2026-10-14T03:50:19.899Z",
+      "completedAtUtc": "2026-10-14T03:50:20.019Z",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "env",
+        "GOVERSION",
+        "GOOS",
+        "GOARCH",
+        "CGO_ENABLED",
+        "GOROOT",
+        "GOMOD"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-go-environment.stdout.raw",
+        "bytes": 99,
+        "rawSha256": "6ca11f67e9922922e9da805793e4aa2212dd64673299bbc3c10fbe8522c83a7f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-go-environment.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "selected-dependencies",
+      "startedAtUtc": "2026-10-14T03:50:20.020Z",
+      "completedAtUtc": "2026-10-14T03:50:21.049Z",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "list",
+        "-deps",
+        "-test",
+        "-json",
+        "./internal/protocol/contextbinding"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-selected-dependencies.stdout.raw",
+        "bytes": 220996,
+        "rawSha256": "cefef0f765c8f246cad8a7d6f08a3097aeba5127b0ffac8acd3530d756d50c03"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-selected-dependencies.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-package-vet",
+      "startedAtUtc": "2026-10-14T03:50:21.130Z",
+      "completedAtUtc": "2026-10-14T03:50:21.947Z",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "vet",
+        "./internal/protocol/contextbinding"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-package-vet.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-package-vet.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "new-linux-build",
+      "startedAtUtc": "2026-10-14T03:50:21.949Z",
+      "completedAtUtc": "2026-10-14T03:50:23.245Z",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "test",
+        "-c",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\context-binding-1791949819540\\context_binding_linux.test",
+        "./internal/protocol/contextbinding"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-linux-build.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-linux-build.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "elf-metadata",
+      "startedAtUtc": "2026-10-14T03:50:23.261Z",
+      "completedAtUtc": "2026-10-14T03:50:23.386Z",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "version",
+        "-m",
+        "F:\\workSpace2029\\superfast\\.build\\context-binding-1791949819540\\context_binding_linux.test"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-elf-metadata.stdout.raw",
+        "bytes": 342,
+        "rawSha256": "99360d66b64cab8c1787d3f5bfe67bcece1818a6e74aa9df441c39196eed8748"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-elf-metadata.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "linux-private-directory",
+      "startedAtUtc": "2026-10-14T03:50:23.388Z",
+      "completedAtUtc": "2026-10-14T03:50:25.372Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/mkdir",
+        "-m",
+        "0700",
+        "/tmp/superfast-context-binding-1791949819540"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-private-directory.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-private-directory.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "linux-copy-elf",
+      "startedAtUtc": "2026-10-14T03:50:25.374Z",
+      "completedAtUtc": "2026-10-14T03:50:25.550Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/install",
+        "-m",
+        "0755",
+        "/mnt/f/workSpace2029/superfast/.build/context-binding-1791949819540/context_binding_linux.test",
+        "/tmp/superfast-context-binding-1791949819540/consumer"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-copy-elf.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-copy-elf.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "linux-elf-hash",
+      "startedAtUtc": "2026-10-14T03:50:25.553Z",
+      "completedAtUtc": "2026-10-14T03:50:25.722Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/sha256sum",
+        "/tmp/superfast-context-binding-1791949819540/consumer"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-elf-hash.stdout.raw",
+        "bytes": 120,
+        "rawSha256": "39d204f192afef03d0fabca446320e15151fbeed941887b4000cc355fa981464"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-elf-hash.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "linux-kernel",
+      "startedAtUtc": "2026-10-14T03:50:25.725Z",
+      "completedAtUtc": "2026-10-14T03:50:25.889Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/uname",
+        "-r"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-kernel.stdout.raw",
+        "bytes": 34,
+        "rawSha256": "600c01e56d5afd93f0ecd74ff4ebb5ef91623d779bbba04388a866c3b581fc92"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-kernel.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "linux-uid",
+      "startedAtUtc": "2026-10-14T03:50:25.893Z",
+      "completedAtUtc": "2026-10-14T03:50:26.059Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-uid.stdout.raw",
+        "bytes": 2,
+        "rawSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-linux-uid.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "new-linux-consumer",
+      "startedAtUtc": "2026-10-14T03:50:26.067Z",
+      "completedAtUtc": "2026-10-14T03:50:26.225Z",
+      "command": "C:/Windows/System32/wsl.exe",
+      "args": [
+        "--distribution",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/env",
+        "CONTEXT_BINDING_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/encoding/context-binding-v0.1.json",
+        "/tmp/superfast-context-binding-1791949819540/consumer",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=60s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "stdout": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-linux-consumer.stdout.raw",
+        "bytes": 11360,
+        "rawSha256": "c50ce1123bbca9ebc12b49e4be812582f2a0e0c10cd231aabc36d7b0a02b8bdc"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-new-linux-consumer.stderr.raw",
+        "bytes": 132,
+        "rawSha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    }
+  ],
+  "failureAndRepair": {
+    "firstResult": "failed",
+    "firstObservedExits": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "firstGoBehaviorReached": false,
+    "resumeObservedExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "previousPassedCommandsNotRepeated": 3,
+    "inventoryFixDelta": [
+      {
+        "path": "$.sources[0].sha256",
+        "before": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f",
+        "after": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85"
+      }
+    ],
+    "certificateFixDelta": [
+      {
+        "path": "$.dependencyBindings[0].sha256",
+        "before": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f",
+        "after": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85"
+      }
+    ],
+    "certificateTotalDelta": [
+      {
+        "path": "$.dependencyBindings[0].sha256",
+        "before": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f",
+        "after": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85"
+      },
+      {
+        "path": "$.dependencyBindings[1].sha256",
+        "before": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1",
+        "after": "8f7478cfe021625da220c4baec9ee5750c8f93beea7d7a131186c24236564299"
+      }
+    ],
+    "firstRepairHelper": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/dependency-fix-first-helper.snapshot",
+      "bytes": 2545,
+      "rawSha256": "cba473f8ef304bc9bbed9e3fae8b4dfc6b0587fd925d8182a72dc11d80464543"
+    },
+    "firstRepairHelperToolObservation": {
+      "chunk": "f1d907",
+      "exit": 1,
+      "reason": "Wrong 350-artifact lookup for protocol-v1; TypeError before JSON mutation"
+    },
+    "correctedRepairHelperToolObservation": {
+      "chunk": "038f4d",
+      "exit": 0,
+      "reason": "Used 538-entry normalized source baseline"
+    },
+    "helperObservationRawCommandStreamsSaved": false
+  },
+  "normalizedProtocolBaseline": {
+    "snapshot": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/handoff-baseline-observed-before-sync.snapshot",
+      "bytes": 87307,
+      "rawSha256": "412abca2cd4c88c6693d549d12ac85bf95d9aa4c9b769f0050a23aa4bd8519ea"
+    },
+    "capturedAtField": "2026-10-14T03:21:18.798Z",
+    "snapshotFileCopiedAfterBatchEditsBeforeFirstSync": true,
+    "entryCount": 538,
+    "recomputedSourceDigest": "8dab49ad22fda18ae36836d2a9c2509eed7c3bc29e8c1b5251e26a2ecc31a465",
+    "protocolEntry": {
+      "path": "docs/protocol-v1.md",
+      "sha256": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85"
+    },
+    "currentLF": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85",
+    "currentRaw": {
+      "path": "docs/protocol-v1.md",
+      "bytes": 44484,
+      "rawSha256": "c885b4781567e3021e7ac6246cb1fac45e7460004e7cb94cd785fb0e1ddd0d85"
+    },
+    "prebatchRawSeparatelyObserved": false,
+    "in350FreezeArtifacts": false
+  },
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/start.json",
+      "bytes": 89376,
+      "rawSha256": "f5d18affc26be28d15bb285fb2adde2df63624546307e81840f5eef06273ebf2"
+    },
+    "registeredBaselineCount": 350,
+    "revisedCount": 8,
+    "rawPreservedCount": 342,
+    "listDigest": "0c316553c66199cef9ea06d7542ca4966512410a730ae0de9e39a0c755467f28",
+    "allRawChecked": true
+  },
+  "linux": {
+    "binary": {
+      "path": ".build/context-binding-1791949819540/context_binding_linux.test",
+      "bytes": 4884935,
+      "rawSha256": "fa8177317c2b7226028ce2b8ad66d9d990200054bf4e50f6629ec1fef8cdc082"
+    },
+    "elf": {
+      "class": "ELF64",
+      "machine": 62,
+      "endianness": "little",
+      "platform": "Linux amd64"
+    },
+    "goVersion": "go1.24.6",
+    "distribution": "Ubuntu-22.04",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "uid": "0",
+    "selectedEnvironment": {
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOPROXY": "off"
+    },
+    "actualLinuxEnvironment": {
+      "CONTEXT_BINDING_VECTORS": "/mnt/f/workSpace2029/superfast/tests/vectors/encoding/context-binding-v0.1.json"
+    },
+    "uniqueNewBuild": 1,
+    "uniqueNewExecution": 1
+  },
+  "actualTestCounts": {
+    "passed": 72,
+    "failed": 0,
+    "skipped": 0,
+    "topLevel": 3,
+    "fixedCases": 61,
+    "detachedCases": 5,
+    "concurrentPhases": 3,
+    "ordinaryConsumersPerPhase": 32,
+    "raceDetectorRun": false
+  },
+  "independentReference": {
+    "command": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/reference-command.json",
+      "bytes": 4028,
+      "rawSha256": "7cecacf181e723dd7db418e8633c51b0c1b42571b117b64210fddaaf9b88271b"
+    },
+    "report": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/reference-generation.json",
+      "bytes": 2784,
+      "rawSha256": "11ad67d5cbc568265a9c67240721676d1adc13a592e2a880e355dcba3c5729a6"
+    },
+    "stdout": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/reference-stdout.raw",
+      "bytes": 205,
+      "rawSha256": "a606f6505274b49aa35fbec0ea21ac29bb6008fc8277d0946c3270c12f11f06c"
+    },
+    "stderr": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/reference-stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corpus": {
+      "path": "tests/vectors/encoding/context-binding-v0.1.json",
+      "bytes": 110642,
+      "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+    },
+    "originalCorpus": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/generated-corpus-original.snapshot",
+      "bytes": 110642,
+      "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+    },
+    "counts": {
+      "cases": 61,
+      "completePositiveProjections": 5,
+      "refusals": 56,
+      "literalAssertions": 8
+    },
+    "scope": {
+      "candidateOnly": true,
+      "authority": "none",
+      "contextAuthenticated": false,
+      "membershipVerified": false,
+      "signatureVerified": false,
+      "quorumVerified": false,
+      "finalityVerified": false,
+      "fundsAuthorized": false,
+      "votingAuthorized": false,
+      "newImplementationRead": false,
+      "oldSuitesExecuted": false,
+      "nodeOrGoExecuted": false,
+      "realCertificateOrClockVerified": false
+    },
+    "inputBindings": [
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\encoding\\context_binding_reference.py",
+        "bytes": 12330,
+        "rawSha256": "f5e411d24a4bd4e779e669b394cb4d13a4c12d2810e6be40f2d9fa31e3251e89"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\encoding\\context-binding-v0.1.json",
+        "bytes": 110642,
+        "rawSha256": "68e2d108e7e8104a021e99060db146a393137002010e86662757dd29d92c3bed"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\consensus-context-binding.md",
+        "bytes": 5963,
+        "rawSha256": "c6fb6919112c2e39cd385962890fc56e2097f6fb43179fefced0f5d9c2d8f55f"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\encoding-layouts-v1.md",
+        "bytes": 6154,
+        "rawSha256": "a72ece17918c6e6219478cde79cbc349426f262c59bdb575b2f5785b926efd7a"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\consensus-identity-v1.md",
+        "bytes": 5438,
+        "rawSha256": "82f63053bfcec96dc9fd86f5dc1e94a84b6b09844db7f06061e8c84f24f4aa9e"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\encoding\\context-v0.1.json",
+        "bytes": 13355,
+        "rawSha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\encoding\\context-ids-v0.1.json",
+        "bytes": 5158,
+        "rawSha256": "dae861037d0b8350a1944a4629dd4a13eb4e8ca66a23c925f53fb0057613d5b2"
+      }
+    ],
+    "tool": {
+      "path": "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+      "bytes": 107312,
+      "rawSha256": "d41bad46673f64e0d02f23797f53f90ccf60f27d6eda8d86dd2d4bbeae5a858c"
+    },
+    "caseAssociations": [
+      {
+        "id": "prepare-full-distinct-given-context",
+        "operation": "prepare",
+        "expectedOK": true,
+        "errorCode": null,
+        "projectionFields": [
+          "valueHex",
+          "value",
+          "propositionID",
+          "meaning",
+          "trust"
+        ],
+        "actualPassName": "TestIndependentContextBindings/prepare-full-distinct-given-context"
+      },
+      {
+        "id": "commit-full-distinct-linked-given-context",
+        "operation": "commit",
+        "expectedOK": true,
+        "errorCode": null,
+        "projectionFields": [
+          "valueHex",
+          "value",
+          "propositionID",
+          "meaning",
+          "trust",
+          "prepareHex",
+          "prepare",
+          "preparePropositionID"
+        ],
+        "actualPassName": "TestIndependentContextBindings/commit-full-distinct-linked-given-context"
+      },
+      {
+        "id": "exit-full-distinct-given-context",
+        "operation": "exit",
+        "expectedOK": true,
+        "errorCode": null,
+        "projectionFields": [
+          "valueHex",
+          "value",
+          "propositionID",
+          "meaning",
+          "trust"
+        ],
+        "actualPassName": "TestIndependentContextBindings/exit-full-distinct-given-context"
+      },
+      {
+        "id": "all-zero-syntax-given-is-not-authenticated",
+        "operation": "prepare",
+        "expectedOK": true,
+        "errorCode": null,
+        "projectionFields": [
+          "valueHex",
+          "value",
+          "propositionID",
+          "meaning",
+          "trust"
+        ],
+        "actualPassName": "TestIndependentContextBindings/all-zero-syntax-given-is-not-authenticated"
+      },
+      {
+        "id": "maximum-u64-context-view-linked-commit",
+        "operation": "commit",
+        "expectedOK": true,
+        "errorCode": null,
+        "projectionFields": [
+          "valueHex",
+          "value",
+          "propositionID",
+          "meaning",
+          "trust",
+          "prepareHex",
+          "prepare",
+          "preparePropositionID"
+        ],
+        "actualPassName": "TestIndependentContextBindings/maximum-u64-context-view-linked-commit"
+      },
+      {
+        "id": "prepare-given-mismatch-networkID",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-networkID"
+      },
+      {
+        "id": "prepare-given-mismatch-chainIDLE",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-chainIDLE"
+      },
+      {
+        "id": "prepare-given-mismatch-genesisHash",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-genesisHash"
+      },
+      {
+        "id": "prepare-given-mismatch-height",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-height"
+      },
+      {
+        "id": "prepare-given-mismatch-rulesDigest",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-rulesDigest"
+      },
+      {
+        "id": "prepare-given-mismatch-setDigest",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-setDigest"
+      },
+      {
+        "id": "prepare-given-mismatch-parentHash",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-given-mismatch-parentHash"
+      },
+      {
+        "id": "commit-given-mismatch-networkID",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-networkID"
+      },
+      {
+        "id": "commit-given-mismatch-chainIDLE",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-chainIDLE"
+      },
+      {
+        "id": "commit-given-mismatch-genesisHash",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-genesisHash"
+      },
+      {
+        "id": "commit-given-mismatch-height",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-height"
+      },
+      {
+        "id": "commit-given-mismatch-rulesDigest",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-rulesDigest"
+      },
+      {
+        "id": "commit-given-mismatch-setDigest",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-setDigest"
+      },
+      {
+        "id": "commit-given-mismatch-parentHash",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-given-mismatch-parentHash"
+      },
+      {
+        "id": "exit-given-mismatch-networkID",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-networkID"
+      },
+      {
+        "id": "exit-given-mismatch-chainIDLE",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-chainIDLE"
+      },
+      {
+        "id": "exit-given-mismatch-genesisHash",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-genesisHash"
+      },
+      {
+        "id": "exit-given-mismatch-height",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-height"
+      },
+      {
+        "id": "exit-given-mismatch-rulesDigest",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-rulesDigest"
+      },
+      {
+        "id": "exit-given-mismatch-setDigest",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-setDigest"
+      },
+      {
+        "id": "exit-given-mismatch-parentHash",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-given-mismatch-parentHash"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-networkID",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-networkID"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-chainIDLE",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-chainIDLE"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-genesisHash",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-genesisHash"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-height",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-height"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-rulesDigest",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-rulesDigest"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-setDigest",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-setDigest"
+      },
+      {
+        "id": "commit-prepare-context-only-mismatch-parentHash",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-prepare-context-only-mismatch-parentHash"
+      },
+      {
+        "id": "commit-link-view-mismatch",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "LINK_VIEW",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-link-view-mismatch"
+      },
+      {
+        "id": "commit-link-block-mismatch",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "LINK_BLOCK",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-link-block-mismatch"
+      },
+      {
+        "id": "commit-link-prepare-id-mismatch",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "LINK_PREPARE_ID",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-link-prepare-id-mismatch"
+      },
+      {
+        "id": "commit-link-exit-id-is-not-prepare-id",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "LINK_PREPARE_ID",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-link-exit-id-is-not-prepare-id"
+      },
+      {
+        "id": "prepare-short-header",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-short-header"
+      },
+      {
+        "id": "prepare-wrong-domain",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_DOMAIN",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-wrong-domain"
+      },
+      {
+        "id": "prepare-unknown-version",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_VERSION",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-unknown-version"
+      },
+      {
+        "id": "prepare-wrong-phase",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_PURPOSE",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-wrong-phase"
+      },
+      {
+        "id": "prepare-truncated-complete-object",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-truncated-complete-object"
+      },
+      {
+        "id": "prepare-malformed-suffix",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_TRAILING",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-malformed-suffix"
+      },
+      {
+        "id": "prepare-over-max-budget",
+        "operation": "prepare",
+        "expectedOK": false,
+        "errorCode": "PREPARE_LIMIT_INPUT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/prepare-over-max-budget"
+      },
+      {
+        "id": "commit-short-header",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-short-header"
+      },
+      {
+        "id": "commit-wrong-domain",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_DOMAIN",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-wrong-domain"
+      },
+      {
+        "id": "commit-unknown-version",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_VERSION",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-unknown-version"
+      },
+      {
+        "id": "commit-wrong-phase",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_PURPOSE",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-wrong-phase"
+      },
+      {
+        "id": "commit-truncated-complete-object",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-truncated-complete-object"
+      },
+      {
+        "id": "commit-malformed-suffix",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_LIMIT_INPUT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-malformed-suffix"
+      },
+      {
+        "id": "commit-over-max-budget",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_LIMIT_INPUT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/commit-over-max-budget"
+      },
+      {
+        "id": "exit-short-header",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-short-header"
+      },
+      {
+        "id": "exit-wrong-domain",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_DOMAIN",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-wrong-domain"
+      },
+      {
+        "id": "exit-unknown-version",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_VERSION",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-unknown-version"
+      },
+      {
+        "id": "exit-wrong-phase",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_PURPOSE",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-wrong-phase"
+      },
+      {
+        "id": "exit-truncated-complete-object",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_TRUNCATED",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-truncated-complete-object"
+      },
+      {
+        "id": "exit-malformed-suffix",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_TRAILING",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-malformed-suffix"
+      },
+      {
+        "id": "exit-over-max-budget",
+        "operation": "exit",
+        "expectedOK": false,
+        "errorCode": "EXIT_LIMIT_INPUT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/exit-over-max-budget"
+      },
+      {
+        "id": "priority-commit-domain-before-prepare-domain",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "COMMIT_DOMAIN",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/priority-commit-domain-before-prepare-domain"
+      },
+      {
+        "id": "priority-prepare-version-before-expected-commit-context",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "PREPARE_VERSION",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/priority-prepare-version-before-expected-commit-context"
+      },
+      {
+        "id": "priority-whole-context-before-all-link-errors",
+        "operation": "commit",
+        "expectedOK": false,
+        "errorCode": "EXPECTED_CONTEXT",
+        "projectionFields": [],
+        "actualPassName": "TestIndependentContextBindings/priority-whole-context-before-all-link-errors"
+      }
+    ]
+  },
+  "selectedMetadataAssociation": {
+    "toolCount": 4,
+    "toolBindings": [
+      {
+        "path": "F:/DependencyLibrary/golang/bin/go.exe",
+        "bytes": 14689792,
+        "rawSha256": "65839ac908894ff5dd762d8ed40162990b99a1794a2f6af2535ee61cb81d1306"
+      },
+      {
+        "path": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "bytes": 3266560,
+        "rawSha256": "730a2e1c98e04e7c3711c4d83dd575365f00ba27e8739d895a69be706cbf7fa5"
+      },
+      {
+        "path": "C:/Windows/System32/wsl.exe",
+        "bytes": 200704,
+        "rawSha256": "4d72baae271c9c282bad0ef5ddadce577e8fabcd9a33f6765df34945b957bc7b"
+      },
+      {
+        "path": "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "bytes": 92279112,
+        "rawSha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3"
+      }
+    ],
+    "selectedProviderCount": 806,
+    "selectedProviderListDigest": "6e8b1474e40de274b8ca08e110e37eccd199fa063094e796885b133d5b84e949",
+    "beforeAfterRawEqual": true,
+    "currentRawChecked": true,
+    "compilerReadTrace": false,
+    "allListedFilesCompiledClaim": false,
+    "oldDependencyTestSourcesIncluded": false,
+    "selectionRawStream": {
+      "path": "docs/progress/evidence/consensus-context-binding-2026-10-14/actual-selected-dependencies.stdout.raw",
+      "bytes": 220996,
+      "rawSha256": "cefef0f765c8f246cad8a7d6f08a3097aeba5127b0ffac8acd3530d756d50c03"
+    }
+  },
+  "certificateMaterialObservation": {
+    "result": "passed",
+    "scope": "draft-material-consistency-only",
+    "ready": false,
+    "cryptoCasesExecuted": 0,
+    "plannedCases": 48,
+    "gatesNotRun": 8,
+    "blockingOpenItems": 8,
+    "independentReview": "not_run",
+    "professionalReview": "not_run",
+    "sources": {
+      "rawSources": 7,
+      "dependenciesLF": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "exact-current-sources",
+      "observation": "All 16 source bindings match source-review and actual resume before/after snapshots. The first attempt preserved its 16 before/after bindings; only the two explicitly repaired dependency JSONs differ between attempts.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "preserved-first-material-failure",
+      "observation": "First report and raw streams retain [0,0,0,1], stopping at material dependency consistency before any Go environment/vet/build/consumer. Resume contains 13 zero exits, repeats only affected two-JSON formatting/material gate, and then one new vet/build/Linux consumer. It is not an all-commands-first-pass claim.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "dependency-fix-and-baseline",
+      "observation": "Independent parsed comparison verifies each repair changes one existing protocol-v1 digest only. The later copied still-unsynced baseline contains 538 entries; its recomputed 8dab49ad22fda18ae36836d2a9c2509eed7c3bc29e8c1b5251e26a2ecc31a465 digest matches start, and its protocol-v1 LF entry matches current source. Snapshot copy occurred after edits, not a newly claimed prebatch raw capture; protocol-v1 is outside 350 freeze artifacts.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "old-certificate-no-crypto-replay",
+      "observation": "Relative to original certificate JSON, only F1 and protocol-v1 digest fields changed; material version 0.1.0, all BLS/layout/policy/case/source fields are equal. Actual material gate reports ready=false, 0 crypto cases executed, 8 gates/open items outstanding. It does not validate signatures or reopen old BLS suites.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "fixed-reference-provenance",
+      "observation": "Root once-generated independent Python command exits 0 with both raw streams and unchanged source/tool bindings. All 61 facts (5 complete positives/56 refusals) and 8 literal anchors associate to unchanged original 110642-byte corpus. Python used written layout plus old fixed bytes/IDs, not new Go or old tests/crypto. Reviewer parsed/hashes these saved facts without regenerating.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "real-linux-executable",
+      "observation": "Exactly one new Linux amd64 test ELF build and one execution under Ubuntu-22.04/WSL kernel 6.18.33.2 and UID 0. ELF header, go1.24.6 metadata and Linux sha256sum match the 4884935-byte fa817731...c082 artifact. WSL stderr notice bytes remain intact; observed exit codes are 0. This is isolated new-package execution, not production consensus or Android/iOS acceptance.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "complete-consumer-and-refusal-results",
+      "observation": "Actual stdout has 72 PASS, 0 FAIL/SKIP: 3 top-level, every 61 exact fixed case ID, 5 detached positive projections and 3 concurrent phase subtests. Source inspection confirms complete 7-context-field/typed value/raw bytes/IDs/Meaning/Trust comparison, strict required maps/unknown-field/EOF/u64/hex, failure zero-handle/zero-projection assertions, and detached input/snapshot values. These checks are limited to the hash-bound fixed corpus; loader does not hard-code 61 required future facts.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "concurrency-and-immutable-givens",
+      "observation": "32 independent ordinary calls per phase (96 calls) use distinct caller copies and compare complete projections. No race detector, concurrent writer permission, durability, network/timer, performance or broad concurrency guarantee is claimed.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "selected-tool-and-provider-association",
+      "observation": "Four root tool binaries and 806 selected go-list provider metadata bindings compare exactly before/after and to current raw contents. Old dependency test sources are excluded from this selected binding list. Metadata hashes do not establish compiler read traces, that every file compiled, or old-suite execution.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "historical-protection-and-ci",
+      "observation": "All 342 unaffected registered freeze artifacts remain raw-identical to 350-entry start; the 8 intended norm revisions are separately bound to original snapshots. Old six-field abstract models/results retain original provenance. New Ubuntu workflow has a saved local structure observation only; remote CI was not run, existing workflow is protected, Windows deliverables remain cancelled.",
+      "status": "associated_no_unresolved_finding"
+    },
+    {
+      "id": "authority-scope",
+      "observation": "Current F1/model v0.1.2 seven-field normative correction and three-proposition equality/link composition remain draft. Snapshot presence/equal bytes/IDs authenticate neither expected context nor signer/set/TC/QC; no voting/finality/funds/main-entry rights or professional approval are granted, and CI-01 is still open.",
+      "status": "associated_no_unresolved_finding"
+    }
+  ],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "productionEntryConnected": false,
+  "contextAuthenticated": false,
+  "membershipVerified": false,
+  "signatureVerified": false,
+  "quorumVerified": false,
+  "finalityVerified": false,
+  "fundsAuthorized": false,
+  "votingAuthorized": false,
+  "wholeCI01Closed": false,
+  "oldModelsUpgraded": false,
+  "oldSuitesReplayed": false,
+  "reviewerBehaviorTestsExecuted": false,
+  "remoteCIExecuted": false,
+  "remaining": "F1/F2 remain draft; complete authenticated historical context/all nine message families and concrete model/crypto/transport composition, TC/QC/stake/Safe1/native signing, live chain/node/wallet funds, additional platforms and professional review are not established by this batch."
+}

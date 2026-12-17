@@ -1,0 +1,18 @@
+const fs = require('node:fs'), crypto = require('node:crypto');
+const dir = __dirname, root = process.cwd();
+const read = p => JSON.parse(fs.readFileSync(p));
+const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const lf = p => { const b = fs.readFileSync(p), s = b.toString('utf8'); return crypto.createHash('sha256').update(!s.includes('\0') && Buffer.from(s).equals(b) ? s.replaceAll('\r\n', '\n') : b).digest('hex'); };
+if (fs.existsSync(dir + '/scope.json')) throw Error('already prepared');
+const base = read('docs/progress/source-snapshot.json');
+for (const e of base.entries) if (lf(e.path) !== e.sha256) throw Error('source drift ' + e.path);
+for (const [p, n] of [['docs/progress/source-snapshot.json', 'source-snapshot-before.json'], ['docs/protocol-freeze/manifest.json', 'manifest-before.json'], ['docs/progress/current.json', 'current-before.json']]) fs.copyFileSync(p, dir + '/' + n, fs.constants.COPYFILE_EXCL);
+const paths = ['superfast-admin/App.tsx', 'superfast-admin/android/settings.gradle', 'superfast-admin/android/app/build.gradle', 'superfast-admin/android/app/src/main/java/com/superfastadmin/MainApplication.kt'];
+const preimages = paths.map(path => { const snapshot = dir + '/' + path.split('/').at(-1) + '.before'; fs.copyFileSync(path, snapshot, fs.constants.COPYFILE_EXCL); return { path, snapshot: snapshot.slice(root.length + 1).replaceAll('\\', '/'), sha256: sha(path) }; });
+fs.writeFileSync(dir + '/preimages.json', JSON.stringify(preimages, null, 2) + '\n');
+fs.writeFileSync(dir + '/scope.json', JSON.stringify({ dispatch: 'MANAGER-WALLET-011', paths, sourceCount: base.entries.length, reusedWallet010Closure: '404990d7911c00302fff95c751171fe88ef3d2c1d6b277ddb197334ab4af2d9d', sharedNativeWalletAndAIUnchanged: true, deviceOperations: false, ADB: 'not_run;010 offline is historical only', apk: 'not_built', validation: 'affected admin TS/lint/Metro/Hermes plus cached offline Kotlin/manifest;old library/JNI reuse;no old public suites/race/015', F001: 'open' }, null, 2) + '\n');
+const c = read('docs/progress/current.json'); c.updatedAt = new Date().toISOString();
+c.collaboration.coordinatorBatch = { id: 'ADMIN-OBSERVATION-INTEGRATION-20261016', dispatch: 'MANAGER-WALLET-011', status: 'in_progress_bounded_readonly_admin_route_no_device_or_apk', evidence: 'docs/progress/evidence/admin-observation-integration-2026-10-16', milestoneCompleted: false, productFundingEnabled: false };
+c.resume.step = '011在Android管理端我的钱包接复用的只读状态页，独立Modal/退出卸载/工作区与后台active门控；只改4个admin接线源和所属交接资料。原shared/native/wallet/AI保持，不操作设备、不构建APK，原库/JNI适用缓存复用，F001/015/冻结/资金保持。';
+fs.writeFileSync('docs/progress/current.json', JSON.stringify(c, null, 2) + '\n');
+console.log(JSON.stringify({ baseline: base.entries.length, preimages: preimages.length, deviceOperations: false }));

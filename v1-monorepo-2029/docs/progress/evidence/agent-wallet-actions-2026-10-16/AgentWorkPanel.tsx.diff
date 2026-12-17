@@ -1,0 +1,245 @@
+diff --git a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AgentWorkPanel.tsx.before b/packages/wallet-ui/src/AgentWorkPanel.tsx
+index 4b30ba7..26f5cff 100644
+--- a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AgentWorkPanel.tsx.before
++++ b/packages/wallet-ui/src/AgentWorkPanel.tsx
+@@ -1,13 +1,23 @@
+-import { useState } from 'react';
++import { useMemo, useState } from 'react';
+ import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+-import { agentColors as c } from './agentTheme';
++import { agentColors, type WalletAppearance } from './agentTheme';
++import { colors as studioColors } from './theme';
++import { AgentWalletActionCards } from './AgentWalletActionCards';
+ import type { AiChatView } from './AiChatPanel';
+ import type { Source } from './agentWork';
+ import { safeSourceUrl } from './agentWork';
+ import { PagedText } from './PagedText';
+ import { Button } from './Button';
+ 
+-export function WorkSources({ sources }: { sources: Source[] }) {
++export function WorkSources({
++  sources,
++  appearance = 'agent',
++}: {
++  sources: Source[];
++  appearance?: WalletAppearance;
++}) {
++  const palette = appearance === 'agent' ? agentColors : studioColors;
++  const styles = useMemo(() => createStyles(palette), [palette]);
+   const [failed, setFailed] = useState(false);
+   if (!sources.length) return null;
+   return (
+@@ -31,7 +41,15 @@ export function WorkSources({ sources }: { sources: Source[] }) {
+     </View>
+   );
+ }
+-export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
++export function AgentWorkPanel({
++  chat,
++  appearance = 'agent',
++}: {
++  chat: AiChatView;
++  appearance?: WalletAppearance;
++}) {
++  const palette = appearance === 'agent' ? agentColors : studioColors;
++  const styles = useMemo(() => createStyles(palette), [palette]);
+   const [open, setOpen] = useState(false);
+   const [memoryId, setMemoryId] = useState<string | null>(null);
+   const [page, setPage] = useState(0);
+@@ -41,14 +59,30 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+     memories = data?.memories ?? [];
+   const pages = Math.max(1, Math.ceil(tasks.length / 10)),
+     selected = Math.min(page, pages - 1);
++  const walletActions = tasks.flatMap((t) => t.walletActions ?? []);
+   const labels = {
+     paused: '可继续',
+     running: '可继续',
+     awaiting_confirmation: '待确认记忆',
+-    completed: '已完成',
++    completed: '回复已结束',
+   };
+   return (
+     <View style={styles.group}>
++      <AgentWalletActionCards
++        actions={walletActions}
++        disabled={disabled}
++        appearance={appearance}
++        onOpen={chat.work.openWallet}
++        onInspect={chat.work.inspectWalletAction}
++        onCancel={(id) => {
++          const action = walletActions.find((a) => a.id === id);
++          if (action) chat.work.cancelWalletAction(action.taskId, id);
++        }}
++        onResume={(id) => {
++          const action = walletActions.find((a) => a.id === id);
++          if (action) chat.work.resumeWalletAction(action.taskId, id);
++        }}
++      />
+       <Pressable
+         accessibilityRole="button"
+         accessibilityState={{ expanded: open }}
+@@ -65,7 +99,18 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+           <Text style={styles.muted}>
+             保存在本机。使用记忆时，内容会交给你选择的模型。资金执行暂未开放。
+           </Text>
+-          {!data && <Text style={styles.muted}>本机资料尚未读取</Text>}
++          {!data && (
++            <>
++              <Text style={styles.muted}>本机资料尚未读取</Text>
++              <Button
++                appearance={appearance}
++                label="重新读取"
++                secondary
++                disabled={disabled}
++                onPress={chat.work.reload}
++              />
++            </>
++          )}
+           {tasks
+             .slice()
+             .reverse()
+@@ -73,11 +118,11 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+             .map((task) => (
+               <View key={task.id} style={styles.card}>
+                 <Text style={styles.muted}>{labels[task.status]}</Text>
+-                <PagedText text={task.prompt} appearance="agent" style={styles.body} />
++                <PagedText text={task.prompt} appearance={appearance} style={styles.body} />
+                 {task.notes.map((note) => (
+                   <View key={note.id} style={styles.group}>
+                     <Text style={styles.title}>{note.title}</Text>
+-                    <PagedText text={note.content} appearance="agent" style={styles.body} />
++                    <PagedText text={note.content} appearance={appearance} style={styles.body} />
+                   </View>
+                 ))}
+                 {task.proposal && (
+@@ -86,18 +131,18 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+                     <Text style={styles.body}>{task.proposal.title}</Text>
+                     <PagedText
+                       text={task.proposal.content}
+-                      appearance="agent"
++                      appearance={appearance}
+                       style={styles.body}
+                     />
+                     <View style={styles.row}>
+                       <Button
+-                        appearance="agent"
++                        appearance={appearance}
+                         label="保存记忆"
+                         disabled={disabled}
+                         onPress={() => chat.work.decide(task.id, true)}
+                       />
+                       <Button
+-                        appearance="agent"
++                        appearance={appearance}
+                         label="不保存"
+                         secondary
+                         disabled={disabled}
+@@ -106,18 +151,18 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+                     </View>
+                   </View>
+                 )}
+-                <WorkSources sources={task.sources} />
++                <WorkSources sources={task.sources} appearance={appearance} />
+                 <View style={styles.row}>
+                   {task.status !== 'completed' && task.status !== 'awaiting_confirmation' && (
+                     <Button
+-                      appearance="agent"
++                      appearance={appearance}
+                       label="继续任务"
+                       disabled={disabled}
+                       onPress={() => chat.work.resume(task.id)}
+                     />
+                   )}
+                   <Button
+-                    appearance="agent"
++                    appearance={appearance}
+                     label="删除工作"
+                     secondary
+                     disabled={disabled}
+@@ -138,7 +183,7 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+           {pages > 1 && (
+             <View style={styles.row}>
+               <Button
+-                appearance="agent"
++                appearance={appearance}
+                 label="上一页"
+                 disabled={selected === 0}
+                 secondary
+@@ -148,7 +193,7 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+                 {selected + 1} / {pages}
+               </Text>
+               <Button
+-                appearance="agent"
++                appearance={appearance}
+                 label="下一页"
+                 disabled={selected === pages - 1}
+                 secondary
+@@ -168,9 +213,9 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+               </Pressable>
+               {memoryId === memory.id && (
+                 <>
+-                  <PagedText text={memory.content} appearance="agent" style={styles.body} />
++                  <PagedText text={memory.content} appearance={appearance} style={styles.body} />
+                   <Button
+-                    appearance="agent"
++                    appearance={appearance}
+                     label="删除记忆"
+                     secondary
+                     disabled={disabled}
+@@ -197,29 +242,30 @@ export function AgentWorkPanel({ chat }: { chat: AiChatView }) {
+     </View>
+   );
+ }
+-const styles = StyleSheet.create({
+-  group: { gap: 10 },
+-  heading: {
+-    minHeight: 44,
+-    gap: 8,
+-    paddingVertical: 10,
+-    flexDirection: 'row',
+-    alignItems: 'center',
+-    flexWrap: 'wrap',
+-    justifyContent: 'space-between',
+-  },
+-  title: { fontSize: 16, fontWeight: '600', color: c.text },
+-  muted: { fontSize: 12, lineHeight: 18, color: c.secondaryText },
+-  body: { fontSize: 15, lineHeight: 23, color: c.text },
+-  card: {
+-    borderRadius: 16,
+-    borderWidth: 1,
+-    borderColor: c.border,
+-    backgroundColor: c.surface,
+-    padding: 14,
+-    gap: 12,
+-  },
+-  row: { gap: 10, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+-  source: { color: c.accent, fontSize: 14, textDecorationLine: 'underline' },
+-  link: { gap: 4, minHeight: 44, paddingVertical: 8 },
+-});
++const createStyles = (c: typeof agentColors | typeof studioColors) =>
++  StyleSheet.create({
++    group: { gap: 10 },
++    heading: {
++      minHeight: 44,
++      gap: 8,
++      paddingVertical: 10,
++      flexDirection: 'row',
++      alignItems: 'center',
++      flexWrap: 'wrap',
++      justifyContent: 'space-between',
++    },
++    title: { fontSize: 16, fontWeight: '600', color: c.text },
++    muted: { fontSize: 12, lineHeight: 18, color: c.secondaryText },
++    body: { fontSize: 15, lineHeight: 23, color: c.text },
++    card: {
++      borderRadius: 16,
++      borderWidth: 1,
++      borderColor: c.border,
++      backgroundColor: c.surface,
++      padding: 14,
++      gap: 12,
++    },
++    row: { gap: 10, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
++    source: { color: c.accent, fontSize: 14, textDecorationLine: 'underline' },
++    link: { gap: 4, minHeight: 44, paddingVertical: 8 },
++  });

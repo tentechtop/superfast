@@ -1,0 +1,21 @@
+$ErrorActionPreference='Stop'
+$taskWorkspace=(Resolve-Path -LiteralPath '.').Path
+$taskRoot=(Resolve-Path -LiteralPath (Join-Path $taskWorkspace '.build/emulator-avd')).Path
+$taskOutput=Join-Path $taskWorkspace 'docs/progress/evidence/account-declaration-review-2026-10-13'
+$taskRecord=Join-Path $taskOutput 'emulator-start.json'
+if (Test-Path -LiteralPath $taskRecord) { throw 'Record already exists.' }
+$taskCurrent=@(Get-CimInstance Win32_Process -Filter "Name='emulator.exe' OR Name='qemu-system-x86_64.exe' OR Name='qemu-system-x86_64-headless.exe'")
+if ($taskCurrent.Count -ne 0) { throw 'An emulator process exists; preserve it.' }
+$taskAdb='F:\DependencyLibrary\AndroidSdk\platform-tools\adb.exe'
+$taskDevices=& $taskAdb devices -l
+if ($LASTEXITCODE -ne 0 -or ($taskDevices -match 'emulator-5554')) { throw 'Device inventory changed; no overlapping launch.' }
+$taskIni=Get-Content -LiteralPath (Join-Path $taskRoot 'superfast-m0-preview.ini') -Raw
+if (-not $taskIni.Contains('path='+ (Join-Path $taskRoot 'superfast-m0-preview.avd'))) { throw 'AVD identity mismatch.' }
+$env:ANDROID_AVD_HOME=$taskRoot
+$env:ANDROID_HOME='F:\DependencyLibrary\AndroidSdk'
+$taskExecutable='F:\DependencyLibrary\AndroidSdk\emulator\emulator.exe'
+$taskArguments=@('-avd','superfast-m0-preview','-port','5554','-no-audio','-no-snapshot','-gpu','swiftshader')
+$taskStarted=[DateTime]::UtcNow.ToString('o')
+$taskProcess=Start-Process -FilePath $taskExecutable -ArgumentList $taskArguments -WindowStyle Normal -PassThru -RedirectStandardOutput (Join-Path $taskOutput 'emulator.stdout.raw') -RedirectStandardError (Join-Path $taskOutput 'emulator.stderr.raw')
+[ordered]@{startedAtUTC=$taskStarted;authorization='Prior user request to test wallet on emulator and explicitly open its window; same task-owned AVD resumed, no trust bypass.';pid=$taskProcess.Id;executable=$taskExecutable;arguments=$taskArguments;avdRoot=$taskRoot;windowStyle='Normal';preserveUserdata=$true;physicalPhoneOperated=$false;inventoryBefore=$taskDevices} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $taskRecord -Encoding utf8
+Write-Output "Started existing task AVD window; helper PID $($taskProcess.Id)."

@@ -1,0 +1,502 @@
+{
+  "startedAt": "2026-10-12T05:05:12.815Z",
+  "scope": "New Linux-only bounded durable file candidate, actual private rootfs files/process ACK then SIGKILL/reopen/flock and separate wrapper fault injections. No actual power loss/disk-full/race/Android/iOS/antirollback/signer/finality approval.",
+  "result": "passed",
+  "commands": [
+    {
+      "id": "python",
+      "command": [
+        "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "-B",
+        "tests/vectors/storage/durable_log_reference.py",
+        "--output",
+        "docs/progress/evidence/f7-durable-2026-10-12/final-python.json"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-python.stdout.txt",
+        "sha256": "55b39337d560e0652765ec63ed1407c3f9da6584ae0234eb9b85ddde13cd7139",
+        "bytes": 136
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-python.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "version",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "version"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-version.stdout.txt",
+        "sha256": "543b6e1f932d6e5f200dd601b9ac6210d28eeb7d00c496ca561b892e779e9635",
+        "bytes": 34
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-version.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "go-env",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "env",
+        "-json",
+        "GOOS",
+        "GOARCH",
+        "CGO_ENABLED",
+        "GOVERSION",
+        "GOHOSTOS",
+        "GOMOD",
+        "GOWORK",
+        "GOFLAGS"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-go-env.stdout.txt",
+        "sha256": "984443e4e8f364565772dbf4326f125c471b1cbbd4280d33715b5237c1379e79",
+        "bytes": 224
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-go-env.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "gofmt",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/gofmt.exe",
+        "-l",
+        "superfas-node/internal/protocol/durablelog/log.go",
+        "superfas-node/internal/protocol/durablelog/platform_linux.go",
+        "superfas-node/internal/protocol/durablelog/platform_unsupported.go",
+        "superfas-node/internal/protocol/durablelog/log_linux_test.go",
+        "superfas-node/internal/protocol/durablelog/crash_linux_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-gofmt.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-gofmt.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "uname",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "uname",
+        "-a"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-uname.stdout.txt",
+        "sha256": "f12350bbd709fc75b71b5b992f753c0dbc2bfea208702aeb14c0fe30f8f2e4e6",
+        "bytes": 139
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-uname.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    },
+    {
+      "id": "vet",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "vet",
+        "./internal/protocol/durablelog"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-vet.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-vet.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "build",
+      "command": [
+        "F:/DependencyLibrary/golang/bin/go.exe",
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f7-durable-1791781512813\\durablelog.test",
+        "./internal/protocol/durablelog"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-build.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-build.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "runtime",
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "env",
+        "TMPDIR=/tmp",
+        "SUPERFAST_DURABLELOG_VECTORS=/mnt/f/workSpace2029/superfast/tests/vectors/storage/durable-log-v0.1.json",
+        "/mnt/f/workSpace2029/superfast/.build/f7-durable-1791781512813/durablelog.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=90s"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-runtime.stdout.txt",
+        "sha256": "4731df2a08f8fb6f6bc36df5dd4559b98149012ddb6934f6405e93bf9fcd7125",
+        "bytes": 15655
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f7-durable-2026-10-12/final-runtime.stderr.txt",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+        "bytes": 132
+      }
+    }
+  ],
+  "targetEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOWORK": "off",
+    "GOENV": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOCACHE": "F:\\workSpace2029\\superfast\\.build\\f7-durable-1791781512813\\cache",
+    "GOTMPDIR": "F:\\workSpace2029\\superfast\\.build\\f7-durable-1791781512813\\tmp"
+  },
+  "sourceHashes": [
+    {
+      "path": "superfas-node/internal/protocol/durablelog/log.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "291313ececc10247b36d3cb210a1c4bfcf1c6b307577c28e2078630e4b5ada88"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/platform_linux.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ac3bf60523a473c914622c7ddb57cb21a8f8a203a19f8c9f0d90fd0bd0a142bb"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/platform_unsupported.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "300ea90b1d660c4f89a3c2f8ded59c33e74b8ab01b7285e8257774d92264b40c"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/log_linux_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "e11ee1cab8aa2b993df510322b1ede5730449ca9fccc2a4db3093ca85fb331a3"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/crash_linux_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b3c82e1864412136edc584e57139d45d22a28503109d21c6ad0097720827f143"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "889eed296581186b30c7eda80a117ee7250ae86296b2da4779c8e9c117ce8f28"
+    },
+    {
+      "path": "tests/vectors/storage/durable-log-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "59d10121202231acaecb05ea152e2b8aeafd278b16dd6d887d1d28f75c03d502"
+    },
+    {
+      "path": "tests/vectors/storage/durable_log_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9b36304f2b0a5d0dc2eb4fa4c9922b681ea510c8a9605d1e52f8d111bd6b1362"
+    },
+    {
+      "path": "docs/protocol-freeze/durable-log-candidate.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "5a5b789808729c9645b317484be81a0b5c044f76fb7099f911983cab2ad24edf"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    }
+  ],
+  "python": {
+    "format": "superfast.f7.durable-log-python-result.v1",
+    "result": "passed",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "implementation": "CPython",
+    "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "stdlibOnly": true,
+    "cases": [
+      {
+        "id": "valid-header-only",
+        "result": "passed",
+        "failure": "none"
+      },
+      {
+        "id": "valid-first-empty-payload",
+        "result": "passed",
+        "failure": "none"
+      },
+      {
+        "id": "valid-two-records",
+        "result": "passed",
+        "failure": "none"
+      },
+      {
+        "id": "valid-three-records-at-payload-limit",
+        "result": "passed",
+        "failure": "none"
+      },
+      {
+        "id": "header-wrong-magic",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "header-wrong-version",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "header-wrong-network",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "header-wrong-chain",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "header-wrong-genesis",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "header-wrong-journal",
+        "result": "passed",
+        "failure": "header"
+      },
+      {
+        "id": "first-frame-too-small-length",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-frame-over-limit-length",
+        "result": "passed",
+        "failure": "limits"
+      },
+      {
+        "id": "first-frame-u32-max-length",
+        "result": "passed",
+        "failure": "limits"
+      },
+      {
+        "id": "first-record-wrong-magic-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-record-wrong-version-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-record-wrong-sequence-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-record-wrong-previous-hash-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-record-wrong-payload-length-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "first-record-hash-mismatch",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "second-record-sequence-mismatch-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "second-record-payload-mismatch",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "second-record-previous-mismatch-resealed",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "trailing-zero",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "trailing-length-no-record",
+        "result": "passed",
+        "failure": "corrupt"
+      },
+      {
+        "id": "file-over-limit",
+        "result": "passed",
+        "failure": "limits"
+      },
+      {
+        "id": "record-count-over-limit",
+        "result": "passed",
+        "failure": "limits"
+      }
+    ],
+    "caseCount": 26,
+    "prefixChecks": 478,
+    "acceptedPrefixLengths": [
+      138,
+      228,
+      323,
+      477
+    ],
+    "undetectableCompletePrefixRollback": "expected_limitation",
+    "crossDirectoryClone": "not_detected_by_byte_oracle",
+    "diskSyncPowerLossAndSignerSafety": "not_tested",
+    "sources": [
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\durable_log_reference.py",
+        "sha256LF": "9b36304f2b0a5d0dc2eb4fa4c9922b681ea510c8a9605d1e52f8d111bd6b1362"
+      },
+      {
+        "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\storage\\durable-log-v0.1.json",
+        "sha256LF": "59d10121202231acaecb05ea152e2b8aeafd278b16dd6d887d1d28f75c03d502"
+      }
+    ],
+    "providers": [
+      {
+        "name": "hashlib",
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\hashlib.py",
+        "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab"
+      },
+      {
+        "name": "json",
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\json\\__init__.py",
+        "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5"
+      },
+      {
+        "name": "struct",
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\struct.py",
+        "sha256": "9c231f9497caf513a22dee8f790b07f969b0e45854a0bdd6dd84b492e08c2856"
+      },
+      {
+        "name": "_hashlib",
+        "path": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\DLLs\\_hashlib.pyd",
+        "sha256": "75f84c83b8590db1ea38e1eeaf9372ae517456300876a4702e7b13429193daa3"
+      },
+      {
+        "name": "_json",
+        "path": null,
+        "sha256": null
+      },
+      {
+        "name": "_struct",
+        "path": null,
+        "sha256": null
+      }
+    ]
+  },
+  "compiler": "go version go1.24.6 windows/amd64",
+  "environment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOFLAGS": "-mod=readonly",
+    "GOHOSTOS": "windows",
+    "GOMOD": "F:\\workSpace2029\\superfast\\superfas-node\\go.mod",
+    "GOOS": "linux",
+    "GOVERSION": "go1.24.6",
+    "GOWORK": "off"
+  },
+  "uname": "Linux LAPTOP-3KKUVVM0 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "binary": {
+    "path": ".build/f7-durable-1791781512813/durablelog.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 5122554,
+    "sha256": "60526503429e96433f88ff75c6cfdf84c3315a5e59652b21c3c177eafdbf1d60"
+  },
+  "tests": {
+    "topLevel": 18,
+    "passNames": 80,
+    "childHelperTopLevel": 1,
+    "functionalTopLevel": 17,
+    "pythonFixedCases": 26,
+    "pythonPrefixChecks": 478
+  },
+  "rootfsTypes": [
+    "0xef53"
+  ],
+  "sourceStable": true,
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T05:05:33.058Z"
+}

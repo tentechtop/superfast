@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-14T05:03:50.546Z",
+  "phase": "before_reference_generation_and_Go_behavior",
+  "firstContractRawHashReportedByAuthor": "92706b10ef90c58a396c1e7c750dbffeb4fd2055827deb209d4a9ba1c2304b8e",
+  "firstContractSnapshotAvailable": false,
+  "finalContract": {
+    "path": "docs/protocol-freeze/consensus-proof-journal-candidate.md",
+    "bytes": 11477,
+    "rawSha256": "04e2ec7dd63e2812bc70f4bb409fda9b52a99368699aa6e763d9b40e83251100"
+  },
+  "findings": [
+    {
+      "id": "HISTORICAL_KNOWN_CONFLICT",
+      "kind": "pre_execution_design",
+      "issue": "Comparing only current highest observation would mask an already accepted older-view conflicting QC1 as lower NO_ADVANCE.",
+      "resolution": "Immutable first full proof per actually accepted view; check known-view ID conflict before lower/noadvance, preserve highest observation, conflict frame A exactly matches that accepted view first proof. Entire next map is constructed before Append. Unaccepted lower view remains NO_ADVANCE."
+    },
+    {
+      "id": "REUSE_RESOURCE_BOUNDS",
+      "kind": "pre_execution_reuse_boundary",
+      "issue": "Old verifier219, certificate844 and record digest866 do not accommodate QC1 PREPARE251/QC876/conflict1771.",
+      "resolution": "New private251 verifier reuses verified keys; new876 QC cap/516 bitmap and bounded1771 same-record digest helper. All old sources protected unchanged."
+    }
+  ],
+  "oldSuitesExecuted": false,
+  "sourceOrTestFailureOccurred": false,
+  "newReferenceGenerationExecuted": false,
+  "professionalApproval": false,
+  "protocolLock": false,
+  "historyAuthenticated": false,
+  "blockValidated": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false
+}

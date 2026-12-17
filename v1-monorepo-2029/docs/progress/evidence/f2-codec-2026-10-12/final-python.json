@@ -1,0 +1,1006 @@
+{
+  "result": "passed",
+  "actualExitCode": 0,
+  "reference": {
+    "version": "0.1.0",
+    "command": [
+      "tests/protocol/encoding/reference.py",
+      "--output",
+      "docs/progress/evidence/f2-codec-2026-10-12/final-python.json"
+    ],
+    "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "sourceHashes": [
+      {
+        "path": "tests/protocol/encoding/reference.py",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "e6217f5b3b18dd45cda672e3c7008855c0e1b642ee110c07d6f6da8d39232c81"
+      },
+      {
+        "path": "tests/protocol/encoding/interop.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "234e1f696c172dcf305f616eb496739e736612f54fcc3d6e7277fd2b0d34025a"
+      },
+      {
+        "path": "tests/protocol/encoding/codec.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "526bf3ae0084656cf3d7582432963571c9763ab64cfeab1f85958a1cab3cbde7"
+      },
+      {
+        "path": "tests/protocol/encoding/codec.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f087a5abc16f9e5dee0179f4338ddb3cf2dab342bb1d30e6bc2c1e9512fd6d97"
+      },
+      {
+        "path": "tests/protocol/encoding/vectors.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "21e67e5e9627aa5f55f2dc4eaeb9973d277ff989fbfb5cb69bd0a1e1ee832e6b"
+      },
+      {
+        "path": "tests/protocol/encoding/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "641341809a45518e1d081d986aa2bd2d6c246490151d10739fcbc873bc340c7a"
+      },
+      {
+        "path": "tests/protocol/encoding/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "77542728439fffc0fe282591a18624490298b4125e65d0150d2ec1e582c3db7a"
+      },
+      {
+        "path": "docs/protocol-freeze/encoding-primitives.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "8a2efc608f0373080cdd635de26f3f59ac73e3cc07585ef3e117762945f9d341"
+      }
+    ]
+  },
+  "scope": "Independent Python stdlib integer/UTF8/reader facts for Node literal vectors. Both runtimes on Windows host, no Go/RN/native/cross-platform/signature/network acceptance.",
+  "count": 127,
+  "validCount": 42,
+  "invalidCount": 85,
+  "checks": [
+    {
+      "id": "u8-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00",
+      "decoded": 0
+    },
+    {
+      "id": "u8-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ff",
+      "decoded": 255
+    },
+    {
+      "id": "u16-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000",
+      "decoded": 0
+    },
+    {
+      "id": "u16-little-endian",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "3412",
+      "decoded": 4660
+    },
+    {
+      "id": "u16-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffff",
+      "decoded": 65535
+    },
+    {
+      "id": "u32-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000",
+      "decoded": 0
+    },
+    {
+      "id": "u32-little-endian",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "78563412",
+      "decoded": 305419896
+    },
+    {
+      "id": "u32-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffff",
+      "decoded": 4294967295
+    },
+    {
+      "id": "u64-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000000000000000",
+      "decoded": {
+        "decimal": "0"
+      }
+    },
+    {
+      "id": "u64-above-number-safe-range",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000000002000",
+      "decoded": {
+        "decimal": "9007199254740993"
+      }
+    },
+    {
+      "id": "u64-high-bit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0000000000000080",
+      "decoded": {
+        "decimal": "9223372036854775808"
+      }
+    },
+    {
+      "id": "u64-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffffffffffff",
+      "decoded": {
+        "decimal": "18446744073709551615"
+      }
+    },
+    {
+      "id": "u128-zero",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000000000000000000",
+      "decoded": {
+        "decimal": "0"
+      }
+    },
+    {
+      "id": "u128-two-to-64",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000100000000000000",
+      "decoded": {
+        "decimal": "18446744073709551616"
+      }
+    },
+    {
+      "id": "u128-high-bit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000000000000000000000000080",
+      "decoded": {
+        "decimal": "170141183460469231731687303715884105728"
+      }
+    },
+    {
+      "id": "u128-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "ffffffffffffffffffffffffffffffff",
+      "decoded": {
+        "decimal": "340282366920938463463374607431768211455"
+      }
+    },
+    {
+      "id": "bool-false",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00",
+      "decoded": false
+    },
+    {
+      "id": "bool-true",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01",
+      "decoded": true
+    },
+    {
+      "id": "unit-zero-limits",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "",
+      "decoded": null
+    },
+    {
+      "id": "bytes-empty",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000",
+      "decoded": {
+        "hexBytes": ""
+      }
+    },
+    {
+      "id": "bytes-three-exact-budget",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0300000000feff",
+      "decoded": {
+        "hexBytes": "00feff"
+      }
+    },
+    {
+      "id": "fixedbytes-prefixless",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "1234ab",
+      "decoded": {
+        "hexBytes": "1234ab"
+      }
+    },
+    {
+      "id": "fixedbytes-empty",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "",
+      "decoded": {
+        "hexBytes": ""
+      }
+    },
+    {
+      "id": "string-empty",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00000000",
+      "decoded": ""
+    },
+    {
+      "id": "string-ascii",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000041",
+      "decoded": "A"
+    },
+    {
+      "id": "string-nul",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100000000",
+      "decoded": "\u0000"
+    },
+    {
+      "id": "string-two-byte-exact-budget",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "02000000c3a9",
+      "decoded": "\u00e9"
+    },
+    {
+      "id": "string-composed-is-distinct",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "02000000c3a9",
+      "decoded": "\u00e9"
+    },
+    {
+      "id": "string-decomposed-is-distinct",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0300000065cc81",
+      "decoded": "e\u0301"
+    },
+    {
+      "id": "string-cjk",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "03000000e993be",
+      "decoded": "\u94fe"
+    },
+    {
+      "id": "string-astral",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "04000000f09f9880",
+      "decoded": "\ud83d\ude00"
+    },
+    {
+      "id": "string-preserve-leading-bom",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "04000000efbbbf41",
+      "decoded": "\ufeffA"
+    },
+    {
+      "id": "option-none",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00",
+      "decoded": null
+    },
+    {
+      "id": "option-some-u16",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "013412",
+      "decoded": {
+        "some": 4660
+      }
+    },
+    {
+      "id": "option-some-false",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0100",
+      "decoded": {
+        "some": false
+      }
+    },
+    {
+      "id": "option-some-unit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01",
+      "decoded": {
+        "some": null
+      }
+    },
+    {
+      "id": "option-some-string",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "010100000041",
+      "decoded": {
+        "some": "A"
+      }
+    },
+    {
+      "id": "enum-unit",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "00",
+      "decoded": {
+        "index": 0,
+        "value": null
+      }
+    },
+    {
+      "id": "enum-u16",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "013412",
+      "decoded": {
+        "index": 1,
+        "value": 4660
+      }
+    },
+    {
+      "id": "enum-string",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "0202000000c3a9",
+      "decoded": {
+        "index": 2,
+        "value": "\u00e9"
+      }
+    },
+    {
+      "id": "enum-u128-max",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01ffffffffffffffffffffffffffffffff",
+      "decoded": {
+        "index": 1,
+        "value": {
+          "decimal": "340282366920938463463374607431768211455"
+        }
+      }
+    },
+    {
+      "id": "enum-fixedbytes",
+      "kind": "valid",
+      "result": "passed",
+      "actualHex": "01ab00",
+      "decoded": {
+        "index": 1,
+        "value": {
+          "hexBytes": "ab00"
+        }
+      }
+    },
+    {
+      "id": "u8-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u16-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u32-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "negative-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "fraction-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bool-not-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "text-not-uint",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer range/type",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u64-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer overflow",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u128-overflow",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "integer overflow",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u64-number-even-if-small",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u64-unsafe-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u128-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "decimal-leading-zero",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical decimal required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "decimal-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical decimal required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "decimal-exponent",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical decimal required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "decimal-plus",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical decimal required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "decimal-wrapper-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bool-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "boolean required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-number",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "string required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "unit-not-null",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "unit requires null",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "lone-high-surrogate",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "unpaired surrogate",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "lone-low-surrogate",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "unpaired surrogate",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "high-followed-by-ascii",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "unpaired surrogate",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-code-unit-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "string lower byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-byte-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "string UTF8 byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-budget",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "hex type or resource bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "output-budget-prefix-counted",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "output bytes bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "empty-string-still-prefix",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "output string bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "fixedbytes-wrong-size",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "fixedbytes exact size",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-invalid-hex",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical hex required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-odd-hex",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "canonical hex required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-bare-value",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-unknown-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "enum index",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-negative-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "enum index",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-fraction-index",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "enum index",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-float-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-map-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-vector-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-option-recursion-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-enum-recursion-unsupported",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-enum-empty",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "enum bounds",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-enum-over-caller-bound",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "enum bounds",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-fixed-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "fixedbytes bounds",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-fixed-fraction",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "fixedbytes bounds",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-fixed-over-hard-bound",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "fixedbytes bounds",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "schema-extra-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "exact object fields required",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "limits-unknown-field",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "unknown limit",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "limits-increase-hard-cap",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid/increased limit",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "limits-negative",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid/increased limit",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "limits-fraction",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid/increased limit",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "limits-enum-zero",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid/increased limit",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u8-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u16-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u32-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u64-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u128-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "u8-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "trailing data",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "unit-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "trailing data",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bool-tag-two",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid boolean tag",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bool-tag-ff",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid boolean tag",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-tag-two",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid option tag",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-tag-ff",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid option tag",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-some-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "option-none-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "trailing data",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-tag-unknown",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid enum discriminant",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "enum-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-prefix-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-declared-huge-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "declared collection byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-declared-caller-limit-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "declared collection byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "bytes-empty-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "trailing data",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "fixedbytes-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "fixedbytes-trailing",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "trailing data",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "input-budget-before-parse",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "input type/bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-prefix-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-payload-truncated",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "truncated input",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-declared-huge-before-truncation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "declared collection byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "string-declared-caller-limit-before-utf8",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "declared collection byte bound",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "utf8-overlong",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid UTF8",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "utf8-surrogate",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid UTF8",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "utf8-out-of-range",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid UTF8",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "utf8-incomplete-sequence",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid UTF8",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    },
+    {
+      "id": "utf8-lone-continuation",
+      "kind": "invalid",
+      "result": "passed",
+      "rejection": "invalid UTF8",
+      "limitation": "Independent rejection fact; Python does not implement Node error-code mapping."
+    }
+  ],
+  "recordedAt": "2026-10-11T19:57:14.649877+00:00",
+  "sourceStable": true
+}

@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-14T06:58:47.945Z",
+  "kind": "recorded_pre_format_vs_executed_post_format_metadata_association",
+  "wiringRecord": {
+    "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/shared-wiring.json",
+    "bytes": 1089,
+    "rawSha256": "70189ec68c8092e7f7f075a822a629a2040b6df5e86fc9b25ea2922baeababb2"
+  },
+  "before": {
+    "path": "docs/progress/evidence/android-delivery-bridge-2026-10-14/shared-wiring-before-1.snapshot",
+    "bytes": 925,
+    "rawSha256": "6180c354ebb322a756714aedef4e03ff651efd49ac9972f611250f93f70b6918"
+  },
+  "recordedPreFormatAfter": {
+    "bytes": 1003,
+    "rawSha256": "99f06eb6251db5ae1bd2f48dc2eac0b5a3147eaf422603f74fe78516c927a254"
+  },
+  "preFormatAfterIndependentRawSnapshot": false,
+  "actualFirstExecutedAndCurrentSource": {
+    "path": "tsconfig.shared.json",
+    "bytes": 995,
+    "rawSha256": "1e0d1d6c4bfbbc5ca9439e981665780be63b1957e12fd407640020f0e1a0c4ac"
+  },
+  "toolOrderingEvidence": "d442e4: android-delivery-shared-wiring.cjs wrote both files and recorded raw after, then Prettier --write formatted tsconfig.shared.json before first validation. Current995byte binding is the one originally captured and executed; the1003byte pre-format raw was not independently snapshotted.",
+  "semanticDiff": "JSON equals the original before object with exactly one additional include entry packages/wallet-ui/src/deliveryJournalAndroid.ts. Formatting did not change any other parsed field.",
+  "originalWiringRecordRetained": true,
+  "rawBeforeAndAfterEqualClaimed": false,
+  "preFormatSnapshotRecreated": false,
+  "behaviorRerun": false,
+  "sourcesChangedForThisAssociation": false
+}

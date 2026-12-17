@@ -1,0 +1,155 @@
+{
+  "format": "superfast.f2.core-engineering-review.v1",
+  "date": "2026-10-12",
+  "reviewer": "/root/core_batch_reviewer",
+  "result": "passed_with_scope_limits",
+  "scope": "Independent engineering static review and preserved native/Python evidence association for isolated POP cryptography, unverified certificate bytes and supplied-test-snapshot integration. No professional cryptography/protocol approval.",
+  "productTestsExecutedByReviewer": false,
+  "filesChangedByReviewer": [
+    "docs/progress/evidence/f2-core-2026-10-12/engineering-review.md",
+    "docs/progress/evidence/f2-core-2026-10-12/engineering-review.json"
+  ],
+  "unresolvedActionableFindings": [],
+  "resolvedObservations": [
+    "The certificate Python reference now verifies imported py_ecc origin, fixed 8.0.0 version and both standard POP DSTs.",
+    "The wrong-PoP case label was clarified to composite-key-wrong-proof; this does not claim a classic rogue-key attack demonstration."
+  ],
+  "checks": [
+    "Strict compressed points, identity/subgroup checks and zero/error outputs.",
+    "Opaque PoP-created VerifiedKey, copied immutable state, duplicate canonical-key rejection and zero-value rejection.",
+    "Separate standard proof/signature DSTs, exact same raw message and no implicit prehash.",
+    "Bounded canonical full certificate bytes and exact inline QC1; full Context/view/block/prepareID linkage.",
+    "Independent two-stage QC2 cryptographic/weight checks, full-set denominator and strict 3Y>2W.",
+    "Canonical member-ID mapping despite shuffled source order; missing selected PoP fails; unselected member remains in denominator.",
+    "Fixed corpus absence/incompatible content fails closed; syntax, weight and crypto failure categories are distinct.",
+    "Preserved runtime outputs, source/provider bindings and ELF binary associations checked without rerunning product tests."
+  ],
+  "sourceBindings": [
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "97c0987e78fe39627423f5f16ea7dab332e95ac7173a97a1b3faa49ad2a245b1"
+    },
+    {
+      "path": "tests/protocol/bls-point-candidate/verify/verify_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "548a07669ce667aea05828fe36cb479cb8da190f914e8c9aa2270620e7009fea"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/certificate.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "337b6dec2441d825213931260f96068becd0a05810da63dd3dce64d371202ea1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/certificate_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "c736d96b31a776e8f38997cefc814d155cdb2d0729a0498374843d474e34e5ed"
+    },
+    {
+      "path": "superfas-node/internal/protocol/certwire/README.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8f9314001491d45032c4c5d928af75c9f3c4f998719ab4f298010e6a3c344bea"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/interop_test.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6cb77e25107487ee53dc625b5e8e1e0b5488d700da2a22db7452f8c8ab285253"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.mod",
+      "mode": "sha256-utf8-LF",
+      "sha256": "f3531e1696cadd614f246f8081c72b3415defacd62f219082cd412b23debe667"
+    },
+    {
+      "path": "tests/protocol/certificate-interop/go.sum",
+      "mode": "sha256-utf8-LF",
+      "sha256": "fc5521841bb34f5717e3a30bcd011c26c42215d464b4dda84bb379788aa733bd"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/verify_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3551aa1496d2af401212a917a21173b0636e763fe1906386f8c3b063cec61fe2"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/verify-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "23057eaf0631dd1fd753efbe8b777510956086025b5cc3b54e77dc587e27aa81"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/certificate_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3383ba660fb5c490e2b5f75ab595dc2b2ea4aa01d0cc6dd5b90f0b75d79e88a0"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/certificate-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "17dc82d721e7ea92457bac8e48d6a56e3cb50d7544c8c6bf8bbc75e58a2e6faf"
+    }
+  ],
+  "evidenceReports": [
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12/final-native.json",
+      "mode": "sha256-raw",
+      "sha256": "7fb4cb145821c63b446495aba0281fa2e9ad61f298b96c3660247b5eaa479c68"
+    },
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12/final-verify-python.json",
+      "mode": "sha256-raw",
+      "sha256": "94d43e31727f77b589d3f2a126515f3627f3235210429696c4b9c612ed67bc01"
+    },
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12/final-certificate-python.json",
+      "mode": "sha256-raw",
+      "sha256": "abc5f55a4491bf4862012d8d56b77f4c2773c780cc1ba2dc6182d85e5d34580e"
+    }
+  ],
+  "evidenceAssociation": {
+    "result": "passed",
+    "nativeCommandsWithActualExitZero": 15,
+    "rawOutputHashesAndSizesMatched": 30,
+    "nativeLFSourceBindingsMatched": 19,
+    "pythonLFSourceBindingsMatched": 7,
+    "providerRawBindingsMatched": 4,
+    "nativeSourceStable": true,
+    "binaryHashesSizesAndELFHeadersMatched": 3,
+    "pythonVerifyRowsMatched": 32,
+    "pythonKeyPoPs": 5,
+    "pythonCertificateRowsMatched": 15,
+    "pointAndInteropGoSumsIdentical": true
+  },
+  "nativeGroups": [
+    {
+      "id": "crypto",
+      "topLevelTests": 6,
+      "passNames": 58,
+      "failOrSkip": 0,
+      "binarySHA256": "2324a092f17c009ba675584264b7b5782cda5ea245aea794c0a49459c7d5adb3"
+    },
+    {
+      "id": "certwire",
+      "topLevelTests": 6,
+      "passNames": 21,
+      "failOrSkip": 0,
+      "binarySHA256": "5ce8711f4679f6586f7c6a1b482298e8c56e78a3978eba597c2c4cdb5da445ca"
+    },
+    {
+      "id": "interop",
+      "topLevelTests": 4,
+      "passNames": 34,
+      "failOrSkip": 0,
+      "binarySHA256": "8d1f8f1bd51ebe887dd6b53e77aa6afcb481555cefc58d1cea0fe64a098ee463"
+    }
+  ],
+  "environmentScope": "Installed Go 1.24.6 Windows host cross-compiled Linux amd64 CGO0 ELF; actual test execution in WSL Ubuntu-22.04. No Windows build/package/toolchain installation.",
+  "notRunOrNotImplemented": {
+    "professionalCryptographyAndProtocolReview": "not_run",
+    "complete48CaseCertificateContractMatrix": "not_run",
+    "authenticatedHistoricalSetRegistrationAndUniqueEffectiveStake": "not_run",
+    "completeFinalProofLedgerAndProductionChainRuntime": "not_run",
+    "androidAndIOSNativeCryptography": "not_run",
+    "raceDetector": "not_run",
+    "productionDependencySelectionAndSecurityAudit": "not_run",
+    "fullProtocolFreeze": "not_run"
+  },
+  "reviewProcessCorrection": "The first read-only integrity helper incorrectly joined four absolute provider paths with cwd. No files or test outcomes changed. Correct direct absolute-path checks matched all four hashes. This was a reviewer helper error, not a product test failure."
+}

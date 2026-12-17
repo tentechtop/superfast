@@ -1,0 +1,42 @@
+{
+  "program": "wsl.exe",
+  "args": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "env",
+    "GOTOOLCHAIN=local",
+    "GOWORK=off",
+    "GOPROXY=off",
+    "GOSUMDB=off",
+    "GOFLAGS=-mod=readonly -buildvcs=false",
+    "GOOS=linux",
+    "GOARCH=amd64",
+    "CGO_ENABLED=1",
+    "GOMAXPROCS=4",
+    "GOMODCACHE=/tmp/superfast-consensus-boundary-20261016-UudEe6/module-cache",
+    "GOCACHE=/tmp/superfast-consensus-boundary-20261016-UudEe6/go-cache",
+    "GOPATH=/tmp/superfast-consensus-boundary-20261016-UudEe6/gopath",
+    "GOTMPDIR=/tmp/superfast-consensus-boundary-20261016-UudEe6/tmp",
+    "TMPDIR=/tmp/superfast-consensus-boundary-20261016-UudEe6/tmp",
+    "CC=/tmp/superfast-consensus-boundary-20261016-UudEe6/cc",
+    "ZIG_GLOBAL_CACHE_DIR=/tmp/superfast-consensus-boundary-20261016-UudEe6/zig-global-cache",
+    "ZIG_LOCAL_CACHE_DIR=/tmp/superfast-consensus-boundary-20261016-UudEe6/zig-local-cache",
+    "GORACE=exitcode=66 halt_on_error=1 history_size=2",
+    "env",
+    "-C",
+    "/tmp/superfast-consensus-boundary-20261016-UudEe6/source/before-01/tests/protocol/consensus-core-candidate",
+    "/tmp/superfast-linux-race-20261016-sKvcqK/tools/go/bin/go",
+    "list",
+    "-deps",
+    "-test",
+    "-json",
+    "."
+  ],
+  "cwd": "F:\\workSpace2029\\superfast",
+  "shell": false,
+  "expectedExitCodes": [
+    0
+  ],
+  "timeoutMs": 0
+}

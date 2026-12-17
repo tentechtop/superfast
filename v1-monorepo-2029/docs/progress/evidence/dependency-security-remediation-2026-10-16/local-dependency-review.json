@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "dispatch": "MANAGER-WALLET-013",
+  "scope": "Read-only local dependency manifests, lock graph and installed call sites for braces and sprintf-js",
+  "method": "File reads, SHA-256 hashing and in-memory traversal of package-lock dependency metadata; no installed package code executed",
+  "packageOrLockChanges": false,
+  "auditInstallExploitBuildNetworkExecutedByReviewer": false,
+  "credentialsOrEnvironmentValuesRead": false,
+  "integrityLimit": "Integrity strings below are recorded from the lockfile, not independently recomputed tarball integrity proofs.",
+  "packages": [
+    {
+      "name": "braces",
+      "lockedPath": "node_modules/braces",
+      "lockedVersion": "3.0.3",
+      "installedManifestVersion": "3.0.3",
+      "lockLines": [3942, 3952],
+      "resolved": "https://registry.npmjs.org/braces/-/braces-3.0.3.tgz",
+      "integrity": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
+      "directParents": [
+        {
+          "path": "node_modules/micromatch",
+          "version": "4.0.8",
+          "dependencyRange": "^3.0.3",
+          "lockLines": [6914, 6924]
+        }
+      ],
+      "directParentCompleteness": "The lockfile contains one dependency declaration for braces. Installed source search found micromatch/index.js as the direct external require site.",
+      "micromatchDirectParentsInLock": [
+        { "path": "node_modules/@jest/transform", "dependencyLine": 1548 },
+        { "path": "node_modules/fast-glob", "dependencyLine": 4944 },
+        { "path": "node_modules/jest-haste-map", "dependencyLine": 5858 },
+        { "path": "node_modules/jest-message-util", "dependencyLine": 5879 },
+        { "path": "node_modules/metro-file-map", "dependencyLine": 6706 }
+      ],
+      "representativePaths": [
+        {
+          "workspace": "root",
+          "rootDependencyKind": "devDependencies",
+          "chain": ["@react-native-community/cli@20.2.0", "@react-native-community/cli-clean", "fast-glob", "micromatch@4.0.8", "braces@3.0.3"]
+        },
+        {
+          "workspace": "root",
+          "rootDependencyKind": "devDependencies",
+          "chain": ["@react-native-community/cli-platform-android@20.2.0", "@react-native-community/cli-config-android", "fast-glob", "micromatch@4.0.8", "braces@3.0.3"]
+        },
+        {
+          "workspace": "root",
+          "rootDependencyKind": "devDependencies",
+          "chain": ["@react-native-community/cli-platform-ios@20.2.0", "@react-native-community/cli-platform-apple", "@react-native-community/cli-config-apple", "fast-glob", "micromatch@4.0.8", "braces@3.0.3"]
+        },
+        {
+          "workspace": "root",
+          "rootDependencyKind": "devDependencies",
+          "chain": ["@react-native/metro-config@0.84.1", "metro-config", "metro", "metro-file-map", "micromatch@4.0.8", "braces@3.0.3"]
+        },
+        {
+          "workspaces": ["superfast-wallet", "superfast-admin"],
+          "rootDependencyKind": "dependencies",
+          "chain": ["react-native@0.84.1", "babel-jest@29.7.0", "@jest/transform", "micromatch@4.0.8", "braces@3.0.3"]
+        },
+        {
+          "workspace": "superfast-admin",
+          "rootDependencyKind": "dependencies",
+          "chain": ["react-native-windows@0.84.0", "babel-jest@29.7.0", "@jest/transform", "micromatch@4.0.8", "braces@3.0.3"],
+          "limit": "The retained dependency does not authorize or demonstrate Windows delivery execution."
+        }
+      ],
+      "observedCallSites": [
+        {
+          "path": "node_modules/micromatch/index.js",
+          "lines": [4, 424, 427, 451, 456, 465],
+          "meaning": "Requires braces; micromatch.parse and its braces/braceExpand APIs call the package. Ordinary matching is not itself proof that these APIs or an affected input were used."
+        },
+        {
+          "path": "node_modules/fast-glob/out/managers/tasks.js",
+          "lines": [26, 27],
+          "meaning": "The braceExpansion branch passes patterns to expandPatternsWithBraceExpansion."
+        },
+        {
+          "path": "node_modules/fast-glob/out/utils/pattern.js",
+          "lines": [130, 136, 137],
+          "meaning": "Calls micromatch.braces(pattern, {expand:true,nodupes:true,keepEscaping:true}); this is a concrete tool-side expansion call site. No hostile pattern or vulnerability example was executed."
+        },
+        {
+          "path": "node_modules/metro-file-map/src/watchers/common.js",
+          "lines": [14, 25, 27],
+          "meaning": "Uses micromatch.some for file/glob watching; this source does not establish execution of the separate braces expansion API."
+        }
+      ],
+      "exposure": {
+        "developmentOrBuildCalls": "CLI/fast-glob and Metro/Jest dependency paths and call sites are present.",
+        "runtimeDependencyMetadata": "Present through workspace production react-native dependencies; the braces lock entry is not marked dev:true. Therefore it is inaccurate to dismiss it as exclusively devDependencies.",
+        "applicationRuntime": "No direct braces/micromatch import was found in the searched application/shared sources. A packaged-device execution path, hostile pattern source and exploit reachability were not demonstrated; no bundle-absence claim is made."
+      }
+    },
+    {
+      "name": "sprintf-js",
+      "lockedPath": "node_modules/sprintf-js",
+      "lockedVersion": "1.0.3",
+      "installedManifestVersion": "1.0.3",
+      "lockLines": [8843, 8847],
+      "resolved": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
+      "integrity": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
+      "directParents": [
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse",
+          "version": "1.0.10",
+          "dependencyRange": "~1.0.2",
+          "lockLines": [1374, 1381]
+        }
+      ],
+      "directParentCompleteness": "One lock dependency declaration for sprintf-js; installed external require sites were the nested argparse argument_parser and help formatter. Root argparse is separately version 2.0.1 and is not this direct parent.",
+      "representativePaths": [
+        {
+          "workspaces": ["superfast-wallet", "superfast-admin"],
+          "rootDependencyKind": "dependencies",
+          "chain": ["react-native@0.84.1", "babel-jest@29.7.0", "babel-plugin-istanbul@6.1.1", "@istanbuljs/load-nyc-config@1.1.0", "nested js-yaml@3.15.2", "nested argparse@1.0.10", "sprintf-js@1.0.3"]
+        },
+        {
+          "workspace": "superfast-admin",
+          "rootDependencyKind": "dependencies",
+          "chain": ["react-native-windows@0.84.0", "babel-jest@29.7.0", "babel-plugin-istanbul@6.1.1", "@istanbuljs/load-nyc-config@1.1.0", "nested js-yaml@3.15.2", "nested argparse@1.0.10", "sprintf-js@1.0.3"],
+          "limit": "Retained Windows metadata only; Windows delivery remains canceled."
+        }
+      ],
+      "observedCallSites": [
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse/lib/argument_parser.js",
+          "lines": [13, 433, 445],
+          "meaning": "Requires sprintf-js and formats CLI argument error messages."
+        },
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse/lib/help/formatter.js",
+          "lines": [16, 325, 559, 744],
+          "meaning": "Requires sprintf-js and formats CLI usage/help strings."
+        },
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/js-yaml/bin/js-yaml.js",
+          "lines": [14, 24],
+          "meaning": "The js-yaml command-line entry imports and constructs argparse. Merely depending on js-yaml does not establish that this CLI entry ran."
+        },
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/index.js",
+          "lines": [79, 80],
+          "meaning": "YAML config loading uses require('js-yaml').load, the library entry. The library index exports ./lib/js-yaml.js; the searched library directory had no argparse reference. This does not prove all possible downstream paths unreachable."
+        },
+        {
+          "path": "node_modules/sprintf-js/src/sprintf.js",
+          "lines": [16, 19, 113, 123, 184, 185],
+          "meaning": "Installed formatter parses format strings and creates padding arrays. Source read only; no format-string vulnerability example executed."
+        }
+      ],
+      "exposure": {
+        "developmentOrBuildCalls": "Coverage/config/CLI dependency paths are present, with concrete formatter calls in argparse.",
+        "runtimeDependencyMetadata": "Present through workspace production react-native dependencies, and the lock entry is not dev:true. This is not proof of deployed app execution.",
+        "applicationRuntime": "No direct sprintf-js or argparse import found in the searched application/shared sources. No actual invocation of the nested js-yaml CLI/argparse, untrusted format source, packaged runtime path or exploit reachability was established."
+      }
+    }
+  ],
+  "workspaceLimits": {
+    "walletUi": "packages/wallet-ui declares react-native as a peer dependency; this adds a dependency-graph route, not proof of a call. Both applications depend on wallet-ui and react-native directly.",
+    "nodeClient": "packages/node-client declares neither package nor dependencies leading to them.",
+    "representativeNotExhaustive": "Direct parents of the two target packages are exhaustive for this lock. Ancestor paths are representative and deliberately do not enumerate every peer/optional/workspace combination.",
+    "searchBoundary": "Application-source search covered packages, superfast-wallet, superfast-admin, scripts, tests and .github, excluding generated build/.cxx/.gradle/Pods outputs; installed-source require search was separate. No test or build execution follows from these reads."
+  },
+  "repairDisposition": {
+    "confirmedSafeReplacementVersion": false,
+    "packageOrLockModified": false,
+    "forceMajorOverrideRecommended": false,
+    "reason": "Local manifests alone do not establish an upstream fixed version or compatibility. Keep B-SEC unresolved pending the root-owned official advisory/remediation assessment; dependency edges and existing calls are not vulnerability reproductions."
+  },
+  "rawSha256": {
+    "package.json": "bfd1c5062224f5e10231f0b1afa1550a2be3130ee6d199d77c72e9c35b2acebe",
+    "package-lock.json": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba",
+    "superfast-wallet/package.json": "e30e36832d13a397ae228b73d9bf44b5d9be58035494402b9ae7ad67534bfd20",
+    "superfast-admin/package.json": "baeb251b1657330d7b9b0760fdbee8b909effafd21f4e6b0594ef536b2f86f78",
+    "packages/wallet-ui/package.json": "f8533f88e4f3d914640d76fb30891664c8d044ad283139f3f683d578bd8975b2",
+    "packages/node-client/package.json": "dd93a4fbf92959498f1d3980dbda2079593ef74da85604abd6ee67f3fd038daa",
+    "node_modules/braces/package.json": "56f08b888a4f30dc7cf8a7dbb36ffe92b737912ba36abe9d069d32167c957ac7",
+    "node_modules/sprintf-js/package.json": "f7ed5a0dc9b4c939e92be6acdf3bd83abc3d7e5def9c1307f3c9f53bd7cb2f8c",
+    "node_modules/sprintf-js/src/sprintf.js": "9904b0d448280bfdfcb0329bdac995883033597727404f9c058d051d9174b7c7",
+    "node_modules/micromatch/package.json": "94dbc881c0329813f2481f35fcfa725a2285d45926d33e9b9b8b80b28487752b",
+    "node_modules/micromatch/index.js": "6a56366fcf3ae8e678e574900a0acb2ea6f118ea030d09bcc1b1053ccab916bb",
+    "node_modules/fast-glob/out/utils/pattern.js": "ada4ff0cfdfa804247dd1a8dc9fc00ec537b591c7ef7ded1ff602d2e3d0cd571",
+    "node_modules/fast-glob/out/managers/tasks.js": "2ace07a1b05722a3e6998e0c29002c1fb1db59e73208f2bb60693c1721e2cb7b",
+    "node_modules/@istanbuljs/load-nyc-config/index.js": "08a76701beb1a8802dd35932260d558df4370cbce87574a46dbd8e260462b0f2",
+    "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse/package.json": "48b848e56c31eda738f76fb8573ae1fe0012c4b1ec9d9cfe8783517a142e9531",
+    "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse/lib/argument_parser.js": "e9158c6cc41fd1b8525cd061362f4df7f175bc7767db6e589a1d17daf3ced276",
+    "node_modules/@istanbuljs/load-nyc-config/node_modules/argparse/lib/help/formatter.js": "dbe0569259647ae9b8a8fe7db70b542219027ec7d7b7a80e6edd973fd01ee19a",
+    "node_modules/@istanbuljs/load-nyc-config/node_modules/js-yaml/index.js": "328f40040ff58c04126a22b05c6f34448698552f1a96179be276655239145611",
+    "node_modules/@istanbuljs/load-nyc-config/node_modules/js-yaml/bin/js-yaml.js": "3d0c9cbce9363a08e5d932e6c843013059758e4bd426cd77d2e09a2a229a443f",
+    "node_modules/metro-file-map/src/watchers/common.js": "fd54d0713d2066eb474652dcdf3f88ff67f66d84600d1d8013ecbf6c7fdc3c47",
+    "node_modules/babel-plugin-istanbul/lib/index.js": "82f4c5aaf1077976d3acf2bcb9ee620f6abeb6e38d9134e826f6ca908a3325a6"
+  }
+}

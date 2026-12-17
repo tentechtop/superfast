@@ -1,0 +1,206 @@
+{
+  "recordedAt": "2026-10-12T00:05:50.038Z",
+  "scope": "Independent Linux ELF overlay tests; failed initial probes are product failure evidence, not passed native acceptance.",
+  "compilerHost": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.16.0"
+  },
+  "targetEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GONOSUMDB": "*",
+    "GOWORK": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOCACHE": "F:\\workSpace2029\\superfast\\.build\\f2-go-encoding-20261012000327032-45488\\go-cache",
+    "GOTMPDIR": "F:\\workSpace2029\\superfast\\.build\\f2-go-encoding-20261012000327032-45488\\go-tmp"
+  },
+  "sourceHashes": [
+    {
+      "path": "scripts/verify-go-encoding.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "44a551ce1dd1a1439a77e22ed09701fcf2adf8fde8ac2b2dc474154c879ceb43"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "docs/protocol-freeze/encoding-primitives.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "8a2efc608f0373080cdd635de26f3f59ac73e3cc07585ef3e117762945f9d341"
+    },
+    {
+      "path": "tests/protocol/encoding/reference.py",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "e6217f5b3b18dd45cda672e3c7008855c0e1b642ee110c07d6f6da8d39232c81"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/README.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "ea4fc60584236b5170efda9d274fe9435732f0f47f5818edd35310796a927d53"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "3ba9c58305cbcd6f4ce623db3a63a62b46c33eb4359e10f98bbd6170370fcec7"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/codec_test.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "9d956d0739a641dc7fe7d119127d80a38bda75795bc579de2e3a058c6e7b6a9a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/fixture/fixture.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "e78b2aa2593e29bfb5125f0def436f1f51216efabad597e9edbd71c2a50f41f7"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/fixture/fixture_test.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "40cdb12f986b2008e3ebc3905ca870f28ccb3c79a44fc849fba572990a3e1fdc"
+    },
+    {
+      "path": "superfas-node/internal/protocol/borsh/cmd/check/main.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "440d6e84385b8d98e3e24e1441661beff4018de132c84979161e225d473672ed"
+    },
+    {
+      "path": "tests/protocol/encoding/vectors.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "21e67e5e9627aa5f55f2dc4eaeb9973d277ff989fbfb5cb69bd0a1e1ee832e6b"
+    },
+    {
+      "path": "docs/progress/evidence/f2-codec-2026-10-12/python-derived-vectors.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "4b5764c362d83adf406f51a86e7a79871e91e32483e920dbfd02ad428e7cd0d0"
+    },
+    {
+      "path": "docs/progress/evidence/f2-go-2026-10-12/review-probe_test.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "27e6c8a6c5b710d99f25bd9dceb21063112a00b0a9339ba9cb9a8c0a0812063c"
+    }
+  ],
+  "commands": [
+    {
+      "id": "format",
+      "command": "F:/DependencyLibrary/golang/bin/gofmt.exe",
+      "args": [
+        "-l",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\f2-go-2026-10-12\\review-probe_test.go"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-format.stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-format.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "build",
+      "command": "F:/DependencyLibrary/golang/bin/go.exe",
+      "args": [
+        "test",
+        "-c",
+        "-vet=off",
+        "-trimpath",
+        "-overlay",
+        "F:\\workSpace2029\\superfast\\.build\\f2-go-wip-review-before-1791763550034\\overlay.json",
+        "-o",
+        "F:\\workSpace2029\\superfast\\.build\\f2-go-wip-review-before-1791763550034\\review.test",
+        "./internal/protocol/borsh"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast\\superfas-node",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-build.stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-build.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "path",
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "wslpath",
+        "-a",
+        "F:/workSpace2029/superfast/.build/f2-go-wip-review-before-1791763550034/review.test"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-path.stdout.bin",
+        "sha256": "4189cf3089ec740c9ad10c9579a7a59d7261708c999ef8200da4c9530fa7370f"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-path.stderr.bin",
+        "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+      }
+    },
+    {
+      "id": "runtime",
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-22.04",
+        "--",
+        "/mnt/f/workSpace2029/superfast/.build/f2-go-wip-review-before-1791763550034/review.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=60s",
+        "-test.run",
+        "^TestReview(FixtureRejectsUnknownOperationBeforeAdaptation|SurrogateNotApplicableRequiresExactCase)$"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "status": 2,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-runtime.stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-go-2026-10-12/wip-review-before-runtime.stderr.bin",
+        "sha256": "9c898896c52a09feaed67df4e6a5c7f944435235508a6bc0dd8707107a586e16"
+      }
+    }
+  ],
+  "binary": {
+    "path": ".build/f2-go-wip-review-before-1791763550034/review.test",
+    "format": "ELF64-LE-x86_64",
+    "bytes": 5105116,
+    "sha256": "63ca10e456ec5febd7dc83ad1dbae12e3cd06c9a98ded681a1710c6851525924"
+  },
+  "actualExitCode": 2,
+  "result": "failed",
+  "expectedExitCode": 1,
+  "expectationMet": false,
+  "sourceStable": true,
+  "error": {
+    "name": "AssertionError",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(report.expectationMet)\n"
+  },
+  "finishedAt": "2026-10-12T00:05:53.291Z"
+}

@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T18:42:57.938Z",
+  "mode": "explore",
+  "result": "passed",
+  "actualExitCode": 0,
+  "completeWithinBounds": true,
+  "requestedOptions": {
+    "mode": "explore",
+    "slice": "prepare",
+    "worlds": [
+      "A",
+      "B"
+    ],
+    "maxView": 0,
+    "maxCrashes": 1,
+    "maxSends": 2,
+    "maxStates": 1000000,
+    "maxMs": 60000,
+    "maxDepth": null,
+    "output": "docs/progress/evidence/consensus-recovery-2026-10-12/narrow-explore.json"
+  },
+  "optionApplicability": "all semantic/resource bounds used",
+  "model": {
+    "name": "IndependentFiniteRecovery",
+    "version": "0.1.0",
+    "tool": {
+      "name": "Node.js explicit DFS / stdlib scenario replay",
+      "version": "v24.16.0",
+      "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+    },
+    "command": [
+      "D:\\SoftwareSpace\\nodejs\\node.exe",
+      "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\recovery\\run.mjs",
+      "--mode",
+      "explore",
+      "--slice",
+      "prepare",
+      "--max-view",
+      "0",
+      "--max-crashes",
+      "1",
+      "--max-states",
+      "1000000",
+      "--max-ms",
+      "60000",
+      "--output",
+      "docs/progress/evidence/consensus-recovery-2026-10-12/narrow-explore.json"
+    ],
+    "sourceHashes": [
+      {
+        "path": "tests/models/consensus/recovery/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1"
+      },
+      {
+        "path": "tests/models/consensus/recovery/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "4edf9f13d0ea08b7e157c757ee5f43a22a7d5d21ca54e72cbb39570c9bf7a43e"
+      },
+      {
+        "path": "tests/models/consensus/recovery/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "e001029116f0a57d9759602585e739e63b8e3876086eaab99496e5d60fdfdefb"
+      },
+      {
+        "path": "tests/models/consensus/recovery/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3c85ce7cd509d0ad2416242a0ab07117a84069ffd2ae68e81e053d972930c29c"
+      },
+      {
+        "path": "tests/models/consensus/recovery/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "312d45ee6b5fbf7b493e803d2143a9c71c483c9c093a8beb9af4843445d8a5c9"
+      },
+      {
+        "path": "tests/models/consensus/recovery/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67"
+      },
+      {
+        "path": "tests/models/consensus/recovery/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-state-machine.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+      },
+      {
+        "path": "docs/protocol-freeze/consensus-model-spec.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+      },
+      {
+        "path": "docs/protocol-freeze/recovery-contract.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e"
+      }
+    ],
+    "configurations": [
+      {
+        "world": "A",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "prepare",
+        "mutation": null,
+        "assumption": null
+      },
+      {
+        "world": "B",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "prepare",
+        "mutation": null,
+        "assumption": null
+      }
+    ],
+    "semanticBounds": {
+      "keyCount": 1,
+      "contextCount": 1,
+      "heightCount": 1,
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "viewRange": [
+        0,
+        0
+      ],
+      "maxCrashes": 1,
+      "maxSendsPerAtom": 2
+    },
+    "assumptions": [
+      "atomic durable storage with no rollback",
+      "single exclusive same-key signer",
+      "context/parent/rules known",
+      "typed QC1/TC/complete FinalProof already valid",
+      "injective repeatable abstract signature bytes"
+    ],
+    "exclusions": [
+      "full SafetyCore network composition and certificate feasibility",
+      "weighted/cryptographic certificate verification",
+      "real disk/fsync/power loss/locking",
+      "real ledger/state roots/receipts/query API",
+      "unknown-rule/missing-parent/trusted-history or real exclusive-lease verification",
+      "second clone-host full write/ACK/sign pipeline (injection is assumption sensitivity only)",
+      "async old-instance callbacks/request generations",
+      "unbounded crashes/sends/views/heights",
+      "Pacemaker/Handoff/fairness/liveness",
+      "undetectable rollback/clone under normal assumptions",
+      "F1 complete I01-I12/T01-T16 and professional review",
+      "real node/wallet consensus or funds"
+    ],
+    "sliceExclusions": [
+      "COMMIT",
+      "QC1 lock learning",
+      "view1 entry",
+      "FinalProof/commit/application/publication"
+    ],
+    "signatureRetrieval": "none; only local durable original-byte outbox resend; global signature history is checker-only",
+    "appliedPublication": "apply FlushCommit atomically writes toy state/receipt/completion/applied; caller ACK or successful restart-local verification precedes publication"
+  },
+  "reports": [
+    {
+      "result": "passed",
+      "completeWithinBounds": true,
+      "configuration": {
+        "world": "A",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "prepare",
+        "mutation": null,
+        "assumption": null
+      },
+      "budgets": {
+        "maxStates": 1000000,
+        "maxMs": 60000,
+        "maxDepth": null
+      },
+      "states": 2600,
+      "transitions": 3651,
+      "depth": 25,
+      "elapsedMs": 160,
+      "interruption": null,
+      "nonvacuity": {
+        "signed": 259,
+        "sent": 259,
+        "resent": 259,
+        "enteredView1": false,
+        "exited": true,
+        "applied": false,
+        "published": false,
+        "restartedReady": true,
+        "crashCuts": {
+          "recovering": 1,
+          "halted": 132,
+          "verified": 1,
+          "ready": 66,
+          "intent:begun-before-flush": 6,
+          "intent:flushed-before-ack": 6,
+          "exit:begun-before-flush": 33,
+          "exit:flushed-before-ack": 33,
+          "outbox:begun-before-flush": 69,
+          "outbox:flushed-before-ack": 69
+        }
+      },
+      "counterexample": null
+    },
+    {
+      "result": "passed",
+      "completeWithinBounds": true,
+      "configuration": {
+        "world": "B",
+        "maxView": 0,
+        "maxCrashes": 1,
+        "maxSends": 2,
+        "slice": "prepare",
+        "mutation": null,
+        "assumption": null
+      },
+      "budgets": {
+        "maxStates": 1000000,
+        "maxMs": 60000,
+        "maxDepth": null
+      },
+      "states": 2600,
+      "transitions": 3651,
+      "depth": 25,
+      "elapsedMs": 155,
+      "interruption": null,
+      "nonvacuity": {
+        "signed": 259,
+        "sent": 259,
+        "resent": 259,
+        "enteredView1": false,
+        "exited": true,
+        "applied": false,
+        "published": false,
+        "restartedReady": true,
+        "crashCuts": {
+          "recovering": 1,
+          "halted": 132,
+          "verified": 1,
+          "ready": 66,
+          "intent:begun-before-flush": 6,
+          "intent:flushed-before-ack": 6,
+          "exit:begun-before-flush": 33,
+          "exit:flushed-before-ack": 33,
+          "outbox:begun-before-flush": 69,
+          "outbox:flushed-before-ack": 69
+        }
+      },
+      "counterexample": null
+    }
+  ]
+}

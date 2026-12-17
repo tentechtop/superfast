@@ -1,0 +1,42 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.superfast.delivery'
+    compileSdk rootProject.ext.compileSdkVersion
+    ndkVersion rootProject.ext.ndkVersion
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        ndk {
+            abiFilters 'x86_64', 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_PLATFORM=android-24'
+            }
+        }
+    }
+    sourceSets {
+        main {
+            java.srcDirs = [
+                'src/main/java',
+                '../../wallet-task-journal/android/src/main/java'
+            ]
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path file('../../wallet-task-journal/android/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation('com.facebook.react:react-android')
+}

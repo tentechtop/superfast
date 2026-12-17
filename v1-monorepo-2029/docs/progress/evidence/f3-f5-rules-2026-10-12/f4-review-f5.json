@@ -1,0 +1,148 @@
+{
+  "format": "superfast.engineering-static-review.v1",
+  "reviewedAtUTC": "2026-10-12T06:10:20.128Z",
+  "reviewer": "/root/f4_rules_owner",
+  "reviewerAuthoredReviewedTargets": false,
+  "targetAuthorRole": "F5 owner and root integration owner",
+  "reviewerAuthorRole": "F4 lifecycle candidate only",
+  "result": "passed",
+  "scope": "Source-bound static governance and F3/F4/F5 integration material review only; no runtime, model, business or professional approval.",
+  "sourceBindings": [
+    {
+      "path": "AGENTS.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "8a840f077a953ba7aadfef30bc0751ad7415bd1cc27e23fb46bbbb423e849225"
+    },
+    {
+      "path": "docs/protocol-v1.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "24948bff7c8341c48059a353e599a58c83d95f25b04a5d14626db1c9772dd6bf"
+    },
+    {
+      "path": "docs/protocol-freeze/governance-upgrades-v1.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "b460549571291d2f12a701163ba3d1f1a9eac4e837d8bf8bdb3d054404b1df2c"
+    },
+    {
+      "path": "docs/protocol-freeze/governance-upgrades.inventory.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "062714e2ff1d1026f843cbbab5e93a0117874f8524e05ebab10e7396ac1ada93"
+    },
+    {
+      "path": "docs/protocol-freeze/ledger-domain-integration.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "b3ca45230f45400a64fd63fd7c77979d3e4a28e15b0f38316af85a6c4a767c02"
+    },
+    {
+      "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6"
+    },
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle-v1.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "6b895c8b3b4afa4c376184358e3de26127d9e2ae7d6ba7264819c5adf75f9704"
+    },
+    {
+      "path": "docs/protocol-freeze/pos-lifecycle.inventory.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "ea9c68560ee2dba74f5ab884b1bea8e351c2478acd13e0407581ed0000e17d9c"
+    }
+  ],
+  "inventoryFacts": {
+    "domain": "F5",
+    "version": "0.1.0",
+    "status": "draft",
+    "schemaStatus": "inventory_only_not_wire_or_runtime",
+    "counts": {
+      "states": 13,
+      "transitions": 12,
+      "parameters": 9,
+      "invariants": 9,
+      "acceptance": 8,
+      "openItems": 7
+    },
+    "everyAcceptanceNotRun": true,
+    "everyOpenItemBlocking": true
+  },
+  "staticChecks": [
+    {
+      "detail": "Owner governance separated from validator consensus and complete fixed G",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Unique finalized P-end snapshot with P+1 voting",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Once-only yes/no/abstain; strict integer threshold and deadline-height vote ordering",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Per-proposal locks layered with ordinary unbond and historical evidence responsibility",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Full original deposit and owner RefundCredit; safe automatic wallet credit or later claim consume same right once",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Default H old/H+1 new and immutable recorded wait and height",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Same-height proposal-ID ordering, typed atomic patch and explicitly unresolved approved-plan conflict",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Start(E) keeps appliedHead E-1; full E execution/finalProof/durable commit required before appliedE publication",
+      "result": "passed_static"
+    },
+    {
+      "detail": "E voting independently checks F1/F7 without demanding E already final",
+      "result": "passed_static"
+    },
+    {
+      "detail": "No permission from management login, Agent intent, file Receipt or Halted=false",
+      "result": "passed_static"
+    },
+    {
+      "detail": "Unrun acceptance, unresolved full wire/parameters/history/system ordering and named professional review retained",
+      "result": "passed_static"
+    }
+  ],
+  "resolvedPreRunFindings": [
+    {
+      "id": "F4-REVIEW-F5-01",
+      "detail": "Early Start(E) migration wording could advance appliedHead before complete E execution and final proof.",
+      "correction": "Spec section 7 and F5-T-APPLY now separate candidate preparation, E vote eligibility, and final appliedE publication.",
+      "status": "resolved_before_final_binding",
+      "timing": "pre_first_material_run",
+      "classification": "Static specification repair, not runtime test failure."
+    }
+  ],
+  "retainedProtocolBlockers": [
+    "F5-O-SNAPSHOT-LOCK",
+    "F5-O-CONFLICT-RESULT",
+    "F5-O-F3-SETTLEMENT",
+    "F5-O-PARAMETERS",
+    "F5-O-SCHEMA",
+    "F5-O-HISTORY-RECOVERY",
+    "F5-O-EVIDENCE",
+    "LD-01 through LD-06 remain unresolved cross-domain boundaries as described by integration candidate"
+  ],
+  "validation": {
+    "governanceModel": "not_run",
+    "fundsVectors": "not_run",
+    "nodeRuntime": "not_run",
+    "signingAndRealFunds": "not_run",
+    "atomicUpgradeRecovery": "not_run",
+    "android": "not_run",
+    "ios": "not_run",
+    "remoteCI": "not_run",
+    "professionalReview": "not_run",
+    "fullProtocolFrozen": false,
+    "businessImplementationAllowed": false
+  },
+  "noOldTestsRerun": true
+}

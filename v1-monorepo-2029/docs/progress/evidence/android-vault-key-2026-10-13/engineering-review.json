@@ -1,0 +1,1584 @@
+{
+  "format": "superfast.android-vault-key.engineering-review.v1",
+  "reviewedAt": "2026-10-13T12:41:55.019Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "unresolvedFindings": [],
+  "sourceStable": true,
+  "scope": "Independent file-only engineering association of actual Android Java/D8 compilation, current shell-UID provider/bootstrap and no-secure-lock refusal/alias guards. Does not pass key creation, KeyInfo, native cryptographic operations, APP custody or wallet/system acceptance.",
+  "bindings": [
+    {
+      "path": "docs/protocol-freeze/android-vault-key-candidate.md",
+      "bytes": 4590,
+      "rawSha256": "bc727c702273ad699aa1a7155f3406b889f0570ab846e0d3a76ec8fbee9f9b17",
+      "sha256LF": "bc727c702273ad699aa1a7155f3406b889f0570ab846e0d3a76ec8fbee9f9b17"
+    },
+    {
+      "path": "native/wallet-custody/android/src/main/java/com/superfast/walletcustody/AndroidVaultKeys.java",
+      "bytes": 13036,
+      "rawSha256": "5ef02403aab8a67017ce8ff233da907af09a588ad398621b09d7bcee7104fcd0",
+      "sha256LF": "5ef02403aab8a67017ce8ff233da907af09a588ad398621b09d7bcee7104fcd0"
+    },
+    {
+      "path": "native/wallet-custody/android/README.md",
+      "bytes": 5013,
+      "rawSha256": "e78ef06b7a1689d4de485cb40dc0150d7f9854b4c8ba5e20569081d59b6ef122",
+      "sha256LF": "e78ef06b7a1689d4de485cb40dc0150d7f9854b4c8ba5e20569081d59b6ef122"
+    },
+    {
+      "path": "tests/native/android-vault-key/AndroidVaultKeyPublicTest.java",
+      "bytes": 21295,
+      "rawSha256": "c3d387e9104321cb2f974d70eef21e33ba879937494f13d710e4e5889b505efd",
+      "sha256LF": "c3d387e9104321cb2f974d70eef21e33ba879937494f13d710e4e5889b505efd"
+    },
+    {
+      "path": "tests/native/android-vault-key/README.md",
+      "bytes": 3547,
+      "rawSha256": "7b73020221fd52adfe2974e9ef2136b9f2315330ac2ad7597eb499e2a0012427",
+      "sha256LF": "7b73020221fd52adfe2974e9ef2136b9f2315330ac2ad7597eb499e2a0012427"
+    }
+  ],
+  "sha256LFBindingDigest": "7e905045cd242b9af7e0551c5b77741d06f4258dac6bd4c19acc75a8414fb122",
+  "sourceReviews": [
+    {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/source-review.json",
+      "bytes": 17578,
+      "rawSha256": "5e2eca821255b48be9d2d6f3944b97d32ff0f17728cc03f5797194c085f91a4c"
+    },
+    {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/source-review-revised.json",
+      "bytes": 28362,
+      "rawSha256": "d1e043f34eefc342e68966aeff1867b8e1d367ea82da7ead16d82f4e57fa6963"
+    },
+    {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/review-bootstrap.json",
+      "bytes": 21364,
+      "rawSha256": "89ad8a2fffbc43f825758ad15d61a82e1c280f5fdd9c3e296966fb2b1344c15d"
+    }
+  ],
+  "currentPlan": {
+    "binding": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/public-case-plan.json",
+      "bytes": 3876,
+      "rawSha256": "857ca7dc4d236d3cb66e50ba5566ef2b4251e4a9d524292c9314f6089a371cc5",
+      "sha256LF": "857ca7dc4d236d3cb66e50ba5566ef2b4251e4a9d524292c9314f6089a371cc5"
+    },
+    "status": "not_run",
+    "meaning": "Plan remains a prospective plan; actual executed/skipped coverage is in the raw native result. Current-run skipped21 guards are not counted again."
+  },
+  "formatRevision": {
+    "binding": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/r4-format.json",
+      "bytes": 1160,
+      "rawSha256": "9afb0f453f9202f690426c53f648047e5732a4821640fb4db351d5d6a60e77d2"
+    },
+    "actualExitCode": 0,
+    "raw": [
+      {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/r4-format.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/r4-format.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "readmeByteExact": true,
+    "completeCasePlanParsedEquality": true,
+    "snapshots": [
+      {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/r4-before-format-0.snapshot",
+        "bytes": 3547,
+        "rawSha256": "7b73020221fd52adfe2974e9ef2136b9f2315330ac2ad7597eb499e2a0012427"
+      },
+      {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/r4-before-format-1.snapshot",
+        "bytes": 3876,
+        "rawSha256": "857ca7dc4d236d3cb66e50ba5566ef2b4251e4a9d524292c9314f6089a371cc5"
+      }
+    ]
+  },
+  "actualReports": [
+    {
+      "binding": {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation.json",
+        "bytes": 8006,
+        "rawSha256": "ba23bfd8ef6c45e19aaff965356fe0d6fc77ea57419f37c8cdcc24d99929297d"
+      },
+      "result": "failed",
+      "actualExitCode": 1,
+      "commands": 5,
+      "startedAt": "2026-10-13T12:12:26.798Z",
+      "finishedAt": "2026-10-13T12:12:28.281Z",
+      "perCommandTimestampsSeparatelySaved": false
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-revised.json",
+        "bytes": 24918,
+        "rawSha256": "7ebe3c0eee7f5917f5dc2264cfc246980c2d98f8e14c46e28501b7ee792442dc"
+      },
+      "result": "failed",
+      "actualExitCode": 1,
+      "commands": 11,
+      "startedAt": "2026-10-13T12:15:32.729Z",
+      "finishedAt": "2026-10-13T12:15:38.885Z",
+      "perCommandTimestampsSeparatelySaved": false
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-final.json",
+        "bytes": 35905,
+        "rawSha256": "3ec5f40763ece658ada85c26f82965afdf66d378aa06fb5ea0a13197b0209059"
+      },
+      "result": "failed",
+      "actualExitCode": 1,
+      "commands": 8,
+      "startedAt": "2026-10-13T12:23:07.776Z",
+      "finishedAt": "2026-10-13T12:23:11.881Z",
+      "perCommandTimestampsSeparatelySaved": false
+    },
+    {
+      "binding": {
+        "path": "docs/progress/evidence/android-vault-key-2026-10-13/native-validation-completed.json",
+        "bytes": 40705,
+        "rawSha256": "6eddcf9967bb5012372661a22005abe4aca4489fe5315c5d71e72637e94b1b3b"
+      },
+      "result": "passed",
+      "actualExitCode": 0,
+      "commands": 9,
+      "startedAt": "2026-10-13T12:35:05.353Z",
+      "finishedAt": "2026-10-13T12:35:10.121Z",
+      "perCommandTimestampsSeparatelySaved": false
+    }
+  ],
+  "actualCommandCount": 33,
+  "rawStreams": [
+    {
+      "attempt": 1,
+      "commandID": "java-version",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-java-version.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 1,
+      "commandID": "java-version",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-java-version.stderr.raw",
+      "bytes": 177,
+      "rawSha256": "0feceba045ce83a0e508201e2e95d5b951e860ad28caefeda8833ebcb65f1615"
+    },
+    {
+      "attempt": 1,
+      "commandID": "javac-version",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-javac-version.stdout.raw",
+      "bytes": 14,
+      "rawSha256": "d0e3d45dc7b54c9c3f3a9317928a030bbde0cb13623feb8dad17859845c1c9b0"
+    },
+    {
+      "attempt": 1,
+      "commandID": "javac-version",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-javac-version.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 1,
+      "commandID": "d8-version",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-d8-version.stdout.raw",
+      "bytes": 113,
+      "rawSha256": "0470352ebf5135a48e8196b2674fb88a7a774c0bcd5cde823ce2769b2b339dd7"
+    },
+    {
+      "attempt": 1,
+      "commandID": "d8-version",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-d8-version.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 1,
+      "commandID": "format",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-format.stdout.raw",
+      "bytes": 66,
+      "rawSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "attempt": 1,
+      "commandID": "format",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-format.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 1,
+      "commandID": "javac",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-javac.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 1,
+      "commandID": "javac",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-javac.stderr.raw",
+      "bytes": 232,
+      "rawSha256": "24760aea08db8bece2422beaf92daaa9943a9f55aebbfabe78c9cfdc3f73d4fd"
+    },
+    {
+      "attempt": 2,
+      "commandID": "javac",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-javac.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "javac",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-javac.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "d8",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-d8.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "d8",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-d8.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "jar-list",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-jar-list.stdout.raw",
+      "bytes": 13,
+      "rawSha256": "1846181b367fd147063dc0052f71c726be2ade6c48c7a555785982c21e5b5889"
+    },
+    {
+      "attempt": 2,
+      "commandID": "jar-list",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-jar-list.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-state",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-state.stdout.raw",
+      "bytes": 8,
+      "rawSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-state",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-state.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-abi",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-abi.stdout.raw",
+      "bytes": 8,
+      "rawSha256": "73639484b8886a56b085ee97e76ead4218da03db9c2e5c88dd656c06bca60243"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-abi",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-abi.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-api",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-api.stdout.raw",
+      "bytes": 4,
+      "rawSha256": "0a6b5e02cbe592ef9285db1440db99874166326dff103608c6dfd5068ec714f5"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-api",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-api.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "foreground-before",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-foreground-before.stdout.raw",
+      "bytes": 118,
+      "rawSha256": "d7afc30e700bf97f6f3ff9c170ec9ba994230e77368f43af277c64db2b3695d8"
+    },
+    {
+      "attempt": 2,
+      "commandID": "foreground-before",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-foreground-before.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-push",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-push.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-push",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-push.stderr.raw",
+      "bytes": 132,
+      "rawSha256": "e2fc9d2ca7c97cb0b5c4022ed01579d7513ed7d92a631ded1abf020807436666"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-mode",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-mode.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-mode",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-mode.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-hash",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-hash.stdout.raw",
+      "bytes": 115,
+      "rawSha256": "04658aea38f7f955d8a0e56dc73cbb47a81ebf11374d34ba41fe7cc623263119"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-hash",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-hash.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-run",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-run.stdout.raw",
+      "bytes": 1170,
+      "rawSha256": "7ef9934f35b5122a0a6659242545fefa5caf692c3742a70d32ada44c3247537c"
+    },
+    {
+      "attempt": 2,
+      "commandID": "device-run",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r2-device-run.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "javac-consumer",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-javac-consumer.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "javac-consumer",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-javac-consumer.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "d8",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-d8.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "d8",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-d8.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "jar-list",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-jar-list.stdout.raw",
+      "bytes": 13,
+      "rawSha256": "1846181b367fd147063dc0052f71c726be2ade6c48c7a555785982c21e5b5889"
+    },
+    {
+      "attempt": 3,
+      "commandID": "jar-list",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-jar-list.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "foreground-before",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-foreground-before.stdout.raw",
+      "bytes": 118,
+      "rawSha256": "d7afc30e700bf97f6f3ff9c170ec9ba994230e77368f43af277c64db2b3695d8"
+    },
+    {
+      "attempt": 3,
+      "commandID": "foreground-before",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-foreground-before.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-push",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-push.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-push",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-push.stderr.raw",
+      "bytes": 132,
+      "rawSha256": "9ce70d2a79d2c30ebc494e85b0c8917f35b8ac0afa1952b28a8f9ce756b859bb"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-mode",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-mode.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-mode",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-mode.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-hash",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-hash.stdout.raw",
+      "bytes": 115,
+      "rawSha256": "8cc84e077a19c76bb5e8c2ee61d29cc1fa1b3aa842989e7c75e34c6882919e24"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-hash",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-hash.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-run",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-run.stdout.raw",
+      "bytes": 3862,
+      "rawSha256": "9e11b1e222d07be32541dcb424bfe0fc30b77ac0b9d2590a4db3dcaa3b2f933a"
+    },
+    {
+      "attempt": 3,
+      "commandID": "device-run",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r3-device-run.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "javac-consumer",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-javac-consumer.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "javac-consumer",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-javac-consumer.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "d8",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-d8.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "d8",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-d8.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "jar-list",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-jar-list.stdout.raw",
+      "bytes": 13,
+      "rawSha256": "1846181b367fd147063dc0052f71c726be2ade6c48c7a555785982c21e5b5889"
+    },
+    {
+      "attempt": 4,
+      "commandID": "jar-list",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-jar-list.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "foreground-before",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-foreground-before.stdout.raw",
+      "bytes": 118,
+      "rawSha256": "d7afc30e700bf97f6f3ff9c170ec9ba994230e77368f43af277c64db2b3695d8"
+    },
+    {
+      "attempt": 4,
+      "commandID": "foreground-before",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-foreground-before.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-push",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-push.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-push",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-push.stderr.raw",
+      "bytes": 132,
+      "rawSha256": "e58f9274a20bf3ad96c2aed59286257175556f637c90950bf05ea713a6b0536b"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-mode",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-mode.stdout.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-mode",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-mode.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-hash",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-hash.stdout.raw",
+      "bytes": 115,
+      "rawSha256": "c6f7f82b23958946a798ad2da53b6dfd712ae96b7fe194f27006a1ffc62002ff"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-hash",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-hash.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-run",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-run.stdout.raw",
+      "bytes": 2929,
+      "rawSha256": "568feaf95758257fa2e561c441df84d880813bb7495156dae56d7eeba862f544"
+    },
+    {
+      "attempt": 4,
+      "commandID": "device-run",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-device-run.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": 4,
+      "commandID": "foreground-after",
+      "stream": "stdout",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-foreground-after.stdout.raw",
+      "bytes": 118,
+      "rawSha256": "d7afc30e700bf97f6f3ff9c170ec9ba994230e77368f43af277c64db2b3695d8"
+    },
+    {
+      "attempt": 4,
+      "commandID": "foreground-after",
+      "stream": "stderr",
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-r4-foreground-after.stderr.raw",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tools": {
+    "pinnedInputsAndLaunchers": [
+      {
+        "path": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/java.exe",
+        "bytes": 54384,
+        "rawSha256": "afb033ad3bd6f18cdc25b9d75bd89f784f9347b5ddfd648f39b49c43e4b1a1d3"
+      },
+      {
+        "path": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/javac.exe",
+        "bytes": 23664,
+        "rawSha256": "94e7080afd1b6bc2190e3a8961d8895033381148c1eabe9f0f23292b160f5052"
+      },
+      {
+        "path": "D:/SoftwareSpace/JAVA/java21/jdk21/bin/jar.exe",
+        "bytes": 23664,
+        "rawSha256": "4e2b6aae0d8abb4430f804ba4d5df18ae296475e9e0dee8043220a2c557400f5"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/platforms/android-36/android.jar",
+        "bytes": 27768026,
+        "rawSha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/lib/d8.jar",
+        "bytes": 17998582,
+        "rawSha256": "4097ff9c46c185c6e7214da7fe9b1befb5adeea5cc9ca349270e0249904f9240"
+      },
+      {
+        "path": "F:/DependencyLibrary/AndroidSdk/platform-tools/adb.exe",
+        "bytes": 6641760,
+        "rawSha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+      }
+    ],
+    "versionObservations": [
+      {
+        "id": "java-version",
+        "actualExitCode": 0,
+        "stdout": "",
+        "stderr": "java version \"21.0.1\" 2023-10-17 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.1+12-LTS-29)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.1+12-LTS-29, mixed mode, sharing)\r\n"
+      },
+      {
+        "id": "javac-version",
+        "actualExitCode": 0,
+        "stdout": "javac 21.0.1\r\n",
+        "stderr": ""
+      },
+      {
+        "id": "d8-version",
+        "actualExitCode": 0,
+        "stdout": "D8 8.10.9-dev (build a7ad18a70460b799d0482e497c109a75bf7f91de from go/r8bot (luci-r8-custom-ci-archive-0-mt8s))\r\n",
+        "stderr": ""
+      }
+    ],
+    "javacClasspath": "F:/DependencyLibrary/AndroidSdk/platforms/android-36/android.jar;F:\\workSpace2029\\superfast\\.build\\avk-1791893546800/classes-r4",
+    "targetClassMajor": 52,
+    "sourceRelease": 8,
+    "lint": "all,-options;Werror retained",
+    "D8Release": true,
+    "D8MinimumAPI": 30,
+    "compilerAndD8LoadedDependencyGraphComplete": false,
+    "scope": "Actual launchers/input android.jar and d8.jar are hashed; no assertion of a complete reproducible host JDK image or device framework source-to-binary provenance."
+  },
+  "compilation": {
+    "currentConsumerSource": {
+      "path": "tests/native/android-vault-key/AndroidVaultKeyPublicTest.java",
+      "bytes": 21295,
+      "rawSha256": "c3d387e9104321cb2f974d70eef21e33ba879937494f13d710e4e5889b505efd",
+      "sha256LF": "c3d387e9104321cb2f974d70eef21e33ba879937494f13d710e4e5889b505efd"
+    },
+    "currentClasses": [
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$1.class",
+        "bytes": 791,
+        "rawSha256": "2375a01886757e1132f91716ede0708bf15e648d31242ee092b8de15df7ab6fe"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$10.class",
+        "bytes": 1012,
+        "rawSha256": "c971fd832ded1c5999b84abd2f3467b7a61b56f3c5c475d6cc81475e3ba8ca1e"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$11.class",
+        "bytes": 1012,
+        "rawSha256": "d23f0f0d4df9e60b2123a6888cdb068c0357033c840727be609fed74103487d7"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$2.class",
+        "bytes": 899,
+        "rawSha256": "37a3362731e19001cd3acf235a545ec6a45997ef363d6ba28e803da7e19b18ad"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$3.class",
+        "bytes": 1034,
+        "rawSha256": "288e88a8d9b1d95be7b54e14e5e66d27f5f4e0821fe19ab2f97912005541ece9"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$4.class",
+        "bytes": 1032,
+        "rawSha256": "afef80f6728f0ae87cfd82b37ea9c76af6d5e138a8fd1921c34f92a18951b079"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$5.class",
+        "bytes": 1065,
+        "rawSha256": "a3861622c70bf3131d944fdc121fa8fe24a60d18a2c9bb5a841eb02fce75d6cc"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$6.class",
+        "bytes": 1202,
+        "rawSha256": "7236df4cafb1f2b0ef97028a7e543696c826ee3fdbf9ba93b31baf288f110196"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$7.class",
+        "bytes": 695,
+        "rawSha256": "da8e12a68b748ac4bb63cf7086062d5fc71e87a846ce18ebca84eb34f967acd3"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$8.class",
+        "bytes": 1013,
+        "rawSha256": "1c8e2413c9af24992391fc4ca781253370bd7dc96cdb7732d59550f964626a07"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$9.class",
+        "bytes": 1013,
+        "rawSha256": "4c375b41c707dabab8f0c9c7488c9b94f460810dcc6f29cd3710c53fb0a1cd06"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest$Action.class",
+        "bytes": 333,
+        "rawSha256": "72ecdb29aa36898d85c5e8f8d47177512dd438ff2bfcd38f22387eaaf34c4e8c"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeyPublicTest.class",
+        "bytes": 18670,
+        "rawSha256": "758c95516cdb88c6f5858bb0298c55a7ff6b235abfcfa52258d4dd952dd8be42"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$1.class",
+        "bytes": 252,
+        "rawSha256": "ac8bc5d0ff252ead8c294b4c47e2ea09e1251befbff83663fb54e3bf66d56424"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$Code.class",
+        "bytes": 1780,
+        "rawSha256": "b006f697745512c497ec7d94705f1c82c3b608d795aed56e4febe3013c1c84e3"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$Failure.class",
+        "bytes": 1014,
+        "rawSha256": "60e7de22efde44b7a373a5a5eefb372a73fb0db8adcd56ddbfac0731bbc0dba4"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$KeyFacts.class",
+        "bytes": 2264,
+        "rawSha256": "88b2b66f735af62afc7b3c2839cb0068b1be283ebb052ef9ea12fb2f4a4ed657"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$KeyHandle.class",
+        "bytes": 1779,
+        "rawSha256": "e0911adaf5890c824d4131f008dc5967be5705b5c6529b953009b93c932dabdb"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$LoadedKey.class",
+        "bytes": 657,
+        "rawSha256": "c0d00577cb2d52de64faa4e194a58b678b63da3dd4842aeda878e158706c3045"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$PreparedOperation.class",
+        "bytes": 1496,
+        "rawSha256": "013f95b943006df818761ba0f16668cea8d1f68b1054fb1ce6615523e282164b"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys.class",
+        "bytes": 10073,
+        "rawSha256": "81e2d63877bac6a833c383dd69d4031a7fdf2095248d55e26cd66db62c83ada9"
+      }
+    ],
+    "reusedAdapterClasses": [
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$1.class",
+        "bytes": 252,
+        "rawSha256": "ac8bc5d0ff252ead8c294b4c47e2ea09e1251befbff83663fb54e3bf66d56424"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$Code.class",
+        "bytes": 1780,
+        "rawSha256": "b006f697745512c497ec7d94705f1c82c3b608d795aed56e4febe3013c1c84e3"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$Failure.class",
+        "bytes": 1014,
+        "rawSha256": "60e7de22efde44b7a373a5a5eefb372a73fb0db8adcd56ddbfac0731bbc0dba4"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$KeyFacts.class",
+        "bytes": 2264,
+        "rawSha256": "88b2b66f735af62afc7b3c2839cb0068b1be283ebb052ef9ea12fb2f4a4ed657"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$KeyHandle.class",
+        "bytes": 1779,
+        "rawSha256": "e0911adaf5890c824d4131f008dc5967be5705b5c6529b953009b93c932dabdb"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$LoadedKey.class",
+        "bytes": 657,
+        "rawSha256": "c0d00577cb2d52de64faa4e194a58b678b63da3dd4842aeda878e158706c3045"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys$PreparedOperation.class",
+        "bytes": 1496,
+        "rawSha256": "013f95b943006df818761ba0f16668cea8d1f68b1054fb1ce6615523e282164b"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r4/com/superfast/walletcustody/AndroidVaultKeys.class",
+        "bytes": 10073,
+        "rawSha256": "81e2d63877bac6a833c383dd69d4031a7fdf2095248d55e26cd66db62c83ada9"
+      }
+    ],
+    "reuseFromR2": [
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$1.class",
+        "bytes": 252,
+        "rawSha256": "ac8bc5d0ff252ead8c294b4c47e2ea09e1251befbff83663fb54e3bf66d56424"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$Code.class",
+        "bytes": 1780,
+        "rawSha256": "b006f697745512c497ec7d94705f1c82c3b608d795aed56e4febe3013c1c84e3"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$Failure.class",
+        "bytes": 1014,
+        "rawSha256": "60e7de22efde44b7a373a5a5eefb372a73fb0db8adcd56ddbfac0731bbc0dba4"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$KeyFacts.class",
+        "bytes": 2264,
+        "rawSha256": "88b2b66f735af62afc7b3c2839cb0068b1be283ebb052ef9ea12fb2f4a4ed657"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$KeyHandle.class",
+        "bytes": 1779,
+        "rawSha256": "e0911adaf5890c824d4131f008dc5967be5705b5c6529b953009b93c932dabdb"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$LoadedKey.class",
+        "bytes": 657,
+        "rawSha256": "c0d00577cb2d52de64faa4e194a58b678b63da3dd4842aeda878e158706c3045"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys$PreparedOperation.class",
+        "bytes": 1496,
+        "rawSha256": "013f95b943006df818761ba0f16668cea8d1f68b1054fb1ce6615523e282164b"
+      },
+      {
+        "path": ".build/avk-1791893546800/classes-r2/com/superfast/walletcustody/AndroidVaultKeys.class",
+        "bytes": 10073,
+        "rawSha256": "81e2d63877bac6a833c383dd69d4031a7fdf2095248d55e26cd66db62c83ada9"
+      }
+    ],
+    "adapterReuseByteExact": true,
+    "unchangedAdapterClassCount": 8,
+    "totalClasses": 21,
+    "adapterRecompiledInR3OrR4": false
+  },
+  "artifact": {
+    "currentJar": {
+      "path": ".build/avk-1791893546800/public-cli-r4.jar",
+      "bytes": 13585,
+      "rawSha256": "75972d8dfda235005d76e0caf8985c60deb3a01f67def631329736e0ccb9e27c"
+    },
+    "historicalJar": [
+      {
+        "path": ".build/avk-1791893546800/public-cli-r2.jar",
+        "bytes": 12119,
+        "rawSha256": "e30513b212c772b17ba866e27ce381dfc5fe4267d94df9965327ec86f170fff5"
+      },
+      {
+        "path": ".build/avk-1791893546800/public-cli-r3.jar",
+        "bytes": 12944,
+        "rawSha256": "b7ef30cb8883d253f1c13372483b539b9588d9170ea8895b97756587129878d9"
+      }
+    ],
+    "extractedDEX": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/reviewer-r4.classes.dex",
+      "bytes": 27672,
+      "rawSha256": "45bb96d71b3f1bc76fc541e9b5dbdf6842f0e9f68676e7b689e4e6bc73ce0c4d"
+    },
+    "DEXVersion": "039",
+    "DEXClassDescriptors": [
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$10;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$11;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$1;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$2;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$3;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$4;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$5;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$6;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$7;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$8;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$9;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest$Action;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeyPublicTest;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$1;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$Code;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$Failure;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$KeyFacts;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$KeyHandle;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$LoadedKey;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys$PreparedOperation;",
+      "Lcom/superfast/walletcustody/AndroidVaultKeys;"
+    ],
+    "DEXSha1SignatureValid": true,
+    "DEXAdler32Valid": true,
+    "noFakeAndroidProviderClassDefined": true,
+    "deviceHashExact": true,
+    "remotePath": "/data/local/tmp/superfast-avk-1791894908481.jar"
+  },
+  "sdkSources": {
+    "record": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk-source-observation.json",
+      "bytes": 2277,
+      "rawSha256": "657a2e35458f18d9811613def1bcefd9ca684fac75c75e588078ee3ccf3e3fa5"
+    },
+    "installedSources": [
+      {
+        "source": {
+          "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore/KeyInfo.java",
+          "bytes": 16832,
+          "rawSha256": "e7dda205912161b96ca414c7707f2aa3a92e977ec01aac58ba1c7925897607e9"
+        },
+        "snapshot": {
+          "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk36-source-0.snapshot",
+          "bytes": 16832,
+          "rawSha256": "e7dda205912161b96ca414c7707f2aa3a92e977ec01aac58ba1c7925897607e9"
+        }
+      },
+      {
+        "source": {
+          "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore/KeyGenParameterSpec.java",
+          "bytes": 92918,
+          "rawSha256": "f488cc59a773af3e0c7cc893dd2e6c4391302cb07670dd318e3d0130162b47a9"
+        },
+        "snapshot": {
+          "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk36-source-1.snapshot",
+          "bytes": 92918,
+          "rawSha256": "f488cc59a773af3e0c7cc893dd2e6c4391302cb07670dd318e3d0130162b47a9"
+        }
+      },
+      {
+        "source": {
+          "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java",
+          "bytes": 14350,
+          "rawSha256": "752e8f3f1c41174fc62d17cdac3c8c0be2dfc20a21b1072e80fd0761473213a8"
+        },
+        "snapshot": {
+          "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk36-source-2.snapshot",
+          "bytes": 14350,
+          "rawSha256": "752e8f3f1c41174fc62d17cdac3c8c0be2dfc20a21b1072e80fd0761473213a8"
+        }
+      },
+      {
+        "source": {
+          "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/source.properties",
+          "bytes": 123,
+          "rawSha256": "acded8d633acfd972c7234700436aaccc1e6e5c291529cc7af573d1b085fd58f"
+        },
+        "snapshot": {
+          "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk36-source-3.snapshot",
+          "bytes": 123,
+          "rawSha256": "acded8d633acfd972c7234700436aaccc1e6e5c291529cc7af573d1b085fd58f"
+        }
+      },
+      {
+        "source": {
+          "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/package.xml",
+          "bytes": 18608,
+          "rawSha256": "6bb98622af8b8b67178d71535783ad45982d212f940c8cf6e3eb49c4a026be7a"
+        },
+        "snapshot": {
+          "path": "docs/progress/evidence/android-vault-key-2026-10-13/sdk36-source-4.snapshot",
+          "bytes": 18608,
+          "rawSha256": "6bb98622af8b8b67178d71535783ad45982d212f940c8cf6e3eb49c4a026be7a"
+        }
+      }
+    ],
+    "providerSource": {
+      "binding": {
+        "path": "F:/DependencyLibrary/AndroidSdk/sources/android-36/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "bytes": 20766,
+        "rawSha256": "94330409cc9ccdda914a7c8bf80005634bc2342c3daf5ec5fc3221e9d80bc6e8",
+        "sha256LF": "94330409cc9ccdda914a7c8bf80005634bc2342c3daf5ec5fc3221e9d80bc6e8"
+      },
+      "snapshot": "docs/progress/evidence/android-vault-key-2026-10-13/reviewer-sdk36-AndroidKeyStoreProvider.snapshot",
+      "scope": "Installed SDK36 source only, not device framework binary provenance",
+      "facts": "Framework AndroidKeyStoreProvider.install uses Security.addProvider(AndroidKeyStoreProvider) and inserts/adds its AndroidKeyStoreBCWorkaroundProvider. Candidate CLI invokes that real framework method only when Security.getProvider(AndroidKeyStore) is absent. No replacement/fake provider is compiled or supplied."
+    },
+    "sdkDocumentedDurationVsProviderExpressionPreserved": true,
+    "actualDeviceKeyInfoDurationObserved": false,
+    "deviceFrameworkBinaryBinding": false
+  },
+  "actualDevice": {
+    "selectedSerial": "emulator-5554",
+    "ABI": "x86_64",
+    "API": 36,
+    "pid": 8156,
+    "UID": 2000,
+    "realAppUIDRun": false,
+    "result": {
+      "format": "superfast.f8.android-vault-key-public-result.v1",
+      "result": "passed",
+      "publicTestDataOnly": true,
+      "environment": {
+        "apiLevel": 36,
+        "pid": 8156,
+        "uid": 2000,
+        "bootstrap": "test-only ActivityThread.systemMain/getSystemContext",
+        "publicTestWalletIDHex": "cb6a9170a73387550d2ab7e93ed7c836",
+        "validationMode": "security-continuation",
+        "skippedInputGuards": 21,
+        "reusedInputGuardEvidence": "actual-r3-device-run.stdout.raw",
+        "testBootstrap": {
+          "stage": "complete",
+          "threadLooperWasNull": true,
+          "mainLooperWasNull": true,
+          "preparedThreadLooper": true,
+          "preparedMainLooper": true,
+          "complete": true,
+          "threadLooperPresentAfterPreparation": true,
+          "mainLooperPresentAfterPreparation": true
+        },
+        "deviceSecure": false,
+        "publicTestAlias": "superfast.wallet.custody.v1.cb6a9170a73387550d2ab7e93ed7c836",
+        "testProviderInitialization": {
+          "stage": "complete",
+          "providerPresentBefore": false,
+          "providerClassBefore": null,
+          "installAttempted": true,
+          "complete": true,
+          "frameworkInstallClass": "android.security.keystore2.AndroidKeyStoreProvider",
+          "providerPresentAfter": true,
+          "providerClassAfter": "android.security.keystore2.AndroidKeyStoreProvider"
+        },
+        "testStage": "alias-before-create",
+        "aliasExistedBefore": false,
+        "aliasExistedAfter": false
+      },
+      "counts": {
+        "cases": 12,
+        "passed": 6,
+        "failed": 0,
+        "observations": 0,
+        "notRun": 6
+      },
+      "coverage": {
+        "actualKeyCreated": false,
+        "actualKeyInfoRead": false,
+        "sameCipherUnauthenticatedAttempt": false,
+        "unexpectedUnauthenticatedSuccess": false,
+        "authenticatedOperationSucceeded": false
+      },
+      "flags": {
+        "productionAccepted": false,
+        "secretsAvailable": false,
+        "fundsAuthorized": false,
+        "professionalReview": false,
+        "realAppUIDRun": false
+      },
+      "cases": [
+        {
+          "id": "previously-passed-input-guards",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "SECURITY_CONTINUATION_REUSES_R3_21_INPUT_GUARDS"
+        },
+        {
+          "id": "keyguard-observation-agrees",
+          "kind": "assertion",
+          "status": "passed",
+          "actualCode": "OK"
+        },
+        {
+          "id": "fresh-alias-absent",
+          "kind": "assertion",
+          "status": "passed",
+          "actualCode": "OK"
+        },
+        {
+          "id": "candidate-exists-before-create",
+          "kind": "assertion",
+          "status": "passed",
+          "actualCode": "OK"
+        },
+        {
+          "id": "insecure-device-create",
+          "kind": "assertion",
+          "status": "passed",
+          "expectedCode": "DEVICE_LOCK_REQUIRED",
+          "actualCode": "DEVICE_LOCK_REQUIRED"
+        },
+        {
+          "id": "insecure-device-open",
+          "kind": "assertion",
+          "status": "passed",
+          "expectedCode": "DEVICE_LOCK_REQUIRED",
+          "actualCode": "DEVICE_LOCK_REQUIRED"
+        },
+        {
+          "id": "insecure-create-leaves-alias-absent",
+          "kind": "assertion",
+          "status": "passed",
+          "actualCode": "OK"
+        },
+        {
+          "id": "key-create-positive",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+        },
+        {
+          "id": "key-info",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+        },
+        {
+          "id": "authentication-positive",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+        },
+        {
+          "id": "aead-positive",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+        },
+        {
+          "id": "same-cipher-unauthenticated-operation",
+          "kind": "coverage",
+          "status": "not_run",
+          "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+        }
+      ],
+      "errors": []
+    },
+    "archivedPublicResult": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/actual-public-result.json",
+      "bytes": 3782,
+      "rawSha256": "ff300c1202e5a6b55ee4a41ad079200c199fd9af386e9c86a5f9f805abfb3f49"
+    },
+    "actualRawDeepEqualArchivedAndReport": true,
+    "providerWasAbsentThenOfficialInstallObserved": true,
+    "aliasAbsenceObservedBeforeAndAfter": true,
+    "DEVICE_LOCK_REQUIREDExactCreateAndOpen": true,
+    "foregroundBefore": "topResumedActivity=ActivityRecord{244840322 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t19}",
+    "foregroundAfter": "topResumedActivity=ActivityRecord{244840322 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t19}",
+    "foregroundRawByteExact": true
+  },
+  "coverage": {
+    "r3InputGuardsActualPassed": 21,
+    "r3InputGuardCases": [
+      {
+        "id": "null-context",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "NULL_CONTEXT",
+        "actualCode": "NULL_CONTEXT"
+      },
+      {
+        "id": "alias-id-null",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "exists-id-null",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "create-id-null",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "open-id-null",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "alias-id-empty",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "exists-id-empty",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "create-id-empty",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "open-id-empty",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "alias-id-zero",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "exists-id-zero",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "create-id-zero",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "open-id-zero",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "alias-id-short",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "exists-id-short",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "create-id-short",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "open-id-short",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "alias-id-long",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "exists-id-long",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "create-id-long",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      },
+      {
+        "id": "open-id-long",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "WALLET_ID",
+        "actualCode": "WALLET_ID"
+      }
+    ],
+    "r3AdditionalKeyguardConsistencyActualPassed": true,
+    "r4CurrentAssertions": [
+      {
+        "id": "keyguard-observation-agrees",
+        "kind": "assertion",
+        "status": "passed",
+        "actualCode": "OK"
+      },
+      {
+        "id": "fresh-alias-absent",
+        "kind": "assertion",
+        "status": "passed",
+        "actualCode": "OK"
+      },
+      {
+        "id": "candidate-exists-before-create",
+        "kind": "assertion",
+        "status": "passed",
+        "actualCode": "OK"
+      },
+      {
+        "id": "insecure-device-create",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "DEVICE_LOCK_REQUIRED",
+        "actualCode": "DEVICE_LOCK_REQUIRED"
+      },
+      {
+        "id": "insecure-device-open",
+        "kind": "assertion",
+        "status": "passed",
+        "expectedCode": "DEVICE_LOCK_REQUIRED",
+        "actualCode": "DEVICE_LOCK_REQUIRED"
+      },
+      {
+        "id": "insecure-create-leaves-alias-absent",
+        "kind": "assertion",
+        "status": "passed",
+        "actualCode": "OK"
+      }
+    ],
+    "r4Passed": 6,
+    "r4Failed": 0,
+    "r4NotRun": [
+      {
+        "id": "previously-passed-input-guards",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "SECURITY_CONTINUATION_REUSES_R3_21_INPUT_GUARDS"
+      },
+      {
+        "id": "key-create-positive",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+      },
+      {
+        "id": "key-info",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+      },
+      {
+        "id": "authentication-positive",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+      },
+      {
+        "id": "aead-positive",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+      },
+      {
+        "id": "same-cipher-unauthenticated-operation",
+        "kind": "coverage",
+        "status": "not_run",
+        "reason": "DEVICE_HAS_NO_SECURE_LOCK"
+      }
+    ],
+    "r4PreviouslyPassedInputsSkipped": 21,
+    "oldGuardReplay": false,
+    "KeyguardObservationRereadInR4": true,
+    "distinctInputAndCurrentAssertionIDs": 27,
+    "positiveKeyGeneration": "not_run",
+    "positiveKeyInfo": "not_run",
+    "sameCipherUnauthenticatedAttempt": "not_run",
+    "authenticatedOperation": "not_run",
+    "AEAD": "not_run",
+    "realAPP": "not_run"
+  },
+  "preservedFailures": [
+    {
+      "attempt": 1,
+      "observed": "JDK21 release8 options deprecation warnings under Werror;no D8/device execution",
+      "causeMeasuredAtCompiler": true
+    },
+    {
+      "attempt": 2,
+      "observed": "One null-context input guard then generic bootstrap exception;original exception class/cause not recorded",
+      "originalCauseDetermined": false,
+      "LooperStaticInferenceIsNotOriginalRuntimeProof": true
+    },
+    {
+      "attempt": 3,
+      "observed": "Prepared Looper/bootstrap complete and realKeyguard=false with22 assertions, then generic alias/backend abort;no original exception class or provider presence observation",
+      "originalCauseDetermined": false,
+      "r4ProviderObservationDoesNotRetroactivelyMeasureR3Cause": true
+    }
+  ],
+  "provenanceHelpers": [
+    {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/root-build-first.cjs",
+      "bytes": 7085,
+      "rawSha256": "2860428a00c71aca0b2ace08f25af0dcb219a13ad60c37f699b4714f2b2dafe2"
+    },
+    {
+      "path": ".build/avk-build-continuation.cjs",
+      "bytes": 6880,
+      "rawSha256": "f8f1919ebbfc9f7af3a129e9022f3cd5deeab9147d2e8668fd7885727e09daeb"
+    },
+    {
+      "path": ".build/avk-build-final.cjs",
+      "bytes": 7066,
+      "rawSha256": "4c1b9706be4ec8859f5d65f930b8b240ce68b6d87eb0442c9b217a73859e6418"
+    },
+    {
+      "path": ".build/avk-build-last.cjs",
+      "bytes": 7550,
+      "rawSha256": "82aeca90187d28630a526a0a5c4e76b4b3c8798f911b128455e2efd6d848e899"
+    }
+  ],
+  "reviewerActivity": {
+    "fileReadHashAndArchiveParseOnly": true,
+    "candidateFunctionsLoaded": false,
+    "JavaOrDEXExecuted": false,
+    "javac": false,
+    "D8": false,
+    "ADB": false,
+    "oldSuiteReplayed": false,
+    "productOrGlobalFilesEdited": false
+  },
+  "limitations": [
+    "Positive create/open/collision, real KeyInfo/security-level and nonexportability runtime checks were not reached because deviceSecure=false",
+    "No authorized device authentication or AESGCM doFinal/secret storage/signing/content permission/lifecycle/durable publication",
+    "Only isolated shellUID2000 API36/x86_64;no real productAPP UID, ARM execution/API24-29/iOS/crossUID/enrollment/invalidation path",
+    "No complete device framework binary/source provenance, complete host JDK/runtime dependency inventory, race or professional security approval",
+    "Temporary public CLI jar push/chmod occurred; foreground observation is before/after sampling,not proof that no transient state or any device write occurred"
+  ],
+  "userSecureLockDecision": {
+    "dispatch": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/device-lock-question-dispatch.json",
+      "bytes": 486,
+      "rawSha256": "ebffae9507e7d06485de9ee638d8f4d1c444d992554753a91532911e091d1017"
+    },
+    "reply": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/device-lock-user-reply.json",
+      "bytes": 506,
+      "rawSha256": "1c64d16552a93811c2697300c5bbc5163b31f2abb1aad02deaeb44518bedd8b1"
+    },
+    "source": "Direct human send_user_message_question_reply in current chat",
+    "answer": "暂不设置，先继续其他开发",
+    "actionStatus": "deferred_by_user",
+    "originalReplyArtifactIndependentlyRead": true,
+    "questionItemIDMatches": true,
+    "timestampMeaning": "Recorder observation time,not original dispatch or user click timestamp",
+    "metadataToolObservation": {
+      "path": "docs/progress/evidence/android-vault-key-2026-10-13/root-tool-observations.json",
+      "bytes": 579,
+      "rawSha256": "c478e1e42511bdf9ee51a593702d3f01be47c3ae179e50bba157b43f3f397e8c"
+    },
+    "scope": "Keep secure-lock requirement;positive authentication paths remain not_run and no lock/PIN change is authorized by this review."
+  },
+  "actualKeyGenerationVerified": false,
+  "actualKeyInfoVerified": false,
+  "authenticatedOperationVerified": false,
+  "AEADVerified": false,
+  "realAppUIDVerified": false,
+  "secretsAvailable": false,
+  "fundsAuthorized": false,
+  "productionAccepted": false,
+  "completeProtocolFrozen": false,
+  "fullWalletComplete": false,
+  "milestoneAcceptance": false
+}

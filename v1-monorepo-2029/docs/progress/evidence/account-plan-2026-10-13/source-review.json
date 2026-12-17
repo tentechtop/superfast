@@ -1,0 +1,142 @@
+{
+  "format": "superfast.f3.account-plan-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T02:15:44.147Z",
+  "reviewer": "/root/account_plan_review",
+  "status": "passed",
+  "professionalApproval": false,
+  "kind": "Independent AI engineering static source review of other authors; not professional protocol, funds, key or authorization approval",
+  "scope": "Read-only review of the contract, final new Go source/consumer, independent Python model and public saved facts. Reviewer ran no candidate/old functional suite, model, build, ADB, signing, ledger or device operation; only source reads, scoped import search, JSON inspection and file hashes.",
+  "checkedProperties": [
+    "The fixed draft scope is an unauthenticated given-state arithmetic candidate. LE256/u64 remain test carriers; explicit parameters have no production defaults. No full freeze, ledger, trusted simulation, signature or funds authority is asserted.",
+    "Classify checks positive M before ordinary account metadata, distinguishes never-opened / active / closed / insufficient and keeps exact-M active. Presence constraints retain tombstone sequences and preserve upgraded insufficient positive balances.",
+    "Plan checks parameters before the complete old raw decoder, then both given accounts, all network/chain/genesis/rules/sender/generation/nonce/recipient fields, and the closed height interval / maximum span in fixed order. Reversed interval short-circuits subtraction to prevent wrap.",
+    "Distinct nonzero ordinary transfers and ordinary close are explicitly partial coverage; self transfer, self close, zero ordinary transfer and zero credit into never-opened / tombstone targets do not masquerade as newly frozen production bans.",
+    "Open sender checks, transfer M eligibility, nonce exhaustion and close-only generation exhaustion precede metering. No sequence resets or increments are constructed until every condition and conservation assertion has passed.",
+    "System work quantities and raw resource limits are positive and bounded by explicit caps. Unit-price ceiling precedes exact arbitrary-integer product, 256-bit fee overflow and total-fee ceiling. Zero unit price is an explicit test parameter.",
+    "Debit uses wide amount+fee arithmetic and sender balance comparison. Transfer-to-zero requires the separate close path; retained positive transfer balance must satisfy M. Close supports upgraded insufficient senders and exact fee exhaustion.",
+    "Recipient credit uses wide arithmetic, enforces individual 256-bit bounds and M only when creating or reopening. Existing insufficient Open recipients can receive without false confiscation; tombstone nonce / generation are preserved on reopening.",
+    "Close projects fee plus all releasable ordinary balance, increments sender nonce and generation once, writes zero balance and tombstone, and leaves other rights unrepresented and untouched. Fee debit is a separate descriptive field without a chosen fee beneficiary.",
+    "Wide conservation includes fee debit exactly once and permits pair totals above 256 bits while each account stays bounded. There is no float, modular amount arithmetic, callback or intermediate publication.",
+    "Every refusal returns the zero CandidatePlan. Its private record stores a fixed raw array and immutable-by-API value projection; every Snapshot returns fresh raw bytes and value copies. Neither bool nor detached mutable Projection is accepted as a capability.",
+    "The independent Python model reads only written contracts and public manually specified inputs, uses direct raw offsets and Python arbitrary integers, has exclusive one-time generation and fixed saved-fact replay, and contains manually literal fee / balance / sequence anchors. It does not load the new Go implementation or expected Go results.",
+    "The Go consumer enforces required key presence for nested corpus records, canonical fixed-width hex / u64 values, unique case IDs and expected polarity; it compares the entire Projection including raw, scope, parameters, accounts, classes, quantities and fixed trust flags. Zero, post-call input mutation, snapshot mutation and concurrent immutable input consumers are explicit new-module checks.",
+    "Production cmd/runtime contain no accountplan imports or handlers at review time. The package exports no Apply, Commit, Sign, RPC, database or final-success capability; wallet/admin product UI and historical registered account modules are unchanged by this candidate."
+  ],
+  "findings": [],
+  "unresolvedFindings": [],
+  "correctedPreExecutionFindings": [
+    {
+      "id": "AP-REVIEW-001",
+      "meaning": "The initial Go corpus loader rejected Python provenance metadata because it listed only four top-level fields. Before formal runtime it was aligned to all seven explicit fields and metadata shape.",
+      "status": "closed"
+    },
+    {
+      "id": "AP-REVIEW-002",
+      "meaning": "The initial consumer used five parent directory components for a package four levels beneath repository root. Before formal runtime it was corrected to four.",
+      "status": "closed"
+    },
+    {
+      "id": "AP-REVIEW-003",
+      "meaning": "The README contract navigation likewise used five parents and was corrected to four before final source binding.",
+      "status": "closed"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/account-plan-candidate.md",
+      "bytes": 6650,
+      "rawSha256": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0",
+      "sha256LF": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan.go",
+      "bytes": 10578,
+      "rawSha256": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "sha256LF": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan_test.go",
+      "bytes": 19469,
+      "rawSha256": "7b5a8997261a43f7d62640390d456f59df71651f6ee0360f889eb566427c0bec",
+      "sha256LF": "7b5a8997261a43f7d62640390d456f59df71651f6ee0360f889eb566427c0bec"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/README.md",
+      "bytes": 1122,
+      "rawSha256": "db45a23ea2d08eb6ec50c3f7b4a6638ea8e03d23ad931c6573ee4c5d40567b54",
+      "sha256LF": "db45a23ea2d08eb6ec50c3f7b4a6638ea8e03d23ad931c6573ee4c5d40567b54"
+    },
+    {
+      "path": "tests/vectors/transactions/account_plan_reference.py",
+      "bytes": 26426,
+      "rawSha256": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "sha256LF": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1"
+    },
+    {
+      "path": "tests/vectors/transactions/account-plan-v0.1.json",
+      "bytes": 221115,
+      "rawSha256": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2",
+      "sha256LF": "b92cabfbb7ac312e74ddae5eebd300b021db6017ec2bb426480763445bf798e2"
+    },
+    {
+      "path": "docs/protocol-freeze/accounts-transactions-v1.md",
+      "bytes": 31373,
+      "rawSha256": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6",
+      "sha256LF": "2a202b1e0a833d616190a76e5fa988c77018053fa26b91d202ef74ead0e8ebe6"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "bytes": 5880,
+      "rawSha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a",
+      "sha256LF": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "bytes": 8384,
+      "rawSha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "bytes": 10478,
+      "rawSha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a",
+      "sha256LF": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "bytes": 39,
+      "rawSha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "sha256LF": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    }
+  ],
+  "writtenContractBindings": [
+    {
+      "path": "docs/protocol-freeze/account-plan-candidate.md",
+      "bytes": 6650,
+      "rawSha256": "32c5e49d5d76a959f4e5cc52bbe76b313fc6e396938a0f2536acae709e48cde0"
+    },
+    {
+      "path": "docs/protocol-freeze/account-wire-candidate.md",
+      "bytes": 5880,
+      "rawSha256": "acee7485c34487535a5075a7329c897d0acf2a37eb158673cbb2d5b7c78cd37a"
+    }
+  ],
+  "observedSavedFactCounts": {
+    "plans": 75,
+    "positivePlans": 16,
+    "refusedPlans": 59,
+    "classifications": 16,
+    "positiveClassifications": 6
+  },
+  "execution": {
+    "functionalRunByReviewer": false,
+    "nativeRunByReviewer": false,
+    "professionalApproval": false
+  },
+  "remaining": [
+    "Full F1-F8 freeze, named professional review and all production ledger/state/signature/fee/receipt acceptance remain unfinished.",
+    "This review does not approve Android/iOS funds operations, actual raw signature ownership or cross-layer/EVM execution.",
+    "Concurrent read-only candidate consumers do not establish safety for caller races writing input slices or substitute for a race-detector result."
+  ]
+}

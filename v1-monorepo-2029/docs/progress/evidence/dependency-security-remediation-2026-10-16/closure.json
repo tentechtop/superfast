@@ -1,0 +1,181 @@
+{
+  "at": "2026-10-16T05:38:33.630Z",
+  "batch": "DEPENDENCY-SECURITY-REMEDIATION-20261016",
+  "dispatch": "MANAGER-WALLET-013",
+  "stage": "bounded_dependency_audit_complete_no_verified_compatible_patch_B_SEC_open",
+  "refs": [
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/audit-before.command.json",
+      "sha256": "3ffa8e2230f092fc90352b41573c77632fd0e08f0dd2de24578a120fd4e7e7eb"
+    },
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/audit-before.result.json",
+      "sha256": "d8af82de8e46d0aad919dc213b972d9199d9be898df70a771b15b44130a480e8"
+    },
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/audit-before.stdout.json",
+      "sha256": "1edd3953949e3d5e231ca4c6aabc83bee0e220796798b9223d9afe6375b010de"
+    },
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/audit-before.stderr.txt",
+      "sha256": "afd901af99a414066061be81f1b59201e2280001fc6e24b414c64036e8e9022f"
+    },
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/official-source-observations.json",
+      "sha256": "226bf6fb169e5a6d95e037846588014cd5d085127791c4967c8d7fbaa3c10be2"
+    },
+    {
+      "path": "docs/progress/evidence/dependency-security-remediation-2026-10-16/local-dependency-review.json",
+      "sha256": "fce3dda142b7878cba74d483eccc26a6199eddd2c1c366b52d69eb70123273a2"
+    }
+  ],
+  "preimages": [
+    {
+      "path": "package.json",
+      "snapshot": "docs/progress/evidence/dependency-security-remediation-2026-10-16/package.json.before",
+      "sha256": "bfd1c5062224f5e10231f0b1afa1550a2be3130ee6d199d77c72e9c35b2acebe"
+    },
+    {
+      "path": "package-lock.json",
+      "snapshot": "docs/progress/evidence/dependency-security-remediation-2026-10-16/package-lock.json.before",
+      "sha256": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    }
+  ],
+  "packageAndLockChanged": false,
+  "manifest": {
+    "path": "docs/protocol-freeze/manifest.json",
+    "sha256": "bfe0d2705412544f78ced54c5424277493824002aba2eb78f471fbf7e4514394"
+  },
+  "manifestChanged": false,
+  "audit": {
+    "registry": "https://registry.npmjs.org",
+    "attempts": 1,
+    "exitCode": 1,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 5,
+        "high": 30,
+        "critical": 0,
+        "total": 35
+      },
+      "dependencies": {
+        "prod": 716,
+        "dev": 68,
+        "optional": 1,
+        "peer": 1,
+        "peerOptional": 0,
+        "total": 785
+      }
+    },
+    "reportedVulnerablePackageEntries": 35,
+    "distinctDirectAdvisoryUrls": [
+      "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+      "https://github.com/advisories/GHSA-hp3w-g68c-fv3c"
+    ],
+    "countMeaning": "35 propagated vulnerable package entries,not35 independent leaf vulnerabilities",
+    "afterAudit": "not_run;no fix applied,do not loop"
+  },
+  "leaves": [
+    {
+      "name": "braces",
+      "lockPath": "node_modules/braces",
+      "versionBefore": "3.0.3",
+      "versionAfter": "3.0.3",
+      "resolved": "https://registry.npmjs.org/braces/-/braces-3.0.3.tgz",
+      "integrityBefore": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
+      "integrityAfter": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
+      "isDirect": false,
+      "advisories": [
+        {
+          "source": 1240992,
+          "name": "braces",
+          "dependency": "braces",
+          "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+          "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+          "severity": "high",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=3.0.3"
+        }
+      ],
+      "npmSuggestedFix": {
+        "name": "react-native",
+        "version": "0.88.0",
+        "isSemVerMajor": true
+      },
+      "changeApplied": false
+    },
+    {
+      "name": "sprintf-js",
+      "lockPath": "node_modules/sprintf-js",
+      "versionBefore": "1.0.3",
+      "versionAfter": "1.0.3",
+      "resolved": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
+      "integrityBefore": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
+      "integrityAfter": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
+      "isDirect": false,
+      "advisories": [
+        {
+          "source": 1241202,
+          "name": "sprintf-js",
+          "dependency": "sprintf-js",
+          "title": "sprintf-js vulnerable to denial of service through unbounded precision specifiers",
+          "url": "https://github.com/advisories/GHSA-hp3w-g68c-fv3c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1284"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": "<=1.1.3"
+        }
+      ],
+      "npmSuggestedFix": {
+        "name": "react-native-windows",
+        "version": "1.0.0",
+        "isSemVerMajor": true
+      },
+      "changeApplied": false
+    }
+  ],
+  "officialEvidence": "Both retrieved GitHub Reviewed advisories list no patched version;registry latest metadata endpoints were inaccessible to web tool and not retried in other tools/environments;latest published package versions not verified",
+  "decision": "Keep existing exact package/lock/integrity.No verified compatible fixed version established;do not force framework migration or override to a still-affected version.",
+  "npmSuggestedFixBoundary": "audit suggests react-native0.88.0 and react-native-windows1.0.0,semver-major;current0.84.1/0.84.0 preserved,not validated or applied as a fix",
+  "localExposure": "See local review:transitive build/tool dependency paths and actual ordinary callsites;no direct business import found,untrusted input reachability unproven;dev/tool classification does not establish safety",
+  "risksEliminated": 0,
+  "validation": {
+    "officialAudit": "completed_vulnerabilities_remain",
+    "metadataEndpoints": "tool_inaccessible_failures_retained_no_retry",
+    "compatibilityRepair": "not_applied_no_verified_patch",
+    "dependencyInstall": "not_run_no_lock_change",
+    "affectedBuildsAndTests": "not_run_no_source_or_dependency_change",
+    "device": "not_run",
+    "exploitOr015": "not_run"
+  },
+  "noForceAuditOrBlindOverride": true,
+  "noVulnerabilitySuppressionOrPlatformDependencyRemoval": true,
+  "noLifecycleScriptsOrGlobalToolUpgrade": true,
+  "noNpmrcCredentialsEnvValuesReadByAgent": true,
+  "noGlobalCacheChange": "npm used predeclared task-local cache;no cache cleanup/global install",
+  "candidate": "0.68.0",
+  "artifacts": 549,
+  "sourceCount": 839,
+  "sourceDigest": "951babf632ef04add2a3fc130bd8a58afadc0946ab04ed29ff7788dd1fa28412",
+  "softwareVersion": "0.0.1",
+  "B_SEC": "open_failed",
+  "F001": "open",
+  "original015Retried": false,
+  "fullProtocolFrozen": false,
+  "professionalSecurityReview": "not_run",
+  "fundsEnabled": false,
+  "milestoneCompleted": false
+}

@@ -1,0 +1,2544 @@
+{
+  "schemaVersion": 1,
+  "model": "SafetyCore finite explicit state exploration",
+  "modelVersion": "0.1.0",
+  "tool": {
+    "name": "Node.js standard library depth-first checker",
+    "version": "v24.16.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "generatedAt": "2026-10-11T18:00:23.753Z",
+  "command": [
+    "D:\\SoftwareSpace\\nodejs\\node.exe",
+    "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\run.mjs",
+    "--mode",
+    "mutations",
+    "--output",
+    "docs/progress/evidence/consensus-model-2026-10-12/mutations.json"
+  ],
+  "sourceHashMode": "SHA256 of UTF-8 source normalized to LF",
+  "sourceHashes": [
+    {
+      "path": "tests/models/consensus/core.mjs",
+      "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970"
+    },
+    {
+      "path": "tests/models/consensus/checker.mjs",
+      "sha256": "53367e972dc58a235a5de0000a4fe0a25241449b01da8667c017a7926f7384c4"
+    },
+    {
+      "path": "tests/models/consensus/scenarios.mjs",
+      "sha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb"
+    },
+    {
+      "path": "tests/models/consensus/run.mjs",
+      "sha256": "928d42831908744219f44d28143238a0f1f6b7aa4ecce1487874041b53c4e7c4"
+    },
+    {
+      "path": "tests/models/consensus/model.test.mjs",
+      "sha256": "928ef0914897ffa35f356884e4e940964eb3a2855fdabcfdcf8c9948583d01cf"
+    },
+    {
+      "path": "tests/models/consensus/configs.json",
+      "sha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30"
+    },
+    {
+      "path": "tests/models/consensus/README.md",
+      "sha256": "8714b9b53ec9ebb734474c5a0056975e291cc18a5aedc2138117b87b9f5b7440"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "sha256": "814fcb36d38268f137335378c38aac18cbc8a6e55f76ee0082b718f0f9334840"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "sha256": "84d76fd06f3c0e904f61d38ac1f12944ed008926ce009bb512957fe1d974efc5"
+    }
+  ],
+  "options": {
+    "configurations": [
+      "C01",
+      "C02",
+      "C04"
+    ],
+    "maxView": 2,
+    "maxStates": 100000,
+    "maxMs": 30000,
+    "maxDepth": null,
+    "mode": "mutations",
+    "output": "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-model-2026-10-12\\mutations.json",
+    "mutation": null
+  },
+  "result": "expected_counterexamples_found",
+  "fullF1Acceptance": "not_run",
+  "assertions": [
+    "I01 single-height receivers",
+    "I02 phase guards and cross-phase same block",
+    "I03 intent-before-sign and lock-before-second-sign; no actual disk",
+    "I04 strict unique integer historical-set quorum",
+    "I05 matched phase-one/phase-two proof",
+    "I06 view/EXIT/lock monotonicity and no new old vote",
+    "I07 Safe1 and no lock clear on timeout/TC",
+    "abstract final/apply correspondence only"
+  ],
+  "exclusions": [
+    "Full reachable three-view space if any report is interrupted",
+    "Actual message multiset multiplicities and bounded wire/resources",
+    "Production BLS/signature/encoding; typed unforgeable atoms only",
+    "Crash/restart/rollback, durable disk semantics and all T07 positions",
+    "GST, clocks, STATUS, fast/slow handover gates, fairness and liveness",
+    "Multiple heights, validator/rule transition and I08-I12 in full",
+    "F2/F4/F5/F7/F8 integrations, full T01-T16 matrix, weighted induction, original manuscript and professional review",
+    "Real node, wallet, chain, signing or ledger implementation"
+  ],
+  "abstraction": {
+    "byzantine": "All Byzantine vote/EXIT atoms may exist initially and be revealed selectively; honest atoms cannot be forged.",
+    "network": "Historical signed atoms and built certificates stay available. Each receiver may consume any available matching proof independently or never consume it. Delay/drop/repetition are stuttering or omitted delivery, with no fairness or synchrony assumption. This is a safety over-approximation, not a message-multiset equivalence or liveness model.",
+    "timing": "Leader gate opened nondeterministically on entry; no claim about fast/slow handover or timeouts.",
+    "stateReduction": "Only valid, complete fixed-parent A/B blocks; identical logical QC propositions merge signer subsets after independent weight checks; no old signed/journal/QC history is pruned.",
+    "commit": "CommitAbstract records accepted block only, with no execution, ledger, receipts, storage or height transition."
+  },
+  "reports": [
+    {
+      "configuration": "C01",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 10,
+      "maxReachedDepth": 9,
+      "elapsedMs": 6,
+      "mutation": "one-phase-final",
+      "expectedInvariant": "I05",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I05",
+        "message": "Final accepted without both matching phase certificates."
+      },
+      "actions": [
+        {
+          "type": "LeaderPropose",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "BuildQC1",
+          "view": 0,
+          "block": 1,
+          "rawSigners": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "VerifyFinal",
+          "node": 1,
+          "view": 0,
+          "block": 1
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": {
+              "view": 0,
+              "block": "A"
+            },
+            "final": "A",
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "configuration": "C04",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 7,
+      "maxReachedDepth": 6,
+      "elapsedMs": 0,
+      "mutation": "quorum-ge",
+      "expectedInvariant": "I04",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I04",
+        "message": "Accepted certificate failed strict unique-member weighted quorum.",
+        "rawSigners": [
+          1,
+          3,
+          4
+        ]
+      },
+      "actions": [
+        {
+          "type": "LeaderPropose",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "BuildQC1",
+          "view": 0,
+          "block": 1,
+          "rawSigners": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "configuration": "C01",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 2,
+      "maxReachedDepth": 1,
+      "elapsedMs": 0,
+      "mutation": "count-duplicates",
+      "expectedInvariant": "I04",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I04",
+        "message": "Accepted certificate failed strict unique-member weighted quorum.",
+        "rawSigners": [
+          4,
+          4,
+          4
+        ]
+      },
+      "actions": [
+        {
+          "type": "BuildQC1",
+          "view": 0,
+          "block": 1,
+          "rawSigners": [
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "configuration": "C01",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 3,
+      "maxReachedDepth": 2,
+      "elapsedMs": 1,
+      "mutation": "sign-before-persist",
+      "expectedInvariant": "I03",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I03",
+        "message": "Signature preceded its matching durable intention."
+      },
+      "actions": [
+        {
+          "type": "LeaderPropose",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "configuration": "C01",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 11,
+      "maxReachedDepth": 10,
+      "elapsedMs": 2,
+      "mutation": "timeout-clear-lock",
+      "expectedInvariant": "I07",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I07",
+        "message": "Lock regressed or was cleared by handover/timeout."
+      },
+      "actions": [
+        {
+          "type": "LeaderPropose",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "SignVote1",
+          "node": 3,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "BuildQC1",
+          "view": 0,
+          "block": 1,
+          "rawSigners": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "LearnQC1",
+          "node": 1,
+          "view": 0,
+          "block": 1
+        },
+        {
+          "type": "PersistExit",
+          "node": 1,
+          "target": 1,
+          "trigger": "timeout"
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": {
+              "view": 0,
+              "block": "A"
+            },
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 1,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 1,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 1,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "configuration": "C01",
+      "completeWithinBounds": false,
+      "exploration": "not_run; reachable counterexample probe only",
+      "uniqueStateCount": 5,
+      "maxReachedDepth": 4,
+      "elapsedMs": 0,
+      "mutation": "old-vote-after-exit",
+      "expectedInvariant": "I06",
+      "result": "counterexample_found",
+      "error": {
+        "invariant": "I06",
+        "message": "New vote was signed below a persisted EXIT/view floor."
+      },
+      "actions": [
+        {
+          "type": "LeaderPropose",
+          "node": 2,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistVote1Intent",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        },
+        {
+          "type": "PersistExit",
+          "node": 1,
+          "target": 1,
+          "trigger": "timeout"
+        },
+        {
+          "type": "SignVote1",
+          "node": 1,
+          "view": 0,
+          "block": 1,
+          "justify": 0
+        }
+      ],
+      "initialState": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          0,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "beforeFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 1,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 1,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterFailure": {
+        "nodes": [
+          {
+            "id": 1,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 1,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              1,
+              0,
+              0
+            ],
+            "firstSigned": [
+              1,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 1,
+            "exitSigned": 0
+          },
+          {
+            "id": 2,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          },
+          {
+            "id": 3,
+            "view": 0,
+            "durableFloor": 0,
+            "exitedBelow": 0,
+            "lock": null,
+            "final": null,
+            "abstractApplied": null,
+            "boundReached": false,
+            "halted": false,
+            "firstIntent": [
+              0,
+              0,
+              0
+            ],
+            "firstSigned": [
+              0,
+              0,
+              0
+            ],
+            "secondIntent": [
+              0,
+              0,
+              0
+            ],
+            "secondSigned": [
+              0,
+              0,
+              0
+            ],
+            "exitJournal": 0,
+            "exitSigned": 0
+          }
+        ],
+        "qc1": 0,
+        "qc2": 0,
+        "tc": 0,
+        "proposals": [
+          1,
+          0,
+          0
+        ],
+        "proposalJustifications": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

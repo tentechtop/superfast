@@ -1,0 +1,55 @@
+{
+  "format": "superfast.f8.android-hermes-codec-cross-review.v1",
+  "reviewedAt": "2026-10-12T11:35:32.754Z",
+  "reviewer": "/root/native_codec_overlay_owner",
+  "status": "passed",
+  "professionalApproval": false,
+  "reviewType": "independent static source review",
+  "scope": "Final runner, diagnostic entry and acceptance draft only. Own overlay generator excluded. No suite, compilation, installation, adb or engine execution performed by this reviewer.",
+  "sourceBindings": [
+    {
+      "path": "tests/native/wallet-account-codec/runner.ts",
+      "sha256LF": "5b6c6f5cfd1e153166f1622d38e637f40b8db03a1418d8d56c4751ff69700d03"
+    },
+    {
+      "path": "tests/native/wallet-account-codec/index.js",
+      "sha256LF": "dd3cf29599ba24c2e37d2e3f74afb5d6488623782e11a67da7464237342d303b"
+    },
+    {
+      "path": "docs/protocol-freeze/android-account-codec-validation.md",
+      "sha256LF": "b7faa896d7cf8df3d397c1459d9b45e1ddd1eb24aabe5c0a7403daa2a1d01ec0"
+    }
+  ],
+  "supportingInputs": [
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    }
+  ],
+  "excludedOwnSource": ["scripts/prepare-account-codec-diagnostic.mjs"],
+  "unresolvedFindings": [],
+  "observations": [
+    "Fixture inventory independently read as data: 4 full statements, 63 wire decode cases, 24 wire encode cases, 107 host encode cases, 30 host decode cases and 23 host amount cases. The runner counts these 251 fixtures separately from feature cases and 1204 prefix checks.",
+    "Expected complete proper-prefix count is 317+317+285+285=1204. Prefix rejection runs in one named case and increments a separate prefixChecks field; these checks are not inflated into 1204 cases.",
+    "Success paths compare every declared field and complete canonical bytes or decimal text; rejection paths require the unchanged codec error class, exact code and exact message. Per-group and overall counts reflect check execution, and early metadata or engine failure preserves failed status.",
+    "HermesInternal and non-empty runtime properties are checked before the unchanged shared codec is loaded. No Buffer, intrinsic or unsupported-runtime polyfill is installed. A Node run or bytecode compilation cannot satisfy the document native-acceptance requirements.",
+    "Buffer, Proxy, SAB, resizable/detached backing and BigInt have explicit support branches; unavailable cases are not_supported and never increase passed or cases. Cross-realm coverage is explicitly not_supported. The set-intrinsic probe handles own or inherited descriptors and restores the original topology in finally.",
+    "The entry imports only React, React Native and the isolated runner, registers the existing template component name and emits one cached report per JS module instance. It has no node API, credential, key, account store, authorization, signing or transaction submission imports.",
+    "Diagnostic UI, report meaning and acceptance draft consistently limit the work to unsigned syntax. Logs contain fixture labels, test counts and runtime properties rather than raw transaction, caller exception text or private data.",
+    "The acceptance draft requires independent APK, bundle/source-map, ABI/signature/permission and device serial/PID/time correlation before native passed can be claimed. Android business flows, iOS, full protocol and professional approval remain separate outstanding gates."
+  ],
+  "executionEvidence": {
+    "device": "not_run",
+    "hermesRuntime": "not_run",
+    "businessFunds": "not_run",
+    "reason": "This static review does not review an actual device result. Device authorization and later execution evidence remain required."
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "recordedAt": "2026-10-12T03:51:24.750Z",
+  "scope": "Final changed-source/format/registry/handoff consistency only; no repeated successful product tests or full protocol approval.",
+  "commands": [
+    {
+      "id": "script-syntax",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--check",
+        "scripts/check.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-script-syntax.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-script-syntax.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "source",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-source.stdout.txt",
+        "sha256": "b1b63a483d6b96eaf4b9f31beae57cb3ae12f15d9631c7147cd63169ff11a920",
+        "bytes": 76
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-source.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "format",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "scripts/check.mjs",
+        ".github/workflows/foundation.yml",
+        "docs/module-map.md",
+        "docs/protocol-freeze/manifest.json",
+        "docs/protocol-freeze/bls-certificate-native.md",
+        "docs/progress/current.json",
+        "docs/progress/SESSION_LOG.md",
+        "docs/progress/evidence/f2-core-2026-10-12.md",
+        "docs/progress/evidence/f2-core-2026-10-12/engineering-review.md",
+        "docs/progress/evidence/f2-core-2026-10-12/engineering-review.json",
+        "tests/vectors/cryptography/bls/verify-v0.1.json",
+        "tests/vectors/cryptography/bls/certificate-v0.1.json",
+        "superfas-node/internal/protocol/certwire/README.md"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-format.stdout.txt",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "bytes": 66
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-format.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-freeze.stdout.txt",
+        "sha256": "ac08f873324bf1e5efa778c34fbdaf636997aaa78931c6ca97c8471ebb9cccfe",
+        "bytes": 15747
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-freeze.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "freeze-strict",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-freeze-strict.stdout.txt",
+        "sha256": "ac08f873324bf1e5efa778c34fbdaf636997aaa78931c6ca97c8471ebb9cccfe",
+        "bytes": 15747
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-freeze-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-sync",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "sync"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-handoff-sync.stdout.txt",
+        "sha256": "d8a37b66b260c5a007df51185734734ae31bbeaae65e986afc411f7bb12d963e",
+        "bytes": 143
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-handoff-sync.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "handoff-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/handoff.mjs",
+        "check"
+      ],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-handoff-check.stdout.txt",
+        "sha256": "df699efba3977eef30fabe424ca0f4ffddd6bf845ef04ab5d5188b013eb12d76",
+        "bytes": 202
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-core-2026-10-12/final-closing-handoff-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "result": "passed",
+  "registry": {
+    "candidateVersion": "0.13.0",
+    "ready": false,
+    "pending": 41
+  },
+  "oldArtifactsPreserved": 77,
+  "registeredArtifacts": 91,
+  "sourceSnapshot": {
+    "capturedAt": "2026-10-12T03:51:26.816Z",
+    "gitHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+    "dirty": true,
+    "sourceDigest": "ad4e696717d50401030060618b5f05de7719e31960debb3b282fc41f89c44f06",
+    "entries": 298
+  },
+  "bindings": [
+    {
+      "path": "scripts/check.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6e769d455ba79d96e351aa2f0d43ac5c87b3547014abeec5a0ac977fb7d5445b"
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "mode": "sha256-utf8-LF",
+      "sha256": "30d45654083f5447f7c1985c7a4b75d0c2a37877fec092c567bdf10cd275dc03"
+    },
+    {
+      "path": "docs/module-map.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "225e391f5906b20e89139bb5326e6db02fac6d5329a8e4f9da9a26d7bb5fb72e"
+    },
+    {
+      "path": "docs/protocol-freeze/manifest.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "d74933c3546c8fd274373f0809d0276684a26d1ff8c9224efd8d288d4eba26e7"
+    },
+    {
+      "path": "docs/progress/current.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8e6219dec45b35e71a324919578b5e8fd002892e1232a959eaac5af3271dac26"
+    },
+    {
+      "path": "docs/progress/SESSION_LOG.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "19b1048eec4cec6ec99f128c02286ed33e81e0ef8c0090d6a35675d97c2d9bdf"
+    },
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "f130bf485433a49e72393716bf7994ff2bab24fb866199f9e4179e3d01f6eb46"
+    },
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12/engineering-review.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b6c1397cb2901fd53f55c407bedf255abd6b7c19d0f2c8539d3ff84c4a1975cd"
+    },
+    {
+      "path": "docs/progress/evidence/f2-core-2026-10-12/engineering-review.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "3c3284c88bb121e98fd4d8647a132123da73a396b24caaa2fb3bd8eca56db621"
+    }
+  ],
+  "actualExitCode": 0,
+  "finishedAt": "2026-10-12T03:51:27.440Z"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "F8-ANDROID-RN-JOURNAL-RUNTIME-20261014",
+  "reviewedAtUtc": "2026-10-14T08:22:52.039Z",
+  "status": "passed_scoped_static_review",
+  "kind": "source-change-association_after_original_static_report",
+  "originalSourceReview": {
+    "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/source-review.json",
+    "bytes": 14303,
+    "rawSha256": "04d8a20f2b0a38f8190aa1ba7d0839a5362907795d1dae5f08f543e376a7af8d"
+  },
+  "sourceBindings": [
+    {
+      "path": "tests/native/task-journal-rn/runtime.ts",
+      "bytes": 23534,
+      "rawSha256": "2a20474533c257ec19dd670e64cfa61bee035b3491b3e9c5c12085e873d4c362"
+    },
+    {
+      "path": "tests/native/task-journal-rn/runtime.README.md",
+      "bytes": 7601,
+      "rawSha256": "e69e357d5ca6265db65721fe83b0b6b159a94ef847dba2034db8ffa93ff596fd"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-wallet-entry.js",
+      "bytes": 1690,
+      "rawSha256": "a4bbae73de36c9804a93e9d052a77069a4bdb81375eb89e243336da9f15e23fc"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-admin-entry.js",
+      "bytes": 1688,
+      "rawSha256": "6249a54b05cf82a577f90ef03d4b1b5a31f3614449a5ce5882d7cd8d4e0709bb"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-build.init.gradle",
+      "bytes": 2278,
+      "rawSha256": "5be641c9292a8d7ead7bc07efda99243ea06b18fbfbcf4e1a4a911206fab6a0d"
+    },
+    {
+      "path": "tests/native/task-journal-rn/product-runtime.README.md",
+      "bytes": 3531,
+      "rawSha256": "174d3426f64bf10163ed54070e11b231fa577e1538ef849f09e2d4dc5cb99b82"
+    },
+    {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 4753,
+      "rawSha256": "6f8de031abf6950801e06e0d9511837d53c0f2ba47d12d2f8fc0959b4bd1d273"
+    },
+    {
+      "path": "tests/native/task-journal-rn/tsconfig.json",
+      "bytes": 135,
+      "rawSha256": "d3ad32ac1a251bd874719ad0b0dc035528ba2458737f684103e5a6c39df0cb2d"
+    },
+    {
+      "path": ".github/workflows/android-rn-journal-runtime.yml",
+      "bytes": 2501,
+      "rawSha256": "5a8fd2eca37656a44fab62408c4ddaded083b4c6d714defd43ec496fa1095cb4"
+    }
+  ],
+  "changes": {
+    "unchangedOriginalNewSources": 6,
+    "contractBefore": {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 4495,
+      "rawSha256": "c8fe330deee1b5ea67ba7e87f7ac82384cc92573dff77076de4ff5f66fe87ade"
+    },
+    "contractAfter": {
+      "path": "docs/protocol-freeze/android-rn-journal-runtime-candidate.md",
+      "bytes": 4753,
+      "rawSha256": "6f8de031abf6950801e06e0d9511837d53c0f2ba47d12d2f8fc0959b4bd1d273"
+    },
+    "oldBlock": "只有保存全部完整成功 ACK 的实际公开报告、核对唯一目标 PID/包/UID后，才\n对该应用 PID 发 SIGKILL。",
+    "newBlock": "主记录的严格 CAS 返回 void；实际 fulfillment 经不变适配器核对完整 native ACK，\n报告保存随后独立完整 load 包（durable=false）。坏记录和报告 namespace 的\n直接 native ACK 分别保存，不冒充主记录原 ACK。只有保存实际公开完整报告、\n核对主记录原字节及唯一目标 PID/包/UID后，才\n对该应用 PID 发 SIGKILL。",
+    "onlyOneExactTextReplacementProvenByHash": true,
+    "previousTextRawSnapshotCaptured": false,
+    "historicalHashMethod": "Reverse exactly the current new block into the explicitly read prior block and compare SHA256 with the original static-report raw binding. This metadata hash check is not a newly captured historical raw file/snapshot.",
+    "executableBehaviorChanged": false,
+    "financialOrAuthorityRuleChanged": false,
+    "newConfigs": 2
+  },
+  "supplementaryChecks": [
+    {
+      "id": "ACK_SCOPE_DOCUMENTATION",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "Contract now explicitly distinguishes primary fulfilled strict CAS checked by unchanged adapter from subsequent complete load durable=false, direct bad/report namespace native ACKs, and separately required original record/PID/UID evidence before SIGKILL. This matches current implementation; no new ACK packet capture or user authority is implied."
+    },
+    {
+      "id": "SCOPED_STRICT_TSC",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "Standalone config extends unchanged root strict config, includes only new runtime.ts and imports necessary unchanged shared types, noEmit/exclude[]. It executes no model, consumer or old suite. Reviewer does not run tsc."
+    },
+    {
+      "id": "NEW_LINUX_CI_CONFIGURATION",
+      "status": "reviewed_no_unresolved_finding",
+      "finding": "Linux static formatting/scoped tsc followed by wallet/admin matrix temporary explicit -I x86_64 preview builds with pinned Node24.16/Java21/SDK36/NDK27.1/CMake3.22.1. No ADB/device/runtime/test/publish/Windows action. Remote ephemeral SDK/npm install configuration is distinguished from local existing-tool offline execution; remoteCI has not run."
+    }
+  ],
+  "protectedBindings": {
+    "start": {
+      "path": "docs/progress/evidence/android-rn-journal-runtime-2026-10-14/start.json",
+      "bytes": 103480,
+      "rawSha256": "fa80563cfdfc23be6b065ce5649baf8b4c95c6fcdc53d8811a9f2a54bb66c643"
+    },
+    "oldArtifactCount": 406,
+    "allCurrentRawPreserved": true,
+    "listDigest": "3e564aa29bb82bb35db645a6677d070c8c98bd770b0da10091172cb73ea29d25"
+  },
+  "originalReportPreserved": true,
+  "originalReportExistedBeforeThisSupplement": true,
+  "prebuildReady": true,
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "actualBuildExecutedByReviewer": false,
+  "actualTestsExecutedByReviewer": false,
+  "actualAdbExecutedByReviewer": false,
+  "remoteCIExecuted": false,
+  "actualProductUIDRuntimePassed": false,
+  "actualKillReopenPassed": false,
+  "normalApkRestorePassed": false,
+  "nativeFinancialRevalidationImplemented": false,
+  "signingAuthorized": false,
+  "finalized": false,
+  "fundsAuthorized": false,
+  "completeWallet": false,
+  "completeF8Freeze": false
+}

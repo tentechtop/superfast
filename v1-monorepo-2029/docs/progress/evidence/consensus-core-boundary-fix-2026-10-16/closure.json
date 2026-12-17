@@ -1,0 +1,108 @@
+{
+  "batch": "CONSENSUS-CORE-BOUNDARY-FIX-20261016",
+  "dispatch": "MANAGER-WALLET-021",
+  "at": "2026-10-16T08:21:53.140Z",
+  "status": "author_boundary_repairs_and_related_runtime_delivered_pending_external_review",
+  "sources": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/source-manifest.json",
+    "bytes": 11277,
+    "sha256": "bbbb388ec5edc819b871e97011d94187b9ccc7fd1c5652fbc79fa8e74514fdfa"
+  },
+  "execution": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/execution-association.json",
+    "bytes": 13776,
+    "sha256": "e01da29ccd1ee72584221845db3575c94a625aa4cf670f573de1b3de712c5310"
+  },
+  "runtimeSummary": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/runtime-summary.json",
+    "bytes": 6358,
+    "sha256": "1d0f27c492824ab78b6289af995d5e99bc5ab1195f70a080c386d0c473434d97"
+  },
+  "internalReview": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/review-result.json",
+    "bytes": 6575,
+    "sha256": "76c7531602c73e64a62e4893d95e555e57bc0675e41ff6f26eecfe9fc6a266a0"
+  },
+  "beforeSourceFiles": 8,
+  "finalSourceFiles": 9,
+  "changedSourcePaths": [
+    "tests/protocol/consensus-core-candidate/README.md",
+    "tests/protocol/consensus-core-candidate/kernel.go",
+    "tests/protocol/consensus-core-candidate/kernel_test.go",
+    "tests/protocol/consensus-core-candidate/responsibility.go"
+  ],
+  "findings": {
+    "030-Q1": {
+      "authorStatus": "repaired_and_public_regressions_passed",
+      "oldObserved": "Is panic escaped Persist; selector failed exit1",
+      "change": "Store call and one external Is/Unwrap classification run without kernel lock inside recover; only private outcome and fixed internal errors reach failure handler/caller; terminal state rechecked",
+      "limits": "Old reentrant deadlock not executed; new reentry cases pass. Does not terminate arbitrary hanging external methods/IO or guarantee physical durability."
+    },
+    "030-Q2": {
+      "authorStatus": "repaired_and_public_regressions_passed",
+      "oldObserved": "Pending conflict ignored and original request still ACK/Recheck succeeded; selector failed exit1",
+      "change": "Complete-context valid conflict observation precedes busy at all three QC entrances, compares accepted and verified pending proofs, retains both, HALTs and invalidates epoch/receipts/candidate recheck",
+      "limits": "Mutex-linearized action validity only; cannot erase previously completed calls/signatures or interrupt IO. No production Sign API exists."
+    }
+  },
+  "schemaCorrections": [
+    {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/evidence-schema-correction.json",
+      "bytes": 723,
+      "sha256": "e297767204194f813c558fc890332979a0206b158739aed8a73a7561e4dda645"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/evidence-reference-correction.json",
+      "bytes": 383,
+      "sha256": "de6e2ac107227cecd5a1f6fe1a82c20183d17d0b26f3113c65d2c6f50b895f11"
+    }
+  ],
+  "preliminaryReview": "030 remains needs_changes for its fixed intermediate snapshot; manager verified same paths in020 final. Neither is rewritten as021 final review.",
+  "oldReproductionExecutions": 2,
+  "oldReproductionExitCodes": [
+    1,
+    1
+  ],
+  "repairedExecutions": 1,
+  "topLevelPasses": 28,
+  "subcasePasses": 79,
+  "groups": {
+    "newBoundary": 14,
+    "affectedExistingLocal": 14,
+    "externalOldSuites": 0
+  },
+  "raceWarnings": 0,
+  "actualConcurrentOrder": "ACK before conflict",
+  "reviewScope": "Internal bounded source/evidence review only; external independent fixed final-source review pending, professional not_run",
+  "persistence": "Positive full-state ACK remains an explicit structural test echo. No real complete atomic persistence/recovery adapter; actual old safetylog rejection remains.",
+  "preserved": "020 evidence and030 snapshots, old protocol/crypto/log/model/native sources, root CI, manifest0.69.0/556 and source snapshot845 unchanged",
+  "handoffSync": "not_run_by_dispatch021_unreviewed_source_dependency",
+  "nextRequiredInterfaces": [
+    "real complete atomic safety-state transaction/durable receipt and unknown/restart/fencing recovery",
+    "authenticated parent/history/member context and complete block validity",
+    "legal leader handover, production signer/outbox recheck",
+    "QC2/FinalProof/atomic apply, real node P2P and multi-node votes/blocks/finality"
+  ],
+  "softwareVersion": "0.0.1",
+  "milestoneCompleted": false,
+  "localCommit": false,
+  "tag": false,
+  "push": false,
+  "release": false,
+  "productionConsensus": false,
+  "fundsEnabled": false,
+  "fullProtocolFrozen": false,
+  "professionalApproved": false,
+  "F001": "open",
+  "original015Retried": false,
+  "credentialOrUserDataOperations": 0,
+  "deviceOperations": 0,
+  "downloads": 0,
+  "installs": 0,
+  "WindowsDeliveryResumed": false,
+  "collector": {
+    "path": "docs/progress/evidence/consensus-core-boundary-fix-2026-10-16/close.cjs",
+    "bytes": 13583,
+    "sha256": "597b9e8cada75c770f777e659ae9609b0d3eae406c9a1ac9ff33c47ae6f526b9"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "dateLocal": "2026-10-12",
+  "timezone": "Asia/Shanghai",
+  "status": "partial_author_mapping_manuscript_blocked",
+  "document": "docs/protocol-freeze/consensus-source-map.md",
+  "sourceIndex": "source-index.json",
+  "candidateSnapshot": "candidate-snapshot.json",
+  "sourceCoverage": {
+    "canonicalManuscriptFullText": "failed_http403",
+    "officialRevisionDirectory": "failed_http403",
+    "canonicalMetadata": "read",
+    "authorQcBroadcastAlgorithm1": "read_and_mapped",
+    "authorHandoverThreeGates": "read_and_mapped",
+    "authorModularChainConstruction": "read_and_mapped",
+    "author2023SingleValueExplanation": "read_and_mapped",
+    "authorDukePublications": "read_same_canonical_pdf_reference",
+    "authorWebsiteRepository": "read_public_metadata_and_untruncated_tree_345_entries_no_verified_hotstuff2_fulltext_obtained",
+    "supplementalAuthorRepositoryTreeSha": "1ce6a9ad050d7a03cc70e35111848e0cb073214f",
+    "boundedArxivSearch": "no_verified_original_hotstuff2_fulltext_obtained",
+    "thirdPartyImplementationAsAuthority": false
+  },
+  "mappings": {
+    "qcBroadcast": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06"],
+    "handover": ["H01", "H02", "H03", "H04", "H05", "H06"],
+    "chainVsSingleHeight": ["C01", "C02", "C03", "C04"]
+  },
+  "findings": [
+    {
+      "id": "F1-SRC-01",
+      "severity": "major_specification_gap",
+      "status": "open",
+      "candidateLocations": ["consensus-state-machine.md section 2", "consensus-state-machine.md section 6.5"],
+      "description": "Responsive honest weight >2/3 does not imply that every honest offline/suspended lock holder sends a report. Define the responsive set and delayed recovery boundary, and prove view-entry skew and relevant maximum-lock delivery rather than treating TC quorum as all-honest handover completion.",
+      "source": "https://malkhi.com/posts/2025/01/handover/",
+      "confirmedCounterexample": false
+    },
+    {
+      "id": "F1-SRC-02",
+      "severity": "source_access_blocker",
+      "status": "open",
+      "description": "Original ePrint PDF and official revision directory returned HTTP403. Full manuscript bytes, page count and complete algorithms/proofs remain unread. Error-response hashes are not manuscript hashes.",
+      "source": "https://eprint.iacr.org/2023/397.pdf",
+      "fullTextRead": false
+    },
+    {
+      "id": "F1-SRC-03",
+      "severity": "adaptation_proof_gap",
+      "status": "open",
+      "description": "Weighted quorum, single-height Safe1, normalized QC statement identity, durable signing and disjoint membership/rules handoff need independent proofs and F2/F4/F5/F7 integration; author count-based explanations do not establish these conclusions."
+    },
+    {
+      "id": "F1-SRC-04",
+      "severity": "timing_model_gap",
+      "status": "open",
+      "description": "Relate the 6b+3epsilon timer to entry skew, slow gate, both voting phases and delayed DECIDE. Include valid QC1 first disclosed to an honest node after the slow gate; collecting currently known locks is not proof that no hidden QC exists. Verify formation of QC2 before relevant honest voters exit, delayed disclosures and valid late-final-proof acceptance.",
+      "confirmedCounterexample": false
+    },
+    {
+      "id": "F1-SRC-05",
+      "severity": "recorded_design_difference",
+      "status": "recorded",
+      "description": "Candidate omits the optional all-validator-report handover gate and chained indirect commits from the author modular explanation. Omissions do not alone demonstrate a safety failure; equivalence and performance cannot be assumed."
+    }
+  ],
+  "validation": {
+    "retrievedBodyLengthsAndSha256": "passed_10_of_10",
+    "mappingEngineeringReview": "completed_with_open_gaps",
+    "formatCheck": "passed_prettier_limited_files",
+    "localLinksAndDocumentLfSha256": "source-map-validation.json",
+    "modelCheck": "not_run",
+    "inductiveSafetyProof": "not_run",
+    "livenessProof": "not_run",
+    "professionalReview": "not_run",
+    "platformConsensusAcceptance": "not_run",
+    "protocolFreeze": "not_run"
+  },
+  "scope": {
+    "existingCandidateModified": false,
+    "manifestModified": false,
+    "currentModified": false,
+    "sessionLogModified": false,
+    "windowsBuildOrPackagingOrToolchainInstall": "not_run_cancelled_scope"
+  }
+}

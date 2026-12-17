@@ -1,0 +1,145 @@
+{
+  "result": "passed_same_uid_update_and_launch",
+  "commands": [
+    {
+      "name": "state",
+      "args": [
+        "get-state"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/state.raw"
+    },
+    {
+      "name": "model",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/model.raw"
+    },
+    {
+      "name": "abi",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/abi.raw"
+    },
+    {
+      "name": "sdk",
+      "args": [
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/sdk.raw"
+    },
+    {
+      "name": "page",
+      "args": [
+        "shell",
+        "getconf",
+        "PAGE_SIZE"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/page.raw"
+    },
+    {
+      "name": "uid-before",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/uid-before.raw"
+    },
+    {
+      "name": "install-update",
+      "args": [
+        "install",
+        "-r",
+        ".build/android-real-phone-2026-10-15/superfast-wallet-0.0.1-preview-arm64-v8a.apk"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/install-update.raw"
+    },
+    {
+      "name": "uid-after",
+      "args": [
+        "shell",
+        "cmd",
+        "package",
+        "list",
+        "packages",
+        "-U",
+        "com.superfastwallet.preview"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/uid-after.raw"
+    },
+    {
+      "name": "launch",
+      "args": [
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.superfastwallet.preview/com.superfastwallet.MainActivity"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/launch.raw"
+    },
+    {
+      "name": "foreground",
+      "args": [
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "exit": 0,
+      "error": null,
+      "path": "docs/progress/evidence/android-real-phone-2026-10-15/foreground.raw"
+    }
+  ],
+  "targetSerial": "11785d69",
+  "state": "device",
+  "model": "2211133C",
+  "abi": "arm64-v8a,armeabi-v7a,armeabi",
+  "sdk": "36",
+  "pageSize": "4096",
+  "uidBefore": "package:com.superfastwallet.preview uid:10209",
+  "installOutput": "Performing Streamed Install\r\nSuccess",
+  "uidAfter": "package:com.superfastwallet.preview uid:10209",
+  "foreground": "topResumedActivity=ActivityRecord{158618983 u0 com.superfastwallet.preview/com.superfastwallet.MainActivity t132}",
+  "apk": ".build/android-real-phone-2026-10-15/superfast-wallet-0.0.1-preview-arm64-v8a.apk",
+  "apkSha256": "9151e91e3bf3ded0d5d36fee96621245c198c5421ef0dec7872a2eae37d6baee",
+  "configurationRead": false,
+  "dataCleared": false,
+  "APIChanged": false,
+  "deviceLockChanged": false,
+  "emulatorOperated": false,
+  "fundsAuthorized": false,
+  "completeWallet": false,
+  "finishedAt": "2026-10-15T10:27:21.935Z"
+}

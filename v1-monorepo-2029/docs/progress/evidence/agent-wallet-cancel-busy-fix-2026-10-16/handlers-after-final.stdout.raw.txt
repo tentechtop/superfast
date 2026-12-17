@@ -1,0 +1,21 @@
+PUBLIC_HANDLER_ARTIFACTS .build\agent-wallet-cancel-busy-after-1792132760076-21800
+{"handler":"cancel","outcome":"resolve","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"cancel","outcome":"reject","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"resume","outcome":"resolve","samePageRead":1,"revision":23,"navigation":0}
+{"handler":"resume","outcome":"reject","samePageRead":1,"revision":23,"navigation":0}
+✔ actual action handlers and public cancel release UI busy while preserving the pending CAS fence, then reload same page (16.8033ms)
+✔ related changeWork ownership also releases after public cancellation and does not reuse old cache (3.7218ms)
+✔ old handler finally cannot clear a new read owner busy/status after its CAS fence has drained (3.7097ms)
+✔ actual save/deleteSettings late finally cannot release a new public reload owner or overwrite its fresh cache/status (13.0675ms)
+✔ actual reload late resolve/reject cannot release or overwrite the replacement reload owner (3.8457ms)
+✔ actual background and unmount cleanup invalidate pending handler without late setters or navigation (7.5928ms)
+✔ the actual production busy helper has exclusive opaque ownership and stale finish is inert (0.6574ms)
+✔ same-ref effect cleanup/setup reconciles UI busy even when the old write fence is still pending (2.1403ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 942.1457

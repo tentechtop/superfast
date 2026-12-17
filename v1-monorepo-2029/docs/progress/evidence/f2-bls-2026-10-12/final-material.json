@@ -1,0 +1,244 @@
+{
+  "recordedAt": "2026-10-12T02:31:56.517Z",
+  "scope": "Draft material/primary source binding/false-approval rejection only; zero BLS/point/PoP/byte/native crypto cases executed and independent/professional review not_run.",
+  "result": "passed",
+  "actualExitCode": 0,
+  "sourceHashes": [
+    {
+      "path": "docs/protocol-freeze/bls-suite-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "bac7c18c7f73630961b8b920ab549d32dee5048e3b953fe749d0760a73227b80"
+    },
+    {
+      "path": "docs/protocol-freeze/complete-certificates.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0dd0dddbf997818c71a4880d33c86093d9e6573ac355bec1c74ce284f71f8898"
+    },
+    {
+      "path": "docs/protocol-freeze/certificate-validation-contract.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "0cfc4ee17d0597a674ab30a0cf74a5f814467a4aad43f4de5b7a3f2f6178f0af"
+    },
+    {
+      "path": "scripts/check-certificate-contract.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b5a704a38d5a594c88902dda24e354334619a2abc1834fc0dee729239aab94a2"
+    },
+    {
+      "path": "tests/protocol/certificate-contract.test.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "9b365a869144551199a8cda410f759d654e1e6724e9114acadca280c64683a50"
+    },
+    {
+      "path": "package.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "114669f35b449d8dcfead1cb9d4449c33f48a3897441fdeb40aae1c21b6b0177"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "mode": "sha256-utf8-LF",
+      "sha256": "09172cc1ab2055fbe9bfb6fe4c9b99c3483a89379a88aedc4298a9bd0dc039a2"
+    },
+    {
+      "path": "docs/module-map.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "1d21862c4b5fb3eba0c011bbcc2bfaa275d770cd887bf84bfa463d2a1de9f1fa"
+    },
+    {
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/sources.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "ba41aad78205907997ef771019e0dede401d4c8674861633ee85b96999a135c2"
+    }
+  ],
+  "commands": [
+    {
+      "id": "check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-certificate-contract.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-check.stdout.txt",
+        "sha256": "707a05aac598d34a07ba079942d5b0206e8228060be3e9c5ce08e0694dcd7941",
+        "bytes": 319
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-check.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "tests",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/protocol/certificate-contract.test.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-tests.stdout.txt",
+        "sha256": "c460c3add9567a03d7dfdcf9464ac8ef5a8482605bb4cf842c8c1152711c9b3b",
+        "bytes": 4732
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-tests.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "require-verified",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-certificate-contract.mjs",
+        "--require-verified"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-require-verified.stdout.txt",
+        "sha256": "707a05aac598d34a07ba079942d5b0206e8228060be3e9c5ce08e0694dcd7941",
+        "bytes": 319
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-require-verified.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "unknown-argument",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-certificate-contract.mjs",
+        "--skip-pop"
+      ],
+      "actualExitCode": 2,
+      "expectedExitCode": 2,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-unknown-argument.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/f2-bls-2026-10-12/final-material-unknown-argument.stderr.txt",
+        "sha256": "bbd7872e802d85041e010ad2296758ae90f322acb8fa8c9327caa00b14e34e2c",
+        "bytes": 72
+      }
+    }
+  ],
+  "materialCheck": {
+    "result": "passed",
+    "scope": "draft-material-consistency-only",
+    "ready": false,
+    "cryptoCasesExecuted": 0,
+    "plannedCases": 48,
+    "gatesNotRun": 8,
+    "blockingOpenItems": 8,
+    "independentReview": "not_run",
+    "professionalReview": "not_run",
+    "sources": {
+      "rawSources": 7,
+      "dependenciesLF": 5
+    }
+  },
+  "tests": {
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "scope": "material safeguards only, not crypto vectors"
+  },
+  "primaryBindings": [
+    {
+      "id": "bls07",
+      "url": "https://www.ietf.org/archive/id/draft-irtf-cfrg-bls-signature-07.txt",
+      "path": "docs/progress/evidence/f2-catalog-2026-10-12/bls-signature-07.txt",
+      "mode": "raw",
+      "sha256": "917572fe675c9f6789428bcb78f35e6f6463310e24801b8d6ab97bd674def35d"
+    },
+    {
+      "id": "circl-bls",
+      "url": "https://raw.githubusercontent.com/cloudflare/circl/v1.6.1/sign/bls/bls.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/circl-bls.go.txt",
+      "mode": "raw",
+      "sha256": "64194f55c0403a7d13c43aed49c231d636ecd3e9cf2548188de0d9ae48e3cd34"
+    },
+    {
+      "id": "circl-mod",
+      "url": "https://raw.githubusercontent.com/cloudflare/circl/v1.6.1/go.mod",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/circl-go.mod.txt",
+      "mode": "raw",
+      "sha256": "0ae230b3aa8a3da22e98897923d64015417c1fc96b54bb9fbad77b150a10dd06"
+    },
+    {
+      "id": "gnark-hash",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/ecc/bls12-381/hash_to_g2.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-hash_to_g2.go.txt",
+      "mode": "raw",
+      "sha256": "3041d093c384acabf2897fca702e994bf9b65a8fbf30e55eba1c784c7dc1bc3c"
+    },
+    {
+      "id": "gnark-pairing",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/ecc/bls12-381/pairing.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-pairing.go.txt",
+      "mode": "raw",
+      "sha256": "3d192619bd2581fa349dfca6ec4164a88d01d8fb91ecdb50b663c7293489dd36"
+    },
+    {
+      "id": "gnark-mod",
+      "url": "https://raw.githubusercontent.com/Consensys/gnark-crypto/v0.19.2/go.mod",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/gnark-go.mod.txt",
+      "mode": "raw",
+      "sha256": "9db89920d2e8abb143b10d662ebe9e1dda03e423a1828ca63255d26807294310"
+    },
+    {
+      "id": "blst-go",
+      "url": "https://raw.githubusercontent.com/supranational/blst/v0.3.16/bindings/go/blst.go",
+      "path": "docs/progress/evidence/f2-bls-2026-10-12/blst-go.go.txt",
+      "mode": "raw",
+      "sha256": "bebe9f11c04268b36b9ece71eaf3b7fa843aa563efe0ec32f4f86e42215635e2"
+    }
+  ],
+  "dependencyBindings": [
+    {
+      "path": "docs/protocol-v1.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "caf75fd0101a2189a5667fe57301a152c1f0522ad18acbd099f243cbd0cf414f"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "mode": "sha256-utf8-LF",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextwire/context.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "910c94c1f0319a62fdf85b37d21cfaf1460cdaa30ac852cf168075d6d7bfb77a"
+    },
+    {
+      "path": "superfas-node/internal/protocol/contextid/id.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "45bf582e91a3a50201f1e2547b9bf41eaa61f256f9020bddef1980be4abe72e4"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+      "mode": "sha256-utf8-LF",
+      "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+    }
+  ],
+  "sourceStable": true,
+  "finishedAt": "2026-10-12T02:31:57.346Z"
+}

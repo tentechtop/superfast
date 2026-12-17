@@ -1,0 +1,795 @@
+{
+  "format": "superfast.f2.literal-vectors.v1",
+  "version": "0.1.0",
+  "valid": [
+    { "id": "u8-zero", "schema": "u8", "value": 0, "hex": "00" },
+    { "id": "u8-max", "schema": "u8", "value": 255, "hex": "ff" },
+    { "id": "u16-zero", "schema": "u16", "value": 0, "hex": "0000" },
+    { "id": "u16-little-endian", "schema": "u16", "value": 4660, "hex": "3412" },
+    { "id": "u16-max", "schema": "u16", "value": 65535, "hex": "ffff" },
+    { "id": "u32-zero", "schema": "u32", "value": 0, "hex": "00000000" },
+    { "id": "u32-little-endian", "schema": "u32", "value": 305419896, "hex": "78563412" },
+    { "id": "u32-max", "schema": "u32", "value": 4294967295, "hex": "ffffffff" },
+    { "id": "u64-zero", "schema": "u64", "value": { "decimal": "0" }, "hex": "0000000000000000" },
+    {
+      "id": "u64-above-number-safe-range",
+      "schema": "u64",
+      "value": { "decimal": "9007199254740993" },
+      "hex": "0100000000002000"
+    },
+    {
+      "id": "u64-high-bit",
+      "schema": "u64",
+      "value": { "decimal": "9223372036854775808" },
+      "hex": "0000000000000080"
+    },
+    {
+      "id": "u64-max",
+      "schema": "u64",
+      "value": { "decimal": "18446744073709551615" },
+      "hex": "ffffffffffffffff"
+    },
+    {
+      "id": "u128-zero",
+      "schema": "u128",
+      "value": { "decimal": "0" },
+      "hex": "00000000000000000000000000000000"
+    },
+    {
+      "id": "u128-two-to-64",
+      "schema": "u128",
+      "value": { "decimal": "18446744073709551616" },
+      "hex": "00000000000000000100000000000000"
+    },
+    {
+      "id": "u128-high-bit",
+      "schema": "u128",
+      "value": { "decimal": "170141183460469231731687303715884105728" },
+      "hex": "00000000000000000000000000000080"
+    },
+    {
+      "id": "u128-max",
+      "schema": "u128",
+      "value": { "decimal": "340282366920938463463374607431768211455" },
+      "hex": "ffffffffffffffffffffffffffffffff"
+    },
+    { "id": "bool-false", "schema": "bool", "value": false, "hex": "00" },
+    { "id": "bool-true", "schema": "bool", "value": true, "hex": "01" },
+    {
+      "id": "unit-zero-limits",
+      "schema": "unit",
+      "value": null,
+      "hex": "",
+      "limits": {
+        "maxInputBytes": 0,
+        "maxOutputBytes": 0,
+        "maxCollectionBytes": 0,
+        "maxStringBytes": 0,
+        "maxFixedBytes": 0
+      }
+    },
+    { "id": "bytes-empty", "schema": "bytes", "value": { "hexBytes": "" }, "hex": "00000000" },
+    {
+      "id": "bytes-three-exact-budget",
+      "schema": "bytes",
+      "value": { "hexBytes": "00feff" },
+      "hex": "0300000000feff",
+      "limits": { "maxCollectionBytes": 3, "maxInputBytes": 7, "maxOutputBytes": 7 }
+    },
+    {
+      "id": "fixedbytes-prefixless",
+      "schema": { "type": "fixedbytes", "length": 3 },
+      "value": { "hexBytes": "1234ab" },
+      "hex": "1234ab",
+      "limits": { "maxFixedBytes": 3 }
+    },
+    {
+      "id": "fixedbytes-empty",
+      "schema": { "type": "fixedbytes", "length": 0 },
+      "value": { "hexBytes": "" },
+      "hex": ""
+    },
+    { "id": "string-empty", "schema": "string", "value": "", "hex": "00000000" },
+    { "id": "string-ascii", "schema": "string", "value": "A", "hex": "0100000041" },
+    { "id": "string-nul", "schema": "string", "value": "\u0000", "hex": "0100000000" },
+    {
+      "id": "string-two-byte-exact-budget",
+      "schema": "string",
+      "value": "é",
+      "hex": "02000000c3a9",
+      "limits": { "maxStringBytes": 2 }
+    },
+    {
+      "id": "string-composed-is-distinct",
+      "schema": "string",
+      "value": "é",
+      "hex": "02000000c3a9"
+    },
+    {
+      "id": "string-decomposed-is-distinct",
+      "schema": "string",
+      "value": "é",
+      "hex": "0300000065cc81"
+    },
+    { "id": "string-cjk", "schema": "string", "value": "链", "hex": "03000000e993be" },
+    { "id": "string-astral", "schema": "string", "value": "😀", "hex": "04000000f09f9880" },
+    {
+      "id": "string-preserve-leading-bom",
+      "schema": "string",
+      "value": "\ufeffA",
+      "hex": "04000000efbbbf41"
+    },
+    {
+      "id": "option-none",
+      "schema": { "type": "option", "value": "u64" },
+      "value": null,
+      "hex": "00"
+    },
+    {
+      "id": "option-some-u16",
+      "schema": { "type": "option", "value": "u16" },
+      "value": { "some": 4660 },
+      "hex": "013412"
+    },
+    {
+      "id": "option-some-false",
+      "schema": { "type": "option", "value": "bool" },
+      "value": { "some": false },
+      "hex": "0100"
+    },
+    {
+      "id": "option-some-unit",
+      "schema": { "type": "option", "value": "unit" },
+      "value": { "some": null },
+      "hex": "01"
+    },
+    {
+      "id": "option-some-string",
+      "schema": { "type": "option", "value": "string" },
+      "value": { "some": "A" },
+      "hex": "010100000041"
+    },
+    {
+      "id": "enum-unit",
+      "schema": { "type": "enum", "variants": ["unit", "u16", "string"] },
+      "value": { "index": 0, "value": null },
+      "hex": "00",
+      "limits": { "maxEnumVariants": 3 }
+    },
+    {
+      "id": "enum-u16",
+      "schema": { "type": "enum", "variants": ["unit", "u16", "string"] },
+      "value": { "index": 1, "value": 4660 },
+      "hex": "013412"
+    },
+    {
+      "id": "enum-string",
+      "schema": { "type": "enum", "variants": ["unit", "u16", "string"] },
+      "value": { "index": 2, "value": "é" },
+      "hex": "0202000000c3a9"
+    },
+    {
+      "id": "enum-u128-max",
+      "schema": { "type": "enum", "variants": ["unit", "u128"] },
+      "value": { "index": 1, "value": { "decimal": "340282366920938463463374607431768211455" } },
+      "hex": "01ffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "enum-fixedbytes",
+      "schema": { "type": "enum", "variants": ["unit", { "type": "fixedbytes", "length": 2 }] },
+      "value": { "index": 1, "value": { "hexBytes": "ab00" } },
+      "hex": "01ab00"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "u8-overflow",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 256,
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "u16-overflow",
+      "operation": "encode",
+      "schema": "u16",
+      "value": 65536,
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "u32-overflow",
+      "operation": "encode",
+      "schema": "u32",
+      "value": 4294967296,
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "negative-uint",
+      "operation": "encode",
+      "schema": "u32",
+      "value": -1,
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "fraction-uint",
+      "operation": "encode",
+      "schema": "u16",
+      "value": 1.5,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "bool-not-uint",
+      "operation": "encode",
+      "schema": "u8",
+      "value": true,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "text-not-uint",
+      "operation": "encode",
+      "schema": "u32",
+      "value": "42",
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "u64-overflow",
+      "operation": "encode",
+      "schema": "u64",
+      "value": { "decimal": "18446744073709551616" },
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "u128-overflow",
+      "operation": "encode",
+      "schema": "u128",
+      "value": { "decimal": "340282366920938463463374607431768211456" },
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "u64-number-even-if-small",
+      "operation": "encode",
+      "schema": "u64",
+      "value": 42,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "u64-unsafe-number",
+      "operation": "encode",
+      "schema": "u64",
+      "value": 9007199254740992,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "u128-number",
+      "operation": "encode",
+      "schema": "u128",
+      "value": 0,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "decimal-leading-zero",
+      "operation": "fromJsonValue",
+      "schema": "u64",
+      "value": { "decimal": "01" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "decimal-negative",
+      "operation": "fromJsonValue",
+      "schema": "u64",
+      "value": { "decimal": "-1" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "decimal-exponent",
+      "operation": "fromJsonValue",
+      "schema": "u64",
+      "value": { "decimal": "1e3" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "decimal-plus",
+      "operation": "fromJsonValue",
+      "schema": "u64",
+      "value": { "decimal": "+1" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "decimal-wrapper-extra-field",
+      "operation": "fromJsonValue",
+      "schema": "u64",
+      "value": { "decimal": "1", "extra": 1 },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "bool-number",
+      "operation": "encode",
+      "schema": "bool",
+      "value": 1,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "string-number",
+      "operation": "encode",
+      "schema": "string",
+      "value": 42,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "unit-not-null",
+      "operation": "encode",
+      "schema": "unit",
+      "value": 0,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "lone-high-surrogate",
+      "operation": "encode",
+      "schema": "string",
+      "value": "\ud800",
+      "errorCode": "SURROGATE"
+    },
+    {
+      "id": "lone-low-surrogate",
+      "operation": "encode",
+      "schema": "string",
+      "value": "\udc00",
+      "errorCode": "SURROGATE"
+    },
+    {
+      "id": "high-followed-by-ascii",
+      "operation": "encode",
+      "schema": "string",
+      "value": "\ud800A",
+      "errorCode": "SURROGATE"
+    },
+    {
+      "id": "string-code-unit-budget",
+      "operation": "encode",
+      "schema": "string",
+      "value": "aa",
+      "limits": { "maxStringBytes": 1 },
+      "errorCode": "LIMIT_STRING"
+    },
+    {
+      "id": "string-byte-budget",
+      "operation": "encode",
+      "schema": "string",
+      "value": "é",
+      "limits": { "maxStringBytes": 1 },
+      "errorCode": "LIMIT_STRING"
+    },
+    {
+      "id": "bytes-budget",
+      "operation": "encode",
+      "schema": "bytes",
+      "value": { "hexBytes": "aabb" },
+      "limits": { "maxCollectionBytes": 1 },
+      "errorCode": "LIMIT_COLLECTION"
+    },
+    {
+      "id": "output-budget-prefix-counted",
+      "operation": "encode",
+      "schema": "bytes",
+      "value": { "hexBytes": "aabb" },
+      "limits": { "maxOutputBytes": 5 },
+      "errorCode": "LIMIT_OUTPUT"
+    },
+    {
+      "id": "empty-string-still-prefix",
+      "operation": "encode",
+      "schema": "string",
+      "value": "",
+      "limits": { "maxOutputBytes": 3 },
+      "errorCode": "LIMIT_OUTPUT"
+    },
+    {
+      "id": "fixedbytes-wrong-size",
+      "operation": "encode",
+      "schema": { "type": "fixedbytes", "length": 2 },
+      "value": { "hexBytes": "aa" },
+      "errorCode": "RANGE"
+    },
+    {
+      "id": "bytes-invalid-hex",
+      "operation": "fromJsonValue",
+      "schema": "bytes",
+      "value": { "hexBytes": "ag" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "bytes-odd-hex",
+      "operation": "fromJsonValue",
+      "schema": "bytes",
+      "value": { "hexBytes": "a" },
+      "errorCode": "VALUE_JSON"
+    },
+    {
+      "id": "option-bare-value",
+      "operation": "encode",
+      "schema": { "type": "option", "value": "u8" },
+      "value": 1,
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "option-extra-field",
+      "operation": "encode",
+      "schema": { "type": "option", "value": "u8" },
+      "value": { "some": 1, "extra": true },
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "enum-unknown-index",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": ["unit", "u8"] },
+      "value": { "index": 2, "value": null },
+      "errorCode": "TAG"
+    },
+    {
+      "id": "enum-negative-index",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": ["unit"] },
+      "value": { "index": -1, "value": null },
+      "errorCode": "TAG"
+    },
+    {
+      "id": "enum-fraction-index",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": ["unit"] },
+      "value": { "index": 0.5, "value": null },
+      "errorCode": "TAG"
+    },
+    {
+      "id": "enum-extra-field",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": ["unit"] },
+      "value": { "index": 0, "value": null, "extra": 1 },
+      "errorCode": "TYPE"
+    },
+    {
+      "id": "schema-float-unsupported",
+      "operation": "encode",
+      "schema": "f64",
+      "value": 1,
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-map-unsupported",
+      "operation": "encode",
+      "schema": { "type": "map", "key": "u8", "value": "u8" },
+      "value": {},
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-vector-unsupported",
+      "operation": "encode",
+      "schema": { "type": "vector", "value": "u8" },
+      "value": [],
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-option-recursion-unsupported",
+      "operation": "encode",
+      "schema": { "type": "option", "value": { "type": "option", "value": "u8" } },
+      "value": null,
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-enum-recursion-unsupported",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": [{ "type": "option", "value": "u8" }] },
+      "value": { "index": 0, "value": null },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-enum-empty",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": [] },
+      "value": null,
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-enum-over-caller-bound",
+      "operation": "encode",
+      "schema": { "type": "enum", "variants": ["unit", "bool"] },
+      "value": { "index": 0, "value": null },
+      "limits": { "maxEnumVariants": 1 },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-fixed-negative",
+      "operation": "encode",
+      "schema": { "type": "fixedbytes", "length": -1 },
+      "value": { "hexBytes": "" },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-fixed-fraction",
+      "operation": "encode",
+      "schema": { "type": "fixedbytes", "length": 1.5 },
+      "value": { "hexBytes": "" },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-fixed-over-hard-bound",
+      "operation": "encode",
+      "schema": { "type": "fixedbytes", "length": 16385 },
+      "value": { "hexBytes": "" },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "schema-extra-field",
+      "operation": "encode",
+      "schema": { "type": "fixedbytes", "length": 0, "extra": 1 },
+      "value": { "hexBytes": "" },
+      "errorCode": "SCHEMA"
+    },
+    {
+      "id": "limits-unknown-field",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 1,
+      "limits": { "mystery": 1 },
+      "errorCode": "LIMIT_CONFIG"
+    },
+    {
+      "id": "limits-increase-hard-cap",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 1,
+      "limits": { "maxInputBytes": 65537 },
+      "errorCode": "LIMIT_CONFIG"
+    },
+    {
+      "id": "limits-negative",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 1,
+      "limits": { "maxOutputBytes": -1 },
+      "errorCode": "LIMIT_CONFIG"
+    },
+    {
+      "id": "limits-fraction",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 1,
+      "limits": { "maxOutputBytes": 1.5 },
+      "errorCode": "LIMIT_CONFIG"
+    },
+    {
+      "id": "limits-enum-zero",
+      "operation": "encode",
+      "schema": "u8",
+      "value": 1,
+      "limits": { "maxEnumVariants": 0 },
+      "errorCode": "LIMIT_CONFIG"
+    },
+    {
+      "id": "u8-truncated",
+      "operation": "decode",
+      "schema": "u8",
+      "hex": "",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "u16-truncated",
+      "operation": "decode",
+      "schema": "u16",
+      "hex": "01",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "u32-truncated",
+      "operation": "decode",
+      "schema": "u32",
+      "hex": "010203",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "u64-truncated",
+      "operation": "decode",
+      "schema": "u64",
+      "hex": "01020304050607",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "u128-truncated",
+      "operation": "decode",
+      "schema": "u128",
+      "hex": "0102030405060708090a0b0c0d0e0f",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "u8-trailing",
+      "operation": "decode",
+      "schema": "u8",
+      "hex": "0102",
+      "errorCode": "TRAILING"
+    },
+    {
+      "id": "unit-trailing",
+      "operation": "decode",
+      "schema": "unit",
+      "hex": "00",
+      "errorCode": "TRAILING"
+    },
+    {
+      "id": "bool-tag-two",
+      "operation": "decode",
+      "schema": "bool",
+      "hex": "02",
+      "errorCode": "TAG"
+    },
+    {
+      "id": "bool-tag-ff",
+      "operation": "decode",
+      "schema": "bool",
+      "hex": "ff",
+      "errorCode": "TAG"
+    },
+    {
+      "id": "option-tag-two",
+      "operation": "decode",
+      "schema": { "type": "option", "value": "u8" },
+      "hex": "0200",
+      "errorCode": "TAG"
+    },
+    {
+      "id": "option-tag-ff",
+      "operation": "decode",
+      "schema": { "type": "option", "value": "unit" },
+      "hex": "ff",
+      "errorCode": "TAG"
+    },
+    {
+      "id": "option-some-truncated",
+      "operation": "decode",
+      "schema": { "type": "option", "value": "u16" },
+      "hex": "0101",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "option-none-trailing",
+      "operation": "decode",
+      "schema": { "type": "option", "value": "u8" },
+      "hex": "0000",
+      "errorCode": "TRAILING"
+    },
+    {
+      "id": "enum-tag-unknown",
+      "operation": "decode",
+      "schema": { "type": "enum", "variants": ["unit", "u16"] },
+      "hex": "02",
+      "errorCode": "TAG"
+    },
+    {
+      "id": "enum-payload-truncated",
+      "operation": "decode",
+      "schema": { "type": "enum", "variants": ["unit", "u16"] },
+      "hex": "0101",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "bytes-prefix-truncated",
+      "operation": "decode",
+      "schema": "bytes",
+      "hex": "010000",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "bytes-payload-truncated",
+      "operation": "decode",
+      "schema": "bytes",
+      "hex": "02000000aa",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "bytes-declared-huge-before-truncation",
+      "operation": "decode",
+      "schema": "bytes",
+      "hex": "ffffffff",
+      "errorCode": "LIMIT_COLLECTION"
+    },
+    {
+      "id": "bytes-declared-caller-limit-before-truncation",
+      "operation": "decode",
+      "schema": "bytes",
+      "hex": "02000000",
+      "limits": { "maxCollectionBytes": 1 },
+      "errorCode": "LIMIT_COLLECTION"
+    },
+    {
+      "id": "bytes-empty-trailing",
+      "operation": "decode",
+      "schema": "bytes",
+      "hex": "00000000aa",
+      "errorCode": "TRAILING"
+    },
+    {
+      "id": "fixedbytes-truncated",
+      "operation": "decode",
+      "schema": { "type": "fixedbytes", "length": 2 },
+      "hex": "aa",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "fixedbytes-trailing",
+      "operation": "decode",
+      "schema": { "type": "fixedbytes", "length": 2 },
+      "hex": "aabbcc",
+      "errorCode": "TRAILING"
+    },
+    {
+      "id": "input-budget-before-parse",
+      "operation": "decode",
+      "schema": "u16",
+      "hex": "1234",
+      "limits": { "maxInputBytes": 1 },
+      "errorCode": "LIMIT_INPUT"
+    },
+    {
+      "id": "string-prefix-truncated",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "010000",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "string-payload-truncated",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "0200000041",
+      "errorCode": "TRUNCATED"
+    },
+    {
+      "id": "string-declared-huge-before-truncation",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "ffffffff",
+      "errorCode": "LIMIT_STRING"
+    },
+    {
+      "id": "string-declared-caller-limit-before-utf8",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "02000000c3a9",
+      "limits": { "maxStringBytes": 1 },
+      "errorCode": "LIMIT_STRING"
+    },
+    {
+      "id": "utf8-overlong",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "02000000c080",
+      "errorCode": "UTF8"
+    },
+    {
+      "id": "utf8-surrogate",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "03000000eda080",
+      "errorCode": "UTF8"
+    },
+    {
+      "id": "utf8-out-of-range",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "04000000f4908080",
+      "errorCode": "UTF8"
+    },
+    {
+      "id": "utf8-incomplete-sequence",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "01000000c3",
+      "errorCode": "UTF8"
+    },
+    {
+      "id": "utf8-lone-continuation",
+      "operation": "decode",
+      "schema": "string",
+      "hex": "0100000080",
+      "errorCode": "UTF8"
+    }
+  ]
+}

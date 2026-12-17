@@ -1,0 +1,14 @@
+/tmp/superfast-consensus-boundary-20261016-UudEe6/bin/before-01-consensus-boundary.test: go1.24.6
+	path	superfast.local/node/tests/consensus-core-candidate.test
+	mod	superfast.local/node/tests/consensus-core-candidate	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-race=true
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

@@ -1,0 +1,47 @@
+{
+  "format": "superfast.f6-f8.engineering-cross-review.v1",
+  "version": "0.1.0",
+  "recordedAt": "2026-10-12T06:39:05.668Z",
+  "reviewer": "/root/f8_client_rules",
+  "authorIndependentForReviewedFiles": true,
+  "scope": "Static SuperEVM specification/inventory consistency against F3/F8 requirements; no runtime or professional approval.",
+  "result": "passed",
+  "reviewedSources": [
+    {
+      "path": "docs/protocol-freeze/superevm-compatibility-rules.md",
+      "sha256LF": "78c49658796ab3c55da9f1d439da917c914fc41111f517002e41512e2b85103c"
+    },
+    {
+      "path": "docs/protocol-freeze/evm-rules.inventory.json",
+      "sha256LF": "a46598e5738fb1fba4991cddfef28a51fa73a39a92a528467d605c02d007c12c"
+    }
+  ],
+  "checked": [
+    "Raw signed fields distinct from native confirmation metadata",
+    "Permanent replay/close lifecycle and all touched ordinary M",
+    "Worst-case valid failure fees and no fabricated error settlement",
+    "Reserved system/delegated permissions and management separation",
+    "Unique Core/EVM asset ownership and atomic/async scope",
+    "Trusted RPC finality/applied tags and original-hash retry",
+    "Explicit provider/fork/type/ABI pending state and all business acceptance not_run"
+  ],
+  "findings": [],
+  "crossDiscussion": [
+    {
+      "finding": "Clarify F8 confirmation carriers cannot extend raw EVM cryptographic coverage.",
+      "resolution": "F8 new document section 3 added raw-field/signature/replay blocking statement; EVM reviewed files unchanged."
+    }
+  ],
+  "pendingAcceptance": 10,
+  "blockingItems": 8,
+  "assurance": {
+    "business": "not_run",
+    "model": "not_run",
+    "nativeAndroid": "not_run",
+    "nativeIOS": "not_run",
+    "funds": "not_run",
+    "professional": "not_run"
+  },
+  "remoteCI": "not_run",
+  "businessImplementationAllowed": false
+}

@@ -1,0 +1,21 @@
+diff --git a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AgentWalletApp.tsx.before b/packages/wallet-ui/src/AgentWalletApp.tsx
+index 8ec8e32..f872847 100644
+--- a/docs/progress/evidence/agent-wallet-actions-2026-10-16/AgentWalletApp.tsx.before
++++ b/packages/wallet-ui/src/AgentWalletApp.tsx
+@@ -77,6 +77,7 @@ export function AgentWalletApp({ logo, orbit }: Artwork) {
+     <SafeAreaProvider>
+       <StatusBar barStyle="light-content" />
+       <AiChatPanel
++        onWalletNavigate={setTab}
+         active={tab === 'agent' && !proxyOpen && !voiceOpen && !observationOpen}
+         render={(chat) =>
+           observationOpen ? (
+@@ -245,7 +246,7 @@ function AgentSurface({
+                     onPress={() =>
+                       Alert.alert(
+                         '我可以帮你',
+-                        '读取本机记忆、联网调研、整理内容和保存待办。记忆保存由你确认，工作可暂停后继续。联网需模型支持。资金执行暂未开放。',
++                        '可检查钱包服务、整理转账意图，并在任务卡查看缺项、取消或重新检查；可打开钱包和记录。记忆保存由你确认。资金执行仍待可信账户与逐笔签名服务接通。',
+                       )
+                     }
+                     style={styles.more}

@@ -1,0 +1,737 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-10-11T18:51:31.798Z",
+  "scope": "Registry/readiness rejection, formatting, module boundaries, diff, links, formal source hashes and command configuration; no build or scientific approval",
+  "checks": [
+    {
+      "name": "registry-check",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "freeze-ready",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/check-protocol-freeze.mjs",
+        "--require-frozen"
+      ],
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "format-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "."
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "docs-format-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--ignore-path",
+        ".build/empty-prettier-ignore",
+        "--check",
+        "docs/protocol-freeze/README.md",
+        "docs/protocol-freeze/manifest.json",
+        "docs/progress/evidence/f1-recovery-2026-10-12.md",
+        "docs/progress/current.json"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "source-closing",
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "scripts/source-check.mjs"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "diff-closing",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "error": null,
+      "result": "passed"
+    },
+    {
+      "name": "new-command-integration",
+      "result": "passed",
+      "scope": "Configuration only; no remote CI or full npm check/build"
+    }
+  ],
+  "links": [
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../development-plan.md#m004完整协议冻结包",
+      "target": "docs/development-plan.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/current.json",
+      "target": "docs/progress/current.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "manifest.json",
+      "target": "docs/protocol-freeze/manifest.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "weighted-quorum-argument.md",
+      "target": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/README.md",
+      "target": "tests/models/consensus/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "recovery-contract.md",
+      "target": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../../tests/models/consensus/recovery/README.md",
+      "target": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "../progress/evidence/f1-recovery-2026-10-12.md",
+      "target": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/README.md",
+      "reference": "consensus-source-map.md",
+      "target": "docs/protocol-freeze/consensus-source-map.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "consensus-state-machine.md",
+      "target": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "consensus-model-spec.md",
+      "target": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../architecture-decisions/0001-local-embedded-storage.md",
+      "target": "docs/architecture-decisions/0001-local-embedded-storage.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../architecture-decisions/0003-consensus-freeze-candidate.md",
+      "target": "docs/architecture-decisions/0003-consensus-freeze-candidate.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../engineering-standards.md",
+      "target": "docs/engineering-standards.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../sol-reuse-review.md",
+      "target": "docs/sol-reuse-review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../../AGENTS.md",
+      "target": "AGENTS.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../../tests/models/consensus/recovery/core.mjs",
+      "target": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../../tests/models/consensus/recovery/checker.mjs",
+      "target": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../../tests/models/consensus/recovery/scenarios.mjs",
+      "target": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "file": "docs/protocol-freeze/recovery-contract.md",
+      "reference": "../../tests/models/consensus/recovery/README.md",
+      "target": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "../../../tests/models/consensus/recovery/README.md",
+      "target": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "../../protocol-freeze/recovery-contract.md",
+      "target": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-narrow-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-allphase-view0-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-allphase-view0-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-main-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-witnesses.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-mutations.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/final-assumptions.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "reference": "consensus-recovery-2026-10-12/review.md",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "../../../../tests/models/consensus/recovery/README.md",
+      "target": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "../../../protocol-freeze/recovery-contract.md",
+      "target": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-narrow-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-allphase-view0-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-allphase-view0-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-main-explore.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-witnesses.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-mutations.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-assumptions.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-tests.stdout.txt",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-tests.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "final-format.stdout.txt",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/final-format.stdout.txt",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "review.md",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/review.md",
+      "result": "passed"
+    },
+    {
+      "file": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "reference": "processes.json",
+      "target": "docs/progress/evidence/consensus-recovery-2026-10-12/processes.json",
+      "result": "passed"
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-three-view-budget.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-narrow-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-allphase-view0-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-witnesses.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-mutations.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/final-assumptions.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-source-map-2026-10-12/source-index.json",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "result": "passed"
+    },
+    {
+      "path": "docs/progress/evidence/f1-safetycore-2026-10-12/weighted-intersection.json",
+      "result": "passed"
+    }
+  ],
+  "bindings": [
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-allphase-view0-explore.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-assumptions.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-main-explore.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-mutations.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-narrow-explore.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/core.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/checker.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/scenarios.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/run.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/model.test.mjs",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/configs.json",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "tests/models/consensus/recovery/README.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "result": "passed"
+    },
+    {
+      "report": "final-witnesses.json",
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "result": "passed"
+    }
+  ],
+  "observedSourceHashes": [
+    {
+      "path": "docs/protocol-freeze/README.md",
+      "sha256": "fccc6780cc4d2db433fc7748feed1504c750093ca047d27f4c49e570252068d6"
+    },
+    {
+      "path": "docs/protocol-freeze/recovery-contract.md",
+      "sha256": "f3274dc360eb3c26bd5d84e73a1cc209d5d9696f28beb6e19ab78b8013b70e0e"
+    },
+    {
+      "path": "tests/models/consensus/recovery/README.md",
+      "sha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d"
+    },
+    {
+      "path": "docs/progress/evidence/f1-recovery-2026-10-12.md",
+      "sha256": "6da070937360192bca01080f50c7152df8c67fceac227c0858caad18a7fa867e"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/review.md",
+      "sha256": "aa16cfb5fa94fc2d3bb8f5d54a544a0c7a156f5c94aa8f0025f700871565fa8a"
+    },
+    {
+      "path": "docs/progress/evidence/consensus-recovery-2026-10-12/README.md",
+      "sha256": "5b6b4aa48b8515b864554af965d51b2b7c69334c3da805af0d690632f3a59172"
+    }
+  ]
+}

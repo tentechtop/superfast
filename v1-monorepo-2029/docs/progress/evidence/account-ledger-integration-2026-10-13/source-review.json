@@ -1,0 +1,473 @@
+{
+  "format": "superfast.f3.account-ledger-independent-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-13T04:05:14.659Z",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "status": "passed",
+  "kind": "Independent AI engineering source review of another conversation author; not named professional protocol, funds, key or durability approval",
+  "scope": "Read all four new accountledger files, candidate contract, new Python state reference and all thirteen/forty-three fixed state facts, plus existing Plan integration semantics and scoped dependency hashes. Read the saved author delivery/validation records. Reviewer inspected source text, JSON facts and hashes only; no Go/Python function, test, compiler, native process, ADB, old suite, node-owned file or global handoff mutation was performed.",
+  "owner": {
+    "threadId": "01a13353-fb8e-7d60-a28a-7c5aaa4a421c",
+    "title": "维护协作计划任务",
+    "batch": "F3-ACCOUNT-LEDGER-CANDIDATE-20261013",
+    "baselineHead": "b700eac9ef5d79be8cd49340fe6ef2711cebe108",
+    "observedStage": "ready_for_review",
+    "globalHandoffWriter": false
+  },
+  "checkedProperties": [
+    "NewDevelopmentStore takes explicitly unverified development state, validates parameters and every ordinary account, rejects duplicate addresses and the local account budget, and copies slice elements into an owned map; fixed array/value parameters introduce no mutable input aliases.",
+    "Store is a wrapper over a private core pointer. Copying the wrapper shares the same mutex and state. Prepared copies share private preparedData and a once-used flag rather than copied locks or caller state projections.",
+    "live checks nonzero handle and immutable owner identity before reading mutable used, under the correct core mutex. A wrong store does not read another core-protected mutable used flag; zero/foreign handles are rejected.",
+    "Prepare checks the 317-byte codec budget before copying, strictly decodes complete owned raw, resolves accounts and scope from the store, and computes Plan using its own parameters. It does not accept external projections, trust flags or authorization booleans.",
+    "Commit checks owner/used/revision/full scope/full parameters and stored raw integrity, requires exact complete raw equality, snapshots the original candidate, recomputes Plan against the current owned account map and requires complete projection equality before publication.",
+    "Fee accumulation uses wide nonnegative arithmetic and rejects above 256 bits. Revision exhaustion and additional-account quota are checked before any state field or handle use flag is changed. Sender/recipient are distinct through Plan, so quota counting and two-map entries do not duplicate a self address.",
+    "The next state has an independent account map and updates both accounts, accumulated fees and revision together. Every check and allocation precedes a single state-pointer replacement; handle used is set before releasing the same mutex. There is no external callback, IO or recoverable fallible work after publication.",
+    "All refusal paths return zero Receipt and leave state and handle consumption unchanged. Prepare/Inspect do not mutate ledger fields or consume handles; Snapshot and Inspect/Receipt raw/state values are detached from owned state.",
+    "Whole-store revision conservatively makes every other old preparation stale after any commit or context change. AdvanceDevelopmentContext holds the same mutex, validates parameters, keeps network identity and nondecreasing height, increments revision even on identical context, and only shares an immutable old account map.",
+    "Plan rejects unsupported self/zero/contract paths, enforces scope/nonce/generation, minimum balance, metering/fee limits and wide conservation. Close writes a tombstone with incremented permanent nonce and generation; receipt-driven reopening preserves the recipient sequence/generation. The store provides no account deletion or sequence-reset API.",
+    "Owned immutable candidate Plan/raw and core synchronization prevent aliases or concurrent same-nonce/handle copies from introducing a second publication. Caller races that mutate input slices during a call remain unsupported Go data races, expressly documented; unsafe/reflection access is not claimed as a security sandbox.",
+    "The new self-authored Go tests cover raw/returned-copy independence, copied-store competition, twenty-four same-handle commits, cross-store and zero handles, malformed/raw replacement, context staleness and failures, fee/revision/raw/plan integrity failure, close/reopen/obsolete raw, quota and fee exact boundaries.",
+    "The Python reference reuses the previously independent Plan reference and implements new revision/handle/cumulative-fee state transitions without reading new Go source. Its thirteen fixed scenarios contain forty-three complete expected states, including repeated overflow refusal without consumption and close/reopen retained sequence. The Go vector consumer compares complete snapshots and fixed errors to those saved facts.",
+    "Static inspection of all fixed fact JSON shows prepare and refusal leave complete state unchanged, with fixed numeric anchors 794 balance, nonce 8 and generation 3. This inspection is not rerunning the Python oracle or executing a Go transaction.",
+    "LocalCommitted describes only this in-memory development publication; Durable and SignatureVerified are false and Trust is unverified_development_state. No production entry, authenticated historical state, signing, consensus, database/fsync/recovery, RPC, EVM or wallet funds capability is added."
+  ],
+  "verificationObservation": {
+    "authorValidationReport": {
+      "path": "docs/progress/collaboration/node-ledger/validation.json",
+      "sha256LF": "c08e0c301a506156448a623c271fad153e09e3cf5b56fa9afc0a78a6b7e0876b",
+      "rawSha256": "c08e0c301a506156448a623c271fad153e09e3cf5b56fa9afc0a78a6b7e0876b",
+      "bytes": 14377
+    },
+    "executedByReviewer": false,
+    "startedAt": "2026-10-13T03:57:14.175Z",
+    "finishedAt": "2026-10-13T03:57:32.554Z",
+    "selfAuthoredGoTests": {
+      "passed": 46,
+      "failed": 0,
+      "topLevel": 13,
+      "packagePassed": true
+    },
+    "linuxNativeAuthorRun": {
+      "passed": 46,
+      "failed": 0
+    },
+    "independentStateFacts": {
+      "reference": "tests/vectors/transactions/account_ledger_reference.py",
+      "implementationLanguage": "Python stdlib plus existing independent Plan reference",
+      "sameDeliveryAuthor": true,
+      "goSourceRead": false,
+      "scenarios": 13,
+      "stateFacts": 43,
+      "caseInventory": [
+        {
+          "id": "success-repeat-next-sequence",
+          "facts": 5,
+          "success": 4,
+          "refusals": [
+            "ALREADY_USED"
+          ]
+        },
+        {
+          "id": "same-nonce-competition",
+          "facts": 4,
+          "success": 3,
+          "refusals": [
+            "STALE"
+          ]
+        },
+        {
+          "id": "raw-replacement-does-not-consume",
+          "facts": 3,
+          "success": 2,
+          "refusals": [
+            "RAW_MISMATCH"
+          ]
+        },
+        {
+          "id": "close-reopen-retains-generation-and-nonce",
+          "facts": 7,
+          "success": 5,
+          "refusals": [
+            "STALE",
+            "PLAN_SCOPE_MISMATCH"
+          ]
+        },
+        {
+          "id": "stale-rules",
+          "facts": 4,
+          "success": 2,
+          "refusals": [
+            "STALE",
+            "PLAN_SCOPE_MISMATCH"
+          ]
+        },
+        {
+          "id": "stale-height",
+          "facts": 4,
+          "success": 2,
+          "refusals": [
+            "STALE",
+            "PLAN_VALIDITY"
+          ]
+        },
+        {
+          "id": "stale-parameters",
+          "facts": 4,
+          "success": 2,
+          "refusals": [
+            "STALE",
+            "PLAN_SENDER_MINIMUM"
+          ]
+        },
+        {
+          "id": "fee-overflow-no-consumption",
+          "facts": 3,
+          "success": 1,
+          "refusals": [
+            "FEE_TOTAL_OVERFLOW",
+            "FEE_TOTAL_OVERFLOW"
+          ]
+        },
+        {
+          "id": "recipient-balance-overflow",
+          "facts": 1,
+          "success": 0,
+          "refusals": [
+            "PLAN_RECIPIENT_OVERFLOW"
+          ]
+        },
+        {
+          "id": "nonce-exhaustion",
+          "facts": 1,
+          "success": 0,
+          "refusals": [
+            "PLAN_NONCE_EXHAUSTED"
+          ]
+        },
+        {
+          "id": "recipient-tombstone-reopens-with-own-sequence",
+          "facts": 5,
+          "success": 4,
+          "refusals": [
+            "ALREADY_USED"
+          ]
+        },
+        {
+          "id": "unsupported-self-transfer",
+          "facts": 1,
+          "success": 0,
+          "refusals": [
+            "PLAN_UNSUPPORTED_SELF_TRANSFER"
+          ]
+        },
+        {
+          "id": "unsupported-zero-transfer",
+          "facts": 1,
+          "success": 0,
+          "refusals": [
+            "PLAN_UNSUPPORTED_ZERO_TRANSFER"
+          ]
+        }
+      ],
+      "meaning": "Separate-language saved facts, not a second professional reviewer or authoritative chain-state oracle"
+    },
+    "gofmtVetAndNewPackageOnly": true,
+    "commands": [
+      {
+        "id": "gofmt",
+        "command": [
+          "F:/DependencyLibrary/golang/bin/gofmt.exe",
+          "-l",
+          "superfas-node/internal/protocol/accountledger/store.go",
+          "superfas-node/internal/protocol/accountledger/store_test.go",
+          "superfas-node/internal/protocol/accountledger/vectors_test.go"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "go-version",
+        "command": [
+          "F:/DependencyLibrary/golang/bin/go.exe",
+          "version"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "go-test",
+        "command": [
+          "F:/DependencyLibrary/golang/bin/go.exe",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/protocol/accountledger"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "go-vet",
+        "command": [
+          "F:/DependencyLibrary/golang/bin/go.exe",
+          "vet",
+          "./internal/protocol/accountledger"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "python-facts",
+        "command": [
+          "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+          "-B",
+          "tests/vectors/transactions/account_ledger_reference.py"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "linux-compile",
+        "command": [
+          "F:/DependencyLibrary/golang/bin/go.exe",
+          "test",
+          "-c",
+          "-o",
+          "F:\\workSpace2029\\superfast\\.build\\collaboration\\node-ledger\\accountledger-linux-amd64.test",
+          "./internal/protocol/accountledger"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "linux-run",
+        "command": [
+          "C:/Windows/system32/wsl.exe",
+          "-e",
+          "sh",
+          "-lc",
+          "cd /mnt/f/workSpace2029/superfast/superfas-node/internal/protocol/accountledger && /mnt/f/workSpace2029/superfast/.build/collaboration/node-ledger/accountledger-linux-amd64.test -test.v"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "race-prerequisites",
+        "command": [
+          "C:/Windows/system32/wsl.exe",
+          "-e",
+          "sh",
+          "-lc",
+          "command -v go; command -v gcc; uname -m"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "handoff-status",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "scripts/handoff.mjs",
+          "status"
+        ],
+        "actualExitCode": 0,
+        "expectedExitCodes": [
+          0
+        ]
+      },
+      {
+        "id": "handoff-check",
+        "command": [
+          "D:\\SoftwareSpace\\nodejs\\node.exe",
+          "scripts/handoff.mjs",
+          "check"
+        ],
+        "actualExitCode": 1,
+        "expectedExitCodes": [
+          0,
+          1
+        ]
+      }
+    ],
+    "race": {
+      "result": "not_run",
+      "reason": "Host CGO is disabled/no gcc; WSL has neither Go nor C compiler. Ordinary concurrency tests actually executed on Windows and Linux; no race detector claim or toolchain installation."
+    },
+    "handoffCheck": "Saved author check actual exit 1 is source drift observed for coordinator integration, not a passed handoff sync; author did not rewrite global progress.",
+    "meaning": "Actual execution counts are read from author evidence; coordinator independently checks raw/toolchain/ELF association. Source passed alone does not replace runtime validation, full acceptance or professional approval."
+  },
+  "coverageLimits": [
+    {
+      "id": "SNAPSHOT-OVERLAP-OBSERVATION",
+      "blocking": false,
+      "meaning": "TestConcurrentSnapshotConservation starts a Snapshot goroutine but has no start barrier/read counter. A particular run is not guaranteed to sample even once or overlap a publication. This limits that runtime coverage claim, not the core mutex/immutable-pointer logic. The two-handle/copied-store and twenty-four duplicate-handle tests wait for all competing goroutine results. Race remains not_run."
+    },
+    {
+      "id": "REFERENCE-SCOPE",
+      "blocking": false,
+      "meaning": "The thirteen Python scenarios are a bounded state/reference corpus, not every API refusal, wrong-store synchronization, allocator failure, quota, or concurrency model. The reference uses revision staleness rather than implementing Go re-Plan/opaque core machinery; those paths are assessed in source and new Go tests."
+    },
+    {
+      "id": "LOCAL-CANDIDATE-ONLY",
+      "blocking": false,
+      "meaning": "The account/317-byte budgets are local candidate limits, not frozen network resource parameters. Durable commit/recovery, state authentication, production fee distribution/failure settlement, EVM and signed wallet submission remain unimplemented."
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "superfas-node/internal/protocol/accountledger/store.go",
+      "sha256LF": "f57c69548cc54439e93ac4d608d0520ae61b3f99415fd0dc222280fb466fcc25",
+      "rawSha256": "f57c69548cc54439e93ac4d608d0520ae61b3f99415fd0dc222280fb466fcc25",
+      "bytes": 10874,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/store_test.go",
+      "sha256LF": "4b8bed7e365610b85e607029ca20701df78e33b6e5beb13d32d68dd3d5aeb6a3",
+      "rawSha256": "4b8bed7e365610b85e607029ca20701df78e33b6e5beb13d32d68dd3d5aeb6a3",
+      "bytes": 14633,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/vectors_test.go",
+      "sha256LF": "dc037158a5bc9bdd6e598037ac74626ac0e0e8edc17b0fa80252be56f5711197",
+      "rawSha256": "dc037158a5bc9bdd6e598037ac74626ac0e0e8edc17b0fa80252be56f5711197",
+      "bytes": 5744,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/README.md",
+      "sha256LF": "81e27af5f7bc1a305c0fdf92f39a0d5bc2fb0318eb4845e94d3874f27d2f5f21",
+      "rawSha256": "81e27af5f7bc1a305c0fdf92f39a0d5bc2fb0318eb4845e94d3874f27d2f5f21",
+      "bytes": 1451,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "tests/vectors/transactions/account-ledger-v0.1.json",
+      "sha256LF": "cffcf5d62307a730ea7a566ac3f93d81b919ec287f485f5d469b06def6ad5409",
+      "rawSha256": "cffcf5d62307a730ea7a566ac3f93d81b919ec287f485f5d469b06def6ad5409",
+      "bytes": 135039,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "tests/vectors/transactions/account_ledger_reference.py",
+      "sha256LF": "232a4af634f173b9cdd4ef391dd01edaf8c7bd7b5a671c21444fee162eca1b76",
+      "rawSha256": "232a4af634f173b9cdd4ef391dd01edaf8c7bd7b5a671c21444fee162eca1b76",
+      "bytes": 9635,
+      "role": "new_candidate_source"
+    },
+    {
+      "path": "docs/protocol-freeze/account-ledger-candidate.md",
+      "sha256LF": "910c7781cc844e2c25544641536be0fceb8a0eafab5cc329fb432cd1cb15ac27",
+      "rawSha256": "910c7781cc844e2c25544641536be0fceb8a0eafab5cc329fb432cd1cb15ac27",
+      "bytes": 4070,
+      "role": "new_candidate_source"
+    }
+  ],
+  "dependencyBindings": [
+    {
+      "path": "superfas-node/go.mod",
+      "sha256LF": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "rawSha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "bytes": 39,
+      "role": "readonly_dependency_or_scope"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan.go",
+      "sha256LF": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "rawSha256": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "bytes": 10578,
+      "role": "readonly_dependency_or_scope"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "rawSha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "bytes": 8384,
+      "role": "readonly_dependency_or_scope"
+    },
+    {
+      "path": "superfas-node/internal/protocol/keyidentity/identity.go",
+      "sha256LF": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a",
+      "rawSha256": "a8b3ead997a72142a8e3183f63fae01931e8e5796eef33a094bbcee7cb66d98a",
+      "bytes": 10478,
+      "role": "readonly_dependency_or_scope"
+    },
+    {
+      "path": "tests/vectors/transactions/account_plan_reference.py",
+      "sha256LF": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "rawSha256": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1",
+      "bytes": 26426,
+      "role": "readonly_dependency_or_scope"
+    },
+    {
+      "path": "docs/collaboration-plan.md",
+      "sha256LF": "ee9098675ce896ebac5c06b2dbbfa0e76e1291083cbca0c53eca623a5f1916d1",
+      "rawSha256": "ee9098675ce896ebac5c06b2dbbfa0e76e1291083cbca0c53eca623a5f1916d1",
+      "bytes": 12465,
+      "role": "readonly_dependency_or_scope"
+    }
+  ],
+  "collaborationRecordBindings": [
+    {
+      "path": "docs/progress/collaboration/node-ledger/status.json",
+      "sha256LF": "b6863ef1477bc7e90eb60128bfafd1827562bfb13b0143eb5278eb758b50ad64",
+      "rawSha256": "b6863ef1477bc7e90eb60128bfafd1827562bfb13b0143eb5278eb758b50ad64",
+      "bytes": 1856
+    },
+    {
+      "path": "docs/progress/collaboration/node-ledger/handoff.md",
+      "sha256LF": "cdd2928b3187294bc9d964592c4e423930bc3c6a1d52f13cd1da51f9fee52ec3",
+      "rawSha256": "cdd2928b3187294bc9d964592c4e423930bc3c6a1d52f13cd1da51f9fee52ec3",
+      "bytes": 5696
+    },
+    {
+      "path": "docs/progress/collaboration/node-ledger/source-manifest.json",
+      "sha256LF": "7e3ffb1f4cf9a1ca5ff233fb8cdef13f190c001909401dba311139c8109254b8",
+      "rawSha256": "7e3ffb1f4cf9a1ca5ff233fb8cdef13f190c001909401dba311139c8109254b8",
+      "bytes": 3021
+    },
+    {
+      "path": "docs/progress/collaboration/node-ledger/validation.json",
+      "sha256LF": "c08e0c301a506156448a623c271fad153e09e3cf5b56fa9afc0a78a6b7e0876b",
+      "rawSha256": "c08e0c301a506156448a623c271fad153e09e3cf5b56fa9afc0a78a6b7e0876b",
+      "bytes": 14377
+    },
+    {
+      "path": "docs/progress/collaboration/node-ledger/verify.cjs",
+      "sha256LF": "b1c8092a2ea6b75959fa2de49729439ad0c5a7beccdbfde665740bcea7288fc5",
+      "rawSha256": "b1c8092a2ea6b75959fa2de49729439ad0c5a7beccdbfde665740bcea7288fc5",
+      "bytes": 6077
+    }
+  ],
+  "sourceBindingDigest": "56f4402dcd5e166fad33433ed555fad687b99ce6893fbf0615ce04d2922d1859",
+  "findings": [],
+  "unresolvedFindings": [],
+  "professionalApproval": false,
+  "productionAcceptance": false,
+  "durabilityApproval": false,
+  "fullProtocolFreezeApproval": false,
+  "milestoneCompleted": false,
+  "reviewerExecutedGo": false,
+  "reviewerExecutedPython": false,
+  "reviewerExecutedTests": false,
+  "reviewerOperatedDevice": false,
+  "reviewerChangedNodeOwnedFiles": false,
+  "reviewerChangedGlobalHandoff": false
+}

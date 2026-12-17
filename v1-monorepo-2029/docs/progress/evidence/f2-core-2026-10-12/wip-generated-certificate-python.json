@@ -1,0 +1,115 @@
+{
+  "result": "passed",
+  "actualExitCode": 0,
+  "command": [
+    "tests\\vectors\\cryptography\\bls\\certificate_reference.py",
+    "--library-root",
+    ".build\\f2-core-py-ecc",
+    "--generate",
+    "--output",
+    "docs\\progress\\evidence\\f2-core-2026-10-12\\wip-generated-certificate-python.json"
+  ],
+  "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "provider": "py-ecc==8.0.0",
+  "rows": [
+    {
+      "id": "valid-qc1",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "valid-qc2",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "valid-tc",
+      "result": "passed",
+      "failure": "none"
+    },
+    {
+      "id": "qc1-prehash-signature",
+      "result": "passed",
+      "failure": "crypto"
+    },
+    {
+      "id": "qc2-first-stage-invalid",
+      "result": "passed",
+      "failure": "crypto"
+    },
+    {
+      "id": "qc2-second-stage-invalid",
+      "result": "passed",
+      "failure": "crypto"
+    },
+    {
+      "id": "tc-wrong-message",
+      "result": "passed",
+      "failure": "crypto"
+    },
+    {
+      "id": "qc1-empty-signers",
+      "result": "passed",
+      "failure": "weight"
+    },
+    {
+      "id": "qc1-padding-bit",
+      "result": "passed",
+      "failure": "syntax"
+    },
+    {
+      "id": "qc1-unknown-suite",
+      "result": "passed",
+      "failure": "syntax"
+    },
+    {
+      "id": "qc2-link-mismatch",
+      "result": "passed",
+      "failure": "syntax"
+    },
+    {
+      "id": "qc1-exact-two-thirds",
+      "result": "passed",
+      "failure": "weight"
+    },
+    {
+      "id": "qc1-sparse-full-denominator",
+      "result": "passed",
+      "failure": "weight"
+    },
+    {
+      "id": "qc2-trailing-byte",
+      "result": "passed",
+      "failure": "syntax"
+    },
+    {
+      "id": "qc2-inline-unknown-suite",
+      "result": "passed",
+      "failure": "syntax"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/vectors/cryptography/bls/certificate_reference.py",
+      "mode": "sha256-utf8-LF",
+      "sha256": "8a8e5371c80afd881312856d9ef1c16798752f30e71f16e898d185a18db02d58"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/certificate-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "17dc82d721e7ea92457bac8e48d6a56e3cb50d7544c8c6bf8bbc75e58a2e6faf"
+    },
+    {
+      "path": "tests/vectors/cryptography/bls/verify-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "cffeb262f9228f2fcb89407c506cf2e1a58b393e3b4ca2bf0ea4fdd1c6a78c94"
+    },
+    {
+      "path": "tests/vectors/encoding/context-v0.1.json",
+      "mode": "sha256-utf8-LF",
+      "sha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+    }
+  ],
+  "scope": "Independent byte construction, hashlib linkage, fixed py_ecc signatures/PoPs and full supplied test weights; no Go expected output, authenticated history, runtime chain or finality."
+}

@@ -1,0 +1,13 @@
+const fs=require('node:fs'),crypto=require('node:crypto');
+const dir='docs/progress/evidence/delivery-journal-adapter-2026-10-14';
+fs.mkdirSync(dir,{recursive:true});
+const files=['docs/protocol-freeze/manifest.json','packages/wallet-ui/src/transactionDelivery.ts','docs/protocol-freeze/transaction-delivery-candidate.md','packages/wallet-ui/src/index.ts','tsconfig.shared.json'];
+for(let i=0;i<files.length;i++)fs.copyFileSync(files[i],dir+'/before-'+i+'.snapshot',fs.constants.COPYFILE_EXCL);
+fs.copyFileSync('docs/protocol-freeze/manifest.json',dir+'/manifest-before.json',fs.constants.COPYFILE_EXCL);
+fs.writeFileSync(dir+'/start.json',JSON.stringify({at:new Date().toISOString(),id:'F8-DELIVERY-JOURNAL-ADAPTER-20261014',head:'b700eac9ef5d79be8cd49340fe6ef2711cebe108',handoff:{statusExit:0,checkExit:0,entries:512,sourceDigest:'e1d46fbc72e076fc41c1cab634ff7503662db4d099ef04f5b4d268110363e8ab'},before:files.map(path=>({path,sha256:crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex')})),scope:'Strict shared DeliveryRecord serialization plus native revision/task binding adapter. No JNI/APP/native acceptance claim, no old behavior replay, independent review remains necessary.'},null,2)+'\n',{flag:'wx'});
+const c=JSON.parse(fs.readFileSync('docs/progress/current.json'));
+c.session.activeWorkPackage='M0.04';c.session.lastLogEntry='F8-DELIVERY-JOURNAL-ADAPTER-20261014';c.session.runtimeResources='本批仅共享任务日志严格记录/修订适配与新消费者，未操作APP/模拟器/API/安全锁；不修改nodeowner或Windows产品。';
+c.resume.step='实现严格共享任务日志记录与native counter/task绑定，复用原生C日志和既有DeliveryRecord校验；原生JNI/APP接线另待验收。';
+fs.writeFileSync('docs/progress/current.json',JSON.stringify(c,null,2)+'\n');
+fs.appendFileSync('docs/progress/SESSION_LOG.md','\n## 2026-10-14 · F8-DELIVERY-JOURNAL-ADAPTER-20261014 · M0.04\n\n- 开始：根AGENTS/AI_HANDOFF/NEXT接续，status/check实际0、512源未漂移/e1d46fbc72e076fc41c1cab634ff7503662db4d099ef04f5b4d268110363e8ab；HEAD b700eac9ef5d79be8cd49340fe6ef2711cebe108/其他dirty保留。实现严格共享DeliveryRecord序列化和native修订/任务绑定适配，复用旧record校验与C日志；不伪称JNI/APP/noBackup/资金验收。安全锁暂缓、Windows取消、nodeowner边界保持。独立审查未交付时保留not_run，不重跑同版旧正例。\n');
+console.log(JSON.stringify({started:true,id:'F8-DELIVERY-JOURNAL-ADAPTER-20261014'}));

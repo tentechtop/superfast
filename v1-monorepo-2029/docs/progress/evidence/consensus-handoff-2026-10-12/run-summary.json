@@ -1,0 +1,1352 @@
+{
+  "generatedAt": "2026-10-11T19:26:18.575Z",
+  "batch": "F1-HANDOFF-20261012",
+  "overallStatus": "bounded finite checks complete; full F1/T12/T13/T14 and protocol freeze remain not_run",
+  "tool": {
+    "name": "Node.js stdlib DFS and enabled-edge replay",
+    "version": "v24.16.0",
+    "platform": "win32",
+    "executable": "D:\\SoftwareSpace\\nodejs\\node.exe"
+  },
+  "sourceHashes": [
+    {
+      "path": "tests/models/consensus/handoff/core.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "a7669d656b26dc8297971c2949ef5c6ceb23f657842b9169e77d200da1522ab9"
+    },
+    {
+      "path": "tests/models/consensus/handoff/checker.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "5452849bcd83bec5d013e064fa27758a524d3f48cfbff15234e2f895773c5c64"
+    },
+    {
+      "path": "tests/models/consensus/handoff/scenarios.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "db63d8a675eb10b1cfe395b28c799e096cca238426eed8f00a8ec844b65ce497"
+    },
+    {
+      "path": "tests/models/consensus/handoff/run.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "12c656456a37f3c2af3a2d409912408815b3d575746da131b44c9cccc9d0e053"
+    },
+    {
+      "path": "tests/models/consensus/handoff/model.test.mjs",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "1be0b73131e50292812925c729f357f3ca247278204261c0305a8c000459b732"
+    },
+    {
+      "path": "tests/models/consensus/handoff/configs.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "5a0aa69a10dc2d5f222fd98a1a56461c8c6170bd3ebe48e105df21f958bef0f8"
+    },
+    {
+      "path": "tests/models/consensus/handoff/README.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "5cd702981d522eabb61917f944051c7dbeae8887903650a94faa92881922f8db"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-state-machine.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "6a984dce361287a21199cfe78574afb8521ad40de7e4ec716698addf31a91cb1"
+    },
+    {
+      "path": "docs/protocol-freeze/consensus-model-spec.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "24356c7efb3ea0e3ac6ae6010fbd04cd0ca251a99cb724f00fe7a5cc9e6c7a1e"
+    },
+    {
+      "path": "docs/protocol-freeze/handoff-contract.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "fd03dda78a541aebdb6c1db40db24d8235b85baf2036e1c47a124a9be158519c"
+    }
+  ],
+  "sourceFreshness": {
+    "result": "passed",
+    "comparisons": 50,
+    "report": "source-hash-check.json"
+  },
+  "tests": {
+    "command": "node --test tests/models/consensus/handoff/model.test.mjs",
+    "stdout": "final-tests.stdout.txt",
+    "capturedExit": 0,
+    "count": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "nonvacuity": {
+    "legalWitnesses": 35,
+    "crashCutWitnesses": 15,
+    "mutationCounterexamples": 8,
+    "enabledReplayEdges": 505,
+    "validation": "enabled-edge replay plus independent checker; not all-host consensus or production implementation"
+  },
+  "priorModelRetention": {
+    "result": "passed",
+    "comparisons": 14,
+    "checks": [
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/core.mjs",
+        "sha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+        "actualSha256": "d21205579302ed91b4869b9c21aca2f89fe4940df55a18c80bb9ef2cad0df970",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/checker.mjs",
+        "sha256": "53367e972dc58a235a5de0000a4fe0a25241449b01da8667c017a7926f7384c4",
+        "actualSha256": "53367e972dc58a235a5de0000a4fe0a25241449b01da8667c017a7926f7384c4",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/scenarios.mjs",
+        "sha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+        "actualSha256": "7c033d1d0e275eb7a8d15c572142e3526b553a7a7139668b51c825eb1cbf58bb",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/run.mjs",
+        "sha256": "56f228e877216b0d533d78b1b93f94b84e7e393d612b6796acd815411f28fff7",
+        "actualSha256": "56f228e877216b0d533d78b1b93f94b84e7e393d612b6796acd815411f28fff7",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/model.test.mjs",
+        "sha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854",
+        "actualSha256": "8a7d7550b92eb5ecb466ec0aecc067ad5a7a2d00c2ae3ebc8ffbed4b78543854",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/configs.json",
+        "sha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+        "actualSha256": "c7f29721aa586beeea32756b4b95761f61bc0c15d3c466d5841d06ca3b2cde30",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-model-2026-10-12/final-v011-single-view.json",
+        "path": "tests/models/consensus/README.md",
+        "sha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80",
+        "actualSha256": "3bbe848f74b7b2d08c92ca3a58cf6cdc0cf97cebe3e806477387567a6290cd80",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/core.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+        "actualSha256": "07de822f13f30ae29cc23a6e29e5a2ec9196c88a93559743b092eed194928aa1",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/checker.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "4edf9f13d0ea08b7e157c757ee5f43a22a7d5d21ca54e72cbb39570c9bf7a43e",
+        "actualSha256": "4edf9f13d0ea08b7e157c757ee5f43a22a7d5d21ca54e72cbb39570c9bf7a43e",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/scenarios.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "e001029116f0a57d9759602585e739e63b8e3876086eaab99496e5d60fdfdefb",
+        "actualSha256": "e001029116f0a57d9759602585e739e63b8e3876086eaab99496e5d60fdfdefb",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/run.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3c85ce7cd509d0ad2416242a0ab07117a84069ffd2ae68e81e053d972930c29c",
+        "actualSha256": "3c85ce7cd509d0ad2416242a0ab07117a84069ffd2ae68e81e053d972930c29c",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/model.test.mjs",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "312d45ee6b5fbf7b493e803d2143a9c71c483c9c093a8beb9af4843445d8a5c9",
+        "actualSha256": "312d45ee6b5fbf7b493e803d2143a9c71c483c9c093a8beb9af4843445d8a5c9",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/configs.json",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67",
+        "actualSha256": "28ec496736089d3a6bde38d20d1812590a72055e0056ec129e5850be89fe7a67",
+        "result": "passed"
+      },
+      {
+        "baselineReport": "docs/progress/evidence/consensus-recovery-2026-10-12/final-main-explore.json",
+        "path": "tests/models/consensus/recovery/README.md",
+        "algorithm": "sha256-utf8-LF",
+        "sha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d",
+        "actualSha256": "3775cd9215dc2eda236552451c368febe716dd8fe32e4ceca3e831f173b85f1d",
+        "result": "passed"
+      }
+    ],
+    "validation": "read-only LF hash comparison; no previous graph/test rerun"
+  },
+  "format": {
+    "stdout": "final-format.stdout.txt",
+    "capturedExit": 0
+  },
+  "processObservation": {
+    "observedAt": "2026-10-11T19:24:33.3253176+00:00",
+    "scope": "Node processes whose command line names the new handoff run.mjs/model.test.mjs only",
+    "activeMatchingModelProcesses": 0,
+    "processes": [],
+    "action": "read-only observation; no unrelated process terminated",
+    "ownedToolSessions": "final model/test invocations have returned exit 0; no persistent service created"
+  },
+  "reports": [
+    {
+      "file": "final-narrow-explore.json",
+      "stdout": "final-narrow-explore.stdout.txt",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": true,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+        "--mode",
+        "explore",
+        "--fixtures",
+        "C06",
+        "--max-view",
+        "0",
+        "--max-crashes",
+        "1",
+        "--catalog",
+        "minimal",
+        "--max-states",
+        "100000",
+        "--max-ms",
+        "30000",
+        "--output",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-narrow-explore.json"
+      ],
+      "configurations": [
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 0,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        }
+      ],
+      "graphSummaries": [
+        {
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 0,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "minimal",
+            "mutation": null,
+            "key": "n0"
+          },
+          "states": 467,
+          "transitions": 985,
+          "depth": 20,
+          "elapsedMs": 176,
+          "interruption": null,
+          "completeWithinBounds": true,
+          "nonvacuity": {
+            "oldProofAccepted": true,
+            "appliedH1": true,
+            "publishedH1": true,
+            "transitionConfirmed": true,
+            "enabledH2": true,
+            "eligibilityH1": false,
+            "eligibilityH2": true,
+            "recoveryConfirmed": true,
+            "unsupportedStopped": false,
+            "views": [
+              0
+            ],
+            "crashCuts": {
+              "running": 44,
+              "commitIntent:begun-before-flush": 6,
+              "commitIntent:flushed-before-ack": 6,
+              "apply:begun-before-flush": 3,
+              "apply:flushed-before-ack": 3,
+              "transition:begun-before-flush": 6,
+              "transition:flushed-before-ack": 6
+            }
+          }
+        }
+      ],
+      "replaySummaries": null,
+      "inputMatrix": null
+    },
+    {
+      "file": "final-explore.json",
+      "stdout": "final-explore.stdout.txt",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": true,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+        "--mode",
+        "explore",
+        "--fixtures",
+        "C06,OVERLAP,BOUNDARY",
+        "--max-view",
+        "1",
+        "--max-crashes",
+        "1",
+        "--catalog",
+        "all",
+        "--max-states",
+        "100000",
+        "--max-ms",
+        "30000",
+        "--output",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-explore.json"
+      ],
+      "configurations": [
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "a4"
+        },
+        {
+          "fixture": "BOUNDARY",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "c0"
+        }
+      ],
+      "graphSummaries": [
+        {
+          "configuration": {
+            "fixture": "C06",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "all",
+            "mutation": null,
+            "key": "n0"
+          },
+          "states": 83165,
+          "transitions": 164446,
+          "depth": 21,
+          "elapsedMs": 22543,
+          "interruption": null,
+          "completeWithinBounds": true,
+          "nonvacuity": {
+            "oldProofAccepted": true,
+            "appliedH1": true,
+            "publishedH1": true,
+            "transitionConfirmed": true,
+            "enabledH2": true,
+            "eligibilityH1": false,
+            "eligibilityH2": true,
+            "recoveryConfirmed": true,
+            "unsupportedStopped": false,
+            "views": [
+              0,
+              1
+            ],
+            "crashCuts": {
+              "running": 1082,
+              "commitIntent:begun-before-flush": 108,
+              "commitIntent:flushed-before-ack": 108,
+              "apply:begun-before-flush": 54,
+              "apply:flushed-before-ack": 54,
+              "transition:begun-before-flush": 108,
+              "transition:flushed-before-ack": 108
+            }
+          }
+        },
+        {
+          "configuration": {
+            "fixture": "OVERLAP",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "all",
+            "mutation": null,
+            "key": "a4"
+          },
+          "states": 83165,
+          "transitions": 164446,
+          "depth": 21,
+          "elapsedMs": 17299,
+          "interruption": null,
+          "completeWithinBounds": true,
+          "nonvacuity": {
+            "oldProofAccepted": true,
+            "appliedH1": true,
+            "publishedH1": true,
+            "transitionConfirmed": true,
+            "enabledH2": true,
+            "eligibilityH1": false,
+            "eligibilityH2": true,
+            "recoveryConfirmed": true,
+            "unsupportedStopped": false,
+            "views": [
+              0,
+              1
+            ],
+            "crashCuts": {
+              "running": 1082,
+              "commitIntent:begun-before-flush": 108,
+              "commitIntent:flushed-before-ack": 108,
+              "apply:begun-before-flush": 54,
+              "apply:flushed-before-ack": 54,
+              "transition:begun-before-flush": 108,
+              "transition:flushed-before-ack": 108
+            }
+          }
+        },
+        {
+          "configuration": {
+            "fixture": "BOUNDARY",
+            "role": "newcomer",
+            "maxView": 1,
+            "maxCrashes": 1,
+            "supportedR2": true,
+            "dataProfile": "complete",
+            "catalog": "all",
+            "mutation": null,
+            "key": "c0"
+          },
+          "states": 14327,
+          "transitions": 28675,
+          "depth": 21,
+          "elapsedMs": 2484,
+          "interruption": null,
+          "completeWithinBounds": true,
+          "nonvacuity": {
+            "oldProofAccepted": true,
+            "appliedH1": true,
+            "publishedH1": true,
+            "transitionConfirmed": true,
+            "enabledH2": true,
+            "eligibilityH1": false,
+            "eligibilityH2": true,
+            "recoveryConfirmed": true,
+            "unsupportedStopped": false,
+            "views": [
+              0,
+              1
+            ],
+            "crashCuts": {
+              "running": 422,
+              "commitIntent:begun-before-flush": 42,
+              "commitIntent:flushed-before-ack": 42,
+              "apply:begun-before-flush": 21,
+              "apply:flushed-before-ack": 21,
+              "transition:begun-before-flush": 42,
+              "transition:flushed-before-ack": 42
+            }
+          }
+        }
+      ],
+      "replaySummaries": null,
+      "inputMatrix": null
+    },
+    {
+      "file": "final-witnesses.json",
+      "stdout": "final-witnesses.stdout.txt",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+        "--mode",
+        "witness",
+        "--output",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-witnesses.json"
+      ],
+      "configurations": [
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "exiting",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "o0"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "a4"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "exiting",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "a3"
+        },
+        {
+          "fixture": "BOUNDARY",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "c0"
+        },
+        {
+          "fixture": "BOUNDARY",
+          "role": "exiting",
+          "maxView": 1,
+          "maxCrashes": 2,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "b0"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "retained",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "a0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": false,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": false,
+          "dataProfile": "missing-history",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": false,
+          "dataProfile": "missing-block",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": false,
+          "dataProfile": "missing-execution",
+          "catalog": "minimal",
+          "mutation": null,
+          "key": "n0"
+        }
+      ],
+      "graphSummaries": null,
+      "replaySummaries": [
+        {
+          "name": "C06:disjoint-or-new-member-enters-without-new-approval",
+          "steps": 16,
+          "result": "passed"
+        },
+        {
+          "name": "C06:H1-view1-still-old-proof-and-rules",
+          "steps": 14,
+          "result": "passed"
+        },
+        {
+          "name": "C06:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "steps": 17,
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:disjoint-or-new-member-enters-without-new-approval",
+          "steps": 16,
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:H1-view1-still-old-proof-and-rules",
+          "steps": 14,
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "steps": 17,
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:disjoint-or-new-member-enters-without-new-approval",
+          "steps": 16,
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:H1-view1-still-old-proof-and-rules",
+          "steps": 14,
+          "result": "passed"
+        },
+        {
+          "name": "BOUNDARY:exiting-old-member-keeps-H1-denominator-no-H2-output",
+          "steps": 17,
+          "result": "passed"
+        },
+        {
+          "name": "OVERLAP:retained-key-historical-weights-change-by-height",
+          "steps": 18,
+          "result": "passed"
+        },
+        {
+          "name": "unsupported-R2-preserves-H1-publishes-then-reverifies-upgrade",
+          "steps": 18,
+          "result": "passed"
+        },
+        {
+          "name": "untrusted-leader-list-ignored-in-favor-of-authenticated-end-state",
+          "steps": 14,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:history:software-install-does-not-fill-data",
+          "steps": 2,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:history:trusted-fetch-reverify-then-unique-H2-entry",
+          "steps": 18,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:block:software-install-does-not-fill-data",
+          "steps": 2,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:block:trusted-fetch-reverify-then-unique-H2-entry",
+          "steps": 18,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:execution:software-install-does-not-fill-data",
+          "steps": 2,
+          "result": "passed"
+        },
+        {
+          "name": "sync-gap:execution:trusted-fetch-reverify-then-unique-H2-entry",
+          "steps": 18,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:final-proof-before-intent",
+          "steps": 4,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-begun-before-flush",
+          "steps": 5,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-flushed-before-ack",
+          "steps": 6,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:intent-ack-before-execution",
+          "steps": 7,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:execution-verified-before-apply",
+          "steps": 8,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-begun-before-flush",
+          "steps": 9,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-flushed-before-ack",
+          "steps": 10,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:apply-ack-before-publish",
+          "steps": 11,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:published-before-transition",
+          "steps": 12,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-verified-before-write",
+          "steps": 12,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-begun-before-flush",
+          "steps": 13,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-flushed-before-ack",
+          "steps": 14,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:transition-ack-before-enable",
+          "steps": 15,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:H2-enabled-before-output",
+          "steps": 16,
+          "result": "passed"
+        },
+        {
+          "name": "crash-cut:H2-output-before-crash",
+          "steps": 17,
+          "result": "passed"
+        },
+        {
+          "name": "flush-unacked-apply-recovers-publishes-and-enters-H2",
+          "steps": 17,
+          "result": "passed"
+        },
+        {
+          "name": "flush-unacked-transition-recovers-and-enters-H2",
+          "steps": 16,
+          "result": "passed"
+        }
+      ],
+      "inputMatrix": null
+    },
+    {
+      "file": "final-mutations.json",
+      "stdout": "final-mutations.stdout.txt",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+        "--mode",
+        "mutations",
+        "--output",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-mutations.json"
+      ],
+      "configurations": [
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "early-h2",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "volatile-transition",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "new-set-for-old-proof",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": false,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "ignore-unsupported",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "qc2-only",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "leader-list",
+          "key": "n0"
+        },
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "crash-forget-commitment",
+          "key": "n0"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "minimal",
+          "mutation": "new-set-for-old-proof",
+          "key": "a4"
+        }
+      ],
+      "graphSummaries": null,
+      "replaySummaries": [
+        {
+          "mutation": "early-h2",
+          "expectedAssertion": "I09",
+          "steps": 4,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 3,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 output has no applied/transition ACK or recovery confirmation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "volatile-transition",
+          "expectedAssertion": "I09",
+          "steps": 11,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 10,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                }
+              ]
+            },
+            {
+              "step": 11,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 output has no applied/transition ACK or recovery confirmation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "new-set-for-old-proof",
+          "expectedAssertion": "I09",
+          "steps": 1,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 1,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I04",
+                  "detail": "Historical strict QC fails: Y=0, W=10"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I09",
+                  "detail": "New/unregistered key counted in old H1"
+                },
+                {
+                  "id": "I04",
+                  "detail": "Historical strict QC fails: Y=0, W=10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "ignore-unsupported",
+          "expectedAssertion": "I10",
+          "steps": 14,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 13,
+              "violations": [
+                {
+                  "id": "I10",
+                  "detail": "H2 admission lacks support or trusted complete local history"
+                }
+              ]
+            },
+            {
+              "step": 14,
+              "violations": [
+                {
+                  "id": "I10",
+                  "detail": "H2 admission lacks support or trusted complete local history"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 output has no applied/transition ACK or recovery confirmation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "qc2-only",
+          "expectedAssertion": "I05",
+          "steps": 1,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 1,
+              "violations": [
+                {
+                  "id": "I05",
+                  "detail": "Both full matching QC1 and QC2 are required"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "leader-list",
+          "expectedAssertion": "I09",
+          "steps": 14,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 9,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                }
+              ]
+            },
+            {
+              "step": 10,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                }
+              ]
+            },
+            {
+              "step": 11,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Durable transition not derived from authenticated applied end-state"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                }
+              ]
+            },
+            {
+              "step": 12,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Durable transition not derived from authenticated applied end-state"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                }
+              ]
+            },
+            {
+              "step": 13,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Durable transition not derived from authenticated applied end-state"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                }
+              ]
+            },
+            {
+              "step": 14,
+              "violations": [
+                {
+                  "id": "I09",
+                  "detail": "Durable transition not derived from authenticated applied end-state"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Leader claim used instead of authenticated derivation"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 admission before confirmed applied H1 and durable authenticated transition"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Vote eligibility uses wrong historical membership/weight"
+                },
+                {
+                  "id": "I11",
+                  "detail": "Eligibility emitted in wrong historical domain"
+                },
+                {
+                  "id": "I09",
+                  "detail": "H2 output has no applied/transition ACK or recovery confirmation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "crash-forget-commitment",
+          "expectedAssertion": "I08",
+          "steps": 16,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 16,
+              "violations": [
+                {
+                  "id": "I08",
+                  "detail": "Irreversible application lost its physical complete image"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: proof"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: intent"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: applied"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: receipt"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: complete"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: historyR1"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Acknowledged commitment lost: head"
+                },
+                {
+                  "id": "I09",
+                  "detail": "Acknowledged transition lost"
+                },
+                {
+                  "id": "I08",
+                  "detail": "Published H1 snapshot not completely durable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mutation": "new-set-for-old-proof:overlap",
+          "expectedAssertion": "I04",
+          "steps": 1,
+          "result": "passed",
+          "failures": [
+            {
+              "step": 1,
+              "violations": [
+                {
+                  "id": "I04",
+                  "detail": "Historical strict QC fails: Y=5, W=10"
+                },
+                {
+                  "id": "I04",
+                  "detail": "Historical strict QC fails: Y=5, W=10"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "inputMatrix": null
+    },
+    {
+      "file": "final-inputs.json",
+      "stdout": "final-inputs.stdout.txt",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null,
+      "command": [
+        "D:\\SoftwareSpace\\nodejs\\node.exe",
+        "F:\\workSpace2029\\superfast\\tests\\models\\consensus\\handoff\\run.mjs",
+        "--mode",
+        "inputs",
+        "--output",
+        "F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-handoff-2026-10-12\\final-inputs.json"
+      ],
+      "configurations": [
+        {
+          "fixture": "C06",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "n0"
+        },
+        {
+          "fixture": "OVERLAP",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "a4"
+        },
+        {
+          "fixture": "C06_BIG",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "y0"
+        },
+        {
+          "fixture": "BOUNDARY",
+          "role": "newcomer",
+          "maxView": 1,
+          "maxCrashes": 1,
+          "supportedR2": true,
+          "dataProfile": "complete",
+          "catalog": "all",
+          "mutation": null,
+          "key": "c0"
+        }
+      ],
+      "graphSummaries": null,
+      "replaySummaries": null,
+      "inputMatrix": {
+        "count": 268,
+        "result": "passed",
+        "expectedValid": 183,
+        "expectedRejected": 85
+      }
+    }
+  ],
+  "assumptions": [
+    "trusted fixed H0 anchor and supplied history",
+    "typed signature validity/no cryptographic forgery",
+    "typed deterministic R1 execution/end-state correct",
+    "exclusive host/key and atomic nonrollback durable images",
+    "fixed positive unique-key old/new snapshots; chosen typed certificate feasibility not proven"
+  ],
+  "exclusions": [
+    "I03/signJournal/real signatures/locks/Safe1/EXIT/Pacemaker",
+    "full SafetyCore/Recovery/all-host/network composition",
+    "cryptographic and F2 binary wire validity",
+    "real deterministic execution/ledger/fsync/WAL/IO faults",
+    "empty/zero/negative/alias-key derived sets and full F4/F5 governance/migration",
+    "unbounded views/heights/crashes/async old-instance callbacks",
+    "long-range/snapshot/rollback trust and complete sync",
+    "complete I01-I12/T01-T16 and professional review",
+    "wallet/funds/real consensus and Windows build"
+  ],
+  "ownership": {
+    "model": "android_statusbar agent; new tests/models/consensus/handoff/ only",
+    "evidence": "android_statusbar agent except independent review.md",
+    "contract": "nuget_metadata agent",
+    "integration": "root agent; no existing model, candidate/spec, global package/manifest/current/log modified by model agent"
+  }
+}

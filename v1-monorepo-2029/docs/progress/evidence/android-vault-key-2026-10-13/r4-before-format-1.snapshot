@@ -1,0 +1,55 @@
+{
+  "format": "superfast.f8.android-vault-key-public-case-plan.v1",
+  "version": "0.1.0",
+  "status": "not_run",
+  "publicTestDataOnly": true,
+  "consumer": "tests/native/android-vault-key/AndroidVaultKeyPublicTest.java",
+  "package": "com.superfast.walletcustody",
+  "runtimeOwner": "root",
+  "input": {
+    "requiredArguments": 1,
+    "optionalSecondArgument": "--security-continuation",
+    "walletID": "fresh nonzero lowercase 32-hex PUBLIC_TEST ID allocated by root",
+    "bytes": 16,
+    "freeAliasOrPathAccepted": false,
+    "realSecretAccepted": false
+  },
+  "environmentObservations": ["apiLevel", "pid", "uid", "deviceSecure", "publicTestAlias", "aliasExistedBefore", "aliasExistedAfter"],
+  "testOnlyInitialization": {"ownShellLooperWhenAbsent": true, "frameworkProviderInstallClass": "android.security.keystore2.AndroidKeyStoreProvider", "frameworkProviderInstallMethod": "install", "installOnlyWhenAndroidKeyStoreProviderAbsent": true, "replacementProvider": false, "authenticationPolicyChanged": false, "actualBeforeAfterAndStageRecorded": true},
+  "securityContinuation": {"flag": "--security-continuation", "reusedEvidence": "actual-r3-device-run.stdout.raw", "skippedPreviouslyPassedInputGuards": 21, "freshKeyguardRead": true, "unpassedAliasCreateOpenChecksStillRun": true, "defaultFullInputGuardsPreserved": true},
+  "publicFailureDiagnostic": {"maxExceptionClasses": 4, "maxStackClassMethodPairsPerException": 8, "messagesIncluded": false, "inputMaterialsIncluded": false},
+  "guards": [
+    {"id": "null-context", "expectedCode": "NULL_CONTEXT"},
+    {"methods": ["aliasForWallet", "exists", "create", "open"], "walletIDForms": ["null", "empty", "all-zero-16", "15-byte", "17-byte"], "expectedCode": "WALLET_ID"}
+  ],
+  "conditions": {
+    "apiBelow30": {"createCode": "UNSUPPORTED_API", "positivePaths": "not_run"},
+    "freshAliasAlreadyExists": {"result": "failed", "mutation": "not_run", "deletion": false},
+    "deviceSecureFalse": {
+      "createCode": "DEVICE_LOCK_REQUIRED",
+      "openCode": "DEVICE_LOCK_REQUIRED",
+      "aliasRemainsAbsent": true,
+      "keyGeneration": "not_run",
+      "keyInfo": "not_run",
+      "authentication": "not_run",
+      "aead": "not_run"
+    },
+    "deviceSecureTrue": {
+      "openMissingCode": "KEY_MISSING",
+      "create": "actual fixed-code observation, no assumed success",
+      "open": "actual fixed-code observation if creation succeeds",
+      "collisionCode": "KEY_EXISTS if key is actually created and reopened",
+      "keyInfo": "actual fields if open/facts succeeds",
+      "invalidDecryptNonce": {"forms": ["null", "empty", "11-byte", "13-byte"], "expectedCode": "NONCE"},
+      "sameCipherUnauthenticatedOperation": "only if preparation succeeds; observe actual refusal; unexpected success fails",
+      "authenticationPrompt": false,
+      "authenticatedPositivePaths": "not_run"
+    }
+  },
+  "keyInfoFields": ["alias", "algorithm", "keySizeBits", "origin", "purposes", "blockMode", "encryptionPadding", "userAuthenticationRequired", "userAuthenticationValidityDurationSeconds", "userAuthenticationType", "insideSecureHardware", "userAuthenticationEnforcedBySecureHardware", "securityLevelAvailable", "securityLevel", "securityLevelName"],
+  "perUsePolicy": {"userAuthenticationRequired": true, "acceptedDurationSeconds": [0, -1], "authenticationType": "exact AUTH_BIOMETRIC_STRONG | AUTH_DEVICE_CREDENTIAL", "positiveDurationAccepted": false},
+  "resultMarker": "SUPERFAST_ANDROID_VAULT_KEY_RESULT:",
+  "resultFormat": "superfast.f8.android-vault-key-public-result.v1",
+  "prohibited": ["genuine secrets", "PIN changes", "authentication UI", "key deletion", "product APP changes", "APK installation", "old suites", "test-author javac/java/ADB"],
+  "flags": {"productionAccepted": false, "secretsAvailable": false, "fundsAuthorized": false, "professionalReview": false, "realAppUIDRun": false}
+}

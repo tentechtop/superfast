@@ -1,0 +1,164 @@
+{
+  "startedAt": "2026-10-12T11:38:53.230Z",
+  "result": "failed",
+  "scope": "Inspect actual independent diagnostic APK/signature/permissions/x86_64/HBC/Metro source maps and bound input/output files only; Android runtime/installation not run.",
+  "commands": [
+    {
+      "id": "badging",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "badging",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-12T11:38:53.248Z",
+      "finishedAt": "2026-10-12T11:38:53.304Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-badging.stdout.raw",
+        "bytes": 5932,
+        "rawSha256": "45dedc9281b718a5dae6947eead6fef22dde8fca7d586b861ac92ebfb1b410d9"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-badging.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "permissions",
+      "command": [
+        "F:/DependencyLibrary/AndroidSdk/build-tools/36.0.0/aapt.exe",
+        "dump",
+        "permissions",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-12T11:38:53.305Z",
+      "finishedAt": "2026-10-12T11:38:53.344Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-permissions.stdout.raw",
+        "bytes": 238,
+        "rawSha256": "6a5770abe4f156caf519c3b33fc0bf9a62bc0dac0c9b4d61a0b5de2a9703a025"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-permissions.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "signature",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "F:\\workSpace2029\\superfast\\.build\\nac-apksigner.ps1",
+        "-Apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk"
+      ],
+      "startedAt": "2026-10-12T11:38:53.345Z",
+      "finishedAt": "2026-10-12T11:38:54.774Z",
+      "actualExitCode": 0,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-signature.stdout.raw",
+        "bytes": 1007,
+        "rawSha256": "8a333bbbc68d6087974497380c0bc256b60ddb220c217dbb3055a5069856141e"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-signature.stderr.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "archive",
+      "command": [
+        "C:/Users/hcg/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "-B",
+        ".build/nac-apk-inspect.py",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\outputs\\apk\\codecDiagnostic\\app-codecDiagnostic.apk",
+        "F:\\workSpace2029\\superfast\\.build\\native-codec-diagnostic\\hermes-codec-20261012-d\\android\\app\\build\\generated\\assets\\react\\codecDiagnostic\\index.android.bundle"
+      ],
+      "startedAt": "2026-10-12T11:38:54.775Z",
+      "finishedAt": "2026-10-12T11:38:54.917Z",
+      "actualExitCode": 1,
+      "error": null,
+      "signal": null,
+      "stdout": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-archive.stdout.raw",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "docs/progress/evidence/android-account-codec-2026-10-12/inspect-archive.stderr.raw",
+        "bytes": 319,
+        "rawSha256": "a776313dddac147b627cd293e8d92e0b6ef0f7556f2377cdb30aa5b780ea4f9a"
+      }
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tests/native/wallet-account-codec/runner.ts",
+      "sha256LF": "5b6c6f5cfd1e153166f1622d38e637f40b8db03a1418d8d56c4751ff69700d03"
+    },
+    {
+      "path": "tests/native/wallet-account-codec/index.js",
+      "sha256LF": "dd3cf29599ba24c2e37d2e3f74afb5d6488623782e11a67da7464237342d303b"
+    },
+    {
+      "path": "scripts/prepare-account-codec-diagnostic.mjs",
+      "sha256LF": "7a01439d7f4c1888209f5b94d3d802c51f4e4c8b871320fd86f4f32d28e4d7e3"
+    },
+    {
+      "path": "docs/protocol-freeze/android-account-codec-validation.md",
+      "sha256LF": "b7faa896d7cf8df3d397c1459d9b45e1ddd1eb24aabe5c0a7403daa2a1d01ec0"
+    },
+    {
+      "path": "packages/wallet-ui/src/accountIntent.ts",
+      "sha256LF": "1d1bcea1404d3e7510b96c5a22a7af219be81e598ec59bcb6e9e075db1cd6faf"
+    },
+    {
+      "path": "tests/vectors/transactions/account-wire-v0.1.json",
+      "sha256LF": "8912873add14a949bd50f61f876c0633a092e9ed9e7d2c3027bde06a7434a97d"
+    },
+    {
+      "path": "tests/vectors/transactions/wallet-account-host-v0.1.json",
+      "sha256LF": "37046d52f109243cb18ee978cdc47a9e3f01f5affcb37e3243186e1c09ef0ff8"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "4961f809614fc375c0974d8eac5baf82ba77cf031abbf17f0f6c102e1d8f24ff"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "6a2876966a454b040cb4c55b1034690b3f089b51ef493db24bf50b50120bf032"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "0e4246ac13e0bd7f503955c3de7eb1aad14dd2301a846b38811c16c093674fba"
+    }
+  ],
+  "nativeExecution": "not_run",
+  "installation": "not_run",
+  "badging": {
+    "applicationId": "com.superfastwallet.codecdiagnostic",
+    "abi": [
+      "x86_64"
+    ],
+    "internetPermission": false
+  },
+  "signature": {
+    "verified": true,
+    "publicDebugCertificate": true
+  },
+  "error": "AssertionError [ERR_ASSERTION]: archive\n\n1 !== 0\n\n    at run (F:\\workSpace2029\\superfast\\.build\\nac-artifact-inspection.cjs:4:576)\n    at Object.<anonymous> (F:\\workSpace2029\\superfast\\.build\\nac-artifact-inspection.cjs:10:122)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47",
+  "actualExitCode": 1,
+  "finishedAt": "2026-10-12T11:38:54.919Z"
+}

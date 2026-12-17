@@ -1,0 +1,16 @@
+{
+  "format": "superfast.android-vault-key.reviewer-association-correction.v1",
+  "reviewer": "/root/native_review_lifecycle_review",
+  "scope": "Reviewer file-only source-association helper; no candidate functions, Java compiler or device operation",
+  "firstCommand": ["D:/SoftwareSpace/nodejs/node.exe", ".build/avk-source-review.cjs"],
+  "actualExitCode": 1,
+  "toolChunkID": "4a8568",
+  "originalHelperSnapshot": "docs/progress/evidence/android-vault-key-2026-10-13/reviewer-source-association-first.cjs.snapshot",
+  "observedAssertion": "assert(read(javaDraft.path).toString('utf8').includes('seconds == -1'))",
+  "cause": "Reviewer incorrectly assumed the preserved initial draft used the new helper parameter name. Actual original source has the direct condition info.getUserAuthenticationValidityDurationSeconds() != -1 at line315.",
+  "correction": "Only the reviewer helper literal assertion is corrected to the actual original direct-condition expression. No product, test, contract, SDK or global source is modified.",
+  "originalStreamsSeparatelyArchived": false,
+  "originalToolOutputRetainedInConversation": true,
+  "productFunctionalFailure": false,
+  "reportFilesCreatedByFailedAttempt": false
+}

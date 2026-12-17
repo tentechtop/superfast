@@ -1,0 +1,60 @@
+{
+  "result": "passed",
+  "sourceComparisons": 50,
+  "priorSourceComparisons": 14,
+  "tests": {
+    "command": "node --test tests/models/consensus/handoff/model.test.mjs",
+    "stdout": "final-tests.stdout.txt",
+    "capturedExit": 0,
+    "count": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "reports": [
+    {
+      "file": "final-narrow-explore.json",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": true
+    },
+    {
+      "file": "final-explore.json",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": true
+    },
+    {
+      "file": "final-witnesses.json",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null
+    },
+    {
+      "file": "final-mutations.json",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null
+    },
+    {
+      "file": "final-inputs.json",
+      "capturedExit": 0,
+      "result": "passed",
+      "completeWithinBounds": null
+    }
+  ],
+  "nonvacuity": {
+    "legalWitnesses": 35,
+    "crashCutWitnesses": 15,
+    "mutationCounterexamples": 8,
+    "enabledReplayEdges": 505,
+    "validation": "enabled-edge replay plus independent checker; not all-host consensus or production implementation"
+  },
+  "processObservation": {
+    "observedAt": "2026-10-11T19:24:33.3253176+00:00",
+    "scope": "Node processes whose command line names the new handoff run.mjs/model.test.mjs only",
+    "activeMatchingModelProcesses": 0,
+    "processes": [],
+    "action": "read-only observation; no unrelated process terminated",
+    "ownedToolSessions": "final model/test invocations have returned exit 0; no persistent service created"
+  }
+}

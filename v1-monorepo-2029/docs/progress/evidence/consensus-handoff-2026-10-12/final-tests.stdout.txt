@@ -1,0 +1,39 @@
+✔ 35 nonempty admission/recovery/sync/upgrade witnesses including 15 crash gaps (64.6804ms)
+✔ enabled mutation counterexample: early-h2 (1.5268ms)
+✔ enabled mutation counterexample: volatile-transition (1.5264ms)
+✔ enabled mutation counterexample: new-set-for-old-proof (0.5621ms)
+✔ enabled mutation counterexample: ignore-unsupported (1.4855ms)
+✔ enabled mutation counterexample: qc2-only (0.8474ms)
+✔ enabled mutation counterexample: leader-list (1.1738ms)
+✔ enabled mutation counterexample: crash-forget-commitment (2.0189ms)
+✔ shared old keys below old quorum do not acquire old authority from new weights (1.0414ms)
+✔ 268 typed raw inputs match independent mathematical/domain facts (33.5199ms)
+✔ exact Y4/W6 is rejected despite self-reported weight; Y5 is accepted (0.426ms)
+✔ actual QC admission uses exact preset integer weights above 2^53 (2.7761ms)
+✔ raw duplicate and alias key inputs cannot inflate old stake (0.3731ms)
+✔ both phases, view, block and logical qc1ID are matched (0.2773ms)
+✔ network/genesis/rules/set/height/parent/signature domains stay isolated (0.3466ms)
+✔ toy malformed API inputs reject without throwing; not a F2 wire parser claim (0.512ms)
+✔ typed validity requires literal true in admission and independent facts (0.822ms)
+✔ synthetic corrupt image recovery halts: missing-proof (0.3327ms)
+✔ synthetic corrupt image recovery halts: bad-receipt (0.1652ms)
+✔ synthetic corrupt image recovery halts: unknown-proof (0.0841ms)
+✔ H1 complete proof alone does not expose applied H1 or enable H2 (0.4879ms)
+✔ apply flush without caller ACK cannot publish until successful restart recheck (2.3716ms)
+✔ unacked transition survives flush/crash and enables only after restart verification (2.0993ms)
+✔ new members do not backfill H1 and exiting members cannot emit H2 (1.6984ms)
+✔ same retained key has old and new historical weight in each bounded view (33.0339ms)
+✔ unsupported R2 preserves applied H1 and installation still requires revalidation (1.316ms)
+✔ software installation cannot create trusted missing history/execution/block (0.3857ms)
+✔ leader auxiliary claim never replaces bound executed end-state (1.0213ms)
+✔ crash retains accepted proof, outputs, application and publication facts (0.9913ms)
+✔ state/depth resource limits mean interrupted rather than passed (0.7045ms)
+✔ CLI interruption exit and actual replay bounds are truthful (940.8347ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1505.5048

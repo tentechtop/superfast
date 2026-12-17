@@ -1,0 +1,8 @@
+The initial metadata collector exited 1 with Error: unexpected build scope at collect.cjs:10.
+This is a tooling audit failure, not a compile or Android runtime failure.
+Actual matching Gradle raw line146 was:
+> Task :app:packagePreviewResources UP-TO-DATE
+The original regexp matched the packagePreview prefix of packagePreviewResources.
+The preimage is collect.cjs.before-scope-check-fix. Restrict the check to complete
+APK package task names; preserve the passing original Gradle raw without rerunning it.
+This text records the actual tool-history failure; it is not independently captured raw.

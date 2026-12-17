@@ -1,0 +1,54 @@
+{
+  "format": "superfast.f8.android-account-codec-generator-review.v1",
+  "status": "passed",
+  "reviewedAt": "2026-10-12T11:45:31.1912375Z",
+  "reviewerAgent": "/root/native_codec_harness_owner",
+  "scope": "Independent static source review of generator and root-authored build/signature/APK-inspection helpers only. Runner authored by this reviewer is excluded.",
+  "professionalApproval": false,
+  "functionalTestsRun": false,
+  "nativeExecution": "not_run",
+  "sourceBindings": [
+    {
+      "path": "scripts/prepare-account-codec-diagnostic.mjs",
+      "sha256LF": "7a01439d7f4c1888209f5b94d3d802c51f4e4c8b871320fd86f4f32d28e4d7e3",
+      "rawSha256": "7a01439d7f4c1888209f5b94d3d802c51f4e4c8b871320fd86f4f32d28e4d7e3",
+      "bytes": 17033,
+      "snapshot": "docs/progress/evidence/android-account-codec-2026-10-12/generator-reviewed.mjs.snapshot"
+    },
+    {
+      "path": ".build/nac-gradle.ps1",
+      "sha256LF": "85b2dc0c080b1704e938c2dfc4833da489a8c78a04a8367185da0cba6219a29b",
+      "rawSha256": "85b2dc0c080b1704e938c2dfc4833da489a8c78a04a8367185da0cba6219a29b",
+      "bytes": 1108,
+      "snapshot": "docs/progress/evidence/android-account-codec-2026-10-12/gradle-helper-reviewed.ps1.snapshot"
+    },
+    {
+      "path": ".build/nac-apksigner.ps1",
+      "sha256LF": "3a5b52fd68ee60475f70ad80fcb8d2cb58321caf51e0f9ac2fad433aa55bb6e9",
+      "rawSha256": "3a5b52fd68ee60475f70ad80fcb8d2cb58321caf51e0f9ac2fad433aa55bb6e9",
+      "bytes": 604,
+      "snapshot": "docs/progress/evidence/android-account-codec-2026-10-12/apksigner-helper-reviewed.ps1.snapshot"
+    },
+    {
+      "path": ".build/nac-apk-inspect.py",
+      "sha256LF": "cba20beed8a8eba79b1a3ada661a66b6a7e03671d7a46461f2c23ad66b292dda",
+      "rawSha256": "cba20beed8a8eba79b1a3ada661a66b6a7e03671d7a46461f2c23ad66b292dda",
+      "bytes": 1719,
+      "snapshot": "docs/progress/evidence/android-account-codec-2026-10-12/apk-inspect-helper-reviewed.py.snapshot"
+    }
+  ],
+  "unresolvedFindings": [],
+  "reviewedControls": [
+    "Fresh .build/native-codec-diagnostic output rejects existing IDs; parent paths, inputs and output containment are checked, writes use exclusive wx, no deletion or product-project mutation.",
+    "Distinct com.superfastwallet.codecdiagnostic application ID and static diagnostic entry; known public template debug keystore is hash-pinned, product data and signing secrets are not inputs.",
+    "Actual source manifest contains only INTERNET permission; generated overlay removes it, retains allowBackup=false, sets usesCleartextTraffic=false and useDevSupport=false.",
+    "Generator only prepares files. Gradle helper accepts owned overlay paths and diagnostic AppId, compiles only CodecDiagnostic offline/x86_64 with existing SDK/JDK and download-disabled generated settings; apksigner helper only verifies the owned APK.",
+    "Final react.root and Metro projectRoot both use the exclusive overlay, matching CLI package and entry resolution; workspace watchFolders and resolver remain explicit, and settings autolink retains overlay cwd. Sources exclude .build/** while explicit shared/harness/two JSON/lock inputs remain tracked. Installed React/RN versions and dependency inputs are recorded.",
+    "APK inspector verifies duplicate-free ZIP, exact packaged/generated HBC bytes, magic/version98, expected x86_64 libhermesvm.so/libreactnative.so entries and no other ABI directories; records raw APK/HBC/library/executable/runtime hashes and explicitly nativeExecution=not_run."
+  ],
+  "limitations": [
+    "Static review is not successful compilation, installation, device execution, wallet funds approval, complete protocol freeze or professional review.",
+    "APK inspection covers packaging bytes and ABI paths; it does not execute Hermes, prove product behavior, parse ELF architecture headers or replace actual device evidence.",
+    "Helpers consume preparation and APK arguments supplied by the local root orchestration; source bindings and snapshots preserve the exact reviewed version."
+  ]
+}

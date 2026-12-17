@@ -1,0 +1,56 @@
+{
+  "format": "superfast.account-projection-review.code-author-observations.v1",
+  "scope": "Observed formatting and targeted strict TypeScript checks of the two new combination modules only; no functional suite, build, ADB or product validation.",
+  "rawOutputAvailability": "No raw stdout/stderr files were saved for these author commands. The outcomes below are transcribed from tool-returned results, not reconstructed raw execution artifacts.",
+  "commands": [
+    {
+      "id": "initial-format",
+      "command": ["node", "node_modules/prettier/bin/prettier.cjs", "--write", "--ignore-path", ".build/empty-prettier-ignore", "packages/wallet-ui/src/accountProjectionReview.ts", "packages/wallet-ui/src/accountProjectionReviewNative.ts"],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "toolChunkId": "6782d7",
+      "observedOutcome": "Both newly created files formatted.",
+      "rawStdoutSaved": false,
+      "rawStderrSaved": false
+    },
+    {
+      "id": "initial-targeted-types",
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict", "--noUncheckedIndexedAccess", "--exactOptionalPropertyTypes", "--target", "ES2022", "--module", "CommonJS", "--moduleResolution", "Node", "--lib", "ES2022,DOM", "--esModuleInterop", "--skipLibCheck", "packages/wallet-ui/src/accountProjectionReview.ts", "packages/wallet-ui/src/accountProjectionReviewNative.ts"],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 1,
+      "toolChunkId": "043fd6",
+      "observedOutcome": "Four TS2345 errors: NativeAccountReviewError at (234,33) and (406,35), AccountIntentError at (437,41), and AccountProjectionError at (474,41) were not assignable to ErrorConstructor. ErrorConstructor includes an optional-message call signature, while these subclasses require fixed code constructor arguments.",
+      "rawStdoutSaved": false,
+      "rawStderrSaved": false
+    },
+    {
+      "id": "revised-format",
+      "command": ["node", "node_modules/prettier/bin/prettier.cjs", "--write", "--ignore-path", ".build/empty-prettier-ignore", "packages/wallet-ui/src/accountProjectionReview.ts", "packages/wallet-ui/src/accountProjectionReviewNative.ts"],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "toolChunkId": "1a18f6",
+      "observedOutcome": "Both files already matched formatting after the constructor type repair.",
+      "rawStdoutSaved": false,
+      "rawStderrSaved": false
+    },
+    {
+      "id": "revised-targeted-types",
+      "command": ["node", "node_modules/typescript/bin/tsc", "--noEmit", "--strict", "--noUncheckedIndexedAccess", "--exactOptionalPropertyTypes", "--target", "ES2022", "--module", "CommonJS", "--moduleResolution", "Node", "--lib", "ES2022,DOM", "--esModuleInterop", "--skipLibCheck", "packages/wallet-ui/src/accountProjectionReview.ts", "packages/wallet-ui/src/accountProjectionReviewNative.ts"],
+      "cwd": "F:\\workSpace2029\\superfast",
+      "actualExitCode": 0,
+      "toolChunkId": "4027e3",
+      "observedOutcome": "No diagnostics returned after changing knownCode constructor type to abstract new (...args: never[]) => Error.",
+      "rawStdoutSaved": false,
+      "rawStderrSaved": false
+    }
+  ],
+  "repair": {
+    "file": "packages/wallet-ui/src/accountProjectionReview.ts",
+    "before": "constructor: typeof Error",
+    "after": "constructor: abstract new (...args: never[]) => Error",
+    "effect": "Typing of the error-class parameter only; preserves runtime instanceof and own-data code whitelist behavior."
+  },
+  "executionTimestamps": "Exact command UTC start/end timestamps were not retained by the author and are not inferred.",
+  "sourceFreeze": "No further source changes after root requested uniform formal binding.",
+  "functionalValidation": "not_run_by_code_author"
+}

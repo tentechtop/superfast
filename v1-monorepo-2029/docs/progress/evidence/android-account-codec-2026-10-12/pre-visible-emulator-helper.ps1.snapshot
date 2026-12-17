@@ -1,0 +1,29 @@
+$ErrorActionPreference='Stop'
+$taskWorkspace=(Resolve-Path -LiteralPath '.').Path
+$taskAvdRoot=(Resolve-Path -LiteralPath (Join-Path $taskWorkspace '.build/emulator-avd')).Path
+$taskOutput=Join-Path $taskWorkspace 'docs/progress/evidence/android-account-codec-2026-10-12'
+$taskRecord=Join-Path $taskOutput 'visible-emulator-process.json'
+if (Test-Path -LiteralPath $taskRecord) { throw 'Visible emulator record already exists.' }
+if ($taskAvdRoot -ne (Join-Path $taskWorkspace '.build\emulator-avd')) { throw 'AVD root mismatch.' }
+$taskAdb='F:\DependencyLibrary\AndroidSdk\platform-tools\adb.exe'
+$taskEmulator='F:\DependencyLibrary\AndroidSdk\emulator\emulator.exe'
+$taskNameLines=& $taskAdb '-s' 'emulator-5554' 'emu' 'avd' 'name'
+$taskNameExit=$LASTEXITCODE
+if ($taskNameExit -ne 0 -or $taskNameLines[0].Trim() -ne 'superfast-m0-preview') { throw 'Target AVD identity mismatch; no stop/start.' }
+$taskOwnedProcesses=@(Get-CimInstance Win32_Process -Filter "Name='qemu-system-x86_64.exe'" | Where-Object { $_.CommandLine -match '-avd\s+superfast-m0-preview' -and $_.CommandLine -match '-port\s+5554' -and $_.CommandLine -match '-no-window' })
+if ($taskOwnedProcesses.Count -ne 1) { throw 'Expected one task-owned headless emulator; no stop/start.' }
+$taskKillLines=& $taskAdb '-s' 'emulator-5554' 'emu' 'kill'
+$taskKillExit=$LASTEXITCODE
+if ($taskKillExit -ne 0) { throw 'Owned console stop failed.' }
+for($taskAttempt=0;$taskAttempt -lt 20;$taskAttempt++) {
+    if (-not (Get-Process -Id $taskOwnedProcesses[0].ProcessId -ErrorAction SilentlyContinue)) { break }
+    Start-Sleep -Milliseconds 500
+}
+if (Get-Process -Id $taskOwnedProcesses[0].ProcessId -ErrorAction SilentlyContinue) { throw 'Owned emulator has not exited; no overlapping launch.' }
+$env:ANDROID_AVD_HOME=$taskAvdRoot
+$env:ANDROID_HOME='F:\DependencyLibrary\AndroidSdk'
+$taskArguments=@('-avd','superfast-m0-preview','-port','5554','-no-audio','-no-snapshot','-gpu','swiftshader')
+$taskStarted=[DateTime]::UtcNow.ToString('o')
+$taskProcess=Start-Process -FilePath $taskEmulator -ArgumentList $taskArguments -WindowStyle Normal -PassThru -RedirectStandardOutput (Join-Path $taskOutput 'visible-emulator.stdout.raw') -RedirectStandardError (Join-Path $taskOutput 'visible-emulator.stderr.raw')
+[ordered]@{ startedAtUTC=$taskStarted; authorization='User explicitly answered 打开窗口，我来授权 in this turn'; executable=$taskEmulator; pid=$taskProcess.Id; stoppedOwnedQemuPid=$taskOwnedProcesses[0].ProcessId; avd='superfast-m0-preview'; avdRoot=$taskAvdRoot; target='emulator-5554'; arguments=$taskArguments; windowStyle='Normal'; physicalPhoneOperated=$false; preserveUserdata=$true; consoleName=[ordered]@{command=@($taskAdb,'-s','emulator-5554','emu','avd','name');actualExitCode=$taskNameExit;decodedOutput=$taskNameLines}; consoleStop=[ordered]@{command=@($taskAdb,'-s','emulator-5554','emu','kill');actualExitCode=$taskKillExit;decodedOutput=$taskKillLines} } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $taskRecord -Encoding utf8
+Write-Output "Opened owned emulator window, helper PID $($taskProcess.Id), emulator-5554. User authorization is required before native execution."

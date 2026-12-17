@@ -1,0 +1,214 @@
+{
+  "format": "superfast.f3.account-journal-independent-source-review.v1",
+  "version": "0.1.0",
+  "atUtc": "2026-10-14T01:51:50.400Z",
+  "reviewer": "/root/account_plan_review",
+  "status": "passed_scoped_static_review",
+  "professionalApproval": false,
+  "independentReviewScope": "Implementation authored by account_plan_code; Python/fact/external consumer authored by account_plan_reference. Reviewer independently reviewed these; reviewer authored the explicitly authorized one private error-boundary test, which is not independently approved by its own author.",
+  "scope": "Static complete new implementation/contract/consumer/reference review and exact saved source/input bindings. No compilation, candidate/model execution, functional suite, device or protected/global source edit by reviewer. Actual new Linux root execution and separate evidence review are pending.",
+  "findings": [
+    {
+      "id": "ACJ-SOURCE-001",
+      "status": "closed_before_runtime",
+      "meaning": "Broad errors.Is(ErrLimits) could exempt a mixed/unknown ErrLimits+ErrIO Append error from poisoning and conceal it as LOG_LIMIT. Both new branches now use exact equality; this was a static private-seam/future-error defense, not an observed disk failure. No unexecuted initial regression is represented as a runtime failure.",
+      "beforeSource": {
+        "path": "docs/progress/evidence/account-journal-2026-10-14/source-before-limit-hardening.snapshot",
+        "bytes": 13703,
+        "rawSha256": "b08c08dcfad339b0f9f44db954209703951d43115b53a63d1138faf86aee7f47",
+        "sha256LF": "b08c08dcfad339b0f9f44db954209703951d43115b53a63d1138faf86aee7f47"
+      },
+      "afterSource": {
+        "path": "superfas-node/internal/protocol/accountjournal/journal.go",
+        "bytes": 13684,
+        "rawSha256": "d4809abb0e8ea24a587a944d468ee1cb9b3fb5dc2a5bf2f38645008509bcee6e",
+        "sha256LF": "d4809abb0e8ea24a587a944d468ee1cb9b3fb5dc2a5bf2f38645008509bcee6e"
+      }
+    }
+  ],
+  "unresolvedFindings": [],
+  "checkedProperties": [
+    "Bootstrap validates and owns the complete given state through the old store, then hashes SFACTBT1/version/namespace, all network/rules/height, all six parameters, fee total, count and every address-sorted Account field. Explicit never-opened records differ from absent addresses. Header uses the complete network and this bootstrap ID.",
+    "Context and parameters remain fixed for this file lifetime; no public rule/height mutation, external Store/Prepared/Log, network callback or signing path exists. Bootstrap fingerprint does not authenticate state or resist simultaneous initial-state/log replacement.",
+    "Submit checks shared closed/poison state and bounded syntax before owning all unsigned bytes. RawID is exactly SHA256(raw), expressly not signed/protocol transaction ID. Duplicate submit is refused before shadow or append; equal hash requires equal complete bytes.",
+    "A fresh private shadow accountledger validates the entire Plan and Commit, cumulative fees, nonce/generation/account cap and all live receipt facts before IO. Its revision 1 is checked and separately replaced by the wrapper sequence. Scope/parameters remain fixed.",
+    "New-layer next account snapshot, immutable history map, raw frame and private entry/receipt data are allocated before Append. After a successful real Append only the one state pointer is published and a prepared opaque wrapper returned; no post-IO ledger Commit or receipt parsing occurs.",
+    "Only exact durablelog.ErrLimits is treated as known pre-write resource refusal. Any other Append guard/stat/write/sync or unknown error poisons the core and returns zero Receipt. The mixed resource+IO static issue was corrected in both classification and poison branches before any suite execution.",
+    "Store copies share the private mutex/state/closed/poison. Snapshot/LookupRaw/Submit refuse poisoned or closed state and return zero values; Close marks shared closed before delegating. Prior real live Receipt may still return its historic ACK fact, never a current safe-state or funds permission.",
+    "Open strictly decodes every complete app payload version/length/raw and checks payload revision against outer sequence and order. Every raw is revalidated against prior reconstituted account state; duplicate and illegal raw reject the entire Open and close its handle. No prefix state, tail repair, truncation or permission fix is published.",
+    "Receipt has private construction and is created only by successful live Submit. Replay history cannot manufacture one. State/Submission/Replay views copy arrays/accounts/raw and fix unverified trust, distinct meanings, local sync fact and false signature/finality/funds flags.",
+    "Codec directly implements the 310+70N bootstrap and 22+raw append payload. ReadFrame rejects short/long/unknown/trailing/declared-length mismatch and complete raw syntax errors before interpreting ledger semantics.",
+    "Independent Python encoding and SHA256 use written byte contracts; the fixed prior Python ledger/Plan model handles only new scenarios. Generation never reads new Go source or new Go expectations. Saved facts contain 2 scenarios, 8 accepted step/alternative facts, 21 bootstrap variants, 14 replay refusals and 5 literal anchors.",
+    "The external Linux consumer compares complete file bytes, all account/state/receipt/replay fields and fixed flags, verifies mismatched bootstrap refusal and no repair, duplicate invariance, budgets, ownership, copied-wrapper competition, real permission guard poisoning and an ACK-observed child SIGKILL reopen.",
+    "The new reviewer-authored single poison_boundary test uses a private scripted error seam solely for ErrLimits+ErrIO refusal/zero receipt and shared poison. It has no real file, fsync, successful durable ACK or actual disk-fault injection; it was authored/formatted but not executed by the reviewer.",
+    "All thirteen explicitly protected old source/document/fact files still match the root start bindings. Existing node main/API remain unchanged and scoped cmd/runtime import search found no accountjournal use. No old suite, build or device operation was run by the reviewer.",
+    "Known HALT, antirollback, trusted initial/history state, consensus/finality, production commit/root/all-rights supply, signature and funds approval are explicitly unfinished. Linux fsync/process death coverage cannot imply physical power loss or Android/iOS acceptance."
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/protocol-freeze/account-journal-candidate.md",
+      "bytes": 10225,
+      "rawSha256": "c01ca586ae784838479bca1c5dec77e4830b86a66f85fed887c0e588d7a68f23",
+      "sha256LF": "c01ca586ae784838479bca1c5dec77e4830b86a66f85fed887c0e588d7a68f23"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/codec.go",
+      "bytes": 2743,
+      "rawSha256": "cced67fe4c52e04a8bcdf35092084359ced36cdeaff0451032cf72e189f4f0a6",
+      "sha256LF": "cced67fe4c52e04a8bcdf35092084359ced36cdeaff0451032cf72e189f4f0a6"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/journal.go",
+      "bytes": 13684,
+      "rawSha256": "d4809abb0e8ea24a587a944d468ee1cb9b3fb5dc2a5bf2f38645008509bcee6e",
+      "sha256LF": "d4809abb0e8ea24a587a944d468ee1cb9b3fb5dc2a5bf2f38645008509bcee6e"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/README.md",
+      "bytes": 1482,
+      "rawSha256": "21a9bdfde4d34d1cb01b4da6437e9fb8ed27ef79e2e726345a1ffea02c5026b2",
+      "sha256LF": "21a9bdfde4d34d1cb01b4da6437e9fb8ed27ef79e2e726345a1ffea02c5026b2"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/journal_linux_test.go",
+      "bytes": 25110,
+      "rawSha256": "674d504aeab7d254b288aa879dc31eca4460f45619ae61ff14799de7042f3890",
+      "sha256LF": "674d504aeab7d254b288aa879dc31eca4460f45619ae61ff14799de7042f3890"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountjournal/poison_boundary_test.go",
+      "bytes": 3778,
+      "rawSha256": "14653afbb7bcc23a85ba3b523517d8eb6ed5aa682a28ca8fac8c27012d1adf14",
+      "sha256LF": "14653afbb7bcc23a85ba3b523517d8eb6ed5aa682a28ca8fac8c27012d1adf14"
+    },
+    {
+      "path": "tests/vectors/transactions/account_journal_reference.py",
+      "bytes": 14604,
+      "rawSha256": "6807fd3565e11353e690461831b2366906f205c1bf913df5f083c857389df1c9",
+      "sha256LF": "6807fd3565e11353e690461831b2366906f205c1bf913df5f083c857389df1c9"
+    },
+    {
+      "path": "tests/vectors/transactions/account-journal-v0.1.json",
+      "bytes": 181974,
+      "rawSha256": "fbea7b0e44f315f631be78db0d47b18e32c71ca6db75998a793c1f69921d1fae",
+      "sha256LF": "fbea7b0e44f315f631be78db0d47b18e32c71ca6db75998a793c1f69921d1fae"
+    }
+  ],
+  "protectedBindings": [
+    {
+      "path": "superfas-node/internal/protocol/accountledger/store.go",
+      "bytes": 10874,
+      "rawSha256": "f57c69548cc54439e93ac4d608d0520ae61b3f99415fd0dc222280fb466fcc25",
+      "sha256LF": "f57c69548cc54439e93ac4d608d0520ae61b3f99415fd0dc222280fb466fcc25"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/store_test.go",
+      "bytes": 14633,
+      "rawSha256": "4b8bed7e365610b85e607029ca20701df78e33b6e5beb13d32d68dd3d5aeb6a3",
+      "sha256LF": "4b8bed7e365610b85e607029ca20701df78e33b6e5beb13d32d68dd3d5aeb6a3"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/vectors_test.go",
+      "bytes": 5744,
+      "rawSha256": "dc037158a5bc9bdd6e598037ac74626ac0e0e8edc17b0fa80252be56f5711197",
+      "sha256LF": "dc037158a5bc9bdd6e598037ac74626ac0e0e8edc17b0fa80252be56f5711197"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountledger/README.md",
+      "bytes": 1451,
+      "rawSha256": "81e27af5f7bc1a305c0fdf92f39a0d5bc2fb0318eb4845e94d3874f27d2f5f21",
+      "sha256LF": "81e27af5f7bc1a305c0fdf92f39a0d5bc2fb0318eb4845e94d3874f27d2f5f21"
+    },
+    {
+      "path": "tests/vectors/transactions/account-ledger-v0.1.json",
+      "bytes": 135039,
+      "rawSha256": "cffcf5d62307a730ea7a566ac3f93d81b919ec287f485f5d469b06def6ad5409",
+      "sha256LF": "cffcf5d62307a730ea7a566ac3f93d81b919ec287f485f5d469b06def6ad5409"
+    },
+    {
+      "path": "tests/vectors/transactions/account_ledger_reference.py",
+      "bytes": 9635,
+      "rawSha256": "232a4af634f173b9cdd4ef391dd01edaf8c7bd7b5a671c21444fee162eca1b76",
+      "sha256LF": "232a4af634f173b9cdd4ef391dd01edaf8c7bd7b5a671c21444fee162eca1b76"
+    },
+    {
+      "path": "docs/protocol-freeze/account-ledger-candidate.md",
+      "bytes": 4070,
+      "rawSha256": "910c7781cc844e2c25544641536be0fceb8a0eafab5cc329fb432cd1cb15ac27",
+      "sha256LF": "910c7781cc844e2c25544641536be0fceb8a0eafab5cc329fb432cd1cb15ac27"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountplan/plan.go",
+      "bytes": 10578,
+      "rawSha256": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567",
+      "sha256LF": "dfcc1f66b609dcbc9fe3a4ea5f68ec92bd134893e0547a409430802a7fd22567"
+    },
+    {
+      "path": "superfas-node/internal/protocol/accountwire/wire.go",
+      "bytes": 8384,
+      "rawSha256": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1",
+      "sha256LF": "8bce2a43fd5dfceec79fe624cf5dccba42719d0430ea17d0309f7286e8cf01a1"
+    },
+    {
+      "path": "superfas-node/internal/protocol/durablelog/log.go",
+      "bytes": 13027,
+      "rawSha256": "291313ececc10247b36d3cb210a1c4bfcf1c6b307577c28e2078630e4b5ada88",
+      "sha256LF": "291313ececc10247b36d3cb210a1c4bfcf1c6b307577c28e2078630e4b5ada88"
+    },
+    {
+      "path": "superfas-node/go.mod",
+      "bytes": 39,
+      "rawSha256": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9",
+      "sha256LF": "ba15c9a96489b9e813a9c63c9899c517d9a30538cbb69dc8870c115df9e805e9"
+    },
+    {
+      "path": "superfas-node/cmd/superfast-node/main.go",
+      "bytes": 1750,
+      "rawSha256": "c0b7d3f871eb6fff2ad5e94a0ca5e99d91f8f4cfbfc2bc1f393aaaead02957e3",
+      "sha256LF": "c0b7d3f871eb6fff2ad5e94a0ca5e99d91f8f4cfbfc2bc1f393aaaead02957e3"
+    },
+    {
+      "path": "superfas-node/internal/api/server.go",
+      "bytes": 2237,
+      "rawSha256": "9a98d090320dd00fc7b37b1ac0bca361d112edc637d213e253b767ac012597e8",
+      "sha256LF": "9a98d090320dd00fc7b37b1ac0bca361d112edc637d213e253b767ac012597e8"
+    }
+  ],
+  "writtenReferenceInputs": [
+    {
+      "path": "F:\\workSpace2029\\superfast\\docs\\protocol-freeze\\account-journal-candidate.md",
+      "bytes": 10225,
+      "rawSha256": "c01ca586ae784838479bca1c5dec77e4830b86a66f85fed887c0e588d7a68f23"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account-ledger-v0.1.json",
+      "bytes": 135039,
+      "rawSha256": "cffcf5d62307a730ea7a566ac3f93d81b919ec287f485f5d469b06def6ad5409"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account_ledger_reference.py",
+      "bytes": 9635,
+      "rawSha256": "232a4af634f173b9cdd4ef391dd01edaf8c7bd7b5a671c21444fee162eca1b76"
+    },
+    {
+      "path": "F:\\workSpace2029\\superfast\\tests\\vectors\\transactions\\account_plan_reference.py",
+      "bytes": 26426,
+      "rawSha256": "d15d8cf989036d3fe176572d908f54bc354084281d738758b56a4f0be46768b1"
+    }
+  ],
+  "testSourceNotes": {
+    "externalBehaviorTopLevels": 7,
+    "externalEmptyChildHelperTopLevels": 1,
+    "reviewerPrivateErrorBoundaryTopLevels": 1,
+    "fixtureLoaderLimit": "Current fixed/hash-bound corpus is canonical. The initial external fixture loader does not reject trailing second JSON or extra scope/parameter map keys; these are suggested optional source-only hardenings, not accepted raw/log parser behavior or a discovered defect in current facts. Root decides before formal execution.",
+    "signatureAndFileFactSource": "Synthetic public unsigned/account state only; no user secret or authenticated balance"
+  },
+  "actualExecutionStatus": "not_run_by_reviewer; root actual Linux run pending at source review time",
+  "fundsAuthorized": false,
+  "milestoneCompleted": false,
+  "remaining": [
+    "Full protocol/professional/funds acceptance, trustworthy history/HALT/antirollback and final receipt are unfinished.",
+    "This review does not approve IO fault injection, all crash cuts, physical power loss, Android/iOS, race detector or production journal integration.",
+    "Preallocation is limited to accountjournal; protected durablelog retains its existing post-Sync Record/records allocations and runtime/OOM limitations."
+  ]
+}

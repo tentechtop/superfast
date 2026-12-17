@@ -1,0 +1,7 @@
+const fs=require('node:fs');
+let x=fs.readFileSync('.build/android-rn-journal-bytes-build.cjs','utf8');
+x=x.replaceAll('build-first.json','build-second.json').replaceAll('build-driver-before.snapshot','build-second-driver-before.snapshot').replaceAll('source-after-implementation-before-run','source-second-before-run').replaceAll("'/build-'","'/build-second-'").replaceAll(".build/android-rn-journal-bytes-build.cjs",".build/android-rn-journal-bytes-build-second.cjs").replace("for(const mode of ['test','normal'])","for(const mode of ['test'])");
+const consumerStart=x.indexOf("const tap=run('affected-consumer'");const consumerEnd=x.indexOf("for(const mode",consumerStart);if(consumerStart<0||consumerEnd<0)throw Error('CONSUMER_BLOCK_MISSING');
+x=x.slice(0,consumerStart)+"const inherited=read(dir+'/build-first.json');assert.equal(inherited.result,'passed_affected_consumer_and_paired_test_normal_builds');r.inheritedScriptedCounts=inherited.scriptedCounts;r.inheritedNormalAPKs=inherited.apks.filter(a=>a.mode==='normal');r.inheritedChecksNotReplayed=true;for(const b of inherited.sourcesBefore.filter(b=>!['tests/native/task-journal-rn/runtime.ts','tests/native/task-journal-rn/runtime.README.md'].includes(b.path)))assert.equal(binding(b.path).rawSha256,b.rawSha256);\n"+x.slice(consumerEnd);
+x=x.replace("...sources.filter(p=>!p.endsWith('.java'))","'tests/native/task-journal-rn/runtime.ts','tests/native/task-journal-rn/runtime.README.md'");
+fs.writeFileSync('.build/android-rn-journal-bytes-build-second.cjs',x,{flag:'wx'});

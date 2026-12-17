@@ -1,0 +1,71 @@
+diff --git a/docs/progress/evidence/custody-observation-summary-fix-2026-10-16/ObservationSummaryPublicTest.java.before b/tests/native/custody-observation-summary/ObservationSummaryPublicTest.java
+index df28b95..98baa49 100644
+--- a/docs/progress/evidence/custody-observation-summary-fix-2026-10-16/ObservationSummaryPublicTest.java.before
++++ b/tests/native/custody-observation-summary/ObservationSummaryPublicTest.java
+@@ -79,6 +79,66 @@ public final class ObservationSummaryPublicTest {
+     late.setActive(false); ok(!late.complete(token,known)); ok(late.state().summary==null);
+     late.setActive(true); long next=late.begin(); ok(late.complete(next,null)); ok(late.state().summary.needsReview);
+     noAuthority(late.state().summary); late.close(); ++groups;
++    int originalGroups=groups, originalChecks=checks;
++    for (byte[] b : new byte[][] {packet(0,32|128,0,0),packet(0,32|2,1,0),packet(0,32|4,0,0)}) {
++      CustodyObservationSummary contradictory=summary(b);
++      ok(contradictory.headline.equals("本地状态未知")); ok(contradictory.needsReview); noAuthority(contradictory);
++    }
++    byte[] positiveRevision=empty.clone();put(positiveRevision,24,1,8);
++    CustodyObservationSummary contradiction=summary(positiveRevision);
++    ok(contradiction.needsReview);ok(contradiction.headline.equals("本地状态未知"));ok(detail(contradiction,"记录序号：1"));++groups;
++
++    byte[] partial=packet(8,1|2|8|32|64|128|256,1,1);put(partial,32,3,8);put(partial,24,2,8);
++    CustodyObservationSummary partialFacts=summary(partial);
++    ok(detail(partialFacts,"记录目录：存在"));ok(detail(partialFacts,"记录文件：存在"));ok(detail(partialFacts,"密文文件：存在"));
++    ok(detail(partialFacts,"未完成记录写入：未确认"));ok(detail(partialFacts,"未完成密文写入：未确认"));
++    ok(detail(partialFacts,"未归属密钥：3（已观察部分）"));ok(detail(partialFacts,"未归属文件：未确认"));
++    ok(detail(partialFacts,"关联密钥：存在"));ok(detail(partialFacts,"记录序号：2"));noAuthority(partialFacts);
++    CustodyObservationSummary interrupted=summary(packet(6,1|4|32|256,2,4));
++    ok(detail(interrupted,"未完成记录写入：存在"));ok(detail(interrupted,"记录文件：未确认"));
++    ok(detail(interrupted,"记录序号：未取得"));
++    CustodyObservationSummary keyBeforeCipher=summary(packet(0,1|2|32|64|128|256,1,0));
++    ok(keyBeforeCipher.headline.equals("本地状态待核查"));ok(detail(keyBeforeCipher,"关联密钥：存在"));noAuthority(keyBeforeCipher);++groups;
++
++    CustodyObservationRequest undeliverable=new CustodyObservationRequest();undeliverable.setActive(true);long ut=undeliverable.begin();
++    int[] resources={0,0};
++    CustodyObservationRequest.Delivery cleanup=new CustodyObservationRequest.Delivery(undeliverable,()->++resources[0],()->++resources[1]);
++    cleanup.guard(()->false);
++    ok(undeliverable.state().closed);ok(!undeliverable.state().busy);ok(undeliverable.state().failed);ok(!undeliverable.state().active);
++    ok(!undeliverable.complete(ut,known));undeliverable.setActive(true);ok(undeliverable.begin()==0);
++    cleanup.fail();cleanup.close();cleanup.guard(()->{throw new AssertionError("closed attempt ran");});
++    ok(resources[0]==1&&resources[1]==1);ok(!cleanup.cleanupFailed());++groups;
++
++    for (boolean allocation : new boolean[] {false,true}) {
++      CustodyObservationRequest fault=new CustodyObservationRequest();fault.setActive(true);long ft=fault.begin();int[] released={0,0};
++      CustodyObservationRequest.Delivery disposer=new CustodyObservationRequest.Delivery(fault,()->++released[0],()->++released[1]);
++      if (allocation) {
++        OutOfMemoryError synthetic=new OutOfMemoryError("public synthetic allocation failure");
++        try {disposer.guard(()->{throw synthetic;});throw new AssertionError();}catch(OutOfMemoryError expected){ok(expected==synthetic);}
++      } else {
++        IllegalStateException synthetic=new IllegalStateException("public synthetic post failure");
++        try {disposer.guard(()->{throw synthetic;});throw new AssertionError();}catch(IllegalStateException expected){ok(expected==synthetic);}
++      }
++      ok(released[0]==1&&released[1]==1);ok(fault.state().closed&&!fault.state().busy&&fault.state().failed);
++      ok(!fault.complete(ft,none));ok(fault.begin()==0);
++    }++groups;
++
++    CustodyObservationRequest cleanupFault=new CustodyObservationRequest();cleanupFault.setActive(true);cleanupFault.begin();int[] attempted={0,0};
++    CustodyObservationRequest.Delivery failingCleanup=new CustodyObservationRequest.Delivery(cleanupFault,
++        ()->{++attempted[0];throw new IllegalStateException("public cleanup failure");},
++        ()->{++attempted[1];throw new AssertionError("public second cleanup failure");});
++    failingCleanup.guard(()->false);ok(attempted[0]==1&&attempted[1]==1);ok(failingCleanup.cleanupFailed());
++    ok(cleanupFault.state().closed&&!cleanupFault.state().busy);failingCleanup.close();ok(attempted[0]==1&&attempted[1]==1);++groups;
++
++    CustodyObservationRequest delivered=new CustodyObservationRequest();delivered.setActive(true);long dt=delivered.begin();int[] normalCleanup={0,0};
++    CustodyObservationRequest.Delivery normal=new CustodyObservationRequest.Delivery(delivered,()->++normalCleanup[0],()->++normalCleanup[1]);
++    normal.guard(()->true);ok(delivered.state().busy);ok(normalCleanup[0]==0&&normalCleanup[1]==0);
++    ok(delivered.complete(dt,known));ok(!delivered.state().failed);long queued=delivered.begin();normal.close();
++    ok(delivered.state().closed&&!delivered.state().busy);ok(!delivered.state().failed);ok(normalCleanup[0]==1&&normalCleanup[1]==1);
++    normal.guard(()->{throw new AssertionError("removed queued read ran");});ok(!delivered.complete(queued,none));
++    normal.close();ok(delivered.state().summary==known);++groups;
++
+     System.out.println("public observation summary/request: groups="+groups+" checks="+checks+"; no Android/native/auth execution");
++    System.out.println("original="+originalGroups+"/"+originalChecks+" reused; added="+(groups-originalGroups)+"/"+(checks-originalChecks)+" public checks; synthetic failures are not Android/OOM runtime validation");
+   }
+ }

@@ -1,0 +1,177 @@
+{
+  "result": "passed",
+  "actualExitCode": 0,
+  "scope": "15 independent stdlib bitmap/integer facts only; same author, not independent review, authenticated sets, signatures, QCs or finality.",
+  "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\hcg\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "tests/vectors/encoding/quorum_bitmap_reference.py",
+    "--output",
+    "docs/progress/evidence/f2-bitmap-2026-10-12/final-bitmap-python.json"
+  ],
+  "fixtureSHA256": "f96f7b0306cf937fd6bbcdbb44f3ffcc91699007072e570bfa45b3d79201274f",
+  "rows": [
+    {
+      "id": "empty-signers",
+      "result": "passed",
+      "hex": "0100000000",
+      "total": "30",
+      "selectedWeight": "0",
+      "signerCount": 0,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "exact-two-thirds",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "3",
+      "selectedWeight": "2",
+      "signerCount": 2,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "above-two-thirds",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "4",
+      "selectedWeight": "3",
+      "signerCount": 2,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "one-heavy",
+      "result": "passed",
+      "hex": "0100000001",
+      "total": "100",
+      "selectedWeight": "67",
+      "signerCount": 1,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "two-small",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "100",
+      "selectedWeight": "2",
+      "signerCount": 2,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "eight-full",
+      "result": "passed",
+      "hex": "01000000ff",
+      "total": "8",
+      "selectedWeight": "8",
+      "signerCount": 8,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "nine-full",
+      "result": "passed",
+      "hex": "02000000ff01",
+      "total": "45",
+      "selectedWeight": "45",
+      "signerCount": 9,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "nine-tail",
+      "result": "passed",
+      "hex": "020000000001",
+      "total": "45",
+      "selectedWeight": "9",
+      "signerCount": 1,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "seventeen-boundaries",
+      "result": "passed",
+      "hex": "03000000818101",
+      "total": "17",
+      "selectedWeight": "5",
+      "signerCount": 5,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "one-hundred-twenty-nine",
+      "result": "passed",
+      "hex": "110000008101000000000080000000000000008001",
+      "total": "8385",
+      "selectedWeight": "339",
+      "signerCount": 6,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "huge-exact-two-thirds",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "1020847100762815390390123822295304634368",
+      "selectedWeight": "680564733841876926926749214863536422912",
+      "signerCount": 2,
+      "meetsWeightThreshold": false
+    },
+    {
+      "id": "huge-above-two-thirds",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "1020847100762815390390123822295304634369",
+      "selectedWeight": "680564733841876926926749214863536422913",
+      "signerCount": 2,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "u64-overflow-sample",
+      "result": "passed",
+      "hex": "0100000003",
+      "total": "36893488147419103231",
+      "selectedWeight": "36893488147419103230",
+      "signerCount": 2,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "unsplit-nine",
+      "result": "passed",
+      "hex": "0100000001",
+      "total": "10",
+      "selectedWeight": "9",
+      "signerCount": 1,
+      "meetsWeightThreshold": true
+    },
+    {
+      "id": "split-nine",
+      "result": "passed",
+      "hex": "0100000007",
+      "total": "10",
+      "selectedWeight": "9",
+      "signerCount": 3,
+      "meetsWeightThreshold": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "tests/vectors/encoding/quorum_bitmap_reference.py",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "bfdf6d7abc17bf66327b0d899d644b50bc3987bb6f2f8c372aea401a8507a984"
+    },
+    {
+      "path": "tests/vectors/encoding/quorum-bitmap-v0.1.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "f96f7b0306cf937fd6bbcdbb44f3ffcc91699007072e570bfa45b3d79201274f"
+    },
+    {
+      "path": "tests/vectors/encoding/context-v0.1.json",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "b4de9e6343891ca4e41da65ddd3c28e45855113e765efff9c7c924d34ab25784"
+    },
+    {
+      "path": "docs/protocol-freeze/complete-message-layouts.md",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "d40dde994f277159b3379f0fbc238bea453b7b107300c9cce6cc0014b03ed146"
+    },
+    {
+      "path": "superfas-node/internal/protocol/quorumbitmap/bitmap.go",
+      "algorithm": "sha256-utf8-LF",
+      "sha256": "5dda4d87f5693a05e8c497784ca78ce6b7dbcb67fc15c9c692f2c6131eccdc71"
+    }
+  ]
+}

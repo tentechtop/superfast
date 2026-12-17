@@ -1,0 +1,713 @@
+{
+  "format": "superfast.protocol.execution-client-inventory.v1",
+  "version": "0.1.0",
+  "domain": "F8",
+  "group": "client",
+  "status": "draft",
+  "schemaStatus": "inventory_only_not_wire_or_runtime",
+  "specPath": "docs/protocol-freeze/wallet-admin-agent-rules.md",
+  "authority": [
+    "AGENTS.md",
+    "docs/protocol-v1.md",
+    "docs/development-plan.md",
+    "docs/wallet-agent-design.md",
+    "docs/node-panel-design.md",
+    "docs/protocol-freeze/accounts-transactions-v1.md",
+    "docs/protocol-freeze/wallet-authorization-candidate.md"
+  ],
+  "states": [
+    {
+      "id": "F8-CL-S-DRAFT",
+      "meaning": "Untrusted intent or restored task metadata; neither signature authority nor a chain result."
+    },
+    {
+      "id": "F8-CL-S-PREPARED",
+      "meaning": "Exact unsigned bytes independently decoded and checked against explicitly trusted or trust-disclosed observations; no user confirmation."
+    },
+    {
+      "id": "F8-CL-S-AWAITING",
+      "meaning": "Trusted UI presents the complete current transaction for one explicit user action; no signed output."
+    },
+    {
+      "id": "F8-CL-S-SIGNING",
+      "meaning": "One volatile permit consumed; native signer outcome not yet established; cannot imply signed, durable or broadcast."
+    },
+    {
+      "id": "F8-CL-S-SIGNED-DURABLE",
+      "meaning": "Verified canonical signed bytes, txID and network/account/task association saved atomically and durably; inclusion still unproven."
+    },
+    {
+      "id": "F8-CL-S-BROADCAST-UNKNOWN",
+      "meaning": "A send may have occurred without a definite response; resolve original txID instead of making another transaction."
+    },
+    {
+      "id": "F8-CL-S-ACCEPTED-LOCAL",
+      "meaning": "Node locally accepted or observed the transaction in its pool; no full finality."
+    },
+    {
+      "id": "F8-CL-S-INCLUDED",
+      "meaning": "Observed candidate inclusion and execution receipt without validated complete finality."
+    },
+    {
+      "id": "F8-CL-S-FINAL-SUCCESS",
+      "meaning": "Validated trusted final block contains actual successful execution and associated nonce/fee facts."
+    },
+    {
+      "id": "F8-CL-S-FINAL-FAILURE",
+      "meaning": "Validated trusted final block contains actual valid business failure and prescribed fee/nonce receipt; not invalid rejection."
+    },
+    {
+      "id": "F8-CL-S-REJECTED",
+      "meaning": "Definite invalid rejection; no invented on-chain failure receipt or charged fee."
+    },
+    {
+      "id": "F8-CL-S-UNKNOWN",
+      "meaning": "Signature, submission, query, history or finality evidence is insufficient; preserve reason and original identifiers."
+    },
+    {
+      "id": "F8-CL-S-EXPIRED",
+      "meaning": "Sufficient synchronized trusted history proves validity height passed without inclusion; a single not-found response cannot establish this."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-UNBOUND",
+      "meaning": "Node has no configured manager; ordinary remote management is unavailable; only trusted local deployment may open pairing."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-PAIRING",
+      "meaning": "Trusted local deployment opened one short-lived node-bound pairing challenge; no manager or funds authority yet."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-BOUND",
+      "meaning": "One verified owner binding has been durably established; no login session or funds authority follows automatically."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-CHALLENGE",
+      "meaning": "Short-lived purpose-specific login challenge is outstanding for exact node, owner, endpoint and requested permissions."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-SESSION",
+      "meaning": "Limited node-specific session exists; every management request still checks current owner, revocation, age and scope."
+    },
+    {
+      "id": "F8-CL-S-ADMIN-REVOKED",
+      "meaning": "Prior sessions are invalid after logout, revocation, expiry, rebind or restart; the old signature cannot establish a fresh session."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "F8-CL-T-PREPARE",
+      "from": ["F8-CL-S-DRAFT", "F8-CL-S-PREPARED", "F8-CL-S-AWAITING"],
+      "to": ["F8-CL-S-PREPARED", "F8-CL-S-DRAFT"],
+      "requirements": [
+        "Versioned bounded permitted tool request and exact supported transaction schema.",
+        "Current network triple, account/control/nonce/generation, rules, fees, rights and business observation independently checked; trust level explicit."
+      ],
+      "effects": [
+        "Decode final unsigned bytes independently of model explanation and bind simulation/display revision.",
+        "Replace old review and permit; invalid or incomplete preparation remains an unapproved draft."
+      ],
+      "failures": [
+        "Malicious RPC, unknown rules/schema, stale observation, budget or arithmetic errors confer no signing authority."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-REVIEW",
+      "from": ["F8-CL-S-PREPARED"],
+      "to": ["F8-CL-S-AWAITING"],
+      "requirements": [
+        "Trusted foreground UI derives complete fields from actual decoded bytes.",
+        "Full targets, assets/units, amounts, max fees/M, validity, contract authorizations or market/risk conditions and simulation trust are visible."
+      ],
+      "effects": [
+        "Create one volatile review bound to exact bytes, account/network/rules, observation revision and monotonic expiry.",
+        "Agent and management session cannot invoke confirmation or obtain signer handles."
+      ],
+      "failures": [
+        "Missing fields, unknown authorization policy or mismatch between bytes and display rejects without confirmation."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-CONFIRM-SIGN",
+      "from": ["F8-CL-S-AWAITING"],
+      "to": ["F8-CL-S-SIGNING", "F8-CL-S-DRAFT"],
+      "requirements": [
+        "Explicit user action for this transaction and same complete currently prepared bytes/context/revision.",
+        "Consume one permit once; native signer rechecks exact bytes and actual device security gates."
+      ],
+      "effects": [
+        "Begin only this native signature attempt; no batch or later-transaction authority.",
+        "User rejection or any failed consumption leaves no reusable permit."
+      ],
+      "failures": [
+        "Model text, restored approval, management login, old handles, background, clock anomaly or changed fields cannot authorize signing."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-INVALIDATE",
+      "from": ["F8-CL-S-PREPARED", "F8-CL-S-AWAITING"],
+      "to": ["F8-CL-S-DRAFT"],
+      "requirements": [
+        "Cancellation, account/network/source/rules/fees/risk/observation change, expiry, lost trusted foreground, lock, restart or time anomaly."
+      ],
+      "effects": [
+        "Clear old review and permit immediately; returning foreground or restoring metadata cannot revive them.",
+        "Prepare and present again before a new signature attempt."
+      ],
+      "failures": [
+        "Ignoring lifecycle or allowing old asynchronous responses to restore authority violates the boundary."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F8-CL-T-SIGNED-RECORD",
+      "from": ["F8-CL-S-SIGNING"],
+      "to": ["F8-CL-S-SIGNED-DURABLE", "F8-CL-S-UNKNOWN"],
+      "requirements": [
+        "Definite verified canonical signature output and canonical txID.",
+        "Atomic durable exact signed bytes plus network/account/nonce/rules/task association; no secrets or permit in record."
+      ],
+      "effects": [
+        "Only a successful durable record permits later broadcast.",
+        "Uncertain signer/record completion is preserved as unknown and cannot trigger an automatic new signature."
+      ],
+      "failures": [
+        "Persistence failure prevents send and false success; consumed authorization cannot be resurrected.",
+        "A local file receipt cannot establish chain inclusion or finality."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-SEND",
+      "from": ["F8-CL-S-SIGNED-DURABLE"],
+      "to": ["F8-CL-S-BROADCAST-UNKNOWN", "F8-CL-S-ACCEPTED-LOCAL", "F8-CL-S-REJECTED"],
+      "requirements": [
+        "Revalidate target network identity, exact stored bytes/txID association and supported submission policy.",
+        "Submit the identical signed transaction without editing nonce, payload, rules or validity."
+      ],
+      "effects": [
+        "Save actual response or possible-send uncertainty.",
+        "Local acceptance is not execution or final success."
+      ],
+      "failures": [
+        "Timeout, cancellation or disconnect cannot prove that the submitted transaction was cancelled or never accepted."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-QUERY-RETRY",
+      "from": [
+        "F8-CL-S-SIGNED-DURABLE",
+        "F8-CL-S-BROADCAST-UNKNOWN",
+        "F8-CL-S-ACCEPTED-LOCAL",
+        "F8-CL-S-INCLUDED",
+        "F8-CL-S-UNKNOWN"
+      ],
+      "to": [
+        "F8-CL-S-BROADCAST-UNKNOWN",
+        "F8-CL-S-ACCEPTED-LOCAL",
+        "F8-CL-S-INCLUDED",
+        "F8-CL-S-UNKNOWN",
+        "F8-CL-S-REJECTED",
+        "F8-CL-S-EXPIRED"
+      ],
+      "requirements": [
+        "First query original canonical txID on verified same network; check node synchronization and query coverage.",
+        "If retransmitting, use only identical durably saved bytes and current explicit submission policy."
+      ],
+      "effects": [
+        "Preserve actual inclusion/rejection/unknown evidence and source.",
+        "Expired-unincluded requires sufficient trusted history; new bytes or signing require a fresh per-transaction confirmation."
+      ],
+      "failures": [
+        "Not-found from one node, stale RPC, ACK loss or API error cannot become final failure or justify blind new nonce/signature."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-FINALIZE",
+      "from": [
+        "F8-CL-S-INCLUDED",
+        "F8-CL-S-UNKNOWN",
+        "F8-CL-S-ACCEPTED-LOCAL",
+        "F8-CL-S-BROADCAST-UNKNOWN"
+      ],
+      "to": ["F8-CL-S-FINAL-SUCCESS", "F8-CL-S-FINAL-FAILURE", "F8-CL-S-UNKNOWN"],
+      "requirements": [
+        "Validate full F1 HotStuff-2 commit and trusted F7 history/state/receipt association for exact original txID.",
+        "Execution result and actual fees/nonce come from the same final block under its rules."
+      ],
+      "effects": [
+        "Publish actual final success or valid business failure; distinguish fee failure from invalid rejection.",
+        "Prepare subsequent task step using refreshed state; each new write waits for new user confirmation."
+      ],
+      "failures": [
+        "Threshold prepare QC, simulation, local ACK, two agreeing RPCs or model success text never establishes finality."
+      ],
+      "authority": "confirmed"
+    },
+    {
+      "id": "F8-CL-T-LOCAL-RECOVER",
+      "from": [
+        "F8-CL-S-DRAFT",
+        "F8-CL-S-PREPARED",
+        "F8-CL-S-AWAITING",
+        "F8-CL-S-SIGNING",
+        "F8-CL-S-SIGNED-DURABLE",
+        "F8-CL-S-BROADCAST-UNKNOWN",
+        "F8-CL-S-ACCEPTED-LOCAL",
+        "F8-CL-S-INCLUDED",
+        "F8-CL-S-UNKNOWN"
+      ],
+      "to": ["F8-CL-S-DRAFT", "F8-CL-S-SIGNED-DURABLE", "F8-CL-S-UNKNOWN"],
+      "requirements": [
+        "Validate bounded authenticated local records and exact transaction associations.",
+        "Clear all volatile confirmation handles; uncertain signing remains unknown; only definitely durable signed bytes survive as such."
+      ],
+      "effects": [
+        "Query existing original txID and current network/account facts before task continuation.",
+        "Restored metadata never initiates signing or changes bytes without fresh confirmation."
+      ],
+      "failures": [
+        "Corrupt, partial, cloned or inconsistent records cannot be reclassified as approved or broadcast-successful."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-BACKUP-RESTORE",
+      "from": ["F8-CL-S-DRAFT"],
+      "to": ["F8-CL-S-DRAFT"],
+      "requirements": [
+        "User chooses bounded authenticated encrypted history/memory/non-authorizing metadata backup and explicit merge or replace.",
+        "Check version, KDF budget, authentication and whole import before mutation; secret/permit/signed bytes fields excluded."
+      ],
+      "effects": [
+        "Restore source-labelled records as historical context and query/preparation drafts only.",
+        "Refresh chain state separately; mnemonic recovery remains a separate device key process."
+      ],
+      "failures": [
+        "Bad password, malformed version, oversized KDF or corrupted data cannot cause partial overwrite, auto-sign or broadcast."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-ADMIN-OPEN-PAIRING",
+      "from": ["F8-CL-S-ADMIN-UNBOUND"],
+      "to": ["F8-CL-S-ADMIN-PAIRING"],
+      "requirements": [
+        "Trusted local owner deployment explicitly opens bounded short-lived pairing.",
+        "Display versioned node/TLS identity, endpoint, full network triple and one-time challenge through a trusted local channel."
+      ],
+      "effects": [
+        "Expose only the bounded dedicated pairing request; do not open ordinary management or change consensus state."
+      ],
+      "failures": [
+        "Public RPC, unauthenticated remote requests, arbitrary QR/deep-link sources or already-bound state cannot open or replace pairing."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-ADMIN-BIND",
+      "from": ["F8-CL-S-ADMIN-PAIRING"],
+      "to": ["F8-CL-S-ADMIN-BOUND", "F8-CL-S-ADMIN-UNBOUND"],
+      "requirements": [
+        "Wallet checks trusted QR source/node identity/TLS/network/endpoint and explicitly confirms dedicated binding bytes.",
+        "Node verifies purpose-specific possession, exact current challenge and expiry; atomically consume challenge and persist owner."
+      ],
+      "effects": [
+        "At most one concurrent binding succeeds; retries query original outcome, never overwrite owner.",
+        "Expired or cancelled pairing without a successful bind returns to unbound; a signature is not a funds transaction or login."
+      ],
+      "failures": [
+        "Conflicting bind, wrong node/network/purpose/origin, expired/replayed challenge, partial persistence or uncertain completion cannot report successful ownership."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-ADMIN-LOGIN",
+      "from": ["F8-CL-S-ADMIN-BOUND", "F8-CL-S-ADMIN-REVOKED", "F8-CL-S-ADMIN-CHALLENGE"],
+      "to": ["F8-CL-S-ADMIN-CHALLENGE", "F8-CL-S-ADMIN-SESSION", "F8-CL-S-ADMIN-BOUND"],
+      "requirements": [
+        "Node issues bounded one-time login challenge for current owner and exact node/service/network/permissions; wallet independently confirms login purpose.",
+        "Successful verification atomically consumes challenge and creates limited node-specific session; failed or expired challenge creates no session."
+      ],
+      "effects": [
+        "A management session does not confer funds, consensus or arbitrary message signing authority.",
+        "Old revoked signatures cannot recreate a session; a new challenge and user confirmation are required."
+      ],
+      "failures": [
+        "Unbound address, wrong origin/domain/node/network, replay, expiry, revoked binding or unsupported scope cannot login."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-ADMIN-REQUEST",
+      "from": ["F8-CL-S-ADMIN-SESSION"],
+      "to": ["F8-CL-S-ADMIN-SESSION", "F8-CL-S-ADMIN-REVOKED"],
+      "requirements": [
+        "Node checks session identity, endpoint/node, current bound owner/revocation, trusted age/idle and operation scope on every request.",
+        "Management operation is bounded and permitted; funds operations route to a separate fresh transaction review."
+      ],
+      "effects": [
+        "Return real permitted operation result and redacted audit evidence, or revoke/deny without performing unauthorized work."
+      ],
+      "failures": [
+        "Hidden UI controls, matching IP/LAN, expired session or old cached permissions never authorize a request; management cannot alter balances, protocol weights or finality."
+      ],
+      "authority": "candidate"
+    },
+    {
+      "id": "F8-CL-T-ADMIN-REVOKE-REBIND",
+      "from": [
+        "F8-CL-S-ADMIN-BOUND",
+        "F8-CL-S-ADMIN-CHALLENGE",
+        "F8-CL-S-ADMIN-SESSION",
+        "F8-CL-S-ADMIN-REVOKED"
+      ],
+      "to": ["F8-CL-S-ADMIN-BOUND", "F8-CL-S-ADMIN-REVOKED", "F8-CL-S-ADMIN-UNBOUND"],
+      "requirements": [
+        "Logout/revocation/expiry/restart invalidates corresponding sessions; rebind requires current owner's authorization and new key possession.",
+        "Lost-owner recovery requires trusted local host operation, remote management closure and durable audit; no remote recovery shortcut."
+      ],
+      "effects": [
+        "Retain binding or install the authorized replacement and revoke old challenges/sessions; explicitly local recovery reopens deployment separately.",
+        "Never delete consensus locks, safety records, ledger replay history or owned funds."
+      ],
+      "failures": [
+        "Old session, anonymous RPC or model request cannot rebind; storage uncertainty cannot report successful replacement or erase safety state."
+      ],
+      "authority": "candidate"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "F8-CL-P-KEY-SCHEME",
+      "type": "Versioned mnemonic/entropy/derivation/address/signature policy",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Unify F2/F3/F6 account and management-purpose bytes; existing secp256k1 candidate does not select mnemonic path or library.",
+        "Public independent derivation/recovery/signature vectors and actual device checks required."
+      ]
+    },
+    {
+      "id": "F8-CL-P-CONFIRMATION-TTL",
+      "type": "Bounded monotonic elapsed milliseconds",
+      "requiredAtGenesis": false,
+      "default": "120000",
+      "status": "candidate",
+      "constraints": [
+        "Existing volatile candidate maximum only; final host coordination pending, can tighten.",
+        "Distinct from height-based transaction validity; expiry/background/restart never revives authority."
+      ]
+    },
+    {
+      "id": "F8-CL-P-LOCAL-BUDGETS",
+      "type": "Bounded bytes/pages/work/time for preparation, tool, journal and import",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Validate before allocation, cryptography, KDF or RPC response processing.",
+        "Local safety budgets do not silently redefine consensus transaction/block budgets."
+      ]
+    },
+    {
+      "id": "F8-CL-P-MODEL-CAPABILITIES",
+      "type": "Per-service/model versioned verified capabilities and user-selected reasoning",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "Model discovery does not establish text/tools/streaming/reasoning support.",
+        "No silent model substitution or parameter downgrading; default-service option and explicit error."
+      ]
+    },
+    {
+      "id": "F8-CL-P-BACKUP-CRYPTO",
+      "type": "Versioned authenticated-encryption/KDF/manifest and resource policy",
+      "requiredAtGenesis": false,
+      "default": null,
+      "status": "unresolved",
+      "constraints": [
+        "No secret, permit, recoverable approval or signed transaction bytes in ordinary history/memory backup.",
+        "Fix algorithms, bounded costs, migration, atomic import and conflict semantics with independent vectors."
+      ]
+    },
+    {
+      "id": "F8-CL-P-ADMIN-CHALLENGE",
+      "type": "Minimum random bits and maximum server-side challenge lifetime seconds",
+      "requiredAtGenesis": false,
+      "default": "randomBits>=256; pairingSeconds=120; loginSeconds=120",
+      "status": "candidate",
+      "constraints": [
+        "Existing management developer defaults, not chain consensus parameters.",
+        "Independent purposes, one-time atomic consume, bounded outstanding challenges and rate limits; raw credentials never logged."
+      ]
+    },
+    {
+      "id": "F8-CL-P-ADMIN-SESSION",
+      "type": "Bounded server-side session age/idle seconds and permission scope",
+      "requiredAtGenesis": false,
+      "default": "maxAgeSeconds=1800; idleSeconds=600",
+      "status": "candidate",
+      "constraints": [
+        "Existing developer defaults; every request checks current owner/revocation/scope.",
+        "Logout, revocation, rebind, expiry and restart invalidate; no old signature recreation or funds authorization."
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "F8-CL-I-CAPABILITY",
+      "rule": "Agent prepares bounded untrusted requests; only trusted wallet UI and native funds boundary can authorize one exact transaction; admin reuses the same funds module.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Model gets permit or signer handle.",
+        "Admin login creates funds authority or separate weak signature implementation.",
+        "Arbitrary JS dependency treated as isolated by WeakMap alone."
+      ]
+    },
+    {
+      "id": "F8-CL-I-SECRET-BOUNDARY",
+      "rule": "Signing and API/session secrets remain outside AI, JS task/history/memory, logs, ordinary backup and public RPC; native secret strategy requires actual platform validation.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Mnemonic entered into chat or exported by model tool.",
+        "API key hardcoded or service auth response printed.",
+        "Assume Keystore/Keychain directly supports chosen curve without verification."
+      ]
+    },
+    {
+      "id": "F8-CL-I-EXACT-REVIEW",
+      "rule": "Each user action binds exact bytes and complete independently decoded display/simulation/account/network/rules/revision; changed or stale unsigned content loses authority.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Model description differs from signed bytes.",
+        "Background or rule/nonce/market observation change retains permit.",
+        "Task-wide approval replaces per-transaction confirmation."
+      ]
+    },
+    {
+      "id": "F8-CL-I-DURABLE-SIGNED",
+      "rule": "Exact verified signed bytes and identifiers are durably associated before send; unknown completion cannot resurrect consumed authority or fabricate state.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Broadcast before durable output record.",
+        "Record failure triggers automatic signing with a new nonce.",
+        "Successful signature/file receipt advertised as chain success."
+      ]
+    },
+    {
+      "id": "F8-CL-I-QUERY-FINALITY",
+      "rule": "Resolve original txID and actual trusted final receipt; identical retransmission is distinct from a fresh signature, whose authority is never recovered from metadata.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Not-found or ACK timeout declared unincluded failure.",
+        "Single >2/3 prepare QC advertised as final success.",
+        "Cloud restored task silently re-signs or broadcasts."
+      ]
+    },
+    {
+      "id": "F8-CL-I-MODEL-CAPABILITY",
+      "rule": "User-selected model/reasoning must match verified actual service capabilities; switching cancels and isolates old responses without changing funds authority.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Screenshot/model name treated as tool capability proof.",
+        "Unsupported reasoning silently dropped or model substituted.",
+        "Old streaming reply mutates newly prepared task."
+      ]
+    },
+    {
+      "id": "F8-CL-I-BACKUP",
+      "rule": "History/memory and non-authorizing metadata use explicit user-selected authenticated encrypted backup, excluding secrets, permits and signed bytes; restore creates drafts only.",
+      "authority": "candidate",
+      "negativeCases": [
+        "Recovered approval becomes signer capability.",
+        "Corrupted or expensive KDF input partially overwrites data.",
+        "Delete local memory represented as deleting every external backup."
+      ]
+    },
+    {
+      "id": "F8-CL-I-ADMIN-DOMAINS",
+      "rule": "Binding, login, funds and consensus purposes are independent; node validates current owner, one-time challenge and every request permission, regardless of UI buttons or LAN location.",
+      "authority": "confirmed",
+      "negativeCases": [
+        "Pairing or login bytes accepted as funds signature.",
+        "QR/IP alone establishes trusted node identity.",
+        "Old session survives restart/rebind/revocation.",
+        "Public RPC opens pairing or overwrites bound owner."
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F8-CL-A-KEYS",
+      "requiredEvidence": [
+        "Fixed independent public mnemonic/derivation/address/canonical-signature and purpose separation vectors.",
+        "Cross-device restore, wrong path/password, closed-reopened account persistent replay metadata."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-NATIVE",
+      "requiredEvidence": [
+        "Actual Android/iOS secure signing or wrapping path, lock/invalidation/reinstall/OS backup/native bridge/debug/memory evidence.",
+        "Actual user action, lifecycle/lock/overlay/accessibility checks; JS unit tests do not substitute."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-REVIEW",
+      "requiredEvidence": [
+        "Real exact-byte decoder/display/simulation with all key-field and observation changes invalidating unsigned authority.",
+        "Malicious RPC/unknown ABI/network/rules/budget/time cases and shared wallet/admin integration."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-TASKS",
+      "requiredEvidence": [
+        "Every signing/durable-record/send/query interruption and unknown-completion boundary on actual native pipeline.",
+        "Exact-byte retries, duplicate nonce, same-network node switch, expiration proof, trusted final failure and restart continuation."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-AI",
+      "requiredEvidence": [
+        "Actual user-service model/reasoning/text/tool/stream/cancel/error behavior and stale-response isolation.",
+        "Bounded tool permissions, prompt-injected data rejection, secret redaction and visible context privacy strategy."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-BACKUP",
+      "requiredEvidence": [
+        "Fixed independent authenticated-encryption/KDF/manifest vectors, corrupted/bad-password/oversize/migration/merge/atomic-import cases.",
+        "Secrets and signed bytes excluded; recovered tasks never authorize signing or broadcast."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-ADMIN",
+      "requiredEvidence": [
+        "Actual LAN QR, trusted origin/fingerprint/TLS, independent-purpose signatures, one-time concurrent consume/replay/expiry/wrong-node-network.",
+        "Node every-request permission, revocation/rebind/restart/deep-link source and funds confirmation isolation."
+      ],
+      "result": "not_run"
+    },
+    {
+      "id": "F8-CL-A-PROFESSIONAL",
+      "requiredEvidence": [
+        "Named key/authorization/funds/client threat reviews on fixed complete F1-F8 and source-bound native pipeline.",
+        "Dependency security and finding close records; engineering review is not professional approval."
+      ],
+      "result": "not_run"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "F8-CL-O-IDENTITY-BYTES",
+      "blocking": true,
+      "detail": "Account identity, mnemonic derivation, canonical signature/recovery, nonce/generation and independent management-purpose bytes/vectors remain unfrozen.",
+      "closeWhen": "One fixed F2/F3/F6/F8 identity/signature/management schema with independent public vectors and applicable reviews."
+    },
+    {
+      "id": "F8-CL-O-NATIVE-SECRETS",
+      "blocking": true,
+      "detail": "Native secret/signing or wrapping path, authentication, memory/backup/reinstall/loss, lifecycle, bridge and dependency strategy lacks actual platform verification.",
+      "closeWhen": "Selected reviewed dependencies and real Android/iOS key/lifecycle/failure evidence without JS-secret shortcuts."
+    },
+    {
+      "id": "F8-CL-O-PREPARE-PROOFS",
+      "blocking": true,
+      "detail": "Full transaction/display/simulation/account/rules/market-observation/RPC schema, trusted preparation/UI and F1/F7 finality/history are incomplete.",
+      "closeWhen": "Fixed proof or disclosed-trust interfaces, independent content-binding vectors and actual shared native preparation/confirmation integration."
+    },
+    {
+      "id": "F8-CL-O-SIGNED-JOURNAL",
+      "blocking": true,
+      "detail": "Unknown signing, exact-byte durable task association, query/retry/recovery and invalidate policies are not implemented; consensus safetylog is not a wallet task store.",
+      "closeWhen": "Real native signing/durable/send/query pipeline with complete interruption, unknown-completion and replay evidence plus funds review."
+    },
+    {
+      "id": "F8-CL-O-AI-CONTEXT",
+      "blocking": true,
+      "detail": "Service protocol and actual model/reasoning capabilities, tool schema/limits, context privacy and secret redaction are not implemented or verified.",
+      "closeWhen": "Actual user-configurable adapter/tool/context integration, failure and permission evidence; historical discovery alone insufficient."
+    },
+    {
+      "id": "F8-CL-O-BACKUP",
+      "blocking": true,
+      "detail": "Authenticated encryption/KDF/manifest, versions/budgets/merge/overwrite/atomic recovery are unselected or unverified.",
+      "closeWhen": "Fixed bounded format and selected reviewed dependency with independent crypto/restore vectors and native backup scope evidence."
+    },
+    {
+      "id": "F8-CL-O-ADMIN-AUTH",
+      "blocking": true,
+      "detail": "Independent pairing/login wire/domain, trusted first fingerprint, deep-link origin, atomic bind/consume/revocation and node every-request permissions lack real implementation.",
+      "closeWhen": "Fixed cross-platform schemas/vectors and real node-wallet-admin LAN/permission/nonce/restart integration evidence."
+    },
+    {
+      "id": "F8-CL-O-REVIEW-DEPENDENCIES",
+      "blocking": true,
+      "detail": "Complete F1-F8, real ledger/funds/execution, Android/iOS, dependency security and named professional reviews remain incomplete.",
+      "closeWhen": "All applicable freeze, source-bound model/funds/runtime/native/security and professional approvals separately achieved; documents alone never allow funds business."
+    }
+  ],
+  "crossDomain": [
+    {
+      "domain": "F1",
+      "requirements": [
+        "Validate full trusted HotStuff-2 commit before final wallet result, not threshold prepare certificate.",
+        "Pending/inclusion/final execution result are separate facts."
+      ]
+    },
+    {
+      "domain": "F2",
+      "requirements": [
+        "Canonical account/address/derivation/funds-signature/hash and independent binding/login domains with exact network triple.",
+        "No unsigned envelope field inferred authenticated from raw EVM signature."
+      ]
+    },
+    {
+      "domain": "F3",
+      "requirements": [
+        "Key recovery is not activation or nonce reset; account M/close/rights classification from fresh chain state.",
+        "Invalid rejection, valid business failure/fee and expired-unincluded proof semantics agree with node; same signed bytes retry does not create a new transaction."
+      ]
+    },
+    {
+      "domain": "F4",
+      "requirements": [
+        "Stake/fee/deposit/margin/rights separate from available balance; no fabricated yield or quote.",
+        "Closed accounts retain owned rights; authorized claims and stake changes require fresh per-transaction signatures."
+      ]
+    },
+    {
+      "domain": "F5",
+      "requirements": [
+        "Current rule activation invalidates stale unsigned review; past approval cannot change governance vote.",
+        "One effective vote per proposal and owner-preserving refunds remain independently verifiable."
+      ]
+    },
+    {
+      "domain": "F6",
+      "requirements": [
+        "Exact Core/EVM schema/ABI/calldata/assets/prices/order/margin/fees/validity and explicit unknown-call policy drive independent display.",
+        "Simulation is observation, confirmed orders/funding/liquidation are frozen protocol effects, and no arbitrary later AI signature is implied."
+      ]
+    },
+    {
+      "domain": "F7",
+      "requirements": [
+        "Trusted sync/state/receipt and rule history plus atomic exact signed-byte task recovery are required.",
+        "Consensus Intent/Halt receipts do not establish wallet authorization, ledger commit or signer freshness."
+      ]
+    }
+  ]
+}

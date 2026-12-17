@@ -1,0 +1,121 @@
+diff --git "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-core-boundary-fix-2026-10-16\\before\\tests\\protocol\\consensus-core-candidate\\kernel.go" "b/F:\\workSpace2029\\superfast\\tests\\protocol\\consensus-core-candidate\\kernel.go"
+index 4181bda..a7ec54a 100644
+--- "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-core-boundary-fix-2026-10-16\\before\\tests\\protocol\\consensus-core-candidate\\kernel.go"
++++ "b/F:\\workSpace2029\\superfast\\tests\\protocol\\consensus-core-candidate\\kernel.go"
+@@ -220,6 +220,9 @@ func (m *machineState) ready() error {
+ 	return nil
+ }
+ func (m *machineState) stop(mode Mode, reason string) {
++	if m.state.mode != Development {
++		return
++	}
+ 	m.state.mode, m.state.reason = mode, reason
+ 	if m.epoch != math.MaxUint64 {
+ 		m.epoch++
+@@ -239,6 +242,9 @@ func (m *Machine) Stop() {
+ // GivenCertificates. This checks the exact context again; it does not establish
+ // parent history, complete block validity or handover.
+ func (m *machineState) qc(q CandidateQC1) (QC1Snapshot, error) {
++	if m.state.mode != Development {
++		return QC1Snapshot{}, coreReject(string(m.state.mode))
++	}
+ 	v, ok := q.Snapshot()
+ 	if !ok {
+ 		return QC1Snapshot{}, coreReject("QC1_REQUIRED")
+@@ -246,14 +252,21 @@ func (m *machineState) qc(q CandidateQC1) (QC1Snapshot, error) {
+ 	if v.Prepare.Context != m.binding.Context {
+ 		return QC1Snapshot{}, coreReject("QC1_CONTEXT")
+ 	}
+-	// A valid conflicting proof must not be hidden by a later proposal/phase
+-	// eligibility rejection. This terminal check does not apply a new lock.
+-	if old, exists := m.state.known[v.Prepare.View]; exists {
+-		o, _ := old.Snapshot()
+-		if o.ID != v.ID {
+-			m.state.conflicts = append(m.state.conflicts, old, q)
+-			m.stop(Halted, "CONFLICTING_QC1")
+-			return QC1Snapshot{}, coreReject("CONFLICTING_QC1")
++	// Terminal observation precedes the ordinary busy/eligibility gates.
++	// A pending proof was already checked even though its state update is not
++	// acknowledged. Comparing it detects a conflict without applying its lock.
++	knownSets := [2]map[uint64]CandidateQC1{m.state.known, nil}
++	if m.pending != nil {
++		knownSets[1] = m.pending.after.known
++	}
++	for _, known := range knownSets {
++		if old, exists := known[v.Prepare.View]; exists {
++			o, _ := old.Snapshot()
++			if o.ID != v.ID {
++				m.state.conflicts = append(m.state.conflicts, old, q)
++				m.stop(Halted, "CONFLICTING_QC1")
++				return QC1Snapshot{}, coreReject("CONFLICTING_QC1")
++			}
+ 		}
+ 	}
+ 	return v, nil
+@@ -370,6 +383,13 @@ func (m *Machine) PlanPrepare(raw []byte, justify *CandidateQC1) (Request, error
+ 	s := m.data
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
++	var j CandidateQC1
++	if justify != nil {
++		j = *justify
++		if _, err := s.qc(j); err != nil {
++			return Request{}, err
++		}
++	}
+ 	if err := s.ready(); err != nil {
+ 		return Request{}, err
+ 	}
+@@ -378,13 +398,6 @@ func (m *Machine) PlanPrepare(raw []byte, justify *CandidateQC1) (Request, error
+ 		return Request{}, coreReject("PREPARE_BINDING")
+ 	}
+ 	p, _ := bound.Snapshot()
+-	var j CandidateQC1
+-	if justify != nil {
+-		j = *justify
+-		if _, err := s.qc(j); err != nil {
+-			return Request{}, err
+-		}
+-	}
+ 	if err := s.safe1(s.state, p.Value, j); err != nil {
+ 		return Request{}, err
+ 	}
+@@ -408,13 +421,13 @@ func (m *Machine) PlanQC1(q CandidateQC1) (Request, error) {
+ 	s := m.data
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+-	if err := s.ready(); err != nil {
+-		return Request{}, err
+-	}
+ 	v, err := s.qc(q)
+ 	if err != nil {
+ 		return Request{}, err
+ 	}
++	if err := s.ready(); err != nil {
++		return Request{}, err
++	}
+ 	next := cloneState(s.state)
+ 	if err := s.learn(&next, q); err != nil {
+ 		return Request{}, err
+@@ -435,6 +448,10 @@ func (m *Machine) PlanCommit(commitRaw, prepareRaw []byte, q CandidateQC1) (Requ
+ 	s := m.data
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
++	v, err := s.qc(q)
++	if err != nil {
++		return Request{}, err
++	}
+ 	if err := s.ready(); err != nil {
+ 		return Request{}, err
+ 	}
+@@ -443,10 +460,6 @@ func (m *Machine) PlanCommit(commitRaw, prepareRaw []byte, q CandidateQC1) (Requ
+ 		return Request{}, coreReject("COMMIT_BINDING")
+ 	}
+ 	p, _ := bound.Snapshot()
+-	v, err := s.qc(q)
+-	if err != nil {
+-		return Request{}, err
+-	}
+ 	if p.Value.View != s.state.view || p.Value.View < s.state.floor || p.Value.View < s.state.exited {
+ 		return Request{}, coreReject("EXITED_OR_OLD_VIEW")
+ 	}

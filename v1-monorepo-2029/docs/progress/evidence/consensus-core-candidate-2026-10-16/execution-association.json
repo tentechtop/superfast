@@ -1,0 +1,181 @@
+{
+  "phase": "new-01",
+  "runtimeResult": {
+    "path": "docs/progress/evidence/consensus-core-candidate-2026-10-16/runtime-new-01-result.json",
+    "bytes": 20092,
+    "sha256": "777b3cc208f4cae1058d4a1ca99831100acfe5af9e2f82fe1f6044dcf286e5e4"
+  },
+  "commands": [
+    {
+      "name": "stage-source",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-stage-source.metadata.json"
+    },
+    {
+      "name": "stage-manifest",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-stage-manifest.metadata.json"
+    },
+    {
+      "name": "source-input-hashes",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-source-input-hashes.metadata.json"
+    },
+    {
+      "name": "tools-before-build",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-tools-before-build.metadata.json"
+    },
+    {
+      "name": "dependencies",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-dependencies.metadata.json"
+    },
+    {
+      "name": "compiler-input-hashes",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-compiler-input-hashes.metadata.json"
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-build.metadata.json"
+    },
+    {
+      "name": "build-info",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-build-info.metadata.json"
+    },
+    {
+      "name": "save-binary",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-save-binary.metadata.json"
+    },
+    {
+      "name": "execute",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-execute.metadata.json"
+    },
+    {
+      "name": "source-after-hashes",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-source-after-hashes.metadata.json"
+    },
+    {
+      "name": "compiler-after-hashes",
+      "exitCode": 0,
+      "signal": null,
+      "spawnError": null,
+      "metadata": "runtime-new-01-compiler-after-hashes.metadata.json"
+    }
+  ],
+  "topLevelPasses": 14,
+  "subcasePasses": 28,
+  "topLevelTests": [
+    "TestIndependentSafe1TableUsesRealPrepareRequests",
+    "TestPrepareCommitProgressIsCandidateOnlyAndAckSeparated",
+    "TestOldFutureQCAndTCBoundaries",
+    "TestDuplicatesPhaseConflictAndConflictingQC1Halt",
+    "TestPrepareRecheckRejectsAfterLearningHigherConflictingLock",
+    "TestExitAndTCNeverClearLockOrAdvanceHeight",
+    "TestCompleteContextPhaseAndCommitReferenceReject",
+    "TestReceiptIdentityContentAndUnknownCompletion",
+    "TestConcurrentPersistEntersAssumedStoreExactlyOnce",
+    "TestStopAndLateAcknowledgementCannotReactivate",
+    "TestSnapshotsCandidatesAndGivenMembersHaveNoInputAliases",
+    "TestRealLegacyIntentLogRejectsBeforeAnyAppend",
+    "TestZeroHandlesMalformedGivenProofsAndMemberInputsReject",
+    "TestUnsupportedEventsAndUint64ViewBoundaryDoNotAdvance"
+  ],
+  "subcases": [
+    "TestIndependentSafe1TableUsesRealPrepareRequests/base-cannot-replace-lock",
+    "TestIndependentSafe1TableUsesRealPrepareRequests/base-same-block-retains-lock",
+    "TestIndependentSafe1TableUsesRealPrepareRequests/equal-view-justify-cannot-replace-lock",
+    "TestIndependentSafe1TableUsesRealPrepareRequests/strictly-newer-matching-older-than-current-justify",
+    "TestIndependentSafe1TableUsesRealPrepareRequests/justify-not-older-than-current-rejected",
+    "TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-prepare",
+    "TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-old-commit",
+    "TestCompleteContextPhaseAndCommitReferenceReject/network",
+    "TestCompleteContextPhaseAndCommitReferenceReject/chainID-high-bit",
+    "TestCompleteContextPhaseAndCommitReferenceReject/genesis",
+    "TestCompleteContextPhaseAndCommitReferenceReject/height",
+    "TestCompleteContextPhaseAndCommitReferenceReject/rules",
+    "TestCompleteContextPhaseAndCommitReferenceReject/set",
+    "TestCompleteContextPhaseAndCommitReferenceReject/parent",
+    "TestReceiptIdentityContentAndUnknownCompletion/zero-cross-owner-duplicate",
+    "TestReceiptIdentityContentAndUnknownCompletion/cross-request-persist-rejected-before-port",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-request",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-binding",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-before",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-after",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-intent-bytes",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-known-proof",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-intent-justify",
+    "TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-entry",
+    "TestReceiptIdentityContentAndUnknownCompletion/failed-unknown-store",
+    "TestReceiptIdentityContentAndUnknownCompletion/panicking-assumed-store-is-unknown-without-payload",
+    "TestStopAndLateAcknowledgementCannotReactivate/inside=false",
+    "TestStopAndLateAcknowledgementCannotReactivate/inside=true"
+  ],
+  "raceReports": 0,
+  "raceMeaning": "No race detector report in this one new Linux test process; not a proof of all schedules",
+  "independentSafe1Cases": 5,
+  "safe1Mapping": "Five independent expectedAccept values; equal-view conflicting valid justify also has separately asserted HALT/evidence behavior",
+  "independentSequenceFacts": {
+    "available": 11,
+    "selectedStateMappings": 10,
+    "ids": [
+      "first-intent-before-ack-emits-no-post-ack-candidate",
+      "exact-first-intent-ack-produces-one-unverified-candidate",
+      "future-single-qc1-does-not-enter-or-raise-lock",
+      "old-qc1-learns-lock-without-view-regression-or-old-vote",
+      "equal-view-conflicting-valid-qc1-halts",
+      "exit-preserves-lock-without-entering-or-advancing-height",
+      "tc-entry-preserves-lock-and-bans-old-vote",
+      "wrong-request-ack-does-not-complete-first-intent",
+      "unknown-write-completion-does-not-authorize-candidate",
+      "stop-revokes-pending-owner-and-late-ack-cannot-revive"
+    ],
+    "checkedFields": [
+      "mode",
+      "view",
+      "floor",
+      "exitedBelow",
+      "lock view/block"
+    ],
+    "notClaimed": "The table is not a generic full event interpreter. ACK/action/canonical-byte/copy properties have separate explicit assertions. Unmapped late-final initialization and every unused table field are not reported as executed facts.",
+    "unmapped": [
+      "late-full-final-proof-remains-unsupported-without-real-block-and-parent-interface"
+    ]
+  },
+  "runtimeFixtureMeaning": "Real public BLS proofs under a given unverified member set; assumed structural full-state test ACK; no key/signature generation or physical positive full-state store",
+  "legacyStoreMeaning": "Actual Linux safetylog file and state compared before/after unsupported adapter rejection; no AppendIntent",
+  "oldConsumersExecuted": 0,
+  "downloads": 0,
+  "installs": 0,
+  "productionConsensus": false,
+  "finality": false,
+  "funds": false
+}

@@ -1,0 +1,292 @@
+{
+  "format": "superfast.f8.android-hermes-codec-result.v1",
+  "meaning": "unsigned codec diagnostic only; no wallet, signing, funds or submission",
+  "result": "passed",
+  "fixtureVersions": {
+    "wire": "0.1.0",
+    "host": "0.1.0"
+  },
+  "engine": {
+    "hermesInternalPresent": true,
+    "runtimePropertiesAvailable": true,
+    "runtimeProperties": {
+      "Bytecode Version": 98,
+      "Static Hermes": true,
+      "Builtins Frozen": false,
+      "VM Experiments": 0,
+      "Build": "Release",
+      "GC": "hades (concurrent)",
+      "OSS Release Version": "250829098.0.9",
+      "Debugger Enabled": false,
+      "CommonJS Modules": "None"
+    },
+    "runtimeFeatures": {
+      "typedArrayLengthGetter": true,
+      "typedArrayBufferGetter": true,
+      "arrayBufferLengthGetter": true,
+      "objectHasOwn": true,
+      "symbol": true,
+      "proxy": true,
+      "bigInt": true,
+      "sharedArrayBuffer": false,
+      "resizableArrayBufferGetter": false,
+      "structuredClone": false,
+      "nativeGlobalBufferFrom": false
+    }
+  },
+  "counts": {
+    "cases": 327,
+    "passed": 327,
+    "failed": 0,
+    "assertions": 24190,
+    "fixtureCases": 251,
+    "prefixChecks": 1204,
+    "byGroup": {
+      "engine": {
+        "cases": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "metadata": {
+        "cases": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "wire-statement": {
+        "cases": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "wire-decode": {
+        "cases": 63,
+        "passed": 63,
+        "failed": 0
+      },
+      "wire-encode": {
+        "cases": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "host-encode": {
+        "cases": 107,
+        "passed": 107,
+        "failed": 0
+      },
+      "host-decode": {
+        "cases": 30,
+        "passed": 30,
+        "failed": 0
+      },
+      "host-amount": {
+        "cases": 23,
+        "passed": 23,
+        "failed": 0
+      },
+      "feature": {
+        "cases": 38,
+        "passed": 38,
+        "failed": 0
+      },
+      "ownership": {
+        "cases": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "prefixes": {
+        "cases": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "exact-integers": {
+        "cases": 27,
+        "passed": 27,
+        "failed": 0
+      },
+      "accounting": {
+        "cases": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "featureCases": [
+    {
+      "name": "inherited-intent",
+      "status": "passed"
+    },
+    {
+      "name": "extra-intent",
+      "status": "passed"
+    },
+    {
+      "name": "symbol-intent",
+      "status": "passed"
+    },
+    {
+      "name": "accessor-intent",
+      "status": "passed"
+    },
+    {
+      "name": "nonenumerable-intent",
+      "status": "passed"
+    },
+    {
+      "name": "inherited-limits",
+      "status": "passed"
+    },
+    {
+      "name": "extra-limits",
+      "status": "passed"
+    },
+    {
+      "name": "symbol-limits",
+      "status": "passed"
+    },
+    {
+      "name": "accessor-limits",
+      "status": "passed"
+    },
+    {
+      "name": "null-prototype-data-records",
+      "status": "passed"
+    },
+    {
+      "name": "throwing-intent-proxy",
+      "status": "passed"
+    },
+    {
+      "name": "throwing-limits-proxy",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-proxy",
+      "status": "passed"
+    },
+    {
+      "name": "native-global-buffer-carrier",
+      "status": "not_supported",
+      "reason": "native_Buffer_from_unavailable"
+    },
+    {
+      "name": "ordinary-array-carrier",
+      "status": "passed"
+    },
+    {
+      "name": "data-view-carrier",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-subclass",
+      "status": "passed"
+    },
+    {
+      "name": "spoofed-typed-array-prototype",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-own-length-getter",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-own-buffer-getter",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-own-extra",
+      "status": "passed"
+    },
+    {
+      "name": "typed-array-own-symbol",
+      "status": "passed"
+    },
+    {
+      "name": "backing-buffer-prototype",
+      "status": "passed"
+    },
+    {
+      "name": "resource-before-own-index-enumeration",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary-empty-view",
+      "status": "passed"
+    },
+    {
+      "name": "captured-typed-array-set-intrinsic",
+      "status": "passed"
+    },
+    {
+      "name": "shared-array-buffer",
+      "status": "not_supported",
+      "reason": "SharedArrayBuffer_unavailable"
+    },
+    {
+      "name": "resizable-array-buffer",
+      "status": "not_supported",
+      "reason": "resizable_slot_unavailable"
+    },
+    {
+      "name": "detached-array-buffer",
+      "status": "not_supported",
+      "reason": "transfer_api_unavailable"
+    },
+    {
+      "name": "cross-realm-typed-array",
+      "status": "not_supported",
+      "reason": "isolated_realm_api_unavailable_in_native_harness"
+    },
+    {
+      "name": "bigint-generation",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-nonce",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-validFromHeight",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-validThroughHeight",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-resourceLimit",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-version",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-kind",
+      "status": "passed"
+    },
+    {
+      "name": "bigint-limit",
+      "status": "passed"
+    },
+    {
+      "name": "nonfinite-version",
+      "status": "passed"
+    },
+    {
+      "name": "nonfinite-kind",
+      "status": "passed"
+    },
+    {
+      "name": "NaN-limit",
+      "status": "passed"
+    },
+    {
+      "name": "Infinity-limit",
+      "status": "passed"
+    },
+    {
+      "name": "caller-getters-not-executed",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

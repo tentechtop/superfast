@@ -1,0 +1,83 @@
+diff --git "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-core-boundary-fix-2026-10-16\\before\\tests\\protocol\\consensus-core-candidate\\responsibility.go" "b/F:\\workSpace2029\\superfast\\tests\\protocol\\consensus-core-candidate\\responsibility.go"
+index 40b4e20..608c9a9 100644
+--- "a/F:\\workSpace2029\\superfast\\docs\\progress\\evidence\\consensus-core-boundary-fix-2026-10-16\\before\\tests\\protocol\\consensus-core-candidate\\responsibility.go"
++++ "b/F:\\workSpace2029\\superfast\\tests\\protocol\\consensus-core-candidate\\responsibility.go"
+@@ -54,30 +54,51 @@ func (r Request) Snapshot() (ResponsibilitySnapshot, bool) {
+ 	return r.data.snapshot(), true
+ }
+ 
+-func (m *Machine) failRequest(r *requestData, err error) {
++type responsibilityOutcome uint8
++
++const (
++	responsibilityUnknown responsibilityOutcome = iota
++	responsibilitySucceeded
++	responsibilityUnsupported
++)
++
++func (m *Machine) failRequest(r *requestData, outcome responsibilityOutcome) {
+ 	s := m.data
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+ 	if s.pending != r || s.epoch != r.epoch || s.state.mode != Development {
+ 		return
+ 	}
+-	if errors.Is(err, ErrUnsupportedAtomicState) {
++	if outcome == responsibilityUnsupported {
+ 		s.stop(Halted, "UNSUPPORTED_ATOMIC_STATE")
+ 	} else {
+ 		s.stop(Unknown, "WRITE_UNKNOWN")
+ 	}
+ }
+ 
+-// Only the external callback is contained. A panic gives no evidence of which
+-// writes happened, so it becomes an unknown outcome without exposing payloads.
+-func observeResponsibility(store GivenResponsibilityStore, input ResponsibilitySnapshot) (ack ResponsibilitySnapshot, err error) {
++// The callback and its external error methods share one unlocked boundary.
++// Neither the original error nor its Error/Is/Unwrap methods reach locked
++// failure handling or the caller. A panic gives no evidence of completed IO.
++func observeResponsibility(store GivenResponsibilityStore, input ResponsibilitySnapshot) (ack ResponsibilitySnapshot, outcome responsibilityOutcome, err error) {
++	outcome = responsibilityUnknown
++	err = coreReject("RESPONSIBILITY_FAILED")
+ 	defer func() {
+ 		if recover() != nil {
+ 			ack = ResponsibilitySnapshot{}
++			outcome = responsibilityUnknown
+ 			err = coreReject("RESPONSIBILITY_PANIC")
+ 		}
+ 	}()
+-	return store.PersistCandidate(input)
++	observed, external := store.PersistCandidate(input)
++	if external != nil {
++		// Classify exactly once, without the kernel mutex. Is/Unwrap may
++		// reenter Stop/Snapshot; failRequest rechecks the owner afterward.
++		if errors.Is(external, ErrUnsupportedAtomicState) {
++			return ResponsibilitySnapshot{}, responsibilityUnsupported, ErrUnsupportedAtomicState
++		}
++		return ResponsibilitySnapshot{}, responsibilityUnknown, coreReject("RESPONSIBILITY_FAILED")
++	}
++	return observed, responsibilitySucceeded, nil
+ }
+ 
+ // Persist calls the external store with no kernel mutex held. A callback may
+@@ -105,16 +126,16 @@ func (m *Machine) Persist(request Request, store GivenResponsibilityStore) (Rece
+ 	r.writing = true
+ 	input := r.snapshot()
+ 	s.mu.Unlock()
+-	ack, err := observeResponsibility(store, input)
+-	if err != nil {
+-		m.failRequest(r, err)
++	ack, outcome, err := observeResponsibility(store, input)
++	if outcome != responsibilitySucceeded {
++		m.failRequest(r, outcome)
+ 		return Receipt{}, err
+ 	}
+ 	// Rebuild expected data from privately owned immutable request state, not
+ 	// the callback's possibly mutated input slices.
+ 	if !reflect.DeepEqual(ack, r.snapshot()) {
+ 		err = coreReject("ACK_CONTENT")
+-		m.failRequest(r, err)
++		m.failRequest(r, responsibilityUnknown)
+ 		return Receipt{}, err
+ 	}
+ 	s.mu.Lock()

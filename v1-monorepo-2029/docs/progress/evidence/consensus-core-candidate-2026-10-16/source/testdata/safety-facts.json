@@ -1,0 +1,447 @@
+{
+  "format": "superfast.consensus-core.safety-facts.v1",
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "meaning": "Independent explicit expectations for a limited unverified development state kernel",
+  "scope": {
+    "blocks": "A/B are abstract complete-valid-block premises, not real block bytes or a block-validation result",
+    "certificates": "QC1/TC inputs in positive semantic cases are assumed independently checked in the given context; the table does not authenticate their source",
+    "state": "Initial images and acknowledged transitions are public test premises; they are not real disk ACK, recovered history or production permissions",
+    "candidateCounts": "expectedCandidateIntents and afterAckCandidateActions count PREPARE/COMMIT/EXIT candidates only; lock, entry and HALT metadata are not counted as votes",
+    "signing": "The tested kernel has no Sign interface. signatureRequests is always zero and does not demonstrate nonempty durable signing",
+    "nonvacuity": "Positive progress is measured by the independently expected candidate intent and exact-ACK candidate action, never by a generated signature",
+    "fullContext": "Old SafetyCore context has six fields and typed JSON IDs. These semantic tables do not validate full seven-field F2 bytes, high chainID bits, history or QC cryptography",
+    "noMigration": "The old six-field fixtures cannot be upgraded by a default or inferred chainID; full seven-field rejection is a separate consumer obligation",
+    "actualFundsOrConsensusAuthority": false
+  },
+  "safe1Cases": [
+    {
+      "id": "base-cannot-replace-lock",
+      "view": "1",
+      "block": "B",
+      "lock": { "view": "0", "block": "A" },
+      "justify": null,
+      "expectedAccept": false,
+      "source": "tests/models/consensus/model.test.mjs:159"
+    },
+    {
+      "id": "base-same-block-retains-lock",
+      "view": "1",
+      "block": "A",
+      "lock": { "view": "0", "block": "A" },
+      "justify": null,
+      "expectedAccept": true,
+      "source": "tests/models/consensus/model.test.mjs:160"
+    },
+    {
+      "id": "equal-view-justify-cannot-replace-lock",
+      "view": "1",
+      "block": "B",
+      "lock": { "view": "0", "block": "A" },
+      "justify": { "qview": "0", "qblock": "B" },
+      "expectedAccept": false,
+      "source": "tests/models/consensus/model.test.mjs:161-162"
+    },
+    {
+      "id": "strictly-newer-matching-older-than-current-justify",
+      "view": "2",
+      "block": "B",
+      "lock": { "view": "0", "block": "A" },
+      "justify": { "qview": "1", "qblock": "B" },
+      "expectedAccept": true,
+      "source": "tests/models/consensus/model.test.mjs:163"
+    },
+    {
+      "id": "justify-not-older-than-current-rejected",
+      "view": "1",
+      "block": "B",
+      "lock": { "view": "0", "block": "A" },
+      "justify": { "qview": "1", "qblock": "B" },
+      "expectedAccept": false,
+      "source": "tests/models/consensus/model.test.mjs:164"
+    }
+  ],
+  "sequenceCases": [
+    {
+      "id": "future-single-qc1-does-not-enter-or-raise-lock",
+      "given": "One independently checked QC1 at view1, no TC or other legal view1 entry",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "intent": null
+      },
+      "events": [{ "semantic": "learn_qc1_without_target_entry", "qview": "1", "qblock": "A" }],
+      "expected": {
+        "outcomes": ["reject_missing_entry"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "expectedCandidateIntents": [],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:96",
+        "tests/models/consensus/model.test.mjs:110-122"
+      ]
+    },
+    {
+      "id": "old-qc1-learns-lock-without-view-regression-or-old-vote",
+      "given": "Valid already-entered view2 image and old view1 QC1 for A; state change has exact persistence confirmation",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "2",
+        "lock": null,
+        "intent": null
+      },
+      "events": [
+        { "semantic": "learn_old_qc1_after_exact_state_ack", "qview": "1", "qblock": "A" },
+        { "semantic": "request_old_second_vote_candidate", "view": "1", "block": "A" }
+      ],
+      "expected": {
+        "outcomes": ["accept_unverified_state", "reject_old_view"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "2",
+        "lock": { "view": "1", "block": "A" },
+        "expectedCandidateIntents": [],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:85-86",
+        "tests/models/consensus/scenarios.mjs:146-157"
+      ]
+    },
+    {
+      "id": "tc-entry-preserves-lock-and-bans-old-vote",
+      "given": "Independently checked same-context TC2 with strict weighted quorum, followed by exact entry-state persistence confirmation",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": { "view": "0", "block": "A" },
+        "intent": null
+      },
+      "events": [
+        { "semantic": "enter_tc_after_exact_state_ack", "targetView": "2" },
+        { "semantic": "request_old_first_vote_candidate", "view": "0", "block": "A" }
+      ],
+      "expected": {
+        "outcomes": ["accept_unverified_state", "reject_old_view"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "2",
+        "lock": { "view": "0", "block": "A" },
+        "expectedCandidateIntents": [],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:104-106",
+        "tests/models/consensus/core.mjs:446-459"
+      ]
+    },
+    {
+      "id": "exit-preserves-lock-without-entering-or-advancing-height",
+      "given": "Current view0 timeout proposes EXIT1; exact EXIT intent and boundary confirmation is then supplied as a public test ACK",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": { "view": "0", "block": "A" },
+        "intent": null
+      },
+      "events": [
+        { "semantic": "plan_exit", "targetView": "1", "requestID": "exit-1" },
+        { "semantic": "ack_exact_exit_intent", "requestID": "exit-1" },
+        { "semantic": "request_old_second_vote_candidate", "view": "0", "block": "A" }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only", "candidate_action_only", "reject_exited_view"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "1",
+        "lock": { "view": "0", "block": "A" },
+        "expectedCandidateIntents": [{ "phase": "EXIT", "targetView": "1" }],
+        "afterAckCandidateActions": [{ "phase": "EXIT", "targetView": "1" }],
+        "signatureRequests": 0,
+        "heightChanged": false,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:89,104",
+        "tests/models/consensus/core.mjs:419-444"
+      ]
+    },
+    {
+      "id": "equal-view-conflicting-valid-qc1-halts",
+      "given": "Negative safety-premise probe: two independently valid same-context QC1 propositions conflict at the same view; this is not a normal honest-fault-bound success trace",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "2",
+        "lock": { "view": "1", "block": "A" },
+        "intent": null
+      },
+      "events": [{ "semantic": "observe_conflicting_valid_qc1", "qview": "1", "qblock": "B" }],
+      "expected": {
+        "outcomes": ["halt_conflicting_valid_proof"],
+        "mode": "HALTED",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "2",
+        "lock": { "view": "1", "block": "A" },
+        "expectedCandidateIntents": [],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:71",
+        "tests/models/consensus/core.mjs:250-253"
+      ]
+    },
+    {
+      "id": "first-intent-before-ack-emits-no-post-ack-candidate",
+      "given": "Complete valid public A block, parent/context and initial view0 entry are assumed; no storage ACK has occurred",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "plan_first_vote",
+          "view": "0",
+          "block": "A",
+          "justify": null,
+          "requestID": "prepare-1"
+        }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "durableAckCount": 0,
+        "expectedCandidateIntents": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/recovery-contract.md:38-44,50-58",
+        "tests/models/consensus/recovery/core.mjs:209-220"
+      ]
+    },
+    {
+      "id": "exact-first-intent-ack-produces-one-unverified-candidate",
+      "given": "Same fixed valid-block/parent/entry premise; exact ACK is a public fixture receipt, not real disk durability",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "plan_first_vote",
+          "view": "0",
+          "block": "A",
+          "justify": null,
+          "requestID": "prepare-1"
+        },
+        { "semantic": "ack_exact_first_intent", "requestID": "prepare-1" }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only", "candidate_action_only"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "durableAckCount": 1,
+        "expectedCandidateIntents": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "afterAckCandidateActions": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/recovery-contract.md:40,50-63",
+        "tests/models/consensus/recovery/core.mjs:375-388"
+      ]
+    },
+    {
+      "id": "wrong-request-ack-does-not-complete-first-intent",
+      "given": "One pending PREPARE request; an ACK for another request cannot confirm this one",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "plan_first_vote",
+          "view": "0",
+          "block": "A",
+          "justify": null,
+          "requestID": "prepare-1"
+        },
+        { "semantic": "ack_wrong_request", "requestID": "other-request" }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only", "reject_ack_identity"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "durableAckCount": 0,
+        "expectedCandidateIntents": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": ["docs/protocol-freeze/recovery-contract.md:40,44"]
+    },
+    {
+      "id": "stop-revokes-pending-owner-and-late-ack-cannot-revive",
+      "given": "Public pending PREPARE candidate, then local stop; the old request receipt arrives afterward",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": { "view": "0", "block": "A" },
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "plan_first_vote",
+          "view": "0",
+          "block": "A",
+          "justify": null,
+          "requestID": "prepare-1"
+        },
+        { "semantic": "stop_without_forgetting_safety_state" },
+        { "semantic": "ack_old_owner_after_stop", "requestID": "prepare-1" }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only", "stop", "reject_stale_owner"],
+        "mode": "HALTED",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": { "view": "0", "block": "A" },
+        "expectedCandidateIntents": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:92,154-156",
+        "docs/protocol-freeze/recovery-contract.md:44,63,73-75"
+      ]
+    },
+    {
+      "id": "unknown-write-completion-does-not-authorize-candidate",
+      "given": "A PREPARE persistence attempt completes with unknown status rather than an exact success receipt",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "plan_first_vote",
+          "view": "0",
+          "block": "A",
+          "justify": null,
+          "requestID": "prepare-1"
+        },
+        { "semantic": "observe_unknown_write_completion", "requestID": "prepare-1" }
+      ],
+      "expected": {
+        "outcomes": ["candidate_intent_only", "stop_unknown_completion"],
+        "mode": "UNKNOWN",
+        "view": "0",
+        "floor": "0",
+        "exitedBelow": "0",
+        "lock": null,
+        "durableAckCount": 0,
+        "expectedCandidateIntents": [{ "phase": "PREPARE", "view": "0", "block": "A" }],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "applied": false
+      },
+      "sources": ["docs/protocol-freeze/recovery-contract.md:38-44"]
+    },
+    {
+      "id": "late-full-final-proof-remains-unsupported-without-real-block-and-parent-interface",
+      "given": "Old-model reference allows a complete independently verified final proof after EXIT; this new limited kernel has no complete block/parent/FinalProof admission interface",
+      "initial": {
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "3",
+        "lock": { "view": "2", "block": "A" },
+        "intent": null
+      },
+      "events": [
+        {
+          "semantic": "request_unsupported_full_final_proof_admission",
+          "proofView": "0",
+          "block": "A"
+        }
+      ],
+      "expected": {
+        "outcomes": ["unsupported"],
+        "mode": "UNVERIFIED_DEVELOPMENT",
+        "view": "2",
+        "floor": "2",
+        "exitedBelow": "3",
+        "lock": { "view": "2", "block": "A" },
+        "expectedCandidateIntents": [],
+        "afterAckCandidateActions": [],
+        "signatureRequests": 0,
+        "finalProofAccepted": false,
+        "applied": false
+      },
+      "sources": [
+        "docs/protocol-freeze/consensus-state-machine.md:119-128",
+        "tests/models/consensus/scenarios.mjs:120-145"
+      ],
+      "scopeRestriction": "Unsupported is a declared new-kernel boundary, not a claim that the old model rejected its complete typed final-proof premise"
+    }
+  ]
+}

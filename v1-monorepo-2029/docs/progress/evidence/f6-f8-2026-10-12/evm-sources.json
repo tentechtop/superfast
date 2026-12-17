@@ -1,0 +1,173 @@
+{
+  "format": "superfast.f6.evm-source-observations.v1",
+  "version": "0.1.0",
+  "status": "reference_only_not_implementation_or_approval",
+  "date": "2026-10-12",
+  "recordedAt": "2026-10-12T06:26:06Z",
+  "claims": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-155",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Protected legacy signatures incorporate chainID; the source also permits historical unprotected forms, which this candidate does not accept as sufficient.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-2718",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Typed envelope design and signing type recommendation; no particular type enabled by reference.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Type-2 fee caps and Ethereum base-fee/burn semantics are external reference, not chosen native economics.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-6780",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "SELFDESTRUCT fork behavior differs for same-transaction creation versus pre-existing contracts.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1014",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "CREATE2 address inputs, gas/collision considerations; cannot infer native tombstone compatibility.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-3529",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Refund cap and SELFDESTRUCT refund are fork-dependent; no native cap chosen.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://ethereum.org/developers/docs/apis/json-rpc/",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Quantity/DATA encodings, block tags and receipt/method descriptions must be adapted to provable native chain facts.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    },
+    {
+      "url": "https://github.com/ethereum/execution-spec-tests",
+      "accessedAt": "2026-10-12T06:26:06Z",
+      "claim": "Official repository is a framework/collection for execution vectors; no suite downloaded, pinned or run.",
+      "primary": true,
+      "method": "web.run open/find",
+      "providerSelected": false
+    }
+  ],
+  "calls": [
+    {
+      "call": "turn87",
+      "method": "open",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-155",
+        "https://eips.ethereum.org/EIPS/eip-2718",
+        "https://eips.ethereum.org/EIPS/eip-1559",
+        "https://eips.ethereum.org/EIPS/eip-6780"
+      ],
+      "result": "primary pages returned parsed text"
+    },
+    {
+      "call": "turn90",
+      "method": "open",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-1014",
+        "https://eips.ethereum.org/EIPS/eip-3529",
+        "https://ethereum.org/en/developers/docs/apis/json-rpc/",
+        "https://ethereum.github.io/execution-spec-tests/"
+      ],
+      "result": "First two returned primary pages; JSON-RPC redirected to ethereum.org/developers/docs/apis/json-rpc/; old tests documentation redirected to eest.ethereum.org and only migration page was used."
+    },
+    {
+      "call": "turn91",
+      "method": "open/find",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-6780",
+        "https://eest.ethereum.org/main/",
+        "https://ethereum.org/developers/docs/apis/json-rpc/",
+        "https://eips.ethereum.org/EIPS/eip-155"
+      ],
+      "result": "EIP/RPC primary parsed pages returned; eest.ethereum.org/main/ returned Internal Error and supports no claim."
+    },
+    {
+      "call": "turn92",
+      "method": "open",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-6780",
+        "https://github.com/ethereum/execution-spec-tests",
+        "https://ethereum.org/developers/docs/apis/json-rpc/"
+      ],
+      "result": "Primary pages returned; EIP exact same-creation exception and RPC encoding/tags confirmed."
+    }
+  ],
+  "captureLimits": "Tool-returned parsed text only; no raw web bytes or independent crawl snapshot preserved. Recorded timestamp is observation recording time after these calls, not invented per-request clock measurement.",
+  "referenceProject": {
+    "root": "F:/workSpace2029/sol/solana_golang",
+    "files": [
+      {
+        "path": "F:/workSpace2029/sol/solana_golang/LICENSE",
+        "bytes": 11558,
+        "rawSha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+        "readOnly": true
+      },
+      {
+        "path": "F:/workSpace2029/sol/solana_golang/go.mod",
+        "bytes": 2443,
+        "rawSha256": "728145a376eac886a8571cc4a9c86600b2da6a3a3d7b656ae89fa05ef414c67c",
+        "readOnly": true
+      },
+      {
+        "path": "F:/workSpace2029/sol/solana_golang/runtime/executor.go",
+        "bytes": 1807,
+        "rawSha256": "27debf545e5b67b94f13dee12fa4311a7278a52548aa04020dfbb7b16aa2aea9",
+        "readOnly": true
+      },
+      {
+        "path": "F:/workSpace2029/sol/solana_golang/runtime/goovm.go",
+        "bytes": 1076,
+        "rawSha256": "f34a670184bfea2cf120bb491388844a1186161fc5a855b964ac738a1ea4f450",
+        "readOnly": true
+      },
+      {
+        "path": "F:/workSpace2029/sol/solana_golang/runtime/fixed_executor.go",
+        "bytes": 6937,
+        "rawSha256": "024c5ee122e116cc59f41c78940676955393d01d61a03de67dcf7b699c995fd4",
+        "readOnly": true
+      }
+    ],
+    "commands": [
+      "rg --files restricted to public Go/VM/license paths",
+      "Get-Content on the listed LICENSE/go.mod/runtime source files",
+      "Get-FileHash SHA256 on the same listed files"
+    ],
+    "licenseObservation": "Root LICENSE identifies Apache License 2.0; this does not certify future dependencies or copied-file license compatibility.",
+    "observed": "GoOVM delegates ExecuteTransaction to FixedExecutor, describes Solana style, and TransactionRequest contains Slot/Epoch. FixedExecutor has shielded policy and legacy simulation coupling; no observed Ethereum executor selection.",
+    "copiedCode": false,
+    "oldNetworkRun": false,
+    "oldConfigKeysRead": false
+  },
+  "implementation": {
+    "engineSelected": false,
+    "forkSelected": false,
+    "dependencyInstalled": false,
+    "officialVectors": "not_run",
+    "native": "not_run",
+    "funds": "not_run",
+    "professional": "not_run"
+  }
+}

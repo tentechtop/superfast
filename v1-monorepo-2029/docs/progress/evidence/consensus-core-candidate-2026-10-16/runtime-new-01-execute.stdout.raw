@@ -1,0 +1,85 @@
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests/base-cannot-replace-lock
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests/base-same-block-retains-lock
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests/equal-view-justify-cannot-replace-lock
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests/strictly-newer-matching-older-than-current-justify
+=== RUN   TestIndependentSafe1TableUsesRealPrepareRequests/justify-not-older-than-current-rejected
+--- PASS: TestIndependentSafe1TableUsesRealPrepareRequests (0.09s)
+    --- PASS: TestIndependentSafe1TableUsesRealPrepareRequests/base-cannot-replace-lock (0.00s)
+    --- PASS: TestIndependentSafe1TableUsesRealPrepareRequests/base-same-block-retains-lock (0.00s)
+    --- PASS: TestIndependentSafe1TableUsesRealPrepareRequests/equal-view-justify-cannot-replace-lock (0.00s)
+    --- PASS: TestIndependentSafe1TableUsesRealPrepareRequests/strictly-newer-matching-older-than-current-justify (0.00s)
+    --- PASS: TestIndependentSafe1TableUsesRealPrepareRequests/justify-not-older-than-current-rejected (0.00s)
+=== RUN   TestPrepareCommitProgressIsCandidateOnlyAndAckSeparated
+--- PASS: TestPrepareCommitProgressIsCandidateOnlyAndAckSeparated (0.07s)
+=== RUN   TestOldFutureQCAndTCBoundaries
+--- PASS: TestOldFutureQCAndTCBoundaries (0.07s)
+=== RUN   TestDuplicatesPhaseConflictAndConflictingQC1Halt
+=== RUN   TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-prepare
+=== RUN   TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-old-commit
+--- PASS: TestDuplicatesPhaseConflictAndConflictingQC1Halt (0.08s)
+    --- PASS: TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-prepare (0.00s)
+    --- PASS: TestDuplicatesPhaseConflictAndConflictingQC1Halt/conflict-through-old-commit (0.00s)
+=== RUN   TestPrepareRecheckRejectsAfterLearningHigherConflictingLock
+--- PASS: TestPrepareRecheckRejectsAfterLearningHigherConflictingLock (0.08s)
+=== RUN   TestExitAndTCNeverClearLockOrAdvanceHeight
+--- PASS: TestExitAndTCNeverClearLockOrAdvanceHeight (0.07s)
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/network
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/chainID-high-bit
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/genesis
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/height
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/rules
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/set
+=== RUN   TestCompleteContextPhaseAndCommitReferenceReject/parent
+--- PASS: TestCompleteContextPhaseAndCommitReferenceReject (0.15s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/network (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/chainID-high-bit (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/genesis (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/height (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/rules (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/set (0.01s)
+    --- PASS: TestCompleteContextPhaseAndCommitReferenceReject/parent (0.01s)
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/zero-cross-owner-duplicate
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/cross-request-persist-rejected-before-port
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-request
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-binding
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-before
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-after
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-intent-bytes
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-known-proof
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-intent-justify
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-entry
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/failed-unknown-store
+=== RUN   TestReceiptIdentityContentAndUnknownCompletion/panicking-assumed-store-is-unknown-without-payload
+--- PASS: TestReceiptIdentityContentAndUnknownCompletion (0.09s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/zero-cross-owner-duplicate (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/cross-request-persist-rejected-before-port (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-request (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-binding (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-before (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-after (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-intent-bytes (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-known-proof (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-intent-justify (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/wrong-ack-nested-entry (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/failed-unknown-store (0.00s)
+    --- PASS: TestReceiptIdentityContentAndUnknownCompletion/panicking-assumed-store-is-unknown-without-payload (0.00s)
+=== RUN   TestConcurrentPersistEntersAssumedStoreExactlyOnce
+--- PASS: TestConcurrentPersistEntersAssumedStoreExactlyOnce (0.08s)
+=== RUN   TestStopAndLateAcknowledgementCannotReactivate
+=== RUN   TestStopAndLateAcknowledgementCannotReactivate/inside=false
+=== RUN   TestStopAndLateAcknowledgementCannotReactivate/inside=true
+--- PASS: TestStopAndLateAcknowledgementCannotReactivate (0.07s)
+    --- PASS: TestStopAndLateAcknowledgementCannotReactivate/inside=false (0.00s)
+    --- PASS: TestStopAndLateAcknowledgementCannotReactivate/inside=true (0.00s)
+=== RUN   TestSnapshotsCandidatesAndGivenMembersHaveNoInputAliases
+--- PASS: TestSnapshotsCandidatesAndGivenMembersHaveNoInputAliases (0.08s)
+=== RUN   TestRealLegacyIntentLogRejectsBeforeAnyAppend
+--- PASS: TestRealLegacyIntentLogRejectsBeforeAnyAppend (0.08s)
+=== RUN   TestZeroHandlesMalformedGivenProofsAndMemberInputsReject
+--- PASS: TestZeroHandlesMalformedGivenProofsAndMemberInputsReject (0.07s)
+=== RUN   TestUnsupportedEventsAndUint64ViewBoundaryDoNotAdvance
+--- PASS: TestUnsupportedEventsAndUint64ViewBoundaryDoNotAdvance (0.07s)
+PASS

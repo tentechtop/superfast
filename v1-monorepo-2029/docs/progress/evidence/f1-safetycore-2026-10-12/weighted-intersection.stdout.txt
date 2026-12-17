@@ -1,0 +1,38 @@
+{
+  "result": "passed",
+  "tool": "Node.js independent BigInt enumeration",
+  "version": "v24.16.0",
+  "command": "node tests/models/quorum/weighted-intersection.mjs",
+  "recordedAt": "2026-10-11T18:18:24.815Z",
+  "elapsedMs": 216.48989999999998,
+  "artifacts": [
+    {
+      "path": "tests/models/quorum/weighted-intersection.mjs",
+      "sha256": "65bdccaabd773af257d71bfd25bcf61eadd3e651b021959e78dca53459037656"
+    },
+    {
+      "path": "docs/protocol-freeze/weighted-quorum-argument.md",
+      "sha256": "17f2278d726f8dc69d0277b070d3c2dedc09ef1bffc4c8af2d37ad8f3524f05b"
+    }
+  ],
+  "scope": "Arithmetic intersection lemmas only; every weight vector of 1..5 identities with each weight 1..4",
+  "completeWithinBounds": true,
+  "instances": 1364,
+  "quorumPairs": 39316,
+  "honestIntersections": 308368,
+  "secondPhaseChecks": 547384,
+  "conservedSplitSelections": 272844,
+  "mutationsDetected": [
+    "at_least_two_thirds: C04 equality",
+    "identity_count: C02 majority",
+    "repeat_weight: C04 repeated signer"
+  ],
+  "exclusions": [
+    "Full cross-view consensus safety",
+    "Pacemaker/liveness",
+    "Persistence/recovery",
+    "Validator-set handoff/long-range trust",
+    "Cryptography/encoding",
+    "Professional review"
+  ]
+}
