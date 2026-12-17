@@ -1,0 +1,20 @@
+superfast Wallet Android 0.2.0-wallet-preview
+
+This application is a native, single-wallet development preview. It contains no Rabby mobile
+source code, Rabby branding, Rabby package identity or Rabby telemetry.
+Cryptographic runtime dependencies are pinned in crypto-dependencies.lock.json.
+Their notices and licenses are included in this APK's assets/licenses directory.
+The wallet uses Web3j and Bouncy Castle for standard key derivation and signing;
+it does not implement new cryptographic algorithms.
+
+Bech32 address encoding/checksum follows BIP-173 (BSD-2-Clause).
+BIP authors: Pieter Wuille and Greg Maxwell.
+Source: https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
+The license text is included in licenses/Bech32-BSD-2-Clause.txt.
+This implementation converts public address bytes only. It is not a key
+derivation, encryption or signature implementation.
+
+Android framework APIs are provided by the installed Android operating system.
+Android SDK build tools and JDK are build-time tools and are not redistributed
+inside this APK. Their own distributions retain their respective licenses.
+

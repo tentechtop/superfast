@@ -1,0 +1,152 @@
+{
+  "schema": "superfast.windows-desktop.verification.v1",
+  "verified_at": "2026-10-17T16:00:18.118402+08:00",
+  "product": "superfast Node",
+  "version": "0.2.0-preview.1",
+  "target": "Windows x64",
+  "tested_host": "Windows 11 build 22621 / amd64",
+  "packaging": {
+    "electron": "44.9.0",
+    "electron_builder": "26.15.3",
+    "ui_node_toolchain": "24.16.0",
+    "go": "go1.25.12",
+    "cgo": false,
+    "installer": "NSIS per-user",
+    "portable": true,
+    "core_included": true,
+    "runtime_included": true,
+    "uninstall_config_preserves_app_data": true
+  },
+  "core": {
+    "parent_commit": "995ce194e648e77f136ba6d1502167215f09a973",
+    "tested_tree": "ae7c8099f8e6a9e85672deba62fef70111ffebc2",
+    "source_files": [
+      "cmd/superfast-node/main.go",
+      "cmd/superfast-node/managed.go",
+      "cmd/superfast-node/managed_test.go",
+      "internal/posnode/lifecycle.go",
+      "internal/posnode/desktop_profile.go",
+      "internal/posnode/desktop_profile_test.go"
+    ],
+    "all_go_sources_identical_to_tested_export": true,
+    "quality": {
+      "complete": true,
+      "started_at": "2026-10-17T07:55:20.7112723+00:00",
+      "finished_at": "2026-10-17T07:58:17.4253249+00:00",
+      "go_toolchain": "go1.25.12",
+      "cgo_enabled": false,
+      "packages": 51,
+      "format_passed": true,
+      "module_integrity_passed": true,
+      "source_structure_passed": true,
+      "vet_passed": true,
+      "functional_tests_ran": true,
+      "functional_tests_passed": true,
+      "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+      "binary_sha256": "3D61571E2217E0EAF89BE7FE755644B048982B553486B091E79AB0497D86E35B"
+    },
+    "passed_tests_including_subtests": 1866,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "selected_race_tests": [
+      "TestSupervisorPipeClosesContextOnParentExit",
+      "TestManagedStopPreservesJoinedStorageErrors",
+      "TestDesktopProfilePinsNetworkAndNeverCopiesValidatorKeys"
+    ],
+    "race_scope": "Supervisor pipe cancellation, error preservation and fresh profile network/identity validation; not full-repository race",
+    "packaged_binary_sha256": "c0693efca60ba1c981c2da9b12c27f32e47d05e738a173b5ecff4fa5166860ee"
+  },
+  "ui_and_server": {
+    "typescript_check_passed": true,
+    "build_passed": true,
+    "node_service_and_desktop_tests_passed": 12,
+    "react_dom_tests_passed": 9,
+    "rpc_in_dom_tests": "mocked",
+    "native_desktop_input_automation_used": false,
+    "ipc_main_frame_origin_guard": true,
+    "no_renderer_node_integration": true,
+    "session_persisted_or_printed": false
+  },
+  "real_process_acceptance": {
+    "importWithoutAutoStart": true,
+    "configurationCheck": true,
+    "cycles": [
+      {
+        "cycle": 0,
+        "ready": true,
+        "gracefulExit": true,
+        "rpcPortReleased": true,
+        "chainIdentityPreserved": true
+      },
+      {
+        "cycle": 1,
+        "ready": true,
+        "gracefulExit": true,
+        "rpcPortReleased": true,
+        "chainIdentityPreserved": true
+      }
+    ],
+    "portConflictRejected": true,
+    "cancelDuringStartupIsClean": true,
+    "durableShutdownLog": true,
+    "parentExitStopsOwnedNode": true,
+    "ledgerReopensAfterParentExit": true,
+    "profileSurvivesRestart": true,
+    "passed": true,
+    "at": "2026-10-17T07:55:22.814Z"
+  },
+  "real_process_scope": "One fresh isolated full-node process, actual packaged-equivalent core binary, local listeners; no public deployment or new four-node finality/throughput claim",
+  "portable_smoke": {
+    "passed": true,
+    "checked_final_portable_artifact": true,
+    "path_contains_only_windows_system_directories": true,
+    "go_and_node_removed_from_path": true,
+    "initial_node_count": 0,
+    "node_integration": false,
+    "session_token_in_body": false,
+    "rendered_title": "superfast Node",
+    "headings": [
+      "首页",
+      "网络配置",
+      "当前节点",
+      "节点控制",
+      "运行概览",
+      "最终确认观测"
+    ],
+    "screenshot": "release/control-panel.png",
+    "screenshot_sha256": "93b1e7b1652a1848256f4c8a766e3ff6110ede874f236860d9c9c60155f9951d",
+    "window": "hidden/offscreen; only this application inspected"
+  },
+  "issues_resolved_during_validation": [
+    "Electron ESM startup must not top-level-await its own readiness",
+    "Saved frozen profiles are cloned before replacing a stale executable with the bundled runtime",
+    "Startup cancellation wrapped in joined cleanup errors is normal; joined storage/permission failures are retained",
+    "Portable autostart targets the stable outer executable rather than its temporary extracted image"
+  ],
+  "safety_boundaries": [
+    "No original chain/ledger/wallet account or key changed",
+    "Import copies public network parameters into a new full-node profile; no validator secret adoption",
+    "No automatic node startup, public RPC or public P2P listener",
+    "No installation or autostart registry modification executed during this run"
+  ],
+  "not_verified": [
+    "Clean Windows VM installation/upgrade/uninstall",
+    "Code signing / public distribution approval",
+    "Actual tray and login-entry interaction on the user desktop",
+    "WAN, cross-NAT, fresh four-node consensus or sustained production load"
+  ],
+  "artifacts": [
+    {
+      "file": "release/superfast-Node-0.2.0-preview.1-Setup-x64.exe",
+      "bytes": 143821892,
+      "sha256": "61397e8ef17846ad3adc284e2e87f88bee5597162894dfb4f2dfa021101485ae",
+      "signed": false
+    },
+    {
+      "file": "release/superfast-Node-0.2.0-preview.1-Portable-x64.exe",
+      "bytes": 143666768,
+      "sha256": "cecda1258d0214e9a233c5e9036a77a938d84700f19e3b5efabf6af9edae32b0",
+      "signed": false
+    }
+  ]
+}

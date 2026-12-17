@@ -1,0 +1,917 @@
+{
+  "schema": 1,
+  "version": "0.2.0-preview.18",
+  "generatedAt": "2026-10-25T17:17:16.957Z",
+  "userScope": "User accepted current performance, removed20k/10k delivery gate, requested stability closure then mainstream wallet adapters. No public publication.",
+  "coreSHA256": "9ce8ad7f66f703ceef0a5e8b3c5833953f384277b356383a3b53ffcb9e15361a",
+  "sourceTreeDirty": true,
+  "quality": {
+    "complete": true,
+    "started_at": "2026-10-25T16:42:07.0577372+00:00",
+    "finished_at": "2026-10-25T16:44:32.5153737+00:00",
+    "go_toolchain": "go1.25.12",
+    "cgo_enabled": false,
+    "packages": 48,
+    "format_passed": true,
+    "module_integrity_passed": true,
+    "source_structure_passed": true,
+    "vet_passed": true,
+    "functional_tests_ran": true,
+    "functional_tests_passed": true,
+    "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+    "binary_sha256": "9CE8AD7F66F703CEEF0A5E8B3C5833953F384277B356383A3B53FFCB9E15361A",
+    "testCount": {
+      "passed": 1871,
+      "failed": 0
+    }
+  },
+  "race": {
+    "scope": "phase11 pending-prefix checkpoint cache only",
+    "passed": true,
+    "log": "tmp/preflight-checkpoints-race-20261026.log",
+    "sha256": "9413f92aed88c685054cfca8443d8ae89db8336d0985a403d66d7c394ea71d2f"
+  },
+  "admin": {
+    "nodeTests": 50,
+    "domTests": 41,
+    "check": true,
+    "build": true,
+    "packagingCommands": [
+      "package:windows",
+      "package:linux"
+    ],
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "snapProductionAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "snapFullAudit": {
+      "info": 0,
+      "low": 10,
+      "moderate": 29,
+      "high": 0,
+      "critical": 0,
+      "total": 39
+    },
+    "auditRegistry": "https://registry.npmjs.org",
+    "earlierAuditAttempt": "Configured npmmirror bulk advisory endpoint returned404; retained as failed attempt, not a clean audit."
+  },
+  "native": {
+    "reference": {
+      "stage": "superfast-stage-stable12-native-20261026-004808-113b4120",
+      "file": "native-throughput-acceptance.json",
+      "sha256": "b4c32feef3b41235af22ef0111439ff588714f4e98b2b6a030e8b842876914e5"
+    },
+    "coreSHA256": "9ce8ad7f66f703ceef0a5e8b3c5833953f384277b356383a3b53ffcb9e15361a",
+    "startedAt": "2026-10-25T16:48:10.118Z",
+    "finishedAt": "2026-10-25T16:49:13.868Z",
+    "host": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "logicalCPUs": 32,
+      "memoryBytes": 68518010880
+    },
+    "limits": {
+      "perNodeGOMAXPROCS": 8,
+      "perNodeSoftGoMemory": "8GiB",
+      "perNodeGOGC": "Go default (100)",
+      "poolCount": 100000,
+      "poolBytes": 134217728,
+      "priority": "BELOW_NORMAL",
+      "exclusiveHardware": false
+    },
+    "count": 60000,
+    "offeredRate": 20000,
+    "syntheticUsers": 4096,
+    "loadKind": "native",
+    "elapsedSeconds": 39.2944976,
+    "finalizedCount": 60000,
+    "endToEndFinalizedTPS": 1526.9313431812398,
+    "peakWindowAtLeast1SecondTPS": 7623.913252672988,
+    "latencyMs": {
+      "max": 30800.9108,
+      "p50": 27717.3054,
+      "p95": 29798.7772,
+      "p99": 30288.4543
+    },
+    "connectivity": {
+      "passed": true,
+      "samples": 81,
+      "violations": []
+    },
+    "proof": {
+      "allFourReceiptsVerified": true,
+      "successfulReceipts": 60000,
+      "events": 0,
+      "ledgers": 4,
+      "totalFeeLamports": "300000000"
+    },
+    "resources": {
+      "maxPool": 59488,
+      "maxHeapBytes": 920438416,
+      "maxRSSBytes": 1022554112,
+      "minHostFreeBytes": 38436442112
+    },
+    "ownedNodesStoppedAndPortsReleased": true
+  },
+  "mixed": {
+    "reference": {
+      "stage": "superfast-stage-stable12-mixed-20261026-004913-25ec2621",
+      "file": "native-throughput-acceptance.json",
+      "sha256": "d80e391c56729b2cb0825f5f57a3576a99e94c4b1c50dc11f959c093bcfe216b"
+    },
+    "coreSHA256": "9ce8ad7f66f703ceef0a5e8b3c5833953f384277b356383a3b53ffcb9e15361a",
+    "startedAt": "2026-10-25T16:49:14.257Z",
+    "finishedAt": "2026-10-25T16:49:39.140Z",
+    "host": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "logicalCPUs": 32,
+      "memoryBytes": 68518010880
+    },
+    "limits": {
+      "perNodeGOMAXPROCS": 8,
+      "perNodeSoftGoMemory": "8GiB",
+      "perNodeGOGC": "Go default (100)",
+      "poolCount": 32768,
+      "poolBytes": 134217728,
+      "priority": "BELOW_NORMAL",
+      "exclusiveHardware": false
+    },
+    "count": 8192,
+    "offeredRate": 10000,
+    "syntheticUsers": 64,
+    "loadKind": "mixed",
+    "elapsedSeconds": 11.0767106,
+    "finalizedCount": 8192,
+    "endToEndFinalizedTPS": 739.5697419412583,
+    "peakWindowAtLeast1SecondTPS": 4279.748906803265,
+    "latencyMs": {
+      "max": 10884.3375,
+      "p50": 8819.019,
+      "p95": 10807.1725,
+      "p99": 10884.3375
+    },
+    "connectivity": {
+      "passed": true,
+      "samples": 26,
+      "violations": []
+    },
+    "proof": {
+      "allFourReceiptsVerified": true,
+      "successfulReceipts": 8192,
+      "events": 4096,
+      "ledgers": 4,
+      "totalFeeLamports": "41009152",
+      "nativeTransfers": 4096,
+      "contractCalls": 4096
+    },
+    "resources": {
+      "maxPool": 5606,
+      "maxHeapBytes": 210154128,
+      "maxRSSBytes": 281661440,
+      "minHostFreeBytes": 41533030400
+    },
+    "ownedNodesStoppedAndPortsReleased": true
+  },
+  "availability": {
+    "soak": {
+      "reference": {
+        "stage": "superfast-stage-stable12-soak-20261026-005336-e2e9074f",
+        "file": "availability-report.json",
+        "sha256": "89a01e89742742f04ff1ac3b2c5d81c17a56c455ec30fbac9146702327c7967a"
+      },
+      "complete": false,
+      "originalFailure": "90-second final observer catch-up deadline exceeded; original failure preserved",
+      "startedAt": "2026-10-25T16:53:36.681Z",
+      "finishedAt": "2026-10-25T17:06:07.184Z",
+      "soakSeconds": 600,
+      "cases": [
+        {
+          "name": "baseline signed transfer finalized on all four",
+          "passed": true,
+          "at": "2026-10-25T16:53:42.587Z"
+        },
+        {
+          "name": "connected observer receives canonical signed transactions",
+          "passed": true,
+          "at": "2026-10-25T16:53:44.911Z"
+        },
+        {
+          "name": "offline observer causes no stale relay flood and catches up after restart",
+          "passed": true,
+          "at": "2026-10-25T16:53:59.478Z"
+        },
+        {
+          "name": "3/4 validators keep finalizing with RPC available",
+          "passed": true,
+          "at": "2026-10-25T16:54:06.746Z"
+        },
+        {
+          "name": "restarted validator catches up without replacing identity or ledger",
+          "passed": true,
+          "at": "2026-10-25T16:54:10.575Z"
+        },
+        {
+          "name": "2/4 safely halt finality, RPC stays responsive, signed transaction remains pending",
+          "passed": true,
+          "at": "2026-10-25T16:54:19.390Z"
+        },
+        {
+          "name": "quorum returns and pending transaction finalizes identically on four ledgers",
+          "passed": true,
+          "at": "2026-10-25T16:54:27.300Z"
+        },
+        {
+          "name": "600-second post-recovery signed-transaction soak",
+          "passed": true,
+          "at": "2026-10-25T17:04:27.672Z",
+          "count": 652
+        }
+      ],
+      "sampleCount": 749,
+      "soakSampleCount": 652,
+      "rpcMaxLatencyMs": 1789.8506000000052,
+      "disconnectedObserverRelayErrors": [],
+      "healthyWindow": {
+        "from": "2026-10-25T16:54:27.300Z",
+        "to": "2026-10-25T17:04:27.672Z"
+      },
+      "ownedNodesStoppedAndPortsReleased": true
+    },
+    "catchupRecovery": {
+      "reference": {
+        "stage": "superfast-stage-stable12-soak-20261026-005336-e2e9074f",
+        "file": "availability-catchup-recovered.json",
+        "sha256": "ea6e16add886a265b41afa77a185bfc234a74a1193dd9be280ebebd63329aba8"
+      },
+      "complete": true,
+      "originalReportKeptFailed": true,
+      "originalReportSHA256": "89a01e89742742f04ff1ac3b2c5d81c17a56c455ec30fbac9146702327c7967a",
+      "scope": "Same synthetic ledgers after original90s observer catch-up timeout; no reset or new identities. Bounded300s recovery, not a new600s soak.",
+      "observerStart": {
+        "node": "observer",
+        "height": "1562",
+        "hash": "FjuGqxwXUCGCThmMD4fLGa6uRyZp2jJgQGanLztKac6X",
+        "quorum": false
+      },
+      "validatorStart": [
+        {
+          "node": "node1",
+          "height": "4848",
+          "hash": "13AHdkWzNer46NNNpJZBFCuLpKv4FwLSPt3um4XxqMNZ",
+          "quorum": true
+        },
+        {
+          "node": "node2",
+          "height": "4848",
+          "hash": "13AHdkWzNer46NNNpJZBFCuLpKv4FwLSPt3um4XxqMNZ",
+          "quorum": true
+        },
+        {
+          "node": "node3",
+          "height": "4848",
+          "hash": "13AHdkWzNer46NNNpJZBFCuLpKv4FwLSPt3um4XxqMNZ",
+          "quorum": true
+        },
+        {
+          "node": "node4",
+          "height": "4848",
+          "hash": "13AHdkWzNer46NNNpJZBFCuLpKv4FwLSPt3um4XxqMNZ",
+          "quorum": true
+        }
+      ],
+      "final": [
+        {
+          "node": "node1",
+          "height": "5951",
+          "hash": "8BKQQ81wsCidbmDg8wTqbrH8YdLqTU8XnYJ6ATdKeobb",
+          "quorum": true
+        },
+        {
+          "node": "node2",
+          "height": "5951",
+          "hash": "8BKQQ81wsCidbmDg8wTqbrH8YdLqTU8XnYJ6ATdKeobb",
+          "quorum": true
+        },
+        {
+          "node": "node3",
+          "height": "5951",
+          "hash": "8BKQQ81wsCidbmDg8wTqbrH8YdLqTU8XnYJ6ATdKeobb",
+          "quorum": true
+        },
+        {
+          "node": "node4",
+          "height": "5951",
+          "hash": "8BKQQ81wsCidbmDg8wTqbrH8YdLqTU8XnYJ6ATdKeobb",
+          "quorum": true
+        },
+        {
+          "node": "observer",
+          "height": "4252",
+          "hash": "AmaEzsQPWA6PaQcPBQ4iKamDqPSHLaViUmFFxYogpGPq",
+          "quorum": false
+        }
+      ],
+      "observerRecoveryMilliseconds": 163623.9519,
+      "fiveCanonicalReceiptsAndRootsUnchanged": true,
+      "sampleCount": 299,
+      "ownedNodesStoppedAndPortsReleased": true
+    },
+    "liveHeadProof": {
+      "reference": {
+        "stage": "superfast-stage-stable12-soak-20261026-005336-e2e9074f",
+        "file": "availability-live-head-proof-r2.json",
+        "sha256": "d70043b63d43156ac75a96d28906e8f4c00c2a64244b4652a85b778f41e72afa"
+      },
+      "complete": true,
+      "startedAt": "2026-10-25T17:14:17.879Z",
+      "finishedAt": "2026-10-25T17:14:36.087Z",
+      "scope": "Read-only five-node live head proof during existing owned recovery run; observer is RPC-only, not a voting validator. No process/config/ledger mutations.",
+      "milliseconds": 18201.8755,
+      "sampleCount": 34,
+      "observedHeadLag": 2,
+      "common": {
+        "height": "7112",
+        "slot": "7141",
+        "hash": "EqVmuo914ECnXpqqYV5j1tVbtFhjjR5cDCbDB4vtQa1L",
+        "stateRoot": "De52vpMEjXhrfK2WjrpV6ScMXnbuShoX92Qa47sHowbY",
+        "receiptRoot": "11111111111111111111111111111111",
+        "txRoot": "11111111111111111111111111111111"
+      },
+      "final": [
+        {
+          "id": "node1",
+          "height": "7114",
+          "slot": "7143",
+          "hash": "FfJ7azHu9p3TkVEBZjc1uVNMNwgjhHJMTACsTs2KqEQH",
+          "mode": "producing",
+          "quorum": true
+        },
+        {
+          "id": "node2",
+          "height": "7114",
+          "slot": "7143",
+          "hash": "FfJ7azHu9p3TkVEBZjc1uVNMNwgjhHJMTACsTs2KqEQH",
+          "mode": "producing",
+          "quorum": true
+        },
+        {
+          "id": "node3",
+          "height": "7114",
+          "slot": "7143",
+          "hash": "FfJ7azHu9p3TkVEBZjc1uVNMNwgjhHJMTACsTs2KqEQH",
+          "mode": "producing",
+          "quorum": true
+        },
+        {
+          "id": "node4",
+          "height": "7114",
+          "slot": "7143",
+          "hash": "FfJ7azHu9p3TkVEBZjc1uVNMNwgjhHJMTACsTs2KqEQH",
+          "mode": "producing",
+          "quorum": true
+        },
+        {
+          "id": "observer",
+          "height": "7112",
+          "slot": "7141",
+          "hash": "EqVmuo914ECnXpqqYV5j1tVbtFhjjR5cDCbDB4vtQa1L",
+          "mode": "rpc_only",
+          "quorum": false
+        }
+      ]
+    },
+    "headRoleCheckerFailure": {
+      "reference": {
+        "stage": "superfast-stage-stable12-soak-20261026-005336-e2e9074f",
+        "file": "availability-head-recovered.json",
+        "sha256": "3daf2ea3f77476cacd87910db0a07f155682129686c336fb27254ce0c62789ea"
+      },
+      "complete": false,
+      "classification": "Acceptance fixture incorrectly required a non-voting RPC-only observer to have validator quorum=true. Preserved failed report. Independent live-head proof uses role, height gap and five block hashes/roots.",
+      "ownedNodesStoppedAndPortsReleased": true
+    },
+    "observerLogPathRegression": {
+      "reference": {
+        "stage": "superfast-stage-stable12-logpath-20261026-005837-f9c04044",
+        "file": "availability-report.json",
+        "sha256": "145c0862aae951faa287364e84028e0daf61dd84b85b372686ad93032441d874"
+      },
+      "complete": true,
+      "startedAt": "2026-10-25T16:58:37.740Z",
+      "finishedAt": "2026-10-25T17:00:17.003Z",
+      "soakSeconds": 30,
+      "cases": [
+        {
+          "name": "baseline signed transfer finalized on all four",
+          "passed": true,
+          "at": "2026-10-25T16:58:43.467Z"
+        },
+        {
+          "name": "connected observer receives canonical signed transactions",
+          "passed": true,
+          "at": "2026-10-25T16:58:45.761Z"
+        },
+        {
+          "name": "offline observer causes no stale relay flood and catches up after restart",
+          "passed": true,
+          "at": "2026-10-25T16:59:00.535Z"
+        },
+        {
+          "name": "3/4 validators keep finalizing with RPC available",
+          "passed": true,
+          "at": "2026-10-25T16:59:03.343Z"
+        },
+        {
+          "name": "restarted validator catches up without replacing identity or ledger",
+          "passed": true,
+          "at": "2026-10-25T16:59:06.694Z"
+        },
+        {
+          "name": "2/4 safely halt finality, RPC stays responsive, signed transaction remains pending",
+          "passed": true,
+          "at": "2026-10-25T16:59:15.479Z"
+        },
+        {
+          "name": "quorum returns and pending transaction finalizes identically on four ledgers",
+          "passed": true,
+          "at": "2026-10-25T16:59:23.179Z"
+        },
+        {
+          "name": "30-second post-recovery signed-transaction soak",
+          "passed": true,
+          "at": "2026-10-25T16:59:53.280Z",
+          "count": 28
+        },
+        {
+          "name": "all four reopen existing ledgers and continue finalizing; old receipts unchanged",
+          "passed": true,
+          "at": "2026-10-25T17:00:16.933Z"
+        }
+      ],
+      "sampleCount": 107,
+      "soakSampleCount": 28,
+      "rpcMaxLatencyMs": 2529.7955,
+      "disconnectedObserverRelayErrors": [],
+      "healthyWindow": {
+        "from": "2026-10-25T16:59:23.179Z",
+        "to": "2026-10-25T16:59:53.280Z"
+      },
+      "ownedNodesStoppedAndPortsReleased": true
+    },
+    "background": "During bounded availability soak, admin builds/package checks and a second isolated functional log-path test also ran. No throughput measurement in this window."
+  },
+  "logReview": {
+    "scope": "retained JSON node logs only; warnings retained, not suppressed; planned validator outages separated by time",
+    "stage": "superfast-stage-stable12-soak-20261026-005336-e2e9074f",
+    "healthyWindow": {
+      "from": "2026-10-25T16:54:27.300Z",
+      "to": "2026-10-25T17:04:27.672Z"
+    },
+    "healthyCounts": {
+      "WARN": 141,
+      "ERROR": 0
+    },
+    "parseFailures": 0,
+    "files": [
+      {
+        "path": "logs/node1/node.log",
+        "sha256": "d0067c2c5048cc54c4152b358c1d21af95fd70fda351ce65c4309039f1e4adfb",
+        "records": 11710,
+        "first": "2026-10-26T01:05:40.4059358+08:00",
+        "last": "2026-10-26T01:16:43.5076455+08:00"
+      },
+      {
+        "path": "logs/node1/node.log.20261025T170540.408612200Z.1",
+        "sha256": "a111c0a5804e752f67449f109421467d0e978ed1d5885fb90e4593e55e3e5ca1",
+        "records": 21042,
+        "first": "2026-10-26T00:53:36.9744355+08:00",
+        "last": "2026-10-26T01:05:40.3665825+08:00"
+      },
+      {
+        "path": "logs/node2/node.log",
+        "sha256": "53255b083768fef94725be2f621bf6b4bd8a4d9fddffa1179a1143f8c08c9ee2",
+        "records": 11598,
+        "first": "2026-10-26T01:05:45.3566468+08:00",
+        "last": "2026-10-26T01:16:43.5055605+08:00"
+      },
+      {
+        "path": "logs/node2/node.log.20261025T170545.360426400Z.1",
+        "sha256": "82d258509381f9b7c2f343f30546e21622c395471bbd10bdd851ba6779edf67f",
+        "records": 21069,
+        "first": "2026-10-26T00:53:37.4282116+08:00",
+        "last": "2026-10-26T01:05:45.2815613+08:00"
+      },
+      {
+        "path": "logs/node3/node.log",
+        "sha256": "a543487ab0e19ba91b651eb00d6a2b36005ba9f25f6334fcae04a1e3bcdfacf4",
+        "records": 11548,
+        "first": "2026-10-26T01:05:47.2727321+08:00",
+        "last": "2026-10-26T01:16:43.5055605+08:00"
+      },
+      {
+        "path": "logs/node3/node.log.20261025T170547.274783600Z.1",
+        "sha256": "67b1da0a3dd9fbd1db5ac06d6346c41beb43c3ae7fa64a62da7e629d5911eddb",
+        "records": 21029,
+        "first": "2026-10-26T00:53:37.8381046+08:00",
+        "last": "2026-10-26T01:05:47.233411+08:00"
+      },
+      {
+        "path": "logs/node4/node.log",
+        "sha256": "52eb6b4204a689f63660fcd7d1c1ad055763b1c5ef4a43943eff1f940a131a72",
+        "records": 11427,
+        "first": "2026-10-26T01:05:52.1897008+08:00",
+        "last": "2026-10-26T01:16:43.5060714+08:00"
+      },
+      {
+        "path": "logs/node4/node.log.20261025T170552.191339200Z.1",
+        "sha256": "8bbb185cc9a3f92e74b47938dfbaefa189e986d7174010a670e0266c9f868f9f",
+        "records": 20994,
+        "first": "2026-10-26T00:53:38.5837227+08:00",
+        "last": "2026-10-26T01:05:52.1897008+08:00"
+      },
+      {
+        "path": "logs/observer-recovery/node.log",
+        "sha256": "02a8a624bb5a83281366f8c9056831f540b767434b04ab04fd98fb1e223c199e",
+        "records": 22385,
+        "first": "2026-10-26T01:07:37.3837567+08:00",
+        "last": "2026-10-26T01:16:43.5060714+08:00"
+      },
+      {
+        "path": "observer-profile/data/chains/BHo5rTQRDZkDcFHazcGCJM3uqg7dseCNzFmjrRD94auW/undefined/node.log",
+        "sha256": "9dc240611232c5542bfc72fa8ab6f7ad5933518c49bac7e88b7672f29c30a9cc",
+        "records": 5445,
+        "first": "2026-10-26T00:53:42.8263261+08:00",
+        "last": "2026-10-26T01:06:05.2793735+08:00"
+      }
+    ],
+    "groups": [
+      {
+        "level": "WARN",
+        "category": "posnode liveness gate degraded",
+        "count": 69,
+        "healthyCount": 0,
+        "first": "2026-10-26T00:53:37.1666776+08:00",
+        "last": "2026-10-26T01:11:39.9713111+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "p2p peer dial backoff updated",
+        "count": 80,
+        "healthyCount": 22,
+        "first": "2026-10-26T00:53:37.2985455+08:00",
+        "last": "2026-10-26T01:11:39.022901+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "p2p slow protocol handler",
+        "count": 88,
+        "healthyCount": 47,
+        "first": "2026-10-26T00:54:01.975863+08:00",
+        "last": "2026-10-26T01:15:38.6556243+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "relay_route_missing",
+        "count": 135,
+        "healthyCount": 0,
+        "first": "2026-10-26T00:54:00.5263098+08:00",
+        "last": "2026-10-26T00:54:23.9221275+08:00"
+      },
+      {
+        "level": "ERROR",
+        "category": "HotStuff-2 tick failed",
+        "count": 10,
+        "healthyCount": 0,
+        "first": "2026-10-26T00:54:17.5804955+08:00",
+        "last": "2026-10-26T01:11:39.0255271+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "gossip_recent_blockhash_rejected",
+        "count": 79,
+        "healthyCount": 72,
+        "first": "2026-10-26T00:53:44.1059782+08:00",
+        "last": "2026-10-26T01:04:00.7006593+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "p2p protocol job failed",
+        "count": 2,
+        "healthyCount": 0,
+        "first": "2026-10-26T01:04:27.7724705+08:00",
+        "last": "2026-10-26T01:04:27.7730713+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "p2p protocol queue rejected message",
+        "count": 20,
+        "healthyCount": 0,
+        "first": "2026-10-26T01:10:19.6713706+08:00",
+        "last": "2026-10-26T01:10:19.6730157+08:00"
+      },
+      {
+        "level": "WARN",
+        "category": "p2p message rejected",
+        "count": 20,
+        "healthyCount": 0,
+        "first": "2026-10-26T01:10:19.6713706+08:00",
+        "last": "2026-10-26T01:10:19.6730157+08:00"
+      }
+    ]
+  },
+  "contracts": {
+    "reference": {
+      "stage": "superfast-stage-stable12-contract-20261026-005159-73938b22",
+      "file": "contract-security-acceptance.json",
+      "sha256": "43404fa1341752e8c3ccfecb20d17b08fd686c88a4c9e2de8f78ede026136c2d"
+    },
+    "cases": {
+      "erc20": {
+        "passed": true,
+        "transactions": 13,
+        "deployments": 1,
+        "features": {
+          "erc20_metadata_transfer_approve_transferFrom_supply_and_reverts": true
+        }
+      },
+      "contracts": {
+        "passed": true,
+        "transactions": 34,
+        "deployments": 10,
+        "features": {
+          "fundraiser_donation_payment": true,
+          "market_atomic_token_and_native_payment": true,
+          "native_airdrop_backed_withdrawal_and_fee_conservation": true,
+          "native_airdrop_contract_chain_campaign_recipient_bound_claim": true,
+          "native_vesting_matured_test_schedule_only": true,
+          "nft_transfer": true,
+          "reward_authorized_claim": true,
+          "rwa_nft_approved_transfer": true,
+          "rwa_share_approved_transfer": true,
+          "stablecoin_declared_reserve_issue_transfer": true,
+          "token_transfer": true
+        }
+      },
+      "managedReopen": {
+        "passed": true,
+        "transactions": 47,
+        "replicas": 4,
+        "finalizedHeightBefore": 108,
+        "canonicalReceiptsAndRootsUnchanged": true
+      }
+    },
+    "ownedNodesStoppedAndPortsReleased": true
+  },
+  "wallet": {
+    "reference": {
+      "stage": "superfast-stage-wallet-stable12-20261026-005223-73938b22",
+      "file": "wallet-acceptance.json",
+      "sha256": "79428a75d3929890dfbcd35bed1965f44678a610ca35ab4d337fa2f988683c56"
+    },
+    "transactions": 23,
+    "checks": {
+      "realHistoryPagination": true,
+      "publicReceiveQR": true,
+      "coreRejectsTamperedSignature": true,
+      "authenticatedExternalSubmissionAndNoHttpLocalSigning": true,
+      "reopenRecoversIDsWithoutResending": true,
+      "allValidatorsReopenSameLedgerAndReceipts": true,
+      "allOwnedProcessesStoppedAndPortsReleased": true
+    },
+    "external": {
+      "runtime": "@metamask/snaps-jest 10.2.2 / official SES",
+      "publicKey": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+      "signature": "42VYX7rGiHpS4vvBUGrM1tkmUzHjnDJ6qiXvc6jzLxWat9d72wVRCxuDyfdZVuF7YBGGPHnmSK6C29c1Sbeq6iL9",
+      "amountLamports": "1",
+      "feeLamports": "5000",
+      "blockhash": "122uygpW8mA4XtKgENzfMbc8Ny8VWo6BmFWLepNutz7E",
+      "finalized": true,
+      "browserExtensionTested": false
+    },
+    "realBrowserExtensionRerun": false,
+    "scope": "Fresh loopback validators, random local synthetic wallets, published BIP39 test mnemonic in official MetaMask SES runtime only. No browser extension, installation or public network acceptance."
+  },
+  "artifacts": [
+    {
+      "kind": "Setup",
+      "path": "release/0.2.0-preview.18/windows-x64/superfast-Node-0.2.0-preview.18-Setup-x64.exe",
+      "bytes": 131375701,
+      "sha256": "555b101d1833a82580c214807d96630320de6fd79da894bc421639bbf048f490",
+      "asarSHA256": "05c092f01721a1eaa36c65bbf52929e00fdf4c701ab3ad8b4cb90d5c375d98f2",
+      "coreSHA256": "9ce8ad7f66f703ceef0a5e8b3c5833953f384277b356383a3b53ffcb9e15361a",
+      "payloadFiles": 76,
+      "sourceFilesCompared": 30,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "defaultNetworkUnconfigured": true,
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "kind": "Portable",
+      "path": "release/0.2.0-preview.18/windows-x64/superfast-Node-0.2.0-preview.18-Portable-x64.exe",
+      "bytes": 131194452,
+      "sha256": "6b57c228dd35193a4e5df1d9546235c28c98966ff2ad493e57e4b2b42780a581",
+      "asarSHA256": "05c092f01721a1eaa36c65bbf52929e00fdf4c701ab3ad8b4cb90d5c375d98f2",
+      "coreSHA256": "9ce8ad7f66f703ceef0a5e8b3c5833953f384277b356383a3b53ffcb9e15361a",
+      "payloadFiles": 76,
+      "sourceFilesCompared": 30,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "defaultNetworkUnconfigured": true,
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "arch": "arm64",
+      "path": "release/0.2.0-preview.18/linux-all/superfast-Node-0.2.0-preview.18-Linux-arm64.tar.gz",
+      "bytes": 150147000,
+      "sha256": "d0718540843bcd9700c282ca7f4efb5bae06e833c78c7fe03f55380befd3f69a",
+      "coreSHA256": "7ae075ff1f75bdd0ccbf33e771a660dd1fc7281b7e6e8bc248e8c10e441e8252",
+      "asarSHA256": "05c092f01721a1eaa36c65bbf52929e00fdf4c701ab3ad8b4cb90d5c375d98f2",
+      "payloadFiles": 74,
+      "executablePermissionsVerified": true,
+      "sourceFilesCompared": 30,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "arch": "x64",
+      "path": "release/0.2.0-preview.18/linux-all/superfast-Node-0.2.0-preview.18-Linux-x64.tar.gz",
+      "bytes": 149276308,
+      "sha256": "ea820106f5f8721c8947f683a60bcf6d722aeb707f1039a26bf46c02eca868f3",
+      "coreSHA256": "50b61ed9b08e51845bbb6112d6042ce6d17365ce44c7a5250b4370aca27c1a61",
+      "asarSHA256": "05c092f01721a1eaa36c65bbf52929e00fdf4c701ab3ad8b4cb90d5c375d98f2",
+      "payloadFiles": 74,
+      "executablePermissionsVerified": true,
+      "sourceFilesCompared": 30,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "noRuntimeDataIncluded": true
+    }
+  ],
+  "snap": {
+    "version": "0.1.1",
+    "packageName": "@superfast/native-wallet-snap",
+    "localChecksPassed": true,
+    "publicReleaseReady": false,
+    "notPublished": true,
+    "blockers": [
+      {
+        "field": "npmOwnershipConfirmed",
+        "required": "npm scope ownership"
+      },
+      {
+        "field": "publicSourceURL",
+        "required": "public readable source"
+      },
+      {
+        "field": "repositoryURL",
+        "required": "owner-confirmed repository"
+      },
+      {
+        "field": "auditedCommit",
+        "required": "audited source revision"
+      },
+      {
+        "field": "approvedAuditor",
+        "required": "approved third-party audit"
+      },
+      {
+        "field": "auditReportURL",
+        "required": "public audit report"
+      },
+      {
+        "field": "supportContact",
+        "required": "support contact"
+      },
+      {
+        "field": "escalationContactConfirmed",
+        "required": "escalation contact"
+      },
+      {
+        "field": "npmPublished",
+        "required": "exact npm version publication"
+      },
+      {
+        "field": "allowlistedVersion",
+        "required": "MetaMask protected-permission allowlist approval"
+      }
+    ],
+    "requirePublicReadyGateRejected": true,
+    "publicGateLogSHA256": "82ae18aa7255fe68bb6b19bb3fdcc2a4e01c27fd874dcfa9524d0b3de74407a4",
+    "archive": "release/0.2.0-preview.18/snap-candidate/superfast-native-wallet-snap-0.1.1.tgz",
+    "archiveSHA256": "11627edcec8fc43a2a659044bdb54c02bc86cc6858da90700767369bd8328e6b",
+    "bundleSHA256": "f876a1794a0fbbcb1313bcaa5ae416733746a900dea8b3b16c8996c10331c9dd"
+  },
+  "originalLongRun": {
+    "stage": "superfast-stage-stability24h-20261025-164659-c531bca9",
+    "phase": "running",
+    "plannedEndAt": "2026-10-26T08:47:00.026Z",
+    "samples": 3060,
+    "lastSampleAt": "2026-10-25T17:17:16.403Z",
+    "workload": {
+      "type": "4 real signed transfers every 5 minutes",
+      "batches": 102,
+      "transactions": 408,
+      "failures": 0
+    },
+    "activeIssues": [
+      {
+        "code": "owned_process_exited",
+        "node": "xiaomi-termux"
+      },
+      {
+        "code": "rpc_unavailable",
+        "node": "xiaomi-termux"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "node1",
+        "kind": "validator",
+        "processExited": false,
+        "finalizedHeight": "126863"
+      },
+      {
+        "id": "node2",
+        "kind": "validator",
+        "processExited": false,
+        "finalizedHeight": "126863"
+      },
+      {
+        "id": "node3",
+        "kind": "validator",
+        "processExited": false,
+        "finalizedHeight": "126863"
+      },
+      {
+        "id": "node4",
+        "kind": "validator",
+        "processExited": false,
+        "finalizedHeight": "126863"
+      },
+      {
+        "id": "xiaomi-termux",
+        "kind": "follower",
+        "processExited": true,
+        "finalizedHeight": null
+      }
+    ],
+    "originalBinariesAndProcessesPreserved": true,
+    "disconnectedPhoneNotRestored": true,
+    "oldRelayWarningsNotFixedInRunningBinary": true
+  },
+  "notValidated": [
+    "20k native/10k mixed not achieved; delivery gate waived",
+    "8 validators",
+    "WAN and multi-host availability",
+    "24h stable candidate",
+    "single uninterrupted full cold observer catch-up within90s or300s; original failed and supplemental recovery reused saved progress",
+    "full600s rerun with final300s observer deadline",
+    "current Linux native core/GUI execution",
+    "Windows installer/upgrade/uninstaller GUI",
+    "ordinary MetaMask successful install and transaction",
+    "other mainstream wallet adapters",
+    "full Ethereum transaction/account/RPC compatibility",
+    "production security audit and unresolved Go toolchain/dependency advisories"
+  ]
+}

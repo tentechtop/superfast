@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "phases": [
+    {
+      "phase": "create",
+      "exitCode": 0,
+      "result": "PASS",
+      "electron": "29.4.6",
+      "tests": [
+        "source-built-background-ready",
+        "fresh-profile-not-booted",
+        "user-password-boot",
+        "private-key-import",
+        "mnemonic-create-and-derive",
+        "lock",
+        "wrong-password-rejected",
+        "unlock-restores-accounts",
+        "password-change-restores-accounts",
+        "original-extension-page-renders"
+      ],
+      "guiInteractionTested": false,
+      "externalNetworkAllowed": false
+    },
+    {
+      "phase": "restore",
+      "exitCode": 0,
+      "result": "PASS",
+      "electron": "29.4.6",
+      "tests": [
+        "process-restart-preserves-vault",
+        "restart-requires-password",
+        "old-password-still-rejected"
+      ],
+      "guiInteractionTested": false,
+      "externalNetworkAllowed": false
+    }
+  ],
+  "fixtureRemoved": true,
+  "guiInteractionTested": false
+}

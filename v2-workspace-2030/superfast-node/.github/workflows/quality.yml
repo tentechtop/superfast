@@ -1,0 +1,22 @@
+name: Source quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.12'
+          cache: true
+      - run: go mod verify
+      - run: test -z "$(gofmt -l $(git ls-files '*.go'))"
+      - run: go run ./tools/sourceaudit -max-file-lines 2000
+      - run: go vet ./...
+      - run: go test ./... -count=1 -skip '^TestHotStuff2NativeLatencyProfileOffline$' -timeout 10m
+      - run: go test -race ./internal/chainsync ./internal/outbound ./internal/replayqueue ./blockchain -count=1
+      - run: go test -race ./consensus ./internal/posnode ./p2p -run 'TestDefaultExecutionWorkersRespectRuntimeCPUBudget|TestHotStuff2ActorReplay|TestHotStuff2Schedule|TestHotStuff2Outbound|TestHotStuff2ProposalDoesNotReset|TestProcessMemory|TestHostlessNode|TestHotStuff2Metrics' -count=1
+      - run: go test -race ./architecture ./p2p ./internal/lifecycle ./internal/txpool ./utils ./rpc/... ./internal/strictjson ./internal/rpcnode ./internal/posnode -run 'TestNodeHas|TestBroadcastReports|TestGroup|TestScope|TestPool|TestRotation|TestRetention|TestLogging|TestLogger|TestRequest|TestReceipt|TestWorker|TestNodeRPCPort|TestAccessLog|TestNotifications|TestBatchSeparates|TestRejectUnbound|TestExactNative|TestSignedSubmission|TestValidatorPairing|TestHotStuff2NativeSolidity|TestDecode|TestCaseAliases|TestGateway' -count=1
+      - run: go build -trimpath ./cmd/superfast-node

@@ -1,0 +1,166 @@
+{
+  "date": "2026-10-17",
+  "complete": true,
+  "scope": "Current working-tree version after native privacy removal only; no before/after comparison.",
+  "chain_id": "superfast-stage-20261017-103233-2a2d6bd2",
+  "git_head": "995ce194e648e77f136ba6d1502167215f09a973",
+  "working_tree_modified": true,
+  "node_binary_sha256": "31b621d3788b6a5e55f0084105980ac7adc8038e68217e160482e4d3f5db4b2e",
+  "test_binary_sha256": "186f655a36f7fac6d8539445972b52addfcf9e1bfc08ec3fc5be29b192b8bb39",
+  "stage_driver_sha256": "a9539b32673074df1bedaeb0c5c3a8539d9a4724e9e764211e137b15fc3a66d0",
+  "build": "Go 1.25.12/windows/amd64/CGO=0; stage node without trimpath, offline test with trimpath; built before performance and no concurrent compilation/heavy regression during measurement.",
+  "quality": {
+    "packages": 46,
+    "passed_test_packages": 41,
+    "packages_without_tests": 5,
+    "passed_test_cases_including_subtests": 1772,
+    "skipped_test_cases": 0,
+    "evidence": "../privacy-removal-20261017.json",
+    "race_ran": false
+  },
+  "live": {
+    "duration_seconds": 90.0668244,
+    "topology": "four local processes over authenticated TCP loopback; not WAN",
+    "all_blocks": {
+      "blocks": 354,
+      "transactions": 162,
+      "p50_ms": 296,
+      "p95_ms": 402,
+      "p99_ms": 449,
+      "max_ms": 479,
+      "over_1s": 0
+    },
+    "transaction_bearing_blocks": {
+      "blocks": 129,
+      "transactions": 162,
+      "p50_ms": 306,
+      "p95_ms": 404,
+      "p99_ms": 442,
+      "max_ms": 479,
+      "over_1s": 0
+    },
+    "four_canonical_histories_equal": true,
+    "measurement": "Block timestamp to first observation that all four nodes finalized it; includes RPC polling/query overhead. This window includes idle blocks; transaction-bearing blocks are also reported separately. Not transaction submission latency or maximum TPS."
+  },
+  "workloads": {
+    "signed_transfers": 128,
+    "transfers_all_four_finalized": true,
+    "transfers_batch_seconds": 26.5682854,
+    "contract_transactions": 34,
+    "child_deployments": 10,
+    "contracts_workflow_seconds": 22.6913531,
+    "independently_verified_receipts_on_each_node": 34,
+    "distinct_evm_events": 32,
+    "batch_time_includes": "Serial client submit, head/preflight/finality RPC polling, state/code/receipt validation; not maximum chain throughput or single opcode execution time."
+  },
+  "resource_summary": [
+    {
+      "logical_growth_bytes": 13328941,
+      "peak_working_set_bytes": 69369856.0,
+      "samples": 34,
+      "final_storage": {
+        "files": 14,
+        "logical_file_bytes": 33763836
+      },
+      "peak_go_heap_alloc_bytes": 32676712.0,
+      "peak_private_commit_bytes": 61710336.0,
+      "index": 1,
+      "mean_cpu_percent_of_8": 0.8314105594092379
+    },
+    {
+      "logical_growth_bytes": 13241630,
+      "peak_working_set_bytes": 69038080.0,
+      "samples": 34,
+      "final_storage": {
+        "files": 14,
+        "logical_file_bytes": 33769901
+      },
+      "peak_go_heap_alloc_bytes": 30986552.0,
+      "peak_private_commit_bytes": 61521920.0,
+      "index": 2,
+      "mean_cpu_percent_of_8": 0.7710056758193983
+    },
+    {
+      "logical_growth_bytes": 13417738,
+      "peak_working_set_bytes": 69738496.0,
+      "samples": 34,
+      "final_storage": {
+        "files": 14,
+        "logical_file_bytes": 33800992
+      },
+      "peak_go_heap_alloc_bytes": 32587984.0,
+      "peak_private_commit_bytes": 62554112.0,
+      "index": 3,
+      "mean_cpu_percent_of_8": 0.7361985245683014
+    },
+    {
+      "logical_growth_bytes": 13453147,
+      "peak_working_set_bytes": 71335936.0,
+      "samples": 34,
+      "final_storage": {
+        "files": 14,
+        "logical_file_bytes": 33794651
+      },
+      "peak_go_heap_alloc_bytes": 30741232.0,
+      "peak_private_commit_bytes": 63373312.0,
+      "index": 4,
+      "mean_cpu_percent_of_8": 0.744791770564033
+    }
+  ],
+  "resource_limits": "Host i9-13900HX, 24 physical cores/32 logical, about 64 GiB physical RAM; four shared-host processes, each GOMAXPROCS=8/GOMEMLIMIT=10GiB soft limit. No exclusive 8-core/16GiB isolation. CPU means normalized to 8; light workload only.",
+  "offline_latency": {
+    "blocks": 32,
+    "empty_blocks": 16,
+    "blocks_with_64_signed_transfers": 16,
+    "one_way_model_delay_ms": 50,
+    "p50_ms": 561.54,
+    "p95_ms": 687.16,
+    "p99_ms": 754.9838,
+    "max_ms": 754.9838,
+    "over_1s": 0,
+    "one_second_assertion_enabled": true,
+    "measurement": "Model transport plus actual serial CPU/IO on four durable ledgers; separate from benchmark and live monitor, not WAN or live SLO.",
+    "environment": {
+      "GOMAXPROCS": "8",
+      "GOMEMLIMIT": "10GiB",
+      "SUPERFAST_PROFILE_BLOCKS": "32",
+      "SUPERFAST_ENFORCE_1S": "1"
+    }
+  },
+  "native_block_benchmark": {
+    "repeats": 3,
+    "blocks_per_repeat": 32,
+    "median_ms_per_block": {
+      "0": 272.998506,
+      "64": 470.591422
+    }
+  },
+  "stage_stopped_and_ports_released": true,
+  "not_tested": [
+    "comparison against privacy-enabled version",
+    "maximum sustained TPS or saturation",
+    "WAN or multi-host finality",
+    "dedicated 8-core/16GiB hardware",
+    "long-duration pressure or production readiness",
+    "current fault/restart/catchup/race tests"
+  ],
+  "evidence_sha256": {
+    "contracts.json": "6bc76608b1cbb40a674f91ca522ddc2d829d36cc84df1157f20ca4d983694f06",
+    "hardware.json": "28b5711deb15f3fb27c13389cb1ab0fea8be7eb8ea4c79cb86dd7692dfb1f0bc",
+    "monitor.json": "9cbf21c9cf1bdddd5001361eebb5b413f4e69bb251c4d21bfc1e1b9bbb303d7e",
+    "native-block-benchmark.json": "a5fb467671c7ef9a893cf8ea4406f0469890c6ff1fff284fdc15bcf89cd4dd12",
+    "native-block-benchmark.txt": "07136aa28b1a6b031cf223cc96a222c5274cdd30f8092b258df741cc0041f06d",
+    "node-build-info.txt": "dfc964c1a76dc164c47a16d0fe615ebcc28c0683dcee17393e3faea798fb92ca",
+    "offline-latency.json": "26117e20244f15f3dcb85e37498ef387aae1da09d05cf5fa5c26d09b77a7cfce",
+    "offline-latency.txt": "c820d417939316b658e0007c299116c9614e0cc255e0b0d6d6c36777d7ab07c2",
+    "quality-result.json": "ca1c4dd266f16657f99e6f895fd89d59e4b9912b83e5883096c36303cccdf509",
+    "receipts-current.json": "87810abb10862e221202c0f608ab941ae4a6e96d446acb84b1a39c1b70516c42",
+    "resources.json": "f855b225e242520e4631cf236027b8ba2a79ee47491cd640a38262e64af339f9",
+    "source-inputs.json": "f5fbfcd6648274f0e72a85db14d4c63fdc3891972c00eab5f40527a657cf6d83",
+    "startup.json": "f0af4504c10a70514a14393dec28fed79adde6e6e90e5b4515107dd9e0beb894",
+    "stopped.json": "220a770e1c9ffdccd20937998f407deeba645fb822246c047fce2297881faeec",
+    "transfers.json": "aef010c52fbc4cda3652fdb2ff83940d50dfde5daae66ffdd2e1a277edd2a944",
+    "verify-current-receipts.py": "fd02d4b5412bf771060a540c16e37b22052bab1b52dde153e32ba46bf088ff45",
+    "workload-exits.json": "67c121fcde48ce0c034c7eb6e77ece2d2210aa97c3878f06d9f340b13bb1b75c"
+  }
+}

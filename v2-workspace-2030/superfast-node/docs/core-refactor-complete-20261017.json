@@ -1,0 +1,667 @@
+{
+  "verified_at": "2026-10-17T13:54:51.749087+08:00",
+  "parent_commit": "25ce79c35751810989eebcc2cd3bcdece9df568c",
+  "tested_source_tree": "66783e0ef590581676f70039d7f7441516c7b696",
+  "scope": "Complete the existing consensus application, read-only committee, storage-port and retired-runtime refactor; repair independent-checkout API wiring",
+  "quality": {
+    "complete": true,
+    "started_at": "2026-10-17T05:39:52.6803798+00:00",
+    "finished_at": "2026-10-17T05:42:34.2440548+00:00",
+    "go_toolchain": "go1.25.12",
+    "cgo_enabled": false,
+    "packages": 51,
+    "format_passed": true,
+    "module_integrity_passed": true,
+    "source_structure_passed": true,
+    "vet_passed": true,
+    "functional_tests_ran": true,
+    "functional_tests_passed": true,
+    "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+    "binary_sha256": "944391DFFCD2BEA3D36965FE448A6EF5D8005E302AFD7BB762510F87BE6F421C"
+  },
+  "functional_tests": {
+    "passed_tests_including_subtests": 1709,
+    "failed_events": 0,
+    "skipped_tests": 0,
+    "passed_package_names": [
+      "superfast-node/architecture",
+      "superfast-node",
+      "superfast-node/contracts/airdrop",
+      "superfast-node/cmd/wallet",
+      "superfast-node/codec/borsh",
+      "superfast-node/contracts/templates",
+      "superfast-node/internal/lifecycle",
+      "superfast-node/database/pebble",
+      "superfast-node/cmd/airdrop-manifest",
+      "superfast-node/internal/outbound",
+      "superfast-node/internal/committeeview",
+      "superfast-node/internal/chainsync",
+      "superfast-node/internal/bootstrapnode",
+      "superfast-node/cmd/evm-template",
+      "superfast-node/database/leveldb",
+      "superfast-node/internal/consensusapp",
+      "superfast-node/internal/architecture",
+      "superfast-node/internal/replayqueue",
+      "superfast-node/p2p/peerstore",
+      "superfast-node/internal/strictjson",
+      "superfast-node/internal/poswire",
+      "superfast-node/programs/treasurybudget",
+      "superfast-node/database",
+      "superfast-node/internal/txpool",
+      "superfast-node/programs/system",
+      "superfast-node/programs/shielded",
+      "superfast-node/programs/bpfloader",
+      "superfast-node/programs/stake",
+      "superfast-node/schema",
+      "superfast-node/rpc/client",
+      "superfast-node/programs/vm",
+      "superfast-node/rpc",
+      "superfast-node/internal/rpcnode",
+      "superfast-node/structure",
+      "superfast-node/mobile/shieldedmobile",
+      "superfast-node/utils",
+      "superfast-node/zk",
+      "superfast-node/blockchain",
+      "superfast-node/vm",
+      "superfast-node/runtime",
+      "superfast-node/shielded",
+      "superfast-node/p2p",
+      "superfast-node/consensus",
+      "superfast-node/internal/posnode"
+    ],
+    "packages_without_test_files": 7
+  },
+  "race_tests": {
+    "passed_tests_including_subtests": 666,
+    "failed_events": 0,
+    "skipped_tests": 0,
+    "passed_package_names": [
+      "superfast-node/blockchain",
+      "superfast-node/internal/outbound",
+      "superfast-node/internal/lifecycle",
+      "superfast-node/internal/committeeview",
+      "superfast-node/internal/chainsync",
+      "superfast-node/internal/consensusapp",
+      "superfast-node/database",
+      "superfast-node/internal/strictjson",
+      "superfast-node/internal/replayqueue",
+      "superfast-node/internal/txpool",
+      "superfast-node/rpc/client",
+      "superfast-node/rpc",
+      "superfast-node/p2p/peerstore",
+      "superfast-node/utils",
+      "superfast-node/p2p",
+      "superfast-node/internal/posnode"
+    ],
+    "packages_without_test_files": 0
+  },
+  "race_scope": {
+    "packages_complete": 16,
+    "node_scope": "Concurrency boundaries: actor/replay ownership, pairing, worker lifecycle/shutdown, query/routing views and failure handling",
+    "node_root_cases_passed": [
+      "TestNativeTransactionRoutingUsesPublishedViewsBeyondEconomicEpoch",
+      "TestNormalizeNodeConfigAllowsBootstrapPairingWithoutGenesis",
+      "TestValidatorPairingDefaultOnlyForFullNonValidator",
+      "TestConsensusStatusExposesLayerWeightAndStakeBuckets",
+      "TestGetConsensusStatusRPC",
+      "TestConsensusStatusZerosEffectiveStakeForJailedLocalValidator",
+      "TestNodeAppManifestPreservesParametersAndPairingUpgrade",
+      "TestNormalizeNodeConfigEnablesFullNodeDiscoveryAndWalletPairing",
+      "TestNormalizeNodeConfigRejectsWalletPairingOnBootstrapCoordinator",
+      "TestHotStuff2ActorReplayFairnessAndCancellation",
+      "TestWorkerShutdownClosesAdmissionAndWaits",
+      "TestWorkerAdmissionConcurrentWithShutdown",
+      "TestLivenessGateWaitsWhenReachableStakeBelowQuorum",
+      "TestLivenessGateRecoversWhenReachableStakeMeetsQuorum",
+      "TestLivenessGateRequiresStakeStrictlyAboveTwoThirds",
+      "TestLivenessGateAllowsOneOnlineValidatorWithStakeSupermajority",
+      "TestLivenessGateEightValidatorsFaultRecoveryTwice",
+      "TestLivenessQuorumStabilizationResetsWhenReachableSetChanges",
+      "TestLivenessRequiredStakeHandlesBoundaries",
+      "TestConstructorRejectsLegacyRuntimeBeforeOpeningResources",
+      "TestNodeOwnershipSignedAttacksFailClosed",
+      "TestNodeOwnershipConcurrentFirstBindingAndFreshNonce",
+      "TestPairingActivationRejectsCanceledOrStoppedAdmission",
+      "TestPairingCanceledActivationPrecedesConfigurationIO",
+      "TestPairingPreparedActivationCanceledWhileTransitionQueued",
+      "TestPairingPreparedActivationAlreadyCanceledClosesOnlyUnadoptedResources",
+      "TestPairingAdmittedActivationIsIncludedInWorkerDrain",
+      "TestPairingListenerShutdownSharesActivationTransitionLock",
+      "TestProtocolPartitionKeyRejectsMalformedPayload",
+      "TestHostlessNodeReportsProcessRuntimeMetrics",
+      "TestApplicationFailureAdapterReachesSupervisor",
+      "TestShieldedCallRPCAndMempoolKeepPaidFailure",
+      "TestReadOnlyRoutingDoesNotAdvanceGlobalEpoch",
+      "TestValidatorPairingCompletesAndWritesValidatorConfig",
+      "TestValidatorPairingCompletesBootstrapJoinConfig",
+      "TestBootstrapPairingAutoActivationEligibility",
+      "TestBootstrapPairingActivationFailureIsQueryable",
+      "TestValidatorPairingWritesQRCodeAssets",
+      "TestValidatorPairingRejectsBadToken",
+      "TestValidatorPairingRejectsBelowMinimumStake",
+      "TestValidatorPairingRejectsMissingRegistrationTransaction",
+      "TestValidatorPairingRejectsMismatchedRegistrationTransaction"
+    ],
+    "broad_node_batch_stopped": true,
+    "broad_node_batch_note": "Serial 160-block/20-epoch synchronization already passed in full functional tests. Stop the expensive instrumented serial batch; final race summary includes all 15 completed packages and the separately passed node concurrency boundary suite. No detected data races were discarded."
+  },
+  "race_compiler": "gcc.exe (Rev5, Built by MSYS2 project) 16.1.0",
+  "go_build_all_passed": true,
+  "node_entry_build_passed": true,
+  "full_node_build_passed": true,
+  "profile": {
+    "gomaxprocs": 8,
+    "blocks": 32,
+    "enforce_one_second": true,
+    "metrics": "hotstuff2_driver_test.go:653: 32 blocks (16 empty + 16 x 64 signed transfers), four durable ledgers, 50ms one-way model + all serial local build/execution/signature/commit CPU and IO: p50=588.7749ms p95=718.0322ms p99=757.6629ms max=757.6629ms over1s=0/32; modeled, not a live network SLO",
+    "scope": "Offline four-ledger model, not a live network measurement"
+  },
+  "source_files_matching_export_and_worktree": 619,
+  "api_resolution": {
+    "GenesisHash": "Use validated node configuration for genesis parent recognition",
+    "View_and_Latency": "Driver delegates lock-free read projections to consensusapp.Service",
+    "epochSnapshots_and_leaderSchedules": "Consensus service owns history and schedules; routing reads committeeview",
+    "retired_recovery_and_activation_RPC": "Remove obsolete registration and runtime handlers, retaining offline codecs only",
+    "rebind": "Explicit infrastructure binding handoff guarded by the pairing lifecycle",
+    "undriver": "Use the application driver's transport port",
+    "historical_test_references": "Migrate active behavior tests to owned application ports; retire old execution-only tests with recorded hashes"
+  },
+  "file_actions": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "worktree_sha256": "bf874f21d519ded7e2b167b6b1e2dce7064c81e04c050bc2e48ef7ed4891462d"
+    },
+    {
+      "path": "docs/architecture-cleanup-20261017.json",
+      "action": "added",
+      "worktree_sha256": "cd7cb7a486d21eb2587d53d264f43d8f81cfa90a793060ad46daa080e4d059d2"
+    },
+    {
+      "path": "docs/node-architecture-cleanup-20261017.json",
+      "action": "modified",
+      "worktree_sha256": "117934ecf4505cc9bde7257dbdb044bf0d38978522dbd7466da5ce6a6144d1d1"
+    },
+    {
+      "path": "docs/node-test-cleanup-20261017.json",
+      "action": "added",
+      "worktree_sha256": "8d7317f7269de746f7e0844245faddda233e4faa3fc6abab9725fc7e9cc0047a"
+    },
+    {
+      "path": "docs/refactor-audit.md",
+      "action": "modified",
+      "worktree_sha256": "d52e72e855acd70b1c9caf2ab1f7be5367eb6740f877be88f91932b91863d6b0"
+    },
+    {
+      "path": "docs/verification-workflow.md",
+      "action": "modified",
+      "worktree_sha256": "a7ce67826be91617bb648503a641520ee62cef3b06d0f888b204490d9952d7f5"
+    },
+    {
+      "path": "internal/architecture/runtime_boundaries_test.go",
+      "action": "added",
+      "worktree_sha256": "652273f577dad7744fb5a541c85af5a740138aed750bdca036d16baf247768c7"
+    },
+    {
+      "path": "internal/committeeview/view.go",
+      "action": "added",
+      "worktree_sha256": "61780c3c8e2981622e050e6b253c804cd14e8309827c0b1e4cb8bc23b9d12b4e"
+    },
+    {
+      "path": "internal/committeeview/view_test.go",
+      "action": "added",
+      "worktree_sha256": "7a4714aa6f3229f48fdf5a560b13b060600a98daa7f15a93e4b765fa5613b3c6"
+    },
+    {
+      "path": "internal/consensusapp/application.go",
+      "action": "modified",
+      "worktree_sha256": "6111a89d8d4ef84bcc002a7407fb1b37f2fdae78f1f1e124a20adfc968eab882"
+    },
+    {
+      "path": "internal/consensusapp/fixture_test.go",
+      "action": "added",
+      "worktree_sha256": "9bce68be332819339dc6536ad0f7fa2eb782989529cef6ffd8b2c47bca09447b"
+    },
+    {
+      "path": "internal/consensusapp/outbound.go",
+      "action": "modified",
+      "worktree_sha256": "c1c32d7f622da5e92aa735a6b4e77faf305acddbf923eb0f8668fd06635f8c6f"
+    },
+    {
+      "path": "internal/consensusapp/outbound_test.go",
+      "action": "added",
+      "worktree_sha256": "f6b5484b7dadf78cd779166e7616a6c4a199eaffd740dfa398297027f33bed2c"
+    },
+    {
+      "path": "internal/consensusapp/ownership_test.go",
+      "action": "added",
+      "worktree_sha256": "056c1b70eea7c4857a3f5b3397c9a602cc37a64486d8f578740ad5cd3cc8c9d8"
+    },
+    {
+      "path": "internal/consensusapp/schedule_test.go",
+      "action": "added",
+      "worktree_sha256": "d50c4b03c72ed1c23fea7040593db0319a9abee62870c9ad134023d58f4f68ea"
+    },
+    {
+      "path": "internal/consensusapp/service.go",
+      "action": "modified",
+      "worktree_sha256": "e0e7f644c1a0b65f3e479b918bafbb484b1c44742e80ffa57f6473f70072d686"
+    },
+    {
+      "path": "internal/consensusapp/sync.go",
+      "action": "modified",
+      "worktree_sha256": "9c201e6a8745d5d3d77841731005fb6c58e0df119a8561d0e034260228989406"
+    },
+    {
+      "path": "internal/posnode/activation_proofs_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/block_queries.go",
+      "action": "modified",
+      "worktree_sha256": "7aaecad61f1144cf406d97e7688b68ba0fca3354a6cfbbdf6898f19375a17094"
+    },
+    {
+      "path": "internal/posnode/codec.go",
+      "action": "modified",
+      "worktree_sha256": "ed396042241900e37c5b3bb96eb36adb429a9c431f6fb35e79f271c6af8a7f52"
+    },
+    {
+      "path": "internal/posnode/committee_queries_test.go",
+      "action": "added",
+      "worktree_sha256": "33c7bac080414ae0068268fa507067dda7538dc1cd3ee5ad79470b3cb3206974"
+    },
+    {
+      "path": "internal/posnode/config.go",
+      "action": "modified",
+      "worktree_sha256": "9ac339b516ecaf4ef93f69a1efcaab28c48554ad01502eead5b91fe7cbd5aef7"
+    },
+    {
+      "path": "internal/posnode/consensus_mode_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/consensus_status.go",
+      "action": "modified",
+      "worktree_sha256": "14e5918cd1e1045eaffd3d78b589c13bc1c9aa43b1a17846b672747c3da6624e"
+    },
+    {
+      "path": "internal/posnode/consensus_status_test.go",
+      "action": "modified",
+      "worktree_sha256": "30770c92c6bb100b98f6d4a8a183359849b23864a842eae397c4f073d15a26d5"
+    },
+    {
+      "path": "internal/posnode/embedded_test.go",
+      "action": "modified",
+      "worktree_sha256": "854d18891ec72f4dce827431e9799079b2006bb9971658797c8def2b062e1ec5"
+    },
+    {
+      "path": "internal/posnode/emergency_recovery_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/epoch.go",
+      "action": "modified",
+      "worktree_sha256": "d979587b78708acebfcc4499a160ef7548a815d6434565db18120b2fce8a7293"
+    },
+    {
+      "path": "internal/posnode/epoch_snapshot_store_test.go",
+      "action": "modified",
+      "worktree_sha256": "7536696d573775431115319eb874a8f8a22bf17c5dc94f824265252739c0a446"
+    },
+    {
+      "path": "internal/posnode/epoch_transition_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/evidence_pool_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/executor.go",
+      "action": "modified",
+      "worktree_sha256": "65d0923337b2f379c1079db3ac24740ad2375c904d50dee50f7789764714670f"
+    },
+    {
+      "path": "internal/posnode/fault_injection_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/historical_codec_helpers_test.go",
+      "action": "added",
+      "worktree_sha256": "4f139fe8ac6abfc50415a6e20c97f2ad5bfc4927327ceb828ca649ae7b5df7a9"
+    },
+    {
+      "path": "internal/posnode/historical_consensus_types.go",
+      "action": "modified",
+      "worktree_sha256": "1012a4addc04b7211ed99821c690274f5ba47025f1bdb39778a15df6497e3711"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_adapters.go",
+      "action": "added",
+      "worktree_sha256": "e84888dd011220da8a2756957a96cf8735747c1b4d0bd8f09f038164c7790984"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_adversarial_test.go",
+      "action": "modified",
+      "worktree_sha256": "e861839e3fffd0df2d7e57ee73da2b304c16eeb549e6456e5bfa3dd8ba1665cc"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_driver.go",
+      "action": "modified",
+      "worktree_sha256": "f98d88d082d4460c78b09974f1b3b17e25a1ebadcc5feb77df71906b93c3df39"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_driver_test.go",
+      "action": "modified",
+      "worktree_sha256": "05d825c3523747e0a943de8a77a1f9f923c332f01e7f8cc3ccc6786994ad741f"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_native_mutation_stress_test.go",
+      "action": "modified",
+      "worktree_sha256": "b5bc73fd7c8deea99e868c62825acb083cf7bbd6a3bde34db7a39b8a23043628"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_outbound.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/hotstuff2_outbound_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/hotstuff2_recovery_regression_test.go",
+      "action": "modified",
+      "worktree_sha256": "aba3e3e95a7fd619297812a2108165c94aa6d2bdaaf7760411a9a1503b04242c"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_replay_actor_test.go",
+      "action": "modified",
+      "worktree_sha256": "ea2a7bec46d6b52c2ccb83f60e20197ce9335eee41db53de557348eebec57e43"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_schedule_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/hotstuff2_sync.go",
+      "action": "modified",
+      "worktree_sha256": "a29491c78cebbd9be5cc0fcac9e4917553dcb38237aba7fae00b9f7a669d9784"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_sync_fuzz_test.go",
+      "action": "modified",
+      "worktree_sha256": "6275bbe518211b311253bfca2e792040604f1233955aa97ef0ebb6f3d54b7b8a"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_sync_service.go",
+      "action": "modified",
+      "worktree_sha256": "03c8525b6ff942cfa3b6c18bf203b240d0c93e6f729299c7f449d600c7bf373f"
+    },
+    {
+      "path": "internal/posnode/hotstuff2_sync_test.go",
+      "action": "modified",
+      "worktree_sha256": "5e1498f7ca8fe6a9686448c6818488f0ddf3d176262a011978a8795d5a4e1357"
+    },
+    {
+      "path": "internal/posnode/ledger_open.go",
+      "action": "modified",
+      "worktree_sha256": "ddbf9e466f50aad45b04f28badd3f4becbdc414e2a24c138ba99078d736f380b"
+    },
+    {
+      "path": "internal/posnode/lifecycle.go",
+      "action": "modified",
+      "worktree_sha256": "9d0714f95757e088f666269b329ad118e076307b467f6ff91a34a568965619dd"
+    },
+    {
+      "path": "internal/posnode/liveness_gate.go",
+      "action": "modified",
+      "worktree_sha256": "29f8796ae7fcddb0ad95ac42f61d5b3a3bf2c8f3a3f514c27b99929b13434b23"
+    },
+    {
+      "path": "internal/posnode/main.go",
+      "action": "modified",
+      "worktree_sha256": "45f834b642fa223b604f6e592c4a2150839f6a6238cd60676175ebcd5248fdef"
+    },
+    {
+      "path": "internal/posnode/metrics.go",
+      "action": "modified",
+      "worktree_sha256": "c3beea0989a30e20b8c0c90434f13dba6154c567845ff3c98fff90be1d5ebdac"
+    },
+    {
+      "path": "internal/posnode/native_constructor_test.go",
+      "action": "added",
+      "worktree_sha256": "7a1385cbab92ef61a370677bebe723e59ba0e915512097bcd479b9080b725570"
+    },
+    {
+      "path": "internal/posnode/network_protocols.go",
+      "action": "modified",
+      "worktree_sha256": "139037b48e891db3a71332f7dc2cda13f119e49718536a5fcf1e1a5fc56dbab1"
+    },
+    {
+      "path": "internal/posnode/pairing_lifecycle_test.go",
+      "action": "added",
+      "worktree_sha256": "42d367edb47d1fb767ff89ae4f21a9834e6473157bc11ae6d3a2ce5617f3892c"
+    },
+    {
+      "path": "internal/posnode/peer_timeouts.go",
+      "action": "added",
+      "worktree_sha256": "f70bc48298a52648638bae7f79df28151346b4dabc35ec03fb42fec36eeded46"
+    },
+    {
+      "path": "internal/posnode/pos_binary_codec_test.go",
+      "action": "modified",
+      "worktree_sha256": "3abb20378f28baf351aa636be0cee1baae492dda7557cc0dd44e90d54b08e9d2"
+    },
+    {
+      "path": "internal/posnode/prepare_phase_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/proposal_certificate_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/protocol_partition.go",
+      "action": "modified",
+      "worktree_sha256": "3e812b508f92b5c3c73b293fb359f8c2d4a9c5f6de8a644d97970cb4e1b3a1e1"
+    },
+    {
+      "path": "internal/posnode/protocol_partition_test.go",
+      "action": "modified",
+      "worktree_sha256": "976a74b48f48ee2599c89c500345aed5a87ecb0c935ab3239af5e57c0f717ad2"
+    },
+    {
+      "path": "internal/posnode/qc_dedup_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/qc_verify_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/recovery_health_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/round_state_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/route_benchmark_test.go",
+      "action": "modified",
+      "worktree_sha256": "6d8ce26391b18cd6e959b0bd51ad558c2911c21ab06ff43ea7822c9958d9d68b"
+    },
+    {
+      "path": "internal/posnode/route_test.go",
+      "action": "modified",
+      "worktree_sha256": "6205bacd8fd934d60c965c7c990f8f7c5f8fa75589fa5fd7f15b3136ad40bbb0"
+    },
+    {
+      "path": "internal/posnode/rpc_backend.go",
+      "action": "modified",
+      "worktree_sha256": "376f02ee2057bd2e450ec33d69cfd554a91c4367bec0a14ab6b017be6dc421d7"
+    },
+    {
+      "path": "internal/posnode/rpc_server.go",
+      "action": "modified",
+      "worktree_sha256": "71a812484ace6b2b0688372e56c651efe63f7689da71a0cf094810ce339bdfe7"
+    },
+    {
+      "path": "internal/posnode/runtime_metrics_test.go",
+      "action": "modified",
+      "worktree_sha256": "d150a4e9d9482dd3229a6a80a30975cae69b63aae63b994c5936aa9a9ce18cc3"
+    },
+    {
+      "path": "internal/posnode/safety_committee_test.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/service_failure.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/service_failure_test.go",
+      "action": "modified",
+      "worktree_sha256": "6378098db81ea6d0fc2e217828402ab5ce77a482da662db0d7b8eebfc72ec219"
+    },
+    {
+      "path": "internal/posnode/slot_deadline.go",
+      "action": "deleted",
+      "worktree_sha256": null
+    },
+    {
+      "path": "internal/posnode/slot_deadline_test.go",
+      "action": "modified",
+      "worktree_sha256": "2323183c54268d16f013977eaa98ae7ff6d73c07dfa0543ac58e959a50e61fab"
+    },
+    {
+      "path": "internal/posnode/sync.go",
+      "action": "modified",
+      "worktree_sha256": "fd0c54610e2a443fbcfc66e757cd9e8bd8e390c9992172ec99a741289b80da52"
+    },
+    {
+      "path": "internal/posnode/sync_test.go",
+      "action": "modified",
+      "worktree_sha256": "3bcc16e52eea30c93d0cdc861dc803fa3621cfa83f50d5593ed3d84544f89934"
+    },
+    {
+      "path": "internal/posnode/turbine.go",
+      "action": "modified",
+      "worktree_sha256": "9c661c62c45dcc85b78685dfa500f195e005c6bdf6e9d5dc4e253c1b13345ebe"
+    },
+    {
+      "path": "internal/posnode/turbine_test.go",
+      "action": "modified",
+      "worktree_sha256": "241597e4469338534ff5324e7cc02fa4f11d32ba81374b3c24872ba1a842cd4c"
+    },
+    {
+      "path": "internal/posnode/tx_router.go",
+      "action": "modified",
+      "worktree_sha256": "b02ba599d9665ddf910dab7226fce47bbfc5b5cdf6830d81c6b282d9201e6f0e"
+    },
+    {
+      "path": "internal/posnode/validator_pairing.go",
+      "action": "modified",
+      "worktree_sha256": "5349514651564fdb74315430fcbd457ebfaa1559e7ad65b10e916bac6fb931b5"
+    },
+    {
+      "path": "internal/posnode/workers.go",
+      "action": "modified",
+      "worktree_sha256": "241249f2535289c722679a99ae35e12633beafaa719a4025b0e0120aac860910"
+    },
+    {
+      "path": "programs/vm/doc.go",
+      "action": "added",
+      "worktree_sha256": "5ad981f9e175764e51af269bea87ce971896f1a5334956d8103937796a40276d"
+    },
+    {
+      "path": "programs/vm/evm_only_test.go",
+      "action": "modified",
+      "worktree_sha256": "f7536615750f96fb69d75551b1f3080da21ab37df953df87d0b0ffdfda0a460c"
+    },
+    {
+      "path": "programs/vm/historical_codec_test.go",
+      "action": "added",
+      "worktree_sha256": "b5915a5c82809cf563c15f73781bad21d40c709d2d41aa99514a5fb1f163f0ff"
+    },
+    {
+      "path": "programs/vm/program.go",
+      "action": "modified",
+      "worktree_sha256": "9f83b2d8d2988fcf094000a3535900f166ac5555277e4b3a9f4025ac31cdcf4a"
+    },
+    {
+      "path": "programs/vm/testdata/historical-state-v1.json",
+      "action": "added",
+      "worktree_sha256": "6a455ec23eb06757fe404a4b3c828e11fa9bdd6377e8a27bf2a1cc3a46a0aa40"
+    },
+    {
+      "path": "tools/quality.ps1",
+      "action": "modified",
+      "worktree_sha256": "1cafa616b5633b873df81c608733bdbb2600f133d927b9a32bd11b4f8389c13e"
+    },
+    {
+      "path": "vm/bytecode.go",
+      "action": "modified",
+      "worktree_sha256": "abfeab6bd9b2c8526fa1d5c8c6f1eab420df70e121476bdf3247a8d6161b7565"
+    },
+    {
+      "path": "vm/evm_only_test.go",
+      "action": "modified",
+      "worktree_sha256": "7ee48021aae619dee370befeb4a311b20ec61847aca0cfd34b3e25afa0103557"
+    },
+    {
+      "path": "vm/program.go",
+      "action": "modified",
+      "worktree_sha256": "4fd08286a7b23dfe14a8690b6ffd57eb8c478678376e956d91405d925f73e512"
+    },
+    {
+      "path": "vm/register_encode.go",
+      "action": "modified",
+      "worktree_sha256": "3d000b9ad25733f4b0da3ca91680e15be1b26960702e50a2b794f7df6127b1ab"
+    }
+  ],
+  "go_dependencies_changed": false,
+  "test_boundary": {
+    "platform": "windows/amd64",
+    "new_stage_processes_started": false,
+    "old_chain_phone_or_frp_started": false,
+    "wallet_install_or_ota": false
+  },
+  "remaining_separate_designs": [
+    "wider amount protocol",
+    "PoP/slashing protocol review",
+    "full Ethereum transaction/RPC product",
+    "production governance inputs",
+    "production proving parameters",
+    "incremental historical snapshots",
+    "cross-context certificate validation cache",
+    "WAN and dedicated hardware measurements"
+  ],
+  "metadata_only_changes_after_tests": [
+    "README.md",
+    "docs/audit-current.json",
+    "docs/refactor-audit.md",
+    "docs/verification.md",
+    "docs/name-migration-20261017.json",
+    "docs/name-migration-commit-validation-20261017.json",
+    "docs/core-refactor-complete-20261017.json"
+  ]
+}

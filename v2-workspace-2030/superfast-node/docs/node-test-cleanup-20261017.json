@@ -1,0 +1,449 @@
+{
+  "date": "2026-10-17",
+  "scope": "node legacy runtime test cleanup; production behavior covered by native HotStuff-2 tests, RPC and transaction tests retained",
+  "entries": [
+    {
+      "path": "internal/posnode/activation_proofs_test.go",
+      "action": "delete_file",
+      "original_sha256": "3cc458ef9e7d70ecb9ece8f044dc183d1793e42557977143425c412660a6a6df",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestActivationProofSurvivesEpochReconciliationAndRestart"
+      ]
+    },
+    {
+      "path": "internal/posnode/consensus_mode_test.go",
+      "action": "delete_file",
+      "original_sha256": "d36a6ce003af254a49bf4561e029588bf8c80417408837e275881be0e7d2197f",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestConsensusModeBootstrapsThenUsesMultiValidatorAndSafeDegradation",
+        "TestInstallEpochSnapshotReconcilesRecoveryModeBeforeSingleValidatorFinality"
+      ]
+    },
+    {
+      "path": "internal/posnode/emergency_recovery_test.go",
+      "action": "delete_file",
+      "original_sha256": "a7ed48bde556d80b4b78344dbe1134c53684df74dec185975edc3d1b7f39da04",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestRecoveryStakeSignaturesRequireStrictTwoThirds",
+        "TestEmergencyRecoveryCertificateSignBytesCanonicalizeExclusions",
+        "TestRecoveryElderIsProvisionalUntilCommitteeActivatesMultiValidatorMode"
+      ]
+    },
+    {
+      "path": "internal/posnode/evidence_pool_test.go",
+      "action": "delete_file",
+      "original_sha256": "8347c6eae5a661a48e5d645d909bbb9b2629bd67c708bdb24b62b0813712dc2a",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestObserveSignedVoteQueuesCrossPhaseEvidence",
+        "TestObserveSignedVoteAllowsPrepareThenConfirm",
+        "TestPendingEvidenceSnapshotSkipsFutureEvidence",
+        "TestPendingEvidenceSnapshotKeepsEvidenceUntilFinalizedSlash"
+      ]
+    },
+    {
+      "path": "internal/posnode/prepare_phase_test.go",
+      "action": "delete_file",
+      "original_sha256": "d92314952c7e3dfc23dcfc88df9d5788755558ae89ebddd2a319a9aaf85144b3",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestPrepareQCTriggersConfirmWithoutCommittingUntilConfirmQC"
+      ]
+    },
+    {
+      "path": "internal/posnode/proposal_certificate_test.go",
+      "action": "delete_file",
+      "original_sha256": "29061ca95ce9212f33ba15ec3e73797d426a183b236bf90802a5bbd60183d6bf",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestProposalParentRequiresConfirmQC",
+        "TestFirstProposalReferencesGenesisCertificate",
+        "TestSaveSyncedProposalParentCertificateRepairsMissingIndex"
+      ]
+    },
+    {
+      "path": "internal/posnode/qc_dedup_test.go",
+      "action": "delete_file",
+      "original_sha256": "eb9e6b29df1be26a0d99e226be744dd64fa869688431a01c0fcb4c4efd42f081",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestQCPropagationKeyIgnoresVoterOrder",
+        "TestMarkQCSeenAllowsStrongerCertificate",
+        "TestAcceptedQCCacheOnlyMatchesExactCertificate"
+      ]
+    },
+    {
+      "path": "internal/posnode/qc_verify_test.go",
+      "action": "delete_file",
+      "original_sha256": "35b81ee02197e3c28f9150b6a0f18b9f0b72180ae21b25058923976cc977ca16",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestVerifyQuorumCertificateRejectsUnsignedQCWhenBLSComplete"
+      ]
+    },
+    {
+      "path": "internal/posnode/recovery_health_test.go",
+      "action": "delete_file",
+      "original_sha256": "65ad6b3abe3619f05bafbb0b1e4baf0cf0122610ad3a158e6eb848db629603b4",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestRecoveryHealthDoesNotAdvertiseFinalizableUserTransactions"
+      ]
+    },
+    {
+      "path": "internal/posnode/round_state_test.go",
+      "action": "delete_file",
+      "original_sha256": "900cb743827aa9059d6898996130dd1c3b8a8b9ae51d1df4d98bac79f414b083",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestDurableLocalProposalRestoresExactChoiceAndRejectsConflict",
+        "TestCachedProposalReplaysOriginalDurableVote",
+        "TestDurablePrepareVoteAllowsSameSlotTimeoutAndRestoresBoth",
+        "TestConfirmedVoteTimeoutReplaysCandidateAfterRestart",
+        "TestDurableLocalVoteRestoresChoiceAndRejectsConflict",
+        "TestDurableVoteWatermarksSurviveJournalPruning",
+        "TestLocalVoteBroadcastRateLimitSeparatesRecoveryRoute"
+      ]
+    },
+    {
+      "path": "internal/posnode/safety_committee_test.go",
+      "action": "delete_file",
+      "original_sha256": "550ec82b308d1bef598c45c07a53b63bdc3eff49f46cb859644d63d55056f66e",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestSafetyCommitteeUsesAuthenticatedEpochWeightsWhenCheckpointStateDiffers"
+      ]
+    },
+    {
+      "path": "internal/posnode/fault_injection_test.go",
+      "action": "delete_file",
+      "original_sha256": "33e911f2abdb8d3cc27cd93733eaf605441b478cdc46693a68d19524fd3053fc",
+      "reason": "Tests target the removed legacy node consensus, recovery, voting, or P2P runtime; HotStuff-2 runtime regressions remain in hotstuff2_*_test.go. Shared historical codec helpers are retained separately where needed.",
+      "removed_tests": [
+        "TestFaultInjectionMissingParentStoresOrphanProposal",
+        "TestFaultInjectionOrphanCapacityDropsOverflow",
+        "TestFaultInjectionMissingBlockHeightReturnsNotFound",
+        "TestFaultInjectionBlockLocatorRequestReturnsCurrentHead",
+        "TestFaultInjectionCommonAncestorRequestMatchesCurrentHead",
+        "TestFaultInjectionDoubleVoteQueuesEvidence",
+        "TestFaultInjectionDoubleProposalQueuesEvidence"
+      ]
+    },
+    {
+      "path": "internal/posnode/epoch_transition_test.go",
+      "action": "delete_file",
+      "original_sha256": "a5b7c86ef13814c6ee3392f41e0e19afa8f4929210e527d2dc1e33c365ceb564",
+      "reason": "Legacy runtime epoch authentication, boundary activation and P2P epoch proof handlers removed. History-only proof generation fixtures moved to historical_codec_helpers_test.go.",
+      "removed_tests": [
+        "TestEpochTransitionProofRequiresStrictPreviousEpochQuorum",
+        "TestEpochTransitionProofRejectsTamperedValidatorSet",
+        "TestAuthenticatedEpochChainRejectsMissingAndTamperedProof",
+        "TestValidatorReadinessDoesNotRequireArchiveCapability",
+        "TestAuthenticatedStartupEpochStaysOnPreviousEpochUntilBoundaryProofExists",
+        "TestAuthenticatedStartupEpochRejectsPresentTamperedBoundaryProof",
+        "TestEpochProofBatchRequestPaginatesAndReportsMissingProof",
+        "TestPersistEpochTransitionProofBatchIsAtomicAndStoresSnapshots"
+      ]
+    },
+    {
+      "path": "internal/posnode/sync_test.go",
+      "action": "remove_functions",
+      "original_sha256": "9a5691aea84d7ec087504cd4a8d7f3e6787072e484ceadfad7309c8fbe24debc",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "TestPeerNeedsBlockSyncWhenPeerAhead",
+          "sha256": "14f3d442fbaea635c343ad054256ba03488afbe2e2e2fc6c54887b89bfc44bd1"
+        },
+        {
+          "function": "TestPeerNeedsBlockSyncWhenSameHeightForkDiffers",
+          "sha256": "2f07a1e50d7a3289edc4eb103c8685ee798160a898b3be361d110ff42d3064ca"
+        },
+        {
+          "function": "TestPeerNeedsBlockSyncSkipsMatchingHead",
+          "sha256": "b558975f64cad74595f096fe97d5436b94ea245ff773cb5315190ad49b6dc2fd"
+        },
+        {
+          "function": "TestPeerNeedsBlockSyncWhenPeerFinalizedAhead",
+          "sha256": "4fbab6b4b184c184a64ce4b7c2e765ae725a2b86d020c1a3a7420ea66b11ed6d"
+        },
+        {
+          "function": "TestPeerBlocksProductionForSyncSkipsSameHeightFork",
+          "sha256": "d22a6e3f23391e54153ac9f6a22c7c83857842e4faedc257bc0bb39864e12144"
+        },
+        {
+          "function": "TestPeerBlocksProductionForSyncWhenPeerFinalizedAhead",
+          "sha256": "d9fc8ce6ed89a5741d2aa183c0c0fef5517041554ba8fca7a2efedeaa279a139"
+        },
+        {
+          "function": "TestPeerBlocksProductionForSyncSkipsUnfinalizedPeerHeadAhead",
+          "sha256": "61ce4a76061e8b61384d046fe8cba03c60e09b0470126f7293259bb6749a8b23"
+        },
+        {
+          "function": "TestCalculateSyncStartHeightFromAncestorUsesNextHeight",
+          "sha256": "eb228d2bba1e28021bb82f0f2a158afe0f03d27534b1fe24fd8c26ecc3d54bc4"
+        },
+        {
+          "function": "TestCalculateSyncStartHeightFromAncestorStartsFromFirstBlockAfterGenesis",
+          "sha256": "b94a2b084e7cd19c552985437bec5ad2bb28ab15cfe42a66706382039c28c97a"
+        },
+        {
+          "function": "TestArchiveNodeDisablesFinalizedSnapshotImport",
+          "sha256": "a9e1812c15816f7c4735836949781d9325df56042c39b74feba78f422a1aa2d8"
+        },
+        {
+          "function": "TestNonArchiveNodeAllowsFinalizedSnapshotImport",
+          "sha256": "0425043f7db96bd4feef9005789bb7625c22cbc1bbd2353ad0775118927e8162"
+        },
+        {
+          "function": "TestShouldPauseProductionForSyncAllowsNoConnectedPeer",
+          "sha256": "062c8917889380c3ec3f28b19148264ecd27b85d0bc79bc86ec3b9fb1f986200"
+        },
+        {
+          "function": "TestHeadQCLagAcceptable",
+          "sha256": "cd2e1de002532d353d453d93391c01a189bceef7300de4dcc3eb30ad547a3216"
+        },
+        {
+          "function": "TestStaleHeadQCRecoveryPeerMatches",
+          "sha256": "2d1c18c7a07bb88cd5bfdd426c58b174843710f103f935fddc5253d2426b15f1"
+        },
+        {
+          "function": "TestRecoveryVoteMatchesHead",
+          "sha256": "be92f9c64d41c367dc45b0e15f5651bbbe2f094e1185ad2abfcc6b1311d1d94c"
+        },
+        {
+          "function": "TestRebuildEpochReusesVoteCollectorByEpoch",
+          "sha256": "02b1860f88b6b89eb884e2019412bf9d7c4e68fd2abfdd22b8c784fdd38e32b6"
+        },
+        {
+          "function": "TestEpochContextLookupDoesNotRollbackGlobalEpoch",
+          "sha256": "4022e661d372b1881410ca43a16a18a344277d0e7de6fbe7aba73319fbfe4a8a"
+        },
+        {
+          "function": "TestCommitPrunesFutureEpochContextCaches",
+          "sha256": "4b3b0e5224a3d5151d37745c913c9bbf7d1db43a050dd1ba8ceeea7eae599b32"
+        },
+        {
+          "function": "TestLocalVoteEnvelopeCacheRequiresSameChoice",
+          "sha256": "b6c71b830410ca54e43c83981e30427f275693ae8f6c639be010ea5da6b344c0"
+        },
+        {
+          "function": "TestVoteForCommittedHeadRejectsOldSlotAfterWatermark",
+          "sha256": "75b9a3d4ad30a3c4abdc79710827cf4e0161439e52bd526e3a7b54afea99a0f0"
+        },
+        {
+          "function": "TestVoteForCommittedHeadRejectsConflictingCachedChoice",
+          "sha256": "3568256b4ed20b49cd5e16ab69769eeba6181605e9f8350c297286a7fdca70e7"
+        },
+        {
+          "function": "recoveryProposalForTest",
+          "sha256": "b01e602f305819ab15abbf4b180e210aabfd9d6973b7b989e93cfb10bc550638"
+        },
+        {
+          "function": "TestShouldImportFinalizedSnapshotAfterSyncStartError",
+          "sha256": "cd1eaddc1bec0e758d5ee07e4e07a644b5220412cf116aa3cd11a362fab282b8"
+        },
+        {
+          "function": "TestShouldImportFinalizedSnapshotBeforeBlockSync",
+          "sha256": "fb8d6cb0fd3daa19abe5bf9b51e39b08c93eb113f6bd4090a26d3f545c733fb7"
+        },
+        {
+          "function": "TestShouldImportFinalizedSnapshotAfterBlockSyncError",
+          "sha256": "92b6dd518e5d1790df1e087cdf0d95ab98b6a547e8e9e9a82f252786fc7a7e80"
+        }
+      ]
+    },
+    {
+      "path": "internal/posnode/slot_deadline_test.go",
+      "action": "remove_functions",
+      "original_sha256": "9086c690384bf1e8283369b8db1da07a78cee492e253aa44a04a84012bd2d409",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "TestSlotSkipTimeoutCoversConsensusAndRecoveryStages",
+          "sha256": "87bb60634b8ac6ae674fa61ecf68a7f419b1580d0095d741aafaccf87ff4ffd6"
+        },
+        {
+          "function": "TestRoundLeaderTimeoutBacksOffOnlyAfterCertifiedTimeoutRounds",
+          "sha256": "a08a84633f97c03edbea12096ccef1cdbf1ec26162e5deec9ed956800817fcad"
+        },
+        {
+          "function": "TestRoundLeaderTimeoutDoesNotBackOffForKnownUnavailableLeader",
+          "sha256": "f8a97b90024f05f37a8cca88a23bdb13ec414588e81813e295f8a329e0dee4ff"
+        },
+        {
+          "function": "TestSlotTickIntervalBoundsShortAndLongSlots",
+          "sha256": "0bfea8a25687c7d079e1843cef91f4ee54c42eacb6cf3a3e34c60ad8fbfa1058"
+        },
+        {
+          "function": "TestRoundProposalReadyAtThrottlesSingleValidatorOnly",
+          "sha256": "c31da0b091ef531a270ad41f4b1f1415c9f557194738e4b833a9f0f6e60b33ac"
+        },
+        {
+          "function": "TestAcceptTimeoutQCIgnoresValidCertificateForStaleHead",
+          "sha256": "386c9623d22a1d3eba874e1f1c30563615f9b227790581f02b38c7a2f426fa17"
+        },
+        {
+          "function": "TestRoundTimerResetsWhileLivenessQuorumIsUnavailable",
+          "sha256": "337bb0ead08d9982ce14976582e836ae317f56b7cc9d963f6a8e68c57a68aa24"
+        },
+        {
+          "function": "TestPublicRPCNodeStoresProposalWithoutVoting",
+          "sha256": "a1bed915ae6bbfc357f57a0118d8edbd58e3ea7d2defec6ec7534ed8eb0447ef"
+        },
+        {
+          "function": "TestProposalVoteRejectedAfterSameSlotTimeoutVote",
+          "sha256": "9a0734af2eb96f7360750b50b041bbe9cc52f04ccb888a3d4f3658c699222dc8"
+        },
+        {
+          "function": "prepareProposalTestNode",
+          "sha256": "fffb3dab462d2bea1063fc38fb1c811d7001a4428d1ed4fad666b9fef66d6d60"
+        },
+        {
+          "function": "produceProposalForLocalLeader",
+          "sha256": "1278bb06da21e857af51642c6ae57549704de41f13ded00614e803a3dc31a22c"
+        },
+        {
+          "function": "produceProposalAndStateForLocalLeader",
+          "sha256": "ae1f8460ea12c395465d283f09c322cc1c09f66cca0f43cbc5cd0eb807f6b879"
+        },
+        {
+          "function": "collectTimeoutQCForTest",
+          "sha256": "7b887b6117f8fa2d09dc3a293ccb4f0a3ee6179a12387e395df1375d9affde2c"
+        },
+        {
+          "function": "firstLocalLeaderSlot",
+          "sha256": "c309cba799f9f1f6bed6d5a2afe746fc72fa87395257e1e348985c6b229d6e77"
+        }
+      ]
+    },
+    {
+      "path": "internal/posnode/route_test.go",
+      "action": "remove_functions",
+      "original_sha256": "41f17edfc0c9c89d959234a5ad5861c7685a4f863de5e11661416f0da8efcb73",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "TestVoteRouteDefaultsOriginAndHops",
+          "sha256": "28fc3be64f58316d4439bfb450621bc17128f2670049ea1a628abb394f6c5e6b"
+        },
+        {
+          "function": "TestRecoveryVoteTargetsAllConnectedValidatorsBeforeScheduledCollectors",
+          "sha256": "12a10c88a9a04ad415a825ee15b7c8c832f0546c679482d29331cafc7ef2d4c5"
+        }
+      ]
+    },
+    {
+      "path": "internal/posnode/route_benchmark_test.go",
+      "action": "remove_functions",
+      "original_sha256": "1e6a4eafa059337b532d414bdff452f9308f174d885fa3912896bad1436cb848",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "BenchmarkVoteRouteTargets",
+          "sha256": "f939a3afa5a6407ff078e7a960484d314f5d282196512d3a9e60e2134a7218fa"
+        }
+      ]
+    },
+    {
+      "path": "internal/posnode/turbine_test.go",
+      "action": "remove_functions",
+      "original_sha256": "f182b4b98a2dfc3b20cdba5093d9049f743229a688d4007e874e49b54450094a",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "TestVoteRouteTargetsKeepLeaderDirectAndParentPath",
+          "sha256": "2222626482aabc2308948e15c9a7df42e5f73bccb9ef0360c4c260cafde024e8"
+        },
+        {
+          "function": "TestTimeoutVoteRouteTargetsFutureLeaderCollectors",
+          "sha256": "669207ea9d662d5a5623e8289770c62907db97730dcaf542095e2863dd42a81d"
+        }
+      ]
+    },
+    {
+      "path": "internal/posnode/protocol_partition_test.go",
+      "action": "remove_functions",
+      "original_sha256": "8ea28fd771e2973ec6a6beb5705c03c7e334fe2941f5d31a1d56cb791c96f22b",
+      "reason": "Legacy node consensus runtime API was removed; current native HotStuff-2 and transaction routing tests remain.",
+      "removed_functions": [
+        {
+          "function": "TestVoteMessagePartitionKeyUsesOriginalValidator",
+          "sha256": "8d4620c8839a136bd3b7311115e666f81bcbe1f9f2bf5e60222464afaea0cd2a"
+        }
+      ]
+    }
+  ],
+  "replaced_tests": [
+    {
+      "path": "internal/posnode/sync_test.go",
+      "test": "TestReadOnlyRoutingDoesNotAdvanceGlobalEpoch",
+      "original_function_sha256": "998b7f4d8630761de1872b178273d56787e88e3ddc8c074601d07a30ed67a3f6",
+      "reason": "Retains routing immutability regression against the published native committee and ledger head; removed dependency on legacy epoch rebuild and collector maps.",
+      "current_function_sha256": "e1bfa3379e998c0ae2378136240c8fc446cf23ec58bafd32040b453c693a8dfb"
+    }
+  ],
+  "preserved_or_migrated": [
+    {
+      "path": "internal/posnode/consensus_status_test.go",
+      "reason": "Preserved RPC/account/current validator and historical leader query tests. Shared query-only fixture publishes committee through committee.Publish and does not build legacy node voting/recovery state.",
+      "current_sha256": "2f952da7c21826387b759ed7669209dcd04dd06e4b4533d228cdcc118fd7c595"
+    },
+    {
+      "path": "internal/posnode/turbine_test.go",
+      "reason": "Preserved propagation tree and transaction fast-path regressions. Committee fixture publishes detached view. Removed obsolete vote/timeout collector routing assertions only.",
+      "current_sha256": "334f37c37706d1a1068fe160102ff0685f405da70d1b62610ba594e248b23056"
+    },
+    {
+      "path": "internal/posnode/sync_test.go",
+      "reason": "Preserved sync peer selection, current/snapshot stake and chain-identity checks. Read-only routing regression rewritten for native committee projection; old legacy block-sync/recovery tests removed.",
+      "current_sha256": "3bcc16e52eea30c93d0cdc861dc803fa3621cfa83f50d5593ed3d84544f89934"
+    },
+    {
+      "path": "internal/posnode/epoch_snapshot_store_test.go",
+      "reason": "Preserved historical snapshot load without Ledger, root tamper rejection and runtime-counter root stability. Direct persisted snapshot reads replace removed legacy epoch rebuild/cache APIs.",
+      "current_sha256": "7536696d573775431115319eb874a8f8a22bf17c5dc94f824265252739c0a446"
+    },
+    {
+      "path": "internal/posnode/pos_binary_codec_test.go",
+      "reason": "All historical binary format tests retained. Removed legacy runtime default dependency; batch codec fixture uses explicit 1 MiB limit.",
+      "current_sha256": "0668f885f6e7e0a00890e02545f8f83454d95929f99fea1a1244cae246a0cecc"
+    },
+    {
+      "path": "internal/posnode/historical_codec_helpers_test.go",
+      "reason": "History-only Ed25519/BLS vote envelope and epoch proof builders moved out of production codec. No node engine, collector cache, or live protocol registration is restored.",
+      "current_sha256": "0f0ce59b59af7d586e10845a4cc2bf423fb3e3058f1fbfc1a39c8e9ad8a34ce7"
+    },
+    {
+      "path": "internal/posnode/slot_deadline_test.go",
+      "reason": "Preserved current peer control-plane timeout and bounded peer rotation checks; removed legacy round timer/proposal/timeout signing tests.",
+      "current_sha256": "2323183c54268d16f013977eaa98ae7ff6d73c07dfa0543ac58e959a50e61fab"
+    },
+    {
+      "path": "internal/posnode/route_test.go",
+      "reason": "Preserved transaction hop limits and peer prioritization; removed legacy vote/recovery route checks.",
+      "current_sha256": "6205bacd8fd934d60c965c7c990f8f7c5f8fa75589fa5fd7f15b3136ad40bbb0"
+    },
+    {
+      "path": "internal/posnode/route_benchmark_test.go",
+      "reason": "Preserved transaction fast-path and turbine tree microbenchmarks; removed legacy vote routing benchmark. No benchmark was run.",
+      "current_sha256": "6d8ce26391b18cd6e959b0bd51ad558c2911c21ab06ff43ea7822c9958d9d68b"
+    },
+    {
+      "path": "internal/posnode/protocol_partition_test.go",
+      "reason": "Preserved malformed transaction partition rejection; removed obsolete vote and QC partition APIs.",
+      "current_sha256": "976a74b48f48ee2599c89c500345aed5a87ecb0c935ab3239af5e57c0f717ad2"
+    }
+  ],
+  "verification": {
+    "compile_only": "go test ./internal/posnode -run ^$ -count=1: passed (0.298s)",
+    "targeted_query_route_codec_store": "passed (1.485s)",
+    "retained_non_native_suite": "go test ./internal/posnode -skip ^TestHotStuff2 -json -count=1: passed (5.296s); includes fuzz seed corpus, excludes native TestHotStuff2 tests; no fuzz campaign, benchmark, full repository suite or stage run",
+    "raw_output": "tmp/quality/architecture-round4-posnode-nonnative.jsonl",
+    "note": "Removed old-runtime test counts are not included in current test-pass claims. Native TestHotStuff2 tests are validated separately by the native consensus task.",
+    "replacement_routing_test": "go test ./internal/posnode -run ^TestReadOnlyRoutingDoesNotAdvanceGlobalEpoch$ -count=1: passed (1.036s)"
+  }
+}

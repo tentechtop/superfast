@@ -1,0 +1,101 @@
+{
+  "schema": "superfast.wallet.airdrop.cross-language-vectors.v1",
+  "cases": [
+    {
+      "name": "single",
+      "request": {
+        "native_chain_id": "superfast-airdrop-tool-offline-v1",
+        "program": "CVE92iG56MmjGwqm1vUs7QkFCYBq2SMAz3HnvzYJm2CQ",
+        "state": "CZ9SB1j5gf4xR36GTDonQHX1ShQ2hW2zYSxSzNauWMX7",
+        "expected_contract": "0xc2bd58c46c838dfd6bf3b529fced87cab307383a",
+        "campaign": "0xabababababababababababababababababababababababababababababababab",
+        "expiry": "1800000100"
+      },
+      "inputs": [
+        {
+          "owner": "TDNAytdKCnEdg686MgoiotnnANbvSnGGqFLxKgw86UMPb",
+          "amountLamports": "10"
+        }
+      ],
+      "expected": {
+        "factory": "0x0e690a7e5cefa4c1c90c2c22c3d81a3f0baad775",
+        "chain_id": "0xaab2c0d8f7f48c602d0cf67cfad9a26660969955faa59500d1efe1c5a5accf0f",
+        "merkle_root": "0xa7b2c87cd3e9fc311bbcbb4a6ef553af61a07d1cafc5a5f248c10e204638a89e",
+        "leaves": [
+          "0xa7b2c87cd3e9fc311bbcbb4a6ef553af61a07d1cafc5a5f248c10e204638a89e"
+        ],
+        "allocations": [
+          {
+            "index": "0",
+            "owner": "TDNAytdKCnEdg686MgoiotnnANbvSnGGqFLxKgw86UMPb",
+            "amountLamports": "10",
+            "proof": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "three",
+      "request": {
+        "native_chain_id": "superfast-airdrop-tool-offline-v1",
+        "program": "CVE92iG56MmjGwqm1vUs7QkFCYBq2SMAz3HnvzYJm2CQ",
+        "state": "CZ9SB1j5gf4xR36GTDonQHX1ShQ2hW2zYSxSzNauWMX7",
+        "expected_contract": "0xc2bd58c46c838dfd6bf3b529fced87cab307383a",
+        "campaign": "0xabababababababababababababababababababababababababababababababab",
+        "expiry": "1800000100"
+      },
+      "inputs": [
+        {
+          "owner": "TDNAytdKCnEdg686MgoiotnnANbvSnGGqFLxKgw86UMPb",
+          "amountLamports": "10"
+        },
+        {
+          "owner": "DS6H2vnDNXvuEDLs873jBfYvcm8eTKxeokcykKAhDgiJ",
+          "amountLamports": "20"
+        },
+        {
+          "owner": "TDW1aBEFDxqE8NJbNZQNeUYKgrvLr8PeUNAHdohDHy231",
+          "amountLamports": "30"
+        }
+      ],
+      "expected": {
+        "factory": "0x0e690a7e5cefa4c1c90c2c22c3d81a3f0baad775",
+        "chain_id": "0xaab2c0d8f7f48c602d0cf67cfad9a26660969955faa59500d1efe1c5a5accf0f",
+        "merkle_root": "0xc85d380183d602521dc7347081291efeb0efbc74dd2699a0015dd0f4b0ed2fca",
+        "leaves": [
+          "0xa7b2c87cd3e9fc311bbcbb4a6ef553af61a07d1cafc5a5f248c10e204638a89e",
+          "0xe1163f08d1bc5196c461910c1ceb7518c925accf1a9bb9d0f3cdacbe32f39bf4",
+          "0xbae371d1fcd2f028be230bf7218d869de6f44d683f59cf81f6eabdfa3e95aa8d"
+        ],
+        "allocations": [
+          {
+            "index": "0",
+            "owner": "TDNAytdKCnEdg686MgoiotnnANbvSnGGqFLxKgw86UMPb",
+            "amountLamports": "10",
+            "proof": [
+              "0xe1163f08d1bc5196c461910c1ceb7518c925accf1a9bb9d0f3cdacbe32f39bf4",
+              "0xbae371d1fcd2f028be230bf7218d869de6f44d683f59cf81f6eabdfa3e95aa8d"
+            ]
+          },
+          {
+            "index": "1",
+            "owner": "TDS6H2vnDNXvuEDLs873jBfYvcm8eTKxeokcykKAhDgiJ",
+            "amountLamports": "20",
+            "proof": [
+              "0xa7b2c87cd3e9fc311bbcbb4a6ef553af61a07d1cafc5a5f248c10e204638a89e",
+              "0xbae371d1fcd2f028be230bf7218d869de6f44d683f59cf81f6eabdfa3e95aa8d"
+            ]
+          },
+          {
+            "index": "2",
+            "owner": "TDW1aBEFDxqE8NJbNZQNeUYKgrvLr8PeUNAHdohDHy231",
+            "amountLamports": "30",
+            "proof": [
+              "0x0d8e2e5040f031a57a8468d8a6efd8e65726e619be5c723b8a0911ea5ef1c803"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

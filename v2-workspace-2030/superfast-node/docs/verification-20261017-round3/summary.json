@@ -1,0 +1,231 @@
+{
+  "kind": "component refactoring, not a complete rewrite",
+  "label": "20261017-round3",
+  "source_commit": "043751821d446bfc53d76a9d8aaf04a57ddfb092",
+  "source_repository_unchanged": true,
+  "source_files_hash_checked": 721,
+  "recorded_at": "2026-10-17T02:16:59.237301+00:00",
+  "stage_chain_id": "superfast-stage-20261017-020452-affdb4f9",
+  "stage_nodes_stopped": true,
+  "all_process_restart_verified": true,
+  "go_files": 644,
+  "production_lines": 94706,
+  "changed_original_functions": 110,
+  "added_functions": 136,
+  "removed_original_functions": 399,
+  "unchanged_original_functions": 3982,
+  "functional": {
+    "started_at": "2026-10-17T10:00:44.3086446+08:00",
+    "finished_at": "2026-10-17T10:03:02.2638642+08:00",
+    "cases_including_subtests": {
+      "pass": 1831
+    },
+    "packages": {
+      "pass": 42,
+      "skip": 7
+    },
+    "passed_package_names": [
+      "superfast-node",
+      "superfast-node/architecture",
+      "superfast-node/blockchain",
+      "superfast-node/cmd/airdrop-manifest",
+      "superfast-node/cmd/evm-template",
+      "superfast-node/cmd/wallet",
+      "superfast-node/codec/borsh",
+      "superfast-node/consensus",
+      "superfast-node/contracts/airdrop",
+      "superfast-node/contracts/templates",
+      "superfast-node/database",
+      "superfast-node/database/leveldb",
+      "superfast-node/database/pebble",
+      "superfast-node/internal/bootstrapnode",
+      "superfast-node/internal/chainsync",
+      "superfast-node/internal/lifecycle",
+      "superfast-node/internal/outbound",
+      "superfast-node/internal/posnode",
+      "superfast-node/internal/poswire",
+      "superfast-node/internal/replayqueue",
+      "superfast-node/internal/rpcnode",
+      "superfast-node/internal/strictjson",
+      "superfast-node/internal/txpool",
+      "superfast-node/mobile/shieldedmobile",
+      "superfast-node/p2p",
+      "superfast-node/p2p/peerstore",
+      "superfast-node/programs/bpfloader",
+      "superfast-node/programs/shielded",
+      "superfast-node/programs/stake",
+      "superfast-node/programs/system",
+      "superfast-node/programs/treasurybudget",
+      "superfast-node/programs/vm",
+      "superfast-node/rpc",
+      "superfast-node/rpc/client",
+      "superfast-node/runtime",
+      "superfast-node/schema",
+      "superfast-node/shielded",
+      "superfast-node/structure",
+      "superfast-node/utils",
+      "superfast-node/vm",
+      "superfast-node/vm/assembler",
+      "superfast-node/zk"
+    ]
+  },
+  "race": {
+    "started_at": "2026-10-17T10:00:35.8854954+08:00",
+    "finished_at": "2026-10-17T10:01:53.1909183+08:00",
+    "cases_including_subtests": {
+      "pass": 266
+    },
+    "packages": {
+      "pass": 15
+    },
+    "passed_package_names": [
+      "superfast-node/architecture",
+      "superfast-node/blockchain",
+      "superfast-node/consensus",
+      "superfast-node/internal/chainsync",
+      "superfast-node/internal/lifecycle",
+      "superfast-node/internal/outbound",
+      "superfast-node/internal/posnode",
+      "superfast-node/internal/replayqueue",
+      "superfast-node/internal/rpcnode",
+      "superfast-node/internal/strictjson",
+      "superfast-node/internal/txpool",
+      "superfast-node/p2p",
+      "superfast-node/rpc",
+      "superfast-node/rpc/client",
+      "superfast-node/utils"
+    ],
+    "cgo_enabled": true,
+    "compiler": "MSYS2 UCRT64 GCC 16.1.0",
+    "scope": "Actual passed_package_names and cases from this race event stream; not every package"
+  },
+  "stage_binary_sha256": "F6791023A0FBA59D0168606F3B88797B93F229E213A827CB91B7E781AE3D2ECC",
+  "quality_binary_sha256": "197619184E474DC31640AC477F41AC555CB47259A0F308C33DF96A56D979C6E0",
+  "public_evidence_sha256": {
+    "manifest.json": "efb014dcdf364028f2aa45a2ec6ddd72bce8c07272a262dc8ca983bb6b7dace3",
+    "monitor-20261017-020528.json": "985d6c78428543c659aee7ea0c367891d1eafde5c8b8838bf66479a7d13812cf",
+    "transfers-report.json": "e689d9ed94650ed9a62a21f90a7e0a97b4f9c40af9e0d34e3dd130967e38b6d8",
+    "contracts-report.json": "f106fcf9f737bbf46af85ad4d9d3c7d5a642a14227ffe6c765b78a9adce900a7",
+    "faults-report.json": "f85a45affbe7ab0f7ee39e43612fded0fd0b76804189b8eafb05ac375585b02d",
+    "economics-audit.json": "a1f078abd66557b09c0c911182b2be663cae8e06e59bb455fab8c372b35376ae",
+    "receipts-after-restart.json": "f8a4cdd5d1d18a6a84fdf6a91875c0c5d5ddc8e1c010bafedc34414841394460",
+    "logging-report.json": "d60f496eb19262ed4e056cd5816f64103782a798f355ca78344c7ed77398afc1",
+    "admin-report.json": "04b30db3509b282ef77df133d54c118bb79d7dc2ebfce05e876a76b4da78971a",
+    "post-fault-status.json": "8a6aca340a6d7e4405bf2910595a8635553ad8ce1ad2f35034ce2b05dbc85003",
+    "stopped.json": "f48f40cb22d824c917e64568114392555a54f86b6b84cbf87a00fa81fd676441",
+    "restart-report.json": "c5b273b4a99a6c223eedba0422cbcef5d0946551d317ccc88db4292a8d46e18d",
+    "resources-report.json": "3fcb8c88fe5b36598cc70903726f217bd12f6d51efbc68c3ad063891a116364b",
+    "erc20-report.json": "440365d7816e720ebd661836e08038a4bf2c6fbb594f003393771493ab0bafb0",
+    "sync-report.json": "a16bd87616b97db2dde848d29f4260f245c40d61f32f1c4cc1c24a6b2801b533",
+    "sync-stopped.json": "0ae159b36193a4fdc0cde5ee3707de5c92258fd4e133634e0b3dbf67f7e1195f",
+    "native-block-benchmark.txt": "c6a7617b9a2574436eed1803ffcf54601bb586a76e4e4779684df93ad899a64a",
+    "native-block-benchmark.json": "0f9e306afd2a61394e9d9ca59b9e34f710b4484f8be4de6b427c285bb25f8b26",
+    "quality-result.json": "7fd0a4e00df28c347f4ac44a58c7972d1bb9f02071009e0d73ec0cd013d9c738",
+    "functional-summary.json": "043236797a7f2933928c88b2ec50b3d17252f0b3e74c1b22166291fd06335101",
+    "race-summary.json": "35a7c9f393d0414f996ba390b037b8711b3dc9e0fff2fc1f9071cb1b8cca2a4f",
+    "offline-latency.json": "8b9b6b23c559b72aa4e104ec11e1b5babe6a4563a32d2364ff9f8bfd67383491",
+    "production-inputs.json": "4cdc27c8cfd667ff3bdf6f72316ee27e6ed70c8e49fdbaf670a231295036e029",
+    "admin-production-inputs.json": "2bf75a7578de1353e3ed0bcebf92a13d88f188b9e39d1e8a9d3d43f5e321b6c9",
+    "admin-quality.json": "e6b56cf89e3d60e97d126e5565e4e81d508aef1070dec3759b67d1ef3a4032fe",
+    "refactor-audit.md": "3563a0a94970dd203293b5c89500e6cbf888881ff4d88fdcd57f43d51ecf0f5f"
+  },
+  "production_manifest_sha256": "4cdc27c8cfd667ff3bdf6f72316ee27e6ed70c8e49fdbaf670a231295036e029",
+  "admin_production_manifest_sha256": "2bf75a7578de1353e3ed0bcebf92a13d88f188b9e39d1e8a9d3d43f5e321b6c9",
+  "resources_measured": true,
+  "resource_measurement": {
+    "target_scope": "8 CPU / 16 GiB per node; four local processes share the host",
+    "last_sample_elapsed_seconds_by_node": {
+      "1": 89.9776062,
+      "2": 89.9888484,
+      "3": 90.0003539,
+      "4": 90.0113246
+    },
+    "last_round_span_seconds": 0.03371839999999793,
+    "peak_round_sum_working_set_bytes": 818147328,
+    "peak_round_sum_private_commit_bytes": 779567104,
+    "max_combined_go_memory_limit_bytes": 42949672960,
+    "per_node_go_limits_within_16gib": true,
+    "all_observed_working_sets_within_16gib": true,
+    "all_observed_private_commits_within_16gib": true,
+    "per_node_peak_working_set_bytes": {
+      "1": 203517952,
+      "2": 205258752,
+      "3": 204570624,
+      "4": 206569472
+    },
+    "per_node_peak_private_commit_bytes": {
+      "1": 194162688,
+      "2": 195543040,
+      "3": 194813952,
+      "4": 196820992
+    },
+    "dedicated_8cpu_16gib_hardware_verified": false
+  },
+  "fresh_observer_sync_verified": true,
+  "sync_measurement": {
+    "blocks_synchronized": 1483,
+    "elapsed_seconds": 119.709239,
+    "blocks_per_second": 12.388350409612077,
+    "observer_stopped_at": "2026-10-17T02:12:51.6578865+00:00",
+    "million_blocks_measured": false
+  },
+  "erc20_tool_verified": true,
+  "erc20_tool_measurement": {
+    "transactions": 13,
+    "deployments": 1,
+    "tool_self_verified": true,
+    "included_in_independent_main_contract_receipt_recheck": false
+  },
+  "native_block_benchmark_recorded": true,
+  "native_block_benchmark": {
+    "complete": true,
+    "platform": {
+      "goos": "windows",
+      "goarch": "amd64",
+      "package": "superfast-node/internal/posnode",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX"
+    },
+    "iterations_per_workload": 32,
+    "gomaxprocs": 8,
+    "workloads": [
+      {
+        "benchmark": "BenchmarkNativeFinalizedBlock/transfers_0-8",
+        "transfers_per_finalized_block": 0,
+        "iterations": 32,
+        "nanoseconds_per_block": 260510497,
+        "allocated_bytes_per_block": 6297563,
+        "allocations_per_block": 19357,
+        "gomaxprocs": 8,
+        "heap_bytes_end": 131525104,
+        "model_deliveries_per_block": 23.5
+      },
+      {
+        "benchmark": "BenchmarkNativeFinalizedBlock/transfers_64-8",
+        "transfers_per_finalized_block": 64,
+        "iterations": 32,
+        "nanoseconds_per_block": 419708928,
+        "allocated_bytes_per_block": 264225821,
+        "allocations_per_block": 659930,
+        "gomaxprocs": 8,
+        "heap_bytes_end": 141124456,
+        "model_deliveries_per_block": 23.5
+      }
+    ],
+    "package_elapsed_seconds": 26.216,
+    "removed_known_setup_lines": 3,
+    "scope": {
+      "measurement": "Local elapsed wall time for CPU plus I/O on four durable ledgers in one benchmark process; not four independent network processes",
+      "timed": "Block construction, execution, verification, consensus model delivery and synchronous persistence/fsync; each iteration checks four-ledger finality",
+      "untimed": "Fixture/circuit setup, warm block, signing and pending-pool preparation, committed-block workload read/assertions, final memory sampling and cleanup",
+      "cpu_profile": "If CPU profiling is enabled, it also samples StopTimer signing/preparation, committed-block read/assertions and final sampling; its scope differs from ns/op",
+      "heap_bytes_end": "Entire benchmark process end-of-run Go heap, not per-node memory, peak resident memory or bytes per block",
+      "model_deliveries": "Warm-block deliveries excluded; includes local validator deliveries under deterministic 50 ms modeled transport, not on-wire packets",
+      "network_tps_or_slo_verified": false,
+      "dedicated_8cpu_16gib_hardware_verified": false,
+      "cpu_profile_files_published": false
+    },
+    "text_normalization": "Only the three recognized circuit setup lines are removed; accepted platform/benchmark/completion lines are retained after surrounding whitespace trimming, with LF line endings",
+    "source": "tmp/quality/native-block-benchmark.txt",
+    "source_sha256": "30a85a9984538ef858e5c5b9414c619f63be84373b78a4392191b96a91b04225"
+  }
+}

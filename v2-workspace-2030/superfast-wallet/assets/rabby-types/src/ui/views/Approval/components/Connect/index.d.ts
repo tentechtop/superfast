@@ -1,0 +1,9 @@
+/// <reference types="react" />
+import { CHAINS_ENUM } from 'consts';
+interface ConnectProps {
+    params: any;
+    onChainChange?(chain: CHAINS_ENUM): void;
+    defaultChain?: CHAINS_ENUM;
+}
+declare const Connect: (props: ConnectProps) => JSX.Element;
+export default Connect;

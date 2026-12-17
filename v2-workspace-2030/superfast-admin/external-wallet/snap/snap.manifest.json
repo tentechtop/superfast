@@ -1,0 +1,31 @@
+{
+  "version": "0.1.1",
+  "description": "Native SFAST public address and confirmed fixed transfer intents.",
+  "proposedName": "superfast Native Wallet",
+  "source": {
+    "shasum": "xOi04sTw6f+jHAoVh9UOJ0/v/8xdZWZgzBnZpptlKFc=",
+    "location": {
+      "npm": {
+        "filePath": "dist/bundle.js",
+        "packageName": "@superfast/native-wallet-snap",
+        "registry": "https://registry.npmjs.org/",
+        "iconPath": "images/icon.svg"
+      }
+    }
+  },
+  "initialPermissions": {
+    "snap_getBip32Entropy": [
+      {
+        "path": ["m", "44'", "501'", "0'", "0'"],
+        "curve": "ed25519"
+      }
+    ],
+    "snap_dialog": {},
+    "snap_manageState": {},
+    "endowment:rpc": {
+      "allowedOrigins": ["http://127.0.0.1:39765"]
+    }
+  },
+  "platformVersion": "12.1.0",
+  "manifestVersion": "0.1"
+}

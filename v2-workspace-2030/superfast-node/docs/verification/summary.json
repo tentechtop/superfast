@@ -1,0 +1,50 @@
+{
+  "kind": "incremental-refactor-validation; not a clean-room rewrite",
+  "date_beijing": "2026-10-16",
+  "source_commit": "043751821d446bfc53d76a9d8aaf04a57ddfb092",
+  "source_repository_unchanged": true,
+  "original_files_hash_checked": 721,
+  "production_inputs_sha256": "09b9bec918f62b5123ae7394d5aff9a26315353aff711254132bcb8ce75a2b36",
+  "go_toolchain": "go1.25.12 windows/amd64",
+  "format_passed": true,
+  "module_integrity_passed": true,
+  "vet_passed": true,
+  "functional_tests": {
+    "started_at": "2026-10-16T22:12:00.0012705+08:00",
+    "ended_at": "2026-10-16T22:15:50.6001577+08:00",
+    "package_events": {
+      "pass": 45,
+      "skip": 23
+    },
+    "case_events_including_subtests": {
+      "pass": 1896,
+      "skip": 1
+    },
+    "skipped_cases": [
+      {
+        "package": "superfast-node/cmd",
+        "test": "TestWaitForStopReturnsOnSignal"
+      }
+    ],
+    "separately_excluded_latency_profile": "TestHotStuff2NativeLatencyProfileOffline"
+  },
+  "local_race": "not executed: Go requires CGO; this environment uses CGO_ENABLED=0 and has no GCC in PATH; Linux CI is configured but has not run",
+  "go_files": 656,
+  "production_lines": 102411,
+  "changed_original_functions": 31,
+  "unchanged_original_functions": 4460,
+  "added_functions": 33,
+  "removed_original_functions": [],
+  "quality_binary_sha256": "61b4f15f010987c6432fe2d14e09199e1014a6b8b3101efb669ce01c7fd8f552",
+  "stage_binary_sha256": "8B6CD3453840FD8F5D3787FAFE87C6216521B391FBC677FCF4F8C7ED02DEC2AD",
+  "stage_chain_id": "superfast-stage-20261016-141433-3afaa67a",
+  "stage_nodes_stopped": true,
+  "public_evidence_sha256": {
+    "manifest.json": "fb6eb9d01daccc95843f8e322545d724bbd670c3f243344cc3f0b769377df596",
+    "monitor-20261016-141623.json": "0f08644e26e64175d8c05151d63fe81e56229b496698326a08bb9d29ad93b1af",
+    "transfers-report.json": "d20c64b9fe9cd8480d0465d0f5b799422dc5bf0107a70c1c8dec286758f69d77",
+    "contracts-report.json": "9dc22ced9becd25608798767bbc3bf78390a9e75103c24151aa83c7f24066e04",
+    "faults-report.json": "a80cf87927b53be18628c1c25454c96a2735d2ca342012a8db7de96017325b4c",
+    "economics-audit.json": "9bdedb53b24c6baf6a4a752f1c55ba3c454df64a5689b2fb97c639f0e601215b"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 2,
+  "name": "superfast Wallet Desktop",
+  "short_name": "superfast",
+  "version": "0.3.0",
+  "default_locale": "en",
+  "description": "superfast Cosmos EVM wallet, powered by the RabbyX codebase",
+  "icons": {
+    "16": "images/icon-16.png",
+    "19": "images/icon-19.png",
+    "32": "images/icon-32.png",
+    "38": "images/icon-38.png",
+    "48": "images/icon-48.png",
+    "64": "images/icon-64.png",
+    "128": "images/icon-128.png",
+    "512": "images/icon-512.png"
+  },
+  "browser_action": {
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "19": "images/icon-19.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    },
+    "default_title": "superfast Wallet",
+    "default_popup": "popup.html"
+  },
+  "author": "superfast",
+  "background": {
+    "page": "background.html",
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "webextension-polyfill.js",
+        "content-script.js"
+      ],
+      "matches": [
+        "file://*/*",
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://connect.trezor.io/*/popup.html",
+        "https://connect.onekey.so/popup.html"
+      ],
+      "js": [
+        "vendor/trezor/trezor-content-script.js"
+      ]
+    }
+  ],
+  "content_security_policy": "script-src 'self' 'wasm-eval'; object-src 'self'",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "notifications",
+    "contextMenus"
+  ],
+  "web_accessible_resources": [
+    "pageProvider.js"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Asia/Shanghai",
+  "scope": "superfast-node and superfast Wallet naming; original core and chain data preserved",
+  "change_kind": "Superfast naming and native bridge repair. QUIC uses only superfast-p2p/1; Android and JS use only SuperfastShieldedV2. Obsolete protocol fallback and native registration aliases removed.",
+  "native_bridge": {
+    "primary": "SuperfastShieldedV2",
+    "compatibility_aliases": [],
+    "module_instances": 1,
+    "serial_executor_count": 1,
+    "javascript_discovery_and_obsolete_name_rejection_passed": true,
+    "registrations_present_in_actual_apk_dex": true,
+    "obsolete_names_absent_from_apk_dex_and_js_bundle": true,
+    "go_bridge_tests_passed": [
+      "TestDeriveWalletIsDeterministicAndDomainSeparated",
+      "TestBuildDepositAndScanTransactionLocally",
+      "TestMobileBuildContractCallAndScanFailureChange"
+    ],
+    "latest_verified_at": "2026-10-17T11:43:27.420083+08:00"
+  },
+  "core_quality": {
+    "complete": true,
+    "started_at": "2026-10-17T05:39:52.6803798+00:00",
+    "finished_at": "2026-10-17T05:42:34.2440548+00:00",
+    "go_toolchain": "go1.25.12",
+    "cgo_enabled": false,
+    "packages": 51,
+    "format_passed": true,
+    "module_integrity_passed": true,
+    "source_structure_passed": true,
+    "vet_passed": true,
+    "functional_tests_ran": true,
+    "functional_tests_passed": true,
+    "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+    "binary_sha256": "944391DFFCD2BEA3D36965FE448A6EF5D8005E302AFD7BB762510F87BE6F421C"
+  },
+  "core_test_summary": {
+    "passed_test_events_including_subtests": 1709,
+    "failed_test_events": 0,
+    "skipped_test_events": 0,
+    "passed_test_packages": 44,
+    "packages_without_test_files": 7
+  },
+  "wallet": {
+    "tests_passed": 469,
+    "failures": 0,
+    "skipped": 0,
+    "typescript_passed": true,
+    "aar_source": "superfast-node/mobile/shieldedmobile",
+    "aar_rebuilt_this_round": false,
+    "aar_unchanged_this_round": true,
+    "release_build_passed": true,
+    "apk_signature_verified": true,
+    "device_install_or_test": false,
+    "ota_published": false,
+    "latest_verified_at": "2026-10-17T11:43:27.420083+08:00"
+  },
+  "admin": {
+    "typecheck_passed": true,
+    "server_tests_passed": 8,
+    "react_tests_passed": 6
+  },
+  "compatibility": {
+    "cryptographic_domain_literals_preserved": 20,
+    "go_module_and_sum_unchanged": true,
+    "genesis_public_configuration_unchanged": true,
+    "wallet_application_identity_unchanged": true,
+    "native_wire_fixture_fields_except_description_unchanged": true,
+    "background_asset_bytes_unchanged": true
+  },
+  "android_artifact": {
+    "apk_path": "nulla/android/app/build/outputs/apk/release/app-release.apk",
+    "apk_sha256": "6fc86e9e36a8eb2470e6f3e3d8c614215e76f74d7031647e829c2f174c8b44c5",
+    "apk_bytes": 278082377,
+    "native_dex_contains_registrations": {
+      "SuperfastShieldedV2": true,
+      "OrdexusShieldedV2": false,
+      "SolanaShieldedV2": false
+    },
+    "js_bundle_contains_registrations": {
+      "SuperfastShieldedV2": true,
+      "OrdexusShieldedV2": false,
+      "SolanaShieldedV2": false
+    },
+    "aar_sha256": "98c888196bb18ae76b84215bceb992f5dd858a88f4b496b71ed2683ede5d51ed",
+    "apk_signature_verified": true
+  },
+  "test_boundary": {
+    "latency_profile_excluded_from_parallel_functional_quality": "TestHotStuff2NativeLatencyProfileOffline",
+    "new_stagenet_started": false,
+    "old_chain_or_phone_or_frp_restarted": false
+  },
+  "repair_evidence": "../../output/superfast-name-fix-20261017/file-by-file-fixes.json",
+  "initial_attempts": "The shared quality log run hit a pre-existing replay queue sampling test; the latest workspace test revision passed in isolated logs. The first APK asset compression attempt failed; the final Release build and signature verification passed.",
+  "finished_at": "2026-10-17T11:43:27.420083+08:00",
+  "quic_transport": {
+    "supported_alpn": [
+      "superfast-p2p/1"
+    ],
+    "legacy_fallback_removed": true,
+    "custom_tls_and_dynamic_config_enforce_current_protocol": true,
+    "obsolete_alpn_literals_only_in_negative_test_inputs": true,
+    "test_file": "p2p/quic_protocol_test.go",
+    "targeted_repetitions": 5,
+    "accepted_current_protocol_handshakes": 10,
+    "rejected_obsolete_protocol_handshakes": 20,
+    "rejection_reason": "QUIC CRYPTO_ERROR 0x178: TLS no_application_protocol; timeouts are not accepted as rejection evidence",
+    "full_quality_after_removing_compatibility_passed": true,
+    "quality_result": "tmp/quality-superfast-current-only-20261017/result.json"
+  },
+  "latest_protocol_removal_evidence": "../../output/superfast-current-protocol-only-20261017/validation.json",
+  "latest_native_bridge_evidence": "../../output/superfast-native-bridge-only-20261017/validation.json",
+  "commit_validation": "name-migration-commit-validation-20261017.json",
+  "core_quality_scope": "Clean Git export with the completed core refactor. See core-refactor-complete-20261017.json.",
+  "standalone_core_verification": "core-refactor-complete-20261017.json"
+}

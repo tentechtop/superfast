@@ -1,0 +1,71 @@
+# node
+npm-debug.log
+yarn-error.log
+node_modules
+package-lock.json
+folder-alias.json
+
+# tarball from `yarn pack`
+*.tgz
+
+# eslint cache
+.eslintcache
+
+# persistent self-hosted CI caches
+.ci-cache/
+
+.DS_STORE
+.idea
+.vscfavoriterc
+# Build preview message
+preview-build-message.txt
+
+/packages*/*/coverage
+/packages*/*/dist
+/packages*/*/docs
+
+# Android build artifacts generated inside local package modules
+/packages/*/android/.gradle/
+/packages/*/android/.settings/
+/packages/*/android/build/
+packages/*/android/.cxx/
+
+
+# yarn v3 (w/o zero-install)
+# See: https://yarnpkg.com/getting-started/qa#which-files-should-be-gitignored
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# typescript
+/packages*/*/*.tsbuildinfo
+
+/scripts/inpage-bridge/dist
+/apps/mobile/perf/generated/
+/apps/mobile/perf/generated-babel-loadables/
+
+# Cursor AI rules (local development only)
+.cursor/
+.claude/*.local.*
+.claude/worktrees
+docs/*
+!docs/mobile-app-log-format.md
+CLAUDE*.local.md
+
+# codex
+.codex
+
+tasks
+.agents
+.turbo-build
+
+# Generated superfast dependency evidence is packaged, not committed.
+/apps/mobile/android/app/src/main/assets/licenses/rabby-*
+/.cxx-app/
+# Warden emits this dependency-policy report on every Metro bundle. Its input
+# policy-override.json remains tracked and part of the source hash inventory.
+/apps/mobile/Warden-RN/policy.json

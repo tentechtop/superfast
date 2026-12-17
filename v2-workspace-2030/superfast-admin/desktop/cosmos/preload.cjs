@@ -1,0 +1,91 @@
+const { contextBridge, ipcRenderer } = require("electron");
+async function invoke(action, ...args) {
+  try {
+    return await ipcRenderer.invoke("cosmos:" + action, ...args);
+  } catch (error) {
+    throw new Error(
+      String(error?.message || "操作未完成，请稍后重试。")
+        .replace(/^Error invoking remote method ['"][^'"]+['"]:\s*/, "")
+        .replace(/^Error:\s*/, ""),
+    );
+  }
+}
+contextBridge.exposeInMainWorld("cosmos", {
+  appearanceGet: () => invoke("appearance-get"),
+  appearanceSave: (value) => invoke("appearance-save", value),
+  authStatus: () => invoke("auth-status"),
+  authBegin: (value) => invoke("auth-begin", value),
+  authConfirm: (value) => invoke("auth-confirm", value),
+  authCancel: () => invoke("auth-cancel"),
+  authRestore: (value) => invoke("auth-restore", value),
+  authUnlock: (value) => invoke("auth-unlock", value),
+  authLock: () => invoke("auth-lock"),
+  walletSelect: (id) => invoke("wallet-select", id),
+  walletBackup: (value) => invoke("wallet-backup", value),
+  walletPassword: (value) => invoke("wallet-password", value),
+  walletOverview: (value) => invoke("wallet-overview", value),
+  walletHistory: (value) => invoke("wallet-history", value),
+  walletPrepare: (value) => invoke("wallet-prepare", value),
+  walletSubmit: (value) => invoke("wallet-submit", value),
+  walletReceipt: (id) => invoke("wallet-receipt", id),
+  walletArchive: (id) => invoke("wallet-archive", id),
+  onLocked: (callback) => {
+    const fn = () => callback();
+    ipcRenderer.on("cosmos:locked", fn);
+    return () => ipcRenderer.removeListener("cosmos:locked", fn);
+  },
+  governanceState: (id) => invoke("governance-state", id),
+  governancePrepare: (value) => invoke("governance-prepare", value),
+  governanceDraft: (value) => invoke("governance-draft", value),
+  governanceMemberNote: (value) => invoke("governance-member-note", value),
+  governanceHistoryExport: (id) => invoke("governance-history-export", id),
+  governanceSign: (value) => invoke("governance-sign", value),
+  governanceExport: (id) => invoke("governance-export", id),
+  governanceImport: (id) => invoke("governance-import", id),
+  governanceReceive: (nodeId) => invoke("governance-receive", nodeId),
+  governanceArchive: (id) => invoke("governance-archive", id),
+  governanceSubmit: (id) => invoke("governance-submit", id),
+  governanceReceipt: (id) => invoke("governance-receipt", id),
+  profile: () => invoke("profile"),
+  status: () => invoke("status"),
+  choose: () => invoke("choose"),
+  importSelected: (tokens) => invoke("import-selected", tokens),
+  start: (id) => invoke("start", id),
+  stop: (id) => invoke("stop", id),
+  restart: (id) => invoke("restart", id),
+  startAll: (id) => invoke("start-all", id),
+  stopAll: (id) => invoke("stop-all", id),
+  startNodeGroup: (value) => invoke("start-node-group", value),
+  stopNodeGroup: (value) => invoke("stop-node-group", value),
+  savePorts: (value) => invoke("save-ports", value),
+  saveLogSettings: (value) => invoke("save-log-settings", value),
+  renameNode: (value) => invoke("rename-node", value),
+  removeNode: (id) => invoke("remove-node", id),
+  deletePreview: (id) => invoke("delete-preview", id),
+  deleteNode: (value) => invoke("delete-node", value),
+  openFolder: (value) => invoke("open-folder", value),
+  openConfig: (value) => invoke("open-config", value),
+  pickLocation: () => invoke("pick-location"),
+  createNetwork: (value) => invoke("create-network", value),
+  genesisDrafts: () => invoke("genesis-drafts"),
+  genesisBegin: (value) => invoke("genesis-begin", value),
+  genesisSignLocal: (value) => invoke("genesis-sign-local", value),
+  genesisExport: (value) => invoke("genesis-export", value),
+  genesisImport: (value) => invoke("genesis-import", value),
+  genesisFinish: (id) => invoke("genesis-finish", id),
+  genesisCancel: (id) => invoke("genesis-cancel", id),
+  createNodes: (value) => invoke("create-nodes", value),
+  cloneNode: (value) => invoke("clone-node", value),
+  remoteStatus: () => invoke("remote-status"),
+  remoteInventory: (id) => invoke("remote-inventory", id),
+  remoteLogs: (id) => invoke("remote-logs", id),
+  remoteDeletePreview: (id) => invoke("remote-delete-preview", id),
+  remoteDelete: (value) => invoke("remote-delete", value),
+  remoteAdd: (value) => invoke("remote-add", value),
+  remoteConnect: (value) => invoke("remote-connect", value),
+  remoteReserve: (value) => invoke("remote-reserve", value),
+  remoteDeploy: (value) => invoke("remote-deploy", value),
+  remoteAction: (value) => invoke("remote-action", value),
+  importNetwork: () => invoke("import-network"),
+  exportNetwork: (id) => invoke("export-network", id),
+});

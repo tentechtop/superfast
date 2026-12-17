@@ -1,0 +1,7 @@
+# Audit scope and unresolved external gates
+
+Review src/index.js, shared/native-wallet.mjs, the exact bundle/manifest/icon, dependency lock and the companion adapter/server. Check fixed origin/path, canonical integer/wire encoding, secret lifetime, confirmation binding, asynchronous account/provider changes, durable replay records, fee estimation/recheck and failure recovery. The npm review artifact includes readable source and exact hashes.
+
+No third-party audit has been commissioned or completed by this local run. No audited/fixes commit is claimed: the admin workspace currently has no Git repository and the adjacent core retains unrelated uncommitted changes. Freeze a dedicated review source revision under an owner-confirmed public repository before audit; do not reset or publish the current mixed workspace.
+
+External steps, requiring separate authorization: confirm npm scope ownership and source/support details; obtain an approved auditor's report covering key-management code and fixes; make source and report publicly accessible; publish the exact reviewed npm version; submit the MetaMask directory/allowlist request for that version and receive approval; finally re-run successful installation/signing/revocation on an unmodified regular MetaMask extension. Each future version requires review of its own allowlist status. None of these external actions is performed by the local build tools.

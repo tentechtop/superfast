@@ -1,0 +1,32 @@
+# superfast P2P 模块示例；HotStuff-2 节点使用 tools/stage_hotstuff2.ps1 Prepare 生成的新隔离配置。
+node_mode: runtime
+rpc:
+  address: ":8899"
+  max_body_bytes: 1048576
+  max_batch_size: 32
+
+log:
+  level: "info"
+  format: "json"
+  add_source: false
+  output: "console"
+  file_path: "./logs/local/superfast-node.log"
+
+database:
+  engine: "pebble"
+  path: "./data/p2p-test/local"
+  wal: true
+
+p2p:
+  ip_type: "ip4"
+  listen_ip: "0.0.0.0"
+  advertised_ip: "127.0.0.1"
+  advertised_port: 5002
+  listen_port: 5002
+  default_protocol: "quic"
+  max_peers: 64
+  network_id: "superfast-node:p2p-example-20261017:00000000000000000000000000000000"
+  software_version: "superfast-node/0.1.0"
+  min_outbound_peers: 0
+  bootstrap_timeout_millis: 5000
+  bootstrap: []

@@ -1,0 +1,203 @@
+{
+  "schema": "superfast.windows-storage-wallet.verification.v1",
+  "version": "0.2.0-preview.4",
+  "checked_at": "2026-10-17T11:29:29.388Z",
+  "requested": [
+    "Choose the ledger storage disk/directory",
+    "Create a wallet offline before any node or network exists"
+  ],
+  "ledger": {
+    "native_folder_selection": true,
+    "persisted_default_for_new_nodes": true,
+    "layout": "<selected>/superfast-node-ledgers/<id>/data/chains/<chain-identity>",
+    "existing_profiles_and_ledgers_relocated": false,
+    "existing_identity_and_config_bytes_preserved": true,
+    "no_silent_fallback_to_c_drive": true,
+    "small_preferences_location": "%APPDATA%/superfast-node-desktop"
+  },
+  "wallet": {
+    "offline_creation": true,
+    "encrypted_backup_and_restore": true,
+    "algorithm": "Ed25519 raw 32-byte seed; scrypt N=65536 r=8 p=1; AES-256-GCM with public metadata authenticated as AAD",
+    "minimum_password_characters": 12,
+    "backup_format": "superfast.ed25519.keystore.v1",
+    "private_material_returned_to_renderer_or_http": false,
+    "plaintext_key_export": false,
+    "metadata_only_for_display_not_authority": true,
+    "genesis_wallet_replaced_or_read": false,
+    "creator_network_authorization_implemented": false,
+    "mobile_wallet_project_modified": false
+  },
+  "validation": {
+    "node_service_and_desktop_tests_passed": 22,
+    "react_dom_tests_passed": 14,
+    "typecheck_passed": true,
+    "format_passed": true,
+    "frontend_build_passed": true,
+    "setup_and_portable_build_passed": true,
+    "final_artifact_payloads_verified": [
+      {
+        "artifact": "setup",
+        "asar_sha256": "e77d4ca7f97c77bba7db675b221c5f620cc85485f14dafebe7766a1491eb077e",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "desktop_sources_and_frontend_assets_match": true,
+        "no_runtime_wallets_or_profiles_in_package": true,
+        "default_network_available": false
+      },
+      {
+        "artifact": "portable",
+        "asar_sha256": "e77d4ca7f97c77bba7db675b221c5f620cc85485f14dafebe7766a1491eb077e",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "desktop_sources_and_frontend_assets_match": true,
+        "no_runtime_wallets_or_profiles_in_package": true,
+        "default_network_available": false
+      }
+    ],
+    "real_isolated_chain_id": "superfast-stage-20261017-112747-3da8758a",
+    "real_acceptance": {
+      "complete": true,
+      "networkAbsentCreatesNoNode": true,
+      "noAutomaticStart": true,
+      "customPathContainsSpacesAndChinese": true,
+      "noGoOrExternalNodeOnChildPath": true,
+      "cycles": [
+        {
+          "ready": true,
+          "stoppedGracefully": true
+        },
+        {
+          "ready": true,
+          "stoppedGracefully": true,
+          "savedProfileReusedWithoutNetworkReimport": true
+        }
+      ],
+      "walletCreatedAndRecoveredBeforeAnyNodeStarted": true,
+      "walletRendererMetadataContainsNoSecret": true,
+      "concurrentClicksUseOneProfileAndProcess": true,
+      "ledgerStoredOutsideAppData": true,
+      "ledgerSelectionSurvivesRestart": true,
+      "durableShutdownLog": true,
+      "realLedgerFilesPersistedAtSelectedLocation": true,
+      "ports": [14688, 14689],
+      "allPortsReleased": true,
+      "checkedAt": "2026-10-17T11:27:48.972Z",
+      "scope": "Fresh isolated full node and real current core, no validator network/finality claim; no installer execution or desktop input/render automation."
+    },
+    "core_identical_to_privacy_removal_quality_binary": true,
+    "new_core_quality_or_performance_run": false
+  },
+  "artifacts": [
+    {
+      "file": "release/superfast-Node-0.2.0-preview.4-Setup-x64.exe",
+      "bytes": 130683923,
+      "sha256": "c112617f60200b0afea6ffa579043cc854c0a98f7acd975754fbb0057e42e52a"
+    },
+    {
+      "file": "release/superfast-Node-0.2.0-preview.4-Portable-x64.exe",
+      "bytes": 130528637,
+      "sha256": "c99e3bc799dccc16cef03943b4f266f543bf254f3f694f31dd5145b8aa3fc55b"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "5c63f30e282644b126e55c9673aaf5e9e39e0d896ea3e75d584d20bf614266b2"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "51cf7b4ba9916005a0adc45165db7b76808d4f0b6c48d152db0ef22424dc8062"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "905f9b52b57bfc22446130050cd2f372b7aeb49ea102bee7c1be839db737efb5"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "648bb883d9228267ffca647a697b12b98e84e97565eeff84df40486fe738337c"
+    },
+    {
+      "path": "src/components.tsx",
+      "sha256": "d30ff456b02ce5e8830b86ec8ee2d62e3d17e5a6bb1cc59d7130222860ec23e9"
+    },
+    {
+      "path": "src/api.ts",
+      "sha256": "bef5458dc0c204712aabd9bbcd6089c7617785d8af31e357046a9c0f7041d975"
+    },
+    {
+      "path": "src/desktop.ts",
+      "sha256": "aaa550a47071635268649b5c49d1a596305c6b9458e0879189609a971ce5c6a4"
+    },
+    {
+      "path": "src/Wallets.tsx",
+      "sha256": "ba9381f1be411bfe475461ea583de1b1e154729b94c77e1ca1ddf74375da1700"
+    },
+    {
+      "path": "src/Wallets.test.tsx",
+      "sha256": "47500c8b8bd05d536adc30c83c03a1efa9255c0361f9d0d9bdde4f90e8ff51cb"
+    },
+    {
+      "path": "desktop/profiles.mjs",
+      "sha256": "98a773670f26961b2fce33d861d49c7b7508b2b421dedec517efef5895fdb76c"
+    },
+    {
+      "path": "desktop/storage.test.mjs",
+      "sha256": "4c9cc41142920c750d8d7dd8dfd263f95404d5b2f5c079be4e0383f7383d5a69"
+    },
+    {
+      "path": "desktop/wallets.mjs",
+      "sha256": "c4ec9b0dd04655f0239016deaa563f642af501c5a0d3a12101ce28e38cb4aa21"
+    },
+    {
+      "path": "desktop/wallets.test.mjs",
+      "sha256": "75cad2594fef82b1db5cbd362cdba107e66436eaf14194d0070d524d527b715a"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "sha256": "f4145b75cef90c08d268aca5fd939116e07ad80f71fc8a64247216c80bf96089"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "sha256": "5201b33315e6b8e55bfb7c5085dbc85a9e3cad07b6ca2b644a2ef98cfe1c537b"
+    },
+    {
+      "path": "desktop/preload.test.mjs",
+      "sha256": "5cfed52ce66f1b6f2e74d9cf81ad91b2e237cb0826bc7fb4a25b71bb89b0b24d"
+    },
+    {
+      "path": "server/config.mjs",
+      "sha256": "0d773ee61dace522110c41f5e17aa02e076ab43bc0368e7b3b0faf26353de8b5"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "0a8612c039b3c2ce55d03d6d31b5b1f6f8f0a073fac5934381a1affcbd324517"
+    },
+    {
+      "path": "tools/launcher-acceptance.mjs",
+      "sha256": "8f043ae130a7e10205eba3c023d38140a7b968e1d3f9b08702a8703a49ba603e"
+    },
+    {
+      "path": "tools/desktop-acceptance.mjs",
+      "sha256": "47e2267013e0b3048ab3fac0e8db2551b304f4a051352dbd5d33e674d0b99105"
+    },
+    {
+      "path": "package.json",
+      "sha256": "85455d9a17b4d17a903c4ab4ac1696713e700781b9bd960bc32465d140c75bcc"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "f70b1af57ddfc1fb57fcc900d1262d735679c48e2dbde3d9a0df7d1e6065a4b4"
+    },
+    {
+      "path": "electron-builder.json",
+      "sha256": "aeb17c0de83af0094d1785848b031bbe41c0dfbacdc0f35f0f24bbfa18078673"
+    }
+  ],
+  "not_verified": [
+    "Installer execution, upgrade/uninstall, native chooser/clipboard interactions or desktop input/render automation",
+    "Automatic relocation or migration of existing ledgers",
+    "Production cryptographic/security audit, mnemonic/mobile backup interoperability or live wallet transaction signing",
+    "Creator/network setup workflow or granting genesis authority",
+    "WAN, public deployment, validator-network finality, saturation or long-duration performance"
+  ],
+  "scope": "Current local working tree. Only fresh isolated temporary identities and test accounts used. Existing installed application, profiles, ledgers, genesis keys and user wallets untouched. All test node processes stopped and ports released. The shipped network remains explicitly unconfigured; installers are unsigned previews."
+}

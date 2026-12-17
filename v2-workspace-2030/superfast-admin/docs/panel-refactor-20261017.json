@@ -1,0 +1,150 @@
+{
+  "schema": "superfast.panel-refactor.verification.v1",
+  "version": "0.2.0-preview.9",
+  "checkedAt": "2026-10-17T13:33:59.896Z",
+  "implemented": {
+    "singleNodeManagementEntry": true,
+    "startStopAndDetailsOnEveryCard": true,
+    "operationsCaptureActualNodeID": true,
+    "perNodeBusyStateAndDuplicateClickGuard": true,
+    "independentConcurrentNodeOperations": true,
+    "pendingControlsSurviveNavigation": true,
+    "errorsInlineAndRetryable": true,
+    "noNativeStopConfirmation": true,
+    "detailsContainObservationsOnly": true,
+    "creationContainsSetupAndRegistrationOnly": true,
+    "oneNetworkHeadingPerGroup": true,
+    "noDuplicateHomeControlPanels": true,
+    "technicalDataCollapsedInNewFlow": true,
+    "existingLedgersWalletsAndBootstrapPolicyUnchanged": true
+  },
+  "validation": {
+    "nodeServiceAndDesktopTests": 30,
+    "reactDOMTests": 23,
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "realManagementAPI": {
+      "complete": true,
+      "coreSHA256": "dd2caa8cc1ef7688e7333d83d6fe3e846c4c7e3c6f41d5f068fad8ad1037d874",
+      "checks": {
+        "directStopOnlyStopsTheTargetNode": true,
+        "directStartWorksAndRepeatedStartIsRejected": true,
+        "fourIndependentStopRequestsSafelyCloseAllOwnedNodes": true,
+        "busyPortReportsErrorWithoutStartingOtherNodesAndRetrySucceeds": true,
+        "APIStartAfterStopReusesSameGenesisIdentityAndLedger": true,
+        "realLedgersRemainInTheSelectedDirectory": true,
+        "allOwnedNodesAndManagementServiceStoppedAndPortsReleased": true
+      },
+      "scope": "Real authenticated loopback management API and four fresh synthetic nodes. React interaction is covered separately by DOM tests. No installer execution, desktop automation, old chain or user keys.",
+      "chainID": "superfast-stage-20261017-133229-f308e8c788018335",
+      "chainIdentity": "3E6aDemWZkM9aAvSMfPTSUioYsUKvPLnbfG1Qo1yfPQ6",
+      "initialFinalizedHeight": 3,
+      "ports": [
+        4873,
+        4874,
+        4875,
+        4876,
+        4892,
+        4893,
+        4899,
+        4900,
+        5007
+      ],
+      "checkedAt": "2026-10-17T13:32:38.184Z"
+    },
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "d91cee827fd9d0a8a55670fa47194996bf9a0f24cf87dd5abd23f3ff62d74903",
+        "currentFrontendAndSourcesMatch": true,
+        "coreUnchangedFromPreview7QualityAndRealAcceptance": true,
+        "noWalletOrIdentityIncluded": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "d91cee827fd9d0a8a55670fa47194996bf9a0f24cf87dd5abd23f3ff62d74903",
+        "currentFrontendAndSourcesMatch": true,
+        "coreUnchangedFromPreview7QualityAndRealAcceptance": true,
+        "noWalletOrIdentityIncluded": true
+      }
+    ]
+  },
+  "coreSHA256": "dd2caa8cc1ef7688e7333d83d6fe3e846c4c7e3c6f41d5f068fad8ad1037d874",
+  "sourceInputs": [
+    {
+      "path": "src/NodeWorkspace.tsx",
+      "sha256": "9fd0ccb3ddde8b8f3243716dc93f39541cb77df3cb6e55c9621f83df95de7e1f"
+    },
+    {
+      "path": "src/NodeOverview.tsx",
+      "sha256": "b7793becdecff7cbf1b78e2e908a8ccbfb3460657142683e10e0c65948995ddd"
+    },
+    {
+      "path": "src/useNodeControls.ts",
+      "sha256": "9e2a3d38f405d5fd6458793a2235db97eaab8478c551ae015d05cacd2cfdac6e"
+    },
+    {
+      "path": "src/ColdStart.tsx",
+      "sha256": "e365f1d13803dccb1eb7d3fb9f1a253f7e1b2a3f9711a1e61f6a80af7eab10ca"
+    },
+    {
+      "path": "src/ColdStart.test.tsx",
+      "sha256": "8cce3f96fa276fde2406c0ff49d977721254fe6568fa827952c3e364a0513d76"
+    },
+    {
+      "path": "src/Genesis.tsx",
+      "sha256": "eaf49cde1fa8caf5515c8a43af2ea975677f16e86c98983bcd6a41990360c98e"
+    },
+    {
+      "path": "src/NodeList.tsx",
+      "sha256": "3f1efee749e82ad8b8532885ae1b062aca4f39cb54f0362ada85e8c2f290078d"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "48f42a63b7b4135ff689e6d65851d5c1162f5f797367b2667e54d3427b6f0a8e"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "b53ab7b09ac77db11ad65fd4a82a6373bd868619b37fa7ac452d841488679f9f"
+    },
+    {
+      "path": "src/components.tsx",
+      "sha256": "bf7c27eb8ad56d3e8bd2a3991d93c64e25c6caf6681d12098ef3a71d17aabe2a"
+    },
+    {
+      "path": "src/useSnapshot.ts",
+      "sha256": "197ebb933deb2e3c3b4478b547506adf969810a95277d1d8a1445bb6c7838674"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "3f7969442b78384cd896db49e88052281058d48a90cb090155fe4d1ce64eae84"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ff92b37a48928bafb9d4abde69b8ce45a7a01f0ee3390198594d86504858b60b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e876f6cecf71f0311d53577244460e132a37b4f382dc1d08c548bbb1ba22628f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.9-Setup-x64.exe",
+      "bytes": 130946840,
+      "sha256": "53859aba40b3b8f789d7c4b2b0719c642729d740417a0a242f517bca719da94e"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.9-Portable-x64.exe",
+      "bytes": 130791550,
+      "sha256": "b2a748e2357a632969206d100672c77588b3dc7dc01b6ad14827fec489d144d5"
+    }
+  ],
+  "coreQualityReference": "sequential-bootstrap-20261017.json: unchanged core from preview.7, 46 packages/1777 functional tests; not rerun this round",
+  "notRun": [
+    "Installer execution, clean Windows upgrade/uninstall or desktop visual/input automation",
+    "New Go functional/race/performance or public network deployment"
+  ],
+  "scope": "UI and interaction refactor with a fresh authenticated loopback API acceptance. Temporary synthetic mnemonic wallet, four new nodes, isolated ledger and ports; all owned test processes and ports safely released."
+}

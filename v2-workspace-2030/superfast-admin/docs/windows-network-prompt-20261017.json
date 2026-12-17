@@ -1,0 +1,99 @@
+{
+  "schema": "superfast.windows-network-prompt.verification.v1",
+  "version": "0.2.0-preview.3",
+  "checked_at": "2026-10-17T11:08:06.464Z",
+  "problem": "With no assigned network, preview.2 exposed an enabled Run button and raw Electron IPC failure wrapper.",
+  "changes": [
+    "Disable first-run action until network availability has been read and confirmed ready",
+    "Show waiting-for-network explanation beside the disabled action",
+    "Preserve start/stop for existing saved node profiles",
+    "Strip the internal Electron remote-method wrapper while preserving error reasons and IPC arguments/results"
+  ],
+  "default_network_configured": false,
+  "network_configuration_deferred": true,
+  "validation": {
+    "node_service_and_desktop_tests_passed": 17,
+    "react_dom_tests_passed": 12,
+    "typecheck_passed": true,
+    "format_passed": true,
+    "frontend_build_passed": true,
+    "setup_and_portable_build_passed": true,
+    "final_artifact_payloads_verified": [
+      {
+        "artifact": "setup",
+        "asar_sha256": "434a95b0edea41808fc969b4e17e9cd2a1ec38a1d93080a63e7a8d6230f69f47",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "desktop_sources_and_frontend_assets_match": true,
+        "default_network_available": false
+      },
+      {
+        "artifact": "portable",
+        "asar_sha256": "434a95b0edea41808fc969b4e17e9cd2a1ec38a1d93080a63e7a8d6230f69f47",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "desktop_sources_and_frontend_assets_match": true,
+        "default_network_available": false
+      }
+    ],
+    "core_identical_to_previous_privacy_removal_quality_build": true
+  },
+  "artifacts": [
+    {
+      "file": "release/superfast-Node-0.2.0-preview.3-Setup-x64.exe",
+      "bytes": 130679336,
+      "sha256": "04ef709673fc88b5292404309b03791d6373d562a59e16892b6eac98a7c82753"
+    },
+    {
+      "file": "release/superfast-Node-0.2.0-preview.3-Portable-x64.exe",
+      "bytes": 130524052,
+      "sha256": "93cd002ed8d199d48324c23a2092ffb02cb4c0ff813b201c58ba964dc8a9f4d5"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "907bd41e4f6d59029cde600e50f3723cf881f0208b168bba07aba8a994e0534f"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "d6b94ad28df8c16ce8a2bdf5f8d2528ae8b1c48bd8774f810f5759b6d950c9c1"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c5bb45aa1116d0357999e58f9d8610a06d6e0cd54ca62e1405ee55f0aaa30ed1"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "sha256": "f8a9b67956babffa818b6761bfa146aa89ca0177371eaa0c9f5986d756ab0603"
+    },
+    {
+      "path": "desktop/preload.test.mjs",
+      "sha256": "5cfed52ce66f1b6f2e74d9cf81ad91b2e237cb0826bc7fb4a25b71bb89b0b24d"
+    },
+    {
+      "path": "desktop/network.mjs",
+      "sha256": "753ea04b38fe4d18766fe6067540f987c41985d88ed1e30162b7af10388ac8a2"
+    },
+    {
+      "path": "desktop/network.test.mjs",
+      "sha256": "3da4b64c5e9e3f67ea0a3af6d797fee9cce0e5317329981027153b36f163538d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "4ee3e9a0609f7d5d44f8ba49995398f30023df02b933fb8c6bac8d1951d5daf9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "c49f99c44067787f1c568d19ddd3528f6c939174253b6d5cefad8d0e060c3625"
+    },
+    {
+      "path": "electron-builder.json",
+      "sha256": "aeb17c0de83af0094d1785848b031bbe41c0dfbacdc0f35f0f24bbfa18078673"
+    }
+  ],
+  "not_run": [
+    "Installer execution/upgrade/uninstall on the user machine or clean Windows VM",
+    "Desktop/browser rendering or input automation",
+    "New real node/four-node/performance tests; previous isolated launcher acceptance remains historical"
+  ],
+  "boundaries": "No default public network, temporary stage network, ledger or credentials bundled. No wallet, account, existing chain, installed profile or running user application changed. Installers remain unsigned preview artifacts."
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "superfast.node-card-list.verification.v1",
+  "version": "0.2.0-preview.8",
+  "checkedAt": "2026-10-17T12:48:23.262Z",
+  "implemented": {
+    "allConfiguredNodesListedOnHomeAndConfiguration": true,
+    "cardSelectionReplacesDropdown": true,
+    "nodeNameProcessStatusNetworkRPCAndLedgerVisible": true,
+    "selectedCardHighlightedAndAriaPressed": true,
+    "cardSelectionDoesNotStartNodes": true,
+    "controlsAndMetricsFollowSelection": true,
+    "previousNodeMetricsClearedOnSwitch": true,
+    "sameNodePollFailureRetainsEarlierSamples": true,
+    "responsiveCardGrid": true
+  },
+  "validation": {
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "nodeServiceAndDesktopTests": 30,
+    "reactDOMTests": 21,
+    "cardSelectionAndCorrectStartTargetVerifiedWithSyntheticDOMFixture": true,
+    "offlineSelectionDoesNotReusePreviousNodeMetrics": true,
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "69d4dbdf36d22aeee194047c6862e303c362ef7f38b9191b42fdd899a380978c",
+        "currentFrontendAndSourcesMatch": true,
+        "coreUnchangedFromPreview7QualityAndRealAcceptance": true,
+        "noWalletOrIdentityIncluded": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "69d4dbdf36d22aeee194047c6862e303c362ef7f38b9191b42fdd899a380978c",
+        "currentFrontendAndSourcesMatch": true,
+        "coreUnchangedFromPreview7QualityAndRealAcceptance": true,
+        "noWalletOrIdentityIncluded": true
+      }
+    ]
+  },
+  "coreSHA256": "dd2caa8cc1ef7688e7333d83d6fe3e846c4c7e3c6f41d5f068fad8ad1037d874",
+  "coreVerificationReference": "sequential-bootstrap-20261017.json (preview.7; unchanged core, not rerun this round)",
+  "sourceInputs": [
+    {
+      "path": "src/NodeList.tsx",
+      "sha256": "ab16ddbca0f982144c8a93b7b3a63a96ddec522d323716b754b83522e6f6da74"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "35516d26ec578a18553bf1d1f3cd11d96422be94807cd1c8719cbbc96811f87b"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "58a9089979e33361bc7cf337c1389699c9e7304e7e1a25f16700f910a2cfe42e"
+    },
+    {
+      "path": "src/components.tsx",
+      "sha256": "bf7c27eb8ad56d3e8bd2a3991d93c64e25c6caf6681d12098ef3a71d17aabe2a"
+    },
+    {
+      "path": "src/useSnapshot.ts",
+      "sha256": "197ebb933deb2e3c3b4478b547506adf969810a95277d1d8a1445bb6c7838674"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "52069f578e124a0792ee4d1b93d272a32f253e8207f9d0459fe8cab2a9431862"
+    },
+    {
+      "path": "package.json",
+      "sha256": "9721d2fc8a792ae3bdf5ecc19c66191946d995c317a3d7ee9c26947f61f43c3c"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "43906b4af582b4bec27c7676356df7ef150f3688317e8a216f3db1fd694747e6"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.8-Setup-x64.exe",
+      "bytes": 130947236,
+      "sha256": "7ba0b6d0a29ead98564acbcfa26078c45e90a21ab13a0b65711221e7698e1749"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.8-Portable-x64.exe",
+      "bytes": 130791951,
+      "sha256": "862f84f044ac45ea720dbf7f7cebc4bfceb7ec988a323027f97d9861c95b7bab"
+    }
+  ],
+  "notRun": [
+    "Installer execution or upgrade/uninstall on clean Windows",
+    "Desktop visual/input automation",
+    "New Go functional/race/performance or real-node acceptance, because this round only changes frontend selection and presentation"
+  ],
+  "scope": "Frontend-only node list and selection change. Existing configuration, ledger positions and wallets untouched; unsigned Windows preview packages extracted and checked without executing them."
+}

@@ -1,0 +1,55 @@
+{
+  "appId": "network.superfast.node",
+  "productName": "superfast Node",
+  "asar": true,
+  "afterSign": "tools/nsis-program-files.mjs",
+  "directories": { "output": "release", "buildResources": "build" },
+  "files": [
+    "shared/**/*.mjs",
+    "dist/**/*",
+    "server/**/*.mjs",
+    "!server/**/*.test.mjs",
+    "desktop/**/*.mjs",
+    "!desktop/cosmos/**/*",
+    "desktop/preload.cjs",
+    "!desktop/**/*.test.mjs",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": ".local/desktop/bin",
+      "to": "runtime",
+      "filter": ["superfast-node.exe", "build-info.json"]
+    },
+    {
+      "from": ".local/desktop/network",
+      "to": "network",
+      "filter": ["default-network.json"]
+    }
+  ],
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "icon": "build/icon.ico",
+    "signExecutable": false
+  },
+  "nsis": {
+    "artifactName": "superfast-Node-${version}-Setup-${arch}.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "packElevateHelper": true,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false,
+    "include": "build/installer.nsh",
+    "runAfterFinish": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "superfast Node",
+    "installerLanguages": ["zh_CN", "en_US"]
+  },
+  "portable": {
+    "artifactName": "superfast-Node-${version}-Portable-${arch}.${ext}"
+  }
+}

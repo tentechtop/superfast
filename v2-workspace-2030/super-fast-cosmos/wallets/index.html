@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>superfast · 钱包连接</title></head>
+<body><main>
+ <header><span class="mark">S</span><div><h1>superfast</h1><p>连接钱包 · 转账 · 参与质押</p></div><span class="badge">SFAST / 18 位精度</span></header>
+ <section><h2>1. 选择网络</h2><p class="muted">填写你要连接的节点接口。添加网络与每笔交易都由钱包确认。</p>
+  <div class="grid"><label>Cosmos 链 ID<input id="chain" placeholder="superfast-testnet-…" autocomplete="off"></label><label>Ethereum RPC<input id="evm" value="http://127.0.0.1:8545"></label><label>Cosmos REST<input id="rest" value="http://127.0.0.1:1317"></label><label>CometBFT RPC<input id="comet" value="http://127.0.0.1:26657"></label></div>
+  <button id="verify">核对网络</button><span id="networkState" class="muted">尚未核对</span>
+ </section>
+ <section><h2>2. 连接钱包</h2><div class="row"><button id="keplr">Keplr · Cosmos</button><select id="providers" aria-label="Ethereum 钱包"><option value="">等待发现钱包</option></select><button id="ethereum">连接 Ethereum 钱包</button></div>
+  <p class="muted">支持 MetaMask、Rabby 和兼容 EIP-1193 / EIP-6963 的钱包。无需向页面提供私钥或助记词。</p>
+  <dl><dt>Ethereum 地址</dt><dd id="ethAddress">—</dd><dt>Cosmos 地址</dt><dd id="cosmosAddress">—</dd><dt>可用余额</dt><dd><strong id="balance">—</strong> SFAST <button id="refresh" class="small">刷新</button></dd></dl>
+ </section>
+ <section><h2>3. 发起交易</h2><div class="grid"><label>操作<select id="kind"><option value="send">转账 SFAST</option><option value="delegate">委托质押（Keplr）</option><option value="undelegate">解除委托（至少等待 7 天）</option><option value="rewards">领取委托奖励（Keplr）</option></select></label><label>金额 · SFAST<input id="amount" placeholder="0.1" inputmode="decimal" autocomplete="off"></label></div>
+  <label>收款账户 / 验证者地址<input id="recipient" placeholder="0x… / superfast1… / superfastvaloper1…" autocomplete="off"></label>
+  <p id="fee" class="muted">转账与质押均支付原生 SFAST 手续费。最终内容请在钱包中核对。</p><button id="send" class="primary">在钱包中确认交易</button>
+ </section>
+ <section><h2>添加 ERC20 到钱包</h2><div class="row"><input id="token" aria-label="ERC20 合约地址" placeholder="合约地址 0x…"><button id="watch">读取并添加代币</button></div></section>
+ <section class="status"><h2>操作结果</h2><pre id="status" role="status" aria-live="polite">连接前会核对 Cosmos 与 EVM 链身份。</pre></section>
+ <footer>本页面不保存钱包密钥。网络参数不会自动创建或启动节点。</footer>
+</main><script type="module" src="/main.mjs"></script></body></html>

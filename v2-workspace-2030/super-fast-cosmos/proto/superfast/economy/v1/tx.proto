@@ -1,0 +1,44 @@
+syntax = "proto3";
+package superfast.economy.v1;
+
+import "cosmos/msg/v1/msg.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "superfast.local/cosmos/x/economy/types";
+option (gogoproto.goproto_getters_all) = false;
+
+// Every signer is authenticated by the Cosmos ante handler. Governance requires
+// distinct configured members on this same transaction, not off-chain approvals.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+  rpc Execute(MsgExecute) returns (MsgExecuteResponse);
+}
+
+message MsgExecute {
+  option (cosmos.msg.v1.signer) = "signers";
+  repeated string signers = 1;
+  string action = 2;
+  string fund = 3;
+  string recipient = 4;
+  string amount = 5;
+  uint64 nonce = 6;
+  repeated string governors = 7;
+  uint32 threshold = 8;
+  // Versioned, strictly decoded governance intent. Never arbitrary executable code.
+  string payload_json = 9;
+}
+message MsgExecuteResponse {}
+
+service Query {
+  rpc State(QueryStateRequest) returns (QueryStateResponse);
+}
+message QueryStateRequest {
+  uint64 before_proposal = 1;
+  uint32 limit = 2;
+  uint64 before_event = 3;
+}
+message QueryStateResponse {
+  // Exact integer amounts are JSON strings. This includes all budget and
+  // issuance state, without wallet secrets or uncommitted configuration.
+  string state_json = 1;
+}

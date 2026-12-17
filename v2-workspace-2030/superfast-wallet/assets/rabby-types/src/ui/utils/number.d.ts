@@ -1,0 +1,17 @@
+import BigNumber from 'bignumber.js';
+export declare const splitNumberByStep: (num: number | string, step?: number, symbol?: string, forceInt?: boolean) => string;
+export declare const formatLittleNumber: (num: string, minLen?: number) => string;
+export declare const formatTokenAmount: (amount: number | string, decimals?: number, moreDecimalsWhenNotEnough?: boolean) => string;
+export declare const numberWithCommasIsLtOne: (x?: number | string | BigNumber, precision?: number) => string;
+export declare const formatNumber: (num: string | number, decimal?: number, opt?: BigNumber.Format, roundingMode?: BigNumber.RoundingMode) => string;
+export declare const formatPrice: (price: string | number) => string;
+export declare const intToHex: (n: number) => string;
+export declare const formatUsdValue: (value: string | number, roundingMode?: BigNumber.RoundingMode) => string;
+export declare const formatAmount: (amount: string | number, decimals?: number) => string;
+export declare const calcPercent: (pre?: number, next?: number, precision?: number, needSign?: boolean) => string;
+export declare function coerceInteger(input: any, fallbackInt?: number): number;
+export declare function coerceFloat(input: any, fallbackNum?: number): number;
+export declare function isMeaningfulNumber(input: any): input is number;
+export declare const formatGasCostUsd: (gasCostUsd: BigNumber) => string;
+export declare const formatGasHeaderUsdValue: (value: string | number, roundingMode?: BigNumber.RoundingMode) => string;
+export declare const formatGasAccountUSDValue: (value: string | number) => string;

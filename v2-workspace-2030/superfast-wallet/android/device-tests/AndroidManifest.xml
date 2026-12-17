@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.superfast.wallet.android.acceptance" android:versionCode="1" android:versionName="test-only">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="superfast isolated acceptance" android:theme="@style/AppTheme" android:allowBackup="false" android:debuggable="true" android:usesCleartextTraffic="true">
+    <activity android:name="io.superfast.wallet.android.MainActivity" android:exported="false" />
+  </application>
+  <instrumentation android:name="io.superfast.wallet.android.WalletDeviceTests" android:targetPackage="io.superfast.wallet.android.acceptance" android:functionalTest="true" />
+</manifest>

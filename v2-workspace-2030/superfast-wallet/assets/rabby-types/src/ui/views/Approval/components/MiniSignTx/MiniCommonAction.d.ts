@@ -1,0 +1,33 @@
+import { Account } from '@/background/service/preference';
+import { Chain } from '@debank/common';
+import { Result } from '@rabby-wallet/rabby-security-engine';
+import { Level } from '@rabby-wallet/rabby-security-engine/dist/rules';
+import React, { ReactNode } from 'react';
+import { Props as ActionGroupProps } from '../FooterBar/ActionGroup';
+import { GasLessConfig } from '../FooterBar/GasLessComponents';
+import { BatchSignTxTaskType } from './useBatchSignTxTask';
+interface Props extends ActionGroupProps {
+    chain?: Chain;
+    gnosisAccount?: Account;
+    securityLevel?: Level;
+    origin?: string;
+    originLogo?: string;
+    hasUnProcessSecurityResult?: boolean;
+    hasShadow?: boolean;
+    isTestnet?: boolean;
+    engineResults?: Result[];
+    useGasLess?: boolean;
+    showGasLess?: boolean;
+    enableGasLess?: () => void;
+    canUseGasLess?: boolean;
+    Header?: React.ReactNode;
+    Main?: React.ReactNode;
+    gasLessFailedReason?: string;
+    isWatchAddr?: boolean;
+    gasLessConfig?: GasLessConfig;
+    isGasNotEnough?: boolean;
+    task: BatchSignTxTaskType;
+    footer?: ReactNode;
+}
+export declare const MiniCommonAction: React.FC<Props>;
+export {};

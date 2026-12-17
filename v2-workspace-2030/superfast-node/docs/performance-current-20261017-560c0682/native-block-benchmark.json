@@ -1,0 +1,65 @@
+{
+  "command": "posnode-perf.test.exe -test.run=^$ -test.bench=^BenchmarkNativeFinalizedBlock$ -test.benchtime=32x -test.count=3 -test.timeout=10m",
+  "measurement": "Four durable ledgers; local build/execution/verification/synchronous commit; logical network only. Signing, mempool preparation, warmup and readback assertions excluded by StopTimer. Not live finality or TPS; end heap is the entire fixture.",
+  "runs": [
+    {
+      "signed_transfers_per_block": 0,
+      "blocks": 32,
+      "ns_per_block": 246469116,
+      "heap_alloc_bytes_at_end_entire_fixture": 26283288,
+      "model_deliveries_per_block": 23.5,
+      "allocated_bytes_per_block_four_ledgers": 6561383,
+      "allocations_per_block_four_ledgers": 19604
+    },
+    {
+      "signed_transfers_per_block": 0,
+      "blocks": 32,
+      "ns_per_block": 272998506,
+      "heap_alloc_bytes_at_end_entire_fixture": 27777336,
+      "model_deliveries_per_block": 23.5,
+      "allocated_bytes_per_block_four_ledgers": 6554265,
+      "allocations_per_block_four_ledgers": 19593
+    },
+    {
+      "signed_transfers_per_block": 0,
+      "blocks": 32,
+      "ns_per_block": 281164331,
+      "heap_alloc_bytes_at_end_entire_fixture": 33911984,
+      "model_deliveries_per_block": 23.5,
+      "allocated_bytes_per_block_four_ledgers": 6537292,
+      "allocations_per_block_four_ledgers": 19590
+    },
+    {
+      "signed_transfers_per_block": 64,
+      "blocks": 32,
+      "ns_per_block": 468273059,
+      "heap_alloc_bytes_at_end_entire_fixture": 84226312,
+      "model_deliveries_per_block": 23.25,
+      "allocated_bytes_per_block_four_ledgers": 264360508,
+      "allocations_per_block_four_ledgers": 651438
+    },
+    {
+      "signed_transfers_per_block": 64,
+      "blocks": 32,
+      "ns_per_block": 470591422,
+      "heap_alloc_bytes_at_end_entire_fixture": 79002336,
+      "model_deliveries_per_block": 23.25,
+      "allocated_bytes_per_block_four_ledgers": 264061187,
+      "allocations_per_block_four_ledgers": 651400
+    },
+    {
+      "signed_transfers_per_block": 64,
+      "blocks": 32,
+      "ns_per_block": 479683322,
+      "heap_alloc_bytes_at_end_entire_fixture": 67894800,
+      "model_deliveries_per_block": 23.0,
+      "allocated_bytes_per_block_four_ledgers": 264088289,
+      "allocations_per_block_four_ledgers": 651469
+    }
+  ],
+  "median_ms_per_block": {
+    "0": 272.998506,
+    "64": 470.591422
+  },
+  "initial_invocation": "PowerShell argument parsing rejected unquoted dotted native flags before benchmark execution (exit 2). Successful retry used quoted full equal-sign arguments; failed raw output retained only under ignored stage directory."
+}

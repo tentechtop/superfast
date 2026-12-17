@@ -1,0 +1,30 @@
+package structure
+
+import (
+	"bytes"
+	"testing"
+
+	"superfast-node/utils"
+)
+
+func FuzzSuperfastKeyPairSeedSignVerify(f *testing.F) {
+	f.Add(bytes.Repeat([]byte{1}, SuperfastPrivateKeySeedSize))
+	f.Add(bytes.Repeat([]byte{255}, SuperfastPrivateKeySeedSize))
+	f.Fuzz(func(t *testing.T, seed []byte) {
+		if len(seed) != SuperfastPrivateKeySeedSize {
+			t.Skip()
+		}
+		keyPair, err := KeyPairFromSeed(seed)
+		if err != nil {
+			t.Fatalf("KeyPairFromSeed() error = %v", err)
+		}
+		message := utils.SHA256(seed)
+		signature, err := keyPair.Sign(message)
+		if err != nil {
+			t.Fatalf("Sign() error = %v", err)
+		}
+		if !keyPair.Verify(message, signature) {
+			t.Fatal("Verify() = false, want true")
+		}
+	})
+}

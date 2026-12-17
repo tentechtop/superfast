@@ -1,0 +1,743 @@
+{
+  "schema": 1,
+  "version": "0.2.0-preview.15",
+  "recordedAt": "2026-10-25T10:59:07.792Z",
+  "tests": {
+    "executedOn": "Windows x64",
+    "node": 49,
+    "reactDOM": 30,
+    "commands": [
+      "npm ci",
+      "npm run package:windows",
+      "npm run package:linux",
+      "node external-wallet/extension-e2e/run.mjs"
+    ],
+    "powerShellPreparation": "AST checked; pinned archives were downloaded, hashed and extracted during actual environment preparation",
+    "productionAudit": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 37,
+        "dev": 407,
+        "optional": 70,
+        "peer": 25,
+        "peerOptional": 0,
+        "total": 443
+      }
+    },
+    "testAudit": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 1,
+        "dev": 2,
+        "optional": 0,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 2
+      }
+    }
+  },
+  "acceptance": {
+    "stage": "F:\\workSpace2030\\superfast\\superfast-node\\tmp\\superfast-stage-snap-extension-1792925605862-3ffd0ec1",
+    "appVersion": "0.2.0-preview.15",
+    "startedAt": "2026-10-25T10:53:26.318Z",
+    "coreSHA256": "b437c8a07f91f77b3ffdc1331eb990b82d1da75e649e054095a6e64fdb0532ec",
+    "recipient": "AHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1",
+    "funding": {
+      "signature": "5LYzucBq7ESbsFRbGZQMNSgvbrJCbgbZx5t7E6KeSr16m49667jSBBGBq8AQTKfmpyEtnnbXXRrfKA5VebgewnW5",
+      "validator": "AKzmJfxyoykuA1X1xT7NrKhdQPcb8h2tyvPHWxyiJU6z",
+      "owner": "8NE39Y5AuXHMJ9nWJpTjbTonaKiVh2DEceLD9s7jtYMw",
+      "amountLamports": "130723172",
+      "feeLamports": "5000",
+      "blockhash": "8wQtdDSkXi3BqN2R7X3CA39x8nghzjMsGvjdcTLukCm9",
+      "finalized": true,
+      "wrongPasswordRejected": true,
+      "excessQuoteRejected": true,
+      "excessSignedTransactionRejectedByCore": true,
+      "invalidSignatureRejectedByCore": true,
+      "duplicateWireResolvesToSameReceipt": true,
+      "principalUnchanged": true,
+      "cumulativeRewardBefore": "2482810650",
+      "cumulativeRewardAfter": "6755705119",
+      "scope": "Available account excess after all principal buckets and rent; includes any unbonded genesis funding surplus, not a newly minted reward or APR promise."
+    },
+    "network": {
+      "chainID": "superfast-stage-20261025-105326-e93b622a25718e3d",
+      "chainIdentity": "HnQHf3kwcpPfDKQQXjBC7feG9u866tvPbdDzEwQj3LT2"
+    },
+    "cases": {
+      "connect": {
+        "passed": true,
+        "publicKey": "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+        "dialog": {
+          "url": "chrome-extension://kmiaihhhhgfnibkbgkhmkdlcekpigdbo/sidepanel.html#/confirmation/i0qK7gkaYge1xyOgwMV-G",
+          "text": "S\n\nsuperfast Native Wallet (Development)\n\n连接 superfast 原生钱包\n\nhttp://127.0.0.1:39765\n\n网络：superfast-stage-20261025-105326-e93b622a25718e3d\n\n链身份：HnQHf3kwcpPfDKQQXjBC7feG9u866tvPbdDzEwQj3LT2\n\n公开 Ed25519 地址；每笔转账另行确认。此开发 Snap 不提供 Ethereum 账户。\n\nReject\nApprove",
+          "buttons": [
+            {
+              "text": "",
+              "aria": "Close",
+              "testid": null,
+              "id": "",
+              "disabled": false
+            },
+            {
+              "text": "Reject",
+              "aria": null,
+              "testid": "confirmation-cancel-button",
+              "id": "",
+              "disabled": false
+            },
+            {
+              "text": "Approve",
+              "aria": null,
+              "testid": "confirmation-submit-button",
+              "id": "",
+              "disabled": false
+            }
+          ]
+        },
+        "installed": {
+          "blocked": false,
+          "enabled": true,
+          "id": "local:http://localhost:8080",
+          "initialPermissions": {
+            "snap_getBip32Entropy": [
+              {
+                "path": [
+                  "m",
+                  "44'",
+                  "501'",
+                  "0'",
+                  "0'"
+                ],
+                "curve": "ed25519"
+              }
+            ],
+            "snap_dialog": {},
+            "snap_manageState": {},
+            "endowment:rpc": {
+              "allowedOrigins": [
+                "http://127.0.0.1:39765"
+              ]
+            }
+          },
+          "version": "0.1.0"
+        }
+      },
+      "transfer": {
+        "passed": true,
+        "quote": {
+          "quoteID": "822f3791-6019-4a17-9184-ce49ba971fb0",
+          "nodeID": "d7bae06f-cc6a-44e4-92b0-be0f2659c6a8",
+          "walletID": "",
+          "intent": {
+            "format": "superfast.native-transfer.v1",
+            "requestID": "822f3791-6019-4a17-9184-ce49ba971fb0",
+            "chainID": "superfast-stage-20261025-105326-e93b622a25718e3d",
+            "chainIdentity": "HnQHf3kwcpPfDKQQXjBC7feG9u866tvPbdDzEwQj3LT2",
+            "from": "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+            "to": "AHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1",
+            "amountLamports": "1",
+            "feeLamports": "5000",
+            "recentBlockhash": "EFnT1D7LWwk9q8MWUiJisYW3oryG8fz6iSvgCt1eFbmD",
+            "expiresAt": 1792925685029
+          },
+          "estimate": {
+            "fee_lamports": "5000",
+            "recipient_minimum_lamports": "890880",
+            "source": {
+              "address": "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+              "exists": true,
+              "balance_lamports": "3000000",
+              "rent_reserve_lamports": "890880",
+              "spendable_lamports": "2109120",
+              "transferable": true
+            },
+            "allowed": true
+          }
+        },
+        "dialog": {
+          "url": "chrome-extension://kmiaihhhhgfnibkbgkhmkdlcekpigdbo/sidepanel.html#/confirmation/_A0g012qnVQI69ROR86i_",
+          "text": "S\n\nsuperfast Native Wallet (Development)\n\n确认原生 SFAST 转账\n\nhttp://127.0.0.1:39765\n\n网络：superfast-stage-20261025-105326-e93b622a25718e3d\n\n链身份：HnQHf3kwcpPfDKQQXjBC7feG9u866tvPbdDzEwQj3LT2\n\n付款：TG3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K\n\n完整收款地址：TAHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1\n\n金额：1 lamports (1 SFAST = 1000000000 lamports)\n\n手续费上限：5000 lamports\n\n有效期：2026-10-25T10:54:45.029Z\n\n费用由本机核心报价，广播前会再次验证；签名仅用于此固定转账。\n\nReject\nApprove",
+          "buttons": [
+            {
+              "text": "",
+              "aria": "Close",
+              "testid": null,
+              "id": "",
+              "disabled": false
+            },
+            {
+              "text": "Reject",
+              "aria": null,
+              "testid": "confirmation-cancel-button",
+              "id": "",
+              "disabled": false
+            },
+            {
+              "text": "Approve",
+              "aria": null,
+              "testid": "confirmation-submit-button",
+              "id": "",
+              "disabled": false
+            }
+          ]
+        },
+        "signature": "3utr5MvkZhdEyKde1CALxZPYR8PYjz8qrd7BY2KSZUk7AkzQh1Po5NVFxRjQYg14c9xznMQpaxyCCYgWjKGUvgHK",
+        "receipt": {
+          "execution_receipt": {
+            "canonical_base64": "eyJ2ZXJzaW9uIjoyLCJ0cmFuc2FjdGlvbl9pZCI6IjN1dHI1TXZrWmhkRXlLZGUxQ0FMeFpQWVI4UFlqejhxcmQ3QlkyS1NaVWs3QWt6UWgxUG81TlZGeFJqUVlnMTRjOXh6bk1RcGF4eUNDWWdXaktHVXZnSEsiLCJjaGFpbl9pZCI6InN1cGVyZmFzdC1zdGFnZS0yMDI2MTAyNS0xMDUzMjYtZTkzYjYyMmEyNTcxOGUzZCIsInN0YXR1cyI6MSwiZmVlX2xhbXBvcnRzIjo1MDAwLCJwb3N0X2JhbGFuY2VzIjpbMjk5NDk5OSwzMDAwMDAxLDEwMDAwMDAwXSwiY29tcHV0ZV91bml0cyI6MzAwMCwibG9nX21lc3NhZ2VzIjpbImluc3RydWN0aW9uIHN1Y2Nlc3MiLCJ0cmFuc2FjdGlvbiBzdWNjZXNzIl19",
+            "version": {
+              "value": "2",
+              "isLosslessNumber": true
+            },
+            "transaction_id": "3utr5MvkZhdEyKde1CALxZPYR8PYjz8qrd7BY2KSZUk7AkzQh1Po5NVFxRjQYg14c9xznMQpaxyCCYgWjKGUvgHK",
+            "chain_id": "superfast-stage-20261025-105326-e93b622a25718e3d",
+            "hash": "CYXqhDbL6EpWUnQeCuYc216wJJDgENyRkqFRrCo9vd5S",
+            "block_receipt_root": "6RpcAzvYUndZq7HYMiY6Rk3WsHaiq3HAoBf2EmshH2YK",
+            "receipt_index": {
+              "value": "0",
+              "isLosslessNumber": true
+            },
+            "receipt_count": {
+              "value": "1",
+              "isLosslessNumber": true
+            },
+            "receipt_proof": [],
+            "fee_lamports": "5000",
+            "compute_units": {
+              "value": "3000",
+              "isLosslessNumber": true
+            },
+            "log_messages": [
+              "instruction success",
+              "transaction success"
+            ]
+          },
+          "execution_status_available": true,
+          "signature": "3utr5MvkZhdEyKde1CALxZPYR8PYjz8qrd7BY2KSZUk7AkzQh1Po5NVFxRjQYg14c9xznMQpaxyCCYgWjKGUvgHK",
+          "found": true,
+          "location": "block",
+          "status": "finalized",
+          "sender": "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+          "recent_blockhash": "EFnT1D7LWwk9q8MWUiJisYW3oryG8fz6iSvgCt1eFbmD",
+          "fee_lamports": {
+            "value": "5000",
+            "isLosslessNumber": true
+          },
+          "base_fee_lamports": {
+            "value": "5000",
+            "isLosslessNumber": true
+          },
+          "prioritization_fee_lamports": {
+            "value": "0",
+            "isLosslessNumber": true
+          },
+          "burned_fee_lamports": {
+            "value": "2500",
+            "isLosslessNumber": true
+          },
+          "leader_fee_lamports": {
+            "value": "2500",
+            "isLosslessNumber": true
+          },
+          "leader_address": "8Qwizy6iD6uYLc4RmXbVb8Zd9gQWkPc3mgwzGnxUyMdz",
+          "submit_time_unix_milli": {
+            "value": "0",
+            "isLosslessNumber": true
+          },
+          "account_addresses": [
+            "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+            "AHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1",
+            "11111111111111111111111111111111"
+          ],
+          "writable_addresses": [
+            "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+            "AHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1"
+          ],
+          "instruction_count": {
+            "value": "1",
+            "isLosslessNumber": true
+          },
+          "block_height": {
+            "value": "62",
+            "isLosslessNumber": true
+          },
+          "slot": {
+            "value": "63",
+            "isLosslessNumber": true
+          },
+          "blockhash": "AVAPAwySf4hkDr7yMDhBn5QM6hRkJwuyNDDrKEqFHRBM",
+          "finalized": true,
+          "transaction_base64": "AZGlztQUyK0HLBE5tnRjKsO/KINXCA8QNCFj5I8GaNR3IJE3/16jD5QOp13ul+6FU+iwj45E33iMO/IsLvz7NAYBAAED35bZcVXoBq1UgpmHfuD1XfDGbtlkMRCVgR0eLbSZOPaKCmRT0vzqInTZwwg7RvY+x6AEdPl4mFiPF7um+Wj8xgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxPFzMS2sI2d6h1f5ukvObGjFdcBqV+ECytO+9c7TkYwBAgIAAQwCAAAAAQAAAAAAAAA="
+        },
+        "beforeSender": "3000000",
+        "afterSender": "2994999",
+        "beforeRecipient": "3000000",
+        "afterRecipient": "3000001"
+      },
+      "reject": {
+        "passed": true,
+        "error": [
+          "用户已取消"
+        ],
+        "noSubmit": true,
+        "unchangedBalances": true
+      },
+      "lock": {
+        "passed": true,
+        "lockedRequestStayedPending": true,
+        "unlockRequired": true,
+        "afterUnlockStillRequiredTransferConfirmation": true,
+        "result": {
+          "state": "rejected",
+          "code": -32603,
+          "message": "用户已取消"
+        },
+        "noSubmit": true,
+        "unchangedBalances": true
+      },
+      "revoke": {
+        "passed": true,
+        "action": "Actual MetaMask Snap settings > Connected sites > Disconnect",
+        "permissionsBefore": [
+          {
+            "id": "UgPm7jIWoYR-WD5m1xodk",
+            "parentCapability": "wallet_snap",
+            "invoker": "http://127.0.0.1:39765",
+            "caveats": [
+              {
+                "type": "snapIds",
+                "value": {
+                  "local:http://localhost:8080": {}
+                }
+              }
+            ],
+            "date": 1792925621649
+          }
+        ],
+        "permissionsAfter": [],
+        "error": [
+          "Snap 权限已撤销或不可用，请重新连接"
+        ],
+        "noSubmit": true,
+        "unchangedBalances": true
+      },
+      "regrant": {
+        "passed": true,
+        "samePublicKey": true,
+        "explicitInstallAndConnectRequired": true,
+        "noAutomaticResend": true
+      }
+    },
+    "complete": true,
+    "actualExtension": {
+      "version": "13.50.0-flask.0",
+      "url": "https://github.com/MetaMask/metamask-extension/releases/download/v13.50.0/metamask-chrome-13.50.0-flask.0.zip",
+      "sha256": "34a939f012913ba2840bda6449c3181aa96f9ed1d85422eca7c4a0a76735e16c",
+      "browser": "156.0.8078.47",
+      "headless": true,
+      "chromiumSandbox": true,
+      "newProfile": "F:\\workSpace2030\\superfast\\superfast-admin\\.local\\snap-extension-e2e-20261025-181001-709e2691\\acceptance-profile-1792925573807",
+      "loopbackRequestsOnly": true
+    },
+    "snapManifest": {
+      "version": "0.1.0",
+      "description": "Native SFAST public address and fixed transfer intents for local testing.",
+      "proposedName": "superfast Native Wallet (Development)",
+      "source": {
+        "shasum": "6LY581YzoD7tfT/XWhbfodci6ruxd1CZCYRfw/CKliw=",
+        "location": {
+          "npm": {
+            "filePath": "dist/bundle.js",
+            "packageName": "@superfast/native-wallet-snap",
+            "registry": "https://registry.npmjs.org/"
+          }
+        }
+      },
+      "initialPermissions": {
+        "snap_getBip32Entropy": [
+          {
+            "path": [
+              "m",
+              "44'",
+              "501'",
+              "0'",
+              "0'"
+            ],
+            "curve": "ed25519"
+          }
+        ],
+        "snap_dialog": {},
+        "snap_manageState": {},
+        "endowment:rpc": {
+          "allowedOrigins": [
+            "http://127.0.0.1:39765"
+          ]
+        }
+      },
+      "platformVersion": "12.1.0",
+      "manifestVersion": "0.1"
+    },
+    "snapBundleSHA256": "aeefb78718e82263c31e41d2a15401054221b5ef0254aa6d26719b403851f129",
+    "externalFunding": {
+      "publicKey": "G3oL4HQnCFdBhN3CY5wJF24pLZ16cqeB9Emm4LJut89K",
+      "signature": "3mdMeeMswq4tB2eeePfArR5KHhqgKJsVH3MWrKpmQQpWHnhNR8bH6vZoPX4N8kYaVWpcVMBWBNJjjUqg93jT1nwL",
+      "amountLamports": "3000000"
+    },
+    "recipientFunding": {
+      "publicKey": "AHrTGhkLSoMuqvGPicTCPKz9wSa8ZmE2EHGERysk1mp1",
+      "signature": "3ykcKEZ75zm9EFhADTC8tRJoQZ8d6AmnY1nDDapvXSUbVCb6ZuGMTn5wsPCSDCU2wqUgLuxzYyp7iXG8ZC8XUSKs",
+      "amountLamports": "3000000"
+    },
+    "missingHistoryTimestampIsUnknown": true,
+    "finalSubmitRequests": 1,
+    "ports": [
+      37018,
+      46536,
+      20331,
+      48344,
+      24949,
+      41558,
+      26663,
+      34688
+    ],
+    "allOwnedNodesStoppedAndPortsReleased": true,
+    "finishedAt": "2026-10-25T10:53:54.863Z"
+  },
+  "artifacts": [
+    {
+      "kind": "Setup",
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\windows-x64\\superfast-Node-0.2.0-preview.15-Setup-x64.exe",
+      "bytes": 131404816,
+      "sha256": "ef5b6c860ffe80226a80f89a0476aa603c6f05b06d2760f75f3a25d707c1e543",
+      "asarSHA256": "f85426b98ee4f5f134e0961bc8c7193e6fd3a1373f2c496a677192bdd6321fb3",
+      "coreSHA256": "b437c8a07f91f77b3ffdc1331eb990b82d1da75e649e054095a6e64fdb0532ec",
+      "payloadFiles": 76,
+      "sourceFilesCompared": 29,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "defaultNetworkUnconfigured": true,
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "kind": "Portable",
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\windows-x64\\superfast-Node-0.2.0-preview.15-Portable-x64.exe",
+      "bytes": 131223567,
+      "sha256": "2e3ca76e9073ad6f643e1c0ba738127a0c98dbc366c75880c82604e2ed519bf4",
+      "asarSHA256": "f85426b98ee4f5f134e0961bc8c7193e6fd3a1373f2c496a677192bdd6321fb3",
+      "coreSHA256": "b437c8a07f91f77b3ffdc1331eb990b82d1da75e649e054095a6e64fdb0532ec",
+      "payloadFiles": 76,
+      "sourceFilesCompared": 29,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "defaultNetworkUnconfigured": true,
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "arch": "arm64",
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\linux-all\\superfast-Node-0.2.0-preview.15-Linux-arm64.tar.gz",
+      "bytes": 150323176,
+      "sha256": "6ae35842f1f771bf154775a05e4bdf2868d395afc05a9e1b5a9dcced5383745d",
+      "coreSHA256": "57b121ca0bc5d27b8f72beef4479de25c49ad93b3b9239f31cb21ccfb4e80050",
+      "asarSHA256": "f85426b98ee4f5f134e0961bc8c7193e6fd3a1373f2c496a677192bdd6321fb3",
+      "payloadFiles": 74,
+      "executablePermissionsVerified": true,
+      "sourceFilesCompared": 29,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "arch": "x64",
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\linux-all\\superfast-Node-0.2.0-preview.15-Linux-x64.tar.gz",
+      "bytes": 149406076,
+      "sha256": "0af856b7ad96ac4ca517d9ea74fb08a48c95c7a3f07fc1eb303724bb816b3bf1",
+      "coreSHA256": "cf19fce07fbff23e839d66377aad50dccf7ef60e3704761c047373a8aeab567b",
+      "asarSHA256": "f85426b98ee4f5f134e0961bc8c7193e6fd3a1373f2c496a677192bdd6321fb3",
+      "payloadFiles": 74,
+      "executablePermissionsVerified": true,
+      "sourceFilesCompared": 29,
+      "dependencies": {
+        "@noble/curves": "2.4.0",
+        "@noble/hashes": "2.4.0",
+        "@scure/bip39": "2.4.0",
+        "lossless-json": "4.3.2",
+        "qrcode": "1.5.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "noRuntimeDataIncluded": true
+    },
+    {
+      "kind": "Snap development",
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\snap-development\\superfast-Native-Snap-0.1.0-0.2.0-preview.15-development.zip",
+      "sha256": "c6c6770a05a946ae5f246feff792caa44ba62880dc8d95c00788d4ba9b2e590c"
+    }
+  ],
+  "snap": {
+    "version": "0.2.0-preview.15",
+    "snapVersion": "0.1.0",
+    "developmentOnly": true,
+    "manifestShasum": "6LY581YzoD7tfT/XWhbfodci6ruxd1CZCYRfw/CKliw=",
+    "bundleSHA256": "aeefb78718e82263c31e41d2a15401054221b5ef0254aa6d26719b403851f129",
+    "archive": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\snap-development\\superfast-Native-Snap-0.1.0-0.2.0-preview.15-development.zip",
+    "sha256": "c6c6770a05a946ae5f246feff792caa44ba62880dc8d95c00788d4ba9b2e590c",
+    "sources": [
+      {
+        "path": "shared/native-wallet.mjs",
+        "sha256": "7f5512e4450a6157414ad9167f0d84848269237479ce29c8b5b8f43d1a09af41"
+      },
+      {
+        "path": "shared/native-wallet-vectors.json",
+        "sha256": "1f8896960b8b5facb602f69f8b6a24f99e172b121f36a870d6d5589be1bfee31"
+      },
+      {
+        "path": "docs/native-wallet-guide.md",
+        "sha256": "44154079118e7ac57d2855ac11daa302fe4da937f8ca9894b5e80a0a208c0ff2"
+      },
+      {
+        "path": "external-wallet/snap/package.json",
+        "sha256": "f65e68e3cdf32581417585cf25702868f3dd17021046561ae485b3c316c32f3a"
+      },
+      {
+        "path": "external-wallet/snap/package-lock.json",
+        "sha256": "e5fdd20b979f5b10faf30ef9d178a40e96d350d10ff377d608252f9f1374f911"
+      },
+      {
+        "path": "external-wallet/snap/snap.config.js",
+        "sha256": "d3ca09af73b4c22b114bb5c090253d2763f8201a08f572c6107b4af517f8a420"
+      },
+      {
+        "path": "external-wallet/snap/snap.manifest.json",
+        "sha256": "9887041538193c97ea9051cfc791e23f06720760f0def14237ba0fb1e40f7bd8"
+      },
+      {
+        "path": "external-wallet/snap/jest.config.cjs",
+        "sha256": "838eeb3971fc973bcdd020b0e74266712fcc4f1a368506ad51b09f222e75d6bc"
+      },
+      {
+        "path": "external-wallet/snap/src/index.js",
+        "sha256": "eea3dc3f35d2a61900b903891dd51bf26990f5100adf7be65642637eafef7214"
+      },
+      {
+        "path": "external-wallet/snap/test/runtime.test.cjs",
+        "sha256": "6f3ce3d186c7664146c71e8819ec1fb7c9c8aa88488a8db2b7711483540aed53"
+      },
+      {
+        "path": "external-wallet/snap/tools/serve.cjs",
+        "sha256": "eb560baf0d50e44dea91c588dc49c1deab80dbd6c0c4ef163fdf980421d6b532"
+      },
+      {
+        "path": "external-wallet/snap/dist/bundle.js",
+        "sha256": "aeefb78718e82263c31e41d2a15401054221b5ef0254aa6d26719b403851f129"
+      }
+    ],
+    "noGeneratedIdentityOrRuntimeData": true
+  },
+  "core": {
+    "changed": false,
+    "qualityRerun": false,
+    "matchingPriorQuality": {
+      "complete": true,
+      "started_at": "2026-10-25T09:34:38.0615629+00:00",
+      "finished_at": "2026-10-25T09:38:33.1231946+00:00",
+      "go_toolchain": "go1.25.12",
+      "cgo_enabled": false,
+      "packages": 47,
+      "format_passed": true,
+      "module_integrity_passed": true,
+      "source_structure_passed": true,
+      "vet_passed": true,
+      "functional_tests_ran": true,
+      "functional_tests_passed": true,
+      "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+      "binary_sha256": "B437C8A07F91F77B3FFDC1331EB990B82D1DA75E649E054095A6E64FDB0532EC"
+    },
+    "windowsSHA256": "b437c8a07f91f77b3ffdc1331eb990b82d1da75e649e054095a6e64fdb0532ec",
+    "linux": [
+      {
+        "arch": "arm64",
+        "sha256": "57b121ca0bc5d27b8f72beef4479de25c49ad93b3b9239f31cb21ccfb4e80050"
+      },
+      {
+        "arch": "x64",
+        "sha256": "cf19fce07fbff23e839d66377aad50dccf7ef60e3704761c047373a8aeab567b"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "src/NativeAssets.tsx",
+      "sha256": "684fc4b84e73dc3e14a23d5fa743e63d63082938b247805e9dbe5c5aabd17dd0"
+    },
+    {
+      "path": "src/NativeAssets.test.tsx",
+      "sha256": "f9e915fa89b90b5393b32f3f48894f1414d108a05d50e4e7db8cf2e065f36af4"
+    },
+    {
+      "path": "package.json",
+      "sha256": "347fbc44a6966296e9b7aefd697280587fe593941bb17888f09cb00e9890a5e1"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "741de9ae04405a7ced9d49576ca9cb0f52fcc8ebb27c8e48213c87bb961b2ca7"
+    },
+    {
+      "path": "tools/package-wallet-snap.mjs",
+      "sha256": "0bfc8f380b4aa28dbc1bca17f7dcbfa93c4545c5c3a8d681d286232a22224347"
+    },
+    {
+      "path": "tools/snap-extension-delivery-report.mjs",
+      "sha256": "0ba8eee5fe167a51fcbc66d0e76320e3dcb238101839e5fd198de141bee8be47"
+    },
+    {
+      "path": "external-wallet/extension-e2e/browser.mjs",
+      "sha256": "2b99ea3eb6ab886974f70e97039be89b184889fa55b08bb9674c284b8a5da7c0"
+    },
+    {
+      "path": "external-wallet/extension-e2e/environment.mjs",
+      "sha256": "9bee3a642d874864ebd245ed132e348e38e4c9fd0e3f88b2ac1ae6393fc7ba1e"
+    },
+    {
+      "path": "external-wallet/extension-e2e/flows.mjs",
+      "sha256": "04192e993053706bc2e1ba38745626b824c96f2e094f39fd897ff914df1ef78c"
+    },
+    {
+      "path": "external-wallet/extension-e2e/package-lock.json",
+      "sha256": "e8e079b417627c79956b85692d6ebfe24c811cb3d4586010e73282fbf08a24bd"
+    },
+    {
+      "path": "external-wallet/extension-e2e/package.json",
+      "sha256": "ccf0696ab05133c3f7f008eb9a594aaf9f9c30c4cf6f19dbc238c4e8b2d55b78"
+    },
+    {
+      "path": "external-wallet/extension-e2e/prepare.ps1",
+      "sha256": "5d76b93511ca20b5000c8574598954757b1c5e7bb971db2586fb96a6e9e5853f"
+    },
+    {
+      "path": "external-wallet/extension-e2e/README.md",
+      "sha256": "56885e8d3b7bfa38636c2aaa7a2519a11853dba45b9030cd79e554b950aa2929"
+    },
+    {
+      "path": "external-wallet/extension-e2e/run.mjs",
+      "sha256": "d1ce7e0111a60f4112b2595ec7a21b82ecdb7a388a4076b524819f2c21392e9a"
+    },
+    {
+      "path": "external-wallet/extension-e2e/side-panel.mjs",
+      "sha256": "0fcd3124607dfcae6376dd2556d3cbd50129b9d86b47fa410b9d81caddf3255d"
+    }
+  ],
+  "stability": {
+    "sampleAt": "2026-10-25T10:58:28.826Z",
+    "phase": "running",
+    "supervisorPID": 64020,
+    "supervisorAlive": true,
+    "nodes": [
+      {
+        "id": "node1",
+        "pid": 63668,
+        "finalizedHeight": "31332"
+      },
+      {
+        "id": "node2",
+        "pid": 68140,
+        "finalizedHeight": "31332"
+      },
+      {
+        "id": "node3",
+        "pid": 48808,
+        "finalizedHeight": "31332"
+      },
+      {
+        "id": "node4",
+        "pid": 16052,
+        "finalizedHeight": "31332"
+      }
+    ],
+    "workload": {
+      "type": "4 real signed transfers every 5 minutes",
+      "batches": 27,
+      "transactions": 108,
+      "failures": 0
+    },
+    "activeIssues": [
+      {
+        "code": "owned_process_exited",
+        "node": "xiaomi-termux"
+      },
+      {
+        "code": "rpc_unavailable",
+        "node": "xiaomi-termux"
+      }
+    ],
+    "preview13CoreSHA256": "ada5ed73ed966a790098635a9562a5d5c6756141ca097a63eb31b64f194e7bc7",
+    "allOriginalWindowsPIDsPreserved": true,
+    "loadBoundary": "Same-host builds/functional tests are not idle performance samples. Test nodes used GOMAXPROCS=2; Linux builds GOMAXPROCS=2 and GOFLAGS=-p=2."
+  },
+  "notExecuted": [
+    "Regular MetaMask stable/allowlisting/publication or other wallets",
+    "Actual browser restart, Linux extension or mobile interaction",
+    "Windows installer/upgrade/uninstall and clean-machine desktop interaction",
+    "Linux/arm64 graphical application runtime for preview.15",
+    "WAN/NAT, performance/race or independent production security audit"
+  ],
+  "noPushOrPublicRelease": true,
+  "windowsExecutableResources": [
+    {
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\windows-x64\\superfast-Node-0.2.0-preview.15-Setup-x64.exe",
+      "FileVersion": "0.2.0-preview.15",
+      "ProductVersion": "0.2.0-preview.15",
+      "ProductName": "superfast Node",
+      "signature": "NotSigned"
+    },
+    {
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\windows-x64\\superfast-Node-0.2.0-preview.15-Portable-x64.exe",
+      "FileVersion": "0.2.0-preview.15",
+      "ProductVersion": "0.2.0-preview.15",
+      "ProductName": "superfast Node",
+      "signature": "NotSigned"
+    },
+    {
+      "path": "F:\\workSpace2030\\superfast\\superfast-admin\\release\\0.2.0-preview.15\\windows-x64\\win-unpacked\\superfast Node.exe",
+      "FileVersion": "0.2.0-preview.15",
+      "ProductVersion": "0.2.0.0",
+      "ProductName": "superfast Node",
+      "signature": "NotSigned"
+    }
+  ]
+}

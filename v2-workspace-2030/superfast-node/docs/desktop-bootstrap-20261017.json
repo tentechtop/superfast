@@ -1,0 +1,125 @@
+{
+  "schema": "superfast.desktop-bootstrap.verification.v1",
+  "version": "0.2.0-preview.7",
+  "checkedAt": "2026-10-17T12:30:23.804Z",
+  "implemented": {
+    "oneOrdinaryNodePerCreate": true,
+    "publicConnectionAddsOneLocalNode": true,
+    "eachNodeSelectsIndependentLedgerDirectory": true,
+    "existingLocationsNotMoved": true,
+    "sameWalletControlsFourSeparateStakes": true,
+    "uniquePeerValidatorConsensusAndBLSIdentities": true,
+    "bothStakerAndConsensusSignaturesRequired": true,
+    "pregenesisNoLedgerOrBlocks": true,
+    "fourthValidRegistrationFreezesCommitteeAndAutomaticallyStarts": true,
+    "activationCrashRecovery": true,
+    "frozenRegistryValidatedAgainstSignedRegistrations": true,
+    "extensionsExactBytesPreserved": true,
+    "existingMnemonicAndLegacyWalletRecoveryRetained": true,
+    "existingBatchNetworkRecordsRetained": true
+  },
+  "validation": {
+    "nodeServiceAndDesktopTests": 30,
+    "reactDOMTests": 20,
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "coreQuality": {
+      "complete": true,
+      "started_at": "2026-10-17T12:25:13.2677467+00:00",
+      "finished_at": "2026-10-17T12:28:39.6219114+00:00",
+      "go_toolchain": "go1.25.12",
+      "cgo_enabled": false,
+      "packages": 46,
+      "format_passed": true,
+      "module_integrity_passed": true,
+      "source_structure_passed": true,
+      "vet_passed": true,
+      "functional_tests_ran": true,
+      "functional_tests_passed": true,
+      "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+      "binary_sha256": "DD2CAA8CC1EF7688E7333D83D6FE3E846C4C7E3C6F41D5F068FAD8AD1037D874"
+    },
+    "functionalTests": {
+      "passed": 1777,
+      "failed": 0,
+      "skipped": 0
+    },
+    "realAcceptance": {
+      "complete": true,
+      "coreSHA256": "dd2caa8cc1ef7688e7333d83d6fe3e846c4c7e3c6f41d5f068fad8ad1037d874",
+      "checks": {
+        "createdExactlyOneIdentityPerClickAndPublicConnectionJoinsSameNetwork": true,
+        "eachNodeUsesItsOwnSelectedLedgerDirectoryWithoutMovingEarlierNodes": true,
+        "ordinaryNodesHaveAuthenticatedP2PConnectionsBeforeStaking": true,
+        "wrongPasswordChangesNoNodeConfigAndCreatesNoRegistration": true,
+        "firstThreeSignedStakesCannotOpenLedgerOrProduceBlocks": true,
+        "registrationSurvivesManagerRestart": true,
+        "fourthVerifiedStakeAutomaticallyStartsFourValidators": true,
+        "sharedWalletFourSeparateStakeAccountsAndIndependentConsensusKeys": true,
+        "extensionBytesTreasuryAndEconomicPolicyPreserved": true,
+        "fourValidatorsFinalizeIdenticalBlockAndStateRoot": true,
+        "exportedManifestJoinsFifthOrdinaryFullNode": true,
+        "restartUsesSameIdentityAndLedger": true,
+        "interruptedActivationResumesWithoutReplacingExistingGenesis": true,
+        "allOwnedProcessesStoppedAndLoopbackPortsReleased": true
+      },
+      "scope": "Fresh local loopback nodes. One shared synthetic mnemonic wallet; no original treasury signing, installed application or public deployment.",
+      "chainID": "superfast-stage-20261017-122955-4f626bec9e4189b4",
+      "chainIdentity": "Am2mN13m5gweD6gtx8vuWDrHkR6ZgNK4Pw8aszkQfx4G",
+      "finalizedHeight": 1,
+      "commonBlock": "Day9JUYEzPqyQ4WjSs1e7jLBpfkbjQBb6ZFPHAR9H5Yh",
+      "ports": [
+        4774,
+        4775,
+        4778,
+        4779,
+        4801,
+        4802,
+        4823,
+        4824,
+        4937,
+        4938
+      ],
+      "finishedAt": "2026-10-17T12:30:06.711Z"
+    },
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "3df6bffd27033893c94184ef9f7678eb306c0f879d25c8fb7cd4eb499438f9f4",
+        "sourcesAndFrontendMatch": true,
+        "coreMatchesQualityAndAcceptance": true,
+        "noRuntimeWalletOrIdentityBundled": true,
+        "noDefaultNetwork": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "3df6bffd27033893c94184ef9f7678eb306c0f879d25c8fb7cd4eb499438f9f4",
+        "sourcesAndFrontendMatch": true,
+        "coreMatchesQualityAndAcceptance": true,
+        "noRuntimeWalletOrIdentityBundled": true,
+        "noDefaultNetwork": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.7-Setup-x64.exe",
+      "bytes": 130946817,
+      "sha256": "d0e068b0a20137bf7cacbb5c46035eb39585a4df396625e60a9c106329aff30a"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.7-Portable-x64.exe",
+      "bytes": 130791533,
+      "sha256": "ab69138eacded73e4c9fdfbc030e86ee10b6684f78d7b8f8994499b0238e2031"
+    }
+  ],
+  "limits": [
+    "Local loopback workflow only; cross-computer/NAT/public deployment not implemented or verified",
+    "Initial stakes are allocated from existing genesis network budget, not debited from an existing ordinary wallet balance",
+    "Original genesis treasury signing/governance authority not implemented; no original user secrets read or changed",
+    "Unsigned preview; installer/upgrade/uninstall not executed on a clean Windows VM",
+    "No new performance/race acceptance or production security audit"
+  ],
+  "scope": "Only new synthetic temporary stage identities, wallets, ports and ledgers. Both installer payloads extracted and checked without executing either installer. All stage processes safely stopped and ports released."
+}

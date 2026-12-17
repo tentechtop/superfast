@@ -1,0 +1,29 @@
+{
+  "name": "superfast-wallet-windows",
+  "version": "0.1.0-preview.3",
+  "description": "superfast Wallet Windows integration preview",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.mjs",
+  "author": "superfast",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "start": "npm run build && electron .",
+    "inspect:extension": "node tools/inspect-extension.mjs",
+    "package:dir": "npm run build && node tools/package.mjs --dir",
+    "package:windows": "npm run build && node tools/package.mjs"
+  },
+  "devDependencies": {
+    "electron": "44.9.1",
+    "electron-builder": "26.15.3"
+  },
+  "dependencies": {
+    "ethers": "6.15.0"
+  }
+}

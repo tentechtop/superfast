@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>superfast Wallet</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="wallet.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="mark">S</span><span>superfast<span class="wallet">Wallet</span></span></div>
+    <div class="side-label">WINDOWS PREVIEW</div>
+    <div class="nav active"><span>◈</span> 网络与集成</div>
+    <div class="nav"><span>◇</span> 资产与签名</div>
+    <div class="side-footer"><span class="status-dot"></span> 本地隔离运行<p id="version">正在读取版本…</p></div>
+  </aside>
+  <main>
+    <header><div class="eyebrow">SUPERFAST · SFAST</div><h1>你的 superfast 钱包</h1><p>本机加密保管账户，核对每笔原生 SFAST 转账后签名。</p></header>
+    <div class="notice"><strong>开发预览</strong><span>支持单账户与原生转账；使用前请完成离线备份。正式网络和桌面界面验收仍待完成。</span></div>
+    <div id="wallet-area">
+      <section class="card">
+        <div class="card-heading"><div><span class="number">W</span><h2>我的钱包</h2></div><div><span id="wallet-state" class="pill neutral">读取中</span><button id="wallet-lock" class="secondary" type="button">立即锁定</button></div></div>
+        <p id="wallet-address" class="public-address">尚未创建账户</p>
+        <p id="wallet-error" class="error" role="alert" hidden></p>
+        <p id="wallet-message" class="body-text" role="status"></p>
+        <div id="wallet-empty" hidden>
+          <form id="wallet-create-form" autocomplete="off">
+            <h3>创建新钱包</h3>
+            <div class="row"><label>密码（至少 12 个字符）<input id="create-password" data-secret type="password" autocomplete="new-password" minlength="12" required></label><label>确认密码<input id="create-password-again" data-secret type="password" autocomplete="new-password" minlength="12" required></label></div>
+            <p class="body-text">助记词只在本窗口临时展示。请离线备份并核对指定单词；确认前不会保存钱包。</p>
+            <button type="submit">生成助记词</button>
+          </form>
+          <details><summary>导入已有钱包</summary>
+            <form id="wallet-import-form" autocomplete="off">
+              <label>导入方式<select id="import-kind"><option value="mnemonic">英文 BIP39 助记词</option><option value="privateKey">0x 开头私钥</option></select></label>
+              <label>助记词或私钥<textarea id="import-secret" data-secret autocomplete="off" spellcheck="false" required></textarea></label>
+              <div class="row"><label>新密码<input id="import-password" data-secret type="password" autocomplete="new-password" minlength="12" required></label><label>确认密码<input id="import-password-again" data-secret type="password" autocomplete="new-password" minlength="12" required></label></div>
+              <p class="body-text">当前只支持一个账户，已有钱包禁止覆盖。助记词使用 m/44'/60'/0'/0/0。</p>
+              <button type="submit">加密导入</button>
+            </form>
+          </details>
+        </div>
+        <div id="wallet-secret-panel" hidden>
+          <p class="body-text">请在私密环境离线备份。切走窗口、锁定或超时后，此处内容会清除。</p>
+          <pre id="wallet-secret-display" data-secret class="secret-display"></pre>
+          <form id="wallet-backup-confirm" autocomplete="off" hidden>
+            <div class="row"><label><span id="challenge-label-0"></span><input id="challenge-0" data-secret autocomplete="off" spellcheck="false" required></label><label><span id="challenge-label-1"></span><input id="challenge-1" data-secret autocomplete="off" spellcheck="false" required></label><label><span id="challenge-label-2"></span><input id="challenge-2" data-secret autocomplete="off" spellcheck="false" required></label></div>
+            <button type="submit">已离线备份并确认</button>
+          </form>
+          <button id="wallet-secret-close" class="secondary" type="button">关闭并清除</button>
+        </div>
+        <form id="wallet-unlock-form" autocomplete="off" hidden><label>解锁密码<input id="unlock-password" data-secret type="password" autocomplete="off" required></label><button type="submit">解锁钱包</button></form>
+        <div id="wallet-unlocked" hidden>
+          <button id="wallet-select-account" class="secondary" type="button">选择此账户</button>
+          <details><summary>备份与密码</summary>
+            <form id="wallet-export-form" autocomplete="off"><label>重新输入密码以查看备份<input id="backup-password" data-secret type="password" autocomplete="off" required></label><button type="submit">在本窗口显示备份</button></form>
+            <form id="wallet-password-form" autocomplete="off"><label>原密码<input id="old-password" data-secret type="password" autocomplete="off" required></label><div class="row"><label>新密码<input id="new-password" data-secret type="password" autocomplete="new-password" minlength="12" required></label><label>确认新密码<input id="new-password-again" data-secret type="password" autocomplete="new-password" minlength="12" required></label></div><button type="submit">更改密码并锁定</button></form>
+          </details>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-heading"><div><span class="number">S</span><h2>发送 SFAST</h2></div><span class="pill">主进程签名 · 18 位</span></div>
+        <form id="wallet-network-form"><div class="row"><label>签名网络 RPC<input id="wallet-rpc" type="url" placeholder="http://127.0.0.1:8545" required></label><label>预期 Chain ID<input id="wallet-chain" autocomplete="off" required></label></div><button class="secondary" type="submit">核验并选择网络</button></form>
+        <p id="wallet-network-status" class="body-text">尚未选择签名网络</p>
+        <form id="wallet-transfer-form" autocomplete="off"><label>收款 EVM 地址<input id="transfer-recipient" spellcheck="false" placeholder="0x…" required></label><label>金额（SFAST）<input id="transfer-amount" inputmode="decimal" placeholder="0.000000000000000001" required></label><button type="submit">检查金额与手续费</button></form>
+        <div id="wallet-confirm-panel" hidden>
+          <h3>确认这笔转账</h3><pre id="wallet-confirm-summary" class="transfer-summary"></pre>
+          <p class="body-text">请逐项核对。确认只对这份内容有效，90 秒后过期；切换账户、网络或锁定会使确认失效。</p>
+          <button id="wallet-confirm-transfer" type="button">确认签名并广播</button>
+          <button id="wallet-cancel-transfer" class="secondary" type="button">取消</button>
+        </div>
+        <p id="wallet-transfer-result" class="public-address" role="status"></p>
+      </section>
+    </div>
+    <section class="card network">
+      <div class="card-heading"><div><span class="number">01</span><h2>网络检查</h2></div><span class="pill">18 位精度</span></div>
+      <form id="network-form">
+        <label>RPC 地址<input id="rpc-url" type="url" autocomplete="off" placeholder="http://127.0.0.1:8545" required></label>
+        <div class="row"><label>预期 Chain ID<input id="chain-id" type="text" autocomplete="off" placeholder="填写当前网络的 Chain ID" required></label><label>EVM 公开地址 <span class="optional">可选</span><input id="address" type="text" autocomplete="off" spellcheck="false" placeholder="0x…"></label></div>
+        <div class="form-bottom"><p>仅在点击后访问填写的 RPC；不会启动节点。</p><button id="network-submit" type="submit">检查网络 <span>→</span></button></div>
+      </form>
+      <p id="network-error" class="error" role="alert" hidden></p>
+      <div id="network-result" class="result" hidden>
+        <div><span>Chain ID</span><strong id="result-chain">—</strong></div>
+        <div><span>最新区块</span><strong id="result-block">—</strong></div>
+        <div class="balance"><span>原生余额 · 按 SFAST / 18 位展示</span><strong id="result-balance">—</strong></div>
+        <p id="result-scope" class="result-note result-scope"></p>
+        <p class="result-note">Chain ID 一致仅证明接口匹配；正式 superfast 网络身份仍需核对官方创世与网络配置。</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-heading"><div><span class="number">02</span><h2>本地扩展产物</h2></div><span class="pill neutral">执行适配中</span></div>
+      <p class="body-text">选择 extension 项目编译后的目录，检查产品身份、Manifest 与文件完整性。</p>
+      <button id="inspect-extension" class="secondary" type="button">选择构建目录</button>
+      <p id="extension-error" class="error" role="alert" hidden></p>
+      <div id="extension-result" class="extension-result" hidden>
+        <div><strong id="extension-name"></strong><span id="extension-version" class="pill neutral"></span></div>
+        <p id="extension-files"></p>
+        <label>SHA-256<code id="extension-digest"></code></label>
+        <p id="extension-reasons"></p>
+      </div>
+    </section>
+    <footer><span>无自动更新 · 无遥测</span><span>失去焦点或空闲 5 分钟锁定</span></footer>
+  </main>
+</body>
+</html>
+

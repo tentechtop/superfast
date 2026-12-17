@@ -1,0 +1,259 @@
+{
+  "schema": "superfast.evm-integration-verification.v1",
+  "verified_at": "2026-10-17T14:52:08.364524+08:00",
+  "parent_commit": "2b65de7dc31d6e233bac70b9bfea4c63af114fe3",
+  "tested_git_tree": "e739cae636c4cd5c74961e6d57429fe660bf2c7b",
+  "scope": "ERC1155, UUPS/ERC1967 upgrades, CREATE2, Cancun precompiles, multi-pool DEX and collateral lending through native EVM integration",
+  "quality": {
+    "complete": true,
+    "started_at": "2026-10-17T06:48:22.6311957+00:00",
+    "finished_at": "2026-10-17T06:51:20.0396320+00:00",
+    "go_toolchain": "go1.25.12",
+    "cgo_enabled": false,
+    "packages": 51,
+    "format_passed": true,
+    "module_integrity_passed": true,
+    "source_structure_passed": true,
+    "vet_passed": true,
+    "functional_tests_ran": true,
+    "functional_tests_passed": true,
+    "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+    "binary_sha256": "944391DFFCD2BEA3D36965FE448A6EF5D8005E302AFD7BB762510F87BE6F421C"
+  },
+  "functional_tests": {
+    "passed_tests_including_subtests": 1863,
+    "failed": 0,
+    "skipped": 0,
+    "passed_packages": [
+      "superfast-node/architecture",
+      "superfast-node",
+      "superfast-node/contracts/airdrop",
+      "superfast-node/cmd/wallet",
+      "superfast-node/codec/borsh",
+      "superfast-node/contracts/templates",
+      "superfast-node/internal/outbound",
+      "superfast-node/internal/committeeview",
+      "superfast-node/internal/lifecycle",
+      "superfast-node/internal/bootstrapnode",
+      "superfast-node/cmd/airdrop-manifest",
+      "superfast-node/internal/chainsync",
+      "superfast-node/cmd/evm-template",
+      "superfast-node/database/pebble",
+      "superfast-node/database/leveldb",
+      "superfast-node/internal/consensusapp",
+      "superfast-node/internal/replayqueue",
+      "superfast-node/internal/strictjson",
+      "superfast-node/internal/txpool",
+      "superfast-node/internal/poswire",
+      "superfast-node/internal/rpcnode",
+      "superfast-node/internal/architecture",
+      "superfast-node/p2p/peerstore",
+      "superfast-node/programs/bpfloader",
+      "superfast-node/programs/system",
+      "superfast-node/database",
+      "superfast-node/programs/shielded",
+      "superfast-node/programs/stake",
+      "superfast-node/programs/treasurybudget",
+      "superfast-node/mobile/shieldedmobile",
+      "superfast-node/rpc/client",
+      "superfast-node/programs/vm",
+      "superfast-node/rpc",
+      "superfast-node/schema",
+      "superfast-node/structure",
+      "superfast-node/utils",
+      "superfast-node/zk",
+      "superfast-node/blockchain",
+      "superfast-node/runtime",
+      "superfast-node/p2p",
+      "superfast-node/shielded",
+      "superfast-node/vm",
+      "superfast-node/consensus",
+      "superfast-node/internal/posnode"
+    ]
+  },
+  "new_test_events_including_subtests": 154,
+  "new_test_roots": {
+    "superfast-node/runtime": [
+      "TestEVMERC1155SignedNativeWireAndAtomicFailure"
+    ],
+    "superfast-node/vm": [
+      "FuzzEVMERC1155TransferSequence",
+      "FuzzEVMPrecompileNativeReturnBoundary",
+      "TestEVMCancunHashIdentityAndPrecompileCallBoundaries",
+      "TestEVMCancunPrecompileUpstreamVectors",
+      "TestEVMCreate2AddressCollisionRevertAndSelfdestruct",
+      "TestEVMERC1155OpenZeppelin",
+      "TestEVMIntegrationFixtureProvenance",
+      "TestEVMLendingAdversarialTokenCannotLeakWritesOrReenter",
+      "TestEVMLendingInterestLiquidationRepaymentAndRollback",
+      "TestEVMMultiPoolDEXLiquidityRoutingFlashAndRollback",
+      "TestEVMTransientStorageDoesNotSurviveNativeTransactions",
+      "TestEVMUUPSProxyUpgradeAndDelegatecall"
+    ]
+  },
+  "race_tests": {
+    "passed_tests_including_subtests": 316,
+    "failed": 0,
+    "skipped": 0,
+    "passed_packages": [
+      "superfast-node/runtime",
+      "superfast-node/vm"
+    ]
+  },
+  "race_scope": "All tests in vm and runtime; not all repository packages",
+  "fuzz": [
+    {
+      "target": "FuzzEVMERC1155TransferSequence",
+      "duration_requested_seconds": 20,
+      "workers": 4,
+      "executions": 1443,
+      "passed": true
+    },
+    {
+      "target": "FuzzEVMPrecompileNativeReturnBoundary",
+      "duration_requested_seconds": 20,
+      "workers": 4,
+      "executions": 24768,
+      "passed": true
+    }
+  ],
+  "precompiles": {
+    "fork": "Cancun",
+    "addresses": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upstream_version": "go-ethereum v1.17.8",
+    "upstream_valid_vectors": 107,
+    "native_success_vectors": 106,
+    "expected_native_budget_rejections": 1,
+    "upstream_malformed_vectors": 4,
+    "independent_hash_identity_cases": 3,
+    "exact_and_one_less_gas_checked": true,
+    "additional_invalid_curve_pairing_and_kzg_proofs_checked": true,
+    "native_return_limit_bytes": 1024,
+    "native_compute_limit": 1400000
+  },
+  "contracts": {
+    "openzeppelin": "5.4.0",
+    "solc": "0.8.37+commit.f401782d.Emscripten.clang",
+    "evm_version": "cancun",
+    "via_ir": true,
+    "optimizer_runs": 200,
+    "artifacts_sha256": "cde8f8e72cb45531d198f2c770f8bf8c14fa67d50433a11f76ab08d404274c7e",
+    "npm_ci_and_identical_artifact_rebuild_passed": true
+  },
+  "coverage": {
+    "erc1155": [
+      "ERC165/metadata",
+      "mint/burn/supply",
+      "batch ABI/events/balances",
+      "operator approval/revocation",
+      "partial batch failure rollback",
+      "safe receiver accept/reject/revert/reentrant transfer-back"
+    ],
+    "proxy": [
+      "actual OpenZeppelin UUPS and ERC1967Proxy",
+      "initializer lock",
+      "delegate sender/value/storage context",
+      "unauthorized/wrong UUID/EOA/self-proxy upgrade rejection",
+      "failed migration rollback",
+      "successful V1-to-V2 migration/storage preservation"
+    ],
+    "create2": [
+      "independent address derivation",
+      "salt/initcode binding",
+      "value backing",
+      "collision and constructor failure",
+      "Cancun SELFDESTRUCT preserves existing code and collision",
+      "native withdrawal of destroyed contract value"
+    ],
+    "dex": [
+      "three ERC20s/two LP pools/router/flash borrower",
+      "independent constant-product integer quote",
+      "liquidity mint/redeem/slippage",
+      "two-hop execution and byte-identical replay",
+      "second-hop failure rolls back first pool/transfers/logs",
+      "flash fees/underpayment/reentry",
+      "64 seeded bidirectional swaps",
+      "total token conservation"
+    ],
+    "lending": [
+      "collateral/LTV limits",
+      "time-based debt index",
+      "stale/unauthorized oracle rejection",
+      "healthy-position and close-factor rejection",
+      "liquidation rounding",
+      "partial/full repayment",
+      "deposit redemption and token conservation",
+      "ERC20 false-return/post-write revert rollback",
+      "callback reentry rejection with genuinely redeemable attacker deposit"
+    ],
+    "native": [
+      "signed Ed25519 wire roundtrip",
+      "real ERC1155 deployment and calls",
+      "program/realm event identity",
+      "failed batch preserves state/principal except fee",
+      "forged signature rejected before writes"
+    ]
+  },
+  "go_build_all_passed": true,
+  "production_go_sources_changed": false,
+  "go_dependencies_changed": false,
+  "findings": "No new execution defect reproduced by these cases. Native gas/state/return-data limits remain enforced; no budget or monetary-policy changes.",
+  "environment_retry": "The first race link failed because the compiler runtime directory was absent from PATH. Adding C:/msys64/ucrt64/bin for that test process fixed linking; the subsequent full two-package race run passed. No source workaround.",
+  "boundaries": [
+    "Windows amd64; offline execution",
+    "No new stage/WAN processes, public deployment or wallet installation",
+    "DEX/lending are real multi-contract integration workloads, not Uniswap/Aave original deployments or economic/security audits",
+    "Not an exhaustive Ethereum execution-spec/opcode suite; not a bug-free or production-readiness certification",
+    "Existing unrelated workspace changes were excluded from the tested export and commit"
+  ],
+  "metadata_only_after_tests": [
+    "docs/evm-coverage-20261017.json",
+    "docs/evm-solidity.md"
+  ],
+  "evidence_sha256": {
+    "checkout/tmp/quality/tests.jsonl": "35b2e161d6aca42f7d81df61b1b44b84b2bef10c74107d444c736bcfc48b4d9f",
+    "race-tests.jsonl": "424851a6ed3b7f01fd4ba582c3c5c327651267a22ff48d6e3edd0adf1bbdd958",
+    "fuzz-erc1155.log": "77661a6e5d76e747b62466d4f12df432754893520933ceb37ef8ef744d15116a",
+    "fuzz-precompiles.log": "64e1250d31ad380600b112b31a1b878dffed9d6d5121c2766700e0df1ce7af35"
+  },
+  "selected_files_before_verification_metadata": [
+    "docs/evm-solidity.md",
+    "runtime/evm_integration_test.go",
+    "vm/evm_defi_integration_test.go",
+    "vm/evm_integration_fuzz_test.go",
+    "vm/evm_integration_helpers_test.go",
+    "vm/evm_precompiles_integration_test.go",
+    "vm/evm_standards_integration_test.go",
+    "vm/testdata/evm-integration/.gitignore",
+    "vm/testdata/evm-integration/DeFi.sol",
+    "vm/testdata/evm-integration/OPENZEPPELIN-LICENSE",
+    "vm/testdata/evm-integration/README.md",
+    "vm/testdata/evm-integration/Standards.sol",
+    "vm/testdata/evm-integration/artifacts.json",
+    "vm/testdata/evm-integration/build.mjs",
+    "vm/testdata/evm-integration/package-lock.json",
+    "vm/testdata/evm-integration/package.json",
+    "vm/testdata/evm-integration/precompiles/COPYING",
+    "vm/testdata/evm-integration/precompiles/COPYING.LESSER",
+    "vm/testdata/evm-integration/precompiles/blake2F.json",
+    "vm/testdata/evm-integration/precompiles/bn256Add.json",
+    "vm/testdata/evm-integration/precompiles/bn256Pairing.json",
+    "vm/testdata/evm-integration/precompiles/bn256ScalarMul.json",
+    "vm/testdata/evm-integration/precompiles/ecRecover.json",
+    "vm/testdata/evm-integration/precompiles/fail-blake2f.json",
+    "vm/testdata/evm-integration/precompiles/manifest.json",
+    "vm/testdata/evm-integration/precompiles/modexp_eip2565.json",
+    "vm/testdata/evm-integration/precompiles/pointEvaluation.json"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "platform": {
+    "goos": "windows",
+    "goarch": "amd64",
+    "package": "superfast-node/internal/posnode",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX"
+  },
+  "iterations_per_workload": 32,
+  "gomaxprocs": 8,
+  "workloads": [
+    {
+      "benchmark": "BenchmarkNativeFinalizedBlock/transfers_0-8",
+      "transfers_per_finalized_block": 0,
+      "iterations": 32,
+      "nanoseconds_per_block": 260510497,
+      "allocated_bytes_per_block": 6297563,
+      "allocations_per_block": 19357,
+      "gomaxprocs": 8,
+      "heap_bytes_end": 131525104,
+      "model_deliveries_per_block": 23.5
+    },
+    {
+      "benchmark": "BenchmarkNativeFinalizedBlock/transfers_64-8",
+      "transfers_per_finalized_block": 64,
+      "iterations": 32,
+      "nanoseconds_per_block": 419708928,
+      "allocated_bytes_per_block": 264225821,
+      "allocations_per_block": 659930,
+      "gomaxprocs": 8,
+      "heap_bytes_end": 141124456,
+      "model_deliveries_per_block": 23.5
+    }
+  ],
+  "package_elapsed_seconds": 26.216,
+  "removed_known_setup_lines": 3,
+  "scope": {
+    "measurement": "Local elapsed wall time for CPU plus I/O on four durable ledgers in one benchmark process; not four independent network processes",
+    "timed": "Block construction, execution, verification, consensus model delivery and synchronous persistence/fsync; each iteration checks four-ledger finality",
+    "untimed": "Fixture/circuit setup, warm block, signing and pending-pool preparation, committed-block workload read/assertions, final memory sampling and cleanup",
+    "cpu_profile": "If CPU profiling is enabled, it also samples StopTimer signing/preparation, committed-block read/assertions and final sampling; its scope differs from ns/op",
+    "heap_bytes_end": "Entire benchmark process end-of-run Go heap, not per-node memory, peak resident memory or bytes per block",
+    "model_deliveries": "Warm-block deliveries excluded; includes local validator deliveries under deterministic 50 ms modeled transport, not on-wire packets",
+    "network_tps_or_slo_verified": false,
+    "dedicated_8cpu_16gib_hardware_verified": false,
+    "cpu_profile_files_published": false
+  },
+  "text_normalization": "Only the three recognized circuit setup lines are removed; accepted platform/benchmark/completion lines are retained after surrounding whitespace trimming, with LF line endings",
+  "source": "tmp/quality/native-block-benchmark.txt",
+  "source_sha256": "30a85a9984538ef858e5c5b9414c619f63be84373b78a4392191b96a91b04225"
+}

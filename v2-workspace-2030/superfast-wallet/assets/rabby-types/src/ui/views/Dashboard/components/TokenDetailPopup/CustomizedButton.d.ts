@@ -1,0 +1,7 @@
+import React from 'react';
+export interface Props {
+    selected?: boolean;
+    onOpen(): void;
+    onClose(): void;
+}
+export declare const CustomizedSwitch: React.FC<Props>;

@@ -1,0 +1,128 @@
+{
+  "schema": "superfast.install-data.verification.v1",
+  "version": "0.2.0-preview.10",
+  "checkedAt": "2026-10-17T13:48:57.778Z",
+  "implemented": {
+    "installedDataRelativeToExecutable": "data",
+    "portableDataRelativeToOuterExecutable": "data",
+    "userDataSessionLogsAndCrashesConfiguredBeforeReady": true,
+    "unwritableDirectoryFailsWithoutFallback": true,
+    "legacyAppDataNotReadMigratedOrDeleted": true,
+    "independentInstallationsHaveIndependentRecords": true,
+    "existingWalletRecoveryAvailable": true,
+    "nodeLedgerSelectionUnchanged": true,
+    "uninstallOnlyTargetsBuildTimePayloadFiles": true,
+    "noRecursiveInstallDirectoryDeletion": true
+  },
+  "validation": {
+    "nodeServiceAndDesktopTests": 34,
+    "reactDOMTests": 23,
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "realFilesystemWithFakeElectronPathAPI": true,
+    "checks": [
+      "Installed and portable paths ignore CWD and temporary extraction",
+      "Config, encrypted synthetic wallet and preferences reopen without rewriting bytes",
+      "Separately chosen ledger path persists",
+      "Independent install starts empty and synthetic legacy records remain unchanged",
+      "Unavailable data directory fails before Electron path setup with no fallback",
+      "Build manifest contains only clean payload files, rejects runtime data, leaves later user files outside its allowlist"
+    ],
+    "nsis": {
+      "compiled": true,
+      "removalManifestMatchesFinalPayload": true,
+      "ownedFileCount": 76,
+      "generatedManifestSHA256": "8b5150d2b41a4cc23655cb025bce700740ce8ce215f71f635ae168038652edaf",
+      "customIncludeSHA256": "d03d67b36fd8fe5732b57212c417c67c5aca2dc54a13979664864f03851c4f62",
+      "actualInstallUpgradeUninstallRun": false
+    },
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "faf2046d9964557402f45196b1d7f786d58ba71cd3ad7b3557373b1dbbae51f3",
+        "currentDesktopAndFrontendMatch": true,
+        "coreUnchanged": true,
+        "noRuntimeDataIncluded": true,
+        "installLocalDataModuleIncluded": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "faf2046d9964557402f45196b1d7f786d58ba71cd3ad7b3557373b1dbbae51f3",
+        "currentDesktopAndFrontendMatch": true,
+        "coreUnchanged": true,
+        "noRuntimeDataIncluded": true,
+        "installLocalDataModuleIncluded": true
+      }
+    ]
+  },
+  "coreSHA256": "dd2caa8cc1ef7688e7333d83d6fe3e846c4c7e3c6f41d5f068fad8ad1037d874",
+  "sourceInputs": [
+    {
+      "path": "desktop/data-paths.mjs",
+      "sha256": "e04cc9e9ad44ee171c13888ec5b3f9fa6d0266213cf219efc32951c92d471940"
+    },
+    {
+      "path": "desktop/data-paths.test.mjs",
+      "sha256": "d7998a71a2e916459992200e7082cf4cb1e4b7d0163c021b274626701a652e95"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "sha256": "9cb7336a54b056376e4820210da9cdacc3aa0ec96547f09d0bb236d47d5ddacf"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "9464a801882ff4d6ad6c26d940ae874c581dc9cc80bd916b8c25b5adc5cb611f"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "473f91ea34129575119068d1abfadc6d4804a81131b0c022e5d220fdb675b07e"
+    },
+    {
+      "path": "src/desktop.ts",
+      "sha256": "f4e95f7e7baa7bc23d77e1b879fbbcbad907ae4a27fafa3f3c1573734f80db96"
+    },
+    {
+      "path": "tools/nsis-program-files.mjs",
+      "sha256": "a8a66a82b4df47dc4d790ff84717f68a8c804596ea9fc8fb49d756c221d057e5"
+    },
+    {
+      "path": "build/installer.nsh",
+      "sha256": "d03d67b36fd8fe5732b57212c417c67c5aca2dc54a13979664864f03851c4f62"
+    },
+    {
+      "path": "electron-builder.json",
+      "sha256": "50aa570fd1f76de801bacec728809e8478c3158cf820df2fb99697c37589aa69"
+    },
+    {
+      "path": "package.json",
+      "sha256": "4f9785d0fd83f6c18c5532ec5679a8c67f301794e9a64a6cdb44c9921df95326"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "a7665e69965dca5106fa1827c5874cf4ae896c13b703447eacc924b7c3388a3e"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.10-Setup-x64.exe",
+      "bytes": 130950188,
+      "sha256": "427cb1de52bd867e55d0e522ac9957b88ac83ac986baa74b5041d42510dfe6fd"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.10-Portable-x64.exe",
+      "bytes": 130792299,
+      "sha256": "a6b704a02d60ac6118ed0253ee3cca934c63faf6ccf529d42b33f5fabcd24d5f"
+    }
+  ],
+  "historicalReferences": {
+    "realFourNodeManagementAPI": "panel-refactor-20261017.json (preview.9, unchanged core; not rerun)",
+    "coreQuality": "sequential-bootstrap-20261017.json (preview.7, 46 packages/1777 functional tests; not rerun)"
+  },
+  "notRun": [
+    "Electron desktop execution, installer execution or clean Windows install/upgrade/uninstall",
+    "Real user AppData, wallet or ledger migration",
+    "New node, Go/race/performance, production audit or public deployment"
+  ],
+  "scope": "Install-relative storage and installer source changes. Real filesystem tests use only fresh synthetic stages under superfast-node/tmp; Electron path methods are fakes. No user data or old chain accessed. NSIS compilation and payload inspection do not establish actual upgrade/uninstall success."
+}

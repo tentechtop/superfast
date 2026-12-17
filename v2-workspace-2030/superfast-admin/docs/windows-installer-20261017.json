@@ -1,0 +1,165 @@
+{
+  "schema": "superfast.windows-installer.verification.v1",
+  "version": "0.2.0-preview.2",
+  "checked_at": "2026-10-17T11:03:10.045Z",
+  "target": "Windows x64",
+  "user_flow": [
+    "Download Setup",
+    "Select installation directory",
+    "Create desktop/start-menu shortcuts",
+    "Open panel from shortcut or install completion page",
+    "Click Run node"
+  ],
+  "default_network": {
+    "available": false,
+    "decision": "User explicitly deferred the default network. The shipped marker is unavailable; no stage identity/config/ledger is bundled, and clicking Run cannot create a fake network."
+  },
+  "installer": {
+    "type": "NSIS assisted per-user",
+    "selectable_program_directory": true,
+    "desktop_shortcut": true,
+    "start_menu_shortcut": true,
+    "shortcut_name": "superfast Node",
+    "run_after_finish_checkbox": true,
+    "uninstall_keeps_app_data": true,
+    "configuration": "electron-builder.json",
+    "signed": false
+  },
+  "core": {
+    "sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+    "same_as_current_privacy_removed_quality_binary": true,
+    "build": "Go 1.25.12 / windows amd64 / CGO=0 / trimpath",
+    "quality_evidence": "../superfast-node/docs/privacy-removal-20261017.json"
+  },
+  "validation": {
+    "node_service_and_desktop_tests_passed": 16,
+    "react_dom_tests_passed": 11,
+    "typecheck_passed": true,
+    "format_passed": true,
+    "frontend_build_passed": true,
+    "setup_and_portable_build_passed": true,
+    "final_archives_extracted_without_execution": true,
+    "payloads": [
+      {
+        "artifact": "setup",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "asar_sha256": "82c7f403433910d6c6e672c711132e4e4a5fc5cfa72c70ef7387f3d700d8813a",
+        "default_network_available": false,
+        "exact_desktop_sources_and_built_assets_match": true
+      },
+      {
+        "artifact": "portable",
+        "core_sha256": "457e05dcb0c7d3cc4bd41efef11c635025524782221ff68a0935f44fac5436cd",
+        "asar_sha256": "82c7f403433910d6c6e672c711132e4e4a5fc5cfa72c70ef7387f3d700d8813a",
+        "default_network_available": false,
+        "exact_desktop_sources_and_built_assets_match": true
+      }
+    ],
+    "real_launcher_acceptance": {
+      "complete": true,
+      "networkAbsentCreatesNoNode": true,
+      "noAutomaticStart": true,
+      "customPathContainsSpacesAndChinese": true,
+      "noGoOrExternalNodeOnChildPath": true,
+      "cycles": [
+        {
+          "ready": true,
+          "stoppedGracefully": true
+        },
+        {
+          "ready": true,
+          "stoppedGracefully": true,
+          "savedProfileReusedWithoutNetworkReimport": true
+        }
+      ],
+      "concurrentClicksUseOneProfileAndProcess": true,
+      "durableShutdownLog": true,
+      "ports": [9951, 9952],
+      "allPortsReleased": true,
+      "checkedAt": "2026-10-17T11:00:28.525Z",
+      "scope": "Fresh isolated full node and real current core, no validator network/finality claim; no installer execution or desktop input/render automation."
+    }
+  },
+  "artifacts": [
+    {
+      "file": "release/superfast-Node-0.2.0-preview.2-Setup-x64.exe",
+      "bytes": 130679170,
+      "sha256": "11bb053dd4bc45a6b00e2d793fc03e1a8b369758914577fca7efdda6322396be"
+    },
+    {
+      "file": "release/superfast-Node-0.2.0-preview.2-Portable-x64.exe",
+      "bytes": 130523892,
+      "sha256": "33f3414b6ab23930181c34db4279a5249833b20a8502b1677da61a67fdc46f1d"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "electron-builder.json",
+      "sha256": "aeb17c0de83af0094d1785848b031bbe41c0dfbacdc0f35f0f24bbfa18078673"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1babba8ee06de2a8c23298abc95082917dfc8151c2f263a29027dc2f215c6d63"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "00383048f6bc93372e6f41d8f6d0d99fede5e10ba9dbf8fa4cef39b5b058ef20"
+    },
+    {
+      "path": "desktop/network.mjs",
+      "sha256": "1e138dd9da7c024b9e1e8e4caca33535fcc3418979a67c5e6303d740dc7878ba"
+    },
+    {
+      "path": "desktop/network.test.mjs",
+      "sha256": "3da4b64c5e9e3f67ea0a3af6d797fee9cce0e5317329981027153b36f163538d"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "sha256": "27d09473a8c44920890424bbda66aaa05046844efd5200a8f018b2f1bb23026f"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "sha256": "31b4ec768f2125040031bb7e2beb8d1a3ae1af387f2f13efe417953b18231fbf"
+    },
+    {
+      "path": "desktop/profiles.mjs",
+      "sha256": "a94dd70b2a5ac8a32082562ca173fbeba834b03ae38055fed2ef543828937366"
+    },
+    {
+      "path": "server/processes.mjs",
+      "sha256": "15fcd4cb398b042d922f8cc6852ea9c550ffe645938359a5810c99832d602bb7"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "7365d7a5b824fe1fce483aa3eaac91be6173592fe4d9866fefacf92715125f40"
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "48ae1eb5744bddb58edbd1d987acee378c5e70e66759319b8682304b85bab940"
+    },
+    {
+      "path": "src/desktop.ts",
+      "sha256": "27a2317c8031030a1d6fa78ce837f114aff1c6d7bb1391958637f426a5ce53b3"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "c70474727c30d1f4ac6f937796a3b653e1cf9f00de8d2e7c56cf5ccff9c6c24f"
+    },
+    {
+      "path": "tools/build-desktop.mjs",
+      "sha256": "94d4784857884f3921a6ae6998e2098f95741a792e1c848529564b2df18a8ef6"
+    },
+    {
+      "path": "tools/launcher-acceptance.mjs",
+      "sha256": "eb3b15874f48f8bda1d9d169b3625facad474a09c4fffd36cb74d48bb419776e"
+    }
+  ],
+  "not_verified": [
+    "Installer wizard interaction or executing install/upgrade/uninstall on this computer or a clean Windows VM",
+    "Actual shortcut launching/tray interaction",
+    "Desktop/browser rendering or input automation in this run",
+    "Code signing/public publication",
+    "Configured public network/WAN/validator finality/long-duration performance"
+  ],
+  "scope": "Local build and isolated acceptance only. No source chain, wallet, user key, public deployment, installed user profile or autostart settings changed. All test node processes stopped; RPC/P2P ports released."
+}

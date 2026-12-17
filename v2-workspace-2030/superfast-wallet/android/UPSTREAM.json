@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "authorized-derivative-development",
+  "reviewedAt": "2026-10-27",
+  "upstreamRepository": "https://github.com/RabbyHub/rabby-mobile.git",
+  "upstreamBranch": "develop",
+  "upstreamCommit": "5376de39e7c30d86082062bea63fb09f1de58b1d",
+  "upstreamTreeUrl": "https://github.com/RabbyHub/rabby-mobile/tree/5376de39e7c30d86082062bea63fb09f1de58b1d",
+  "upstreamAppVersion": "0.6.96",
+  "localSourceDirectory": "rabby-mobile",
+  "sourceCopied": true,
+  "sourceCopyMethod": "shallow Git clone with complete checked-out monorepo working tree; detached HEAD; history not fully copied",
+  "trackedFileCount": 5959,
+  "upstreamWorkingTreeModified": true,
+  "highestObservedVersionTag": {
+    "name": "v0.6.75",
+    "commit": "dde2f203835a7a85261e0542f77b3db4a62912e9",
+    "selected": false
+  },
+  "licenseReview": {
+    "overallAppRedistributionPermission": "user-reported-upstream-authorization",
+    "rootLicenseFilePresent": false,
+    "mobileAppLicenseFilePresent": false,
+    "rootPackageDeclaredLicense": null,
+    "appPackageDeclarations": [
+      {
+        "path": "apps/automation-maestro/package.json",
+        "name": "automation-maestro",
+        "declaredLicense": null
+      },
+      {
+        "path": "apps/dev-console-cra/package.json",
+        "name": "dev-console-cra",
+        "declaredLicense": null
+      },
+      {
+        "path": "apps/mobile/package.json",
+        "name": "rabby-mobile",
+        "declaredLicense": null
+      },
+      {
+        "path": "apps/mobile-local-pages/package.json",
+        "name": "mobile-local-pages",
+        "declaredLicense": null
+      }
+    ],
+    "separatelyLicensedExample": {
+      "path": "packages/service-keyring/LICENSE",
+      "declaredLicense": "MIT",
+      "scope": "This shared package only; does not establish a license for the whole app."
+    },
+    "conclusion": "No repository-root or apps/mobile license was found at this commit. Some shared packages carry their own licenses. Public source availability is not an overall app modification or redistribution license.",
+    "permissionEvidenceRequiredBeforeRedistribution": "No further proof requested for this user-authorized development. Publishing or uploading is not part of this task.",
+    "userAuthorizationStatement": "用户于2026-10-27明确声明：已有 Rabby Mobile 二次开发授权。按该声明继续二次开发，不将其表述为上游提供通用MIT许可；未独立核验授权文本。"
+  },
+  "buildBaseline": {
+    "reactNative": "0.81.6",
+    "react": "19.1.4",
+    "typescript": "5.7.3",
+    "yarn": "4.12.0",
+    "node": ">=22",
+    "jdkCi": "17",
+    "gradle": "8.14.3",
+    "androidGradlePlugin": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 26,
+    "buildTools": "35.0.0",
+    "ndk": "27.3.13750724",
+    "kotlin": "2.0.21",
+    "androidEntry": "rabby-mobile/apps/mobile/android",
+    "appEntry": "rabby-mobile/apps/mobile"
+  },
+  "localPrerequisiteReview": {
+    "node": "24.16.0 available",
+    "jdk17": "17.0.5 available; JAVA_HOME currently points to JDK 21",
+    "androidSdk36": true,
+    "buildTools35": true,
+    "gradle8143ExtractedCache": true,
+    "requiredNdk27313750724": true,
+    "dependenciesInstalled": true,
+    "upstreamPostinstallExecuted": false,
+    "buildExecuted": true,
+    "adbExecuted": true,
+    "dependencyInstallation": "Yarn 4.12.0 install --immutable --mode=skip-build; completed with upstream peer warnings, no lockfile change.",
+    "workspaceTypescriptBuild": "PASS: all 16 shared workspace packages built with the upstream TypeScript command."
+  },
+  "customNetworkReview": {
+    "existingUi": "apps/mobile/src/screens/CustomTestnet",
+    "existingService": "apps/mobile/src/core/services/customTestnetService.ts",
+    "rpcIdentityCheck": "EVM eth_chainId, Cosmos REST node_info, CometBFT status; verified before requests and after reads; pending device acceptance",
+    "nativeTokenDecimals": 18,
+    "currentClassification": "isTestnet=true",
+    "currentEip1559": false,
+    "superfastAdaptationImplemented": true,
+    "remaining": "Physical-device wallet/signing acceptance is pending; the production preview was installed and launched first at the user request. No public production network configured."
+  },
+  "delivery": {
+    "upstreamBrandingChanged": true,
+    "upstreamReleaseScriptsExecuted": false,
+    "packaged": true,
+    "published": false,
+    "originalNativeProjectPreserved": true,
+    "existingUserDataAccessed": false
+  }
+}

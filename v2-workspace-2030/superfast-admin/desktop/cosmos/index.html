@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>superfast Cosmos Node</title>
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="brand.css" />
+    <script src="governance-panel.mjs" defer></script>
+    <script src="brand.mjs" defer></script>
+    <script src="appearance-panel.mjs" defer></script>
+    <script src="delete-panel.mjs" defer></script>
+    <script src="wallet-panel.mjs" defer></script>
+    <script src="finance-panel.mjs" defer></script>
+    <script src="panel.mjs" defer></script>
+    <script src="remote-panel.mjs" defer></script>
+  </head>
+  <body class="app-locked">
+    <section id="auth-screen" class="auth-screen" aria-label="软件解锁">
+      <div class="auth-card">
+        <img class="auth-logo" src="../../public/brand.png" alt="" />
+        <h1>superfast</h1>
+        <p id="auth-description">正在读取钱包库…</p>
+        <form id="unlock-form" hidden>
+          <label for="unlock-password">软件密码</label
+          ><input
+            id="unlock-password"
+            type="password"
+            autocomplete="current-password"
+            required
+          /><button type="submit" class="primary">解锁并进入</button>
+        </form>
+        <div id="first-wallet" class="actions" hidden>
+          <button type="button" id="first-create" class="primary">
+            创建第一个钱包</button
+          ><button type="button" id="first-restore">通过助记词恢复</button>
+        </div>
+        <p id="auth-error" class="field-error" role="alert" hidden></p>
+        <p class="form-help">助记词恢复钱包，软件密码保护本机钱包库。</p>
+      </div>
+    </section>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M19 7V4H6a3 3 0 0 0 0 6h14v10H6a3 3 0 0 1-3-3V7" />
+        <path d="M20 12h-5v5h5M17 14.5h.01" />
+      </symbol>
+      <symbol id="icon-earnings" viewBox="0 0 24 24">
+        <path d="M4 4v16h16M7 15l4-4 4 2 5-7M16 6h4v4" />
+      </symbol>
+      <symbol id="icon-node" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="M3 10h18M7 7h.01M7 15h.01M11 15h6" />
+      </symbol>
+      <symbol id="icon-logs" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="3" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 17h16M8 4v6m8 4v6" />
+      </symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24">
+        <path
+          d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7h18"
+        />
+      </symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24">
+        <rect x="8" y="2" width="8" height="6" rx="1" />
+        <path d="M12 8v5M5 13h14M5 13v3m14-3v3" />
+        <rect x="2" y="16" width="6" height="5" rx="1" />
+        <rect x="16" y="16" width="6" height="5" rx="1" />
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7h.01" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+    </svg>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../public/brand.png" alt="" />
+        <div><strong>superfast</strong><span>Cosmos EVM</span></div>
+      </div>
+      <div class="mode-switch">
+        <label for="mode">工作模式</label
+        ><select id="mode">
+          <option value="normal">普通模式</option>
+          <option value="founder">创世主模式</option>
+        </select>
+      </div>
+      <nav aria-label="主导航">
+        <button
+          type="button"
+          data-view="wallets"
+          id="wallet-nav"
+          title="我的钱包"
+        >
+          <svg><use href="#icon-wallet" /></svg><span>我的钱包</span>
+        </button>
+        <button
+          type="button"
+          data-view="earnings"
+          id="earnings-nav"
+          title="收益面板"
+        >
+          <svg><use href="#icon-earnings" /></svg><span>收益面板</span>
+        </button>
+        <button
+          type="button"
+          data-view="governance"
+          id="governance-nav"
+          title="治理中心"
+          hidden
+        >
+          <svg><use href="#icon-settings" /></svg><span>治理中心</span>
+        </button>
+        <button
+          type="button"
+          data-view="network"
+          id="founder-nav"
+          title="创世组网"
+          hidden
+        >
+          <svg><use href="#icon-network" /></svg><span>创世组网</span></button
+        ><button
+          type="button"
+          data-view="node"
+          id="node-nav"
+          aria-current="page"
+          title="节点管理"
+        >
+          <svg><use href="#icon-node" /></svg><span>节点管理</span></button
+        ><button type="button" data-view="logs" title="运行日志">
+          <svg><use href="#icon-logs" /></svg><span>运行日志</span>
+        </button>
+        <p class="nav-label nav-divider">应用</p>
+        <button
+          type="button"
+          data-view="remote"
+          id="remote-nav"
+          title="服务器与容器"
+        >
+          <svg><use href="#icon-network" /></svg><span>服务器与容器</span>
+        </button>
+        <button type="button" data-view="settings" title="设置">
+          <svg><use href="#icon-settings" /></svg><span>设置</span
+          ><span id="nav-dirty" class="unsaved-dot" hidden></span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="indicator"></span>
+        <div>
+          <strong id="node-total">本机节点</strong
+          ><span id="sidebar-state">正在读取状态</span>
+        </div>
+      </div>
+      <button type="button" id="lock-app" class="lock-app">锁定软件</button>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">节点管理</h1>
+          <p id="page-description">在这里创建、导入和管理多个本机节点。</p>
+        </div>
+        <span id="distribution" class="platform">Windows 安装版</span>
+      </header>
+      <section data-page="wallets" id="page-wallets" hidden class="wallet-page">
+        <div class="section-heading">
+          <div>
+            <h2>钱包列表</h2>
+            <p>管理多个独立助记词钱包，统一使用软件密码解锁。</p>
+          </div>
+          <div class="actions">
+            <button type="button" id="restore-wallet">恢复钱包</button
+            ><button type="button" id="add-wallet" class="primary">
+              新建钱包
+            </button>
+          </div>
+        </div>
+        <p id="wallet-feedback" class="feedback" role="status" hidden></p>
+        <p id="wallet-error" class="field-error" role="alert" hidden></p>
+        <article id="wallet-finance" class="card settings-card"></article>
+        <div id="wallet-list" class="node-grid"></div>
+        <article class="card settings-card">
+          <h2>软件密码</h2>
+          <p>每次打开软件都需要解锁。更改本机密码不会改变助记词和钱包地址。</p>
+          <form id="change-password-form">
+            <div class="form-grid">
+              <label
+                >原密码<input
+                  id="old-password"
+                  type="password"
+                  autocomplete="current-password"
+                  required /></label
+              ><label
+                >新密码<input
+                  id="new-password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  maxlength="128"
+                  pattern="[A-Za-z0-9]+"
+                  title="至少 6 位，只能使用数字和大小写字母"
+                  required /></label
+              ><label
+                >确认新密码<input
+                  id="repeat-password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  maxlength="128"
+                  pattern="[A-Za-z0-9]+"
+                  title="至少 6 位，只能使用数字和大小写字母"
+                  required
+              /></label>
+            </div>
+            <button type="submit">更改软件密码</button>
+          </form>
+        </article>
+      </section>
+      <section
+        data-page="earnings"
+        id="page-earnings"
+        hidden
+        class="wallet-page"
+      >
+        <article id="earnings-finance" class="card settings-card"></article>
+      </section>
+      <section
+        data-page="governance"
+        id="page-governance"
+        hidden
+        class="wallet-page"
+      >
+        <div class="section-heading">
+          <div>
+            <h2>网络治理</h2>
+            <p>选择本机节点查询链上状态，签名并提交后才生效。</p>
+          </div>
+          <button type="button" id="refresh-governance">刷新链上状态</button>
+        </div>
+        <label for="governance-node">目标节点 / 网络</label
+        ><select id="governance-node"></select>
+        <p id="governance-error" class="field-error" role="alert" hidden></p>
+        <p
+          id="governance-progress"
+          class="inline-notice"
+          role="status"
+          hidden
+        ></p>
+        <article class="card settings-card">
+          <h2>链上状态</h2>
+          <p id="governance-chain">请先创建或导入节点，并启动节点。</p>
+          <dl class="about-list">
+            <div>
+              <dt>原创世授权账户</dt>
+              <dd id="governance-authority" class="break-address">—</dd>
+            </div>
+            <div>
+              <dt>治理成员 / 门槛</dt>
+              <dd id="governance-members">—</dd>
+            </div>
+            <div>
+              <dt>创始人收益钱包</dt>
+              <dd id="governance-beneficiary" class="break-address">—</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="card settings-card">
+          <h2>1. 治理初始化</h2>
+          <p>
+            由原创世授权账户一次性确认成员与签名门槛。普通新钱包不会自动获得原创世权限。
+          </p>
+          <form id="governance-init-form">
+            <label for="governors">治理成员地址（每行一个，2–16 个）</label
+            ><textarea
+              id="governors"
+              rows="4"
+              placeholder="superfast1…"
+            ></textarea
+            ><button type="button" id="use-local-governors">
+              填入本机钱包地址
+            </button>
+            <div class="setting-row">
+              <label for="governance-threshold">需要多少个成员共同签名</label
+              ><input
+                id="governance-threshold"
+                type="number"
+                min="2"
+                max="11"
+                value="2"
+              />
+            </div>
+            <button type="submit" id="prepare-governance" class="primary">
+              准备治理初始化
+            </button>
+          </form>
+        </article>
+        <article class="card settings-card">
+          <h2>2. 绑定创始人收益钱包</h2>
+          <p>
+            将 founder
+            预算的受益人绑定到指定钱包，由达到门槛的治理成员共同签名。此操作不立即转账，原有锁定与释放规则继续生效。
+          </p>
+          <form id="governance-bind-form">
+            <label for="founder-wallet">选择本机钱包</label
+            ><select id="founder-wallet"></select
+            ><label for="founder-address">收益钱包地址</label
+            ><input
+              id="founder-address"
+              type="text"
+              placeholder="superfast1…"
+            /><label>参与签名的治理成员</label>
+            <div id="governance-signers" class="candidate-list"></div>
+            <button type="submit" id="prepare-founder" class="primary">
+              准备钱包绑定
+            </button>
+          </form>
+        </article>
+        <article class="card settings-card">
+          <h2>签名与提交记录</h2>
+          <p>
+            每笔手续费 0.001
+            SFAST，由第一个签名者支付。准备后请核对网络、成员与收益地址，再签名和提交。
+          </p>
+          <div id="governance-records"></div>
+        </article>
+      </section>
+      <div class="workspace">
+        <div id="error" class="notice error" role="alert" hidden></div>
+        <div id="feedback" class="notice success" role="status" hidden></div>
+        <div id="progress" class="notice progress" role="status" hidden></div>
+        <section data-page="remote" id="page-remote" hidden>
+          <div class="page-toolbar">
+            <div>
+              <h2>服务器与容器</h2>
+              <p>通过 SSH 连接 Linux 或 Windows 服务器，选择节点容器部署。</p>
+            </div>
+            <button id="add-server" class="primary">添加服务器</button>
+          </div>
+          <div id="remote-error" class="notice error" role="alert" hidden></div>
+          <div
+            id="remote-feedback"
+            class="notice success"
+            role="status"
+            hidden
+          ></div>
+          <div
+            id="remote-progress"
+            class="notice progress"
+            role="status"
+            hidden
+          ></div>
+          <div id="remote-empty" class="finance-empty remote-empty" hidden>
+            <div class="finance-empty-icon" aria-hidden="true">
+              <svg><use href="#icon-network" /></svg>
+            </div>
+            <h3>还没有服务器</h3>
+            <p>添加一台 Linux 或 Windows 服务器，连接 Docker 后即可选择容器部署节点。</p>
+            <button id="remote-empty-add" type="button" class="primary">添加服务器</button>
+          </div>
+          <article id="remote-target-card" class="card settings-card">
+            <div class="section-heading">
+              <div>
+                <h2>目标服务器</h2>
+                <p id="server-state">尚未添加服务器</p>
+              </div>
+              <button id="refresh-containers">刷新容器</button>
+            </div>
+            <select id="remote-server" aria-label="选择服务器"></select>
+            <form id="connect-server-form" class="inline-field remote-connect">
+              <input
+                id="reconnect-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="未保存密码时在此输入"
+                aria-label="SSH 登录密码"
+              />
+              <button id="connect-server" type="submit">连接服务器</button>
+            </form>
+            <p class="form-help">
+              服务器需启用 SSH 和 SFTP，账号有 Docker 权限。当前节点镜像使用
+              Linux x64 容器；Windows 主机需使用 Docker 的 Linux 容器模式。
+            </p>
+          </article>
+          <article id="remote-container-card" class="card settings-card">
+            <div class="section-heading">
+              <div>
+                <h2>容器</h2>
+                <p>
+                  每个节点使用一个独立容器和持久数据卷。关闭面板后容器继续运行。
+                </p>
+              </div>
+              <div class="actions">
+                <button id="reserve-container">新建空节点容器</button
+                ><button id="open-deploy" class="primary">部署节点</button>
+              </div>
+            </div>
+            <p id="container-empty" class="form-help">
+              连接服务器后获取容器列表。
+            </p>
+            <div id="container-list" class="container-list"></div>
+          </article>
+          <article id="remote-log-card" class="card settings-card" hidden>
+            <div class="section-heading">
+              <h2 id="remote-log-title">容器日志</h2>
+              <button id="close-remote-log">收起</button>
+            </div>
+            <pre id="remote-log-output" class="remote-log" tabindex="0"></pre>
+          </article>
+        </section>
+        <section data-page="node" id="page-node">
+          <div class="page-toolbar">
+            <div>
+              <h2>网络节点 <span id="node-count" class="muted">0</span></h2>
+              <p>切换网络，分别查看和管理各网络的本机节点。</p>
+            </div>
+            <div class="actions">
+              <button id="import-node" type="button">导入已有节点</button
+              ><button id="new-node" type="button" class="primary">
+                <svg><use href="#icon-plus" /></svg>新建节点
+              </button>
+            </div>
+          </div>
+          <div id="node-network-filter" class="node-network-filter" hidden>
+            <div>
+              <label for="node-network"
+                >选择网络 <span id="node-network-count"></span
+              ></label>
+              <p id="node-network-meta"></p>
+            </div>
+            <select
+              id="node-network"
+              aria-describedby="node-network-meta"
+            ></select>
+          </div>
+          <div id="import-notice" class="card recovery" hidden>
+            <h2>这个文件夹还没有节点</h2>
+            <p>如果这是你准备保存数据的位置，可以直接在这里新建节点。</p>
+            <div id="import-path" class="path-value"></div>
+            <div class="actions">
+              <button id="retry-import" type="button">重新选择</button
+              ><button id="create-here" type="button" class="primary">
+                在此新建节点</button
+              ><button id="dismiss-import" type="button" class="text-button">
+                收起
+              </button>
+            </div>
+          </div>
+          <div id="import-candidates" class="card recovery" hidden>
+            <h2>发现多个节点</h2>
+            <p>选择要添加到面板的节点。</p>
+            <div id="candidate-list"></div>
+            <button id="confirm-import" type="button" class="primary">
+              导入选中节点
+            </button>
+          </div>
+          <div id="empty-nodes" class="card onboarding">
+            <div class="empty-icon">
+              <svg><use href="#icon-node" /></svg>
+            </div>
+            <h2>从第一个节点开始</h2>
+            <p class="intro">
+              已有网络时，创建普通节点加入网络；从零组网时，切换到创世主模式准备验证者。
+            </p>
+            <div class="empty-choices">
+              <button id="empty-new" type="button">
+                <strong>创建普通节点</strong
+                ><span>加入网络，可一次创建多个</span></button
+              ><button id="empty-founder" type="button">
+                <strong>创建创世网络</strong
+                ><span>准备创世文件和 4–8 个验证者</span>
+              </button>
+            </div>
+            <p class="muted footnote">
+              已经有节点文件夹？使用右上角「导入已有节点」。
+            </p>
+          </div>
+          <div id="batch-actions" class="batch-actions" hidden>
+            <span id="running-count"></span>
+            <div class="actions">
+              <button id="start-all" type="button">启动此网络</button
+              ><button id="stop-all" type="button">停止此网络</button>
+            </div>
+          </div>
+          <div id="node-list" class="node-list"></div>
+        </section>
+        <section data-page="network" id="page-network" hidden>
+          <div class="page-toolbar">
+            <div>
+              <h2>创世网络</h2>
+              <p>统一创世文件，为每个验证者创建独立身份。</p>
+            </div>
+            <button id="new-network" type="button" class="primary">
+              <svg><use href="#icon-plus" /></svg>创建创世网络
+            </button>
+          </div>
+          <div class="notice neutral">
+            当前组网范围为本机。创建时可设置主网或测试网格式、初始经济分配和验证者钱包；原创世权限仍需固定原创世账户签名。
+          </div>
+          <div id="genesis-drafts-list" class="network-list"></div>
+          <div id="network-list" class="network-list"></div>
+          <div id="empty-networks" class="card onboarding">
+            <div class="empty-icon">
+              <svg><use href="#icon-network" /></svg>
+            </div>
+            <h2>准备一个可以出块的网络</h2>
+              <p class="intro">
+              选择网络编号、经济预算和验证者钱包。面板会生成独立身份；外部钱包可导出签名包，签名收齐后才会写入最终创世文件。
+            </p>
+            <div class="setup-steps">
+              <div>
+                <span>1</span>
+                <p>
+                  <strong>设置网络</strong><small>网络编号、预算、钱包与治理计划</small>
+                </p>
+              </div>
+              <div>
+                <span>2</span>
+                <p>
+                  <strong>创建并校验</strong
+                  ><small>每个验证者独立签名，资金精确守恒</small>
+                </p>
+              </div>
+              <div>
+                <span>3</span>
+                <p>
+                  <strong>启动网络</strong><small>观察出块和连接情况</small>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-page="logs" id="page-logs" hidden>
+          <article class="card log-card">
+            <div class="section-heading">
+              <div>
+                <h2>运行日志</h2>
+                <p>选择节点查看本次运行的最近输出。</p>
+              </div>
+              <select id="log-node" aria-label="选择日志节点"></select>
+            </div>
+            <div id="log-toolbar" class="log-toolbar">
+              <label class="search"
+                ><input
+                  id="log-search"
+                  type="search"
+                  placeholder="搜索日志内容"
+                  aria-label="搜索日志内容" /></label
+              ><button id="pause-logs" type="button" aria-pressed="false">
+                暂停更新</button
+              ><label class="checkbox"
+                ><input
+                  id="follow-logs"
+                  type="checkbox"
+                  checked
+                />跟随最新</label
+              >
+            </div>
+            <div id="logs-empty" class="logs-empty" hidden>
+              <div class="logs-empty-icon" aria-hidden="true">
+                <svg><use href="#icon-logs" /></svg>
+              </div>
+              <h3>还没有运行日志</h3>
+              <p>创建或导入节点并启动后，面板会在这里显示最近运行输出。</p>
+              <button id="logs-go-nodes" type="button" class="primary">
+                去节点管理
+              </button>
+            </div>
+            <pre id="logs" tabindex="0">暂无日志。</pre>
+            <div class="log-footer">
+              <span id="log-count">0 行</span
+              ><span id="log-mode">最近约 24,000 个字符 · 每 2 秒更新</span>
+            </div>
+          </article>
+        </section>
+        <section data-page="settings" id="page-settings" hidden>
+          <div class="settings-tabs" role="tablist" aria-label="设置分类">
+            <button
+              type="button"
+              id="tab-logging"
+              data-tab="logging"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="settings-logging"
+            >
+              运行日志<span
+                id="logging-dirty"
+                class="unsaved-dot"
+                hidden
+              ></span>
+            </button>
+            <button
+              type="button"
+              id="tab-ports"
+              data-tab="ports"
+              role="tab"
+              aria-selected="true"
+              aria-controls="settings-ports"
+            >
+              端口与 REST<span
+                id="tab-dirty"
+                class="unsaved-dot"
+                hidden
+              ></span></button
+            ><button
+              type="button"
+              id="tab-storage"
+              data-tab="storage"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="settings-storage"
+            >
+              存储位置</button
+            ><button
+              type="button"
+              id="tab-appearance"
+              data-tab="appearance"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="settings-appearance"
+            >
+              外观</button
+            ><button
+              type="button"
+              id="tab-about"
+              data-tab="about"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="settings-about"
+            >
+              关于
+            </button>
+          </div>
+          <div class="settings-node-picker" id="settings-picker">
+            <label for="settings-node">当前设置的节点</label
+            ><select id="settings-node"></select>
+          </div>
+          <section
+            id="settings-logging"
+            role="tabpanel"
+            aria-labelledby="tab-logging"
+            hidden
+          >
+            <article class="card settings-card">
+              <div class="section-heading">
+                <div>
+                  <h2>日志文件与保留策略</h2>
+                  <p>每个节点独立保存，仅记录通过本面板启动后的运行输出。</p>
+                </div>
+                <button type="button" id="open-log-folder">打开日志目录</button>
+              </div>
+              <p id="no-logging-node" class="form-help">
+                添加节点后可设置日志保存策略。
+              </p>
+              <form id="logging-form" novalidate>
+                <div class="setting-row">
+                  <div>
+                    <label for="log-fileMB">单文件大小（MB）</label>
+                    <p>达到上限后创建新的日志文件，范围 1–1024 MB</p>
+                  </div>
+                  <input
+                    id="log-fileMB"
+                    type="number"
+                    min="1"
+                    max="1024"
+                    step="1"
+                    aria-describedby="logging-error"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="log-days">保留时间（天）</label>
+                    <p>按最后写入时间清理过期日志，范围 1–365 天</p>
+                  </div>
+                  <input
+                    id="log-days"
+                    type="number"
+                    min="1"
+                    max="365"
+                    step="1"
+                    aria-describedby="logging-error"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="log-totalMB">总空间上限（MB）</label>
+                    <p>此节点的全部日志文件之和；超出时优先清理最旧文件</p>
+                  </div>
+                  <input
+                    id="log-totalMB"
+                    type="number"
+                    min="1"
+                    max="102400"
+                    step="1"
+                    aria-describedby="logging-error"
+                  />
+                </div>
+                <p class="inline-notice">
+                  保存后立即应用。调低限制可能清理已有日志；运行期间每分钟检查过期文件，启动与保存设置时也会检查。
+                </p>
+                <div id="logging-path" class="path-value"></div>
+                <p
+                  id="logging-error"
+                  class="field-error"
+                  role="alert"
+                  hidden
+                ></p>
+                <p
+                  id="logging-runtime-error"
+                  class="field-error"
+                  role="alert"
+                  hidden
+                ></p>
+                <div class="save-bar">
+                  <span id="logging-saved">没有待保存的修改</span>
+                  <div class="actions">
+                    <button type="button" id="reset-logging">撤销修改</button
+                    ><button type="submit" class="primary" id="save-logging">
+                      保存日志设置
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </article>
+          </section>
+          <section
+            id="settings-ports"
+            role="tabpanel"
+            aria-labelledby="tab-ports"
+          >
+            <article class="card settings-card">
+              <div class="section-heading">
+                <div>
+                  <h2>端口与 REST</h2>
+                  <p>查看当前节点的端口，并设置 Cosmos REST 接口。</p>
+                </div>
+                <span class="badge">127.0.0.1</span>
+              </div>
+              <p id="ports-lock" class="inline-notice" hidden>
+                节点运行期间不能修改端口，请先停止这个节点。
+              </p>
+              <p id="no-settings-node" class="form-help">
+                添加节点后可在这里调整端口。
+              </p>
+              <form id="ports-form" novalidate>
+                <div class="setting-row">
+                  <div>
+                    <label for="evm">Ethereum RPC</label>
+                    <p>EVM 钱包与应用的 JSON-RPC 服务</p>
+                  </div>
+                  <input
+                    id="evm"
+                    type="number"
+                    min="1024"
+                    max="65535"
+                    step="1"
+                    aria-describedby="ports-error"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="comet">CometBFT RPC</label>
+                    <p>区块、同步状态与网络查询</p>
+                  </div>
+                  <input
+                    id="comet"
+                    type="number"
+                    min="1024"
+                    max="65535"
+                    step="1"
+                    aria-describedby="ports-error"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="grpc">gRPC</label>
+                    <p>Cosmos 客户端查询服务</p>
+                  </div>
+                  <input
+                    id="grpc"
+                    type="number"
+                    min="1024"
+                    max="65535"
+                    step="1"
+                    aria-describedby="ports-error"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="p2p">P2P</label>
+                    <p id="p2p-help">节点之间的网络连接</p>
+                  </div>
+                  <input
+                    id="p2p"
+                    type="number"
+                    min="1024"
+                    max="65535"
+                    step="1"
+                    aria-describedby="ports-error"
+                  />
+                </div>
+                <div class="setting-row rest-enable-row">
+                  <div>
+                    <label for="rest-enabled">启用 Cosmos REST</label>
+                    <p>供钱包和应用查询链上数据；仅监听本机。</p>
+                    <p id="rest-switch-help"></p>
+                  </div>
+                  <input
+                    id="rest-enabled"
+                    type="checkbox"
+                    role="switch"
+                    aria-describedby="rest-switch-help rest-help"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="rest-port">REST 端口</label>
+                    <p id="rest-help">
+                      默认 1317；多个节点启用时请使用不同端口。
+                    </p>
+                    <p id="rest-url"></p>
+                  </div>
+                  <input
+                    id="rest-port"
+                    type="number"
+                    min="1024"
+                    max="65535"
+                    step="1"
+                    aria-describedby="ports-error rest-help"
+                  />
+                </div>
+                <p class="form-help">
+                  端口范围 1024–65535；启用的 REST
+                  端口不能与其他端口重复。保存后在下次启动此节点时生效。
+                </p>
+                <p class="form-help">
+                  127.0.0.1
+                  仅供本机访问；手机连接需要另行配置连接方式。外部运行的节点以原程序配置为准。
+                </p>
+                <p id="ports-error" class="field-error" role="alert" hidden></p>
+                <div class="save-bar">
+                  <span id="saved">没有待保存的修改</span>
+                  <div class="actions">
+                    <button type="button" id="reset-ports">撤销修改</button
+                    ><button type="submit" class="primary" id="save-ports">
+                      保存修改
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </article>
+          </section>
+          <section
+            id="settings-storage"
+            role="tabpanel"
+            aria-labelledby="tab-storage"
+            hidden
+          >
+            <article class="card settings-card">
+              <div class="section-heading">
+                <div>
+                  <h2>节点数据目录</h2>
+                  <p>当前节点的配置、身份与区块账本。</p>
+                </div>
+                <button type="button" id="open-node-folder">打开目录</button>
+              </div>
+              <div id="storage-home" class="path-value">尚未添加节点</div>
+              <p class="form-help">
+                新建节点时选择保存位置。已有目录可通过「导入已有节点」添加到列表，不会搬动或覆盖原有数据。
+              </p>
+              <div class="actions">
+                <button type="button" id="storage-import">导入已有节点</button
+                ><button type="button" id="storage-new" class="primary">
+                  新建节点
+                </button>
+              </div>
+            </article>
+            <article class="card settings-card">
+              <div class="section-heading">
+                <div>
+                  <h2>面板数据目录</h2>
+                  <p>面板配置、缓存与诊断日志，跟随程序位置。</p>
+                </div>
+                <button type="button" id="open-panel-folder">打开目录</button>
+              </div>
+              <div id="panel-data" class="path-value"></div>
+              <p class="form-help">
+                安装版保存在安装目录的 data/cosmos
+                中。升级和卸载保留数据目录及独立节点文件。
+              </p>
+            </article>
+          </section>
+          <section
+            id="settings-appearance"
+            role="tabpanel"
+            aria-labelledby="tab-appearance"
+            hidden
+          >
+            <article class="card settings-card appearance-card">
+              <div class="section-heading">
+                <div>
+                  <h2>配色与外观</h2>
+                  <p>选择预设，或通过调色盘自定义。更改会立即预览。</p>
+                </div>
+              </div>
+              <div
+                class="appearance-presets"
+                role="group"
+                aria-label="预设配色"
+              >
+                <button
+                  type="button"
+                  class="appearance-preset"
+                  data-appearance-preset="graphite"
+                  aria-pressed="true"
+                >
+                  <span class="appearance-swatch graphite" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><strong>中性深灰</strong
+                    ><small>参考图中的深灰面板</small></span
+                  >
+                </button>
+                <button
+                  type="button"
+                  class="appearance-preset"
+                  data-appearance-preset="soft-dark"
+                  aria-pressed="false"
+                >
+                  <span class="appearance-swatch soft-dark" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><strong>柔光深色</strong
+                    ><small>柔和的灰绿配色</small></span
+                  >
+                </button>
+                <button
+                  type="button"
+                  class="appearance-preset"
+                  data-appearance-preset="soft-light"
+                  aria-pressed="false"
+                >
+                  <span class="appearance-swatch soft-light" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><strong>纸感浅色</strong
+                    ><small>温和的浅色配色</small></span
+                  >
+                </button>
+              </div>
+              <form id="appearance-form" novalidate>
+                <div class="appearance-fields">
+                  <label for="appearance-background"
+                    >背景颜色 <span>页面和侧栏</span
+                    ><span class="appearance-color"
+                      ><input
+                        id="appearance-background"
+                        type="color"
+                        value="#171717"
+                      /><output id="appearance-background-value"
+                        >#171717</output
+                      ></span
+                    ></label
+                  >
+                  <label for="appearance-surface"
+                    >卡片颜色 <span>卡片和弹窗</span
+                    ><span class="appearance-color"
+                      ><input
+                        id="appearance-surface"
+                        type="color"
+                        value="#242424"
+                      /><output id="appearance-surface-value"
+                        >#242424</output
+                      ></span
+                    ></label
+                  >
+                  <label for="appearance-text"
+                    >文字颜色 <span>标题和正文</span
+                    ><span class="appearance-color"
+                      ><input
+                        id="appearance-text"
+                        type="color"
+                        value="#d3d6d4"
+                      /><output id="appearance-text-value"
+                        >#d3d6d4</output
+                      ></span
+                    ></label
+                  >
+                  <label for="appearance-accent"
+                    >强调颜色 <span>按钮和选中状态</span
+                    ><span class="appearance-color"
+                      ><input
+                        id="appearance-accent"
+                        type="color"
+                        value="#a5c1aa"
+                      /><output id="appearance-accent-value"
+                        >#a5c1aa</output
+                      ></span
+                    ></label
+                  >
+                </div>
+                <p
+                  id="appearance-error"
+                  class="field-error"
+                  role="alert"
+                  hidden
+                ></p>
+                <p class="form-help">
+                  为了保持文字清晰，对比度过低的配色不能保存。配色保存在本机，重新打开软件后继续使用。
+                </p>
+                <div class="save-bar">
+                  <span id="appearance-status" role="status"
+                    >没有待保存的修改</span
+                  >
+                  <div class="actions">
+                    <button type="button" id="appearance-default">
+                      恢复默认
+                    </button>
+                    <button type="button" id="appearance-cancel">
+                      撤销修改
+                    </button>
+                    <button type="submit" class="primary" id="appearance-save">
+                      保存配色
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </article>
+          </section>
+          <section
+            id="settings-about"
+            role="tabpanel"
+            aria-labelledby="tab-about"
+            hidden
+          >
+            <article class="card settings-card">
+              <div class="about-brand">
+                <img src="../../public/brand.png" alt="" />
+                <div>
+                  <h2>superfast Cosmos Node</h2>
+                  <p>创世组网与多节点管理</p>
+                </div>
+              </div>
+              <dl class="about-list">
+                <div>
+                  <dt>应用版本</dt>
+                  <dd id="version">—</dd>
+                </div>
+                <div>
+                  <dt>发行形式</dt>
+                  <dd id="about-distribution">Windows 安装版</dd>
+                </div>
+                <div>
+                  <dt>节点程序</dt>
+                  <dd>superfastd.exe</dd>
+                </div>
+                <div>
+                  <dt>原生单位</dt>
+                  <dd>1 SFAST = 10¹⁸ asfast</dd>
+                </div>
+              </dl>
+              <p class="about-note">
+                打开面板不会自动启动节点。关闭窗口时，会先安全停止由本面板启动的所有节点。当前创建的是独立的本机开发网络，不代表正式
+                SFAST 发行或旧链迁移。
+              </p>
+            </article>
+          </section>
+        </section>
+      </div>
+    </main>
+    <dialog id="manage-dialog" aria-labelledby="manage-title">
+      <form id="manage-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <h2 id="manage-title">节点管理</h2>
+            <p id="manage-state"></p>
+          </div>
+          <button type="button" id="close-manage" aria-label="关闭节点管理">
+            关闭
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div id="manage-error" class="notice error" role="alert" hidden></div>
+          <label for="manage-name" class="field-label">显示名称</label>
+          <input id="manage-name" maxlength="40" autocomplete="off" />
+          <p class="form-help">用于在本面板区分节点，不更改链上身份。</p>
+          <label class="field-label">数据目录</label>
+          <div id="manage-home" class="path-value"></div>
+          <p id="manage-endpoint" class="form-help"></p>
+          <p id="manage-source" class="form-help"></p>
+          <button type="button" id="manage-folder">打开目录</button>
+          <label class="field-label" for="config-kind">配置文件</label>
+          <div class="inline-field">
+            <select id="config-kind">
+              <option value="node">节点配置 · config.toml</option>
+              <option value="app">应用配置 · app.toml</option>
+              <option value="client">客户端配置 · client.toml</option></select
+            ><button type="button" id="manage-config">打开文件</button>
+          </div>
+          <p class="form-help">
+            使用记事本打开。文件修改在重启后生效，端口仍以面板设置为准。
+          </p>
+          <div class="remove-record">
+            <div>
+              <strong>从列表移除</strong>
+              <p id="remove-help" class="form-help"></p>
+            </div>
+            <button type="button" id="remove-node">移除记录</button>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <span>已有节点继续使用原目录中的身份和账本。</span>
+          <button type="submit" id="save-node-name" class="primary">
+            保存名称
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="create-dialog" aria-labelledby="create-title">
+      <form id="create-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">节点向导</p>
+            <h2 id="create-title">新建普通节点</h2>
+          </div>
+          <button type="button" id="close-create" aria-label="关闭创建向导">
+            ×
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div id="create-error" class="notice error" role="alert" hidden></div>
+          <div id="clone-note" class="notice neutral" hidden></div>
+          <div id="remote-deploy-choice" class="inline-notice">
+            <label for="create-deploy-target">部署位置</label>
+            <select id="create-deploy-target">
+              <option value="local">本机</option>
+              <option value="remote">服务器容器</option>
+            </select>
+            <span id="create-local-target">使用本机保存位置创建节点</span>
+            <button type="button" id="create-on-server" class="text-button" hidden>
+              选择服务器和容器
+            </button>
+          </div>
+          <div
+            id="create-progress"
+            class="notice progress"
+            role="status"
+            hidden
+          ></div>
+          <div class="create-type">
+            <label
+              ><input
+                type="radio"
+                name="create-kind"
+                value="normal"
+                checked
+              />普通节点</label
+            ><label
+              ><input
+                type="radio"
+                name="create-kind"
+                value="founder"
+              />创世网络</label
+            >
+          </div>
+          <div id="ordinary-fields">
+            <label class="field-label" for="create-network-id"
+              >要加入的网络</label
+            >
+            <div class="inline-field">
+              <select id="create-network-id"></select
+              ><button type="button" id="import-network">导入网络配置</button>
+            </div>
+            <p id="network-help" class="form-help">
+              选择由创世主模式创建的网络，或导入其公开配置。
+            </p>
+          </div>
+          <div id="founder-note" class="notice neutral" hidden>
+            创建 4–8
+            个独立验证者，使用固定经济规则和相同初始质押。验证者账户密码加密保存，请妥善保管密码和节点目录。
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="create-name">名称</label
+              ><input id="create-name" maxlength="40" autocomplete="off" />
+            </div>
+            <div>
+              <label class="field-label" for="create-count" id="count-label"
+                >节点数量</label
+              ><input
+                id="create-count"
+                type="number"
+                min="1"
+                max="8"
+                value="1"
+              />
+            </div>
+          </div>
+          <label class="field-label">保存位置</label>
+          <div class="inline-field">
+            <div id="create-location" class="path-value">
+              选择任意可写文件夹，无需提前准备节点文件
+            </div>
+            <button type="button" id="pick-location">选择文件夹</button>
+          </div>
+          <p class="form-help">
+            将在此位置新建独立子文件夹，自动准备节点文件，不覆盖已有内容。
+          </p>
+          <div id="founder-fields" hidden>
+            <label class="field-label" for="create-stake"
+              >每个验证者的初始质押（SFAST）</label
+            ><input id="create-stake" inputmode="numeric" value="100000" />
+            <p class="form-help">
+              从既定 network 预算扣除质押和初始手续费，总供应保持固定。
+            </p>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="create-password"
+                  >密钥保护密码（至少 12 位）</label
+                ><input
+                  id="create-password"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="128"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="create-confirm"
+                  >再次输入密码</label
+                ><input
+                  id="create-confirm"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="128"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <span id="create-summary">创建完成后，可在列表中启动节点。</span>
+          <div class="actions">
+            <button type="button" id="cancel-create">取消</button
+            ><button type="submit" id="submit-create" class="primary">
+              创建节点
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="genesis-sign-dialog" aria-labelledby="genesis-sign-title">
+      <form id="genesis-sign-form">
+        <div class="dialog-heading">
+          <h2 id="genesis-sign-title">验证者创世签名</h2>
+          <button type="button" id="close-genesis-sign">关闭</button>
+        </div>
+        <div class="dialog-body">
+          <div id="genesis-sign-summary" class="notice neutral"></div>
+          <div id="genesis-sign-validators" class="candidate-list"></div>
+          <label class="field-label" for="genesis-sign-password">本机钱包签名密码</label>
+          <input id="genesis-sign-password" type="password" autocomplete="current-password" />
+          <p class="form-help">本机签名只使用对应验证者钱包；外部钱包请先导出公开签名包，签名后再导入。签名包不含私钥。</p>
+          <div id="genesis-sign-error" class="notice error" role="alert" hidden></div>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" id="cancel-genesis-sign">保留草稿并关闭</button>
+          <button type="button" id="finish-genesis-sign" class="primary">签名收齐，完成创世</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="server-dialog" aria-labelledby="server-title">
+      <form id="server-form" novalidate>
+        <div class="dialog-heading">
+          <h2 id="server-title">添加服务器</h2>
+          <button type="button" data-close="server-dialog">关闭</button>
+        </div>
+        <div class="dialog-body">
+          <div
+            id="server-form-error"
+            class="notice error"
+            role="alert"
+            hidden
+          ></div>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="server-name">显示名称</label
+              ><input
+                id="server-name"
+                maxlength="60"
+                placeholder="例如：主服务器"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="server-os">服务器操作系统</label
+              ><select id="server-os">
+                <option value="linux">Linux</option>
+                <option value="windows">Windows</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="server-host">服务器 IP</label
+              ><input
+                id="server-host"
+                autocomplete="off"
+                placeholder="192.168.1.10"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="server-port">SSH 端口</label
+              ><input
+                id="server-port"
+                type="number"
+                value="22"
+                min="1"
+                max="65535"
+              />
+            </div>
+          </div>
+          <label class="field-label" for="server-user">登录账号</label
+          ><input id="server-user" autocomplete="username" />
+          <label class="field-label" for="server-password">登录密码</label
+          ><input
+            id="server-password"
+            type="password"
+            autocomplete="current-password"
+          />
+          <label class="checkbox remote-connect"
+            ><input
+              id="server-remember"
+              type="checkbox"
+            />在此电脑加密保存密码</label
+          >
+          <p class="form-help">
+            首次连接会显示服务器指纹。保存前会检查 SSH 与 Docker 连接。
+          </p>
+        </div>
+        <div class="dialog-footer">
+          <span>密码通过 SSH 认证，面板只显示连接结果。</span
+          ><button type="submit" class="primary">连接并添加</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="reserve-dialog" aria-labelledby="reserve-title">
+      <form id="reserve-form" novalidate>
+        <div class="dialog-heading">
+          <h2 id="reserve-title">新建空节点容器</h2>
+          <button type="button" data-close="reserve-dialog">关闭</button>
+        </div>
+        <div class="dialog-body">
+          <div
+            id="reserve-error"
+            class="notice error"
+            role="alert"
+            hidden
+          ></div>
+          <p id="reserve-target"></p>
+          <label class="field-label" for="container-name"
+            >容器名（英文和数字）</label
+          ><input id="container-name" placeholder="superfast-node-1" />
+          <label class="field-label" for="container-port">服务器 P2P 端口</label
+          ><input
+            id="container-port"
+            type="number"
+            value="26656"
+            min="1024"
+            max="65535"
+          />
+          <p class="form-help">
+            准备匹配本版核心的镜像及独立数据卷，仅发布此 P2P
+            端口。创建后可在部署时选择此容器，尚不启动节点。
+          </p>
+        </div>
+        <div class="dialog-footer">
+          <span>需要足够的 Docker 存储空间。</span
+          ><button type="submit" class="primary">创建空容器</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="deploy-dialog" aria-labelledby="deploy-title">
+      <form id="deploy-form" novalidate>
+        <div class="dialog-heading">
+          <h2 id="deploy-title">部署到服务器容器</h2>
+          <button type="button" data-close="deploy-dialog">关闭</button>
+        </div>
+        <div class="dialog-body">
+          <div id="deploy-error" class="notice error" role="alert" hidden></div>
+          <label class="field-label" for="deploy-server">目标服务器</label
+          ><select id="deploy-server"></select>
+          <label class="field-label" for="deploy-container">部署容器</label
+          ><select id="deploy-container"></select>
+          <p class="form-help">
+            选择已准备的空节点容器。已有数据的节点和其他应用容器不可覆盖。
+          </p>
+          <label class="field-label" for="deploy-source">网络来源节点</label
+          ><select id="deploy-source"></select>
+          <label class="field-label" for="deploy-peers"
+            >服务器可访问的引导节点</label
+          ><textarea
+            id="deploy-peers"
+            rows="3"
+            placeholder="节点ID@服务器IP:26656"
+          ></textarea>
+          <p class="form-help">
+            从来源节点复用公开创世文件，在目标容器生成独立身份。引导地址必须可从目标服务器访问；本机
+            127.0.0.1 地址不可跨服务器使用。
+          </p>
+          <div class="notice neutral">
+            新节点以普通节点身份加入。部署完成后手动启动；节点私钥和账本保存在所选容器的数据卷内。
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <span id="deploy-summary"></span
+          ><button type="submit" id="submit-deploy" class="primary">
+            部署到所选容器
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="wallet-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">助记词钱包</span>
+          <h2 id="wallet-dialog-title">创建钱包</h2>
+        </div>
+        <button type="button" id="close-wallet">关闭</button>
+      </div>
+      <div class="dialog-body">
+        <form id="wallet-create-form">
+          <label for="wallet-name">钱包名称</label
+          ><input id="wallet-name" maxlength="40" value="我的钱包" required />
+          <div id="wallet-password-fields">
+            <label for="wallet-password">设置软件密码（至少 6 位，数字和大小写字母）</label
+            ><input
+              id="wallet-password"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              maxlength="128"
+              pattern="[A-Za-z0-9]+"
+              title="至少 6 位，只能使用数字和大小写字母"
+            /><label for="wallet-password-repeat">确认软件密码</label
+            ><input
+              id="wallet-password-repeat"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              maxlength="128"
+              pattern="[A-Za-z0-9]+"
+              title="至少 6 位，只能使用数字和大小写字母"
+            />
+          </div>
+          <div id="wallet-create-fields">
+            <label for="wallet-word-count">助记词数量</label
+            ><select id="wallet-word-count">
+              <option value="12">12 个单词</option>
+              <option value="24">24 个单词</option>
+            </select>
+          </div>
+          <div id="wallet-restore-fields" hidden>
+            <label for="wallet-restore-words"
+              >助记词（按顺序输入，用空格分隔）</label
+            ><textarea
+              id="wallet-restore-words"
+              rows="4"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
+          <p class="form-help">
+            助记词用于在新设备恢复钱包，软件密码用于本机解锁。请分别妥善保管。
+          </p>
+          <button type="submit" class="primary" id="wallet-create-submit">
+            生成助记词
+          </button>
+        </form>
+        <div id="wallet-backup-step" hidden>
+          <p>
+            按顺序备份助记词。请从下方候选词中选择指定位置的单词；完成确认后才会保存钱包，草稿 5 分钟后过期。
+          </p>
+          <ol id="new-wallet-words" class="mnemonic-grid"></ol>
+          <div id="wallet-confirm-fields" class="form-grid"></div>
+          <p class="break-address" id="new-wallet-address"></p>
+          <button type="button" id="confirm-wallet" class="primary">
+            确认备份并保存钱包
+          </button>
+        </div>
+        <p id="wallet-dialog-error" class="field-error" role="alert" hidden></p>
+      </div>
+    </dialog>
+    <dialog id="wallet-sensitive-dialog">
+      <div class="dialog-heading">
+        <h2 id="sensitive-title">验证软件密码</h2>
+        <button type="button" id="close-sensitive">关闭</button>
+      </div>
+      <div class="dialog-body">
+        <form id="wallet-sensitive-form">
+          <label for="sensitive-password">软件密码</label
+          ><input
+            id="sensitive-password"
+            type="password"
+            autocomplete="current-password"
+            required
+          /><button type="submit" class="primary">确认</button>
+        </form>
+        <p id="sensitive-error" class="field-error" role="alert" hidden></p>
+        <ol id="backup-wallet-words" class="mnemonic-grid" hidden></ol>
+        <p id="backup-wallet-note" class="form-help" hidden>
+          此内容一分钟后自动隐藏，切换窗口也会隐藏。
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>

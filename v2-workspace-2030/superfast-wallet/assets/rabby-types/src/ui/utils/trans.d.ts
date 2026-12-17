@@ -1,0 +1,1 @@
+export declare function getGasLevelI18nKey(level: string): "page.sendToken.GasSelector.level.$unknown" | "page.sendToken.GasSelector.level.custom" | "page.sendToken.GasSelector.level.slow" | "page.sendToken.GasSelector.level.normal" | "page.sendToken.GasSelector.level.fast";

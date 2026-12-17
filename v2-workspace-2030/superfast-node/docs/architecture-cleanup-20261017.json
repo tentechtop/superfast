@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-17",
+  "scope": [
+    "programs/vm",
+    "vm",
+    "contracts (reviewed and unchanged)",
+    "internal/architecture (new source guards only)"
+  ],
+  "purpose": "Actual removal of unreachable non-EVM interpreters, native asset/stake/CPI execution bridges and their execution-only tests. Historical bytes remain readable; supported EVM/Solidity behavior remains executable.",
+  "baseline": "Before-edit SHA256 inventory captured locally before this VM cleanup; the original upstream project, historical ledger/configuration, wallets and secrets were not modified.",
+  "deleted_files": [
+    {
+      "path": "programs/vm/asset_self_transfer_test.go",
+      "sha256": "46c83d9588a3f5f4473b140a2de8efe52222d10d97a4ce95e4d4b2d9cca3ac48",
+      "bytes": 3301,
+      "lines": 75,
+      "reason": "Removed old native asset syscall self-transfer execution tests; the Solidity/EVM token tests remain the supported transfer implementation."
+    },
+    {
+      "path": "programs/vm/clone.go",
+      "sha256": "4b9a4c23a4315e06fde88d77a480f6a682428bc96c706716d6ec8f65cc112f80",
+      "bytes": 605,
+      "lines": 20,
+      "reason": "Removed the production account-copy helper used only by the obsolete native CPI bridge; the no-mutation regression keeps a test-local copy helper."
+    },
+    {
+      "path": "programs/vm/cpi_policy_context_test.go",
+      "sha256": "772797856b1dfb66d53ef76c87a788b881dbac0bc1c6966be5100eb4ba002399",
+      "bytes": 1987,
+      "lines": 33,
+      "reason": "Removed tests of historical CPI policy-context propagation after deleting that production bridge; current EVM entry rejection and transaction authorization regressions remain."
+    },
+    {
+      "path": "programs/vm/cpi_runtime.go",
+      "sha256": "f54afe6290a4a9e3a5bcbd296e4ca696accf7c20c147a4dc17d4df921863d6b2",
+      "bytes": 7127,
+      "lines": 192,
+      "reason": "Removed contractCPIRuntime and native cross-program invocation/signing bridge, unreachable from the EVM1-only execution entry."
+    },
+    {
+      "path": "programs/vm/cpi_runtime_test.go",
+      "sha256": "f5890d5866dbaedbb0bdc7fc1a846690c5809325e3c59aa7c837d3ba7b78cee8",
+      "bytes": 5146,
+      "lines": 121,
+      "reason": "Removed execution tests for the deleted historical native CPI interpreter bridge."
+    },
+    {
+      "path": "programs/vm/fundraiser_test.go",
+      "sha256": "dc68e3c6e217bbf56c9d9871e1a87cc7245db6e0a3372548ae7e1a9ef10a89f5",
+      "bytes": 9117,
+      "lines": 198,
+      "reason": "Removed native fundraiser syscall execution tests; supported fundraiser execution lives in Solidity templates and a fixed historical state vector protects decoding."
+    },
+    {
+      "path": "programs/vm/market_test.go",
+      "sha256": "6ffaf811fdeb8dbd57bca7622921d8acb47107b6b8d0884e0a83257ed196fc6a",
+      "bytes": 7481,
+      "lines": 163,
+      "reason": "Removed native market syscall execution tests; supported market execution lives in Solidity templates and a fixed historical order vector protects decoding."
+    },
+    {
+      "path": "programs/vm/rewards_test.go",
+      "sha256": "0a158f0ac47a4c3f04960c9847a58be7978ba6a790fd4d3aae315cd18c98c2fc",
+      "bytes": 5762,
+      "lines": 131,
+      "reason": "Removed native reward syscall execution tests and signing-helper dependencies; supported reward execution lives in Solidity templates and fixed configuration decoding remains."
+    },
+    {
+      "path": "programs/vm/rwa_test.go",
+      "sha256": "5a1f6fee6dc3cc387e08c37d42096af7e8d03bcde7c361ce67de3d0876195ba6",
+      "bytes": 12723,
+      "lines": 242,
+      "reason": "Removed native RWA syscall execution tests; supported RWA execution lives in Solidity templates and a fixed historical holding vector protects decoding."
+    },
+    {
+      "path": "programs/vm/stablecoin_test.go",
+      "sha256": "c54d7678b6e808d35d10b444b54b7c41b4cd2427f4870356c888250e2e3b4198",
+      "bytes": 3893,
+      "lines": 95,
+      "reason": "Removed native stablecoin syscall execution tests; supported stablecoin execution lives in Solidity templates, while old account bytes retain read-only codec coverage."
+    },
+    {
+      "path": "programs/vm/stake_pool_syscall_test.go",
+      "sha256": "5fc967979a43e1920f5aa893798cc685cc6520621f6c897df924649c9469787d",
+      "bytes": 13137,
+      "lines": 319,
+      "reason": "Removed old native stake-pool syscall execution tests; fixed archived pool/receipt byte vectors now protect decoding without retaining a bridge."
+    },
+    {
+      "path": "vm/assembler/assembler.go",
+      "sha256": "9596eab65feb4dc913e8998d373b26fe90ab5e0fa990954479ebbd164c27a5dd",
+      "bytes": 16541,
+      "lines": 522,
+      "reason": "Removed the old register/OVM text assembler; only removed legacy interpreter tests used it, while Solidity artifacts use the existing Solidity build workflow."
+    },
+    {
+      "path": "vm/assembler/assembler_test.go",
+      "sha256": "85938be63ba58289d89aaa56c59e8b80713d9fc25c3115b6ead32206bdd0a439",
+      "bytes": 3072,
+      "lines": 125,
+      "reason": "Removed tests for the deleted historical register text assembler."
+    },
+    {
+      "path": "vm/offline_interpreter_test.go",
+      "sha256": "5426158cda1f353dc9b7d8f338a5636da2b80e6f7ffdd1c6462dbbfd128533af",
+      "bytes": 1581,
+      "lines": 30,
+      "reason": "Removed tests whose only purpose was asserting the disabled BytecodeExecutor rejected EVM; there is no longer a BytecodeExecutor to instantiate."
+    },
+    {
+      "path": "vm/register_vm.go",
+      "sha256": "f92a9a11ec2ceb73206ce443f08b5f0ae40b7406378451bf9ec9fe8c93b101ce",
+      "bytes": 11358,
+      "lines": 352,
+      "reason": "Removed the register interpreter, memory model, opcode execution and syscall dispatch; archived opcode values and identity encoding retain no execution loop."
+    },
+    {
+      "path": "vm/register_vm_test.go",
+      "sha256": "911709dd4a28a38144b6120cb45bd77f65c63169c7074804496f580d6db015ed",
+      "bytes": 4787,
+      "lines": 127,
+      "reason": "Removed old register interpreter execution tests after deleting the interpreter; EVM execution and archival envelope checks remain."
+    },
+    {
+      "path": "vm/runtime_test.go",
+      "sha256": "3c91673d6c204b4c078af1e8c83ef2ce1e6c8026c0f1756dcd1388823527a0ae",
+      "bytes": 11276,
+      "lines": 302,
+      "reason": "Removed legacy interpreter runtime/syscall execution tests; preserved manifest checksum mismatch coverage in program_compat_test.go and shared test addresses in test_helpers_test.go."
+    },
+    {
+      "path": "vm/syscall.go",
+      "sha256": "4a426f00f0ba3ffd8ab46858468a389f83c22de42b0ce8b4ef04d6ba2193c9bc",
+      "bytes": 17570,
+      "lines": 537,
+      "reason": "Removed the native syscall registry and handlers, including native CPI/invoke-signed, hashing/log/data mutation adapters; EVM executes through its own validated state database."
+    }
+  ],
+  "rewritten_files": [
+    {
+      "path": "programs/vm/asset_syscall.go",
+      "before": {
+        "sha256": "6f0eee8c5b46f7962588e45703397ad98edca2f19034574e7545bf182051a93c",
+        "bytes": 43827,
+        "lines": 1164
+      },
+      "after": {
+        "sha256": "15b47e577ee45ed60eac7f7f9504b2e7016392c3c6474026de3298f73e457afb",
+        "bytes": 18112,
+        "lines": 534
+      },
+      "reason": "Deleted asset syscall attachment and all native asset mutation/dispatch handlers; retained historical state/instruction codecs and identity-byte reproduction for read-only recognizers."
+    },
+    {
+      "path": "programs/vm/evm_only_test.go",
+      "before": {
+        "sha256": "04419412c7b7eb46e6218e0723d32f9dd8f2b659b9e19a9ce9d4c5b407ee87b8",
+        "bytes": 1483,
+        "lines": 33
+      },
+      "after": {
+        "sha256": "f7536615750f96fb69d75551b1f3080da21ab37df953df87d0b0ffdfda0a460c",
+        "bytes": 1650,
+        "lines": 38
+      },
+      "reason": "Replaced BytecodeExecutor injection, covering all seven archived template identities plus a stake-pool syscall envelope, and asserted rejection leaves account snapshots unchanged."
+    },
+    {
+      "path": "programs/vm/fundraiser.go",
+      "before": {
+        "sha256": "713b2f2e5ec7fd95d00e05247020ff8be840a8b35e7b7339e94b6cf7c1568ffb",
+        "bytes": 12351,
+        "lines": 367
+      },
+      "after": {
+        "sha256": "3fe93bad8b206fd6ee670cc22dcdc3bc9e39b05e52d2913b3c7d328d7301a5e2",
+        "bytes": 5767,
+        "lines": 176
+      },
+      "reason": "Deleted native fundraiser execution and transfer/refund mutation paths; retained archived state/receipt/instruction decoding and identity recognition."
+    },
+    {
+      "path": "programs/vm/market.go",
+      "before": {
+        "sha256": "7ba6b96f15a46dc18c9203815dc44bb52a5544247f85ba3af40aa7506a867883",
+        "bytes": 11009,
+        "lines": 301
+      },
+      "after": {
+        "sha256": "60a5c48f1beac6347b096433917541b7522eedd885e4e2daa3454035603a7090",
+        "bytes": 5474,
+        "lines": 156
+      },
+      "reason": "Deleted native marketplace execution, CPI and vault mutation paths; retained strict archived order/identity recognition."
+    },
+    {
+      "path": "programs/vm/program.go",
+      "before": {
+        "sha256": "331c6175fa1ac2aa9f8235f46277e3fa0ea35812abd2e0538d34d3841e2bc062",
+        "bytes": 7759,
+        "lines": 198
+      },
+      "after": {
+        "sha256": "9f83b2d8d2988fcf094000a3535900f166ac5555277e4b3a9f4025ac31cdcf4a",
+        "bytes": 7272,
+        "lines": 190
+      },
+      "reason": "Removed InvokeProgram field, NewProgramWithInvoker API and unused invoker parameter; EVM adapter objects can no longer hold a historical CPI handler."
+    },
+    {
+      "path": "programs/vm/rewards.go",
+      "before": {
+        "sha256": "bc7349c3e122318906697abe6efc42228af59708aec8a7c905740c221e58803b",
+        "bytes": 10813,
+        "lines": 301
+      },
+      "after": {
+        "sha256": "6704988626f14bd9b086f9f8e82d777db70f7c16ee05aa981fa8d4e887a0b4d3",
+        "bytes": 5332,
+        "lines": 153
+      },
+      "reason": "Deleted the native reward executor, voucher-signing helper and receipt mutation path; retained archived instruction/configuration/receipt decoding and identity recognition."
+    },
+    {
+      "path": "programs/vm/rwa.go",
+      "before": {
+        "sha256": "e7fc12f1a633ad2c45a5518625e6db7fb5e52ad0f0a0e96af1c9692a5928ce24",
+        "bytes": 33779,
+        "lines": 969
+      },
+      "after": {
+        "sha256": "ff6b7365c77a805ae7e6df0564160cbb8ae455581fdede509860a749a8c2f0af",
+        "bytes": 15821,
+        "lines": 506
+      },
+      "reason": "Deleted native RWA mutation/compliance/voting/dividend execution branches; retained archived account/transaction codecs and deterministic addresses."
+    },
+    {
+      "path": "programs/vm/stablecoin.go",
+      "before": {
+        "sha256": "10f73dc30163421eb33946ff1cdb3fcb4b6546c48c5c574367af62cf2c774eea",
+        "bytes": 19812,
+        "lines": 586
+      },
+      "after": {
+        "sha256": "9bb521b621714c9003f643124087cce2ddbb788b18b3930a8875648cd9db51d8",
+        "bytes": 10437,
+        "lines": 319
+      },
+      "reason": "Deleted executeStablecoinInstruction and all legacy native issuance/redemption mutation helpers; retained archival codec, address and identity recognition."
+    },
+    {
+      "path": "programs/vm/stake_pool_syscall.go",
+      "before": {
+        "sha256": "92b7bd61bc66c9db7dab62e182ba6220d44e7b71eae333f428c4d3098459d39f",
+        "bytes": 52318,
+        "lines": 1381
+      },
+      "after": {
+        "sha256": "10a7c1f329c258975972e838f992e97ae344c4221a3846300d18f7c36a2afd61",
+        "bytes": 14502,
+        "lines": 395
+      },
+      "reason": "Deleted stake-pool bridge bytecode builder, native execution/accounting/CPI handlers and unused instruction constructors; retained archival instruction/pool/receipt codecs."
+    },
+    {
+      "path": "programs/vm/test_helpers_test.go",
+      "before": {
+        "sha256": "66a3c0910e8ebf4bd3de1d7e5abfb2a96fb773e75e0d73fdc8f5a43979378ef7",
+        "bytes": 1550,
+        "lines": 50
+      },
+      "after": {
+        "sha256": "f00c3d7c63e94d66e1008188fc1ffd9ef3bfa55696ac931a9eff7839687906a9",
+        "bytes": 845,
+        "lines": 32
+      },
+      "reason": "Removed offline syscall-attachment test runtimes; account copy remains a test-only no-mutation fixture helper."
+    },
+    {
+      "path": "vm/bytecode.go",
+      "before": {
+        "sha256": "c4251342434e5b95af088ca8982fe1f09e9915cec1eddacd25df8a397d562584",
+        "bytes": 7036,
+        "lines": 214
+      },
+      "after": {
+        "sha256": "abfeab6bd9b2c8526fa1d5c8c6f1eab420df70e121476bdf3247a8d6161b7565",
+        "bytes": 2105,
+        "lines": 61
+      },
+      "reason": "Deleted BytecodeExecutor and its opcode execution loop; retained archived encoding helpers used by compatibility/rejection fixtures and the EVM Executor interface."
+    },
+    {
+      "path": "vm/context.go",
+      "before": {
+        "sha256": "fb3db1eb3f15b899ea5fa125bcad8e19e353e83792ae4af94e43747b382258a3",
+        "bytes": 2352,
+        "lines": 80
+      },
+      "after": {
+        "sha256": "bfda34ae0851c71c34a02833abb681b131ab8b28e3889c9734cf76babc854df8",
+        "bytes": 1954,
+        "lines": 69
+      },
+      "reason": "Removed Syscalls, CPI and LastSyscallOutput plus its setter; EVM logs, return data and events remain."
+    },
+    {
+      "path": "vm/evm_only_test.go",
+      "before": {
+        "sha256": "b952882b1e425c8ce668b5004811cd0120496311d80fe845ff89712e406b5fba",
+        "bytes": 3173,
+        "lines": 74
+      },
+      "after": {
+        "sha256": "7ee48021aae619dee370befeb4a311b20ec61847aca0cfd34b3e25afa0103557",
+        "bytes": 5891,
+        "lines": 139
+      },
+      "reason": "Added injected-loader/executor non-reachability regressions and separation between successful archival decoding and denied execution."
+    },
+    {
+      "path": "vm/program.go",
+      "before": {
+        "sha256": "f5f11e48655e5a0abdaa1420482cc63cc5a8cadd19033ae4deb633e5e0d304d4",
+        "bytes": 18059,
+        "lines": 449
+      },
+      "after": {
+        "sha256": "4fd08286a7b23dfe14a8690b6ffd57eb8c478678376e956d91405d925f73e512",
+        "bytes": 18569,
+        "lines": 470
+      },
+      "reason": "Retained numeric archived syscall IDs as decoding metadata without a callable registry; annotated archival encoders and retained checksum/manifest validation."
+    },
+    {
+      "path": "vm/program_compat_test.go",
+      "before": {
+        "sha256": "4fb769e5a800afc9f26cb220b873fa45c15c7b2af69c7cf032feb1cbb4217e1b",
+        "bytes": 1247,
+        "lines": 44
+      },
+      "after": {
+        "sha256": "2c9b321902a4757a5ec179b57dec195ae47c5dbf0cfbde38c07932ab39edb775",
+        "bytes": 1904,
+        "lines": 61
+      },
+      "reason": "Retained manifest checksum mismatch vector from removed runtime tests alongside existing SVM1/OVM1 equivalence and corruption checks."
+    },
+    {
+      "path": "vm/register_encode.go",
+      "before": {
+        "sha256": "00cc6bb33cb5804c9e929ddffe40fef7ae2e546c42f8e7addd02ead0c59f36c2",
+        "bytes": 1610,
+        "lines": 46
+      },
+      "after": {
+        "sha256": "3d000b9ad25733f4b0da3ca91680e15be1b26960702e50a2b794f7df6127b1ab",
+        "bytes": 1881,
+        "lines": 65
+      },
+      "reason": "Retained immutable archived opcode numbers needed by read-only identity encoders, with no interpreter."
+    },
+    {
+      "path": "vm/runtime.go",
+      "before": {
+        "sha256": "0778e55529687783f49a29a4d7c400efbf27ce553a24fb90db120302853fd1db",
+        "bytes": 3966,
+        "lines": 124
+      },
+      "after": {
+        "sha256": "4faa7c848fcef1022a76b8cd075a05c989341aeb092f0ca3f070882d7b633afc",
+        "bytes": 3607,
+        "lines": 115
+      },
+      "reason": "Removed registry construction/normalization and CPI/context wiring; independent EVM envelope/decoded-format checks precede the executor."
+    },
+    {
+      "path": "vm/types.go",
+      "before": {
+        "sha256": "97898a30cff85beb91d3528295b9eb141d9d13028045163348c8401cf125c48c",
+        "bytes": 4346,
+        "lines": 157
+      },
+      "after": {
+        "sha256": "676f811d9de0cba772fb7d4a14f83c9755d7c2e1834722b59334efd4d22de610",
+        "bytes": 3741,
+        "lines": 139
+      },
+      "reason": "Removed CPIInstruction/CPIRuntime, syscall output and interpreter memory/syscall size limits; retained historical envelope dimensions and EVM account/result types."
+    },
+    {
+      "path": "vm/verifier.go",
+      "before": {
+        "sha256": "09b42cdf3198bb19d6d574e174500fd07f89ae650a526ebc1e37f982aec9dddd",
+        "bytes": 4464,
+        "lines": 131
+      },
+      "after": {
+        "sha256": "e524398472407e9e7d68ee23006e9c54d8f117decd3f346bbd1a523155932724",
+        "bytes": 315,
+        "lines": 11
+      },
+      "reason": "Deleted old instruction/syscall verifier branches; verification permits only EVM and delegates to the existing EVM program verifier."
+    }
+  ],
+  "added_files": [
+    {
+      "path": "programs/vm/doc.go",
+      "sha256": "5ad981f9e175764e51af269bea87ce971896f1a5334956d8103937796a40276d",
+      "bytes": 489,
+      "lines": 8
+    },
+    {
+      "path": "programs/vm/historical_codec_test.go",
+      "sha256": "b5915a5c82809cf563c15f73781bad21d40c709d2d41aa99514a5fb1f163f0ff",
+      "bytes": 4646,
+      "lines": 80
+    },
+    {
+      "path": "programs/vm/testdata/historical-state-v1.json",
+      "sha256": "6a455ec23eb06757fe404a4b3c828e11fa9bdd6377e8a27bf2a1cc3a46a0aa40",
+      "bytes": 3424,
+      "lines": 46
+    },
+    {
+      "path": "vm/test_helpers_test.go",
+      "sha256": "b06b0b1ae88770c22b4f52065a28e39b8d8079b99ef38f50577c93df4b831b64",
+      "bytes": 160,
+      "lines": 9
+    },
+    {
+      "path": "internal/architecture/runtime_boundaries_test.go",
+      "sha256": "652273f577dad7744fb5a541c85af5a740138aed750bdca036d16baf247768c7",
+      "bytes": 16290,
+      "lines": 459
+    }
+  ],
+  "unchanged_supported_contract_files": [
+    {
+      "path": "contracts/airdrop/manifest.go",
+      "sha256": "670f812be271e02fc43b2de9fd0789e679ef8495ed0efaa2c344ccd7da362100",
+      "bytes": 13348,
+      "lines": 351
+    },
+    {
+      "path": "contracts/airdrop/manifest_evm_test.go",
+      "sha256": "04695e5dca031578ad2465bdd1d42c84f14fec0c9213515f9783c799145e6d86",
+      "bytes": 8064,
+      "lines": 166
+    },
+    {
+      "path": "contracts/airdrop/manifest_test.go",
+      "sha256": "174c01733fa14a5d8a3f8f5ad3c4dae46a9fbfc60b216dd02615b6c2971901b3",
+      "bytes": 9356,
+      "lines": 216
+    },
+    {
+      "path": "contracts/airdrop/README.md",
+      "sha256": "e808ac48239ec18b2bfa032ed8bf5196d0a7db259dd2fc2cae924bddbef0d171",
+      "bytes": 7265,
+      "lines": 72
+    },
+    {
+      "path": "contracts/airdrop/testdata/wallet-merkle-vectors.json",
+      "sha256": "9ebb6a0457feb58fb15f65264ec870893bf25e0062200b0e0b8062624e7e53c6",
+      "bytes": 3718,
+      "lines": 101
+    },
+    {
+      "path": "contracts/templates/artifacts.json",
+      "sha256": "934862ff72cdcea034d988283da48e3aa1adf10f713d134d8cbebfd842059688",
+      "bytes": 270434,
+      "lines": 5048
+    },
+    {
+      "path": "contracts/templates/build.mjs",
+      "sha256": "4e8fd5e84f4b09732040751a31425e6ab28e95045caaee34b497a0613571e9c4",
+      "bytes": 4370,
+      "lines": 59
+    },
+    {
+      "path": "contracts/templates/manifest.json",
+      "sha256": "0b3758d2369e48a2511b7774d4daa8c0f17ca5f131353446f39156e68234035a",
+      "bytes": 274670,
+      "lines": 5154
+    },
+    {
+      "path": "contracts/templates/README.md",
+      "sha256": "beea0c8c84bc971f00c11798db6ec12fae39af32ad3c7cada99f6a9048b77759",
+      "bytes": 8898,
+      "lines": 74
+    },
+    {
+      "path": "contracts/templates/registry.go",
+      "sha256": "1184fe55974355a4e80a589d83047e7fb231e0f5485f88260192cb2048a3e473",
+      "bytes": 1955,
+      "lines": 65
+    },
+    {
+      "path": "contracts/templates/registry_test.go",
+      "sha256": "17d149cb8f28cc7bf6f9f26946677b6bff5a929667c83ccba661225dbdac5883",
+      "bytes": 2271,
+      "lines": 73
+    },
+    {
+      "path": "contracts/templates/SuperfastTemplates.sol",
+      "sha256": "ee51eca0d92ae275bdd89ffe611e5b2267d7d1f99fb23801352c86352d4c7bed",
+      "bytes": 24044,
+      "lines": 215
+    }
+  ],
+  "counts": {
+    "deleted_files": 18,
+    "deleted_production_files": 5,
+    "deleted_test_files": 13,
+    "deleted_file_lines": 3584,
+    "rewritten_files": 19,
+    "rewritten_before_lines": 6669,
+    "rewritten_after_lines": 3629,
+    "historical_state_fixed_vectors": 10
+  },
+  "retained_compatibility_boundaries": [
+    "BytecodeLoader decodes OVM1/SVM1 legacy/register/manifest envelopes for read-only identity matching, with checksums and strict bounds. EVMLoader, Runtime.Execute, VerifyProgram and EVMExecutor reject them for execution.",
+    "Asset/stake/stablecoin/fundraiser/reward/RWA/market account and instruction wire codecs, deterministic address domains and historical identity bytes remain because existing blockchain builders, wallet commands and read-only RPC recognizers reference them. These APIs are not a new deployment or execution path.",
+    "Ten independent fixed little-endian/Borsh state vectors preserve decoded fields and exact re-encoding, rejecting invalid version, truncation and trailing bytes.",
+    "Native lamport/account layout, wallet keys, existing ledger bytes and contract artifact files were not rewritten. Remaining native system/stake programs are separate ledger primitives, not restored OVM/SVM backends."
+  ],
+  "architecture_guards": [
+    "Direct production import allowlists for consensusapp, chainsync, replayqueue, outbound, lifecycle, txpool and committeeview; consensusapp cannot directly import posnode/blockchain/database/p2p/rpc/runtime. Shared consensus proposal types still import native runtime transitively; transitive package separation is not claimed.",
+    "Production source outside database may not refer to database.Database, including renamed and dot imports.",
+    "Native constructor must reject unsupported protocol before resource allocation, then construct HotStuff-2; native worker/protocol wiring cannot call historical consensus runtime functions or register old signing protocols.",
+    "posNode cannot own old engine/vote collector/round state or live EpochSnapshot/LeaderSchedule fields.",
+    "Committee view retains a single atomic publication. Consumers may only Read (private immutable Reader) or Load (deep copied Snapshot); only HotStuff-2 PublishSchedule and explicit pairing-runtime handoff can Publish. Copying/exposing node.committee or its methods is rejected. View/Reader/Snapshot storage shapes and exported snapshot-pointer results are guarded; full copy/alias behavior is verified by committeeview tests owned by its component.",
+    "VM production source cannot restore BytecodeExecutor, CPIRuntime/CPIInstruction, SyscallRegistry, native handlers or a second executable VM backend."
+  ],
+  "posnode_read_only_inventory_before_parent_cleanup": [
+    {
+      "path": "internal/posnode/legacy_epoch.go",
+      "sha256": "3625c7964583ec5da4796eb5550114f172bb3d9b8dc2b01b528f2bc501cf990d",
+      "functions": [
+        "rebuildEpoch",
+        "rebuildEpochLocked",
+        "replaceEpochLocked",
+        "buildEpochSnapshotLocked",
+        "installEpochSnapshotLocked",
+        "voteCollectorForEpochLocked"
+      ],
+      "non_legacy_production_references": {
+        "rebuildEpoch": [
+          "lifecycle.go"
+        ],
+        "replaceEpochLocked": [
+          "emergency_recovery.go"
+        ],
+        "buildEpochSnapshotLocked": [
+          "epoch_transition.go"
+        ],
+        "installEpochSnapshotLocked": [
+          "emergency_recovery.go",
+          "epoch_transition.go",
+          "sync.go"
+        ],
+        "voteCollectorForEpochLocked": [
+          "epoch.go"
+        ]
+      },
+      "test_references": [
+        "consensus_mode_test.go",
+        "epoch_snapshot_store_test.go",
+        "fault_injection_test.go",
+        "sync_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_evidence.go",
+      "sha256": "e9750610135daaf1375053a244d70c4715b59823079f510b34c00ed420024ffc",
+      "functions": [
+        "handleEvidenceMessage"
+      ],
+      "non_legacy_production_references": {
+        "handleEvidenceMessage": [
+          "network_protocols.go"
+        ]
+      },
+      "test_references": []
+    },
+    {
+      "path": "internal/posnode/legacy_finality.go",
+      "sha256": "4f0755b6f5802821b04ea47a9c6c19c02ab7c29967c8f69467e7524d8e3e1d30",
+      "functions": [
+        "acceptPrepareQC",
+        "confirmBlockIfPrepared",
+        "voteForPreparedBlock",
+        "acceptTimeoutQC",
+        "prunePrepareQCsThroughSlotLocked",
+        "promoteBlockIfCertified",
+        "promoteCertifiedBlock",
+        "applyCertifiedProposalEffects"
+      ],
+      "non_legacy_production_references": {
+        "promoteBlockIfCertified": [
+          "sync.go"
+        ],
+        "promoteCertifiedBlock": [
+          "sync.go"
+        ]
+      },
+      "test_references": [
+        "prepare_phase_test.go",
+        "slot_deadline_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_gossip.go",
+      "sha256": "d5f5da9bbda5755e422352cbec87873a00296eba9eaa9706a81a8cdc281e412a",
+      "functions": [
+        "broadcastProposal",
+        "broadcastVoteEnvelope",
+        "broadcastStaleHeadRecoveryVoteEnvelope",
+        "recoveryVoteTargetPeerIDs",
+        "forwardVote",
+        "verifyVoteEnvelope",
+        "verifyQuorumCertificate",
+        "broadcastQC",
+        "forwardQC",
+        "qcRootValidatorID"
+      ],
+      "non_legacy_production_references": {
+        "broadcastProposal": [
+          "fault_injection.go"
+        ],
+        "broadcastVoteEnvelope": [
+          "fault_injection.go",
+          "round_state.go"
+        ],
+        "broadcastStaleHeadRecoveryVoteEnvelope": [
+          "round_state.go"
+        ],
+        "verifyVoteEnvelope": [
+          "round_state.go"
+        ],
+        "verifyQuorumCertificate": [
+          "proposal_certificate.go",
+          "round_state.go",
+          "sync.go"
+        ]
+      },
+      "test_references": [
+        "qc_verify_test.go",
+        "route_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_head_recovery.go",
+      "sha256": "ac3f89e670b713ffa2b95782d8f407849f2086331fd60b79ccf30cd1d6c908f8",
+      "functions": [
+        "productionHeadQCFresh",
+        "productionHeadQCFreshLocked",
+        "productionHeadQCFreshWithPeerState",
+        "headQCLagAcceptable",
+        "tryRecoverStaleHeadQC",
+        "tryRecoverStaleHeadQCAfterPeerVote",
+        "recoveryVoteMatchesHead",
+        "staleHeadQCRecoveryPeerAgrees",
+        "staleHeadQCRecoveryPeerMatches"
+      ],
+      "non_legacy_production_references": {},
+      "test_references": [
+        "sync_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_message_handlers.go",
+      "sha256": "a1249a2a4de9f6dad15579f5565004711e1b138378f4385b6654dd0855aba33c",
+      "functions": [
+        "handleProposalMessage",
+        "handleVoteMessage",
+        "handleQCMessage"
+      ],
+      "non_legacy_production_references": {
+        "handleProposalMessage": [
+          "network_protocols.go"
+        ],
+        "handleVoteMessage": [
+          "network_protocols.go"
+        ],
+        "handleQCMessage": [
+          "network_protocols.go"
+        ]
+      },
+      "test_references": [
+        "prepare_phase_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_production.go",
+      "sha256": "7619483eddc9b66e24797231636148dc26c00a0f9685964f752a400bc2fe37bb",
+      "functions": [
+        "currentConsensusSlot",
+        "currentConsensusSlotLocked",
+        "slotLoop",
+        "onRoundTick",
+        "produceCurrentSlot"
+      ],
+      "non_legacy_production_references": {
+        "currentConsensusSlot": [
+          "epoch_transition.go",
+          "round_state.go"
+        ],
+        "currentConsensusSlotLocked": [
+          "emergency_recovery.go",
+          "round_state.go",
+          "tx_router.go"
+        ],
+        "slotLoop": [
+          "lifecycle.go"
+        ]
+      },
+      "test_references": [
+        "slot_deadline_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_vote_cache.go",
+      "sha256": "7932a7292c374a50493e229806595c0ecb9479ab203554f5d11bce6b74033ab3",
+      "functions": [
+        "sendLocalVote",
+        "sendPreparedLocalVoteEnvelope",
+        "localVoteBroadcastRetryInterval",
+        "claimLocalVoteBroadcastRoutes",
+        "localVoteBroadcastRouteKey",
+        "newLocalVoteEnvelope",
+        "handleLocalVoteEnvelope",
+        "replayLocalVoteEnvelope",
+        "rememberLocalVoteEnvelope",
+        "rememberLocalVoteEnvelopeLocked",
+        "cachedLocalVoteEnvelopeLocked",
+        "cachedLocalPrepareVoteEnvelopeLocked",
+        "cachedDecisionLocalVoteEnvelopeLocked",
+        "cachedAnyLocalVoteEnvelopeLocked",
+        "cachedLocalVoteEnvelopeForPhaseLocked",
+        "localVoteEnvelopeChoiceKey",
+        "cloneVoteEnvelope"
+      ],
+      "non_legacy_production_references": {
+        "localVoteBroadcastRouteKey": [
+          "round_state.go"
+        ],
+        "newLocalVoteEnvelope": [
+          "fault_injection.go"
+        ],
+        "handleLocalVoteEnvelope": [
+          "fault_injection.go",
+          "round_state.go"
+        ],
+        "rememberLocalVoteEnvelopeLocked": [
+          "round_state.go"
+        ],
+        "cachedDecisionLocalVoteEnvelopeLocked": [
+          "round_state.go"
+        ],
+        "localVoteEnvelopeChoiceKey": [
+          "round_state.go"
+        ],
+        "cloneVoteEnvelope": [
+          "round_state.go"
+        ]
+      },
+      "test_references": [
+        "evidence_pool_test.go",
+        "fault_injection_test.go",
+        "prepare_phase_test.go",
+        "round_state_test.go",
+        "slot_deadline_test.go",
+        "sync_test.go"
+      ]
+    },
+    {
+      "path": "internal/posnode/legacy_voting.go",
+      "sha256": "5ce4e08677a067f193d5084b0b9967225bea41c789c2e69c9c7f2b043c473b48",
+      "functions": [
+        "voteForProposal",
+        "replayCachedLocalVoteForProposal",
+        "voteForKnownProposal",
+        "voteForTimeout",
+        "voteForCommittedHead"
+      ],
+      "non_legacy_production_references": {
+        "voteForProposal": [
+          "round_state.go",
+          "sync.go"
+        ]
+      },
+      "test_references": [
+        "round_state_test.go",
+        "slot_deadline_test.go",
+        "sync_test.go"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "command": "go test ./internal/architecture ./vm ./programs/vm ./contracts/... ./programs/bpfloader -count=1 -timeout 4m",
+      "result": "passed",
+      "scope": "six packages; real EVM/Solidity tests, adapter rejection, archival envelope/checksum and fixed state vectors"
+    },
+    {
+      "command": "go test ./internal/architecture -count=1 -timeout 1m",
+      "result": "passed",
+      "scope": "all six architecture guard tests after adding EVM interpreter/CPI non-restoration guard"
+    }
+  ],
+  "not_run_this_cleanup": [
+    "workspace full test suite",
+    "race suite",
+    "benchmark",
+    "real node startup",
+    "four-node stage acceptance"
+  ],
+  "separate_owner_records": [
+    "docs/node-architecture-cleanup-20261017.json",
+    "docs/node-test-cleanup-20261017.json"
+  ],
+  "limitations": [
+    "Prior round3 stage evidence remains historical and does not validate this later source cleanup. Root task must perform final whole-project/race and fresh isolated four-node acceptance after all concurrent changes settle.",
+    "Archived encoder/codec and read-only recognizer APIs intentionally remain; this record does not claim the entire programs/vm package or all old wire type names were deleted."
+  ]
+}

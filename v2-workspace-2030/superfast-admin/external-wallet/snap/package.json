@@ -1,0 +1,31 @@
+{
+  "name": "@superfast/native-wallet-snap",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Native SFAST public address and confirmed fixed transfers",
+  "main": "dist/bundle.js",
+  "license": "UNLICENSED",
+  "engines": {"node": ">=24"},
+  "files": ["dist/bundle.js", "snap.manifest.json", "images/icon.svg", "src/index.js", "shared/*.mjs", "tools/prepare-shared.cjs", "snap.config.js", "jest.config.cjs", "test/runtime.test.cjs", "npm-shrinkwrap.json", "README.md", "AUDIT.md"],
+  "scripts": {
+    "build": "node tools/prepare-shared.cjs && mm-snap build",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "serve": "node tools/serve.cjs"
+  },
+  "dependencies": {
+    "@metamask/snaps-sdk": "12.1.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@metamask/snaps-cli": "8.4.1",
+    "@metamask/snaps-jest": "10.2.2",
+    "jest": "30.5.2"
+  },
+  "overrides": {
+    "test-exclude@7.0.2": {"glob":"10.5.0"},
+    "@metamask/utils@11.12.1": {
+      "uuid": "11.1.1"
+    }
+  }
+}

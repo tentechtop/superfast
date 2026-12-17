@@ -1,0 +1,187 @@
+{
+  "schema": "superfast.desktop-genesis.verification.v1",
+  "version": "0.2.0-preview.5",
+  "checkedAt": "2026-10-17T11:49:15.279Z",
+  "implemented": [
+    "Native ledger directory selection; no JSON authored by user",
+    "Four-validator local template with new chain ID and separate random private node identities",
+    "Fixed original treasury, 10-billion SFAST supply, eight-purpose economic budget and quorum=4",
+    "Public preview and persisted resumable draft",
+    "Four domain-separated Ed25519 wallet ownership signatures verified against actual node and chain by core",
+    "Explicit start, first finality readiness, group safe stop and same-ledger restart",
+    "Public manifest export and joining full node"
+  ],
+  "authorization": {
+    "ordinaryWalletSignsNodeOwnershipOnly": true,
+    "genesisAuthorityGranted": false,
+    "originalTreasurySecretReadOrReplaced": false,
+    "governanceOrBudgetSpending": false,
+    "genericSigningIPC": false,
+    "privateMaterialExposedToHTTPOrRenderer": false
+  },
+  "validation": {
+    "nodeServiceAndDesktopTests": 25,
+    "reactDOMTests": 16,
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "quality": {
+      "complete": true,
+      "started_at": "2026-10-17T11:44:41.0401031+00:00",
+      "finished_at": "2026-10-17T11:48:01.1889970+00:00",
+      "go_toolchain": "go1.25.12",
+      "cgo_enabled": false,
+      "packages": 46,
+      "format_passed": true,
+      "module_integrity_passed": true,
+      "source_structure_passed": true,
+      "vet_passed": true,
+      "functional_tests_ran": true,
+      "functional_tests_passed": true,
+      "separate_latency_profile": "^TestHotStuff2NativeLatencyProfileOffline$",
+      "binary_sha256": "92A4AB20915E7A31976676124E0A5D770A968957338B6E75849F3D49DD67B875"
+    },
+    "goTestCasesIncludingSubtests": 1774,
+    "goFailedTestCases": 0,
+    "goSkippedTestCases": 0,
+    "realAcceptance": {
+      "complete": true,
+      "scope": "Fresh local four-validator wizard and fifth joining full node. No production deployment, original treasury signing, installer execution or desktop automation.",
+      "coreSHA256": "92a4ab20915e7a31976676124e0a5d770a968957338b6e75849f3d49dd67b875",
+      "checks": {
+        "preparationOpensNoLedgerOrListenerAndWrongPasswordCreatesNoNode": true,
+        "draftSurvivesRestartAndFourRealWalletSignaturesVerifyInCore": true,
+        "fourValidatorsFinalizeCommonBlock": true,
+        "exportedPublicManifestLetsFifthFullNodeJoinAndSync": true,
+        "restartReusesExactSignedConfigurationsAndLedgers": true,
+        "allFiveLedgersUseSelectedDirectoryAndAllTenPortsReleased": true,
+        "noGoOrExternalNodeRequiredOnChildPath": true
+      },
+      "chainID": "superfast-stage-20261017-114829-218fcd3165c7c1ed",
+      "chainIdentity": "BWgtB5Vfk8gkW75mzLjSmaxZ3z1dzfcEBu5bFvcgqQpX",
+      "initialFinalizedHeight": 2,
+      "commonFinalizedBlock": "H6NzBsFdZvcZBUswe4bsNc2A9W2WbojvBjDnQ74rk8H1",
+      "ports": [
+        11945,
+        11949,
+        11946,
+        11950,
+        11947,
+        11951,
+        11948,
+        11952,
+        12015,
+        12016
+      ],
+      "checkedAt": "2026-10-17T11:48:34.690Z"
+    },
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "c2a2099f422ccff20da05ced366a8bd9c6caf264901bb02254431dde32085164",
+        "exactCurrentSourcesAndFrontendAssets": true,
+        "coreMatchesQuality": true,
+        "noRuntimeIdentityOrWalletBundled": true,
+        "noDefaultNetwork": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "c2a2099f422ccff20da05ced366a8bd9c6caf264901bb02254431dde32085164",
+        "exactCurrentSourcesAndFrontendAssets": true,
+        "coreMatchesQuality": true,
+        "noRuntimeIdentityOrWalletBundled": true,
+        "noDefaultNetwork": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.5-Setup-x64.exe",
+      "bytes": 130715768,
+      "sha256": "8767716aef717ae946739c96668fb2777fc25564a40e071e798740c5098a44ad"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.5-Portable-x64.exe",
+      "bytes": 130560483,
+      "sha256": "55cbfa575cd397732ee616f710ad2e9c6c117dd748e39bb837989ba00edfe804"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "desktop/genesis.mjs",
+      "sha256": "fa6e74ec3352d58980ca030c73296576177ef5b182a789c8aa6ca9a341fd5568"
+    },
+    {
+      "path": "desktop/genesis.test.mjs",
+      "sha256": "5b886b17529de1a11f3a65f0d773f3a63a5437b869e09c97142b357b356a2eea"
+    },
+    {
+      "path": "desktop/wallets.mjs",
+      "sha256": "851510dc2c13b091f5a567980cb846d86db70660240491b677b678c5b9515f40"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "sha256": "3d3c15aa5668eea830b147e90e3063d6df11c0a2cb9b08d8014f7d1087fe2f1f"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "sha256": "889a7c4e3029c92532865fa21ea2b3f5a95002e6e7b405ff0b8a4b83c7b760b8"
+    },
+    {
+      "path": "src/Genesis.tsx",
+      "sha256": "56f06bb64faf04f9fd0519d6a3ae6caa2eac3f9aaec846008dca91a381800c27"
+    },
+    {
+      "path": "src/Genesis.test.tsx",
+      "sha256": "4b7aa1fcd744309391dd68995dd908d9496137698fa36803587d37126d664261"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "cc454f2dd280f94befbc5496e94daa96d0c01be1d1f18f833b617820c486957f"
+    },
+    {
+      "path": "src/desktop.ts",
+      "sha256": "4c22505a8027170f9a5d7880776f36036a9cb36b83807907fd8dc8dae21a6c48"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "b1436fe481944d2361163817a2f9c2ca859bbcaa0ea10b61c8b485f87f3fe354"
+    },
+    {
+      "path": "tools/genesis-acceptance.mjs",
+      "sha256": "00bd171f0ac9371f202bbfa611eae014f6ac4a08b2186c568e3f4888ec620765"
+    },
+    {
+      "path": "package.json",
+      "sha256": "cd9d64438bd0c3ea76db460a339e81c1eb1d97a6679da2cb7c398ecfc5609a41"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "44aa559c87fe2bd99d07ff49a8c1ad74bc7250a8e5781948c29c0db8dcd75e3f"
+    },
+    {
+      "path": "../superfast-node/internal/posnode/desktop_genesis.go",
+      "sha256": "3bfdcd049e34a42f5cd7e63dfb572ba4a4f10c26a9d521cd83a499846ad0daf8"
+    },
+    {
+      "path": "../superfast-node/internal/posnode/desktop_genesis_test.go",
+      "sha256": "487e1b9e3c0311522d118a04cc2110e877373e1cc1473efd1883ae7ac891b549"
+    },
+    {
+      "path": "../superfast-node/internal/posnode/config.go",
+      "sha256": "326044c3148b7d599ecdc4a7cbcacaed32077dde5333655eacc509353421834f"
+    },
+    {
+      "path": "../superfast-node/cmd/superfast-node/main.go",
+      "sha256": "3aae6112114ca38a9783aae03156520c7c5489d7a4271e7ac3499c06f47020de"
+    }
+  ],
+  "notImplementedOrNotVerified": [
+    "WAN/multiple-machine/public network creation and remote-validator distribution",
+    "Original treasury wallet signing and on-chain governance initialization",
+    "Mnemonic creation/restoration",
+    "Running installer, upgrade/uninstall on clean Windows, native desktop visual/input automation",
+    "Production security audit, saturation/performance acceptance"
+  ],
+  "scope": "Fresh isolated stage only. Installed app, user wallets, original keys and old node data untouched. All test processes safely stopped and ten ports released. Default network remains unassigned; unsigned preview packages."
+}

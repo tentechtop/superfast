@@ -1,0 +1,168 @@
+{
+  "schema": "superfast.desktop-mnemonic.verification.v1",
+  "version": "0.2.0-preview.6",
+  "checkedAt": "2026-10-17T12:13:44.202Z",
+  "implemented": {
+    "offline12Or24WordCreation": true,
+    "backupConfirmationBeforeDiskWrite": true,
+    "checksummedEnglishBIP39": true,
+    "slip10Ed25519Path": "m/44'/501'/0'/0'",
+    "bip39Passphrase": "empty; local encryption password is independent",
+    "draftTTLSeconds": 300,
+    "passwordProtectedRevealTTLSeconds": 60,
+    "cancellationWipesMainEntropyBuffer": true,
+    "seedWordsFromLegacyWalletKeepExactAddressAndFileBytes": true,
+    "explicitRecoveryTypeForLegacySeedEncoding": true,
+    "mnemonicAndEncryptedBackupRestore": true
+  },
+  "security": {
+    "privateKeyBytesReturnedToRenderer": false,
+    "phrasesInHTTPDiagnosticsLogsOrPersistentRendererStorage": false,
+    "automaticMnemonicClipboard": false,
+    "originalUserWalletsReadOrChangedByTools": false,
+    "originalGenesisSecretReadOrReplaced": false,
+    "genericSigningIPC": false,
+    "creatorAuthorityGrantedByWalletName": false,
+    "javascriptStringMemoryErasureGuaranteed": false
+  },
+  "validation": {
+    "nodeServiceAndDesktopTests": 29,
+    "reactDOMTests": 18,
+    "typecheck": true,
+    "format": true,
+    "frontendBuild": true,
+    "publishedBIP39AndSLIP10Vectors": true,
+    "coreHDAddressInteroperabilityVector": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+    "encryptedBackupRoundTripBothVersions": true,
+    "originalLegacyWalletBytesUnchangedByReveal": true,
+    "real24WordWalletOwnershipSignaturesVerifiedByCore": true,
+    "realAcceptance": {
+      "complete": true,
+      "scope": "Fresh local four-validator wizard and fifth joining full node. No production deployment, original treasury signing, installer execution or desktop automation.",
+      "coreSHA256": "92a4ab20915e7a31976676124e0a5d770a968957338b6e75849f3d49dd67b875",
+      "checks": {
+        "preparationOpensNoLedgerOrListenerAndWrongPasswordCreatesNoNode": true,
+        "draftSurvivesRestartAndFourRealWalletSignaturesVerifyInCore": true,
+        "fourValidatorsFinalizeCommonBlock": true,
+        "exportedPublicManifestLetsFifthFullNodeJoinAndSync": true,
+        "restartReusesExactSignedConfigurationsAndLedgers": true,
+        "allFiveLedgersUseSelectedDirectoryAndAllTenPortsReleased": true,
+        "noGoOrExternalNodeRequiredOnChildPath": true
+      },
+      "chainID": "superfast-stage-20261017-121211-e194d3c94a0e3fa0",
+      "chainIdentity": "6NZa8EGVBgS25iy25Y3wUgacD86FFfBGvYUiBXi7yN9w",
+      "initialFinalizedHeight": 3,
+      "commonFinalizedBlock": "D6YFzKH4mMxCCk3FiKAZsN6uWWx5zUpCxDjbqaJtdWk9",
+      "ports": [
+        5747,
+        5751,
+        5748,
+        5752,
+        5749,
+        5753,
+        5750,
+        5754,
+        5829,
+        5830
+      ],
+      "checkedAt": "2026-10-17T12:12:17.288Z"
+    },
+    "payloads": [
+      {
+        "kind": "Setup",
+        "asarSHA256": "0160fabf51679ec97f2b0e9852dd5e12da24b1894cb068120458591571156c5e",
+        "exactCurrentSourcesAndFrontendAssets": true,
+        "scureBip39Included": true,
+        "coreMatchesRealAcceptance": true,
+        "noRuntimeIdentityOrWalletBundled": true,
+        "noDefaultNetwork": true
+      },
+      {
+        "kind": "Portable",
+        "asarSHA256": "0160fabf51679ec97f2b0e9852dd5e12da24b1894cb068120458591571156c5e",
+        "exactCurrentSourcesAndFrontendAssets": true,
+        "scureBip39Included": true,
+        "coreMatchesRealAcceptance": true,
+        "noRuntimeIdentityOrWalletBundled": true,
+        "noDefaultNetwork": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "release/superfast-Node-0.2.0-preview.6-Setup-x64.exe",
+      "bytes": 130929319,
+      "sha256": "cdd7194567c7c83f6fe134bad2e0c255913bb99d06c36475ada6469e01167e55"
+    },
+    {
+      "path": "release/superfast-Node-0.2.0-preview.6-Portable-x64.exe",
+      "bytes": 130774034,
+      "sha256": "88cc2789bad05388074cf0d33437b54c6a36dd9b1143baf3f93c62bb8f83f1a4"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "desktop/mnemonic.mjs",
+      "sha256": "698be3021af4643b0b980417f6ed12b42304b029f63b917b4c1ace1b5e3c5880"
+    },
+    {
+      "path": "desktop/mnemonic.test.mjs",
+      "sha256": "afbdd37a20d68f6151c7e417b692ea90c54cbb3512a66ce60d1142bbd3ee1fbc"
+    },
+    {
+      "path": "desktop/wallets.mjs",
+      "sha256": "ca9c400f043c4d63cbeaea4390b4a8279f2839b64cdb61bca30c3e3ab8c15b95"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "sha256": "c747061926eb2044a54bfae77be3cea09e9117866fff7642d3ae06a9f48c51e8"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "sha256": "26b2279787e9918210c9eb5f8c482cdac9da71f202c8e59297757913b9f5b8fd"
+    },
+    {
+      "path": "src/MnemonicWallets.tsx",
+      "sha256": "66fa034583304eac7da83985087ae7418f711f6b5a5f1e579f037566e3d2edae"
+    },
+    {
+      "path": "src/Wallets.tsx",
+      "sha256": "6bbe28c23c780f0bde08c69577292a4ff82ada6877e6b48a4c7af16f17364e1d"
+    },
+    {
+      "path": "src/Wallets.test.tsx",
+      "sha256": "0d5c92d0f765137503fb5662f57bb1ee05f5022196b68d84de3b945866cd8552"
+    },
+    {
+      "path": "src/desktop.ts",
+      "sha256": "4dab8eea543fece67171a0314e0ef0e05da0fbd195716ef8e3d0e7f437b94e15"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "dd8313241dbffc1dfd65165bd471a232d2e54527fca6627a75afb373ac37279c"
+    },
+    {
+      "path": "tools/genesis-acceptance.mjs",
+      "sha256": "b6dae52bc4eabc7d819f91c7bca7f91b958c5c62bc43f8a38d6a42d12f265d11"
+    },
+    {
+      "path": "package.json",
+      "sha256": "9fe2846494891b7ab336541714ad1a8136dedebb0ce8a3b0f8053a97e67ca2c8"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "5407f03e4f0aeb373eff52162b5afee45319c43209554deb76ade3af029bf440"
+    }
+  ],
+  "references": [
+    "https://github.com/paulmillr/scure-bip39",
+    "https://github.com/satoshilabs/slips/blob/master/slip-0010.md"
+  ],
+  "notImplementedOrNotVerified": [
+    "User's newly requested sequential pre-genesis registration and threshold-based launch workflow (existing four-node template retained in this build)",
+    "Original treasury signing/governance, mobile-wallet legacy derivation interoperability, extra BIP39 passphrase or arbitrary derivation paths",
+    "Installer execution/clean Windows upgrade/uninstall, desktop visual/input automation",
+    "Production security audit or new performance acceptance"
+  ],
+  "scope": "Only synthetic test wallets in fresh temporary fixtures/stage. Existing installed app and user data untouched. All five stage processes safely stopped and ten ports released. Go core unchanged from prior quality gate. Unsigned preview."
+}

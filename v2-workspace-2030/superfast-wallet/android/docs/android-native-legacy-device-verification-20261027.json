@@ -1,0 +1,119 @@
+{
+  "result": "FAIL",
+  "platform": "win32",
+  "chainId": "superfast-local-1793114340368",
+  "evmChainId": "1793114340368",
+  "nativeDecimals": 18,
+  "testFundsOnly": true,
+  "binarySha256": "d9aee927e98ff4039950f1e6d4869571fc0f41a65c5b992b891610f969e5398b",
+  "runs": [
+    {
+      "gracefulShutdown": true,
+      "forcedTermination": false,
+      "pid": 7388,
+      "exitCode": 0
+    },
+    {
+      "gracefulShutdown": true,
+      "forcedTermination": false,
+      "pid": 44484,
+      "exitCode": 0
+    }
+  ],
+  "device": {
+    "serial": "11785d69",
+    "testPackage": "io.superfast.wallet.android.acceptance",
+    "testApkSha256": "3db95cd42973afdbb1a9d07c80c21542f07007728def6d3ccf8cfeaa52bde437",
+    "model": "2211133C",
+    "sdk": "36",
+    "phases": [
+      {
+        "address": "0x18bcf44082ec709188871faf0a0221cb94923a8c",
+        "keystore": "AndroidKeyStore",
+        "hardwareBackedClaimed": false,
+        "result": "PASS",
+        "phase": "prepare",
+        "assertions": 22,
+        "checks": [
+          "isolated_application_uid",
+          "fresh_test_vault_only",
+          "mnemonic_import_same_account",
+          "private_key_import_same_account",
+          "explicit_backup_roundtrip",
+          "invalid_mnemonic_rejected",
+          "invalid_key_rejected",
+          "existing_vault_not_overwritten",
+          "android_keystore_wrap_unwrap",
+          "device_envelope_is_distinct",
+          "no_plaintext_mnemonic_on_disk",
+          "keystore_alias_created",
+          "keystore_key_not_exportable",
+          "inner_ciphertext_tamper_rejected",
+          "wrong_password_rejected",
+          "unlock_account_matches",
+          "manual_lock_clears_account",
+          "locked_secret_access_rejected",
+          "stale_password_update_rejected",
+          "password_change_locks_wallet",
+          "old_password_rejected",
+          "new_password_unlocks_same_account"
+        ],
+        "deviceSdk": 36
+      },
+      {
+        "address": "0x18bcf44082ec709188871faf0a0221cb94923a8c",
+        "recipient": "0x0513c48603d18b584c6d658aedbb8fc50134020e",
+        "txHash": "0x95e92997eca86857d137cbbb0cf00778073ed3f9ea81dc664a2fe3886b41dd69",
+        "valueAsfast": "1000000000000000001",
+        "feeAsfast": "23625000000000",
+        "recipientBalanceAsfast": "1000000000000000001",
+        "block": "0x6",
+        "result": "PASS",
+        "phase": "transfer",
+        "assertions": 14,
+        "checks": [
+          "isolated_application_uid",
+          "new_process_starts_locked",
+          "zero_recipient_rejected",
+          "ethereum_precompile_rejected",
+          "reserved_range_rejected",
+          "lock_invalidates_transfer",
+          "network_change_invalidates_transfer",
+          "rpc_identity_mismatch_rejected",
+          "preview_preserves_18_decimals",
+          "approval_consumed_once",
+          "broadcast_matches_local_hash",
+          "native_transfer_receipt_success",
+          "recipient_exact_balance",
+          "sender_exact_value_and_fee"
+        ],
+        "deviceSdk": 36
+      },
+      {
+        "address": "0x18bcf44082ec709188871faf0a0221cb94923a8c",
+        "result": "PASS",
+        "phase": "restart-public-rpc-receipt",
+        "assertions": 4,
+        "checks": [
+          "isolated_application_uid",
+          "restart_starts_locked",
+          "restart_unlock_same_account",
+          "restart_receipt_persisted"
+        ],
+        "deviceSdk": 36
+      }
+    ],
+    "existingReverseMappings": 0,
+    "ownedReverseMappingsRemoved": true,
+    "isolatedTestPackageRemoved": true
+  },
+  "endpoints": {
+    "evmRpc": "http://127.0.0.1:3131",
+    "rest": "http://127.0.0.1:3132",
+    "comet": "http://127.0.0.1:3128"
+  },
+  "genesisSha256": "66b02caf4e799a40971065622a22bfa0c6273f618ad319c5a8111c7c4c4f4530",
+  "failurePhase": "device-activity-lifecycle",
+  "fixtureIdentitiesRemoved": true,
+  "portsReleased": true
+}
